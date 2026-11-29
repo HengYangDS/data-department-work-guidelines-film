@@ -24,6 +24,6 @@ No task changes a film source, script, cast, manifest, picture, test, gate or CI
 
 ## 2. Check
 
-- [ ] 2.1 Run the repository's check, `mise run check`, on the lane's head once the supply step has
+- [x] 2.1 Run the repository's check, `mise run check`, on the lane's head once the supply step has
       landed, as the child of one host ticket. Done when it passes, and the count of tests is
-      recorded here.
+      recorded here. Passed on `f84a59d`: 30 Node tests and 16 Python tests.
