@@ -35,7 +35,7 @@ their own licenses, which the licenses above do not cover:
 
 - filmkit 0.22.3, the film engine, from https://github.com/HengYangDS/filmkit, under the
   MIT License;
-- HyperFrames 0.9.46, puppeteer-core 25.17.0 and @puppeteer/browsers 3.2.7, from npm,
+- HyperFrames 0.9.46, puppeteer-core 25.19.0 and @puppeteer/browsers 3.3.0, from npm,
   under the Apache License 2.0, and undici 7.30.2, which `package.json` selects for
   HyperFrames, from npm, under the MIT License;
 - GSAP 3.15.1, from npm, under its standard no-charge license

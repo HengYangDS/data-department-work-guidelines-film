@@ -133,7 +133,7 @@ run = "uv run --python 3.12 --frozen --offline python -m filmkit.delivery.reprod
 [tools]
 node = "26.13.1"
 python = "3.12.16"
-uv = "0.13.7"
+uv = "0.13.10"
 
 # The ETHOS release declaration published with v0.2.0-beta.12: its linux-arm64, linux-x64 and macos-arm64 rows.
 [tools."http:ethos"]

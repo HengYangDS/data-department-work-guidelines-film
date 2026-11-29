@@ -15,6 +15,14 @@ All notable changes to the DDWG introduction films and their build are recorded 
   the owner chose for both forges on 25 November 2026, where they selected `ci-macos-arm64-review`
   and `ci-macos-arm64-shell`. The CI files stay generated from `.config/ci/`, and GitHub's comes out
   unchanged.
+- The supply moves to the latest stable releases that are a day old, as the owner directed on 29
+  November 2026 for every repository that ETHOS governs: uv 0.13.10 instead of 0.13.7, coverage
+  7.17.5 instead of 7.17.0, fontTools 4.69.1 instead of 4.68.0, puppeteer-core 25.19.0 instead of
+  25.17.0 and @puppeteer/browsers 3.3.0 instead of 3.2.7. The uv and npm locks take the newest
+  releases their declarations admit, Transformers 5.24.1 and huggingface-hub 2.5.0 among them.
+  filmkit stays at 0.22.3, and with it HyperFrames 0.9.46 and the undici override, and the speech
+  engine stays at mlx-audio 0.5.8 and MLX 0.32.3. No film is rebuilt; the films of 1.3.1 are
+  unchanged.
 
 ### Removed
 

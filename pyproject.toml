@@ -45,8 +45,8 @@ pattern = "^(?P<version>\\S+)$"
 # fontTools measures the picture's text for the engine's picture tools, which filmkit 0.18.0 imports
 # but declares only for its own development, as the sibling films also do.
 dev = [
-  "coverage==7.17.0",
-  "fonttools==4.68.0",
+  "coverage==7.17.5",
+  "fonttools==4.69.1",
   "pytest==9.2.0",
   "pytest-cov==7.1.0",
   "pytest-reportlog==1.0.0",
