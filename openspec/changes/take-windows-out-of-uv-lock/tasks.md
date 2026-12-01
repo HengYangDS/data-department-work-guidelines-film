@@ -14,8 +14,8 @@ named here is in `build/evidence/take-windows-out-of-uv-lock/` of the lane.
       print nothing: the lock lost 139 Windows wheels, three markers and `colorama` 0.4.6, and no
       package moved (`lock-comparison.txt`); the dependency check, refused with the declaration on
       the base lock, passes on the new one.
-- [ ] 1.2 Record the removal under `Removed` in the Changelog's `Unreleased` section (design decision
-      5). Done when `npm run format:markdown:check` passes.
+- [x] 1.2 Record the removal under `Removed` in the Changelog's `Unreleased` section (design decision
+      5). Done when `npm run format:markdown:check` passes. The Markdown check passes.
 
 ## 2. Check
 
