@@ -19,6 +19,6 @@ named here is in `build/evidence/take-windows-out-of-uv-lock/` of the lane.
 
 ## 2. Check
 
-- [ ] 2.1 Run the repository's check, `mise run check`, on the lane's head once the supply step has
+- [x] 2.1 Run the repository's check, `mise run check`, on the lane's head once the supply step has
       landed, as the child of one host ticket. Done when it passes, and the count of tests is
-      recorded here.
+      recorded here. Passed on `9a8f313`: 30 Node tests and 16 Python tests.
