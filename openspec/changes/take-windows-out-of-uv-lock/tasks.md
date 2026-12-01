@@ -5,12 +5,15 @@ named here is in `build/evidence/take-windows-out-of-uv-lock/` of the lane.
 
 ## 1. Supply
 
-- [ ] 1.1 Declare `environments = ["sys_platform != 'win32'"]` under `[tool.uv]` of
+- [x] 1.1 Declare `environments = ["sys_platform != 'win32'"]` under `[tool.uv]` of
       `pyproject.toml`, write `uv.lock` again with `mise exec --locked -- uv lock --offline`, and
       remove the commented example from `openspec/config.yaml` (design decisions 1, 2 and 4). Done
       when `git grep -n -E "win32\.whl|win_amd64\.whl|win_arm64\.whl|sys_platform == 'win32'" -- uv.lock`
       and `git grep -n Windows -- openspec/config.yaml` print nothing, the comparison of the two
-      locks finds no package at another version, and `mise run check:dependencies` passes.
+      locks finds no package at another version, and `mise run check:dependencies` passes. Both
+      print nothing: the lock lost 139 Windows wheels, three markers and `colorama` 0.4.6, and no
+      package moved (`lock-comparison.txt`); the dependency check, refused with the declaration on
+      the base lock, passes on the new one.
 - [ ] 1.2 Record the removal under `Removed` in the Changelog's `Unreleased` section (design decision
       5). Done when `npm run format:markdown:check` passes.
 
