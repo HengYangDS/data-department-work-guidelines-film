@@ -81,9 +81,10 @@ None.
   `tests/picture/` and the picture's composition come with the edition they draw (see What Changes
   below): the twelve chapter copies' module tree lands as `picture/film/` and its bundle as
   `picture/film.js`, so both editions' scenes exist here and the composition test checks the
-  tracked bundle against the modules. Six of its expectations quote the 1.3.1 edition's sentences
-  and labels; the edition replaced those words, so they are skipped with a stated reason and
-  re-derived by the Change that follows, and one wrapping expectation moves to the December rule.
+  tracked bundle against the modules. Five of its test sites quote the 1.3.1 edition's sentences
+  and labels — seven expectations once the per-edition loops expand; the edition replaced those
+  words, so they are skipped with a stated reason and re-derived by the Change that follows, and
+  one wrapping expectation moves to the December rule.
 - The Change lands on `dev`; both editions are narrated where their text changed, assembled,
   pictured and reviewed on it. The release and the essentials repository's retirement follow that
   review.
