@@ -65,6 +65,12 @@ measurement — runs as the child of one host ticket, `ethos host run --wait <se
       recorded in the evidence, and each is no longer than 1800 seconds.
 - [x] 5.2 Run the repository's check on the lane's head, as the child of one host ticket. Done when
       it passes and the test counts are recorded here.
+- [x] 5.3 Land the edition's picture modules and bundle (design decisions 13 and 14). Done when
+      `picture/film.js` is exactly the bundle of `picture/film/`, every module copied from the tree
+      that produced the tracked December bundle, and every authored file of the tree is at most 500
+      effective lines by the gate's own measure — `case/objects.js`, `scenes/f02`, `scenes/f07` and
+      `scenes/f25` were split for that, and the paint trace of both editions is equal to the trace
+      taken before the split (`paint-trace.txt`).
 
 ## 6. Review
 

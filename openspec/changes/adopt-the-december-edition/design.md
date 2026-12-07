@@ -55,7 +55,9 @@ Each half carries its own 3-second credits, which the merged film has once, so t
 - The join that cuts thought 25.5's decaying tail, which is an engine Change at filmkit.
 - The release, the covers, the delivery and the essentials repository's retirement, which follow
   the edition's review.
-- `tests/picture/` and the picture's composition, which this Change reads but does not touch.
+- The picture's findings and their tests: the edition's module tree and bundle land (decisions 13
+  and 14), but each finding the four previews name, and each picture test that quotes the 1.3.1
+  edition's words, belongs to the Change that follows this one.
 
 ## Decisions
 
@@ -130,6 +132,28 @@ Each half carries its own 3-second credits, which the merged film has once, so t
     text an edit changes is narrated anew. The landing therefore places each copy's
     `recordings/` under the lane's `build/` before the build, and the narration reuses or
     carries every take whose text did not change.
+13. **The picture's module tree lands with the edition, because the edition's scenes are its
+    content.** Options: (a) land `content/` alone and leave the picture at 1.3.1's eight chapters,
+    whose scenes name segments the December script does not hold; (b) bring the twelve chapter
+    copies' `picture/film/` modules and their bundle. Chosen: (b). The composition draws by segment
+    id, so a film whose script changed and whose picture did not would paint the wrong scenes; the
+    copies' tree is what drew the previews the proposal measures, and its bundle is what those
+    previews ran. No scene's code was rewritten in the landing: every module was copied from the
+    tree that produced the tracked December bundle, and the bundle is rebuilt from them.
+14. **Four modules past the code ceiling are split by what they hold, and the split is proved to
+    paint no differently.** `case/objects.js` (784 effective lines), `scenes/f07/scene.js` (653),
+    `scenes/f02/scene.js` (525) and `scenes/f25/scene.js` (518) exceed the 500-line ceiling the
+    repository's own gate applies to every authored file (the owner's words of 2026-11-16: every
+    ceiling is 500). The gate's own repair is "split the file by semantic ownership into a
+    subdirectory of modules"; `scenes/p03/` and `f21`/`f22` already follow that shape. So
+    `case/objects.js` keeps its import surface as a barrel over `weight.js`, `arrival.js`,
+    `figure.js`, `signs.js`, `forms.js` and `text.js`, and each scene keeps its registration in
+    `scene.js` over one module a stage group, the private helpers each module needs written again
+    in place, as `ids` already is in every scene module. No scene's import changes: a scene asks
+    `../../case/objects.js` for an object, as before. The proof that the picture did not change is a
+    per-frame paint trace: every paint of both editions at 177 fixed times (six through each voice
+    span, the first and last frames) hashed with its kind, colour, alpha, width, dash, sampled
+    geometry and text, equal to the same trace of the bundle before the split, byte for byte.
 
 ## Risks / Trade-offs
 

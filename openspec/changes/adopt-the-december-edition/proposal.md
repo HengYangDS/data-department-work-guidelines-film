@@ -77,8 +77,13 @@ None.
   `assets/cover/ddwg-cover-zh.png` and `ddwg-cover-en.png`.
 - Contract and history: `AGENTS.md`, `README.md`, `CHANGELOG.md`, and `.config/mise/config.toml`,
   whose `film:*` tasks retire with the engine's old verbs.
-- Tests: `tests/test_film.py` and the narration golden receipts follow the release's declaration;
-  `tests/picture/` is untouched by this Change.
+- Tests: `tests/test_film.py` and the narration golden receipts follow the release's declaration.
+  `tests/picture/` and the picture's composition come with the edition they draw (see What Changes
+  below): the twelve chapter copies' module tree lands as `picture/film/` and its bundle as
+  `picture/film.js`, so both editions' scenes exist here and the composition test checks the
+  tracked bundle against the modules. Six of its expectations quote the 1.3.1 edition's sentences
+  and labels; the edition replaced those words, so they are skipped with a stated reason and
+  re-derived by the Change that follows, and one wrapping expectation moves to the December rule.
 - The Change lands on `dev`; both editions are narrated where their text changed, assembled,
   pictured and reviewed on it. The release and the essentials repository's retirement follow that
   review.
