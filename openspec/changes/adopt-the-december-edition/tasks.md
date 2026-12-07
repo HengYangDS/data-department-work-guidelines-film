@@ -75,10 +75,12 @@ measurement — runs as the child of one host ticket, `ethos host run --wait <se
       for this Change's review. Done when each refusal is attributed in the evidence: the four
       `stage-picture` records and the `check-picture` records are stale against the rebuilt
       `picture/film.js`; `geometry-check` and `player-check-cover` are behind it; `check-sound:zh`
-      is stale because its run ended `refuse` on thought 25.5; and the render, validate, compare,
-      package and scan nodes have no record because `check-picture` refuses. The edition's review
-      (6.2) therefore cannot open until the picture work's Change makes `check-picture` pass, which
-      the proposal already leaves to it.
+      is stale because its run ended `refuse` on thought 25.5; `check` and `entry` are stale
+      because `content/index.html` and the `picture/` tree changed; and the render, validate,
+      compare, package and scan nodes have no record because `check-picture` refuses. 14 refusals
+      at 12:05, after 6.1's answers (`verify-after-review.txt`, `review-prepare-refusal-after-review.txt`).
+      The edition's review (6.2) therefore cannot open until the picture work's Change makes
+      `check-picture` pass, which the proposal already leaves to it.
 
 ## 6. Review
 
