@@ -2,49 +2,19 @@
  * themselves, one edition per process, because each reads the timeline of the page it loads in, and film.js runs on
  * the engine's headless runtime. */
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
 
 import { engineModule } from "../engine.mjs";
 
-const { canvasStandIn } = await import(engineModule("picture/headless-composition.mjs"));
+const { canvasStandIn } = await import(
+  engineModule("picture/headless-composition.mjs")
+);
+const { derivedTimeline } = await import(engineModule("picture/testing.mjs"));
 
-/** A timeline from an edition's script: every word 0.2 s long, thoughts and scenes joined by short gaps, so each cue a
- * scene asks for resolves and each of its stages is reached. */
+/** A timeline from an edition's script, through the engine's own test entry: every word 0.2 s long, thoughts and scenes
+ * joined by short gaps, with the anchors its marks place, so each cue a scene asks for resolves and each of its stages
+ * is reached. The tests therefore read no build output and so run before a build. */
 export async function authoredTimeline(code) {
-  const script = JSON.parse(
-    await readFile(
-      new URL(
-        code === "zh" ? "../../content/film-script.json" : "../../content/en/film-script.json",
-        import.meta.url,
-      ),
-      "utf8",
-    ),
-  );
-  let cursor = 3;
-  const segments = script.segments.map((segment, index) => {
-    if (index) cursor += script.segments[index - 1].chapter === segment.chapter ? 1.8 : 3.6;
-    const tokens =
-      code === "zh"
-        ? segment.text.match(/[\p{Script=Han}]|[A-Za-z0-9][A-Za-z0-9'’.-]*/gu)
-        : segment.text.split(/\s+/).filter(Boolean);
-    const voiceStart = cursor;
-    const words = tokens.map((text) => {
-      const word = { text, start: cursor, end: cursor + 0.18 };
-      cursor += 0.2;
-      return word;
-    });
-    return { ...segment, voice_start: voiceStart, voice_end: cursor, words };
-  });
-  segments.forEach((segment, index) => {
-    segment.start = index
-      ? segment.voice_start - 0.6 * (segment.voice_start - segments[index - 1].voice_end)
-      : 0;
-  });
-  const duration = cursor + 6;
-  segments.forEach((segment, index) => {
-    segment.end = segments[index + 1]?.start ?? duration - script.credits_duration;
-  });
-  return { ...script, segments, captions: [], duration, edition: code, render_offset: 0 };
+  return derivedTimeline(code);
 }
 
 /** Load the composition's modules on `film` as the render page would: its timeline on the window, its canvas and film
@@ -56,7 +26,10 @@ export async function openModules(film) {
     paint.scene = globalThis.window.__sceneId ?? null;
     onPaint(paint);
   });
-  const elements = { picture: { getContext: () => context }, film: { dataset: { width: "1920" } } };
+  const elements = {
+    picture: { getContext: () => context },
+    film: { dataset: { width: "1920" } },
+  };
   globalThis.window = { FILM: film };
   globalThis.document = { getElementById: (id) => elements[id] };
   await import("../../picture/film/playback.js");

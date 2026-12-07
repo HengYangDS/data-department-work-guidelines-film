@@ -1,0 +1,482 @@
+{
+  "heteronyms": {
+    "conflict": {
+      "noun": {
+        "phones": "K AA1 N F L IH0 K T",
+        "primary": 1,
+        "weak": [
+          2
+        ]
+      },
+      "verb": {
+        "phones": "K AH0 N F L IH1 K T",
+        "primary": 2,
+        "weak": [
+          1
+        ]
+      }
+    },
+    "conflicts": {
+      "noun": {
+        "phones": "K AA1 N F L IH0 K T S",
+        "primary": 1,
+        "weak": [
+          2
+        ]
+      },
+      "verb": {
+        "phones": "K AH0 N F L IH1 K T S",
+        "primary": 2,
+        "weak": [
+          1
+        ]
+      }
+    },
+    "contracts": {
+      "noun": {
+        "phones": "K AA1 N T R AE2 K T S",
+        "primary": 1,
+        "secondary": [
+          2
+        ]
+      }
+    },
+    "lead": {
+      "noun": {
+        "phones": "L IY1 D",
+        "primary": 1
+      },
+      "verb": {
+        "phones": "L IY1 D",
+        "primary": 1
+      }
+    },
+    "leads": {
+      "noun": {
+        "phones": "L IY1 D Z",
+        "primary": 1
+      },
+      "verb": {
+        "phones": "L IY1 D Z",
+        "primary": 1
+      }
+    },
+    "permits": {
+      "verb": {
+        "phones": "P ER0 M IH1 T S",
+        "primary": 2,
+        "weak": [
+          1
+        ]
+      }
+    },
+    "separate": {
+      "adjective": {
+        "phones": "S EH1 P ER0 IH0 T",
+        "primary": 1,
+        "weak": [
+          2,
+          3
+        ]
+      }
+    },
+    "subject": {
+      "noun": {
+        "phones": "S AH1 B JH IH0 K T",
+        "primary": 1,
+        "weak": [
+          2
+        ]
+      }
+    },
+    "produces": {
+      "verb": {
+        "phones": "P R AH0 D UW1 S AH0 Z",
+        "primary": 2,
+        "weak": [
+          1,
+          3
+        ]
+      }
+    },
+    "second": {
+      "ordinal": {
+        "phones": "S EH1 K AH0 N D",
+        "primary": 1,
+        "weak": [
+          2
+        ]
+      }
+    },
+    "does": {
+      "verb": {
+        "phones": "D AH1 Z",
+        "primary": 1
+      }
+    },
+    "contract": {
+      "noun": {
+        "phones": "K AA1 N T R AE2 K T",
+        "primary": 1,
+        "secondary": [
+          2
+        ]
+      }
+    },
+    "defect": {
+      "noun": {
+        "phones": "D IY1 F EH0 K T",
+        "primary": 1,
+        "weak": [
+          2
+        ]
+      }
+    },
+    "projects": {
+      "noun": {
+        "phones": "P R AA1 JH EH0 K T S",
+        "primary": 1,
+        "weak": [
+          2
+        ]
+      }
+    },
+    "delegated": {
+      "verb": {
+        "phones": "D EH1 L AH0 G EY2 T IH0 D",
+        "primary": 1,
+        "secondary": [
+          3
+        ],
+        "weak": [
+          2,
+          4
+        ]
+      }
+    },
+    "direct": {
+      "adjective": {
+        "phones": "D ER0 EH1 K T",
+        "primary": 2,
+        "weak": [
+          1
+        ]
+      }
+    },
+    "duplicates": {
+      "verb": {
+        "phones": "D UW1 P L AH0 K EY2 T S",
+        "primary": 1,
+        "secondary": [
+          3
+        ],
+        "weak": [
+          2
+        ]
+      }
+    },
+    "increase": {
+      "verb": {
+        "phones": "IH0 N K R IY1 S",
+        "primary": 2,
+        "weak": [
+          1
+        ]
+      }
+    },
+    "present": {
+      "adjective": {
+        "phones": "P R EH1 Z AH0 N T",
+        "primary": 1,
+        "weak": [
+          2
+        ]
+      },
+      "verb": {
+        "phones": "P R IY0 Z EH1 N T",
+        "primary": 2,
+        "weak": [
+          1
+        ]
+      }
+    },
+    "proceeds": {
+      "verb": {
+        "phones": "P R AH0 S IY1 D Z",
+        "primary": 2,
+        "weak": [
+          1
+        ]
+      }
+    },
+    "read": {
+      "present": {
+        "phones": "R IY1 D",
+        "primary": 1
+      },
+      "past-participle": {
+        "phones": "R EH1 D",
+        "primary": 1
+      }
+    },
+    "reads": {
+      "present": {
+        "phones": "R IY1 D Z",
+        "primary": 1
+      }
+    },
+    "recording": {
+      "verb": {
+        "phones": "R AH0 K AO1 R D IH0 NG",
+        "primary": 2,
+        "weak": [
+          1,
+          3
+        ]
+      }
+    },
+    "rerun": {
+      "noun": {
+        "phones": "R IY1 R AH2 N",
+        "primary": 1,
+        "secondary": [
+          2
+        ]
+      },
+      "verb": {
+        "phones": "R IY2 R AH1 N",
+        "primary": 2,
+        "secondary": [
+          1
+        ]
+      }
+    },
+    "transfers": {
+      "noun": {
+        "phones": "T R AE1 N S F ER0 Z",
+        "primary": 1,
+        "weak": [
+          2
+        ]
+      },
+      "verb": {
+        "phones": "T R AE0 N S F ER1 Z",
+        "primary": 2,
+        "weak": [
+          1
+        ]
+      }
+    },
+    "update": {
+      "noun": {
+        "phones": "AH1 P D EY2 T",
+        "primary": 1,
+        "secondary": [
+          2
+        ]
+      }
+    }
+  },
+  "variants": {
+    "uses": {
+      "verb": {
+        "phones": "Y UW1 Z IH0 Z",
+        "primary": 1,
+        "weak": [
+          2
+        ]
+      }
+    },
+    "records": {
+      "verb": {
+        "phones": "R AH0 K AO1 R D Z",
+        "primary": 2,
+        "weak": [
+          1
+        ]
+      }
+    }
+  },
+  "grammar": {
+    "record": {
+      "04:555": "noun",
+      "07:608": "noun",
+      "07:1294": "noun",
+      "09:144": "noun",
+      "10:773": "noun",
+      "14:598": "noun",
+      "19:288": "noun",
+      "25:1054": "noun",
+      "27:14": "noun",
+      "27:88": "noun",
+      "27:377": "noun",
+      "28:745": "noun",
+      "27:1811": "noun",
+      "27:1826": "noun",
+      "27:1908": "verb"
+    },
+    "records": {
+      "03:441": "noun",
+      "04:71": "noun",
+      "04:187": "noun",
+      "21:402": "verb",
+      "26:915": "noun",
+      "27:133": "noun",
+      "27:495": "noun",
+      "28:283": "noun",
+      "26:1107": "noun",
+      "27:707": "noun",
+      "28:470": "noun"
+    },
+    "project": {
+      "03:707": "noun"
+    },
+    "use": {
+      "08:322": "noun",
+      "11:38": "noun",
+      "11:263": "noun",
+      "11:412": "noun",
+      "11:526": "noun",
+      "11:896": "noun",
+      "13:169": "noun",
+      "13:227": "noun",
+      "13:259": "noun",
+      "13:356": "noun",
+      "13:382": "noun",
+      "13:618": "noun",
+      "13:950": "noun",
+      "15:595": "noun",
+      "16:113": "noun",
+      "17:769": "noun",
+      "17:881": "noun",
+      "21:253": "noun",
+      "21:768": "noun",
+      "22:437": "noun",
+      "23:736": "verb",
+      "25:390": "noun",
+      "25:1535": "verb",
+      "28:363": "verb"
+    },
+    "conflict": {
+      "03:690": "noun",
+      "04:509": "noun",
+      "12:421": "noun",
+      "19:912": "verb",
+      "25:1638": "verb"
+    },
+    "conflicts": {
+      "04:474": "verb"
+    },
+    "contracts": {
+      "03:392": "noun"
+    },
+    "contract": {
+      "02:138": "noun",
+      "02:477": "noun"
+    },
+    "lead": {
+      "08:202": "noun",
+      "08:415": "noun",
+      "18:358": "verb",
+      "24:765": "noun",
+      "25:654": "noun",
+      "27:1968": "verb"
+    },
+    "leads": {
+      "04:310": "noun",
+      "08:237": "verb",
+      "27:311": "noun"
+    },
+    "permits": {
+      "08:485": "verb",
+      "22:491": "verb"
+    },
+    "separate": {
+      "07:1083": "adjective",
+      "08:313": "adjective",
+      "13:510": "adjective"
+    },
+    "subject": {
+      "04:128": "noun",
+      "05:278": "noun",
+      "06:9": "noun",
+      "07:1686": "noun",
+      "10:248": "noun",
+      "10:559": "noun",
+      "22:65": "noun",
+      "24:229": "noun",
+      "24:1766": "noun"
+    },
+    "produces": {
+      "02:399": "verb"
+    },
+    "second": {
+      "02:242": "ordinal",
+      "05:228": "ordinal",
+      "25:583": "ordinal",
+      "27:23": "ordinal"
+    },
+    "does": {
+      "03:995": "verb",
+      "04:406": "verb",
+      "06:473": "verb",
+      "11:140": "verb",
+      "15:777": "verb",
+      "19:675": "verb",
+      "22:393": "verb",
+      "22:535": "verb",
+      "24:713": "verb",
+      "25:895": "verb",
+      "26:1239": "verb"
+    },
+    "defect": {
+      "12:519": "noun"
+    },
+    "projects": {
+      "03:521": "noun"
+    },
+    "delegated": {
+      "15:72": "verb",
+      "21:532": "verb",
+      "27:1596": "verb",
+      "27:2249": "verb"
+    },
+    "direct": {
+      "23:255": "adjective",
+      "23:418": "adjective",
+      "23:609": "adjective"
+    },
+    "duplicates": {
+      "24:1788": "verb"
+    },
+    "present": {
+      "18:386": "adjective"
+    },
+    "proceeds": {
+      "17:582": "verb"
+    },
+    "read": {
+      "15:379": "present",
+      "27:527": "past-participle"
+    },
+    "reads": {
+      "28:664": "present"
+    },
+    "recording": {
+      "25:979": "verb"
+    },
+    "rerun": {
+      "21:240": "verb",
+      "21:285": "noun",
+      "22:255": "noun",
+      "23:4": "noun",
+      "24:183": "noun"
+    },
+    "update": {
+      "18:325": "noun"
+    },
+    "uses": {
+      "25:1269": "noun"
+    }
+  }
+}

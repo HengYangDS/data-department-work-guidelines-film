@@ -1,6 +1,6 @@
 /* Symbols: people, Agents, documents, seals, locks, clocks, checks, rings and the other icons the scenes place. */
 
-import { ctx } from "../canvas.js";
+import { ctx, layout, resolution, sceneFade } from "../canvas.js";
 import { LABEL, P, TYPE } from "../palette.js";
 import { clamp, ease } from "../timing/easing.js";
 import { drawnShare } from "../timing/pace.js";
@@ -151,6 +151,17 @@ export function check(
 export function cross(x, y, s, { color = P.unknown, alpha = 1, width = 3.5 } = {}) {
   line(x - s / 2, y - s / 2, x + s / 2, y + s / 2, { color, alpha, width });
   line(x + s / 2, y - s / 2, x - s / 2, y + s / 2, { color, alpha, width });
+  // Every cross is recorded with its screen box, so the words standing beside it can be checked (case/objects.js).
+  if (layout.crosses && alpha > 0) {
+    const tr = ctx.getTransform(),
+      at = (px, py) => [
+        (tr.a * px + tr.c * py + tr.e) / resolution,
+        (tr.b * px + tr.d * py + tr.f) / resolution,
+      ],
+      [x0, y0] = at(x - s / 2, y - s / 2),
+      [x1, y1] = at(x + s / 2, y + s / 2);
+    layout.crosses.push({ box: [x0, y0, x1, y1], alpha: alpha * sceneFade, scene: layout.scene });
+  }
 }
 export function stopSign(x, y, r, { alpha = 1, color = P.unknown } = {}) {
   const build = () => {

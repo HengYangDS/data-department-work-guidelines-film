@@ -94,3 +94,5 @@ export const voiceTime = (t) => {
   }
   return t - before - down / 2 - (resume - rest) - up / 2;
 };
+/* The voice clock's reading through each pause between thoughts, where it stands still. */
+export const pausedAt = easings.map(({ rest }) => voiceTime(rest));

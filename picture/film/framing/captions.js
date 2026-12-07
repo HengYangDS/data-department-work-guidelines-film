@@ -5,12 +5,16 @@ import { P } from "../palette.js";
 import { film } from "../timeline.js";
 import { ramp } from "../timing/easing.js";
 
-/* Cues closer than this are lines of one speech: the earlier holds through the gap and the next replaces it in place,
- * so the caption band does not blink to ground between them. A cue fades only beside a longer quiet. */
-const CAPTION_JOIN = 0.3;
+/* Cues less than this apart are lines of one speech: the earlier holds through the gap and the next replaces it in
+ * place, so the caption band does not fade to ground and back between them; a cue fades only beside a pause of this or
+ * more. Half a second is subtitling practice (Netflix's Timed Text Style Guide, subtitle timing: a gap between
+ * subtitles is either two frames or at least half a second, and a subtitle is not held more than half a second past
+ * its speech); at 0.3 s the Chinese films' band went dark in 50 gaps of 0.31 to 0.50 s (the 035o readings, item 8 of
+ * 035p). */
+const CAPTION_JOIN = 0.5;
 export function caption(t) {
   const caps = film.captions;
-  const joined = (a, b) => a && b && b.start - a.end <= CAPTION_JOIN;
+  const joined = (a, b) => a && b && b.start - a.end < CAPTION_JOIN;
   let i = caps.findIndex((v) => v.start <= t && t < v.end);
   if (i < 0)
     i = caps.findIndex((v, k) => v.end <= t && t < caps[k + 1]?.start && joined(v, caps[k + 1]));

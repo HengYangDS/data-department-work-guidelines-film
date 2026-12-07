@@ -1,64 +1,47 @@
 # The film this repository builds. The filmkit engine takes every film-specific value from this
-# declaration and the files it names; each edition's script declares its title, author,
-# language, duration, frame rate and chapters. Paths are below the repository root.
+# declaration and the files it names; each edition's script declares its title and chapters,
+# and each edition lasts as long as its narration. Paths are below the repository root.
 
 # The prefix of every delivered file.
 slug = "ddwg"
-# The folder in ~/Documents that receives the delivery.
-documents_folder = "ddwg-introduction-film"
+# The films' author, artist and copyright holder, whom every edition's metadata names; the
+# only listener whose hearing of a take the narration records.
+author = "Yang HENG"
+# The folder below the delivery root that receives the delivery.
+delivery_folder = "ddwg-introduction-film"
 # The page that leads to each edition's player.
 entry = "content/index.html"
 # The commit and digests of the canonical documents the films explain.
 source_manifest = "content/source-manifest.json"
 # What each concept the films name means in those documents, and each edition's words for it.
 concepts = "content/concepts.toml"
+# The closing credits' length in whole seconds, the same in both editions.
+credits_duration = 3
 
-# Each edition's folder of script and cast, its 16:9 cover, and the summary its player shows.
+# Each edition's summary, which its player shows under the film. Its script, cast, pronunciation
+# and analyst readings stand in content/<code>/ and its 16:9 cover at
+# assets/cover/ddwg-cover-<code>.png.
 [editions.zh]
-sources = "content"
 summary = "从判断、数据与交付，讲到人与人工智能的协作、沟通和持续改进。片中的例子都是示意，不代表指南已经部署或被采用。"
-cover = "assets/cover/ddwg-cover.png"
 
 [editions.en]
-sources = "content/en"
 summary = "From judgment, data and delivery to human–AI collaboration, communication and continuous improvement. Its examples are illustrative, and the film does not claim the guidelines are deployed or adopted."
-cover = "assets/cover/ddwg-cover-en.png"
 # A term that reads as one name stays on one caption line, as do a verb and the object it
 # takes, and a modifier and the noun it qualifies.
 caption_terms = [
   "source of truth",
-  "sources of truth",
   "decision owner",
   "task lead",
-  "release owner",
-  "work cycle",
   "permission or compliance",
-  "resource limits",
-  "publication time",
   "price snapshots",
-  "goes back to the member",
-  "make up for",
-  "fabricated selectively hidden or unverified facts",
   "agent output",
-  "standing in for",
-  "fact authorization or responsibility",
-  "data department work guidelines",
-  "operational delivery",
-  "the problem scope or completion condition",
   "authority to act",
-  "authority about facts",
   "fact source",
-  "human–AI collaboration",
   "better able to recognize",
   "responsibility for consequences",
-  "but verification finds the data wrong",
-  "a correlation presented as a cause",
-  "the product owner identifies",
-  "dependent consumers",
-  "and governance confirms",
   "earlier and revised price snapshots",
-  "risks like these",
-  "something others can safely rely on",
+  "data department work guidelines",
+  "authority about facts",
 ]
 
 # The fonts the picture stages below fonts/, in this order: Noto Sans CJK SC for any text with a
@@ -74,19 +57,62 @@ fonts = [
   "assets/fonts/IBMPlexSans-Bold.ttf",
 ]
 
-# Wrapped labels kept against the wrapping rules, each a deliberate phrase break.
+# The least space between two names on one row, in em of the smaller face: the floor that the declaration's
+# gate_row_gaps = true applied until filmkit 0.38.0 withdrew it for this table.
+[picture.spacing]
+row = 1.5
+
+# Wrapped labels kept against the wrapping rules, one item to a line, each as the labels sheet's section three states it
+# (sheet-labels-1013.md, rows 10 to 15), approved by the owner on 2026-11-29: a series of clauses or a list of the
+# source's items, which a break at its marks does not keep even and which set as separate names would show more names
+# than a frame may hold (twelve).
+[[picture.wrapping.exceptions]]
+edition = "zh"
+lines = ["跨角色或持续较久的工作、", "有相互竞争的方案，", "或者有实质的不确定"]
+reason = "07.4's standard level: three clauses, one to a line, each line entering as its clause is said; its second line spans 74 % of the widest, and set as three names the stage would show thirteen names with the chapter's title (labels sheet, row 10)."
+
+[[picture.wrapping.exceptions]]
+edition = "zh"
+lines = ["书面决定和明确授权、", "回滚或降级的办法、", "独立评审，以及人的验收"]
+reason = "07.6's high-risk level: three clauses, one to a line, each line entering as its clause is said; its second line spans 77 % of the widest, and set as three names the stage would show thirteen names with the chapter's title (labels sheet, row 11)."
+
+[[picture.wrapping.exceptions]]
+edition = "zh"
+lines = ["对象", "受影响的人", "现状", "比较基准"]
+reason = "09.2's left column: the first four items of the problem itself in the source, listed in the picture and not read out; its shortest line spans 40 % of the widest, and set one item to a name the stage would show nineteen names (labels sheet, row 12)."
+
+[[picture.wrapping.exceptions]]
+edition = "zh"
+lines = ["目标", "成功标准", "非目标", "约束"]
+reason = "09.2's right column: the last four items of the problem itself in the source, listed in the picture and not read out; its shortest line spans 50 % of the widest, and set one item to a name the stage would show nineteen names (labels sheet, row 13)."
+
 [[picture.wrapping.exceptions]]
 edition = "en"
-lines = [
-  "Production,",
-  "funds,",
-  "sensitive data,",
-  "security or compliance,",
-  "deletion or overwrite,",
-  "external commitments",
-  "or irreversible consequences",
-]
-reason = "04.7's high-risk work is read as a list, one condition to a line as each is said, so its lines end where its conditions end and the block is not even; set as seven names the ladder would show eighteen, over the twelve a frame may hold."
+lines = ["Subject", "Who is affected", "Present state", "Comparison baseline"]
+reason = "09.2's left column: the first four items of the problem itself in the source, listed in the picture and not read out; its shortest line spans 36 % of the widest, and set one item to a name the stage would show nineteen names (labels sheet, row 14)."
+
+[[picture.wrapping.exceptions]]
+edition = "en"
+lines = ["Target", "Success criteria", "Non-goals", "Constraints"]
+reason = "09.2's right column: the last four items of the problem itself in the source, listed in the picture and not read out; its shortest line spans 41 % of the widest, and set one item to a name the stage would show nineteen names (labels sheet, row 15)."
+
+# Two English names broken at their phrases against the wrapping rule's shares, the owner's choice of 2026-12-01.
+[[picture.wrapping.exceptions]]
+edition = "en"
+lines = ["align its subject", "and success condition at the start"]
+reason = "07.11's first checkpoint note: its first line spans 46 % of the second, since every setting that keeps the shares divides \"success condition\", and of its three settings at its phrases this one leaves the stage the most balanced; the owner chose the phrase break over the share on 2026-12-01."
+
+[[picture.wrapping.exceptions]]
+edition = "en"
+lines = ["Five kinds", "of responsibility"]
+reason = "13.8's third list name: its first line spans 63 % of the second, since on one line it stands 64 px from the name before it and reads as one run with it, and broken it stands 121 px off; the owner chose the phrase break over the share on 2026-12-01."
+
+# A name written whole again by the echo-cuts sheet (sheet-echo-cuts.zh.md, row 16), its exception approved with it
+# by the owner on 2026-11-29 (D-90).
+[[picture.wrapping.exceptions]]
+edition = "en"
+lines = ["What each of eight observations", "does not establish"]
+reason = "22.4's second page name: its second line spans 57 % of the first, since one line needs 562 px against the 450 px between the two columns' centres and three lines split \"does not\"; the owner approved this two-line form with its exception on 2026-11-29 (echo-cuts sheet, row 16, D-90)."
 
 # The fastest a glide or a flow may move, in px/s at 1080p: the line the reviews hold this film's calm picture to
 # (Z40-7, EN40-12). The picture gate refuses a stretch whose peak exceeds it.
@@ -102,22 +128,37 @@ muted = "#9BA8B1"
 line = "#34424E"
 accent = "#7DB7D8"
 
+# What every edition's pronunciation shares, which binds no recording: the schema version the
+# readings check holds the film to, the boundary of what the targets control and the criteria a
+# listening accepts a reading by. Each edition's normalization, targets, status and the sources
+# it cites stand in content/<code>/pronunciation.json; no source is cited by both editions.
+[pronunciation]
+schema_version = 2
+control_boundary = "Dictionary and occurrence targets are acceptance criteria. Native Qwen Base does not consume IPA or SSML. No normalization is proposed without an actually heard error."
+acceptance = [
+  "Listen to every listed occurrence in its complete clause and a short waveform window, including the connected lead-in and natural phrase tail.",
+  "Bind actual script and spoken-text hashes, selected reference, generated WAV hash, exact time window, target, observation, listener/modality and decision.",
+  "ASR spelling, alignment, F0, dictionary targets and model praise alone cannot certify pronunciation or natural flow.",
+  "Qualify raw complete paragraphs, assembled within-chapter joins and chapter boundaries separately. No isolated-word splice or forced overall speed.",
+  "Full-film bilingual listening remains required after a pilot; targets are not a claim that all words were heard.",
+]
+
 [review]
 # The reviewer prompt: a str.format template that each round fills for each edition.
 prompt = "content/review/prompt.md"
-# The listening plan's analyst readings: context readings of Chinese words, and the English
-# heteronyms with the part of speech of each occurrence, keyed by segment and offset in the script.
-readings = "content/review/readings.json"
 # The verifier's floor: the overall score and every dimension at least this.
 overall_minimum = 95
 dimension_minimum = 95
 # The voice's clarity floor per edition, which the review measurement checks on every segment.
-clarity_minimum_db = { zh = 18.0, en = 17.0 }
+clarity_minimum_db = { zh = 18.0, en = 18.0 }
+# A single thought is not judged against the floor: its value follows the sounds of its words more
+# than the voice (owner's decision of 27 November 2026, D-79); the floor holds for the soundtrack
+# and each segment, and each thought's clarity is recorded.
 
 # The scored dimensions in record order, with what each one asks reviewers to judge.
 [review.dimensions]
 subject_and_faithfulness = """\
-  DDWG remains the subject; all seven documents substantively covered with conditions and \
+  DDWG remains the subject; all eight documents substantively covered with conditions and \
   boundaries; examples illuminate rules; Human/Agent responsibility and role combinations \
   accurate."""
 concept_fidelity = """\
@@ -128,9 +169,11 @@ narrative_and_clarity = """\
   the real problem before the response; terms defined before use; connected argument; clear \
   chapter boundaries; ending returns to the opening; the edition stands alone."""
 language_quality = """\
-  faithful, clear and elegant (信、达、雅): plain spoken language a person would say, with no \
-  staged contrasts, one-line closers, forced triads, run-ups, translationese or stock phrases; \
-  the Chinese reads as spoken Chinese, not a translation of the English."""
+  Fidelity (信): meaning, facts, conditions and limits, who does the work and who is responsible, and what is \
+  uncertain all stay intact. Clarity (达): the reader understands the text and can judge and act on it. Elegance \
+  (雅): on top of fidelity and clarity, the writing is fitting and beautiful. The film's language is plain spoken \
+  language a person would say, with no staged contrasts, one-line closers, forced triads, run-ups, translationese \
+  or stock phrases; the Chinese reads as spoken Chinese, not a translation of the English."""
 voice_quality = """\
   a clear, warm and present voice, neither hoarse, breathy, strained, muffled nor metallic: \
   cepstral peak prominence over the loud speech frames at least 18 dB in Chinese and 17 dB \
@@ -161,26 +204,28 @@ sound_picture_continuity = """\
 credits_and_deliverable_craft = """\
   the film opens on its title card and closes on its signature; covers match the title card; \
   Yang HENG metadata; subtitles and transcript match the speech; chapters; player; a runtime \
-  that is a whole multiple of five minutes; opening, ending, covers and entry form one \
+  that is the whole second its narration gives; opening, ending, covers and entry form one \
   edition."""
 
 # The review's three levels, the owner's 信、达、雅, by which a first-time viewer judges the whole film: each asks one
 # thing of the film and holds some of the dimensions, every dimension in one level. A review passes only when each
 # level does, with every dimension it holds at the floor and no material finding in it.
 [review.levels."信"]
-asks = """\\
-  faithful: every statement says what its cited source says, with its conditions, modality and scope; each concept \\
-  keeps its contract rendering and one name, and the Chinese carries a Latin term's number in the noun's own clause; \\
-  names and readings are said as declared; both editions say the same things in the same order, and the picture names \\
-  what the voice says, in its words."""
+asks = """\
+  Fidelity (信): meaning, facts, conditions and limits, who does the work and who is responsible, and what is \
+  uncertain all stay intact. Every statement says what its cited source says, with its conditions, modality and \
+  scope; each concept keeps its contract rendering and one name, and the Chinese carries a Latin term's number in \
+  the noun's own clause; names and readings are said as declared; both editions say the same things in the same \
+  order, and the picture names what the voice says, in its words."""
 dimensions = ["subject_and_faithfulness", "concept_fidelity", "pronunciation"]
 
 [review.levels."达"]
-asks = """\\
-  conveyed: a newcomer understands each sentence the first time it is heard, with a clear subject, familiar \\
-  collocations and every term explained where it first appears; the argument moves step by step and the ending \\
-  returns to the opening; the voice speaks in thought groups, with no pause inside a phrase and no swallowed ending; \\
-  the picture shows what is said as it is said; the player, transcript and files work as a viewer expects."""
+asks = """\
+  Clarity (达): the reader understands the text and can judge and act on it. A newcomer understands each sentence \
+  the first time it is heard, with a clear subject, familiar collocations and every term explained where it first \
+  appears; the argument moves step by step and the ending returns to the opening; the voice speaks in thought \
+  groups, with no pause inside a phrase and no swallowed ending; the picture shows what is said as it is said; the \
+  player, transcript and files work as a viewer expects."""
 dimensions = [
   "narrative_and_clarity",
   "narration_performance",
@@ -189,10 +234,11 @@ dimensions = [
 ]
 
 [review.levels."雅"]
-asks = """\\
-  graceful: plain spoken words a fluent speaker would say, Chinese that is not a translation of the English, and no \\
-  machine tells; a clear, warm voice; every movement eases in and out, and nothing halts, sets off, pops, jumps or \\
-  races outside a stage cut; text aligned, even and tidy, frames balanced, one palette."""
+asks = """\
+  Elegance (雅): on top of fidelity and clarity, the writing is fitting and beautiful. The film's language is \
+  plain spoken words a fluent speaker would say, Chinese that is not a translation of the English, and no machine \
+  tells; a clear, warm voice; every movement eases in and out, and nothing halts, sets off, pops, jumps or races \
+  outside a stage cut; text aligned, even and tidy, frames balanced, one palette."""
 dimensions = [
   "language_quality",
   "voice_quality",
@@ -200,3 +246,163 @@ dimensions = [
   "composition_and_typography",
   "visual_aesthetics_and_color",
 ]
+
+# The owner's hearings of takes whose words the recognizer misheard (owner-words D-44, D-56, D-62),
+# each bound to its take's audio SHA-256: it settles the lines it names for that take alone.
+[[narration.heard]]
+edition = "en"
+thought = "09.1"
+take = "76ac6a996a36ee3dab82586024274d1200bcaa04fd084225884f39b35742d441"
+lines = ["units"]
+listener = "Yang HENG"
+date = "2026-11-24 12:37 CST"
+note = "Owner-words D-44, his words verbatim: 「识别器不准。我听起来没问题」. Heard as the approved 'The decision an analysis supports' where the recognizer heard 'and'; the clip trial-fused/ear-check/en-09.1.m4a, made from this take."
+
+[[narration.heard]]
+edition = "en"
+thought = "14.1"
+take = "ac1ed1f5862ef4fad46befca294742120aed76b9e594156ffdde6ef100d3377b"
+lines = ["clarity"]
+listener = "Yang HENG"
+date = "2026-11-24 13:47 CST"
+note = "Owner-words D-47, his words verbatim: 「都清楚」 (with D-46, 13:03: 「1 交给你的耳朵」). One of the seven takes under the clarity line sent at 13:06; the clip trial-fused/ear-check/en-14.1.m4a, made from this take. Recorded by the films session on 26 November 2026 about 04:25 under D-47 and D-50 (「1 单句交给耳朵」, 2026-11-24 15:39)."
+
+[[narration.heard]]
+edition = "en"
+thought = "27.9"
+take = "1fe051b84cec47ef82b62b17083f365d7de256fee43f8adc6e09bac42970083c"
+lines = ["units"]
+listener = "Yang HENG"
+date = "2026-11-25 07:30 CST"
+note = "Owner-words D-62, his words verbatim: 「四段都对」. Seed 4704; heard as the approved 'requires B. For A, the question', the opening A as the letter, where the recognizer heard 'requires B for A. The question'; the clip trial-fused/ear-check/en-27.9.m4a, made from this take."
+
+[[narration.heard]]
+edition = "en"
+thought = "27.11"
+take = "45f14fbd2a2dd0dca2e860345db157fb3b502a2ae0809e699153e259a2d20338"
+lines = ["units"]
+listener = "Yang HENG"
+date = "2026-11-25 07:30 CST"
+note = "Owner-words D-62, his words verbatim: 「四段都对」. Seed 4704; heard with the opening A as the letter; the clip trial-fused/ear-check/en-27.11.m4a, made from this take."
+
+[[narration.heard]]
+edition = "en"
+thought = "28.3"
+take = "ec5fb4d3f1cfbe75b7536a996b5c9ba508bc8225429d62d65e63eef9998f97ae"
+lines = ["units"]
+listener = "Yang HENG"
+date = "2026-12-02 01:40 CST"
+note = "Owner-words D-100, his words verbatim: 「三处都对」 (said between 01:38:14 and 01:40:34). Seed 4705, narrated anew on 0.41.0; replaces the record of D-56 for the 0.35.0 take b6176e8c…, which this take replaced; heard as the approved 'half tiers' where the recognizer heard 'half tears'; the clip ~/Movies/ddwg-fused-film-en-28-hearing-2026-12-01/en-28.3.m4a, made from this take."
+
+[[narration.heard]]
+edition = "en"
+thought = "28.5"
+take = "2e8748c6e7dfe6b692b134cf22fc3b4ab810be9f7ee19844eaaf60def408858e"
+lines = ["units"]
+listener = "Yang HENG"
+date = "2026-12-02 01:40 CST"
+note = "Owner-words D-100, his words verbatim: 「三处都对」 (said between 01:38:14 and 01:40:34). Seed 202680, narrated anew on 0.41.0; heard as the approved 'see a tier' and 'a file an Agent reads' where the recognizer heard 'see a tear' and 'a file, and agent reads'; the clip ~/Movies/ddwg-fused-film-en-28-hearing-2026-12-01/en-28.4.m4a, made from this take. On 2026-12-06 the copy preview-044-ch6-11's December text inserted a new sentence before this one, so it moved from 28.4 to 28.5; the take is the same audio, reused, and the hearing stays with it."
+
+[[narration.heard]]
+edition = "zh"
+thought = "03.5"
+take = "04184383fd2a9a2741bf5de8a793518c0272bf9c2bd4a3419c55ea4e531ac84d"
+lines = ["clarity"]
+listener = "Yang HENG"
+date = "2026-11-24 13:47 CST"
+note = "Owner-words D-47, his words verbatim: 「都清楚」 (with D-46, 13:03: 「1 交给你的耳朵」). One of the seven takes under the clarity line sent at 13:06; the clip trial-fused/ear-check/zh-03.5.m4a, made from this take. Recorded by the films session on 26 November 2026 about 04:25 under D-47 and D-50 (「1 单句交给耳朵」, 2026-11-24 15:39)."
+
+[[narration.heard]]
+edition = "zh"
+thought = "07.7"
+take = "22894e6233acf5d734622bd8e45a53fac9485b60617fd584602e1cbdd63c9620"
+lines = ["clarity"]
+listener = "Yang HENG"
+date = "2026-11-24 13:47 CST"
+note = "Owner-words D-47, his words verbatim: 「都清楚」 (with D-46, 13:03: 「1 交给你的耳朵」). One of the seven takes under the clarity line sent at 13:06; the clip trial-fused/ear-check/zh-07.7.m4a, made from this take. Recorded by the films session on 26 November 2026 about 04:25 under D-47 and D-50 (「1 单句交给耳朵」, 2026-11-24 15:39)."
+
+[[narration.heard]]
+edition = "zh"
+thought = "12.4"
+take = "818cac5eaf7daa41f69e6c6434f6d231a89e2f26e5de023ef94c2f84de4a74e7"
+lines = ["clarity"]
+listener = "Yang HENG"
+date = "2026-11-24 13:47 CST"
+note = "Owner-words D-47, his words verbatim: 「都清楚」 (with D-46, 13:03: 「1 交给你的耳朵」). One of the seven takes under the clarity line sent at 13:06; the clip trial-fused/ear-check/zh-12.4.m4a, made from this take. Recorded by the films session on 26 November 2026 about 04:25 under D-47 and D-50 (「1 单句交给耳朵」, 2026-11-24 15:39)."
+
+[[narration.heard]]
+edition = "zh"
+thought = "14.4"
+take = "289c61da049e5bf5b957a2692635d9969cc9dc5cbf410d2b47c03916378d4101"
+lines = ["units"]
+listener = "Yang HENG"
+date = "2026-11-24 12:37 CST"
+note = "Owner-words D-44, his words verbatim: 「识别器不准。我听起来没问题」. Heard as the approved 记入 where the recognizer heard 记录; the clip trial-fused/ear-check/zh-14.4.m4a, made from this take."
+
+[[narration.heard]]
+edition = "zh"
+thought = "21.3"
+take = "9f9623272e9ffe238e4d26cffafb2bde8905bce0613afa93a804fa590c82ab9e"
+lines = ["units"]
+listener = "Yang HENG"
+date = "2026-11-24 12:37 CST"
+note = "Owner-words D-44, his words verbatim: 「识别器不准。我听起来没问题」. Heard as the approved 记入 where the recognizer heard 记录; the clip trial-fused/ear-check/zh-21.3.m4a, made from this take."
+
+[[narration.heard]]
+edition = "zh"
+thought = "27.6"
+take = "8780335e8334220799af4913979b030d40d0ad4ceb321be020753221f58d9c29"
+lines = ["units"]
+listener = "Yang HENG"
+date = "2026-12-01 22:14 CST"
+note = "Owner-words D-99, his words verbatim: 「三处都对」 (said between 22:12:25 and 22:14:25). Seed 91813, narrated anew on 0.41.0; heard as the approved 任一 and 本职级 where the recognizer heard 任意 and 本质及; the clip ~/Movies/ddwg-fused-film-zh-27-hearing-2026-12-01/zh-27.6.m4a, made from this take."
+
+[[narration.heard]]
+edition = "zh"
+thought = "27.7"
+take = "45b5d2b3ffd9e6be0424afc9075bc02077b3e0079d1c221fae128f8b41baef40"
+lines = ["units"]
+listener = "Yang HENG"
+date = "2026-12-01 22:14 CST"
+note = "Owner-words D-99, his words verbatim: 「三处都对」 (said between 22:12:25 and 22:14:25). Seed 4704, narrated anew on 0.41.0; heard as the approved D 之上 where the recognizer heard 地质上; the clip ~/Movies/ddwg-fused-film-zh-27-hearing-2026-12-01/zh-27.7.m4a, made from this take."
+
+# The film-bound sources, each tracked file whose exact bytes the build of the published films
+# reads, which `filmkit release` records with its SHA-256: the list content/release.json held at
+# 0.29.0, at the places 0.31.0 derives, each pronunciation for the contract it split and no
+# narration copy.
+[release]
+sources = [
+  "assets/audio/en/narration-reference.wav",
+  "assets/audio/zh/narration-reference.wav",
+  "assets/cover/ddwg-cover-en.png",
+  "assets/cover/ddwg-cover-zh.png",
+  "assets/fonts/IBMPlexSans-Bold.ttf",
+  "assets/fonts/IBMPlexSans-Regular.ttf",
+  "assets/fonts/NotoSansCJKsc-Bold.otf",
+  "assets/fonts/NotoSansCJKsc-Regular.otf",
+  "content/en/film-script.json",
+  "content/en/pronunciation.json",
+  "content/en/voice-reference.json",
+  "content/index.html",
+  "content/source-manifest.json",
+  "content/zh/film-script.json",
+  "content/zh/pronunciation.json",
+  "content/zh/voice-reference.json",
+  "picture/film.css",
+  "picture/film.js",
+  "picture/index.html",
+]
+
+# The caption cues above an edition's reading rate that the film keeps, each with why
+# (`filmkit.soundtrack.gates`).
+[captions]
+
+[[captions.rate_exceptions]]
+edition = "en"
+text = "a member who keeps what they know"
+reason = "The words run at about 30 characters per second, and no cue boundary inside them brings a cue to 25 or less; they are kept as written."
+
+[[captions.rate_exceptions]]
+edition = "en"
+text = "they are the conditions under which colleagues"
+reason = "The words run at about 30 characters per second, and no cue boundary inside them brings a cue to 25 or less; they are kept as written."

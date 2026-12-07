@@ -7,12 +7,14 @@ mutation authority.
 
 ## Film Contract
 
-This repository rebuilds the two introduction films of the Data Department
-Work Guidelines, one in Chinese and one in English, from its tracked sources.
-Source truth, illustrative examples, technical evidence, model opinion and
-human listening remain distinct. Each edition is exactly 1500 seconds of native
-60 fps 2D picture with the selected narrator, 48 kHz stereo narration, small
-single-line captions and no music.
+This repository rebuilds the Data Department Work Guidelines film, one
+intelligible case carried through eleven chapters, in Chinese and English
+editions, from its tracked sources. Source truth, illustrative examples,
+technical evidence, model opinion and human listening remain distinct. Each
+edition lasts as long as its narration: the whole seconds its speech and
+designed pauses give, rounded up, and at most 1800. It carries native 60 fps 2D
+picture with the selected narrator, 48 kHz stereo narration, small single-line
+captions and no music.
 
 The scripts, casts and picture composition are the reviewed films. Change them
 only through an accepted Change that reopens review. A rebuild inherits the
@@ -34,8 +36,9 @@ standard.
 
 A build needs Apple silicon and three host tools that Homebrew owns: FFmpeg with
 VideoToolbox, ExifTool and rsync 3 (`brew install ffmpeg exiftool rsync`).
-`mise run film:supply` is the only step that reaches the network. The proof
-sets hold the portable gates that hosted CI also runs. After
-`mise run film:build`, with the release assets in `build/artifacts/release/`,
-`ethos prove --host --gate film-media --gate film-reproduction --execute`
-accepts the films as a host observation, which issues no proof attestation.
+`filmkit supply` is the only step that reaches the network. The proof sets hold
+the portable gates that hosted CI also runs. After `filmkit narrate --edition
+all` and `filmkit build all`, with the release assets in
+`build/artifacts/release/`, `ethos prove --host --gate film-media --gate
+film-reproduction --execute` accepts the films as a host observation, which
+issues no proof attestation.

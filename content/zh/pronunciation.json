@@ -1,0 +1,1101 @@
+{
+  "status": "planned-not-listened",
+  "sources": [
+    {
+      "id": "macos-dictionary",
+      "provider": "Installed public macOS DictionaryServices exact whole-word lookup",
+      "families": [
+        "The Standard Dictionary of Contemporary Chinese",
+        "Simplified Chinese-English"
+      ],
+      "qualification": "First returned single-character sense is not a universal reading."
+    },
+    {
+      "id": "contextual-composition",
+      "qualification": "Explicitly inferred compound recognition; not a dictionary headword."
+    }
+  ],
+  "normalization": [],
+  "targets": [
+    {
+      "term": "不了",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "bù liǎo"
+    },
+    {
+      "term": "不得",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "bù dé"
+    },
+    {
+      "term": "不要",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "bú yào"
+    },
+    {
+      "term": "中",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "zhōng"
+    },
+    {
+      "term": "为了",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "wèi le"
+    },
+    {
+      "term": "为准",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "wéi zhǔn",
+      "dictionary_disagreement": "为 in 以指南原文为准 is wéi, to take as; the dictionary reads wèi here."
+    },
+    {
+      "term": "了",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "le"
+    },
+    {
+      "term": "交给",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "jiāo gěi"
+    },
+    {
+      "term": "什么",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "shén me"
+    },
+    {
+      "term": "会",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "huì"
+    },
+    {
+      "term": "作为",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "zuò wéi"
+    },
+    {
+      "term": "供应",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "gōngyìng",
+      "source": "macos-dictionary",
+      "status": "planned-not-listened"
+    },
+    {
+      "term": "信号",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "xìn hào"
+    },
+    {
+      "term": "假",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "jiǎ"
+    },
+    {
+      "term": "偏好",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "piān hào",
+      "dictionary_disagreement": "偏好 is a preference, piānhào; the dictionary reads 好 as hǎo here.",
+      "token_disagreement": "偏好, preference, reads piānhào by the standard dictionary; the voice's token reads 好 as hǎo."
+    },
+    {
+      "term": "偏差",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "piān chā"
+    },
+    {
+      "term": "六种",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "liù zhǒng"
+    },
+    {
+      "term": "冲突",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "chōng tū"
+    },
+    {
+      "term": "出发",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "chū fā"
+    },
+    {
+      "term": "分",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "fēn"
+    },
+    {
+      "term": "分开",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "fēn kāi"
+    },
+    {
+      "term": "分析",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "fēn xī"
+    },
+    {
+      "term": "分清",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "fēn qīng"
+    },
+    {
+      "term": "分量",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "fèn liang",
+      "dictionary_disagreement": "分量 is fènliang in the 现代汉语词典, 量 in the neutral tone; the dictionary reads liàng."
+    },
+    {
+      "term": "创造",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "chuàng zào"
+    },
+    {
+      "term": "发布",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "fā bù"
+    },
+    {
+      "term": "发现",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "fā xiàn"
+    },
+    {
+      "term": "取得",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "qǔ dé"
+    },
+    {
+      "term": "变得",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "biàn de",
+      "dictionary_disagreement": "得 is the complement particle de after a verb; the dictionary reads 得 alone as dé."
+    },
+    {
+      "term": "变更",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "biàn gēng"
+    },
+    {
+      "term": "只决定",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "zhǐ jué dìng"
+    },
+    {
+      "term": "只增加",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "zhǐ zēng jiā"
+    },
+    {
+      "term": "只打开",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "zhǐ dǎ kāi"
+    },
+    {
+      "term": "只是",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "zhǐ shì"
+    },
+    {
+      "term": "只要",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "zhǐ yào"
+    },
+    {
+      "term": "可得",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "kě dé"
+    },
+    {
+      "term": "和",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "hé"
+    },
+    {
+      "term": "四种",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "sì zhǒng"
+    },
+    {
+      "term": "回答",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "huí dá"
+    },
+    {
+      "term": "地方",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "dì fāng"
+    },
+    {
+      "term": "好",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "hǎo"
+    },
+    {
+      "term": "好看",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "hǎo kàn"
+    },
+    {
+      "term": "实质的",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "shí zhì de",
+      "dictionary_disagreement": "的 is the structural particle de after 实质; the dictionary's segmenter takes 质的 and reads dì."
+    },
+    {
+      "term": "将要",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "jiāng yào"
+    },
+    {
+      "term": "应当",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "yīng dāng"
+    },
+    {
+      "term": "强制",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "qiáng zhì"
+    },
+    {
+      "term": "当作",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "dàng zuò"
+    },
+    {
+      "term": "当前",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "dāng qián",
+      "dictionary_disagreement": "当前 is dāngqián, current; the dictionary's segmenter takes 的当 in 相符的当前 and reads dàng."
+    },
+    {
+      "term": "当时",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "dāng shí",
+      "source": "macos-dictionary",
+      "status": "planned-not-listened"
+    },
+    {
+      "term": "待核验",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "dài hé yàn"
+    },
+    {
+      "term": "必要",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "bì yào"
+    },
+    {
+      "term": "执行",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "zhí xíng"
+    },
+    {
+      "term": "把",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "bǎ"
+    },
+    {
+      "term": "把握",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "bǎ wò"
+    },
+    {
+      "term": "披露",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "pī lù"
+    },
+    {
+      "term": "指明了",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "zhǐ míng le",
+      "dictionary_disagreement": "了 is the aspect particle after 指明; the dictionary's segmenter takes 明了 in 指明了 and reads liǎo."
+    },
+    {
+      "term": "摘要",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "zhāi yào"
+    },
+    {
+      "term": "数值",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "shù zhí"
+    },
+    {
+      "term": "数据",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "shù jù"
+    },
+    {
+      "term": "时间",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "shí jiān"
+    },
+    {
+      "term": "更",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "gèng"
+    },
+    {
+      "term": "更正",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "gēng zhèng"
+    },
+    {
+      "term": "有的",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "yǒu de"
+    },
+    {
+      "term": "本片",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "běn piàn"
+    },
+    {
+      "term": "条目的",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "tiáo mù de",
+      "token_disagreement": "Here 的 is the particle after 条目, read de; the voice's token 目的 takes 条目's last character."
+    },
+    {
+      "term": "模型",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "mó xíng"
+    },
+    {
+      "term": "模拟",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "mó nǐ"
+    },
+    {
+      "term": "正式",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "zhèng shì"
+    },
+    {
+      "term": "正是",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "zhèng shì"
+    },
+    {
+      "term": "正确",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "zhèng què"
+    },
+    {
+      "term": "没有",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "méi yǒu"
+    },
+    {
+      "term": "消散",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "xiāo sàn"
+    },
+    {
+      "term": "混为一谈",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "hùn wéi yì tán"
+    },
+    {
+      "term": "的",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "de"
+    },
+    {
+      "term": "目的",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "mù dì"
+    },
+    {
+      "term": "相互",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "xiāng hù"
+    },
+    {
+      "term": "相关",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "xiāng guān"
+    },
+    {
+      "term": "相符的",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "xiāng fú de",
+      "dictionary_disagreement": "的 is the structural particle de after 相符; the dictionary's segmenter takes 的当 in 相符的当前 and reads dí."
+    },
+    {
+      "term": "看",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "kàn"
+    },
+    {
+      "term": "看得",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "kàn de",
+      "dictionary_disagreement": "得 is the complement particle de in 看得见; the dictionary reads 得 alone as dé."
+    },
+    {
+      "term": "系统",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "xì tǒng"
+    },
+    {
+      "term": "纠正",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "jiū zhèng"
+    },
+    {
+      "term": "经得起",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "jīng de qǐ",
+      "dictionary_disagreement": "经得起 is jīngdeqǐ, 得 the complement particle de; the dictionary reads 得 alone as dé."
+    },
+    {
+      "term": "结束",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "jié shù"
+    },
+    {
+      "term": "结果",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "jié guǒ"
+    },
+    {
+      "term": "结论",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "jié lùn"
+    },
+    {
+      "term": "给",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "gěi"
+    },
+    {
+      "term": "背后",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "bèi hòu"
+    },
+    {
+      "term": "获得",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "huò dé"
+    },
+    {
+      "term": "行动",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "xíng dòng",
+      "dictionary_disagreement": "行动 is xíngdòng, action; the dictionary's segmenter takes 在行 in 在行动之前 and reads háng."
+    },
+    {
+      "term": "要",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "yào"
+    },
+    {
+      "term": "要求",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "yāo qiú"
+    },
+    {
+      "term": "角色",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "juésè",
+      "source": "macos-dictionary",
+      "status": "planned-not-listened"
+    },
+    {
+      "term": "解释",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "jiě shì"
+    },
+    {
+      "term": "计划",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "jì huà"
+    },
+    {
+      "term": "说",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "shuō"
+    },
+    {
+      "term": "说明",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "shuō míng"
+    },
+    {
+      "term": "说法",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "shuō fǎ"
+    },
+    {
+      "term": "谁",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "shéi"
+    },
+    {
+      "term": "质量",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "zhì liàng"
+    },
+    {
+      "term": "转述",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "zhuǎn shù"
+    },
+    {
+      "term": "运行",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "yùn xíng"
+    },
+    {
+      "term": "还",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "hái"
+    },
+    {
+      "term": "这",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "zhè"
+    },
+    {
+      "term": "选择性地",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "xuǎn zé xìng de",
+      "dictionary_disagreement": "地 is the adverbial particle de after 选择性; the dictionary reads 地 alone as dì."
+    },
+    {
+      "term": "那",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "nà"
+    },
+    {
+      "term": "都",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "dōu"
+    },
+    {
+      "term": "重复",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "chóngfù",
+      "source": "macos-dictionary",
+      "status": "planned-not-listened"
+    },
+    {
+      "term": "重大",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "zhòng dà"
+    },
+    {
+      "term": "重新",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "chóng xīn",
+      "dictionary_disagreement": "重新 is chóngxīn, again; the dictionary's segmenter takes 并重 in 并重新发布 and reads zhòng."
+    },
+    {
+      "term": "重述",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "chóng shù"
+    },
+    {
+      "term": "长期",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "cháng qī"
+    },
+    {
+      "term": "降级",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "jiàng jí"
+    },
+    {
+      "term": "需要",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "xū yào"
+    },
+    {
+      "term": "成为",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "chéng wéi"
+    },
+    {
+      "term": "三种",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "sān zhǒng"
+    },
+    {
+      "term": "体系",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "tǐ xì"
+    },
+    {
+      "term": "默默地",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "mò mò de",
+      "dictionary_disagreement": "地 is the adverbial particle de after 默默; the dictionary reads 地 alone as dì."
+    },
+    {
+      "term": "七种",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "qī zhǒng"
+    },
+    {
+      "term": "承担",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "chéng dān"
+    },
+    {
+      "term": "提升为",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "tí shēng wéi",
+      "dictionary_disagreement": "为 in 提升为 is wéi, to make into; the dictionary reads wèi here."
+    },
+    {
+      "term": "取舍",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "qǔshě",
+      "source": "macos-dictionary",
+      "status": "planned-not-listened"
+    },
+    {
+      "term": "之间",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "zhī jiān"
+    },
+    {
+      "term": "互相",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "hù xiāng"
+    },
+    {
+      "term": "不会",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "bú huì"
+    },
+    {
+      "term": "不只",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "bù zhǐ"
+    },
+    {
+      "term": "为什么",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "wèi shén me"
+    },
+    {
+      "term": "之处",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "zhī chù"
+    },
+    {
+      "term": "九种",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "jiǔ zhǒng"
+    },
+    {
+      "term": "了解",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "liǎo jiě"
+    },
+    {
+      "term": "五种",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "wǔ zhǒng"
+    },
+    {
+      "term": "会议",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "huì yì"
+    },
+    {
+      "term": "信为",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "xìn wéi",
+      "dictionary_disagreement": "为 in 以信为根 is wéi, to take as; the dictionary reads wèi here."
+    },
+    {
+      "term": "修正",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "xiū zhèng"
+    },
+    {
+      "term": "八种",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "bā zhǒng"
+    },
+    {
+      "term": "再长",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "zài cháng",
+      "dictionary_disagreement": "再长 means however long, cháng; the dictionary reads 长 as zhǎng here."
+    },
+    {
+      "term": "写明了",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "xiě míng le",
+      "dictionary_disagreement": "了 is the aspect particle after 写明; the dictionary's segmenter takes 明了 in 写明了 and reads liǎo."
+    },
+    {
+      "term": "几",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "jǐ"
+    },
+    {
+      "term": "出了",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "chū le",
+      "dictionary_disagreement": "了 is the aspect particle in 出了事; the dictionary's segmenter takes 了事 and reads liǎo."
+    },
+    {
+      "term": "分为",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "fēn wéi"
+    },
+    {
+      "term": "划定",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "huà dìng"
+    },
+    {
+      "term": "到了",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "dào le"
+    },
+    {
+      "term": "协调",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "xié tiáo"
+    },
+    {
+      "term": "发出",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "fā chū"
+    },
+    {
+      "term": "只做",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "zhǐ zuò"
+    },
+    {
+      "term": "只单向",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "zhǐ dān xiàng"
+    },
+    {
+      "term": "只有",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "zhǐ yǒu"
+    },
+    {
+      "term": "只看",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "zhǐ kàn"
+    },
+    {
+      "term": "只能",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "zhǐ néng"
+    },
+    {
+      "term": "只读",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "zhǐ dú"
+    },
+    {
+      "term": "因为",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "yīn wèi"
+    },
+    {
+      "term": "处在",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "chǔ zài",
+      "dictionary_disagreement": "处在 is chǔzài, to be in a state; the dictionary's segmenter takes 它处 in 它处在 and reads chù."
+    },
+    {
+      "term": "处理",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "chǔ lǐ"
+    },
+    {
+      "term": "复发",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "fù fā"
+    },
+    {
+      "term": "定为",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "dìng wéi",
+      "dictionary_disagreement": "定为 is to designate as, dìng wéi; the dictionary reads 为 as wèi here."
+    },
+    {
+      "term": "少",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "shǎo"
+    },
+    {
+      "term": "巨细地",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "jù xì de",
+      "dictionary_disagreement": "地 is the adverbial particle de after 事无巨细; the dictionary reads 地 alone as dì."
+    },
+    {
+      "term": "差异",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "chā yì"
+    },
+    {
+      "term": "并为",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "bìng wèi"
+    },
+    {
+      "term": "并行",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "bìngxíng",
+      "source": "macos-dictionary",
+      "status": "planned-not-listened"
+    },
+    {
+      "term": "应对",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "yìngduì",
+      "source": "macos-dictionary",
+      "status": "planned-not-listened"
+    },
+    {
+      "term": "当成",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "dàng chéng"
+    },
+    {
+      "term": "影片",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "yǐng piàn"
+    },
+    {
+      "term": "待定",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "dài dìng"
+    },
+    {
+      "term": "得不偿失",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "dé bù cháng shī"
+    },
+    {
+      "term": "得体",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "dé tǐ"
+    },
+    {
+      "term": "得出",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "dé chū"
+    },
+    {
+      "term": "推翻了",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "tuī fān le"
+    },
+    {
+      "term": "数量",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "shù liàng"
+    },
+    {
+      "term": "暴露",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "bào lù"
+    },
+    {
+      "term": "更新",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "gēng xīn"
+    },
+    {
+      "term": "检查了",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "jiǎn chá le",
+      "dictionary_disagreement": "了 is the aspect particle after 检查; the dictionary's segmenter takes 了结 in 检查了结果 and reads liǎo."
+    },
+    {
+      "term": "模板",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "mú bǎn"
+    },
+    {
+      "term": "沉没",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "chén mò"
+    },
+    {
+      "term": "没",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "méi"
+    },
+    {
+      "term": "相比",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "xiāng bǐ"
+    },
+    {
+      "term": "相称",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "xiāng chèn"
+    },
+    {
+      "term": "相邻",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "xiāng lín"
+    },
+    {
+      "term": "看成",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "kàn chéng"
+    },
+    {
+      "term": "着",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "zhe"
+    },
+    {
+      "term": "立场",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "lì chǎng"
+    },
+    {
+      "term": "结构",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "jié gòu"
+    },
+    {
+      "term": "背景",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "bèi jǐng"
+    },
+    {
+      "term": "至少",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "zhì shǎo"
+    },
+    {
+      "term": "解",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "jiě"
+    },
+    {
+      "term": "解决",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "jiě jué"
+    },
+    {
+      "term": "试行",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "shì xíng"
+    },
+    {
+      "term": "读得",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "dú de",
+      "dictionary_disagreement": "得 is the complement particle de in 读得懂; the dictionary reads 得 alone as dé."
+    },
+    {
+      "term": "调查",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "diào chá"
+    },
+    {
+      "term": "调用",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "diào yòng"
+    },
+    {
+      "term": "进行",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "jìn xíng"
+    },
+    {
+      "term": "部分",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "bù fèn"
+    },
+    {
+      "term": "部门把",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "bù mén bǎ",
+      "dictionary_disagreement": "把 is the preposition bǎ after its subject 部门; the dictionary's segmenter takes 门把 in 部门把 and reads bà."
+    },
+    {
+      "term": "重放",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "chóng fàng",
+      "dictionary_disagreement": "重放 is chóngfàng, to replay; the dictionary's segmenter takes 做重 in 做重放 and reads zhòng."
+    },
+    {
+      "term": "重要",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "zhòngyào",
+      "source": "macos-dictionary",
+      "status": "planned-not-listened"
+    },
+    {
+      "term": "长短",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "cháng duǎn"
+    },
+    {
+      "term": "标为",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "biāo wéi",
+      "dictionary_disagreement": "为 in 文件仍标为探索性的 is wéi, as; the dictionary reads wèi here."
+    },
+    {
+      "term": "成长",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "chéng zhǎng"
+    },
+    {
+      "term": "扩大",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "kuò dà"
+    },
+    {
+      "term": "为别人",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "wèi bié rén"
+    },
+    {
+      "term": "提供",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "tí gōng"
+    },
+    {
+      "term": "归结为",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "guī jié wéi",
+      "dictionary_disagreement": "为 in 归结为同一个问题 is wéi, as; the dictionary reads wèi here."
+    },
+    {
+      "term": "悬空",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "xuán kōng"
+    },
+    {
+      "term": "便无所依靠",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "biàn wú suǒ yī kào"
+    },
+    {
+      "term": "当面",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "dāng miàn"
+    }
+  ],
+  "sandhi": "Natural Mandarin connected-speech tone sandhi and weak grammatical syllables; never force isolated citation tones.",
+  "embedded_names": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "S"
+  ],
+  "target_scope": "Every Chinese segment's spoken text; every watched character resolves to a declared word."
+}

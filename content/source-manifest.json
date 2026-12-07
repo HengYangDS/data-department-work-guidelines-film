@@ -1,34 +1,42 @@
 {
   "repository": "https://github.com/HengYangDS/data-department-work-guidelines",
-  "commit": "b9da15d3a57ed2a056af64d6c8adc3684a7b4f42",
+  "commit": "019e53b92b0657061fe2939d20707535d72d5019",
   "members": [
     {
+      "path": "README.md",
+      "sha256": "cc92035263130eacb38b1ddeba16ba036a5a11ddbc38fb42f4da073351f0735e"
+    },
+    {
       "path": "docs/charter.md",
-      "sha256": "b9055fcc9568319e9b364a54236b8c1a0788c720cc7bba8130f76c35ff6796ba"
+      "sha256": "4b38b5e2e35e8fdc27baf8834a4352ea240c58db9db9c2a603909db42b5ab369"
     },
     {
       "path": "docs/decide.md",
-      "sha256": "0510f7bede8caa65173c24071633431552addfccd65888cac851cee72e2c2a43"
+      "sha256": "2747317b7f14284128d7823d2c3fab62b4a4bfc3d5cf0ce3a699b702b55329a9"
     },
     {
       "path": "docs/data.md",
-      "sha256": "0ee83aedf62e2642d6eb7cc09fbc295f129ab79491054569e1c604a1b58c85ac"
+      "sha256": "83be52fae8d5daaf093cc9fad757e8361bc8fbadd8bd3f20403593787c8467aa"
     },
     {
       "path": "docs/deliver.md",
-      "sha256": "5c9299a687bf3c0d25693c58e5becf5286a760ee79c1241198426788f6a7b584"
+      "sha256": "b673920539dede1f35f44b1875cb0095049345efe880b184050d0b1b3046534b"
     },
     {
       "path": "docs/human-agent.md",
-      "sha256": "509f8c938e912a6a1b3cc9d7629ac42f64193185dd1e7300d8aee3f6ab88d786"
+      "sha256": "6a824002c7ebad92ae46df85d359b020c52ac5802b9c74cbd407d8ee0a45987f"
     },
     {
       "path": "docs/communicate.md",
-      "sha256": "ba7029f4b9e1b199b2bfebf9cf7b0eedc193101ed01a9f29249d6408c039d0da"
+      "sha256": "c11256d5b96eff42e03a4d70cfd53991f02a0d29ba5add4e3145e206cda14b1f"
     },
     {
       "path": "docs/evolve.md",
-      "sha256": "4f2d3fba5fbf9c5787a12386f561fd9e3cd355686f0248675a1ac36f72dbb7e0"
+      "sha256": "b50330b3ae1801fbc84dcbc7e2478f4d1365e036ff7ad9930795773d1611fa3a"
+    },
+    {
+      "path": "docs/grow.md",
+      "sha256": "b16f9aca2c3098170a05d6bff6d2984cdde5d9b768bbc8d9c8690ba411b29e81"
     }
   ]
 }

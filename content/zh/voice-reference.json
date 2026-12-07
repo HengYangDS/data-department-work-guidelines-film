@@ -1,0 +1,541 @@
+{
+  "reference_text": "一份数据做完了，可下一位用它的人，能靠它做判断吗？他们需要知道每个数字是什么意思，对应哪个时间，依据从哪里来，能用在什么地方。",
+  "full_narration_seed": 4677,
+  "full_narration_temperature": 0.46,
+  "full_narration_max_tokens": 1900,
+  "reference_sha256": "289d4486d5f38e3aa4027511fe4ca22a3a82a9b60750bd05d7ed429a7e7669e7",
+  "derivation": {
+    "identity_root": {
+      "path": "assets/audio/narrator-identity.wav",
+      "sha256": "a355801a8b16ca11925457678516329c04c4f2b2a66e76ef60457eea4872aa25",
+      "reference_text_sha256": "bed9b794bdb7e67dbf1060aebcbfa0e159c78334e1a6bf6b4d251626b66bcb05"
+    },
+    "steps": [
+      {
+        "mode": "speaker-embedding",
+        "text": "一份数据做完了，可下一位用它的人，能靠它做判断吗？他们需要知道每个数字是什么意思，对应哪个时间，依据从哪里来，能用在什么地方。",
+        "seed": 86770,
+        "language": "Chinese",
+        "temperature": 0.46,
+        "top_k": 50,
+        "top_p": 0.9,
+        "repetition_penalty": 1.05,
+        "max_tokens": 1900,
+        "made_sha256": "1f7740154ec409455c4ee45d9fd93c23592019aac6f6ed1dbf27a0566e44eae4"
+      },
+      {
+        "mode": "icl",
+        "text": "我们以证据连接人的判断与智能体的行动。规范保存正式接受的意图，证据记录实际发生的事。看清关系，决定下一步；条件改变，就重新判断。",
+        "prompt_text": "一份数据做完了，可下一位用它的人，能靠它做判断吗？他们需要知道每个数字是什么意思，对应哪个时间，依据从哪里来，能用在什么地方。",
+        "seed": 55849,
+        "language": "Chinese",
+        "temperature": 0.46,
+        "top_k": 50,
+        "top_p": 0.9,
+        "repetition_penalty": 1.05,
+        "max_tokens": 1900,
+        "made_sha256": "8b50cf9ad3064fb51c304a27a64f805e679f3cf05099ca7657623965491cdf42",
+        "recorded": "accepted by the owner by ear on 5 November 2026, offered beside the identity recording and the clear Chinese reference of the full DDWG film and the ETHOS film's first edition (SHA-256 7ff6347ed4231943944ef27bfc708cfcf796619b3988b2b99bc21be71ae338da), speaking the same text",
+        "reason": "the identity recording is breathy and holds two codebook-0 zero frames; under mlx-audio 0.6.4, 35 of 54 first takes narrated from it ended inside their last syllable (3 November 2026), against 54 of 54 natural endings from this reference, which is clearer and has none"
+      },
+      {
+        "mode": "icl",
+        "text": "一份数据做完了，可下一位用它的人，能靠它做判断吗？他们需要知道每个数字是什么意思，对应哪个时间，依据从哪里来，能用在什么地方。",
+        "prompt_text": "我们以证据连接人的判断与智能体的行动。规范保存正式接受的意图，证据记录实际发生的事。看清关系，决定下一步；条件改变，就重新判断。",
+        "seed": 55849,
+        "language": "Chinese",
+        "temperature": 0.46,
+        "top_k": 50,
+        "top_p": 0.9,
+        "repetition_penalty": 1.05,
+        "max_tokens": 1900,
+        "candidate": "zh-direct-55849",
+        "made_sha256": "289d4486d5f38e3aa4027511fe4ca22a3a82a9b60750bd05d7ed429a7e7669e7",
+        "recorded": "chosen by the owner by ear on 22 November 2026 from three recordings of one passage, and preferred by him the same day to six designed voice samples; on 23 November 2026 the owner made it the one Chinese voice of every film from the December editions on and accepted its timbre by ear on a narrated segment"
+      }
+    ],
+    "silence_treatment": "After each step, only the edges were trimmed, to 0.1 s around the first and last 10 ms frame above -45 dBFS; inner quiet was kept and nothing else changed: no time-stretch, pitch shift or recast.",
+    "scope": "The Chinese narrator of every film from the December editions on: zh-direct-55849, one in-context rendition from the recording that step 2 made, SHA-256 8b50cf9ad3064fb51c304a27a64f805e679f3cf05099ca7657623965491cdf42, which two steps derived from the identity recording.",
+    "performance_intent": "Selected neutral magnetic female narrator from the identity-root reference; clear, lively connected explanation; firm sentence endings; no theatrical delivery.",
+    "energy_curve": "Curious opening, purposeful explanatory body, firmer decisions, settled coda.",
+    "pacing_profile": "Ear-first copy spoken at the voice's native rate from the clear reference derived from the unmodified identity root. Speech is never time-stretched or pitch-shifted. No native pause inside a thought outlasts the declared inner cap, and each one lasts at least the floor of its punctuation, so a sentence end inside a thought is heard as a longer break than a clause mark and a clause mark as a longer one than a comma; a long run of speech takes a breath at the comma nearest its middle. Designed quiet separates complete thoughts and paragraphs, longer after longer ones, each thought boundary outlasts the longest pause inside its thought by at least a fifth, and the coda settles on its own longer pause after every thought; the remaining runtime opens the picture between paragraphs and chapters within declared bounds.",
+    "provider_notes": {
+      "native": "Identity-root ICL reference and fixed seed; natural punctuation only; no instruction tokens, pitch or tempo transform, or music."
+    }
+  },
+  "icl_repetition_penalty": 1.05,
+  "retakes": {
+    "01": {
+      "groups": {
+        "4": {
+          "seed": 107625,
+          "text_sha256": "f093e3053937648a277fed5b5ae9954a266f2e438c16816814216bef6d27f43d",
+          "spoken_sha256": "f093e3053937648a277fed5b5ae9954a266f2e438c16816814216bef6d27f43d",
+          "run_on": {
+            "spoken_text": "回测模拟的是更正之前作出的决策，需要的是每个决策时刻研究员可以获得的数值。",
+            "cut_sample": 158160
+          }
+        },
+        "8": {
+          "seed": 99706,
+          "text_sha256": "eb4be1194ea7186bbb9149f5598234427be8fbed1d26da21aa9e149080ee978f",
+          "spoken_sha256": "eb4be1194ea7186bbb9149f5598234427be8fbed1d26da21aa9e149080ee978f",
+          "run_on": {
+            "spoken_text": "数据工作的价值，不在于拿到一个文件、做出一张表、写完一份报告，或者启动一个流程。",
+            "cut_sample": 137280
+          }
+        }
+      }
+    },
+    "02": {
+      "groups": {
+        "3": {
+          "seed": 91788,
+          "text_sha256": "8ee7d5b1c84e3c7c903bc3d7bbbe91aaa9701339987ebacff6241ee066051101",
+          "spoken_sha256": "8ee7d5b1c84e3c7c903bc3d7bbbe91aaa9701339987ebacff6241ee066051101",
+          "run_on": {
+            "spoken_text": "三是沟通之后，没有人能够决定或行动；四是人工智能只增加材料，判断和结果并没有因此更可靠。",
+            "cut_sample": 160080
+          }
+        },
+        "8": {
+          "seed": 170978,
+          "text_sha256": "43f262238ce172ced4b8e331c714d2ac3e18d9965f11498da477da67f239266e",
+          "spoken_sha256": "43f262238ce172ced4b8e331c714d2ac3e18d9965f11498da477da67f239266e"
+        },
+        "7": {
+          "seed": 107626,
+          "text_sha256": "e52c75460865d238371958914c6cccfa83a901e52b7beaedd20cded8d680f61d",
+          "spoken_sha256": "e52c75460865d238371958914c6cccfa83a901e52b7beaedd20cded8d680f61d"
+        },
+        "9": {
+          "seed": 91788,
+          "text_sha256": "a0604b35569c8bdb6e980575047ddfd0523ad120a590b3a14f1899486bcd6261",
+          "spoken_sha256": "a0604b35569c8bdb6e980575047ddfd0523ad120a590b3a14f1899486bcd6261"
+        },
+        "10": {
+          "seed": 155140,
+          "text_sha256": "27c5c6a8ec9bcada073bf5e2ffc531c0f5a443a16f1cfd7ae2598b6b79e78ba0",
+          "spoken_sha256": "27c5c6a8ec9bcada073bf5e2ffc531c0f5a443a16f1cfd7ae2598b6b79e78ba0",
+          "run_on": {
+            "spoken_text": "看上去很好的结果要不要用，先要分清两个问题：谁可以决定，什么能够确立事实。",
+            "cut_sample": 119760
+          }
+        }
+      }
+    },
+    "03": {
+      "groups": {
+        "7": {
+          "seed": 91789,
+          "text_sha256": "576edc270b7eb3a1f0600dc0cab6f7cb21de5d31ae7032d1cea5a2cdd958cf80",
+          "spoken_sha256": "576edc270b7eb3a1f0600dc0cab6f7cb21de5d31ae7032d1cea5a2cdd958cf80",
+          "run_on": {
+            "spoken_text": "专业判断，属于具备相关能力、又能接触事实的人；但专业能力本身，不授予决定或行动的权限。",
+            "cut_sample": 119760
+          }
+        }
+      }
+    },
+    "04": {
+      "groups": {
+        "6": {
+          "seed": 91790,
+          "text_sha256": "5f6c4d49f5450f6348146e8c1bae5d76814d12dc65c935419f5533dc9c65f34a",
+          "spoken_sha256": "5f6c4d49f5450f6348146e8c1bae5d76814d12dc65c935419f5533dc9c65f34a",
+          "run_on": {
+            "spoken_text": "结果再好，也不能确立当时能够知道什么；要确立这一点，需要更正之前的快照、它的可得时间和更正记录。",
+            "cut_sample": 210000
+          }
+        },
+        "3": {
+          "seed": 99709,
+          "text_sha256": "ce373f617fdfa0be0c3deb456b90c53b8159d5eaeb64e21ea58c13d14b928131",
+          "spoken_sha256": "ce373f617fdfa0be0c3deb456b90c53b8159d5eaeb64e21ea58c13d14b928131"
+        },
+        "7": {
+          "seed": 107628,
+          "text_sha256": "1225bc9cbff21872fbe42a76d8bd1429a6fe0b62c64ffadfc98dec115d453b76",
+          "spoken_sha256": "1225bc9cbff21872fbe42a76d8bd1429a6fe0b62c64ffadfc98dec115d453b76"
+        }
+      }
+    },
+    "07": {
+      "groups": {
+        "2": {
+          "seed": 91793,
+          "text_sha256": "9bbb01be9f68a079e263833a5fed1c31c7907a7d267adf3eb65c0b24b737633e",
+          "spoken_sha256": "9bbb01be9f68a079e263833a5fed1c31c7907a7d267adf3eb65c0b24b737633e"
+        },
+        "3": {
+          "seed": 107631,
+          "text_sha256": "380e94f4d08f3fcda08846392ee712f16ae95d364b4ae5c8d0c9a1212cd9d6f9",
+          "spoken_sha256": "380e94f4d08f3fcda08846392ee712f16ae95d364b4ae5c8d0c9a1212cd9d6f9"
+        },
+        "8": {
+          "seed": 91793,
+          "text_sha256": "4ceb25c212d13f1e3803967921be9e05e1d359dbb792adf666f9fcb5a9bfbdc6",
+          "spoken_sha256": "4ceb25c212d13f1e3803967921be9e05e1d359dbb792adf666f9fcb5a9bfbdc6"
+        },
+        "11": {
+          "seed": 91793,
+          "text_sha256": "39049e0ccdfe8de8182e018000afe9b4f95364a6195923e51425df10529eaabd",
+          "spoken_sha256": "39049e0ccdfe8de8182e018000afe9b4f95364a6195923e51425df10529eaabd"
+        }
+      }
+    },
+    "08": {
+      "groups": {
+        "1": {
+          "seed": 99713,
+          "text_sha256": "2174bbab88364ee3336cbbdcbe735304ea3a4ccc15a18fb98b71f0cbbcdc3e4c",
+          "spoken_sha256": "2174bbab88364ee3336cbbdcbe735304ea3a4ccc15a18fb98b71f0cbbcdc3e4c",
+          "run_on": {
+            "spoken_text": "回测能否算作完成，由研究部的模型复核负责人验收；研究员是任务负责人。",
+            "cut_sample": 150960
+          }
+        },
+        "2": {
+          "seed": 99713,
+          "text_sha256": "3d1abb3fc2d94aa188162e45bc2f941f601787f26998796ee689f2370c2ed266",
+          "spoken_sha256": "3d1abb3fc2d94aa188162e45bc2f941f601787f26998796ee689f2370c2ed266",
+          "run_on": {
+            "spoken_text": "把结果用于投资决策，是以后另一项用途决定：它涉及资金，属于高风险档，不在这项任务之内。",
+            "cut_sample": 149520
+          }
+        }
+      }
+    },
+    "09": {
+      "groups": {
+        "4": {
+          "seed": 107633,
+          "text_sha256": "5b6b05d82571e8f46b49a243f8aea32368c4503e1588bac8628e02e510e52517",
+          "spoken_sha256": "5b6b05d82571e8f46b49a243f8aea32368c4503e1588bac8628e02e510e52517"
+        }
+      }
+    },
+    "10": {
+      "groups": {
+        "3": {
+          "seed": 107634,
+          "text_sha256": "6c40d198b7ebd69d6d67f1377c72eac554593942502352bd61317a7780d27bc7",
+          "spoken_sha256": "6c40d198b7ebd69d6d67f1377c72eac554593942502352bd61317a7780d27bc7",
+          "run_on": {
+            "spoken_text": "推论、判断、决定和行动，各要带上什么，原文的表里都有，画面上也逐一写出。",
+            "cut_sample": 133200
+          }
+        },
+        "5": {
+          "seed": 91796,
+          "text_sha256": "020e7b48b5ef0c710e36a128a2eaa24adf5ec97846117344a0bc57222ba9d642",
+          "spoken_sha256": "020e7b48b5ef0c710e36a128a2eaa24adf5ec97846117344a0bc57222ba9d642"
+        }
+      }
+    },
+    "11": {
+      "groups": {
+        "1": {
+          "seed": 147230,
+          "text_sha256": "b928a8e6bf9836f39e83e48307cd3ae419aee1d87a8d1ac15b8f2c695a226eb4",
+          "spoken_sha256": "b928a8e6bf9836f39e83e48307cd3ae419aee1d87a8d1ac15b8f2c695a226eb4",
+          "run_on": {
+            "spoken_text": "文件能读、图表好看、模型信号有希望，本身都不能证明它的含义、质量、权限或可复现性。",
+            "cut_sample": 100560
+          }
+        }
+      }
+    },
+    "12": {
+      "groups": {
+        "2": {
+          "seed": 107636,
+          "text_sha256": "940a5d51e9c7865e689853ee143e103266ae63b52eea17f319a0c8ea3245fa93",
+          "spoken_sha256": "940a5d51e9c7865e689853ee143e103266ae63b52eea17f319a0c8ea3245fa93",
+          "run_on": {
+            "spoken_text": "还必须检查修订、回填和重述，以及原文列出的四种偏差，并讲明缺失、延迟、冲突和异常的影响。",
+            "cut_sample": 156240
+          }
+        },
+        "5": {
+          "seed": 91798,
+          "text_sha256": "769703121e82b480c599d2aa6c104f2bc7edf9ed4710dfeddbb4ae7e23db4406",
+          "spoken_sha256": "769703121e82b480c599d2aa6c104f2bc7edf9ed4710dfeddbb4ae7e23db4406",
+          "run_on": {
+            "spoken_text": "能分辨好结果是否来自事后数值的最小检验，是比对更正前后的快照，并查明每个数值的可得时间和更正记录。",
+            "cut_sample": 165840
+          }
+        }
+      }
+    },
+    "13": {
+      "groups": {
+        "4": {
+          "seed": 91799,
+          "text_sha256": "18f00af45a4cc36c752e0983489d2411b2e8ceeaec704df6dcf0597b274a7056",
+          "spoken_sha256": "18f00af45a4cc36c752e0983489d2411b2e8ceeaec704df6dcf0597b274a7056",
+          "run_on": {
+            "spoken_text": "那是另一项决定；既然有人提出，生产的检查就适用，而生产属于高风险档。",
+            "cut_sample": 117840
+          }
+        },
+        "3": {
+          "seed": 186827,
+          "text_sha256": "6793b47571caeba4c1aca380d7e9d5233a78017d0bd2dbbad86ec6b8395f7119",
+          "spoken_sha256": "6793b47571caeba4c1aca380d7e9d5233a78017d0bd2dbbad86ec6b8395f7119"
+        }
+      }
+    },
+    "05": {
+      "groups": {
+        "4": {
+          "seed": 107629,
+          "text_sha256": "9e0370e587891bd637fe694067cb28a4aacf37696868e3978644ff0d7821b3e9",
+          "spoken_sha256": "9e0370e587891bd637fe694067cb28a4aacf37696868e3978644ff0d7821b3e9"
+        }
+      }
+    },
+    "14": {
+      "groups": {
+        "1": {
+          "seed": 107638,
+          "text_sha256": "e366ff543b9b7e4df9f2480e6372f391511df07cc6b831c89c096fc40b94aaaa",
+          "spoken_sha256": "e366ff543b9b7e4df9f2480e6372f391511df07cc6b831c89c096fc40b94aaaa",
+          "run_on": {
+            "spoken_text": "动手之前，必须先讲明承诺、负责人和完成条件；形式可以随风险缩小，信任链不能跳过任何一环。",
+            "cut_sample": 73680
+          }
+        }
+      }
+    },
+    "15": {
+      "groups": {
+        "5": {
+          "seed": 99720,
+          "text_sha256": "27654f9650eda5595519cf7e83b11d963aec937bdc1e4ec56cee29ebcceb11d6",
+          "spoken_sha256": "27654f9650eda5595519cf7e83b11d963aec937bdc1e4ec56cee29ebcceb11d6",
+          "run_on": {
+            "spoken_text": "缺少的背景不实质影响方向、安全或权限时，智能体应当带着讲明的假设继续；对象、事实依据、负责人、权限或后果无法确定时，必须停下来问。",
+            "cut_sample": 211920
+          }
+        },
+        "4": {
+          "seed": 107639,
+          "text_sha256": "10a6be9ba4ebcf906e2e54f2ff39cd945b1b938714191e95e454f84656eb00bd",
+          "spoken_sha256": "10a6be9ba4ebcf906e2e54f2ff39cd945b1b938714191e95e454f84656eb00bd"
+        }
+      }
+    },
+    "16": {
+      "groups": {
+        "1": {
+          "seed": 99721,
+          "text_sha256": "a601c042dd8e306d2bbceca37d4f5e8f18c758948687d63496e86ba22c2976b4",
+          "spoken_sha256": "a601c042dd8e306d2bbceca37d4f5e8f18c758948687d63496e86ba22c2976b4",
+          "run_on": {
+            "spoken_text": "调用智能体的人，对它的背景、权限、核验和结果负责。",
+            "cut_sample": 171600
+          }
+        },
+        "5": {
+          "seed": 107640,
+          "text_sha256": "c55a6ed30c6a635806d58fba2cbc100746cf71a5024e5e5f4934b4620d334b76",
+          "spoken_sha256": "c55a6ed30c6a635806d58fba2cbc100746cf71a5024e5e5f4934b4620d334b76",
+          "run_on": {
+            "spoken_text": "比对还在进行，报告的发布窗口已经临近。",
+            "cut_sample": 146640
+          }
+        }
+      }
+    },
+    "17": {
+      "groups": {
+        "5": {
+          "seed": 91803,
+          "text_sha256": "8319c2f9b073a4135593948859b074beef090d69944a2c2fed9cc030ab6ab37b",
+          "spoken_sha256": "8319c2f9b073a4135593948859b074beef090d69944a2c2fed9cc030ab6ab37b",
+          "run_on": {
+            "spoken_text": "这项用途的决策负责人，要在发布窗口之前选择；证据收集在现有委托内继续，这项用途在证据支持并获准入之前，保持待定。",
+            "cut_sample": 236880
+          }
+        },
+        "3": {
+          "seed": 99722,
+          "text_sha256": "b4885e0e6fe90baeaaf6f06df7b409f2bffe2fa4963080fa192ac57b84e4d40f",
+          "spoken_sha256": "b4885e0e6fe90baeaaf6f06df7b409f2bffe2fa4963080fa192ac57b84e4d40f"
+        }
+      }
+    },
+    "18": {
+      "groups": {
+        "3": {
+          "seed": 91804,
+          "text_sha256": "6cb92a627213b4bd57b2386bc06688bffc9727c87df74fecd95568b224660da7",
+          "spoken_sha256": "6cb92a627213b4bd57b2386bc06688bffc9727c87df74fecd95568b224660da7",
+          "run_on": {
+            "spoken_text": "不知道，就必须说不知道；新证据推翻了立场，必须立即修正。",
+            "cut_sample": 282240
+          }
+        },
+        "4": {
+          "seed": 147237,
+          "text_sha256": "baebd4da3251c773cfb6b89be6316a81ce8373aaa4afb36776ae2c55a2da03f2",
+          "spoken_sha256": "baebd4da3251c773cfb6b89be6316a81ce8373aaa4afb36776ae2c55a2da03f2",
+          "run_on": {
+            "spoken_text": "含糊的保证，应当换成别人能核对的说法，《沟通》一页列了六组对照；会议、决定文件、决定的三种就绪状态和发出之前的做法，也写在《沟通》和《分析与决定》两页，其中有必须遵守的。",
+            "cut_sample": 121680
+          }
+        }
+      }
+    },
+    "20": {
+      "groups": {
+        "3": {
+          "seed": 99725,
+          "text_sha256": "1ed1e1e259fdae6092be667acbe859e73516321a27e1c79735e637c7e1c6a78e",
+          "spoken_sha256": "1ed1e1e259fdae6092be667acbe859e73516321a27e1c79735e637c7e1c6a78e",
+          "run_on": {
+            "spoken_text": "在一部分日期上，更正前的快照显示，更正后的数值在模拟决策之后才可以获得。",
+            "cut_sample": 135120
+          }
+        }
+      }
+    },
+    "22": {
+      "groups": {
+        "2": {
+          "seed": 99727,
+          "text_sha256": "7dcc73c17000ad83017abc2b11c950451f2f166dd409c6ff2beb6982806474a2",
+          "spoken_sha256": "7dcc73c17000ad83017abc2b11c950451f2f166dd409c6ff2beb6982806474a2",
+          "run_on": {
+            "spoken_text": "重新运行的结果已经存在，约定的检查还没有通过，它处在等待核验的状态，不能说成快完成了；核验不等于发布，发布也不等于被使用。",
+            "cut_sample": 89760
+          }
+        },
+        "5": {
+          "seed": 107646,
+          "text_sha256": "b413b8d3aee5c9472defc17248b5617f39d16a058c05238995f15b8d35964e26",
+          "spoken_sha256": "b413b8d3aee5c9472defc17248b5617f39d16a058c05238995f15b8d35964e26",
+          "run_on": {
+            "spoken_text": "重新运行的回测还在等待核验。研究员接着追查：那段时间的交付为什么没有存档，供应商的修订为什么没有被及时发现。",
+            "cut_sample": 98640
+          }
+        }
+      }
+    },
+    "23": {
+      "groups": {
+        "1": {
+          "seed": 91809,
+          "text_sha256": "8ac331d85a0e9ef7576831da2ab2f1d6fd5bdd403b7080df35777d43bbd56e1b",
+          "spoken_sha256": "8ac331d85a0e9ef7576831da2ab2f1d6fd5bdd403b7080df35777d43bbd56e1b",
+          "run_on": {
+            "spoken_text": "出现事故、异常、延迟、质量问题或反复的争议，必须既讲直接原因，也讲现有体系为什么没能及时防止或发现；保留症状、复现和复查的要求，见原文。",
+            "cut_sample": 221520
+          }
+        },
+        "4": {
+          "seed": 107647,
+          "text_sha256": "40e799eee697b71b61f23d63fabd62ae108c1c5945675ed3eca45933bc2bdeb7",
+          "spoken_sha256": "40e799eee697b71b61f23d63fabd62ae108c1c5945675ed3eca45933bc2bdeb7",
+          "run_on": {
+            "spoken_text": "研究员选的措施，放在现有的数据接入流程里：存下供应商每次交付的快照和可得时间，历史数值一旦被改动就提示。",
+            "cut_sample": 338640
+          }
+        }
+      }
+    },
+    "24": {
+      "groups": {
+        "2": {
+          "seed": 91810,
+          "text_sha256": "252f7a9633004eed6b4b9002999dab1ebb1f3e873aca2bdd27c99618fb559191",
+          "spoken_sha256": "252f7a9633004eed6b4b9002999dab1ebb1f3e873aca2bdd27c99618fb559191"
+        },
+        "6": {
+          "seed": 99729,
+          "text_sha256": "34156da59fbf81623447405b4e3860ceea551b0da51444b8f378bf260fe8469e",
+          "spoken_sha256": "34156da59fbf81623447405b4e3860ceea551b0da51444b8f378bf260fe8469e"
+        }
+      }
+    },
+    "25": {
+      "groups": {
+        "6": {
+          "seed": 91811,
+          "text_sha256": "bebc50ad894e5d32075c88bb10acb61e8d0781ff58e55d5aee178a3fe786d5c8",
+          "spoken_sha256": "bebc50ad894e5d32075c88bb10acb61e8d0781ff58e55d5aee178a3fe786d5c8",
+          "run_on": {
+            "spoken_text": "紧急，不能让不确定的结果变得可靠，也不授予行动的权限。",
+            "cut_sample": 198480
+          }
+        },
+        "1": {
+          "seed": 99730,
+          "text_sha256": "9817b01ea0a07d85a2e1ee18d1760d4a3c3e2d189a45e736c2af2fa93d19c881",
+          "spoken_sha256": "9817b01ea0a07d85a2e1ee18d1760d4a3c3e2d189a45e736c2af2fa93d19c881"
+        },
+        "4": {
+          "seed": 91811,
+          "text_sha256": "d250e4cd850b6e8798994b2084e47dec3385278496165176cf8d7cc73552eea1",
+          "spoken_sha256": "d250e4cd850b6e8798994b2084e47dec3385278496165176cf8d7cc73552eea1"
+        },
+        "5": {
+          "seed": 107649,
+          "text_sha256": "ff4a7497f96a1d1a32d2eff0b58edaf220f9248716ecb27621beadf29933ae7d",
+          "spoken_sha256": "ff4a7497f96a1d1a32d2eff0b58edaf220f9248716ecb27621beadf29933ae7d"
+        },
+        "11": {
+          "seed": 115568,
+          "text_sha256": "2793fa3a5cbcdf9802f3d19234b1f10e02e288b6a699ae8d27ffe4149b6a2a21",
+          "spoken_sha256": "2793fa3a5cbcdf9802f3d19234b1f10e02e288b6a699ae8d27ffe4149b6a2a21"
+        }
+      }
+    },
+    "26": {
+      "groups": {
+        "3": {
+          "seed": 99731,
+          "text_sha256": "636c0b5fab52c2cb7a852b8591de3b330a667b57aa813966f410fbbb971e42ed",
+          "spoken_sha256": "636c0b5fab52c2cb7a852b8591de3b330a667b57aa813966f410fbbb971e42ed"
+        },
+        "13": {
+          "seed": 107650,
+          "text_sha256": "60343b30c1cb48b7ac18c67587b3986884f3c1a1bf3afb5a1e4a1f2a0245a12a",
+          "spoken_sha256": "60343b30c1cb48b7ac18c67587b3986884f3c1a1bf3afb5a1e4a1f2a0245a12a"
+        }
+      }
+    },
+    "27": {
+      "groups": {
+        "3": {
+          "seed": 91813,
+          "text_sha256": "354cf8d726eb152a5781637c9c3ab3f74a1d227dce7dc710f5495529e9ce0558",
+          "spoken_sha256": "354cf8d726eb152a5781637c9c3ab3f74a1d227dce7dc710f5495529e9ce0558"
+        },
+        "6": {
+          "seed": 91813,
+          "text_sha256": "b58fed85a53dd9d1be700738e8678ef31f1083daebeaee2bccee8590d2d3b419",
+          "spoken_sha256": "b58fed85a53dd9d1be700738e8678ef31f1083daebeaee2bccee8590d2d3b419"
+        },
+        "14": {
+          "seed": 91813,
+          "text_sha256": "31ffff2ce5e530aae5fb7a77b49b7e97fc7befd4b53ca824301c366ff2d4af46",
+          "spoken_sha256": "31ffff2ce5e530aae5fb7a77b49b7e97fc7befd4b53ca824301c366ff2d4af46"
+        }
+      }
+    },
+    "28": {
+      "groups": {
+        "7": {
+          "seed": 91814,
+          "text_sha256": "ec38238b71a5ac8ffa5ba62297dbe15ab5ac9f7f9cf01beaf0cbad0601490d88",
+          "spoken_sha256": "ec38238b71a5ac8ffa5ba62297dbe15ab5ac9f7f9cf01beaf0cbad0601490d88"
+        }
+      }
+    },
+    "29": {
+      "groups": {}
+    }
+  }
+}

@@ -4,8 +4,23 @@ All notable changes to the DDWG introduction films and their build are recorded 
 
 ## [Unreleased]
 
+### Added
+
+- The repository builds the December edition: the introduction film and the essentials film fused
+  into one case — a backtest that looks strong — across 29 segments in 11 chapters, at the
+  guidelines' `v10.3.0` with its growth page. It runs on filmkit 0.44.1 instead of 0.22.3.
+
 ### Changed
 
+- Each edition's content stands in `content/<code>/`: its script, cast, pronunciation and readings.
+  The declaration states the author and the credits' length once, the scripts state no author,
+  language, duration or frame rate, and the engine derives them. The narration copies leave the
+  tree, as the release refuses them.
+- Each edition lasts as long as its narration, rounded up to a whole second and at most 1800
+  seconds, where it was exactly 1500: the two copies' previews measure 710 and 991 seconds in
+  Chinese and 676 and 932 in English, and one credits block leaves about 1698 and 1605.
+- The review's text quotes the shared definition of 信、达、雅 instead of paraphrasing it, and asks
+  for the edition's own runtime instead of a whole multiple of five minutes.
 - The repository runs ETHOS 0.2.0-beta.12 instead of 0.2.0-beta.10, the hosted GitHub job installs
   Mise 2026.11.14 instead of 2026.11.8, and the hosted jobs keep their CI artifacts for 14 days.
 - Mise, npm and uv take a release only once it is a day old: Mise's `minimum_release_age` is 24
@@ -16,16 +31,26 @@ All notable changes to the DDWG introduction films and their build are recorded 
   and `ci-macos-arm64-shell`. The CI files stay generated from `.config/ci/`, and GitHub's comes out
   unchanged.
 - The supply moves to the latest stable releases that are a day old, as the owner directed on 29
-  November 2026 for every repository that ETHOS governs: uv 0.13.10 instead of 0.13.7, coverage
-  7.17.5 instead of 7.17.0, fontTools 4.69.1 instead of 4.68.0, puppeteer-core 25.19.0 instead of
+  November 2026 for every repository that ETHOS governs: uv 0.13.10 instead of 0.13.7,
+  fontTools 4.69.1 instead of 4.68.0, puppeteer-core 25.19.0 instead of
   25.17.0 and @puppeteer/browsers 3.3.0 instead of 3.2.7. The uv and npm locks take the newest
   releases their declarations admit, Transformers 5.24.1 and huggingface-hub 2.5.0 among them.
   filmkit stays at 0.22.3, and with it HyperFrames 0.9.46 and the undici override, and the speech
   engine stays at mlx-audio 0.5.8 and MLX 0.32.3. No film is rebuilt; the films of 1.3.1 are
-  unchanged.
+  unchanged. The December edition below moves filmkit, the picture packages and the speech
+  engine past that supply.
+- coverage stays at 7.17.0, where that supply moved it to 7.17.5: the December lock is
+  coherent only at 7.17.0 without the network, and the bump returns with the next lock
+  refresh that can reach PyPI.
 
 ### Removed
 
+- The film's `mise run film:*` tasks: every one of them calls a verb or a module that filmkit
+  0.44.1 no longer has, so each would refuse where it stood. `AGENTS.md` and `README.md` name
+  the engine's own steps in their place — `filmkit supply`, `filmkit check`, `filmkit narrate
+--edition all`, `filmkit build all` and `filmkit verify --technical-only`. The configuration
+  keeps the tool versions, the dependency check, the formatting, the linting and the Python
+  tests, and its lockfile platforms.
 - Windows from the Mise supply: ETHOS's pin loses its `windows-arm64` and `windows-x64` archives,
   and the Mise lock loses the `windows-x64` table of each of its four tools (ETHOS, Node, Python and
   uv). Its Linux tables stay.

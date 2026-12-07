@@ -3,6 +3,7 @@
 import { mutedLevel } from "../drawing/levels.js";
 import { labelSize, measure } from "../drawing/strokes.js";
 import { LABEL, P } from "../palette.js";
+import { wholeOf } from "./names.js";
 import { blockHeight, growLines, growName } from "./parts.js";
 
 /* A key term and its qualifier, read as one name: the term at the label size, the qualifier smaller and muted after it
@@ -47,7 +48,7 @@ export function termRow(
     align = "left",
   } = {},
 ) {
-  const whole = [...term, ...qual].join(" "),
+  const whole = wholeOf([...term, ...qual]),
     { one } = termRowLayout(term, qual, width, inline ?? (align === "left" ? null : false)),
     shared = one && qual.length;
   const span = measure(term.join(""), LABEL) + TERM_GAP + measure(qual.join(""), NOTE),

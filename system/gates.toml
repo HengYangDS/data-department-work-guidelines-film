@@ -90,13 +90,9 @@ command = [
   "3.12",
   "--frozen",
   "--offline",
-  "python",
-  "-m",
-  "filmkit.delivery.verification",
-  "--read-only",
+  "filmkit",
+  "verify",
   "--technical-only",
-  "--language",
-  "all",
 ]
 policy = "required"
 profile = "repository"
@@ -121,10 +117,9 @@ command = [
   "3.12",
   "--frozen",
   "--offline",
-  "python",
-  "-m",
-  "filmkit.delivery.reproduction",
-  "--read-only",
+  "filmkit",
+  "verify",
+  "--release",
 ]
 policy = "required"
 profile = "repository"

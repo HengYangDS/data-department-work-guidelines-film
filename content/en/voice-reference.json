@@ -1,730 +1,360 @@
 {
-  "reference_text": "ēthos connects human judgment with Agent action. Open Spec keeps formal intent. A Git reference changes only when its current state permits it.",
-  "reference_text_sha256": "0f118f128cd637c293eca6f215eeb3f8eeed34f60029dae64cd4ed350ece65fa",
-  "reference_mode": "icl",
-  "narration_language": "English",
+  "reference_text": "The guidelines apply to members and the Agents they delegate to: AI systems that investigate, reason and act within a delegated boundary. Direction, authorization, decisions and responsibility for consequences stay with people. ",
   "full_narration_seed": 4677,
   "full_narration_temperature": 0.46,
   "full_narration_max_tokens": 2100,
-  "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16",
-  "revision": "a6eb4f68e4b056f1215157bb696209bc82a6db48",
-  "reference_language": "English",
-  "language": "English",
-  "provider": "mlx",
-  "reference_audio": "assets/audio/en/narration-reference.wav",
-  "reference_sha256": "a763e48e15c5dc8abeda9b47da53c47db628b9ea602c79e657ab04653d318786",
-  "scope": "Approved synthetic narrator identity root used unmodified: no time-stretch, pitch shift or recast. Pronunciation and listening quality are qualified separately from this input binding.",
-  "retakes": {
-    "28": {
-      "seed": 9228,
-      "groups": {
-        "1": {
-          "seed": 4451787,
-          "text_sha256": "15cadc016396167898f4fbcd63b47859df81d9a7a0e8465ca9c0a56eb3a709bc",
-          "spoken_sha256": "15cadc016396167898f4fbcd63b47859df81d9a7a0e8465ca9c0a56eb3a709bc"
-        },
-        "4": {
-          "seed": 3889538,
-          "text_sha256": "a4df54214efe3adbce76ba9d7da27ac7973214d1ca73f32bcad079a6b9d155d2",
-          "spoken_sha256": "a4df54214efe3adbce76ba9d7da27ac7973214d1ca73f32bcad079a6b9d155d2"
-        },
-        "3": {
-          "seed": 5457500,
-          "text_sha256": "d309bcb342ae345c55bdb0f490114bc0b1be3d771e1fa085824b93a720f3d4bb",
-          "spoken_sha256": "d309bcb342ae345c55bdb0f490114bc0b1be3d771e1fa085824b93a720f3d4bb"
-        },
-        "2": {
-          "seed": 18310037,
-          "text_sha256": "1f70e1bf1c73e11b42d7c172d8b02e2678847ee1e88db026c7fed06493f54c0e",
-          "spoken_sha256": "1f70e1bf1c73e11b42d7c172d8b02e2678847ee1e88db026c7fed06493f54c0e"
-        }
-      }
+  "reference_sha256": "d0dc2a657d36dc57b86b2ee5aa205d4a795db47ec9e33a5115af721c98754a43",
+  "derivation": {
+    "identity_root": {
+      "path": "assets/audio/narrator-identity.wav",
+      "sha256": "a355801a8b16ca11925457678516329c04c4f2b2a66e76ef60457eea4872aa25"
     },
-    "25": {
+    "steps": [
+      {
+        "made": "the released films' English reference, spoken in the identity recording's voice by the Qwen3-TTS Base model, as the film's NOTICE states",
+        "request_not_recorded": "the request or requests that made it (mode, text, seed and settings) were not kept with it",
+        "recorded": "the English reference of every English edition released of the ETHOS film, 1.0.0 to 2.0.1, of the full DDWG film, 1.0.0 to 1.3.1, and of the DDWG essentials film, 1.0.0 to 1.0.2; the owner approved English samples of the ETHOS film narrated from it on 2 November 2026, and on 22 November 2026, by ear, preferred its timbre to three derived English voices and kept that timbre for the December editions",
+        "made_sha256": "a763e48e15c5dc8abeda9b47da53c47db628b9ea602c79e657ab04653d318786"
+      },
+      {
+        "mode": "icl",
+        "text": "The guidelines apply to members and the Agents they delegate to: AI systems that investigate, reason and act within a delegated boundary. Direction, authorization, decisions and responsibility for consequences stay with people. ",
+        "prompt_text": "ēthos connects human judgment with Agent action. Open Spec keeps formal intent. A Git reference changes only when its current state permits it.",
+        "seed": 4680,
+        "language": "English",
+        "temperature": 0.46,
+        "max_tokens": 2100,
+        "icl_repetition_penalty": 1.05,
+        "take": "take 03.1: the first take of the full DDWG film's thought 03.1, narrated with no retake from the released reference in that film's trial clone on 22 November 2026; its bytes are the reference's",
+        "made_sha256": "d0dc2a657d36dc57b86b2ee5aa205d4a795db47ec9e33a5115af721c98754a43",
+        "recorded": "picked on 22 November 2026 by measure from 13 of the released voice's own takes tried as references: one of three whose every test thought read at least 18.0 dB with a natural ending and no higher pitch, and of those the one that lengthened the narration least; approved by the owner on 23 November 2026 as the English reference of the December editions, the one English voice of every film, and its timbre accepted by him by ear the same day on a narrated segment"
+      }
+    ],
+    "scope": "The English narrator of every film from the December editions on: the released voice's take 03.1, one in-context rendition from the released English reference, used unchanged as the reference.",
+    "performance_intent": "Selected neutral magnetic female narrator from the identity-root reference; clear, lively connected explanation; firm sentence endings; no theatrical delivery.",
+    "energy_curve": "Curious opening, purposeful explanatory body, firmer decisions, settled coda.",
+    "pacing_profile": "Ear-first copy spoken at the voice's native rate from the unmodified identity root. Speech is never time-stretched or pitch-shifted. No native pause inside a thought outlasts the declared inner cap. Designed quiet separates complete thoughts and paragraphs, longer after longer ones, each thought boundary outlasts the longest pause inside its thought by at least three fifths, and the coda settles on its own longer pause after every thought; the remaining runtime opens the picture between paragraphs and chapters within declared bounds.",
+    "provider_notes": {
+      "native": "Identity-root ICL reference and fixed seed; natural punctuation only; no instruction tokens, pitch or tempo transform, or music."
+    }
+  },
+  "icl_repetition_penalty": 1.05,
+  "retakes": {
+    "02": {
       "groups": {
-        "2": {
-          "seed": 4526451,
-          "text_sha256": "98f759c3914249ae2252df1a89decab549ed5c4bbf3aa14825729782273f8aa1",
-          "spoken_sha256": "98f759c3914249ae2252df1a89decab549ed5c4bbf3aa14825729782273f8aa1"
-        },
         "3": {
-          "seed": 91811,
-          "text_sha256": "3cbab0075fb2be114ed62fc0e4df882e2ef1f71fe2c2a1b6c165ab6c4b87f195"
-        },
-        "6": {
-          "seed": 3805822,
-          "text_sha256": "74afec2ea02aebca0467642138efe1029c645c6b90a53b6af7fb666e0f764284",
-          "spoken_sha256": "74afec2ea02aebca0467642138efe1029c645c6b90a53b6af7fb666e0f764284"
-        },
-        "7": {
-          "seed": 5825167,
-          "text_sha256": "bf71d96eabb5cc90a4c41ab16be169a49598ad15cd8c4783b378fd4858355177",
-          "spoken_sha256": "bf71d96eabb5cc90a4c41ab16be169a49598ad15cd8c4783b378fd4858355177"
-        },
-        "4": {
-          "seed": 17497773,
-          "text_sha256": "5a8260f2730b0a94f765d616330d71fc0291a1d8e362fb099a96d218f2e2756c",
-          "spoken_sha256": "5a8260f2730b0a94f765d616330d71fc0291a1d8e362fb099a96d218f2e2756c"
+          "seed": 91788,
+          "text_sha256": "0960df23c2c6c02272750481dc94e7deb656d7ef665978aa36a76f27f111248e",
+          "spoken_sha256": "0960df23c2c6c02272750481dc94e7deb656d7ef665978aa36a76f27f111248e",
+          "run_on": {
+            "spoken_text": "The third is communication that leaves no one able to decide or act; the fourth, AI that produces more material without making judgment or outcomes more reliable. ",
+            "cut_sample": 177360
+          }
         }
       }
     },
     "03": {
       "groups": {
-        "1": {
-          "seed": 3900828,
-          "text_sha256": "c8c3a96b006b802f19af0e7adc6224350153f51cf9bda7abaa46c3df72ba4956",
-          "spoken_sha256": "c8c3a96b006b802f19af0e7adc6224350153f51cf9bda7abaa46c3df72ba4956"
-        },
         "3": {
-          "seed": 4170074,
-          "text_sha256": "fdcbe53889a78c53735b619128556edb653eb4c1d11bf03b92456350f71b4626",
-          "spoken_sha256": "fdcbe53889a78c53735b619128556edb653eb4c1d11bf03b92456350f71b4626"
-        },
-        "5": {
-          "seed": 3908747,
-          "text_sha256": "1727c40ed5c5f0fd64aceba67f1cfd981fbcccacabea08a408600fcdf6a26c08",
-          "spoken_sha256": "1727c40ed5c5f0fd64aceba67f1cfd981fbcccacabea08a408600fcdf6a26c08"
-        },
-        "6": {
-          "seed": 17450237,
-          "text_sha256": "8d50b982b23727ab5293e0eff37a64a8ffaa306a22fa134cd0b41224d2089efe",
-          "spoken_sha256": "8d50b982b23727ab5293e0eff37a64a8ffaa306a22fa134cd0b41224d2089efe"
-        },
-        "4": {
-          "seed": 4470996,
-          "text_sha256": "5826a48ad274f8510e83ad007588fb8977dc74a4b165464bf21b6706e8fab34d",
-          "spoken_sha256": "5826a48ad274f8510e83ad007588fb8977dc74a4b165464bf21b6706e8fab34d"
-        }
-      }
-    },
-    "30": {
-      "groups": {
-        "1": {
-          "seed": 4463104,
-          "text_sha256": "7e17001f78fc9839820a949d237be1cca6e6e6d269c3d69de40aaf74761521f9",
-          "spoken_sha256": "7e17001f78fc9839820a949d237be1cca6e6e6d269c3d69de40aaf74761521f9"
-        },
-        "2": {
-          "seed": 3853341,
-          "text_sha256": "eb071cdb056b504ca21e0fc14a93824e394b1609db6aa09f30fe633c0d00a89e",
-          "spoken_sha256": "eb071cdb056b504ca21e0fc14a93824e394b1609db6aa09f30fe633c0d00a89e"
-        },
-        "5": {
-          "seed": 6466611,
-          "text_sha256": "f4bfcb76cb6992fbda75999b613bf4feaec97ab9f07bcbc97852f7d02477f259",
-          "spoken_sha256": "f4bfcb76cb6992fbda75999b613bf4feaec97ab9f07bcbc97852f7d02477f259"
-        },
-        "7": {
-          "seed": 3196064,
-          "text_sha256": "1b7eeddeb8e8cef9919bd354e978869d5cf0921cf1dc1dedfb028a8be42aa257",
-          "spoken_sha256": "1b7eeddeb8e8cef9919bd354e978869d5cf0921cf1dc1dedfb028a8be42aa257"
-        },
-        "6": {
-          "seed": 6316150,
-          "text_sha256": "c76a3b5c1f71fdc96f01e339138b0729aeb73bd2c0c19f90aa49bb1f4975a58a",
-          "spoken_sha256": "c76a3b5c1f71fdc96f01e339138b0729aeb73bd2c0c19f90aa49bb1f4975a58a"
-        }
-      }
-    },
-    "02": {
-      "groups": {
-        "1": {
-          "seed": 1319233,
-          "text_sha256": "bcaa6bc6df5158c72d75f85cad4e07d9d32eeff412dbd189ffd82cd0ce3bb097",
-          "spoken_sha256": "bcaa6bc6df5158c72d75f85cad4e07d9d32eeff412dbd189ffd82cd0ce3bb097"
-        },
-        "3": {
-          "seed": 258087,
-          "text_sha256": "7350f679905e9732975343e46a2c979deb6127a673cfd4fbe9dc063e369947f5"
-        },
-        "4": {
-          "seed": 3211874,
-          "text_sha256": "8a58eec19bc436da9a3d395d9144ae946fe03c2fdde2cedd0b46a768b49de8d2",
-          "spoken_sha256": "8a58eec19bc436da9a3d395d9144ae946fe03c2fdde2cedd0b46a768b49de8d2"
-        },
-        "5": {
-          "seed": 3829556,
-          "text_sha256": "afc1ffca3eceac8656dcf6f38174a72b8808bcd3521d238f1b55415e3e3e1b76",
-          "spoken_sha256": "afc1ffca3eceac8656dcf6f38174a72b8808bcd3521d238f1b55415e3e3e1b76"
-        },
-        "7": {
-          "seed": 3211874,
-          "text_sha256": "6a24c9528688514d89640d92b8902db4d7923137ffa1c499e54d0ddecf5e7240",
-          "spoken_sha256": "6a24c9528688514d89640d92b8902db4d7923137ffa1c499e54d0ddecf5e7240"
-        },
-        "6": {
-          "seed": 5785549,
-          "text_sha256": "bd8e6b200cd88e52fd2be5974ae83b3fc82443a8e8d9abf21e5c91cfd458f419",
-          "spoken_sha256": "bd8e6b200cd88e52fd2be5974ae83b3fc82443a8e8d9abf21e5c91cfd458f419"
-        },
-        "2": {
-          "seed": 17521507,
-          "text_sha256": "2b65fe7f265ebb2cdaba904b0e9d3ae1faa76d231827ad1002074d47f2ea4d31",
-          "spoken_sha256": "2b65fe7f265ebb2cdaba904b0e9d3ae1faa76d231827ad1002074d47f2ea4d31"
-        }
-      }
-    },
-    "05": {
-      "groups": {
-        "1": {
-          "seed": 3884992,
-          "text_sha256": "7bd38d3c5faaa4a3fe9e6b9e22394daca9d13db300c285de3d9402fff325338d",
-          "spoken_sha256": "7bd38d3c5faaa4a3fe9e6b9e22394daca9d13db300c285de3d9402fff325338d"
-        },
-        "5": {
-          "seed": 1319236,
-          "text_sha256": "282491e6fa3a33537d5932aaf5f015e581f5746f30fcf61d3e9c672d7b01b86d",
-          "spoken_sha256": "282491e6fa3a33537d5932aaf5f015e581f5746f30fcf61d3e9c672d7b01b86d"
-        },
-        "3": {
-          "seed": 4558107,
-          "text_sha256": "c56d026c65124868014098dac4f4e46f10c6181bae5a615f25e205d3f26d7902",
-          "spoken_sha256": "c56d026c65124868014098dac4f4e46f10c6181bae5a615f25e205d3f26d7902"
-        },
-        "4": {
-          "seed": 17473996,
-          "text_sha256": "3176046532ad02e33d2aff079794061afdc46edbce00acd5e9dc3dcd00c59ad3",
-          "spoken_sha256": "3176046532ad02e33d2aff079794061afdc46edbce00acd5e9dc3dcd00c59ad3"
-        }
-      }
-    },
-    "06": {
-      "groups": {
-        "1": {
-          "seed": 5088681,
-          "text_sha256": "1409977746e5f1fe9b7c86a663929134e7ef39eabe1e4e24754406f2783ca978",
-          "spoken_sha256": "1409977746e5f1fe9b7c86a663929134e7ef39eabe1e4e24754406f2783ca978"
-        },
-        "3": {
-          "seed": 1374670,
-          "text_sha256": "1e077a065694c08ff7eb018622546ce978a73a505c416adc06ee171ff821d4a9",
-          "spoken_sha256": "1e077a065694c08ff7eb018622546ce978a73a505c416adc06ee171ff821d4a9"
-        },
-        "5": {
-          "seed": 3401934,
-          "text_sha256": "cb0c61df69f55ebd12e418deb186f8ab492df7b9911a42ac04a2f15a037dffae",
-          "spoken_sha256": "cb0c61df69f55ebd12e418deb186f8ab492df7b9911a42ac04a2f15a037dffae"
-        },
-        "4": {
-          "seed": 3908750,
-          "text_sha256": "365a51934d46d862b96ce74b153a091fed2152e00fdc5dc3c85876ee45b08cd4",
-          "spoken_sha256": "365a51934d46d862b96ce74b153a091fed2152e00fdc5dc3c85876ee45b08cd4"
-        }
-      }
-    },
-    "08": {
-      "groups": {
-        "2": {
-          "seed": 812423,
-          "text_sha256": "35dd941ab81162824e777ffa10a2ca94159ee3c5772a6e8fe00565cf448a8f77"
-        },
-        "3": {
-          "seed": 1358834,
-          "text_sha256": "7ee9c9fe2ba75e1bd5ccdc9a497f99298e695f421f0b91c24a1c6cb42402c1ab",
-          "spoken_sha256": "7ee9c9fe2ba75e1bd5ccdc9a497f99298e695f421f0b91c24a1c6cb42402c1ab"
-        },
-        "4": {
-          "seed": 4455163,
-          "text_sha256": "dfdff6d42f20624a36f84a56c9b58b6f9916c4d5a00c22f8a930f84651cb317d",
-          "spoken_sha256": "dfdff6d42f20624a36f84a56c9b58b6f9916c4d5a00c22f8a930f84651cb317d"
-        },
-        "1": {
-          "seed": 11091285,
-          "text_sha256": "73424f82fd63882596b0070b2eaa9d9e83cbe3c41525e55bcb9d02f57836acb4",
-          "spoken_sha256": "73424f82fd63882596b0070b2eaa9d9e83cbe3c41525e55bcb9d02f57836acb4"
-        }
-      }
-    },
-    "11": {
-      "groups": {
-        "1": {
-          "seed": 2071547,
-          "text_sha256": "eb1e21ad7a6e89528c26f81f785ec06a46e36f7e3738c9524c1fdb8b404090d6",
-          "spoken_sha256": "eb1e21ad7a6e89528c26f81f785ec06a46e36f7e3738c9524c1fdb8b404090d6"
-        },
-        "2": {
-          "seed": 1279647,
-          "text_sha256": "67020863e34b7691052eb9a496cce50fb10abe691874f6ea5417c0a45c90ef60",
-          "spoken_sha256": "67020863e34b7691052eb9a496cce50fb10abe691874f6ea5417c0a45c90ef60"
-        },
-        "3": {
-          "seed": 1374675,
-          "text_sha256": "6cdd4bdd0f15c6c59a200ee95edec9eb32c93f6cf52ca88d4d7b966ee0c8181a",
-          "spoken_sha256": "6cdd4bdd0f15c6c59a200ee95edec9eb32c93f6cf52ca88d4d7b966ee0c8181a"
-        },
-        "5": {
-          "seed": 1303404,
-          "text_sha256": "01a07affbce1c75fd2fa657b0cb408d05f8f1f7b53c225fbd3dd3bd8ad82ebc9",
-          "spoken_sha256": "01a07affbce1c75fd2fa657b0cb408d05f8f1f7b53c225fbd3dd3bd8ad82ebc9"
-        },
-        "6": {
-          "seed": 99716,
-          "text_sha256": "25fb2fea8c91da83b93c40de024cd85a2f495d3fe64725dfd85bc43ef6367a71"
-        },
-        "7": {
-          "seed": 3298992,
-          "text_sha256": "ce624560276f1fe94035f8c808fd9675640b4d191d418261a1f1369c8f6202d1",
-          "spoken_sha256": "ce624560276f1fe94035f8c808fd9675640b4d191d418261a1f1369c8f6202d1"
-        },
-        "8": {
-          "seed": 3900836,
-          "text_sha256": "179b64367dc5be8dfd316ae1e49f60d436ebe8756e4c4d4b219b72b8100616b1",
-          "spoken_sha256": "179b64367dc5be8dfd316ae1e49f60d436ebe8756e4c4d4b219b72b8100616b1"
-        },
-        "9": {
-          "seed": 3275235,
-          "text_sha256": "9555390298f55127490464de68ffafb6daa4b454b6a572bd947411651928fd97",
-          "spoken_sha256": "9555390298f55127490464de68ffafb6daa4b454b6a572bd947411651928fd97"
-        },
-        "11": {
-          "seed": 4439328,
-          "text_sha256": "1b8ba8b3ee66101b7fbfcfe22b0bd9e00be0cd27f2cf5af4e4674754b7b76767",
-          "spoken_sha256": "1b8ba8b3ee66101b7fbfcfe22b0bd9e00be0cd27f2cf5af4e4674754b7b76767"
-        },
-        "10": {
-          "seed": 13498664,
-          "text_sha256": "aa33aab7c5f9806622ca584a5c75fe73f9a10d6f3ae09d85f646837b4087662e",
-          "spoken_sha256": "aa33aab7c5f9806622ca584a5c75fe73f9a10d6f3ae09d85f646837b4087662e"
-        }
-      }
-    },
-    "16": {
-      "groups": {
-        "2": {
-          "seed": 4526442,
-          "text_sha256": "3b33f022e790e0b1783b704c0ada7f465510080ef2e048d237d8e0b0ea63d352",
-          "spoken_sha256": "3b33f022e790e0b1783b704c0ada7f465510080ef2e048d237d8e0b0ea63d352"
-        },
-        "1": {
-          "seed": 17545278,
-          "text_sha256": "3945c2ffe28e99f49cca1d24fd7a196b411b859dc9961e4028ebb111811cc10c",
-          "spoken_sha256": "3945c2ffe28e99f49cca1d24fd7a196b411b859dc9961e4028ebb111811cc10c"
-        }
-      }
-    },
-    "18": {
-      "groups": {
-        "1": {
-          "seed": 3900843,
-          "text_sha256": "58cf46dc062b5ecd74af7e5e4590d61156c5bf4ca3079ad6e98bcac1befd5ad3",
-          "spoken_sha256": "58cf46dc062b5ecd74af7e5e4590d61156c5bf4ca3079ad6e98bcac1befd5ad3"
-        },
-        "4": {
-          "seed": 4447254,
-          "text_sha256": "83ba230f450612afb5b599a764da3fb3ed67646b5945efa702945b352ce9904f",
-          "spoken_sha256": "83ba230f450612afb5b599a764da3fb3ed67646b5945efa702945b352ce9904f"
-        }
-      }
-    },
-    "22": {
-      "groups": {
-        "1": {
-          "seed": 3259408,
-          "text_sha256": "0be1f4e0fc44a174b39fbc6e492c66512d580a221a44f4603f99e74c5f48ab12",
-          "spoken_sha256": "0be1f4e0fc44a174b39fbc6e492c66512d580a221a44f4603f99e74c5f48ab12"
-        },
-        "4": {
-          "seed": 3869171,
-          "text_sha256": "cb1006d62f69c74672a5dd5e1c8d7ed9817bd5db0f06c97519aba58155cc5ca2",
-          "spoken_sha256": "cb1006d62f69c74672a5dd5e1c8d7ed9817bd5db0f06c97519aba58155cc5ca2"
-        }
-      }
-    },
-    "23": {
-      "groups": {
-        "1": {
-          "seed": 1936936,
-          "text_sha256": "5c0260b3c85cfeea9a70ffeb2b5581be5da73a63ee7a7963294884ef3ac24182",
-          "spoken_sha256": "5c0260b3c85cfeea9a70ffeb2b5581be5da73a63ee7a7963294884ef3ac24182"
-        },
-        "3": {
-          "seed": 3829577,
-          "text_sha256": "31c4741afd0db2ae2a931761b8235825fecf73c64d0a2a14c2c2e52d10b160e8",
-          "spoken_sha256": "31c4741afd0db2ae2a931761b8235825fecf73c64d0a2a14c2c2e52d10b160e8"
-        }
-      }
-    },
-    "27": {
-      "groups": {
-        "2": {
-          "seed": 3235656,
-          "text_sha256": "08290a9cadfe1c5bb776100aa9a1a59085b20f637ac4a2d6126a5b9d57f7fb65",
-          "spoken_sha256": "08290a9cadfe1c5bb776100aa9a1a59085b20f637ac4a2d6126a5b9d57f7fb65"
-        },
-        "3": {
-          "seed": 123489,
-          "text_sha256": "4547adb08a12c8977cd288d67f8ea7147a40a78e59ea63c143cd08c4314a7bac"
-        },
-        "4": {
-          "seed": 3845419,
-          "text_sha256": "8929818997f3084515c7c4d06be2bf06f929d8f0c0ce922ede2fc8af4a85c264",
-          "spoken_sha256": "8929818997f3084515c7c4d06be2bf06f929d8f0c0ce922ede2fc8af4a85c264"
-        },
-        "6": {
-          "seed": 3869176,
-          "text_sha256": "273b7dab5fddfc405798977f3e9820f417c5b27f8db8e5b054bd8f44340c47a3",
-          "spoken_sha256": "273b7dab5fddfc405798977f3e9820f417c5b27f8db8e5b054bd8f44340c47a3"
-        },
-        "1": {
-          "seed": 5801412,
-          "text_sha256": "debed015b75ed65eb4f507a6ca3d72026350ca54f5663dd177f0c91ae2bbe4d6",
-          "spoken_sha256": "debed015b75ed65eb4f507a6ca3d72026350ca54f5663dd177f0c91ae2bbe4d6"
+          "seed": 107627,
+          "text_sha256": "43b35ca016e73e1a5a312c7508b47e73efa8c4df340f99651e116fe96069a4de",
+          "spoken_sha256": "43b35ca016e73e1a5a312c7508b47e73efa8c4df340f99651e116fe96069a4de",
+          "run_on": {
+            "spoken_text": "Then come effective contracts, policies, specifications and decision records; and last, work plans, provisional agreements and personal preferences. ",
+            "cut_sample": 250320
+          }
         }
       }
     },
     "04": {
       "groups": {
-        "1": {
-          "seed": 1928998,
-          "text_sha256": "cfd93a45524d9c75874edf6c5e7ae3ffc8d5595ca4304770be486732980b88ea",
-          "spoken_sha256": "cfd93a45524d9c75874edf6c5e7ae3ffc8d5595ca4304770be486732980b88ea"
-        },
-        "2": {
-          "seed": 4154237,
-          "text_sha256": "a14f08d87a4cf1a8dbe6725910b6d6e0366adf64824dc098fae924d7d09d6538",
-          "spoken_sha256": "a14f08d87a4cf1a8dbe6725910b6d6e0366adf64824dc098fae924d7d09d6538",
+        "4": {
+          "seed": 91790,
+          "text_sha256": "30b4cc6b821882ff16724c483420df7c14032b6b69d33e2eea572e1dfd40ce61",
+          "spoken_sha256": "30b4cc6b821882ff16724c483420df7c14032b6b69d33e2eea572e1dfd40ce61",
           "run_on": {
-            "spoken_text": "Third, name the owner: every important judgment, decision, change and acceptance has an accountable person. Fourth, do not claim false completion: without current evidence matching the claim, call nothing complete, correct, usable or adopted. ",
-            "cut_sample": 329040
+            "spoken_text": "Authority to act cannot make a false fact true, and factual evidence does not itself grant permission to act. ",
+            "cut_sample": 166320
+          }
+        }
+      }
+    },
+    "05": {
+      "groups": {
+        "2": {
+          "seed": 107629,
+          "text_sha256": "8b7e86fcf7224b7c4066f2ce66767fa27cc5f9335178e327993a1cdd639cf94c",
+          "spoken_sha256": "8b7e86fcf7224b7c4066f2ce66767fa27cc5f9335178e327993a1cdd639cf94c"
+        }
+      }
+    },
+    "06": {
+      "groups": {
+        "2": {
+          "seed": 107630,
+          "text_sha256": "18a179640c79801896aa6451ea7faae24b487fce2b42c56b91108597d6918724",
+          "spoken_sha256": "18a179640c79801896aa6451ea7faae24b487fce2b42c56b91108597d6918724",
+          "run_on": {
+            "spoken_text": "Only the affected step stops; other authorized work that does not depend on it may continue.",
+            "cut_sample": 213840
+          }
+        }
+      }
+    },
+    "07": {
+      "groups": {
+        "3": {
+          "seed": 91793,
+          "text_sha256": "9a78f4b9146ea5cb9a17ed812688c80c1554f7c15c63a9e4738b22e205ecebbd",
+          "spoken_sha256": "9a78f4b9146ea5cb9a17ed812688c80c1554f7c15c63a9e4738b22e205ecebbd",
+          "run_on": {
+            "spoken_text": "Standard covers cross-role or extended work, competing options or material uncertainty; the problem, options, execution path and acceptance must be recorded in the existing work record. ",
+            "cut_sample": 219600
           }
         },
+        "7": {
+          "seed": 147226,
+          "text_sha256": "4f1918704de8cb375d0f649a0943e77f311e1f962ecfb13382c1575af9470904",
+          "spoken_sha256": "4f1918704de8cb375d0f649a0943e77f311e1f962ecfb13382c1575af9470904",
+          "run_on": {
+            "spoken_text": "Where policy or an authorized decision requires a separate reviewer, the author cannot fill that role; technical checks support review, but replace neither judgment, authorization nor human acceptance. ",
+            "cut_sample": 171600
+          }
+        }
+      }
+    },
+    "10": {
+      "groups": {
         "5": {
-          "seed": 4558106,
-          "text_sha256": "49c85c0060115052a3a7c9c05759a96773e65a5e7a063c6800c38de62e1382dc",
-          "spoken_sha256": "49c85c0060115052a3a7c9c05759a96773e65a5e7a063c6800c38de62e1382dc"
+          "seed": 91796,
+          "text_sha256": "7c38101f1127cc256b2cf4aeaa85c110e8c7b3a41e439b2778fca7cd1535d581",
+          "spoken_sha256": "7c38101f1127cc256b2cf4aeaa85c110e8c7b3a41e439b2778fca7cd1535d581",
+          "run_on": {
+            "spoken_text": "Before any comparison, the researcher writes the hypothesis, and the observation that would refute it, into the work record. ",
+            "cut_sample": 146640
+          }
+        }
+      }
+    },
+    "13": {
+      "groups": {
+        "5": {
+          "seed": 131394,
+          "text_sha256": "8b89b00683da27e57d20be049d4eb132bd0047eacaa3f6f3bb4228798ce9d36d",
+          "spoken_sha256": "8b89b00683da27e57d20be049d4eb132bd0047eacaa3f6f3bb4228798ce9d36d"
         },
         "8": {
-          "seed": 4447240,
-          "text_sha256": "cc589af5dbceaae419ca868c517f34c7d746ff01eda3dd5fd31c1eb04f679033",
-          "spoken_sha256": "cc589af5dbceaae419ca868c517f34c7d746ff01eda3dd5fd31c1eb04f679033"
+          "seed": 99718,
+          "text_sha256": "9d494c01e9a2d8059f667920a25488d7b899e392e0b7db40e14ba82f7ff6f7a1",
+          "spoken_sha256": "9d494c01e9a2d8059f667920a25488d7b899e392e0b7db40e14ba82f7ff6f7a1"
+        }
+      }
+    },
+    "01": {
+      "groups": {
+        "8": {
+          "seed": 91787,
+          "text_sha256": "5d96e5d47e1edd953a1c49c4061bb9cf91833681c98ccd92b30e7a830d249302",
+          "spoken_sha256": "5d96e5d47e1edd953a1c49c4061bb9cf91833681c98ccd92b30e7a830d249302"
+        }
+      }
+    },
+    "08": {
+      "groups": {
+        "3": {
+          "seed": 99713,
+          "text_sha256": "001c57350626c8377630caea25d314072acb36085a8535f7811c1df0b7319fce",
+          "spoken_sha256": "001c57350626c8377630caea25d314072acb36085a8535f7811c1df0b7319fce"
+        }
+      }
+    },
+    "17": {
+      "groups": {
+        "4": {
+          "seed": 99722,
+          "text_sha256": "099efe098934d82579cc9e03fb0d54def6153bcb846aa75dc673c3a75eac2275",
+          "spoken_sha256": "099efe098934d82579cc9e03fb0d54def6153bcb846aa75dc673c3a75eac2275"
+        },
+        "6": {
+          "seed": 107641,
+          "text_sha256": "abb04ecd1a9a0ea6bf021a00b8d271f901eaf5b89d72215dd7ef10baf3cfe4aa",
+          "spoken_sha256": "abb04ecd1a9a0ea6bf021a00b8d271f901eaf5b89d72215dd7ef10baf3cfe4aa"
+        },
+        "7": {
+          "seed": 107641,
+          "text_sha256": "f936ea52e9ca31ea1c1e851b8cb3f92a9f485067fbee40c8621cd3474cca8886",
+          "spoken_sha256": "f936ea52e9ca31ea1c1e851b8cb3f92a9f485067fbee40c8621cd3474cca8886"
         }
       }
     },
     "19": {
       "groups": {
         "3": {
-          "seed": 3829573,
-          "text_sha256": "2a464712db68a49050bf2776a67f4f25b9d2376440b256948493330db76990d5",
-          "spoken_sha256": "2a464712db68a49050bf2776a67f4f25b9d2376440b256948493330db76990d5"
-        },
-        "1": {
-          "seed": 4550202,
-          "text_sha256": "8649a9c0491ea95c6015ccc0d5ae28f4217adafb8e157f2ce8226a2d8e2c757d",
-          "spoken_sha256": "8649a9c0491ea95c6015ccc0d5ae28f4217adafb8e157f2ce8226a2d8e2c757d"
-        },
-        "2": {
-          "seed": 4510607,
-          "text_sha256": "fa1decd1934818e3e17766e941a2ffbfc5f48a5371e0590398069c203f1afd81",
-          "spoken_sha256": "fa1decd1934818e3e17766e941a2ffbfc5f48a5371e0590398069c203f1afd81"
-        }
-      }
-    },
-    "17": {
-      "groups": {
-        "1": {
-          "seed": 3877085,
-          "text_sha256": "44576720159e122d663e19e0b849a6f576d884aee6ff857839bab45ee98e8b7a",
-          "spoken_sha256": "44576720159e122d663e19e0b849a6f576d884aee6ff857839bab45ee98e8b7a"
-        },
-        "2": {
-          "seed": 5484642,
-          "text_sha256": "3f118b8f8b13a749b3c137b33b4a1970e8a92511a132fd836738fb6f8ca2bdad",
-          "spoken_sha256": "3f118b8f8b13a749b3c137b33b4a1970e8a92511a132fd836738fb6f8ca2bdad"
-        },
-        "4": {
-          "seed": 1311329,
-          "text_sha256": "0bc67124b99bf61fe82bce12a3557a9981a78960401166b60961e6db300d69ef",
-          "spoken_sha256": "0bc67124b99bf61fe82bce12a3557a9981a78960401166b60961e6db300d69ef"
-        },
-        "3": {
-          "seed": 15866451,
-          "text_sha256": "e0de00938fce8ae00a3b9cc84b83653440e204f33f943a7fc04bce57fc677ad8",
-          "spoken_sha256": "e0de00938fce8ae00a3b9cc84b83653440e204f33f943a7fc04bce57fc677ad8",
+          "seed": 107643,
+          "text_sha256": "2d9aa759d849961453fa06df76ce6e2666fd8d77f59ceafc94f865ca89def601",
+          "spoken_sha256": "2d9aa759d849961453fa06df76ce6e2666fd8d77f59ceafc94f865ca89def601",
           "run_on": {
-            "spoken_text": "When evidence is missing, narrow the claim.",
-            "cut_sample": 186960
+            "spoken_text": "'Agreed in principle' and 'continue progressing' are not decisions. ",
+            "cut_sample": 252240
           }
-        }
-      }
-    },
-    "29": {
-      "groups": {
-        "1": {
-          "seed": 3639527,
-          "text_sha256": "44dc96fe363e75eead5e726c09a38b764971490125fd245961f1ddb06984a200",
-          "spoken_sha256": "44dc96fe363e75eead5e726c09a38b764971490125fd245961f1ddb06984a200"
-        },
-        "2": {
-          "seed": 3908773,
-          "text_sha256": "cb23ecab9d372c09f18916550e6ba6ecc1c9b7c15fceb00bbdd4d6e1b957354b",
-          "spoken_sha256": "cb23ecab9d372c09f18916550e6ba6ecc1c9b7c15fceb00bbdd4d6e1b957354b"
-        },
-        "4": {
-          "seed": 3203982,
-          "text_sha256": "01e87a6818be6dd9afe9aa014246bfd9aa7cca5c290c30df2b341e410de02d09",
-          "spoken_sha256": "01e87a6818be6dd9afe9aa014246bfd9aa7cca5c290c30df2b341e410de02d09"
-        },
-        "5": {
-          "seed": 5841009,
-          "text_sha256": "2578590dabfe7edb27f913cfea39bc988e30de0b71caa6c2f308c94405a572c7",
-          "spoken_sha256": "2578590dabfe7edb27f913cfea39bc988e30de0b71caa6c2f308c94405a572c7",
-          "run_on": {
-            "spoken_text": "Urgency does not make an uncertain result reliable, or grant authority. If recording would delay the response, contain first, then complete the record. Record who decided what, on which facts and authority, how long the measure lasts, who takes over, and when to roll back. Then verify the correction on affected data and dependent uses, and review the cause. Treat a recurring kind of exception as a mechanism problem.",
-            "cut_sample": 242640
-          }
-        },
-        "6": {
-          "seed": 5405464,
-          "text_sha256": "db836f204d85abb75b73832f38cd3ddc30a959700a78bb132b195dc4c0116e06",
-          "spoken_sha256": "db836f204d85abb75b73832f38cd3ddc30a959700a78bb132b195dc4c0116e06"
-        }
-      }
-    },
-    "12": {
-      "groups": {
-        "1": {
-          "seed": 4502681,
-          "text_sha256": "293b0992547ec81c4ee6673f1031fcdf6ce8d7056479a7a4a6afb5200aee4aa7",
-          "spoken_sha256": "293b0992547ec81c4ee6673f1031fcdf6ce8d7056479a7a4a6afb5200aee4aa7"
-        },
-        "2": {
-          "seed": 3298993,
-          "text_sha256": "c8160855886582534bc062d258464be07958306bf67c3ac9dfcb4c830d76cb31",
-          "spoken_sha256": "c8160855886582534bc062d258464be07958306bf67c3ac9dfcb4c830d76cb31"
-        },
-        "4": {
-          "seed": 3203965,
-          "text_sha256": "afcfe8ce9e1d51b33809c24530e475de894ca08684db4ef7c874b7be80f90087",
-          "spoken_sha256": "afcfe8ce9e1d51b33809c24530e475de894ca08684db4ef7c874b7be80f90087"
-        },
-        "3": {
-          "seed": 5389609,
-          "text_sha256": "0e2b742cf9d5c4e884e87bd1288e208e9e02d0e2717953a2ff301d3605fa92bf",
-          "spoken_sha256": "0e2b742cf9d5c4e884e87bd1288e208e9e02d0e2717953a2ff301d3605fa92bf"
-        }
-      }
-    },
-    "14": {
-      "groups": {
-        "1": {
-          "seed": 3853325,
-          "text_sha256": "16e0111ea9cb43a4347e15a9068e324224b6a211d360a96875810303b0685d72",
-          "spoken_sha256": "16e0111ea9cb43a4347e15a9068e324224b6a211d360a96875810303b0685d72"
-        },
-        "4": {
-          "seed": 18250067,
-          "text_sha256": "6839160141f6727eb559f9b13739867df5f9b45024526b423ad00fea384bbfb5",
-          "spoken_sha256": "6839160141f6727eb559f9b13739867df5f9b45024526b423ad00fea384bbfb5"
-        },
-        "3": {
-          "seed": 18226310,
-          "text_sha256": "d397ca3bfc3161f8f0dfd7d1ad62979d170cc25045224bdac9e30c5d132bab96",
-          "spoken_sha256": "d397ca3bfc3161f8f0dfd7d1ad62979d170cc25045224bdac9e30c5d132bab96"
-        }
-      }
-    },
-    "26": {
-      "groups": {
-        "2": {
-          "seed": 3829580,
-          "text_sha256": "54ef79fed1c32029b57dfa1316d246956e4bbe0ac9b3ddf33e30ed602c320bf3",
-          "spoken_sha256": "54ef79fed1c32029b57dfa1316d246956e4bbe0ac9b3ddf33e30ed602c320bf3"
-        },
-        "3": {
-          "seed": 18218403,
-          "text_sha256": "d805142728f12bead418da297dd43bd9d56f6c1044e0ccc02977ea8151fac662",
-          "spoken_sha256": "d805142728f12bead418da297dd43bd9d56f6c1044e0ccc02977ea8151fac662"
-        }
-      }
-    },
-    "07": {
-      "groups": {
-        "2": {
-          "seed": 3291069,
-          "text_sha256": "5d376a43a8518b69df5d069c9b5eaeb41b8b456ea30f297aef6c51f3f0d3877e",
-          "spoken_sha256": "5d376a43a8518b69df5d069c9b5eaeb41b8b456ea30f297aef6c51f3f0d3877e"
-        },
-        "3": {
-          "seed": 1327157,
-          "text_sha256": "61c4d714919030fd31048ac472c32cb236f657810f25f2836c87daf3b5cac300",
-          "spoken_sha256": "61c4d714919030fd31048ac472c32cb236f657810f25f2836c87daf3b5cac300"
-        },
-        "4": {
-          "seed": 1295481,
-          "text_sha256": "b98a036eadbfec808c62ba37d9ac153b0ee4fb69e8dd79c74fb577bb7758413a",
-          "spoken_sha256": "b98a036eadbfec808c62ba37d9ac153b0ee4fb69e8dd79c74fb577bb7758413a"
-        },
-        "6": {
-          "seed": 13577850,
-          "text_sha256": "730b556683640b4a27e75a35e91e03a906b7182d12185696aa4c9a28470f0a93",
-          "spoken_sha256": "730b556683640b4a27e75a35e91e03a906b7182d12185696aa4c9a28470f0a93"
-        }
-      }
-    },
-    "01": {
-      "groups": {
-        "3": {
-          "seed": 4550184,
-          "text_sha256": "c03a9f759a2185a5836b7daaa8a52ed106c8701fbb6eaa450a02ed4e2e917b70",
-          "spoken_sha256": "c03a9f759a2185a5836b7daaa8a52ed106c8701fbb6eaa450a02ed4e2e917b70"
-        },
-        "4": {
-          "seed": 3924583,
-          "text_sha256": "5fb4e5c66d09c3f728c6c7243bbe23c9a92f944edd744e8711bf593dc960d254",
-          "spoken_sha256": "5fb4e5c66d09c3f728c6c7243bbe23c9a92f944edd744e8711bf593dc960d254"
-        }
-      }
-    },
-    "13": {
-      "groups": {
-        "2": {
-          "seed": 11107128,
-          "text_sha256": "cf94186be0e98ef63e522cebf7b85b34db7106d65711e0f7bd7f92a89d3c68b4",
-          "spoken_sha256": "cf94186be0e98ef63e522cebf7b85b34db7106d65711e0f7bd7f92a89d3c68b4"
-        },
-        "1": {
-          "seed": 4455168,
-          "text_sha256": "42239e71f74d13fccf8995a71283698e655950ab913fe5626e2864a7c7eba878",
-          "spoken_sha256": "42239e71f74d13fccf8995a71283698e655950ab913fe5626e2864a7c7eba878"
-        },
-        "3": {
-          "seed": 4463087,
-          "text_sha256": "ad00a59d1f984abd0a4c21c09f32f81a55675189c3d1270fddc3b4c37f5ac20b",
-          "spoken_sha256": "ad00a59d1f984abd0a4c21c09f32f81a55675189c3d1270fddc3b4c37f5ac20b"
-        }
-      }
-    },
-    "15": {
-      "groups": {
-        "2": {
-          "seed": 3243563,
-          "text_sha256": "65c2004d07ea1f5532e336df49cf13e4998f2da5e65043fb26ff3501d27f6258",
-          "spoken_sha256": "65c2004d07ea1f5532e336df49cf13e4998f2da5e65043fb26ff3501d27f6258"
-        },
-        "3": {
-          "seed": 3916678,
-          "text_sha256": "e803e9e6e0da5573ed384d7488409e4298a96faf9cad973bd2992cbf5e0b86b1",
-          "spoken_sha256": "e803e9e6e0da5573ed384d7488409e4298a96faf9cad973bd2992cbf5e0b86b1"
-        },
-        "4": {
-          "seed": 1287570,
-          "text_sha256": "2270d6e7e525fb41bb5ddd5aa39ee178ba8abaa1222d7dd3f56cea604e543b89",
-          "spoken_sha256": "2270d6e7e525fb41bb5ddd5aa39ee178ba8abaa1222d7dd3f56cea604e543b89"
-        },
-        "5": {
-          "seed": 1366760,
-          "text_sha256": "a71bd2b55c57ef5c8ab288d8b20b2dc88e91440c83a42cb8c9d50d8f03f95545",
-          "spoken_sha256": "a71bd2b55c57ef5c8ab288d8b20b2dc88e91440c83a42cb8c9d50d8f03f95545"
-        },
-        "1": {
-          "seed": 5967699,
-          "text_sha256": "160d140f8e86cf02cbd2662aa86d72c660214567e259801047784e0807657e9f",
-          "spoken_sha256": "160d140f8e86cf02cbd2662aa86d72c660214567e259801047784e0807657e9f"
-        }
-      }
-    },
-    "21": {
-      "groups": {
-        "3": {
-          "seed": 17426498,
-          "text_sha256": "7f14d22a5c2b55c5d06a459baf3c97b645b611d6baa0babde5a71be48d2184fc",
-          "spoken_sha256": "7f14d22a5c2b55c5d06a459baf3c97b645b611d6baa0babde5a71be48d2184fc"
-        },
-        "4": {
-          "seed": 3837494,
-          "text_sha256": "c9beecbbdce48a9d090e914be7a158669a80c38e81dfb2c7bbf251b336212a95",
-          "spoken_sha256": "c9beecbbdce48a9d090e914be7a158669a80c38e81dfb2c7bbf251b336212a95"
-        },
-        "5": {
-          "seed": 99726,
-          "text_sha256": "1ae73959cef83c85260d686842cdfc7a2caf0ffc8adb067ef3d378257941f928"
-        },
-        "2": {
-          "seed": 13577864,
-          "text_sha256": "ba56853d1981314adc7fe5dbec0211ae13ede4262085f9c22270976f1eca6a87",
-          "spoken_sha256": "ba56853d1981314adc7fe5dbec0211ae13ede4262085f9c22270976f1eca6a87"
-        }
-      }
-    },
-    "09": {
-      "groups": {
-        "2": {
-          "seed": 3877077,
-          "text_sha256": "a7a7a18e842122d93aa671a2cb84263642f5ff2bb0ce1675ac38c90d782d60aa",
-          "spoken_sha256": "a7a7a18e842122d93aa671a2cb84263642f5ff2bb0ce1675ac38c90d782d60aa"
-        },
-        "3": {
-          "seed": 3924591,
-          "text_sha256": "00ecbf066d167278dbe1c5545bc351b75d32fd5aea7d5d65b7b5124c0f04d46f",
-          "spoken_sha256": "00ecbf066d167278dbe1c5545bc351b75d32fd5aea7d5d65b7b5124c0f04d46f"
-        },
-        "4": {
-          "seed": 3821644,
-          "text_sha256": "4d522efa4a71cac2b15deef4a3dfb3164b543b59e813fe71360123bb36cb32ca",
-          "spoken_sha256": "4d522efa4a71cac2b15deef4a3dfb3164b543b59e813fe71360123bb36cb32ca"
-        },
-        "1": {
-          "seed": 17497757,
-          "text_sha256": "15dc02f6b01fd68ce4afc94e2553e822bc8c170ce0fcb66c7f7f730e713c2589",
-          "spoken_sha256": "15dc02f6b01fd68ce4afc94e2553e822bc8c170ce0fcb66c7f7f730e713c2589"
-        }
-      }
-    },
-    "10": {
-      "groups": {
-        "1": {
-          "seed": 1913166,
-          "text_sha256": "896ba8255445cac438c8b592cbd5f7d36e77c8fc1c8f7ba76e590b6b08671c6b",
-          "spoken_sha256": "896ba8255445cac438c8b592cbd5f7d36e77c8fc1c8f7ba76e590b6b08671c6b"
-        },
-        "2": {
-          "seed": 17537353,
-          "text_sha256": "5b430fdd8459179e567b9bb6636b82a2cebc83b1cf8bd13aea1f3524e314e741",
-          "spoken_sha256": "5b430fdd8459179e567b9bb6636b82a2cebc83b1cf8bd13aea1f3524e314e741"
-        },
-        "6": {
-          "seed": 3845402,
-          "text_sha256": "508f08334781fa03eb78adc20c6587cafe568d9956c0f746a367bc2fc1694504",
-          "spoken_sha256": "508f08334781fa03eb78adc20c6587cafe568d9956c0f746a367bc2fc1694504"
-        },
-        "3": {
-          "seed": 4463084,
-          "text_sha256": "212d3b952502843cf7774ab4a118cc1fef924fbb55ecb2ed634c719f1d23da1a",
-          "spoken_sha256": "212d3b952502843cf7774ab4a118cc1fef924fbb55ecb2ed634c719f1d23da1a"
-        }
-      }
-    },
-    "24": {
-      "groups": {
-        "1": {
-          "seed": 2190345,
-          "text_sha256": "d711d5f9fa1492e0e3249ae6edb180568c998553fe823b73fed236c2cc4af3e7",
-          "spoken_sha256": "d711d5f9fa1492e0e3249ae6edb180568c998553fe823b73fed236c2cc4af3e7"
-        },
-        "4": {
-          "seed": 2269535,
-          "text_sha256": "188fbc0402092490b35627df1b176daa4d751ed5dfbe95c9b6ec9eb3506772b0",
-          "spoken_sha256": "188fbc0402092490b35627df1b176daa4d751ed5dfbe95c9b6ec9eb3506772b0"
-        },
-        "3": {
-          "seed": 3900849,
-          "text_sha256": "e2e9a5feea936989dc99565e6fe3b400624a21aad67aacb57fc8f1ba9eb9c7be",
-          "spoken_sha256": "e2e9a5feea936989dc99565e6fe3b400624a21aad67aacb57fc8f1ba9eb9c7be"
         }
       }
     },
     "20": {
       "groups": {
         "2": {
-          "seed": 17537363,
-          "text_sha256": "d79e5c59890faeb10703d49fdcbd8717539bf468871562ec102473f25be493fb",
-          "spoken_sha256": "d79e5c59890faeb10703d49fdcbd8717539bf468871562ec102473f25be493fb"
+          "seed": 107644,
+          "text_sha256": "64c16807c4028993e0909db68a117baf110ce92e9c49edd1388cafe7ad2f9a0a",
+          "spoken_sha256": "64c16807c4028993e0909db68a117baf110ce92e9c49edd1388cafe7ad2f9a0a",
+          "run_on": {
+            "spoken_text": "Even checked output becomes a team fact only once its source and limits are recorded in the authoritative system.",
+            "cut_sample": 252240
+          }
+        }
+      }
+    },
+    "21": {
+      "groups": {
+        "3": {
+          "seed": 91807,
+          "text_sha256": "c828697a338066d28f05a217b11aa4f1b21c63c3e9a2c3ef565e614d44c960dc",
+          "spoken_sha256": "c828697a338066d28f05a217b11aa4f1b21c63c3e9a2c3ef565e614d44c960dc",
+          "run_on": {
+            "spoken_text": "For other dates the research team kept no delivery from the time; the Agent stopped there as delegated and completed the rest. ",
+            "cut_sample": 204720
+          }
+        }
+      }
+    },
+    "23": {
+      "groups": {
+        "4": {
+          "seed": 91809,
+          "text_sha256": "570268299530c503100fd42a944081cd191c05f00c72ace8b4c013912763d697",
+          "spoken_sha256": "570268299530c503100fd42a944081cd191c05f00c72ace8b4c013912763d697"
+        },
+        "2": {
+          "seed": 107647,
+          "text_sha256": "33f8d9c94c68d0f653bd06b35797b5c4ad96c7911e2c5b9a2287ea4d99832613",
+          "spoken_sha256": "33f8d9c94c68d0f653bd06b35797b5c4ad96c7911e2c5b9a2287ea4d99832613"
+        },
+        "5": {
+          "seed": 107647,
+          "text_sha256": "ab067565512cce7d6d3fcfea84e259266d41a7d1b41197c995db74d4340cd087",
+          "spoken_sha256": "ab067565512cce7d6d3fcfea84e259266d41a7d1b41197c995db74d4340cd087"
+        },
+        "3": {
+          "seed": 155161,
+          "text_sha256": "da61340d91501505cb5698c4b88d70fbc9162bbdd643a92edcdcbf4e02b615cc",
+          "spoken_sha256": "da61340d91501505cb5698c4b88d70fbc9162bbdd643a92edcdcbf4e02b615cc",
+          "run_on": {
+            "spoken_text": "Containment, direct repair and prevention of recurrence should be distinct layers; the first two alone are no systemic fix. Prevention must use the lightest measure sufficient for the risk, and an existing asset must be improved or linked before another is created. ",
+            "cut_sample": 215760
+          }
+        }
+      }
+    },
+    "24": {
+      "groups": {
+        "5": {
+          "seed": 107648,
+          "text_sha256": "2436326e553d227e2fa4039f9f906d307d6a2881c40983f0b992119d7a1769c5",
+          "spoken_sha256": "2436326e553d227e2fa4039f9f906d307d6a2881c40983f0b992119d7a1769c5",
+          "run_on": {
+            "spoken_text": "The model review lead checks the narrowed backtest against them and accepts it: it states which dates it covers, which remain unproved, and that the researcher will obtain the missing snapshots from the vendor. ",
+            "cut_sample": 89040
+          }
+        }
+      }
+    },
+    "25": {
+      "groups": {
+        "1": {
+          "seed": 91811,
+          "text_sha256": "f9c79bf88fadf9ec7e96dad523d067e0089c513cccdb58c48f0e6364ddf0c1ee",
+          "spoken_sha256": "f9c79bf88fadf9ec7e96dad523d067e0089c513cccdb58c48f0e6364ddf0c1ee",
+          "run_on": {
+            "spoken_text": "High-risk signals must be escalated when observed, and a calendar must not delay containment or a decision. ",
+            "cut_sample": 220320
+          }
+        }
+      }
+    },
+    "26": {
+      "groups": {
+        "12": {
+          "seed": 107650,
+          "text_sha256": "118560a5aa2302f6e13e373e33b77e55094efdc0f9230441652e3dd34c61a51c",
+          "spoken_sha256": "118560a5aa2302f6e13e373e33b77e55094efdc0f9230441652e3dd34c61a51c",
+          "run_on": {
+            "spoken_text": "The eight grades fall into four bands: tools, craft, method and direction. ",
+            "cut_sample": 154320
+          }
+        },
+        "4": {
+          "seed": 107650,
+          "text_sha256": "37210c3bb20da72b302c3901c74b8f7deb283aff2d0ae477d8559e95cd7ef2cc",
+          "spoken_sha256": "37210c3bb20da72b302c3901c74b8f7deb283aff2d0ae477d8559e95cd7ef2cc"
+        }
+      }
+    },
+    "27": {
+      "groups": {
+        "2": {
+          "seed": 107651,
+          "text_sha256": "834ea8f13c897a75a183a6e2c36e559e29635b9559d483a37fb2b45a1326caf5",
+          "spoken_sha256": "834ea8f13c897a75a183a6e2c36e559e29635b9559d483a37fb2b45a1326caf5"
+        },
+        "3": {
+          "seed": 107651,
+          "text_sha256": "c9adcbf9b5eef81584724a176dc8ddfeb3e84038e1cb9ae0a7d60f9aea6b1154",
+          "spoken_sha256": "c9adcbf9b5eef81584724a176dc8ddfeb3e84038e1cb9ae0a7d60f9aea6b1154",
+          "run_on": {
+            "spoken_text": "The delegation, the escalation, the decision record, the hypothesis written down in advance, and the check with its trial run, all left by this period's work, are records of that kind. ",
+            "cut_sample": 166080
+          }
+        },
+        "5": {
+          "seed": 147246,
+          "text_sha256": "3834e17458216c859d4f03fe81135d54c23421552a0faaabb526d5998fcb3259",
+          "spoken_sha256": "3834e17458216c859d4f03fe81135d54c23421552a0faaabb526d5998fcb3259",
+          "run_on": {
+            "spoken_text": "Whatever the other records show, the tier is D when any of three conditions holds: a requirement the period's assignments touched has no result that was accepted and used; an agreed improvement period ended in the period with a requirement it named still not met; or the work crossed the same non-negotiable boundary twice or more in the period. ",
+            "cut_sample": 234960
+          }
+        },
+        "8": {
+          "seed": 107651,
+          "text_sha256": "2e5059220fd37c18a916cd6b1e09dd5ad6ea77216988e424cde7817a2e455568",
+          "spoken_sha256": "2e5059220fd37c18a916cd6b1e09dd5ad6ea77216988e424cde7817a2e455568"
+        }
+      }
+    },
+    "29": {
+      "groups": {}
+    },
+    "28": {
+      "groups": {
+        "5": {
+          "seed": 202680,
+          "text_sha256": "11b4b43a642c63f80052774611e24a0386873d197e9adce923d735d2f2d71834",
+          "spoken_sha256": "11b4b43a642c63f80052774611e24a0386873d197e9adce923d735d2f2d71834"
+        },
+        "7": {
+          "seed": 99733,
+          "text_sha256": "5f4ac26fb77bfbe01be41defd1ed113d0480979df6f87194c0b750d350cefa02",
+          "spoken_sha256": "5f4ac26fb77bfbe01be41defd1ed113d0480979df6f87194c0b750d350cefa02"
+        }
+      }
+    },
+    "15": {
+      "groups": {
+        "6": {
+          "seed": 107639,
+          "text_sha256": "f6c87ceec0b7b148754e15923003f145ce8330d1635a2f70df08c722b908605d",
+          "spoken_sha256": "f6c87ceec0b7b148754e15923003f145ce8330d1635a2f70df08c722b908605d"
         }
       }
     }
-  },
-  "performance_recording": {
-    "receipt": "build/evidence/editions/en/ear-first/narration-receipt.json",
-    "alignment": "build/evidence/editions/en/ear-first/alignment.json"
   }
 }

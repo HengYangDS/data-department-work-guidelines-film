@@ -70,7 +70,7 @@ en = { rendering = "Agent", forms = ["Agents"] }
 id = "source-of-truth"
 term = "source of truth"
 essence = "The authoritative record of a fact or asset, against every report, cache and summary derived from it."
-source = { path = "docs/data.md", quote = "Reports, catalogs, caches, and Agent summaries are projections; none may quietly become the source of truth." }
+source = { path = "docs/data.md", quote = "Reports, catalogs, caches, and Agent summaries are projections; none may become the source of truth without an explicit, authorized designation." }
 zh = { rendering = "权威来源" }
 en = { rendering = "source of truth" }
 
@@ -86,7 +86,7 @@ en = { rendering = "lead", forms = ["leads"], avoid = ["clue", "clues"] }
 id = "qualified-for-use"
 term = "qualify data for a use"
 essence = "Showing that data's meaning, quality, permission and reproducibility fit one stated use before it is trusted."
-source = { path = "docs/data.md", quote = "Qualify data for a specific use before treating it as trusted." }
+source = { path = "docs/data.md", quote = "You must qualify data for a specific use before treating it as trusted." }
 zh = { rendering = "证明适合" }
 en = { rendering = "shown fit", forms = ["qualified"] }
 
@@ -121,3 +121,148 @@ essence = "A view derived from records for people to read, which is only a lead.
 source = { path = "docs/charter.md", quote = "Secondhand accounts, caches, generated views, Agent output, and memory are leads, not verified facts." }
 zh = { rendering = "派生视图" }
 en = { rendering = "generated view", forms = ["generated views"] }
+
+# The fused film's new concepts, approved with the sheet of chapters 1 to 5 (23 November 23:59).
+# 说明：原文：数值对相关的人或系统变得可以获得的时间，不是后来查询的时间。旁白也说「可以获得」。
+[[concept]]
+id = "availability-time"
+term = "availability time"
+essence = "When a value became accessible to the relevant user or system, not when someone later queried it."
+source = { path = "docs/data.md", quote = "Availability time is when a value became accessible" }
+zh = { rendering = "可得时间", forms = ["可以获得"] }
+en = { rendering = "availability time", forms = ["available"] }
+
+# 说明：在讲明的条件下放行一项具体用途；另一个可选的说法是「使用准入」，见本节表下。
+[[concept]]
+id = "use-admission"
+term = "use admission"
+essence = "The decision that permits one specified use of data under stated conditions; adoption is observed use within them."
+source = { path = "docs/data.md", quote = "Use admission permits a specified use under stated" }
+zh = { rendering = "用途准入" }
+en = { rendering = "use admission" }
+
+# 说明：证据和权限不足时数据的标签之一，与「临时的」「限定用途的」「有待核验」并列。
+[[concept]]
+id = "exploratory"
+term = "exploratory"
+essence = "The label of data, or of a proposed use, that the evidence and permission do not yet support as trusted."
+source = { path = "docs/data.md", quote = "You must keep the proposed use exploratory within its authorized scope until the evidence supports it." }
+zh = { rendering = "探索性", forms = ["探索"] }
+en = { rendering = "exploratory" }
+
+# 说明：宪章的四条不可越过的界限；「底线」是完整版已用的说法。
+[[concept]]
+id = "non-negotiable-boundary"
+term = "non-negotiable boundary"
+essence = "One of four limits that hold in every task: tell the truth, stay in bounds, name the owner, do not claim false completion."
+source = { path = "docs/charter.md", quote = "Four Non-Negotiable Boundaries" }
+zh = { rendering = "底线" }
+en = { rendering = "boundary", forms = ["boundaries", "non-negotiable"] }
+
+# 说明：L0、L1、L2 三档；旁白说档名，不说字母，与完整版一致。
+[[concept]]
+id = "risk-level"
+term = "risk level"
+essence = "Low risk, standard or high risk: the level that sets a task's form, never whether a duty exists."
+source = { path = "docs/charter.md", quote = "Risk determines the form" }
+zh = { rendering = "风险", forms = ["低风险档", "标准档", "高风险档"] }
+en = { rendering = "risk", forms = ["low risk", "standard", "standard risk", "high risk", "high-risk"] }
+
+# 说明：审查实际的事实、推理、改动和证据，不采信作者或智能体自己的说法。
+[[concept]]
+id = "independent-review"
+term = "independent review"
+essence = "Review of the actual facts, reasoning, changes and evidence, not of the author's or Agent's own account."
+source = { path = "docs/charter.md", quote = "Independent review examines the actual facts" }
+zh = { rendering = "独立评审", forms = ["评审"] }
+en = { rendering = "independent review", forms = ["review"] }
+
+# 说明：对整项任务的端到端结果负责的人；案例里是研究员。
+[[concept]]
+id = "task-lead"
+term = "task lead"
+essence = "The person accountable for a task's goal, boundary and end-to-end result."
+source = { path = "docs/data.md", quote = "task lead brings the evidence and open risks to the decision owner and acceptor" }
+zh = { rendering = "任务负责人" }
+en = { rendering = "task lead", forms = ["leads the task"] }
+
+# 说明：经授权确认约定结果的人；案例里是模型复核负责人。
+[[concept]]
+id = "acceptor"
+term = "acceptor"
+essence = "The authorized person who confirms the agreed result after examining the actual work."
+source = { path = "docs/human-agent.md", quote = "Confirm agreed completion when authorized." }
+zh = { rendering = "验收人", forms = ["验收"] }
+en = { rendering = "acceptor", forms = ["accept", "accepts", "acceptance"] }
+
+# 说明：用历史数据模拟过去的决策；指南原例的说法。
+[[concept]]
+id = "backtest"
+term = "backtest"
+essence = "A simulation of earlier decisions on historical data, which needs the values available at each decision time."
+source = { path = "docs/data.md", quote = "A researcher wants to backtest a strategy by" }
+zh = { rendering = "回测" }
+en = { rendering = "backtest", forms = ["backtests"] }
+
+# 说明：某一时刻存下的数据原样；指南原例要的是更正之前的快照。
+[[concept]]
+id = "snapshot"
+term = "snapshot"
+essence = "A copy of data as it stood at one time, such as the vendor's earlier delivery before the correction."
+source = { path = "docs/data.md", quote = "Obtain the earlier snapshot" }
+zh = { rendering = "快照" }
+en = { rendering = "snapshot", forms = ["snapshots"] }
+
+# 说明：报告、目录、缓存和智能体的摘要，未经授权指定，不能成为权威来源。
+[[concept]]
+id = "projection"
+term = "projection"
+essence = "A report, catalog, cache or Agent summary derived from a source, which is no source of truth without an authorized designation."
+source = { path = "docs/data.md", quote = "Agent summaries are projections" }
+zh = { rendering = "投影" }
+en = { rendering = "projection", forms = ["projections"] }
+
+# 说明：确定含义、质量要求和适用用途的负责人；含义冲突要交给他们。
+[[concept]]
+id = "domain-owner"
+term = "domain owner"
+essence = "The owner who defines meaning, quality requirements and suitable uses, and to whom conflicting meanings go."
+source = { path = "docs/data.md", quote = "bring conflicting meanings to the authorized domain owners" }
+zh = { rendering = "领域负责人" }
+en = { rendering = "domain owner", forms = ["domain owners"] }
+
+# 说明：成员已证明能可靠承担的责任；本身不授予权限。第十章用。
+[[concept]]
+id = "grade"
+term = "grade"
+essence = "The responsibility a member has shown they can reliably carry; it grants no authority itself."
+source = { path = "docs/grow.md", quote = "A grade states the responsibility a member" }
+zh = { rendering = "职级" }
+en = { rendering = "grade", forms = ["grades"] }
+
+# 说明：一段时期的工作，按成员本人的职级评定，S 到 D 五个等级（指南 10.0.0 起；此前是 S 到 E 六个）；11 月 24 日 09:12 批准由「档次」改为「评定等级」，「档次」不再使用。第十章用。
+[[concept]]
+id = "tier"
+term = "tier"
+essence = "The judgment of a member's work over one period, read at the member's own grade."
+source = { path = "docs/grow.md", quote = "A tier judges a member's work over one" }
+zh = { rendering = "评定等级", avoid = ["档次"] }
+en = { rendering = "tier", forms = ["tiers"] }
+
+# 说明：一件工作的交付风险，一到五分；与档次、职级是三种不同的评判。第十章用。
+[[concept]]
+id = "work-score"
+term = "work score"
+essence = "The judgment of one piece of work's delivery risk, from 1 to 5, where scoring is used."
+source = { path = "docs/grow.md", quote = "One piece of work: its delivery risk" }
+zh = { rendering = "工作评分", forms = ["分数"] }
+en = { rendering = "work score", forms = ["score"] }
+
+# 说明：决策负责人选出的两位了解这项工作、都不是成员本人的人。第十章用。
+[[concept]]
+id = "assessor"
+term = "assessor"
+essence = "One of two people who know the work, neither of them the member, chosen by the decision owner to judge a tier."
+source = { path = "docs/grow.md", quote = "two assessors who know the work" }
+zh = { rendering = "评定人" }
+en = { rendering = "assessor", forms = ["assessors"] }

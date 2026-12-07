@@ -1,0 +1,97 @@
+Every heavy command named here — the supply, the build, the repository's check and the reviews'
+measurement — runs as the child of one host ticket, `ethos host run --wait <seconds> --root <lane>
+-- <command>`, queued under the host rules. The evidence named here is in
+`build/evidence/adopt-the-december-edition/` of the lane.
+
+## 1. Engine and packages
+
+- [x] 1.1 Pin filmkit `v0.44.1` in `pyproject.toml` and `uv.lock`, by its tag and commit (design
+      decision 3). Done when `uv.lock` names `v0.44.1` and the release's commit, the frozen install
+      reports `0.44.1`, and `git grep -n filmkit -- pyproject.toml` names no other source.
+- [x] 1.2 Declare the npm packages at the versions the release names (design decision 3). Done when
+      `package.json` and `package-lock.json` hold those versions and the dependency check passes.
+
+## 2. Source
+
+- [x] 2.1 Record the guidelines at `v10.3.0` in `content/source-manifest.json`: commit
+      `019e53b92b0657061fe2939d20707535d72d5019`, its documents' digests, the growth page included
+      (design decision 6). Done when the manifest names that commit and `filmkit concepts` passes
+      against it, with every concept the film names found.
+
+## 3. Content
+
+- [x] 3.1 Write `content/zh/film-script.json` and `content/en/film-script.json` as the two copies'
+      `chapters` and `segments` concatenated, everything else unchanged (design decision 2). Done
+      when each script holds 29 segments in 11 chapters, every segment names a chapter the script
+      holds, and the loader accepts both.
+- [x] 3.2 Write each edition's `readings.json`, `pronunciation.json` and `voice-reference.json` as
+      the copies' union by key (design decision 2), removing any entry the check names as stale with
+      the reason recorded in the evidence. Done when every key of either copy is present or its
+      removal is named, and the check's reading and pronunciation gates pass.
+- [x] 3.3 Write `content/film.toml` from the copies' identical tables, with the caption terms as
+      their union, the 13 heard records, the 2 English rate exceptions and the 9 wrapping
+      exceptions; replace `credits_and_deliverable_craft`'s "whole multiple of five minutes" with
+      the edition's own runtime, and quote the shared definition of 信、达、雅 in the review's text
+      (design decisions 2, 3, 4, 7 and 9). Done when the declaration loads, each item's count is
+      recorded in the evidence, and no review text carries a paraphrase of the definition.
+- [x] 3.4 Write `content/concepts.toml` from the ch6-11 copy's entries, its draft comment corrected;
+      keep the entry page and the review prompt, and remove the current 1.3.1 tree, its
+      `content/release.json`, `content/narration.md` and `content/en/narration.md` included (design
+      decision 5). The edition's own record is written by `filmkit release` at that place after its
+      review; this Change writes none. Done when the tree holds exactly the files the loader names,
+      and `filmkit check` refuses neither a narration copy nor a missing file.
+- [x] 3.5 Follow the release's places and fields in `tests/test_film.py` and the narration golden
+      receipts (design decision 10). The release manifest's tests stand only after `filmkit release`
+      writes the record and skip with that reason until then (design decision 5). Done when the
+      repository's Python tests pass on the new declaration.
+
+## 4. Contract and history
+
+- [x] 4.1 State in `AGENTS.md`'s Film Contract that each edition lasts as long as its narration,
+      rounded up to a whole second and at most 1800 seconds (design decision 4), and name the
+      release's own steps in `AGENTS.md` and `README.md` where the retired `mise run film:*` tasks
+      stood (design decision 11). Done when the sentence stands, neither file names a task the
+      configuration no longer declares, and the prose gate passes.
+- [x] 4.2 Record the edition in `CHANGELOG.md` under `Unreleased`. Done when the Markdown checks
+      pass.
+
+## 5. Build
+
+- [x] 5.1 Run the supply step, then build both editions — narration where a text changed,
+      assembly, picture and both previews — each heavy run under its own host ticket. The two
+      copies' `recordings/` trees are placed under the lane's `build/` first, so the narration
+      carries every unchanged take across the merged parts' digests (design decision 12). Done when
+      every step ends 0, each edition's assembled runtime and its two previews' runtimes are
+      recorded in the evidence, and each is no longer than 1800 seconds.
+- [x] 5.2 Run the repository's check on the lane's head, as the child of one host ticket. Done when
+      it passes and the test counts are recorded here.
+
+## 6. Review
+
+- [ ] 6.1 Give the Change one independent review before its archive, by a reviewer that has not seen
+      it (`ocr` or a fresh session), and answer each finding in the Change or in its code. Done when
+      every finding's answer is recorded.
+- [ ] 6.2 Open the edition's own review after the rebuild, with the record's 信、达、雅 levels and
+      floors. Done when every level passes with each dimension at its floor and no material
+      finding, or each finding left open is named with the Change that carries it — the picture
+      findings of the four previews and the 25.5 join belong to the next Change, and the release
+      waits for them.
+
+## Evidence
+
+`build/evidence/adopt-the-december-edition/` holds each heavy run's START/DONE lines
+(`START-*.txt`), the command logs (`log-*.txt`), `build-state.txt` (supply, narration, the
+light build's nodes, geometry and the picture checks with their findings) and
+`check-mise-run.txt` (the repository's own `mise run check`, 06:14).
+
+- 1.1, 1.2: `uv.lock` names filmkit `v0.44.1` and the frozen install reports `0.44.1`;
+  `npm ls --all` passes.
+- 2.1: `filmkit check` reads the source at `019e53b9…`: 9 documents, 68 section names,
+  30 quotations.
+- 3.1–3.3: both scripts hold 29 segments in 11 chapters; the declaration holds 13 heard
+  records (zh 7, en 6), 2 English rate exceptions and 9 wrapping exceptions.
+- 3.5: Python suite 14 passed; the narration golden receipts reproduce both takes.
+- 5.1: narration re-used all 58 segments' takes (none generated); assemblies 1696 s (zh)
+  and 1603 s (en), both under 1800 s.
+- 5.2: `mise run check` passes: 22 picture tests, 7 skipped with a stated reason, and
+  14 Python tests.

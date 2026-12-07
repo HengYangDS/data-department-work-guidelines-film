@@ -1,0 +1,457 @@
+{
+  "status": "planned-not-listened",
+  "sources": [
+    {
+      "id": "cmudict",
+      "url": "https://raw.githubusercontent.com/cmusphinx/cmudict/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+      "sha256": "81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22",
+      "bytes": 3618488
+    },
+    {
+      "id": "standard English letter names",
+      "qualification": "A term the narration says by its letters takes each letter's standard English name, as its target_reading states; it is no dictionary headword. The target cited it at filmkit 0.29.0, which did not ask a cited source to be listed; 0.31.0 does."
+    }
+  ],
+  "normalization": [],
+  "targets": [
+    {
+      "term": "acquisition",
+      "kind": "lexical",
+      "lexical_stress": {
+        "arpabet": [
+          "AE2",
+          "K",
+          "W",
+          "AH0",
+          "Z",
+          "IH1",
+          "SH",
+          "AH0",
+          "N"
+        ],
+        "syllable_count": 4,
+        "primary_syllable": 3,
+        "secondary_syllables": [
+          1
+        ],
+        "weak_syllables": [
+          2,
+          4
+        ],
+        "basis": "CMU dictionary pinned source; valid listed accent variants remain admissible"
+      },
+      "source": "cmudict"
+    },
+    {
+      "term": "authorization",
+      "kind": "lexical",
+      "lexical_stress": {
+        "arpabet": [
+          "AO2",
+          "TH",
+          "ER0",
+          "AH0",
+          "Z",
+          "EY1",
+          "SH",
+          "AH0",
+          "N"
+        ],
+        "syllable_count": 5,
+        "primary_syllable": 4,
+        "secondary_syllables": [
+          1
+        ],
+        "weak_syllables": [
+          2,
+          3,
+          5
+        ],
+        "basis": "CMU dictionary pinned source; valid listed accent variants remain admissible"
+      },
+      "source": "cmudict"
+    },
+    {
+      "term": "governance",
+      "kind": "lexical",
+      "lexical_stress": {
+        "arpabet": [
+          "G",
+          "AH1",
+          "V",
+          "ER0",
+          "N",
+          "AH0",
+          "N",
+          "S"
+        ],
+        "syllable_count": 3,
+        "primary_syllable": 1,
+        "secondary_syllables": [],
+        "weak_syllables": [
+          2,
+          3
+        ],
+        "basis": "CMU dictionary pinned source; valid listed accent variants remain admissible"
+      },
+      "source": "cmudict"
+    },
+    {
+      "term": "hypothesis",
+      "kind": "lexical",
+      "lexical_stress": {
+        "arpabet": [
+          "HH",
+          "AY0",
+          "P",
+          "AA1",
+          "TH",
+          "AH0",
+          "S",
+          "AH0",
+          "S"
+        ],
+        "syllable_count": 4,
+        "primary_syllable": 2,
+        "secondary_syllables": [],
+        "weak_syllables": [
+          1,
+          3,
+          4
+        ],
+        "basis": "CMU dictionary pinned source; valid listed accent variants remain admissible"
+      },
+      "source": "cmudict"
+    },
+    {
+      "term": "inference",
+      "kind": "lexical",
+      "lexical_stress": {
+        "arpabet": [
+          "IH1",
+          "N",
+          "F",
+          "ER0",
+          "AH0",
+          "N",
+          "S"
+        ],
+        "syllable_count": 3,
+        "primary_syllable": 1,
+        "secondary_syllables": [],
+        "weak_syllables": [
+          2,
+          3
+        ],
+        "basis": "CMU dictionary pinned source; valid listed accent variants remain admissible"
+      },
+      "source": "cmudict"
+    },
+    {
+      "term": "irreversible",
+      "kind": "lexical",
+      "lexical_stress": {
+        "arpabet": [
+          "IH2",
+          "R",
+          "IH0",
+          "V",
+          "ER1",
+          "S",
+          "AH0",
+          "B",
+          "AH0",
+          "L"
+        ],
+        "syllable_count": 5,
+        "primary_syllable": 3,
+        "secondary_syllables": [
+          1
+        ],
+        "weak_syllables": [
+          2,
+          4,
+          5
+        ],
+        "basis": "CMU dictionary pinned source; valid listed accent variants remain admissible"
+      },
+      "source": "cmudict"
+    },
+    {
+      "term": "agents",
+      "kind": "lexical",
+      "lexical_stress": {
+        "arpabet": [
+          "EY1",
+          "JH",
+          "AH0",
+          "N",
+          "T",
+          "S"
+        ],
+        "syllable_count": 2,
+        "primary_syllable": 1,
+        "secondary_syllables": [],
+        "weak_syllables": [
+          2
+        ],
+        "basis": "CMU dictionary pinned source; valid listed accent variants remain admissible"
+      },
+      "source": "cmudict"
+    },
+    {
+      "term": "record",
+      "kind": "contextual-homograph",
+      "lexical_stress": {
+        "noun": {
+          "arpabet": [
+            "R",
+            "EH1",
+            "K",
+            "ER0",
+            "D"
+          ],
+          "syllable_count": 2,
+          "primary_syllable": 1,
+          "secondary_syllables": [],
+          "weak_syllables": [
+            2
+          ],
+          "basis": "CMU dictionary pinned source; valid listed accent variants remain admissible"
+        },
+        "verb": [
+          {
+            "arpabet": [
+              "R",
+              "AH0",
+              "K",
+              "AO1",
+              "R",
+              "D"
+            ],
+            "syllable_count": 2,
+            "primary_syllable": 2,
+            "secondary_syllables": [],
+            "weak_syllables": [
+              1
+            ],
+            "basis": "CMU dictionary pinned source; valid listed accent variants remain admissible"
+          },
+          {
+            "arpabet": [
+              "R",
+              "IH0",
+              "K",
+              "AO1",
+              "R",
+              "D"
+            ],
+            "syllable_count": 2,
+            "primary_syllable": 2,
+            "secondary_syllables": [],
+            "weak_syllables": [
+              1
+            ],
+            "basis": "CMU dictionary pinned source; valid listed accent variants remain admissible"
+          }
+        ]
+      },
+      "source": "cmudict"
+    },
+    {
+      "term": "records",
+      "kind": "contextual-homograph",
+      "lexical_stress": {
+        "noun": {
+          "arpabet": [
+            "R",
+            "EH1",
+            "K",
+            "ER0",
+            "D",
+            "Z"
+          ],
+          "syllable_count": 2,
+          "primary_syllable": 1,
+          "secondary_syllables": [],
+          "weak_syllables": [
+            2
+          ],
+          "basis": "CMU dictionary pinned source; valid listed accent variants remain admissible"
+        }
+      },
+      "source": "cmudict"
+    },
+    {
+      "term": "recorded",
+      "kind": "lexical",
+      "lexical_stress": [
+        {
+          "arpabet": [
+            "R",
+            "AH0",
+            "K",
+            "AO1",
+            "R",
+            "D",
+            "IH0",
+            "D"
+          ],
+          "syllable_count": 3,
+          "primary_syllable": 2,
+          "secondary_syllables": [],
+          "weak_syllables": [
+            1,
+            3
+          ],
+          "basis": "CMU dictionary pinned source; valid listed accent variants remain admissible"
+        },
+        {
+          "arpabet": [
+            "R",
+            "IH0",
+            "K",
+            "AO1",
+            "R",
+            "D",
+            "IH0",
+            "D"
+          ],
+          "syllable_count": 3,
+          "primary_syllable": 2,
+          "secondary_syllables": [],
+          "weak_syllables": [
+            1,
+            3
+          ],
+          "basis": "CMU dictionary pinned source; valid listed accent variants remain admissible"
+        }
+      ],
+      "source": "cmudict"
+    },
+    {
+      "term": "project",
+      "kind": "contextual-homograph",
+      "lexical_stress": {
+        "noun": {
+          "arpabet": [
+            "P",
+            "R",
+            "AA1",
+            "JH",
+            "EH0",
+            "K",
+            "T"
+          ],
+          "syllable_count": 2,
+          "primary_syllable": 1,
+          "secondary_syllables": [],
+          "weak_syllables": [
+            2
+          ],
+          "basis": "CMU dictionary pinned source; valid listed accent variants remain admissible"
+        }
+      },
+      "source": "cmudict"
+    },
+    {
+      "term": "use",
+      "kind": "contextual-homograph",
+      "lexical_stress": {
+        "noun": {
+          "arpabet": [
+            "Y",
+            "UW1",
+            "S"
+          ],
+          "syllable_count": 1,
+          "primary_syllable": 1,
+          "secondary_syllables": [],
+          "weak_syllables": [],
+          "basis": "CMU dictionary pinned source; valid listed accent variants remain admissible"
+        },
+        "verb": {
+          "arpabet": [
+            "Y",
+            "UW1",
+            "Z"
+          ],
+          "syllable_count": 1,
+          "primary_syllable": 1,
+          "secondary_syllables": [],
+          "weak_syllables": [],
+          "basis": "CMU dictionary pinned source; valid listed accent variants remain admissible"
+        }
+      },
+      "source": "cmudict"
+    },
+    {
+      "term": "used",
+      "kind": "lexical",
+      "lexical_stress": {
+        "arpabet": [
+          "Y",
+          "UW1",
+          "Z",
+          "D"
+        ],
+        "syllable_count": 1,
+        "primary_syllable": 1,
+        "secondary_syllables": [],
+        "weak_syllables": [],
+        "basis": "CMU dictionary pinned source; valid listed accent variants remain admissible"
+      },
+      "source": "cmudict",
+      "grammar": "past-participle of use"
+    },
+    {
+      "term": "AI",
+      "kind": "letter-name",
+      "target_reading": "A /eɪ/ + I /aɪ/, not an ordinary word",
+      "source": "standard English letter names",
+      "lexical_stress": {}
+    },
+    {
+      "term": "uses",
+      "kind": "contextual-homograph",
+      "lexical_stress": {
+        "noun": [
+          {
+            "arpabet": [
+              "Y",
+              "UW1",
+              "S",
+              "AH0",
+              "Z"
+            ],
+            "syllable_count": 2,
+            "primary_syllable": 1,
+            "secondary_syllables": [],
+            "weak_syllables": [
+              2
+            ],
+            "basis": "CMU dictionary pinned source; valid listed accent variants remain admissible"
+          },
+          {
+            "arpabet": [
+              "Y",
+              "UW1",
+              "S",
+              "IH0",
+              "Z"
+            ],
+            "syllable_count": 2,
+            "primary_syllable": 1,
+            "secondary_syllables": [],
+            "weak_syllables": [
+              2
+            ],
+            "basis": "CMU dictionary pinned source; valid listed accent variants remain admissible"
+          }
+        ]
+      },
+      "source": "cmudict"
+    }
+  ],
+  "embedded_names": []
+}

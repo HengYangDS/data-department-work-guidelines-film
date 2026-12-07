@@ -9,10 +9,11 @@ Every tracked file is code unless it is named below.
 The films' content is licensed under the Creative Commons Attribution 4.0 International
 License (SPDX-License-Identifier: CC-BY-4.0); see LICENSES/CC-BY-4.0.txt. It comprises:
 
-- the scripts, narration texts, casts and pronunciation contract:
-  content/film-script.json, content/narration.md, content/voice-reference.json,
-  content/voice-performance.json, content/en/film-script.json, content/en/narration.md
-  and content/en/voice-reference.json;
+- the scripts, casts and pronunciations: content/zh/film-script.json,
+  content/zh/voice-reference.json, content/zh/pronunciation.json,
+  content/zh/readings.json, content/en/film-script.json,
+  content/en/voice-reference.json, content/en/pronunciation.json and
+  content/en/readings.json;
 - the narrator's reference recordings in assets/audio/;
 - the covers in assets/cover/;
 - the films, captions, transcripts, chapters and covers that the build makes from them
@@ -33,20 +34,17 @@ THIRD-PARTY SOFTWARE AND MODELS
 The repository includes no third-party code. The build installs the following under
 their own licenses, which the licenses above do not cover:
 
-- filmkit 0.22.3, the film engine, from https://github.com/HengYangDS/filmkit, under the
+- filmkit 0.44.1, the film engine, from https://github.com/HengYangDS/filmkit, under the
   MIT License;
-- HyperFrames 0.9.46, puppeteer-core 25.19.0 and @puppeteer/browsers 3.3.0, from npm,
-  under the Apache License 2.0, and undici 7.30.2, which `package.json` selects for
-  HyperFrames, from npm, under the MIT License;
-- GSAP 3.15.1, from npm, under its standard no-charge license
-  (https://gsap.com/standard-license); the build copies its minified script into each
-  staged picture document;
+- puppeteer-core 25.19.0 and @puppeteer/browsers 3.3.0, from npm, under the Apache
+  License 2.0, and @napi-rs/canvas 1.2.1, from npm, under the MIT License, which runs
+  the composition's modules on the engine's headless runtime;
 - esbuild 0.28.2, from npm, under the MIT License, which bundles the composition's
   modules under picture/film/ into picture/film.js;
 - Prettier 3.10.1, from npm, under the MIT License, for the Markdown format check;
-- Chrome Headless Shell 152.0.7977.30, which the supply task installs, under the
+- Chrome Headless Shell 158.0.8127.88, which the supply task installs, under the
   licenses of Chromium and its components;
-- mlx-audio 0.5.8 and MLX 0.32.3 under the MIT License, with the other Python packages
+- mlx-audio 0.6.8 and MLX 0.32.5 under the MIT License, with the other Python packages
   that uv.lock pins, each under its own license;
 - the speech models that the supply task downloads, each under the Apache License 2.0:
   mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16 at revision a6eb4f68,
@@ -58,7 +56,7 @@ their own licenses, which the licenses above do not cover:
 THE NARRATOR
 
 The narrator is a synthetic voice, not a clone of any person's voice. Its identity
-recording, assets/audio/narration-reference.wav, was generated from a text description
+recording, assets/audio/narrator-identity.wav, was generated from a text description
 of a voice with Qwen3-TTS VoiceDesign through mlx-audio and selected by the author. The
 English reference and the clear Mandarin reference that the casts name were spoken in
 that voice by the Qwen3-TTS Base model, which also narrates both editions.

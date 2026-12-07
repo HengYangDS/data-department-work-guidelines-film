@@ -3,17 +3,29 @@
 import { ctx } from "../canvas.js";
 import { labelSize, measure, text } from "../drawing/strokes.js";
 import { LABEL } from "../palette.js";
+const HAN = /[一-鿿]/u;
 import { ramp } from "../timing/easing.js";
-import { LEADING, evenBlock, hangOf, phraseBreaks, runStarts } from "./names.js";
+import {
+  LEADING,
+  dividedPhrases,
+  evenBlock,
+  hangOf,
+  keepsRule,
+  phraseBreaks,
+  ruledSetting,
+  runStarts,
+  unitsOf,
+  wholeOf,
+} from "./names.js";
 
 /* The lines of a name whose parts wrap as units onto lines no wider than `width`, as indices into its parts. Parts fill
- * each line in their authored phrases; when those lines break the rules of a wrapped name (see LEADS), the same number
+ * each line in their authored phrases; when those lines break the rule of a wrapped name (names.js), the same number
  * of lines is set again from its parts, an English name at a phrase, lines that keep the block's shape before others
  * and then the widest line as narrow as possible, so the name reads as one block. Where no setting keeps the phrase
  * rule, a short tail (a last line under two fifths of the widest) is still rebalanced. A line wider than `width` holds
  * a single part. */
 const lineCaches = new WeakMap();
-export function growLines(parts, width = Infinity, size = LABEL) {
+function partLines(parts, width = Infinity, size = LABEL) {
   // Widths depend on the context measuring them, so each context keeps its own layouts.
   const cache = lineCaches.get(ctx) ?? new Map(),
     key = `${width}\u0002${size}\u0002${parts.join("\u0001")}`;
@@ -99,9 +111,17 @@ export const blockHeight = (lines, size = LABEL) => labelSize(size) * (1 + LEADI
  * units onto lines no wider than `width`, and the lines share one left edge. */
 /* The texts of each line of a name of parts, as [part, text] pairs. A part that wraps to a new line starts that line
  * without its leading separator, and the separator's mark hangs at the end of the line before: no line starts with a
- * comma and no comma is lost. */
+ * comma and no comma is lost. Where those lines break the rule of a wrapped name (names.js), the name is set again by
+ * the rule from its words (English) or its runs between marks (Chinese), each keeping the part it belongs to, so a
+ * part may begin on one line and end on the next, each of its pieces joining on that part's words; where no setting
+ * keeps the rule within `width`, the lines by its parts stand. */
+const textCaches = new WeakMap();
 export function growTexts(parts, width = Infinity, size = LABEL) {
-  const lines = growLines(parts, width, size).map((line) => line.map((k) => [k, parts[k]]));
+  const cache = textCaches.get(ctx) ?? new Map(),
+    key = `${width}\u0002${size}\u0002${parts.join("\u0001")}`;
+  textCaches.set(ctx, cache);
+  if (cache.has(key)) return cache.get(key);
+  const lines = partLines(parts, width, size).map((line) => line.map((k) => [k, parts[k]]));
   lines.forEach((line, r) => {
     const [k, v] = line[0],
       lead = r ? (v.match(/^[、，,;；\s]+/u)?.[0] ?? "") : "";
@@ -110,8 +130,32 @@ export function growTexts(parts, width = Infinity, size = LABEL) {
     const mark = lead.replace(/\s+/gu, "");
     if (mark) lines[r - 1].push([k, mark]);
   });
-  return lines;
+  const painted = lines.map((line) => line.map(([, v]) => v).join("").trim()),
+    // Parts authored as lines of an English name meet without a space; set on one line, they are two words.
+    units = () =>
+      parts.flatMap((v, k) =>
+        unitsOf(
+          k + 1 < parts.length && !HAN.test(v) && /[\p{L}\p{N}]$/u.test(v) && /^[\p{L}\p{N}]/u.test(parts[k + 1])
+            ? `${v} `
+            : v,
+          k,
+        ),
+      ),
+    lineTexts = (set) => set.map((line) => line.map(([, v]) => v).join("").trim());
+  let set = lines;
+  if (lines.length > 1 && !keepsRule(painted, size)) set = ruledSetting(units(), width, size) ?? lines;
+  else if (lines.length > 1 && dividedPhrases(painted)) {
+    // Lines that keep the rule but divide a phrase give way to a setting in as many lines that divides fewer, as a
+    // name's balanced break does (names.js wrapName).
+    const other = ruledSetting(units(), width, size, lines.length);
+    if (other && other.length === lines.length && dividedPhrases(lineTexts(other)) < dividedPhrases(painted)) set = other;
+  }
+  cache.set(key, set);
+  return set;
 }
+/* The parts on each line of a name of parts (`growTexts`), as indices into its parts. */
+export const growLines = (parts, width = Infinity, size = LABEL) =>
+  growTexts(parts, width, size).map((line) => [...new Set(line.map(([k]) => k))]);
 /* A name stands whole on the words of its first part; a name that lists what is said over several seconds may `build`,
  * each part joining it in its place on its own words, so the picture keeps changing while the list is spoken. */
 export function growName(
@@ -151,7 +195,7 @@ export function growName(
         align: "left",
         ...o,
         alpha: alpha * ramp(t, at - 0.15, 0.4),
-        whole: o.whole ?? parts.join(""),
+        whole: o.whole ?? wholeOf(parts),
       });
       left += measure(v, size);
     });

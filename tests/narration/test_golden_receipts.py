@@ -1,10 +1,12 @@
 """Golden narration receipts: one retained record per edition reproduces from its sources.
 
-The fixture holds metadata only, copied from the current receipts: Chinese segment 18 with a
-declared repetition penalty and one thought retake, and English segment 28 with a segment
-retake seed and two thought retakes. Every fingerprint and receipt hash below is a retained
-value, so a change to any request input, key or serialized byte fails here first.
-"""
+The fixture holds metadata only, copied from the December edition's receipts: Chinese segment 15
+with the declared repetition penalty, a retake of thoughts 4 and 5 and thought 6 read on into its
+run-on, and English segment 23 with the same penalty, a retake of thoughts 2 to 5 and thought 3
+read on into its run-on. Every fingerprint and receipt hash below is a retained value, so a
+change to any request input, key or serialized byte fails here first. The pronunciation part's
+digest is the one each take states: both parts changed after these takes, and the narration
+carries them to the new digest (`filmkit.narration.carry`)."""
 
 import hashlib
 import json
@@ -34,6 +36,7 @@ def cast_requests(golden: dict) -> tuple[dict, list[dict]]:
     seed, temperature, plan = narration_retakes.segment_take(segment, cast, thoughts)
     speech = narration_thought_groups.cast_speech(
         cast,
+        reference=golden["reference"],
         language=golden["language"],
         contract_sha256=golden["pronunciation_contract_sha256"],
         seed=seed,
@@ -63,7 +66,7 @@ def recorded_requests(record: dict) -> tuple[dict, list[dict]]:
     children = [
         narration_thought_groups.child_request(
             settings,
-            {key: child[key] for key in ("text", "spoken_text", "seed")},
+            {key: child[key] for key in narration_thought_groups.THOUGHT_KEYS if key in child},
             child["index"],
         )
         for child in record["utterance_groups"]["records"]
@@ -101,6 +104,7 @@ def test_child_receipts_rewrite_to_their_retained_bytes(golden, tmp_path):
             frames=child["frames"],
             sample_rate=child["sample_rate"],
             native_chunks=child["native_chunks"],
+            native_frames=child.get("native_frames"),
         )
         repository.write(tmp_path / "receipt.json", receipt)
         written = (tmp_path / "receipt.json").read_bytes()
