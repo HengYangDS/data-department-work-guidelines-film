@@ -71,6 +71,14 @@ measurement — runs as the child of one host ticket, `ethos host run --wait <se
       effective lines by the gate's own measure — `case/objects.js`, `scenes/f02`, `scenes/f07` and
       `scenes/f25` were split for that, and the paint trace of both editions is equal to the trace
       taken before the split (`paint-trace.txt`).
+- [x] 5.4 Record what `filmkit verify --technical-only` reads after the split, and what it means
+      for this Change's review. Done when each refusal is attributed in the evidence: the four
+      `stage-picture` records and the `check-picture` records are stale against the rebuilt
+      `picture/film.js`; `geometry-check` and `player-check-cover` are behind it; `check-sound:zh`
+      is stale because its run ended `refuse` on thought 25.5; and the render, validate, compare,
+      package and scan nodes have no record because `check-picture` refuses. The edition's review
+      (6.2) therefore cannot open until the picture work's Change makes `check-picture` pass, which
+      the proposal already leaves to it.
 
 ## 6. Review
 
@@ -101,3 +109,12 @@ light build's nodes, geometry and the picture checks with their findings) and
   and 1603 s (en), both under 1800 s.
 - 5.2: `mise run check` passes: 22 picture tests, 7 skipped with a stated reason, and
   14 Python tests.
+- 5.3: `picture/film.js` equals `bundle()`; every authored file of the tree is within the 500-line
+  ceiling (201 authored files checked, none over); the paint trace of both editions, 177 frames
+  each, is equal before and after the split (`paint-trace.txt`, `paint-trace.mjs`).
+- 5.4: `filmkit verify --technical-only` (09:02) refuses 12 nodes and reads 8 records stale or
+  behind: `stage-picture` and `stage-picture-uncaptioned` (both editions) and `check-picture`
+  (both editions) are stale against `picture/film.js`; `check-sound:zh` is stale on its 25.5
+  refusal; `geometry-check` and `player-check-cover` are behind both editions; render, validate,
+  compare, package and scan have no record. `video:zh`, `video:en` are the only picture nodes
+  whose records stand.

@@ -150,10 +150,17 @@ Each half carries its own 3-second credits, which the merged film has once, so t
     `figure.js`, `signs.js`, `forms.js` and `text.js`, and each scene keeps its registration in
     `scene.js` over one module a stage group, the private helpers each module needs written again
     in place, as `ids` already is in every scene module. No scene's import changes: a scene asks
-    `../../case/objects.js` for an object, as before. The proof that the picture did not change is a
-    per-frame paint trace: every paint of both editions at 177 fixed times (six through each voice
-    span, the first and last frames) hashed with its kind, colour, alpha, width, dash, sampled
-    geometry and text, equal to the same trace of the bundle before the split, byte for byte.
+    `../../case/objects.js` for an object, as before. The split changes the bundle's bytes — the
+    modules' path comments and their order change — so `picture/film.js` is `1938bf00…`/454648
+    bytes against the pre-split `b2709b11…`/452797, and `filmkit verify` reads the four
+    `stage-picture` records and the nodes behind them as stale against it. They are not re-staged
+    here: `check-picture` refuses 12 gated findings in Chinese and 5 in English, which the
+    proposal leaves to the Change that does the picture work, and `verify` refuses until that
+    work passes, so the edition's review cannot open before it. What proves the split changed no
+    picture is a per-frame paint trace: every paint of both editions at 177 fixed times (six
+    through each voice span, the first and last frames) hashed with its kind, colour, alpha,
+    width, dash, sampled geometry and text, equal frame for frame to the same trace of the bundle
+    before the split (`build/evidence/adopt-the-december-edition/paint-trace.txt`).
 
 ## Risks / Trade-offs
 
