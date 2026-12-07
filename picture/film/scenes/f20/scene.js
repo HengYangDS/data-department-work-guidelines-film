@@ -19,7 +19,6 @@ import {
   neededRing,
   opens,
   personMark,
-  pileMark,
   recordMark,
   tableMark,
 } from "../../case/objects.js";

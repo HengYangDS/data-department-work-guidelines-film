@@ -1,8 +1,6 @@
 /* The case world's timing: when a stage and each of its things arrives, on the words that name them, and never
  * inside a pause between thoughts. */
 
-import { box, text } from "../drawing/strokes.js";
-import { cross } from "../drawing/symbols.js";
 import { listLevel } from "../naming/lists.js";
 import { ramp } from "../timing/easing.js";
 import { pausedAt, thoughtEnd, thoughtJoins, voiceTime } from "../timing/pauses.js";

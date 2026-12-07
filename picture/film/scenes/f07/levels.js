@@ -7,7 +7,6 @@
 import { ctx } from "../../canvas.js";
 import { WEIGHT, arrive, builtNote, builtRule, rails } from "../../case/objects.js";
 import { stroke } from "../../drawing/strokes.js";
-import { cross } from "../../drawing/symbols.js";
 import { nameText } from "../../naming/names.js";
 import { P } from "../../palette.js";
 import { L, en } from "../../timeline.js";

@@ -18,7 +18,6 @@ import {
   later,
   opens,
   personMark,
-  refusedName,
   tile,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
@@ -30,13 +29,11 @@ import { nameText, wrapName } from "../../naming/names.js";
 import { NOTE } from "../../naming/terms.js";
 import { P } from "../../palette.js";
 import { L } from "../../timeline.js";
-import { at } from "../../timing/anchors.js";
+import { ats } from "../../timing/anchors.js";
 import { stageIn, stageOut } from "../../timing/stages.js";
-import { early, turning } from "../f26/marks.js";
+import { turning } from "../f26/marks.js";
 import { scenes } from "../registry.js";
 
-/* Each member's time: the start of its words. */
-const ids = (s, names) => names.map((v) => at(s, v));
 /* The backtest as chapter 9 left it (24.6): its card dashed (the film's own), accepted (a gold tick), and its dates as a
  * band, covered in blue either side of the unproved ones in rust, placed by chapter 8's rule (the second half of the
  * corrected window, 35.4 to 58.5 % of the band). */
@@ -61,7 +58,7 @@ const CARD = { x: 760, y: 340, w: 400, h: 280 },
   SYSTEM_X = 640;
 function outcomesStage(s, t, q) {
   if (q <= 0) return;
-  const [back, should, resolve, test, system] = ids(s, ["back", "should", "resolve", "test", "system"]),
+  const [back, should, resolve, test, system] = ats(s, ["back", "should", "resolve", "test", "system"]),
     lead = q * Math.max(opens(t, s), arrive(t, back));
   illustrative(lead);
   acceptedCard(CARD.x, CARD.y, CARD.w, CARD.h, lead);
@@ -110,7 +107,7 @@ function outcomesStage(s, t, q) {
  * Every mark arrives with its name. */
 function reasonStage(s, t, q) {
   if (q <= 0) return;
-  const [reason, minimum, revise, old, tools, sunk, outrank, newFacts] = ids(s, ["reason", "minimum", "revise", "old", "tools", "sunk", "outrank", "new-facts"]),
+  const [reason, minimum, revise, old, tools, sunk, outrank, newFacts] = ats(s, ["reason", "minimum", "revise", "old", "tools", "sunk", "outrank", "new-facts"]),
     lead = q * arrive(t, reason);
   // The first pass's arrangement 65 px lower: the least structure over the heading, the heading over the way from
   // evidence to reasoning, so the heading still names the structure's lower right point (its column); the old ways'
@@ -172,7 +169,7 @@ function reasonStage(s, t, q) {
  * tile inked) and this film watched (the film's mark) both lead to adoption, and that way is refused. */
 function readStage(s, t, q) {
   if (q <= 0) return;
-  const [rules, reading, watching, proves] = ids(s, ["rules", "reading", "watching", "proves"]),
+  const [rules, reading, watching, proves] = ats(s, ["rules", "reading", "watching", "proves"]),
     lead = q * arrive(t, rules);
   documentMark(700, 290, 72, 92, { alpha: lead, rows: 3 });
   nameText(L("规则", "Rules"), 736, 412, { alpha: lead });
@@ -203,7 +200,7 @@ function readStage(s, t, q) {
  * its way up to adoption. The film ends on it. */
 function workStage(s, t, q) {
   if (q <= 0) return;
-  const [adoption, realWork] = ids(s, ["adoption", "real-work"]),
+  const [adoption, realWork] = ats(s, ["adoption", "real-work"]),
     lead = q * arrive(t, adoption),
     w = q * arrive(t, realWork);
   illustrative(lead);
@@ -219,7 +216,7 @@ function workStage(s, t, q) {
 }
 
 scenes["29"] = function (s, t) {
-  const [reason, rules, adoption] = ["reason", "rules", "adoption"].map((v) => at(s, v));
+  const [reason, rules, adoption] = ats(s, ["reason", "rules", "adoption"]);
   outcomesStage(s, t, stageOut(t, reason));
   reasonStage(s, t, stageIn(t, reason) * stageOut(t, rules));
   readStage(s, t, stageIn(t, rules) * stageOut(t, adoption));

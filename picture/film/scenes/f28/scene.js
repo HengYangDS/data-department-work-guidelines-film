@@ -31,7 +31,7 @@ import { at } from "../../timing/anchors.js";
 import { glide, glideTime } from "../../timing/pace.js";
 import { stageIn, stageOut } from "../../timing/stages.js";
 import { scenes } from "../registry.js";
-import { early, gradeSteps, periodTicks, scaleMark, turning } from "../f26/marks.js";
+import { gradeSteps, periodTicks, scaleMark, turning } from "../f26/marks.js";
 import { clauseStart } from "../../timing/cues.js";
 
 /* Each member's time: the start of its words. */

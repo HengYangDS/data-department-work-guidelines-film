@@ -8,11 +8,9 @@
 import {
   WEIGHT,
   arrive,
-  arriveAt,
   later,
   backtestCard,
   builtNote,
-  builtRule,
   chartOf,
   correction,
   extensionTag,
@@ -27,7 +25,6 @@ import {
   tile,
   trace,
 } from "../../case/objects.js";
-import { ctx } from "../../canvas.js";
 import { link } from "../../drawing/links.js";
 import { box, line, measure, stroke } from "../../drawing/strokes.js";
 import { cross } from "../../drawing/symbols.js";
@@ -38,7 +35,7 @@ import { NOTE } from "../../naming/terms.js";
 import { LABEL, P } from "../../palette.js";
 import { L } from "../../timeline.js";
 import { at } from "../../timing/anchors.js";
-import { mix, ramp } from "../../timing/easing.js";
+import { mix } from "../../timing/easing.js";
 import { stageIn, stageOut } from "../../timing/stages.js";
 import { scenes } from "../registry.js";
 

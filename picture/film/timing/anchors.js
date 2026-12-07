@@ -3,21 +3,8 @@
  * picture reads. The clause a name is said in is found by counting the segment's spoken letters and digits, as cue()
  * does; the anchor's `units` are used for that clause logic alone. */
 
-import { phraseEnd, units } from "./cues.js";
+import { clauseEnds, phraseEnd, units } from "./cues.js";
 
-const clauses = new Map();
-function clauseEnds(s) {
-  if (!clauses.has(s.id)) {
-    const ends = [];
-    let n = 0;
-    for (const ch of s.spoken_text ?? s.text) {
-      if (/[\p{L}\p{N}]/u.test(ch)) n += units(ch).length;
-      else if (/[，。；：！？,.;:!?]/u.test(ch)) ends.push(n);
-    }
-    clauses.set(s.id, ends);
-  }
-  return clauses.get(s.id);
-}
 const kept = new Set();
 /* The anchor `id` of segment s, as the timeline holds it; an id the script does not mark is refused. */
 export function anchor(s, id) {
@@ -64,9 +51,10 @@ export function spanParts(s, id, n) {
   return [...Array(n)].map((_, k) => from + ((a.end - a.start) * k) / n);
 }
 /* The segment's spoken units and, for each, the start of the word that says it. */
-const spokenUnits = new Map();
+// Keyed on the segment itself, so a re-derived timeline with the same ids never reads a stale table.
+const spokenUnits = new WeakMap();
 function spoken(s) {
-  if (!spokenUnits.has(s.id)) {
+  if (!spokenUnits.has(s)) {
     let text = "";
     const starts = [];
     for (const w of s.words) {
@@ -74,9 +62,9 @@ function spoken(s) {
       text += u;
       for (let k = 0; k < u.length; k++) starts.push(w.start);
     }
-    spokenUnits.set(s.id, { text, starts });
+    spokenUnits.set(s, { text, starts });
   }
-  return spokenUnits.get(s.id);
+  return spokenUnits.get(s);
 }
 /* The time each authored part of a long label is said, near the anchor `id`: the start of the word that says the
  * part's first unit, found in the segment's spoken units from the anchor on (the first part may open a few words

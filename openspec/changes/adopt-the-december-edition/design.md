@@ -151,9 +151,12 @@ Each half carries its own 3-second credits, which the merged film has once, so t
     `scene.js` over one module a stage group, the private helpers each module needs written again
     in place, as `ids` already is in every scene module. No scene's import changes: a scene asks
     `../../case/objects.js` for an object, as before. The split changes the bundle's bytes — the
-    modules' path comments and their order change — so `picture/film.js` is `1938bf00…`/454648
+    modules' path comments and their order change — so `picture/film.js` is `bf2baccc…`/454166
     bytes against the pre-split `b2709b11…`/452797, and `filmkit verify` reads the four
-    `stage-picture` records and the nodes behind them as stale against it. They are not re-staged
+    `stage-picture` records and the nodes behind them as stale against it. The landing also
+    retires the 1.3.1 prototype tree the copies did not carry (`scenes/p01–p30` and the three
+    `drawing/` modules and `naming/placement.js` only they read); the one module of it the case
+    still reads, `prices.js`, moves to `case/prices.js`. The picture nodes are not re-staged
     here: `check-picture` refuses 12 gated findings in Chinese and 5 in English, which the
     proposal leaves to the Change that does the picture work, and `verify` refuses until that
     work passes, so the edition's review cannot open before it. What proves the split changed no

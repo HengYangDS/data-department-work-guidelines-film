@@ -49,27 +49,27 @@ var standard = bezier(0.4, 0, 0.2, 1);
 // picture/film/timing/cues.js
 var units = (v) => v.replace(/[^\p{L}\p{N}]/gu, "").toLowerCase();
 var phraseEnd = /* @__PURE__ */ new Map();
-var cueCache = /* @__PURE__ */ new Map();
-var clauseCache = /* @__PURE__ */ new Map();
+var cueCache = /* @__PURE__ */ new WeakMap();
+var clauseCache = /* @__PURE__ */ new WeakMap();
 function clauseEnds(s) {
-  if (!clauseCache.has(s.id)) {
+  if (!clauseCache.has(s)) {
     const ends = [];
     let n = 0;
     for (const ch of s.spoken_text ?? s.text) {
       if (/[\p{L}\p{N}]/u.test(ch)) n += units(ch).length;
       else if (/[，。；：！？,.;:!?—]/u.test(ch)) ends.push(n);
     }
-    clauseCache.set(s.id, ends);
+    clauseCache.set(s, ends);
   }
-  return clauseCache.get(s.id);
+  return clauseCache.get(s);
 }
-var clauseStartCache = /* @__PURE__ */ new Map();
+var clauseStartCache = /* @__PURE__ */ new WeakMap();
 function clauseStart(at2) {
   const s = film.segments.find(
     (v) => v.words.length && v.words[0].start - 0.5 <= at2 && at2 <= v.words.at(-1).end + 0.5
   );
   if (!s) return -Infinity;
-  if (!clauseStartCache.has(s.id)) {
+  if (!clauseStartCache.has(s)) {
     const ends = clauseEnds(s), starts = [];
     let before = 0, previous = 0;
     s.words.forEach((w, k) => {
@@ -77,18 +77,20 @@ function clauseStart(at2) {
       previous = before;
       before += units(w.text).length;
     });
-    clauseStartCache.set(s.id, starts);
+    clauseStartCache.set(s, starts);
   }
   let start = -Infinity;
-  for (const v of clauseStartCache.get(s.id)) {
+  for (const v of clauseStartCache.get(s)) {
     if (v <= at2 + 0.2) start = v;
     else break;
   }
   return start;
 }
 function cue(s, zh, english, { last = false, end = false } = {}) {
-  const key = `${s.id}:${zh}:${english}:${last}:${end}`;
-  if (cueCache.has(key)) return cueCache.get(key);
+  let memo = cueCache.get(s);
+  if (!memo) cueCache.set(s, memo = /* @__PURE__ */ new Map());
+  const key = `${zh}:${english}:${last}:${end}`;
+  if (memo.has(key)) return memo.get(key);
   const target = units(L(zh, english));
   const spoken2 = s.words.map((w) => units(w.text)).join("");
   const index = last ? spoken2.lastIndexOf(target) : spoken2.indexOf(target);
@@ -111,7 +113,7 @@ function cue(s, zh, english, { last = false, end = false } = {}) {
     Math.max(phraseEnd.get(first) ?? 0, Math.min(said ?? close, first + 4.5), close)
   );
   const value = end ? close : first;
-  cueCache.set(key, value);
+  memo.set(key, value);
   return value;
 }
 
@@ -857,25 +859,25 @@ function credits(t) {
 var WEIGHT = 4;
 
 // picture/film/naming/lists.js
-var listLevel = (t, ats, i, until = Infinity) => {
-  const last = ats.at(-1), said = pauseHold(Math.max(last + 1.5, (phraseEnd.get(last) ?? last) + 0.3), 0.4);
+var listLevel = (t, ats2, i, until = Infinity) => {
+  const last = ats2.at(-1), said = pauseHold(Math.max(last + 1.5, (phraseEnd.get(last) ?? last) + 0.3), 0.4);
   const cut = Math.min(
     ...[...stageCuts.get(layout.scene) ?? []].filter((c) => c > last && c < thoughtEnd(last))
   );
   const end = Math.min(thoughtEnd(last), cut);
   const done = Math.min(said, Math.max(last - 0.1, end - 0.45)), back = Math.min(0.4, Math.max(0.15, end - 0.05 - done));
-  const dims = i + 1 < ats.length && done - ats[i + 1] > 0.6;
-  const level = i + 1 < ats.length ? mix(
-    mix(1, SECOND, dims ? ramp(t, pauseHold(ats[i + 1] - 0.15, 0.3), 0.3) : 0),
+  const dims = i + 1 < ats2.length && done - ats2[i + 1] > 0.6;
+  const level = i + 1 < ats2.length ? mix(
+    mix(1, SECOND, dims ? ramp(t, pauseHold(ats2[i + 1] - 0.15, 0.3), 0.3) : 0),
     1,
     ramp(t, done, back)
   ) : 1;
   return level * (1 - ramp(t, pauseHold(until, 0.4), 0.4));
 };
-function beats(t, x, y, r, ats, { color = P.ink, alpha = 1, lit = 0 } = {}) {
+function beats(t, x, y, r, ats2, { color = P.ink, alpha = 1, lit = 0 } = {}) {
   const flash = Math.max(
     0,
-    ...ats.map((at2) => {
+    ...ats2.map((at2) => {
       const p = clamp((t - at2 - 0.05) / 0.5);
       return p > 0 && p < 1 ? Math.sin(Math.PI * p) : 0;
     })
@@ -906,10 +908,10 @@ var completes = (t, at2, delay, d = 0.4) => {
   const from = arriveAt(at2);
   return ramp(t, Math.max(from, Math.min(from + delay, thoughtEnd(at2) - d)), d);
 };
-var listArrive = (t, ats, i, until = Infinity) => arrive(t, ats[i]) * listLevel(t, ats, i, until);
+var listArrive = (t, ats2, i, until = Infinity) => arrive(t, ats2[i]) * listLevel(t, ats2, i, until);
 var PLACE = 0.3;
 
-// picture/film/scenes/p11/prices.js
+// picture/film/case/prices.js
 var X0 = 300;
 var X1 = 1600;
 var DEC = [560, 800, 1040];
@@ -1101,8 +1103,8 @@ function balancedLines(v, width, size) {
     });
   }
   const joints = splits.filter((s) => s.joint), fitting = joints.filter((s) => s.worst <= width);
-  const clauses2 = fitting.filter((s) => CLAUSE_JOINT.test(s.a));
-  const pool = clauses2.length ? clauses2 : fitting.length ? fitting : joints.length ? joints : splits;
+  const clauses = fitting.filter((s) => CLAUSE_JOINT.test(s.a));
+  const pool = clauses.length ? clauses : fitting.length ? fitting : joints.length ? joints : splits;
   if (!pool.length) return [v];
   const narrowest = (list) => list.reduce((x, s) => s.worst < x.worst ? s : x);
   const even = latin || pool === splits ? [] : pool.filter((s) => s.worst <= width && evenBlock([s.a, s.b], size));
@@ -1223,7 +1225,7 @@ function growTexts(parts, width = Infinity, size = LABEL) {
   cache.set(key, set);
   return set;
 }
-function growName(t, parts, ats, x, y, {
+function growName(t, parts, ats2, x, y, {
   width = Infinity,
   size = LABEL,
   valign = "top",
@@ -1238,7 +1240,7 @@ function growName(t, parts, ats, x, y, {
     const span = line2.reduce((w, [, v]) => w + measure(v, size), 0);
     let left = (align === "center" ? x - span / 2 : align === "right" ? x - span : x) + hangOf(line2.map(([, v]) => v).join(""), align, size);
     line2.forEach(([k, v]) => {
-      const at2 = build ? ats[k] ?? ats[0] : ats[0];
+      const at2 = build ? ats2[k] ?? ats2[0] : ats2[0];
       text(v, left, top + r * step, size, {
         align: "left",
         ...o,
@@ -1583,19 +1585,6 @@ function rejectedName(v, x, y, {
 }
 
 // picture/film/timing/anchors.js
-var clauses = /* @__PURE__ */ new Map();
-function clauseEnds2(s) {
-  if (!clauses.has(s.id)) {
-    const ends = [];
-    let n = 0;
-    for (const ch of s.spoken_text ?? s.text) {
-      if (/[\p{L}\p{N}]/u.test(ch)) n += units(ch).length;
-      else if (/[，。；：！？,.;:!?]/u.test(ch)) ends.push(n);
-    }
-    clauses.set(s.id, ends);
-  }
-  return clauses.get(s.id);
-}
 var kept = /* @__PURE__ */ new Set();
 function anchor(s, id) {
   const a = s.anchors?.[id];
@@ -1607,7 +1596,7 @@ function at(s, id, { end = false } = {}) {
   const key = `${s.id}:${id}`;
   if (!kept.has(key) && Array.isArray(a.units)) {
     kept.add(key);
-    const clause = clauseEnds2(s).find((n) => n >= a.units[1]) ?? Infinity;
+    const clause = clauseEnds(s).find((n) => n >= a.units[1]) ?? Infinity;
     let cursor = 0, said = a.end;
     for (const w of s.words) {
       cursor += units(w.text).length;
@@ -1627,13 +1616,14 @@ function at(s, id, { end = false } = {}) {
   }
   return end ? a.end : a.start;
 }
+var ats = (s, ids48) => ids48.map((id) => at(s, id));
 function spanParts(s, id, n) {
   const a = anchor(s, id), from = at(s, id);
   return [...Array(n)].map((_, k) => from + (a.end - a.start) * k / n);
 }
-var spokenUnits = /* @__PURE__ */ new Map();
+var spokenUnits = /* @__PURE__ */ new WeakMap();
 function spoken(s) {
-  if (!spokenUnits.has(s.id)) {
+  if (!spokenUnits.has(s)) {
     let text2 = "";
     const starts = [];
     for (const w of s.words) {
@@ -1641,9 +1631,9 @@ function spoken(s) {
       text2 += u;
       for (let k = 0; k < u.length; k++) starts.push(w.start);
     }
-    spokenUnits.set(s.id, { text: text2, starts });
+    spokenUnits.set(s, { text: text2, starts });
   }
-  return spokenUnits.get(s.id);
+  return spokenUnits.get(s);
 }
 function partTimes(s, id, parts) {
   const a = anchor(s, id), from = at(s, id), { text: text2, starts } = spoken(s);
@@ -1692,17 +1682,17 @@ function refusedName(v, x, y, o = {}) {
   return block;
 }
 function builtNote(t, s, spans, x, y, { align = "left", width = Infinity, size = NOTE, centred = false, wholeLines = centred, ...o } = {}) {
-  const list = typeof spans[0] === "string" ? [spans] : spans, parts = [], ats = [];
+  const list = typeof spans[0] === "string" ? [spans] : spans, parts = [], ats2 = [];
   for (const [id, own] of list) {
     parts.push(...own);
-    ats.push(...partTimes(s, id, own).map((v) => arriveAt(v) + 0.15));
+    ats2.push(...partTimes(s, id, own).map((v) => arriveAt(v) + 0.15));
   }
   const lines = growTexts(parts, width, size), widest17 = Math.max(
     ...lines.map((line2) => measure(line2.map(([, v]) => v).join(""), size))
-  ), left = centred || align === "center" ? x - widest17 / 2 : align === "right" ? x - widest17 : x, joins = [...ats];
+  ), left = centred || align === "center" ? x - widest17 / 2 : align === "right" ? x - widest17 : x, joins = [...ats2];
   if (wholeLines)
     for (const line2 of lines)
-      for (const [k] of line2) joins[k] = ats[line2[0][0]];
+      for (const [k] of line2) joins[k] = ats2[line2[0][0]];
   return {
     ...growName(t, parts, joins, centred ? x : left, y, {
       size,
@@ -1717,7 +1707,7 @@ function builtNote(t, s, spans, x, y, { align = "left", width = Infinity, size =
     size,
     // When each line begins to join: the join of its earliest part.
     lineJoins: lines.map((line2) => Math.min(...line2.map(([k]) => joins[k]))),
-    first: ats[0] - 0.15
+    first: ats2[0] - 0.15
   };
 }
 var saidAt = (s, id, words) => partTimes(s, id, [words])[0];
@@ -1739,13 +1729,13 @@ function builtRule(t, s, spans, x, y, { kind = "must", alpha = 1, align = "cente
   }
   return block;
 }
-function builtLabel(t, lines, ats, x, y, { alpha = 1, size = NOTE, color = P.ink, set = null, align = "center", valign = "middle" } = {}) {
+function builtLabel(t, lines, ats2, x, y, { alpha = 1, size = NOTE, color = P.ink, set = null, align = "center", valign = "middle" } = {}) {
   const parts = Array.isArray(lines) ? lines : [lines], em = labelSize(size), step = em * LEADING, top = valign === "top" ? y + em / 2 : y - step * (parts.length - 1) / 2, whole = wholeOf(parts);
   parts.forEach(
     (line2, k) => text(line2, x, top + k * step, size, {
       align,
       color,
-      alpha: alpha * arrive(t, ats[Math.min(k, ats.length - 1)]),
+      alpha: alpha * arrive(t, ats2[Math.min(k, ats2.length - 1)]),
       whole,
       set
     })
@@ -4691,8 +4681,8 @@ function frameStage(s, t, q) {
       const bx = blocks.length > 1 ? x + (k ? 140 : -140) : x, by = named.bottom + 18, o = { valign: "top", color: P.muted, alpha: q * arrive(t, said[i]), size: NOTE };
       if (asItems) block.forEach((v, r) => nameText(v, bx, by + r * labelSize(NOTE) * LEADING, o));
       else if (i === 1 && k === 1) {
-        const em = labelSize(NOTE), ats = block.map((_, r) => r < block.length - 1 ? said[i] : clauseStart(at(s, "constraints")));
-        builtLabel(t, block, ats, bx, by + em / 2 + em * LEADING * (block.length - 1) / 2, {
+        const em = labelSize(NOTE), ats2 = block.map((_, r) => r < block.length - 1 ? said[i] : clauseStart(at(s, "constraints")));
+        builtLabel(t, block, ats2, bx, by + em / 2 + em * LEADING * (block.length - 1) / 2, {
           alpha: q,
           size: NOTE,
           color: P.muted
@@ -5826,14 +5816,14 @@ function listsStage(s, t, q) {
   const last = Math.min(thoughtEnd(each), s.words.at(-1).end), rowStep = Math.max(0, Math.min(0.3, (last - 0.4 - arriveAt(each)) / (LISTS.length - 1)));
   LISTS.forEach((name, i) => {
     const a = q * (i === 0 || i === 4 ? arrive(t, shown[i]) : later(t, after[i], shown[i])), x = xs[i] - 45, y = y0;
-    const page2 = Math.max(a, placed);
-    documentMark(x, y, 90, 124, { alpha: page2, rows: 0 });
+    const ink = Math.max(a, placed);
+    documentMark(x, y, 90, 124, { alpha: ink, rows: 0 });
     for (let k = 0; k < ROWS2[i]; k++) {
       const ry = y + 34 + k * 80 / ROWS2[i];
       line(x + 16, ry, x + (k % 2 ? 54 : 72), ry, {
         color: P.ink,
         width: WEIGHT,
-        alpha: page2 * mix(SECOND, 1, completes(t, each, rowStep * i))
+        alpha: ink * mix(SECOND, 1, completes(t, each, rowStep * i))
       });
     }
     const lines = named[i], whole = lines.join(L("", " ")), step = labelSize(NOTE) * 1.3;
@@ -8927,7 +8917,7 @@ var COND_X2 = L([1008, 628, 1388], [995, 486, 1518]);
 var D_TILE = { x: L(1008, 995), y: 690 };
 function dStage(s, t, q) {
   if (q <= 0) return;
-  const [any, whatever, isD, requirement, unaccepted, improvement, unmet, crossed] = ids45(s, [
+  const [any, whatever, isD, requirement, , improvement, unmet, crossed] = ids45(s, [
     "any",
     "whatever",
     "is-d",
@@ -9450,7 +9440,6 @@ scenes["28"] = function(s, t) {
 };
 
 // picture/film/scenes/f29/scene.js
-var ids48 = (s, names) => names.map((v) => at(s, v));
 function acceptedCard(x, y, w, h, alpha, { band = true } = {}) {
   backtestCard(x, y, w, h, { alpha, name: 0, dashed: 1, rise: h - 80 });
   check(x + w - 46, y + 44, 34, { color: P.authority, alpha, width: WEIGHT });
@@ -9464,7 +9453,7 @@ var CARD8 = { x: 760, y: 340, w: 400, h: 280 };
 var SYSTEM_X2 = 640;
 function outcomesStage(s, t, q) {
   if (q <= 0) return;
-  const [back, should, resolve, test, system] = ids48(s, ["back", "should", "resolve", "test", "system"]), lead = q * Math.max(opens(t, s), arrive(t, back));
+  const [back, should, resolve, test, system] = ats(s, ["back", "should", "resolve", "test", "system"]), lead = q * Math.max(opens(t, s), arrive(t, back));
   illustrative(lead);
   acceptedCard(CARD8.x, CARD8.y, CARD8.w, CARD8.h, lead);
   extensionTag(CARD8.x + CARD8.w, CARD8.y - 46, lead);
@@ -9492,7 +9481,7 @@ function outcomesStage(s, t, q) {
 }
 function reasonStage(s, t, q) {
   if (q <= 0) return;
-  const [reason, minimum, revise, old, tools, sunk, outrank, newFacts] = ids48(s, ["reason", "minimum", "revise", "old", "tools", "sunk", "outrank", "new-facts"]), lead = q * arrive(t, reason);
+  const [reason, minimum, revise, old, tools, sunk, outrank, newFacts] = ats(s, ["reason", "minimum", "revise", "old", "tools", "sunk", "outrank", "new-facts"]), lead = q * arrive(t, reason);
   const Y = 570;
   factMark(560, Y, { alpha: lead });
   link(598, Y, 1300, Y, { width: WEIGHT, alpha: lead, draw: { t, at: reason } });
@@ -9532,7 +9521,7 @@ function reasonStage(s, t, q) {
 }
 function readStage(s, t, q) {
   if (q <= 0) return;
-  const [rules, reading, watching, proves] = ids48(s, ["rules", "reading", "watching", "proves"]), lead = q * arrive(t, rules);
+  const [rules, reading, watching, proves] = ats(s, ["rules", "reading", "watching", "proves"]), lead = q * arrive(t, rules);
   documentMark(700, 290, 72, 92, { alpha: lead, rows: 3 });
   nameText(L("规则", "Rules"), 736, 412, { alpha: lead });
   link(790, 336, 1150, 336, { width: WEIGHT, alpha: lead, draw: { t, at: rules } });
@@ -9555,7 +9544,7 @@ function readStage(s, t, q) {
 }
 function workStage2(s, t, q) {
   if (q <= 0) return;
-  const [adoption, realWork] = ids48(s, ["adoption", "real-work"]), lead = q * arrive(t, adoption), w = q * arrive(t, realWork);
+  const [adoption, realWork] = ats(s, ["adoption", "real-work"]), lead = q * arrive(t, adoption), w = q * arrive(t, realWork);
   illustrative(lead);
   nameText(L("采用", "Adoption"), 980, 290, { alpha: lead });
   personMark(680, 500, { alpha: lead });
@@ -9566,7 +9555,7 @@ function workStage2(s, t, q) {
   beats(t, 1e3, 495, 150, [realWork], { alpha: w });
 }
 scenes["29"] = function(s, t) {
-  const [reason, rules, adoption] = ["reason", "rules", "adoption"].map((v) => at(s, v));
+  const [reason, rules, adoption] = ats(s, ["reason", "rules", "adoption"]);
   outcomesStage(s, t, stageOut(t, reason));
   reasonStage(s, t, stageIn(t, reason) * stageOut(t, rules));
   readStage(s, t, stageIn(t, rules) * stageOut(t, adoption));
@@ -9575,7 +9564,7 @@ scenes["29"] = function(s, t) {
 
 // picture/film/scenes/pending/scene.js
 for (const s of film.segments)
-  if (!["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29"].includes(s.id))
+  if (!scenes[s.id])
     scenes[s.id] = function(segment) {
       nameText(segment.title, 960, 490, { color: P.muted, width: 1200 });
       line(840, 560, 1080, 560, { color: P.line, width: 4 });
@@ -9600,8 +9589,11 @@ function drawOutside(s, t, fade, words = fade) {
   const outside = scenes[s.id]?.outside;
   if (!outside) return;
   setDrawing({ sceneFade: fade, wordFade: words });
-  outside(s, t);
-  setDrawing({ sceneFade: 1, wordFade: 1 });
+  try {
+    outside(s, t);
+  } finally {
+    setDrawing({ sceneFade: 1, wordFade: 1 });
+  }
 }
 function drawAt(t) {
   setDrawing({ layout: { texts: [], draws: [], crosses: [], scene: null, time: t } });

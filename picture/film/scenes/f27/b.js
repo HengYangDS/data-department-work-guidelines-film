@@ -11,11 +11,12 @@ import {
   personMark,
   pileMark,
   refusedName,
+  builtNote,
+  saidAt,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
 import { box, dot, labelSize, line, measure, path } from "../../drawing/strokes.js";
 import { check, cross } from "../../drawing/symbols.js";
-import { builtNote, saidAt } from "../../case/objects.js";
 import { LEADING, nameText } from "../../naming/names.js";
 import { growName } from "../../naming/parts.js";
 import { NOTE } from "../../naming/terms.js";
@@ -85,7 +86,7 @@ const COND_X = L([1008, 628, 1388], [995, 486, 1518]),
   D_TILE = { x: L(1008, 995), y: 690 };
 export function dStage(s, t, q) {
   if (q <= 0) return;
-  const [any, whatever, isD, requirement, unaccepted, improvement, unmet, crossed] = ids(s, [
+  const [any, whatever, isD, requirement, , improvement, unmet, crossed] = ids(s, [
       "any",
       "whatever",
       "is-d",

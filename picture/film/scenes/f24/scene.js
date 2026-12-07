@@ -23,14 +23,12 @@ import {
   listArrive,
   neededRing,
   personMark,
-  pileMark,
   recordMark,
   refusedName,
-  sealMark,
   tile,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
-import { box, labelSize, line, measure, text } from "../../drawing/strokes.js";
+import { box, line, measure } from "../../drawing/strokes.js";
 import { check, cross } from "../../drawing/symbols.js";
 import { illustrative } from "../../framing/chapters.js";
 import { listLevel } from "../../naming/lists.js";

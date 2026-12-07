@@ -5,14 +5,14 @@ import { box, labelSize, line, measure, stroke, text } from "../drawing/strokes.
 import { cross } from "../drawing/symbols.js";
 import { growName, growTexts } from "../naming/parts.js";
 import { rejectedName } from "../naming/rejected.js";
-import { LEADING, nameText, wholeOf } from "../naming/names.js";
+import { LEADING, wholeOf } from "../naming/names.js";
 import { NOTE } from "../naming/terms.js";
 import { LABEL, P } from "../palette.js";
 import { ramp } from "../timing/easing.js";
 import { partTimes } from "../timing/anchors.js";
 import { WEIGHT } from "./weight.js";
 import { arrive, arriveAt } from "./arrival.js";
-import { force, rowBar, ruleRow } from "./forms.js";
+import { force, rowBar } from "./forms.js";
 
 /* A refused name: the full film's placement (`rejectedName`), its cross redrawn at 4 px where that one is 3 px. The
  * cross refuses the words beside it, so they name the act or thing refused and hold no negation: a cross on

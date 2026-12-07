@@ -4,7 +4,6 @@ import { WEIGHT, agentMark, arrive, arriveAt, boundaryFrame, chartOf, documentMa
 import { ctx } from '../../canvas.js';
 import { link } from '../../drawing/links.js';
 import { line, measure, stroke } from '../../drawing/strokes.js';
-import { check } from '../../drawing/symbols.js';
 import { illustrative } from '../../framing/chapters.js';
 import { nameText } from '../../naming/names.js';
 import { LABEL, P } from '../../palette.js';

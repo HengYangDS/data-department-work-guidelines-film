@@ -16,10 +16,10 @@ const { canvasStandIn, openComposition } = await import(
   engineModule("picture/headless-composition.mjs")
 );
 
-// Six expectations below quote the 1.3.1 edition's sentences and its picture's labels; the December edition
-// replaced those words, and its picture work re-derives them (the Change adopt-the-december-edition leaves the
-// picture's findings and their tests to the Change that follows it). They are skipped, never dropped, so that each
-// one is re-derived from the edition's own text rather than forgotten.
+// Five test sites below quote the 1.3.1 edition's sentences and its picture's labels, seven expectations once the
+// per-edition loops expand. The December edition replaced those words; its picture work re-derives them (the Change
+// adopt-the-december-edition leaves the picture's findings and their tests to the Change that follows it). The sites
+// are skipped, never dropped, so each is re-derived from the edition's own text rather than forgotten.
 // Scripts run in a context keep their file name, so coverage attributes them to their sources.
 const COMPOSITION = fileURLToPath(new URL("../../picture/film.js", import.meta.url));
 
@@ -108,16 +108,18 @@ test("a Chinese name breaks only after a list or clause mark, and keeps every ch
     for (const line of lines.slice(0, -1)) assert.match(line, joint, `${v} broke after ${line}`);
   }
   // Where its lines fit and keep the wrapping rule (names.js), a clause mark ends a line before a list mark does;
-  // where they break it, the setting at the marks that keeps it stands: at 560 px the clause mark's first line would
-  // span 0.56 of the second (9.5 em, its mark hung, against 17), under the four fifths the gate holds a line to.
+  // where they break it, the setting at the marks that keeps it stands: at 400 px the clause mark's first line would
+  // span 0.56 of the second (9.5 em, its mark hung, against 17), under the four fifths the gate holds a line to, so
+  // the break moves to the next list mark and the name keeps three lines. The two widths below straddle that edge:
+  // the narrow one is cut by the rule, the wide one fits in two lines, so the pair shows the rule decides the cut.
   const vault = "生产环境、共享资产，或者风控、监管报送这类关键管理链条";
   // The lines come from the composition's own realm, so they are copied before they are compared.
   assert.deepEqual(
-    [...wrapName(vault, 560, 26)],
-    ["生产环境、共享资产，或者风控、", "监管报送这类关键管理链条"],
+    [...wrapName(vault, 400, 26)],
+    ["生产环境、共享资产，", "或者风控、", "监管报送这类关键管理链条"],
   );
   assert.deepEqual(
-    [...wrapName(vault, 480, 26)],
+    [...wrapName(vault, 440, 26)],
     ["生产环境、共享资产，或者风控、", "监管报送这类关键管理链条"],
   );
   // A name with no mark breaks between characters, so a label whose break would split a word is authored as its lines.

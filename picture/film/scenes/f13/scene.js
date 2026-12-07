@@ -8,7 +8,6 @@
  * the page itself. Every change stands on an anchor of the script. */
 
 import {
-  CHART_SMALL,
   PLACE,
   WEIGHT,
   agentMark,
@@ -37,14 +36,13 @@ import { link } from "../../drawing/links.js";
 import { box, labelSize, line, measure, stroke, text } from "../../drawing/strokes.js";
 import { check, cross } from "../../drawing/symbols.js";
 import { illustrative } from "../../framing/chapters.js";
-import { beats } from "../../naming/lists.js";
 import { nameText, wholeOf, wrapName } from "../../naming/names.js";
 import { NOTE } from "../../naming/terms.js";
 import { LABEL, P } from "../../palette.js";
 import { L, en } from "../../timeline.js";
 import { at, partTimes } from "../../timing/anchors.js";
-import { clamp, mix, ramp } from "../../timing/easing.js";
-import { thoughtEnd, voiceTime } from "../../timing/pauses.js";
+import { mix, ramp } from "../../timing/easing.js";
+import { thoughtEnd } from "../../timing/pauses.js";
 import { glide, glideTime } from "../../timing/pace.js";
 import { stageIn, stageOut } from "../../timing/stages.js";
 import { scenes } from "../registry.js";
@@ -517,14 +515,14 @@ function listsStage(s, t, q) {
     const a = q * (i === 0 || i === 4 ? arrive(t, shown[i]) : later(t, after[i], shown[i])),
       x = xs[i] - 45,
       y = y0;
-    const page = Math.max(a, placed);
-    documentMark(x, y, 90, 124, { alpha: page, rows: 0 });
+    const ink = Math.max(a, placed);
+    documentMark(x, y, 90, 124, { alpha: ink, rows: 0 });
     for (let k = 0; k < ROWS[i]; k++) {
       const ry = y + 34 + (k * 80) / ROWS[i];
       line(x + 16, ry, x + (k % 2 ? 54 : 72), ry, {
         color: P.ink,
         width: WEIGHT,
-        alpha: page * mix(SECOND, 1, completes(t, each, rowStep * i)),
+        alpha: ink * mix(SECOND, 1, completes(t, each, rowStep * i)),
       });
     }
     const lines = named[i],

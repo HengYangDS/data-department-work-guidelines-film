@@ -23,7 +23,7 @@ import {
   tile,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
-import { dot, labelSize, line, measure, text } from "../../drawing/strokes.js";
+import { dot, line, measure, text } from "../../drawing/strokes.js";
 import { cross } from "../../drawing/symbols.js";
 import { illustrative } from "../../framing/chapters.js";
 import { listLevel } from "../../naming/lists.js";
@@ -34,7 +34,7 @@ import { L } from "../../timeline.js";
 import { at, partTimes } from "../../timing/anchors.js";
 import { stageIn, stageOut } from "../../timing/stages.js";
 import { scenes } from "../registry.js";
-import { CARD, LINE_Y, PAGE_X, releaseLine, releaseMark, resultCard } from "../f17/case.js";
+import { CARD, PAGE_X, releaseLine, releaseMark, resultCard } from "../f17/case.js";
 
 const ids = (s, names) => names.map((v) => at(s, v));
 const widest = (v, size = LABEL) => Math.max(...[v].flat().map((x) => measure(x, size)));

@@ -7,7 +7,6 @@
 import {
   WEIGHT,
   arrive,
-  arriveAt,
   boundaryFrame,
   chainMark,
   documentMark,
@@ -31,8 +30,7 @@ import { NOTE } from "../../naming/terms.js";
 import { LABEL, P } from "../../palette.js";
 import { L } from "../../timeline.js";
 import { at } from "../../timing/anchors.js";
-import { clamp, mix, ramp } from "../../timing/easing.js";
-import { voiceTime } from "../../timing/pauses.js";
+import { mix } from "../../timing/easing.js";
 import { stageIn, stageOut } from "../../timing/stages.js";
 import { scenes } from "../registry.js";
 

@@ -1,7 +1,7 @@
 /* 11's price history: the vendor's closes as the chart draws them, the corrected course and the scale they are read
  * on. Scene 13 samples its own course with the same series. */
 
-import { clamp, mix } from "../../timing/easing.js";
+import { clamp, mix } from "../timing/easing.js";
 
 export const X0 = 300,
   X1 = 1600;

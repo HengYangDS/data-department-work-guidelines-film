@@ -2,17 +2,15 @@
  * that names what it holds. */
 
 import { ctx, layout } from "../canvas.js";
-import { box, dot, fill, labelSize, line, measure, stroke, text } from "../drawing/strokes.js";
+import { box, dot, fill, labelSize, line, measure, stroke } from "../drawing/strokes.js";
 import { nameText } from "../naming/names.js";
 import { NOTE } from "../naming/terms.js";
 import { P } from "../palette.js";
-import { corrected } from "../scenes/p11/prices.js";
 import { L } from "../timeline.js";
 import { clamp } from "../timing/easing.js";
 import { WEIGHT } from "./weight.js";
-import { arrive, opens } from "./arrival.js";
-import { backtestCard, factMark, personMark } from "./signs.js";
-import { builtRule, refusedName } from "./text.js";
+import { factMark, personMark } from "./signs.js";
+import { refusedName } from "./text.js";
 
 /* A count shown as pips beside a list's heading: the viewer sees how many items the list holds before they are said,
  * and each pip fills as its item arrives. */

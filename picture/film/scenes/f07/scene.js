@@ -4,7 +4,7 @@
  * standard level and kept from the high one (an extension); the six boundaries and the four checkpoints. Every change
  * stands on an anchor of the script. */
 
-import { rails, saidAt } from "../../case/objects.js";
+import { saidAt } from "../../case/objects.js";
 import { en } from "../../timeline.js";
 import { at } from "../../timing/anchors.js";
 import { stageIn, stageOut } from "../../timing/stages.js";

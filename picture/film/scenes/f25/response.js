@@ -17,7 +17,7 @@ import { check, cross } from "../../drawing/symbols.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "../../naming/terms.js";
 import { LABEL, P } from "../../palette.js";
-import { L, en } from "../../timeline.js";
+import { L } from "../../timeline.js";
 import { at } from "../../timing/anchors.js";
 import { clamp } from "../../timing/easing.js";
 import { voiceTime } from "../../timing/pauses.js";

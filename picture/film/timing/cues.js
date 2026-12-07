@@ -5,31 +5,33 @@ import { L, film } from "../timeline.js";
 
 export const units = (v) => v.replace(/[^\p{L}\p{N}]/gu, "").toLowerCase();
 export const phraseEnd = new Map();
-const cueCache = new Map();
+// Keyed on the segment itself, so a re-derived timeline that reuses the ids never reads a stale time.
+const cueCache = new WeakMap();
 
 /* Clause boundaries of a segment's spoken text, as counts of spoken letters and digits before each boundary. */
-const clauseCache = new Map();
-function clauseEnds(s) {
-  if (!clauseCache.has(s.id)) {
+const clauseCache = new WeakMap();
+/* The ends of s's clauses, in spoken units: the one scan every timing helper shares. */
+export function clauseEnds(s) {
+  if (!clauseCache.has(s)) {
     const ends = [];
     let n = 0;
     for (const ch of s.spoken_text ?? s.text) {
       if (/[\p{L}\p{N}]/u.test(ch)) n += units(ch).length;
       else if (/[，。；：！？,.;:!?—]/u.test(ch)) ends.push(n);
     }
-    clauseCache.set(s.id, ends);
+    clauseCache.set(s, ends);
   }
-  return clauseCache.get(s.id);
+  return clauseCache.get(s);
 }
 /* The first word of the clause spoken at `at` (a cue may lead its word by a little): the start of the latest word that
  * begins a clause of its segment at or before `at` + 0.2 s, or -Infinity outside the words. */
-const clauseStartCache = new Map();
+const clauseStartCache = new WeakMap();
 export function clauseStart(at) {
   const s = film.segments.find(
     (v) => v.words.length && v.words[0].start - 0.5 <= at && at <= v.words.at(-1).end + 0.5,
   );
   if (!s) return -Infinity;
-  if (!clauseStartCache.has(s.id)) {
+  if (!clauseStartCache.has(s)) {
     const ends = clauseEnds(s),
       starts = [];
     let before = 0,
@@ -39,10 +41,10 @@ export function clauseStart(at) {
       previous = before;
       before += units(w.text).length;
     });
-    clauseStartCache.set(s.id, starts);
+    clauseStartCache.set(s, starts);
   }
   let start = -Infinity;
-  for (const v of clauseStartCache.get(s.id)) {
+  for (const v of clauseStartCache.get(s)) {
     if (v <= at + 0.2) start = v;
     else break;
   }
@@ -50,8 +52,10 @@ export function clauseStart(at) {
 }
 /* Spoken cues: the first (or last) word that begins the named phrase in this edition. */
 export function cue(s, zh, english, { last = false, end = false } = {}) {
-  const key = `${s.id}:${zh}:${english}:${last}:${end}`;
-  if (cueCache.has(key)) return cueCache.get(key);
+  let memo = cueCache.get(s);
+  if (!memo) cueCache.set(s, (memo = new Map()));
+  const key = `${zh}:${english}:${last}:${end}`;
+  if (memo.has(key)) return memo.get(key);
   const target = units(L(zh, english));
   const spoken = s.words.map((w) => units(w.text)).join("");
   const index = last ? spoken.lastIndexOf(target) : spoken.indexOf(target);
@@ -78,7 +82,7 @@ export function cue(s, zh, english, { last = false, end = false } = {}) {
     Math.max(phraseEnd.get(first) ?? 0, Math.min(said ?? close, first + 4.5), close),
   );
   const value = end ? close : first;
-  cueCache.set(key, value);
+  memo.set(key, value);
   return value;
 }
 export const cues = (s, pairs) => pairs.map((pair) => cue(s, ...pair));

@@ -6,7 +6,7 @@
 
 import { WEIGHT, arrive, balanceMark, builtNote, builtRule, documentMark, force, rails, recordMark, refusedName, saidAt, sealMark } from "../../case/objects.js";
 import { box, measure, stroke } from "../../drawing/strokes.js";
-import { check, cross } from "../../drawing/symbols.js";
+import { check } from "../../drawing/symbols.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "../../naming/terms.js";
 import { P } from "../../palette.js";

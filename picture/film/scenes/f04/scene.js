@@ -3,7 +3,6 @@
  * conflict reported, and what the strong result cannot establish. Every change stands on an anchor of the script. */
 
 import {
-  CHART_SMALL,
   chartOf,
   WEIGHT,
   arrive,

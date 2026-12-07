@@ -16,11 +16,9 @@ import {
   builtLabel,
   chartOf,
   delegationCard,
-  documentMark,
   extensionTag,
   force,
   gearMark,
-  later,
   neededRing,
   personMark,
   pileMark,
@@ -29,10 +27,8 @@ import {
   stopMark,
   trace,
 } from "../../case/objects.js";
-import { SECOND } from "../../drawing/levels.js";
 import { link } from "../../drawing/links.js";
-import { box, labelSize, line, measure, text } from "../../drawing/strokes.js";
-import { cross } from "../../drawing/symbols.js";
+import { box, line, measure } from "../../drawing/strokes.js";
 import { illustrative } from "../../framing/chapters.js";
 import { listLevel } from "../../naming/lists.js";
 import { nameText } from "../../naming/names.js";
@@ -40,7 +36,7 @@ import { NOTE } from "../../naming/terms.js";
 import { LABEL, P } from "../../palette.js";
 import { L, en } from "../../timeline.js";
 import { at } from "../../timing/anchors.js";
-import { clamp, mix } from "../../timing/easing.js";
+import { clamp } from "../../timing/easing.js";
 import { voiceTime } from "../../timing/pauses.js";
 import { stageIn, stageOut } from "../../timing/stages.js";
 import { scenes } from "../registry.js";

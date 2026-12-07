@@ -23,7 +23,7 @@ import {
   trace,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
-import { box, line, measure, path, stroke, text } from "../../drawing/strokes.js";
+import { line, measure, path, stroke, text } from "../../drawing/strokes.js";
 import { SECOND } from "../../drawing/levels.js";
 import { cross } from "../../drawing/symbols.js";
 import { illustrative } from "../../framing/chapters.js";

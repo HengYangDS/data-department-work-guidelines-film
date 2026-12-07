@@ -10,7 +10,6 @@
 import {
   WEIGHT,
   arrive,
-  arriveAt,
   backtestCard,
   builtLabel,
   builtNote,
@@ -19,19 +18,17 @@ import {
   force,
   gearMark,
   later,
-  listArrive,
   neededRing,
   opens,
   personMark,
   recordMark,
-  refusedName,
   saidAt,
   tableMark,
   tile,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
-import { box, labelSize, line, measure, text } from "../../drawing/strokes.js";
-import { check, cross } from "../../drawing/symbols.js";
+import { box, line, measure } from "../../drawing/strokes.js";
+import { cross } from "../../drawing/symbols.js";
 import { illustrative } from "../../framing/chapters.js";
 import { listLevel } from "../../naming/lists.js";
 import { nameText } from "../../naming/names.js";
@@ -39,7 +36,6 @@ import { NOTE } from "../../naming/terms.js";
 import { LABEL, P } from "../../palette.js";
 import { L, en } from "../../timeline.js";
 import { at } from "../../timing/anchors.js";
-import { mix, ramp } from "../../timing/easing.js";
 import { stageIn, stageOut } from "../../timing/stages.js";
 import { scenes } from "../registry.js";
 

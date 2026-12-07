@@ -2,7 +2,7 @@
 
 import { line, path } from "../drawing/strokes.js";
 import { P } from "../palette.js";
-import { CORR, CORR_DATE, DEC, X0, X1, corrected, priceAt } from "../scenes/p11/prices.js";
+import { CORR, CORR_DATE, DEC, X0, X1, corrected, priceAt } from "./prices.js";
 import { WEIGHT } from "./weight.js";
 
 /* The price chart: one history on a time axis, the full film's series re-scaled to the width a stage gives it. */

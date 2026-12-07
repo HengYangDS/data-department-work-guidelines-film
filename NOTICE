@@ -42,11 +42,11 @@ their own licenses, which the licenses above do not cover:
 - esbuild 0.28.2, from npm, under the MIT License, which bundles the composition's
   modules under picture/film/ into picture/film.js;
 - Prettier 3.10.1, from npm, under the MIT License, for the Markdown format check;
-- Chrome Headless Shell 158.0.8127.88, which the supply task installs, under the
+- Chrome Headless Shell 158.0.8127.88, which the supply step installs, under the
   licenses of Chromium and its components;
 - mlx-audio 0.6.8 and MLX 0.32.5 under the MIT License, with the other Python packages
   that uv.lock pins, each under its own license;
-- the speech models that the supply task downloads, each under the Apache License 2.0:
+- the speech models that the supply step downloads, each under the Apache License 2.0:
   mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16 at revision a6eb4f68,
   mlx-community/Qwen3-ASR-0.6B-bf16 at revision eae2b51f and
   mlx-community/Qwen3-ForcedAligner-0.6B-bf16 at revision 53c8c0e4;

@@ -4,7 +4,7 @@
 
 import { WEIGHT, arrive, arriveAt, filmMark, pageMap, personMark, sealMark, tileAt } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
-import { box, measure } from "../../drawing/strokes.js";
+import { measure } from "../../drawing/strokes.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "../../naming/terms.js";
 import { P } from "../../palette.js";

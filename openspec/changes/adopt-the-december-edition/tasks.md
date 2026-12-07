@@ -82,9 +82,13 @@ measurement — runs as the child of one host ticket, `ethos host run --wait <se
 
 ## 6. Review
 
-- [ ] 6.1 Give the Change one independent review before its archive, by a reviewer that has not seen
+- [x] 6.1 Give the Change one independent review before its archive, by a reviewer that has not seen
       it (`ocr` or a fresh session), and answer each finding in the Change or in its code. Done when
-      every finding's answer is recorded.
+      every finding's answer is recorded. Both kinds ran: `ocr` twice (`cff8d6e..HEAD`, 29 and 5
+      findings, each run `partial`) and a fresh session (8 findings, none blocking). Every finding
+      is answered in `build/evidence/…/review-answers.md`; 6 were refuted from the pinned release's
+      own code, 21 changed in the code, 7 left to the picture work's Change with the reason, and
+      the duplicated helpers stay as design decision 14 declares them.
 - [ ] 6.2 Open the edition's own review after the rebuild, with the record's 信、达、雅 levels and
       floors. Done when every level passes with each dimension at its floor and no material
       finding, or each finding left open is named with the Change that carries it — the picture
@@ -112,6 +116,9 @@ light build's nodes, geometry and the picture checks with their findings) and
 - 5.3: `picture/film.js` equals `bundle()`; every authored file of the tree is within the 500-line
   ceiling (201 authored files checked, none over); the paint trace of both editions, 177 frames
   each, is equal before and after the split (`paint-trace.txt`, `paint-trace.mjs`).
+- 6.1: the picture tests are 22 pass, 7 skipped, 0 fail after the review's answers; the Python
+  suite is 14 passed, 2 skipped; `picture/film.js` equals `bundle()` at `bf2baccc…`/454166 bytes;
+  the paint trace of both editions is still `ed25df5c…`/`b2f1847b…` (`review-answers.md`).
 - 5.4: `filmkit verify --technical-only` (09:02) refuses 12 nodes and reads 8 records stale or
   behind: `stage-picture` and `stage-picture-uncaptioned` (both editions) and `check-picture`
   (both editions) are stale against `picture/film.js`; `check-sound:zh` is stale on its 25.5

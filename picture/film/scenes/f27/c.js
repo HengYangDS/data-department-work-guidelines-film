@@ -9,7 +9,6 @@ import {
   documentMark,
   force,
   gearMark,
-  later,
   personMark,
   recordMark,
   refusedName,
@@ -25,7 +24,7 @@ import { NOTE } from "../../naming/terms.js";
 import { P } from "../../palette.js";
 import { L, en } from "../../timeline.js";
 import { at } from "../../timing/anchors.js";
-import { cycleRing, early, scaleMark, turning } from "../f26/marks.js";
+import { cycleRing, scaleMark, turning } from "../f26/marks.js";
 
 /* Each member's time: the start of its words. */
 const ids = (s, names) => names.map((v) => at(s, v));

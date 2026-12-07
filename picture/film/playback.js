@@ -65,8 +65,12 @@ function drawOutside(s, t, fade, words = fade) {
   const outside = scenes[s.id]?.outside;
   if (!outside) return;
   setDrawing({ sceneFade: fade, wordFade: words });
-  outside(s, t);
-  setDrawing({ sceneFade: 1, wordFade: 1 });
+  // The fades are shared state: a scene's own code that throws must not leave them set for the next frame.
+  try {
+    outside(s, t);
+  } finally {
+    setDrawing({ sceneFade: 1, wordFade: 1 });
+  }
 }
 function drawAt(t) {
   setDrawing({ layout: { texts: [], draws: [], crosses: [], scene: null, time: t } });
