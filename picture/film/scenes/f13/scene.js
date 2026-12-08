@@ -404,7 +404,11 @@ function conflictStage(s, t, q) {
   nameText(L("含义冲突", "Conflicting meanings"), CX, DOC_Y + 130, { alpha: lead });
   const o = q * arrive(t, owner),
     ownerName = L("经授权的领域负责人", "Authorized domain owners");
-  link(CX + 133, DOC_Y + 45, OWNER_AT.x, OWNER_AT.y - 40, { route: "hv", color: P.authority, width: WEIGHT, alpha: o, draw: { t, at: owner } });
+  // The way from the conflict to the authorized domain owners stands whole from the cut, as the structure the thought
+  // names: it is the ink the opening frame carries (design decision 4), and the two documents alone come to 0.9 % of
+  // the band against the gate's 4 %. Its far end takes its mark 1.36 s later, on 「经授权的领域负责人」; marking it from
+  // the cut instead measured 152 px off the content centre against the gate's 138 (review finding 8, read on 8 Dec).
+  link(CX + 133, DOC_Y + 45, OWNER_AT.x, OWNER_AT.y - 40, { route: "hv", color: P.authority, width: WEIGHT, alpha: q });
   personMark(OWNER_AT.x, OWNER_AT.y, { color: P.authority, alpha: o });
   force("must", OWNER_AT.x - widest(ownerName) / 2 - 24, OWNER_AT.y + 58, 32, o);
   nameText(ownerName, OWNER_AT.x, OWNER_AT.y + 58, { alpha: o });
@@ -412,7 +416,9 @@ function conflictStage(s, t, q) {
   const sch = q * later(t, owner, 0.7);
   tableMark(SCHEMA_X - 55, 522, 110, 76, { alpha: sch });
   nameText(L("方便的表结构", "A convenient schema"), SCHEMA_X, 634, { alpha: sch });
-  link(SCHEMA_X, 516, CX - 123, DOC_Y + 45, { route: "vh", width: WEIGHT, alpha: sch, upto: later(t, owner, 0.85) });
+  // The quiet point grows over the ramp's last 35 %, not its last tenth: at a tenth of this 0.4 s ramp the 13 px point
+  // went from nothing to whole within one frame and the motion audit read a pop at 688.87 s (8 December).
+  link(SCHEMA_X, 516, CX - 123, DOC_Y + 45, { route: "vh", width: WEIGHT, alpha: sch, upto: later(t, owner, 0.85), land: 0.35 });
   cross(SCHEMA_X, 430, 26, { alpha: q * later(t, owner, 1.2), width: WEIGHT });
   // A technical decision cannot grant business or use permission.
   const tech = q * arrive(t, technical),

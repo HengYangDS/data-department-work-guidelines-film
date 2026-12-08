@@ -43,5 +43,7 @@ export const listArrive = (t, ats, i, until = Infinity) =>
 
 /* A mark's place before its name: under the engine's floor for a firm mark (0.35 of full ink), so it waits for no name,
  * and lit, so the stage's box holds its extent while the words wait (13.8's Chinese pages since pass 041b; 26.8's
- * English seal since 041f). */
+ * English seal since 041f). Give it in ink: a structure colour (`P.line`) is drawn with its alpha raised by `stroke()`
+ * to 1 - (1 - a)^2, so PLACE in it draws at 0.51, over the floor, and the mark waits for a name again (26.3, round 0 of
+ * the December edition, 8 December). */
 export const PLACE = 0.3;

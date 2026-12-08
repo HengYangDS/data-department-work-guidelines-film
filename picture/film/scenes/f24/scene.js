@@ -9,6 +9,7 @@
  * cuts, drawn in as each stage is written. */
 
 import {
+  PLACE,
   WEIGHT,
   arrive,
   arriveAt,
@@ -505,7 +506,7 @@ function admissionStage(s, t, q) {
   // The way to department practice and its gate stand with the stage, so it opens whole; the practice's name joins on
   // its words (in English inside the tile that stands from the start; in Chinese with the tile, below).
   const p = q * arrive(t, practice);
-  link(ADM.kx, ADM.y, L(gx, gx + 30), ADM.y, { width: WEIGHT, alpha: lead, end: false });
+  link(ADM.kx, ADM.y, gx, ADM.y, { width: WEIGHT, alpha: lead, end: false });
   // The gate stands tall, from the grounds' row to the requirements', so the opening row fills its share of the band.
   line(gx, ADM.y - ADM.gate, gx, ADM.y + ADM.gate, { color: P.ink, width: WEIGHT, alpha: lead });
   // In English the tile stands from the stage's first words, though its name waits: with the kinds at 620 and the tile
@@ -513,8 +514,13 @@ function admissionStage(s, t, q) {
   // their clause (above, ADM): entered so at the earlier places, the opening's box ran from the kinds to the gate alone
   // and read −130 px for the 4.3 s the name waits (the engine's off_centre_builds, ch6-11 zh 535.93-540.23 s), and with
   // the kinds and the gate 110 px right and the gate 192 px tall it covered 7.4 % of the band (thin_runs).
-  const tileIn = L(q * arrive(t, clauseStart(practice)), lead);
+  // In English the tile and its last 40 px of way stand at PLACE until "department practice" is said, then come to full
+  // ink with the name: in full ink from the stage's first words the frame stood empty for 3.2 s (round 0 of the
+  // December edition, EN-10, 8 December); entering on its name alone left the opening's box -80 px and its mass
+  // -158 px for 3.2 s, thin at 8.5 % (the stretch's audit of the same day).
+  const tileIn = L(q * arrive(t, clauseStart(practice)), Math.max(lead * PLACE, p));
   if (en) {
+    link(gx, ADM.y, gx + 40, ADM.y, { width: WEIGHT, alpha: tileIn, end: false });
     box(gx + 40, ADM.y - 48, ADM.bw, 96, { fill: P.row, stroke: P.ink, width: WEIGHT, alpha: tileIn, radius: 8 });
     nameText(["Department", "practice"], gx + 40 + ADM.bw / 2, ADM.y, { alpha: p });
   } else {

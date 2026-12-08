@@ -66,8 +66,6 @@ function columnsStage(s, t, q) {
   );
   authorityColumns(Q.cy, {
     dividerTop: Q.dividerTop,
-    dividerBottom: Q.dividerBottom,
-    nameBelow: Q.nameBelow,
     xs: Q.xs,
     divider: q * arrive(t, at(s, "what-again")),
     who: q,
@@ -246,41 +244,30 @@ function conflictStage(s, t, q) {
     ]),
     lead = q * arrive(t, conflictWord(s)),
     rows = [report, noAlter, noSilent];
+  const reportName = L("报告冲突和它的影响", "The conflict and its impact must be reported"),
+    alterName = L("改动记录", "The record must not be altered"),
+    silent = L("默默地当作一方压过了另一方", ["No one may silently act as if either", "authority had overridden the other"]),
+    // English: the three must rows start on one guide, the block centred on x 960, so their bars share one x; each row
+    // centred on its own, the bars stood at about 650, 738 and 714 px (round 0 of the December edition, EN-16,
+    // 8 December). Chinese has one bar: its other two rules are refusals, each row centred.
+    guide = en ? 960 - Math.max(...[reportName, alterName, ...silent].map((v) => measure(v, 26))) / 2 : 960,
+    row = { size: 26, align: L("center", "left") };
   rails(480, 1440, 330, 690, lead);
   personMark(780, 382, { color: P.authority, alpha: lead, size: 0.9 });
   factMark(1140, 386, { alpha: lead });
   nameText(L("冲突", "Conflicts"), 960, 386, { color: P.unknown, alpha: lead });
-  ruleRow(
-    // With its article, as the two rules under it are whole sentences (the echo-cuts sheet, row 3, D-90); its must
-    // bar stands 24 px before it, 26 px further left than without the article.
-    L("报告冲突和它的影响", "The conflict and its impact must be reported"),
-    960,
-    470,
-    q * listArrive(t, rows, 0),
-    { size: 26 },
-  );
-  ruleRow(
-    L("改动记录", "The record must not be altered"),
-    960,
-    550,
-    q * listArrive(t, rows, 1),
-    {
-      kind: L("refused", "must"),
-      size: 26,
-    },
-  );
+  // With its article, as the two rules under it are whole sentences (the echo-cuts sheet, row 3, D-90); its must bar
+  // stands 24 px before it.
+  ruleRow(reportName, guide, 470, q * listArrive(t, rows, 0), row);
+  ruleRow(alterName, guide, 550, q * listArrive(t, rows, 1), { ...row, kind: L("refused", "must") });
   // At the label size as the two rules above it (fourth pass: the English reading saw one set in two sizes). The
   // English rule is built by the shared builtRule, each authored line centred on x 960 and joining on its words, its
   // bar growing as the second joins (pass 041a: whole from "No one", its second line stood 1.65 s before its words;
   // pass 041c: the scene's own copy of the growing bar gave way to the shared one) and ending in the rows' bar form,
   // as the two rules above it (pass 041d).
-  const silent = L("默默地当作一方压过了另一方", [
-    "No one may silently act as if either",
-    "authority had overridden the other",
-  ]);
   if (en)
-    builtRule(t, s, ["no-silent", silent], 960, 636, {
-      centred: true,
+    builtRule(t, s, ["no-silent", silent], guide, 636, {
+      align: "left",
       valign: "middle",
       // As wide as its wider line, so each authored line stands on its own.
       width: Math.max(...silent.map((v) => measure(v, 26))),

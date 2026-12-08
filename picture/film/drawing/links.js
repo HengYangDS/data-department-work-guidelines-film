@@ -59,6 +59,7 @@ export function link(
     span = null,
     fade = 1,
     end = true,
+    land = 0.1,
   } = {},
 ) {
   if (alpha < 0.01 || upto <= 0 || Math.hypot(x2 - x1, y2 - y1) < 1) return;
@@ -107,9 +108,12 @@ export function link(
       dash,
     });
   // The quiet point at the end grows by its size as it inks in while the line arrives, as a flow's dot enters, so it
-  // never stands out at once: over the last tenth of the line, or, drawn at the tip pace, over its last LANDING seconds
-  // (landedShare), so a short link's point does not appear whole within a frame.
-  const arrived = draw && extent >= 1 ? landedShare(draw, length) : clamp((upto - 0.9) / 0.1);
+  // never stands out at once: over the last `land` share of the line, a tenth unless a link gives more, or, drawn at the
+  // tip pace, over its last LANDING seconds (landedShare), so a short link's point does not appear whole within a
+  // frame. A tenth of a 0.4 s ramp is under two frames, so a link that draws on by `upto` over a short ramp gives
+  // `land` enough to keep its 13 px point under 12 px across in a frame (13.7's schema link, 8 December).
+  const arrived =
+    draw && extent >= 1 ? landedShare(draw, length) : clamp((upto - (1 - land)) / land);
   if (end) dot(x2, y2, (width + 2.5) * arrived, { color, alpha: alpha * arrived });
   // A looping flow (`flowing`, voice time since it began) runs its dots at the film's one flow pace (see loopPhase), timed
   // by the way's length, or by `span` for a way whose ends move, so its dot never skips as the way stretches;

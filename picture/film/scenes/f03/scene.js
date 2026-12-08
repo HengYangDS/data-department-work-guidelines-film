@@ -77,8 +77,6 @@ export const Q = {
   two: 642,
   dividerTop: 671,
   cy: 706,
-  nameBelow: 68,
-  dividerBottom: 787,
 };
 export const CHART_Q = chartOf({
   x0: Q.seriesX,
@@ -123,18 +121,16 @@ function questionsStage(s, t, q) {
     },
     { color: P.line, width: WEIGHT, alpha: asked },
   );
-  authorityColumns(Q.cy, {
+  const person = authorityColumns(Q.cy, {
     divider: q * arrive(t, what),
     dividerTop: Q.dividerTop,
-    dividerBottom: Q.dividerBottom,
-    nameBelow: Q.nameBelow,
     xs: Q.xs,
     who: q * arrive(t, who),
     what: q * arrive(t, what),
     act: q * arrive(t, act),
   });
   // "Who may decide what to do": the question of authority to act beats as it is put.
-  beats(t, Q.xs[0], Q.cy, 34, [at(s, "answers")], { alpha: q * arrive(t, who) });
+  beats(t, person.x, person.y, 34, [at(s, "answers")], { alpha: q * arrive(t, who) });
 }
 
 /* The order of authority to act: four ranks, highest first, between two rails that stand with the order. */

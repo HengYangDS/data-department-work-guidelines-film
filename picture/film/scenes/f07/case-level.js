@@ -159,8 +159,11 @@ export function caseTierStage(s, t, q) {
     // none …", now on the way's side (the crosses rule).
     // The first two 16 and 12 px higher than that, so 27 px and more stand between reasons and 14 px between the lines
     // of one (the English reading of the 0.35.0 preview, finding 5).
-    // In Chinese 20 px higher, so the cross on the way down stands more than 60 px under them (below).
-    nameText(name, NOT_HIGH.x, L(558 + i * 38 + (i === 2 ? 14 : 0), [550, 600, 666][i]), {
+    // In Chinese 20 px higher, so the cross on the way down stands more than 60 px under them (below). The three stand at
+    // one pitch, 38 px, the pitch of the standard level's reasons above: a third reason 14 px lower read as a group of
+    // its own though the voice says three parallel clauses (round-0 review of the December edition, F2, 8 December);
+    // at 634 the cross at y 740 stands 106 px under it.
+    nameText(name, NOT_HIGH.x, L(558 + i * 38, [550, 600, 666][i]), {
       width: L(Infinity, 520),
       align: NOT_HIGH.align,
       color: P.muted,

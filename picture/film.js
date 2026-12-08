@@ -624,6 +624,7 @@ var line = (x1, y1, x2, y2, o = {}) => stroke(() => {
   ctx.moveTo(x1, y1);
   ctx.lineTo(x2, y2);
 }, o);
+var dashed = (x1, y1, x2, y2, o = {}) => line(x1, y1, x2, y2, { dash: [8, 9], ...o });
 function box(x, y, w, h, { fill: f = null, stroke: s = null, width = 2, alpha = 1, radius = 8, dash = null } = {}) {
   if (f) fill(() => ctx.roundRect(x, y, w, h, radius), { color: f, alpha });
   if (s) stroke(() => ctx.roundRect(x, y, w, h, radius), { color: s, width, alpha, dash });
@@ -738,7 +739,7 @@ function pill(label, x, y, {
   h = null,
   bold = false,
   dash = null,
-  dashed = null,
+  dashed: dashed2 = null,
   group = null,
   role = "label"
 } = {}) {
@@ -746,17 +747,17 @@ function pill(label, x, y, {
   const w = measure(label, size, bold, role) + padX * 2, height = h ?? size * TYPE + 22;
   const left = align === "center" ? x - w / 2 : align === "right" ? x - w : x;
   box(left, y - height / 2, w, height, { fill: fillColor, alpha, radius: height / 2 });
-  if (dashed === null)
+  if (dashed2 === null)
     box(left, y - height / 2, w, height, { stroke: border, alpha, radius: height / 2, dash });
   else {
     box(left, y - height / 2, w, height, {
       stroke: border,
-      alpha: alpha * (1 - clamp(dashed)),
+      alpha: alpha * (1 - clamp(dashed2)),
       radius: height / 2
     });
     box(left, y - height / 2, w, height, {
       stroke: border,
-      alpha: alpha * clamp(dashed),
+      alpha: alpha * clamp(dashed2),
       radius: height / 2,
       dash: dash ?? [6, 6]
     });
@@ -834,7 +835,8 @@ function runningHead(s, t) {
 }
 
 // picture/film/framing/titles.js
-function titleSignature(alpha, signed = alpha, dy = 0) {
+var TITLE_DY = -107;
+function titleSignature(alpha, signed = alpha, dy = TITLE_DY) {
   text("DDWG", 237, 300 + dy, 300, { bold: true, tracking: -4, alpha, baseline: "top", role: "title" });
   line(260, 652 + dy, 1624, 652 + dy, { color: P.line, width: 2, alpha });
   text(L("数据部门工作指南", "Data Department Work Guidelines"), 260, 724 + dy, en ? 42 : 50, {
@@ -846,7 +848,7 @@ function titleSignature(alpha, signed = alpha, dy = 0) {
 function credits(t) {
   const start = film.duration - film.credits_duration;
   const a = ramp(t, start, 0.5);
-  titleSignature(a, ramp(t, start + 0.2, 0.5));
+  titleSignature(a, ramp(t, start + 0.2, 0.5), 0);
   text(L("旁白为合成语音", "Narration: synthetic voice"), 1624, 902, 24, {
     align: "right",
     color: P.muted,
@@ -1003,6 +1005,7 @@ function miniSeries(c, alpha) {
 }
 
 // picture/film/naming/names.js
+var NAME_GAP = 22;
 var LEADING = 1.3;
 var LEADS = new Set(
   "a an the of in on at by to for with from into onto over under about after before between through without within against per via as than like and or but nor its their his her our your my this that these those each every any no some which who whose whom what when where why how whether if because although though while unless until since is are was were be been can will would should may must not".split(" ")
@@ -1261,19 +1264,19 @@ function growName(t, parts, ats2, x, y, {
 var NOTE = 22;
 
 // picture/film/case/signs.js
-function backtestCard(x, y, w, h, { alpha = 1, draw = null, name = 1, on = 0, dashed = 0, rise = h - 130 } = {}) {
+function backtestCard(x, y, w, h, { alpha = 1, draw = null, name = 1, on = 0, dashed: dashed2 = 0, rise = h - 130 } = {}) {
   box(x, y, w, h, { fill: P.row, alpha, radius: 10 });
   box(x, y, w, h, {
     stroke: P.line,
     width: WEIGHT,
-    alpha: alpha * (1 - dashed),
+    alpha: alpha * (1 - dashed2),
     radius: 10
   });
-  if (dashed > 0)
+  if (dashed2 > 0)
     box(x, y, w, h, {
       stroke: P.line,
       width: WEIGHT,
-      alpha: alpha * dashed,
+      alpha: alpha * dashed2,
       radius: 10,
       dash: [10, 8]
     });
@@ -1836,61 +1839,61 @@ function neededRing(x, y, { alpha = 1, r = 20 } = {}) {
 }
 var TIER = { w: 320, h: 64 };
 var COLUMN_X = [620, 1300];
+var PERSON = 1.2;
+var PERSON_RISE = 2.15 * 15 * PERSON;
+var PERSON_DROP = 15 * PERSON * (1.9 - 1.55 * Math.sin(0.08 * Math.PI));
+var FACT_R = 32 + WEIGHT / 2;
 function authorityColumns(cy, o) {
-  const [act, facts] = o.xs ?? COLUMN_X;
-  line(960, o.dividerTop ?? cy - 80, 960, o.dividerBottom ?? cy + 110, {
+  const [act, facts] = o.xs ?? COLUMN_X, head = cy - 64, asked = head + labelSize(LABEL) * LEADING;
+  nameText(L("行动依据", "Authority to act"), act, head, {
+    color: P.authority,
+    alpha: o.act ?? 0
+  });
+  const who = nameText(L("谁可以决定", "Who may decide"), act, asked, {
+    alpha: o.who ?? 0
+  });
+  nameText(L("事实依据", "Authority about facts"), facts, head, {
+    color: P.evidence,
+    alpha: o.facts ?? 0
+  });
+  const what = nameText(L("能够确立事实", "What can establish a fact"), facts, asked, {
+    alpha: o.what ?? 0
+  });
+  const person = { x: act, y: who.bottom + NAME_GAP + PERSON_RISE }, factY = what.bottom + NAME_GAP + FACT_R;
+  personMark(person.x, person.y, {
+    color: P.authority,
+    alpha: o.who ?? 0,
+    size: PERSON
+  });
+  factMark(facts, factY, { alpha: o.what ?? 0 });
+  line(960, o.dividerTop ?? cy - 80, 960, Math.max(person.y + PERSON_DROP, factY + FACT_R), {
     color: P.line,
     width: WEIGHT,
     alpha: o.divider ?? 0
   });
-  personMark(act, cy, {
-    color: P.authority,
-    alpha: o.who ?? 0,
-    size: 1.2
-  });
-  nameText(L("行动依据", "Authority to act"), act, cy - 64, {
-    color: P.authority,
-    alpha: o.act ?? 0
-  });
-  nameText(L("谁可以决定", "Who may decide"), act, cy + (o.nameBelow ?? 76), {
-    alpha: o.who ?? 0
-  });
-  factMark(facts, cy + 8, { alpha: o.what ?? 0 });
-  nameText(L("事实依据", "Authority about facts"), facts, cy - 64, {
-    color: P.evidence,
-    alpha: o.facts ?? 0
-  });
-  nameText(
-    L("能够确立事实", "What can establish a fact"),
-    facts,
-    cy + (o.nameBelow ?? 76),
-    {
-      alpha: o.what ?? 0
-    }
-  );
+  return person;
 }
-function ruleRow(v, x, y, alpha, { kind = "must", size = NOTE } = {}) {
+function ruleRow(v, x, y, alpha, { kind = "must", size = NOTE, align = "center" } = {}) {
   if (kind === "refused") return refusedName(v, x, y, { alpha, size });
-  const lines = Array.isArray(v) ? v : [v], w = Math.max(...lines.map((line2) => measure(line2, size)));
-  if (kind === "must" || kind === "should")
-    force(kind, x - w / 2 - 24, y, rowBar(size, lines.length - 1), alpha);
-  return nameText(v, x, y, { alpha, size });
+  const lines = Array.isArray(v) ? v : [v], w = Math.max(...lines.map((line2) => measure(line2, size))), left = align === "left" ? x : x - w / 2;
+  if (kind === "must" || kind === "should") force(kind, left - 24, y, rowBar(size, lines.length - 1), alpha);
+  return nameText(v, x, y, { alpha, size, align });
 }
-function tile(v, cx, cy, w, alpha, { edge = P.line, h = 64, size = NOTE, dashed = 0, color = P.ink, set = null } = {}) {
+function tile(v, cx, cy, w, alpha, { edge = P.line, h = 64, size = NOTE, dashed: dashed2 = 0, color = P.ink, set = null } = {}) {
   if (alpha <= 0) return;
   const x = cx - w / 2, y = cy - h / 2;
   box(x, y, w, h, { fill: P.row, alpha, radius: 8 });
   box(x, y, w, h, {
     stroke: edge,
     width: WEIGHT,
-    alpha: alpha * (1 - dashed),
+    alpha: alpha * (1 - dashed2),
     radius: 8
   });
-  if (dashed > 0)
+  if (dashed2 > 0)
     box(x, y, w, h, {
       stroke: edge,
       width: WEIGHT,
-      alpha: alpha * dashed,
+      alpha: alpha * dashed2,
       radius: 8,
       dash: [10, 8]
     });
@@ -1972,7 +1975,8 @@ function link(x1, y1, x2, y2, {
   last = Infinity,
   span = null,
   fade = 1,
-  end = true
+  end = true,
+  land = 0.1
 } = {}) {
   if (alpha < 0.01 || upto <= 0 || Math.hypot(x2 - x1, y2 - y1) < 1) return;
   const kind = route ?? (Math.abs(x1 - x2) < 0.5 || Math.abs(y1 - y2) < 0.5 ? "straight" : "vhv");
@@ -2016,7 +2020,7 @@ function link(x1, y1, x2, y2, {
       width,
       dash
     });
-  const arrived = draw && extent >= 1 ? landedShare(draw, length) : clamp((upto - 0.9) / 0.1);
+  const arrived = draw && extent >= 1 ? landedShare(draw, length) : clamp((upto - (1 - land)) / land);
   if (end) dot(x2, y2, (width + 2.5) * arrived, { color, alpha: alpha * arrived });
   if (flowing === null && flow === null) return;
   const way = span ?? length, q = flowing !== null ? loopPhase(flowing, way, lag, last) : flow;
@@ -2257,7 +2261,7 @@ scenes["01"] = function(s, t) {
 };
 scenes["01"].outside = function(s, t) {
   const title = stageOut(t, voiceCut(s));
-  if (title > 0) titleSignature(title, title, -107);
+  if (title > 0) titleSignature(title, title);
 };
 
 // picture/film/scenes/f02/values.js
@@ -2765,9 +2769,7 @@ var Q = {
   rail: 613,
   two: 642,
   dividerTop: 671,
-  cy: 706,
-  nameBelow: 68,
-  dividerBottom: 787
+  cy: 706
 };
 var CHART_Q = chartOf({
   x0: Q.seriesX,
@@ -2807,17 +2809,15 @@ function questionsStage(s, t, q) {
     },
     { color: P.line, width: WEIGHT, alpha: asked }
   );
-  authorityColumns(Q.cy, {
+  const person = authorityColumns(Q.cy, {
     divider: q * arrive(t, what),
     dividerTop: Q.dividerTop,
-    dividerBottom: Q.dividerBottom,
-    nameBelow: Q.nameBelow,
     xs: Q.xs,
     who: q * arrive(t, who),
     what: q * arrive(t, what),
     act: q * arrive(t, act)
   });
-  beats(t, Q.xs[0], Q.cy, 34, [at(s, "answers")], { alpha: q * arrive(t, who) });
+  beats(t, person.x, person.y, 34, [at(s, "answers")], { alpha: q * arrive(t, who) });
 }
 var RUNG = { w: 640, h: 84, top: 318, pitch: 104 };
 var RANK_IDS = ["law", "owner", "contracts", "plans"];
@@ -3032,8 +3032,6 @@ function columnsStage(s, t, q) {
   );
   authorityColumns(Q.cy, {
     dividerTop: Q.dividerTop,
-    dividerBottom: Q.dividerBottom,
-    nameBelow: Q.nameBelow,
     xs: Q.xs,
     divider: q * arrive(t, at(s, "what-again")),
     who: q,
@@ -3177,36 +3175,16 @@ function conflictStage(s, t, q) {
     "no-alter",
     "no-silent"
   ]), lead = q * arrive(t, conflictWord(s)), rows = [report, noAlter, noSilent];
+  const reportName = L("报告冲突和它的影响", "The conflict and its impact must be reported"), alterName = L("改动记录", "The record must not be altered"), silent = L("默默地当作一方压过了另一方", ["No one may silently act as if either", "authority had overridden the other"]), guide = en ? 960 - Math.max(...[reportName, alterName, ...silent].map((v) => measure(v, 26))) / 2 : 960, row = { size: 26, align: L("center", "left") };
   rails(480, 1440, 330, 690, lead);
   personMark(780, 382, { color: P.authority, alpha: lead, size: 0.9 });
   factMark(1140, 386, { alpha: lead });
   nameText(L("冲突", "Conflicts"), 960, 386, { color: P.unknown, alpha: lead });
-  ruleRow(
-    // With its article, as the two rules under it are whole sentences (the echo-cuts sheet, row 3, D-90); its must
-    // bar stands 24 px before it, 26 px further left than without the article.
-    L("报告冲突和它的影响", "The conflict and its impact must be reported"),
-    960,
-    470,
-    q * listArrive(t, rows, 0),
-    { size: 26 }
-  );
-  ruleRow(
-    L("改动记录", "The record must not be altered"),
-    960,
-    550,
-    q * listArrive(t, rows, 1),
-    {
-      kind: L("refused", "must"),
-      size: 26
-    }
-  );
-  const silent = L("默默地当作一方压过了另一方", [
-    "No one may silently act as if either",
-    "authority had overridden the other"
-  ]);
+  ruleRow(reportName, guide, 470, q * listArrive(t, rows, 0), row);
+  ruleRow(alterName, guide, 550, q * listArrive(t, rows, 1), { ...row, kind: L("refused", "must") });
   if (en)
-    builtRule(t, s, ["no-silent", silent], 960, 636, {
-      centred: true,
+    builtRule(t, s, ["no-silent", silent], guide, 636, {
+      align: "left",
       valign: "middle",
       // As wide as its wider line, so each authored line stands on its own.
       width: Math.max(...silent.map((v) => measure(v, 26))),
@@ -3278,9 +3256,119 @@ scenes["04"] = function(s, t) {
   knowableStage(s, t, stageIn(t, however));
 };
 
+// picture/film/scenes/f26/marks.js
+function scalesMark(xs, top, bottom, levels, { alpha = 1, lit = [], reading = alpha, tick = 14 } = {}) {
+  if (alpha <= 0) return;
+  stroke(
+    () => {
+      for (const x of xs) {
+        ctx.moveTo(x, top);
+        ctx.lineTo(x, bottom);
+      }
+    },
+    { color: P.line, width: WEIGHT, alpha }
+  );
+  const step = (bottom - top) / (levels - 1);
+  stroke(
+    () => {
+      for (const x of xs)
+        for (let k = 0; k < levels; k++) {
+          ctx.moveTo(x - tick, top + k * step);
+          ctx.lineTo(x + tick, top + k * step);
+        }
+    },
+    { color: P.ink, width: WEIGHT, alpha }
+  );
+  const read = xs.flatMap((x, i) => (lit[i] ?? -1) >= 0 ? [[x, top + lit[i] * step]] : []);
+  if (read.length && reading > 0)
+    fill(
+      () => read.forEach(([x, y], i) => {
+        if (i) ctx.moveTo(x + 10, y);
+        ctx.arc(x, y, 10, 0, Math.PI * 2);
+      }),
+      { color: P.ink, alpha: reading }
+    );
+}
+var scaleMark = (x, top, bottom, levels, { lit = -1, ...o } = {}) => scalesMark([x], top, bottom, levels, { ...o, lit: [lit] });
+var TIERS = ["S", "A", "B", "C", "D"];
+function tierRails(left, right, top, bottom, rows, { alpha = 1, shown = [1, 1, 1, 1, 1], colors = [] } = {}) {
+  if (alpha <= 0) return;
+  stroke(
+    () => {
+      for (const x of [left, right]) {
+        ctx.moveTo(x, top);
+        ctx.lineTo(x, bottom);
+      }
+    },
+    { color: P.line, width: WEIGHT, alpha }
+  );
+  TIERS.forEach((v, i) => {
+    if ((shown[i] ?? 0) > 0)
+      nameText(v, (left + right) / 2, rows[i], { alpha: alpha * shown[i], color: colors[i] ?? P.ink, set: "tiers" });
+  });
+}
+function gradeSteps(xs, y0, rise, w, { shown = [], colors = [] } = {}) {
+  xs.forEach((x, k) => {
+    const a = shown[k] ?? 0;
+    if (a > 0) line(x - w / 2, y0 - k * rise, x + w / 2, y0 - k * rise, { color: colors[k] ?? P.ink, width: WEIGHT, alpha: a });
+  });
+}
+function periodTicks(x0, x1, y, { alpha = 1, h = 18 } = {}) {
+  if (alpha <= 0) return;
+  stroke(
+    () => {
+      for (const x of [x0, x1]) {
+        ctx.moveTo(x, y - h);
+        ctx.lineTo(x, y + h);
+      }
+    },
+    { color: P.ink, width: WEIGHT, alpha }
+  );
+}
+function cycleRing(x, y, r, { alpha = 1 } = {}) {
+  if (alpha <= 0) return;
+  stroke(() => ctx.arc(x, y, r, -Math.PI * 0.25, Math.PI * 1.6), { color: P.ink, width: WEIGHT, alpha });
+}
+function questionBox(x, y, { alpha = 1, s = 26 } = {}) {
+  if (alpha <= 0) return;
+  stroke(() => ctx.roundRect(x - s / 2, y - s / 2, s, s, 2), { color: P.ink, width: WEIGHT, alpha });
+}
+var turning = (t, at2, { from = 0, by = Math.PI / 2 } = {}) => from + clamp((voiceTime(t) - voiceTime(arriveAt(at2))) / (6 * by / Math.PI)) * by;
+var flowingSince = (t, at2) => Math.max(0, voiceTime(t) - voiceTime(arriveAt(at2)));
+var STOPS = /[，。；：！？.;:!?]/u;
+var clauseCache2 = /* @__PURE__ */ new Map();
+function clauseOpens(s) {
+  if (!clauseCache2.has(s.id)) {
+    const opens2 = [0];
+    let n = 0;
+    for (const ch of s.text) {
+      if (/[\p{L}\p{N}]/u.test(ch)) n += units(ch).length;
+      else if (STOPS.test(ch)) opens2.push(n);
+    }
+    const starts = [];
+    for (const w of s.words) for (let k = 0; k < units(w.text).length; k++) starts.push(w.start);
+    clauseCache2.set(s.id, { opens: opens2, starts });
+  }
+  return clauseCache2.get(s.id);
+}
+function ahead(s, id, seconds) {
+  const from = at(s, id), a = s.anchors[id], { opens: opens2, starts } = clauseOpens(s), unit = Array.isArray(a.units) ? a.units[0] : null;
+  if (unit === null) return from - seconds;
+  const clause = starts[Math.max(...opens2.filter((n) => n <= unit))] ?? from;
+  return Math.max(from - seconds, clause - 0.15);
+}
+function early(s, id, { start = false } = {}) {
+  const from = at(s, id), a = s.anchors[id], { opens: opens2, starts } = clauseOpens(s);
+  const unit = Array.isArray(a.units) ? a.units[0] : null;
+  if (unit === null) return from;
+  const open = Math.max(...opens2.filter((n) => n <= unit)), clause = starts[open] ?? from;
+  return Math.min(from, Math.max(clause - 0.15, start ? from - 1.3 : a.end - 1.4));
+}
+
 // picture/film/scenes/f05/scene.js
 var ids10 = (s, names) => names.map((v) => at(s, v));
 var ROWS = [340, 450, 560, 670];
+var RELY_Y = 872;
 var NAME_X = L(700, 740);
 var RULE_X = L(740, 780);
 var RAILS = L([360, 1560], [300, 1620]);
@@ -3405,6 +3493,12 @@ function boundariesStage(s, t, q) {
       alpha: q * level
     });
   });
+  const relyOn = at(s, "rely-on"), c = q * arrive(t, relyOn);
+  personMark(860, RELY_Y, { alpha: c, size: 0.8 });
+  personMark(1060, RELY_Y, { alpha: c, size: 0.8 });
+  link(884, RELY_Y, 1036, RELY_Y, { width: WEIGHT, alpha: c, flowing: flowingSince(t, relyOn) + 0.4, end: false });
+  nameText(L("同事", "Colleagues"), 812, RELY_Y, { align: "right", alpha: c, size: NOTE, color: P.muted });
+  nameText(L("同事", "Colleagues"), 1108, RELY_Y, { align: "left", alpha: c, size: NOTE, color: P.muted });
   builtNote(
     t,
     s,
@@ -4132,8 +4226,11 @@ function caseTierStage(s, t, q) {
       // none …", now on the way's side (the crosses rule).
       // The first two 16 and 12 px higher than that, so 27 px and more stand between reasons and 14 px between the lines
       // of one (the English reading of the 0.35.0 preview, finding 5).
-      // In Chinese 20 px higher, so the cross on the way down stands more than 60 px under them (below).
-      nameText(name, NOT_HIGH.x, L(558 + i * 38 + (i === 2 ? 14 : 0), [550, 600, 666][i]), {
+      // In Chinese 20 px higher, so the cross on the way down stands more than 60 px under them (below). The three stand at
+      // one pitch, 38 px, the pitch of the standard level's reasons above: a third reason 14 px lower read as a group of
+      // its own though the voice says three parallel clauses (round-0 review of the December edition, F2, 8 December);
+      // at 634 the cross at y 740 stands 106 px under it.
+      nameText(name, NOT_HIGH.x, L(558 + i * 38, [550, 600, 666][i]), {
         width: L(Infinity, 520),
         align: NOT_HIGH.align,
         color: P.muted,
@@ -5333,11 +5430,14 @@ function projectionStage(s, t, q) {
     "history",
     "preserved"
   ]), dx = L(0, -40), mid = (GRID_X[0] + GRID_X[1]) / 2 + dx;
+  line(GRID_LEFT + dx, GRID_GATHER_Y, GRID_RIGHT + dx, GRID_GATHER_Y, { color: P.line, width: WEIGHT, alpha: q });
   [L("报告", "Reports"), L("目录", "Catalogs"), L("缓存", "Caches"), L("智能体的摘要", "Agent summaries")].forEach(
-    (name, i) => tile(name, GRID_X[i % 2] + dx, GRID_Y[Math.floor(i / 2)], GRID_TILE.w, q * listArrive(t, kinds, i), { set: "projections", h: GRID_TILE.h })
+    (name, i) => tile(name, GRID_X[i % 2] + dx, GRID_Y[Math.floor(i / 2)], GRID_TILE.w, i ? q * listArrive(t, kinds, i) : q, {
+      set: "projections",
+      h: GRID_TILE.h
+    })
   );
-  const named = q * arrive(t, projections), gathered = q * arrive(t, Math.max(kinds[3], within(s, projections)));
-  line(GRID_LEFT + dx, GRID_GATHER_Y, GRID_RIGHT + dx, GRID_GATHER_Y, { color: P.line, width: WEIGHT, alpha: gathered });
+  const named = q * arrive(t, projections);
   nameText(L("投影", "Projections"), GRID_RIGHT + 24 + dx, GRID_GATHER_Y, { align: "left", alpha: named });
   const sealed = q * arrive(t, designation), sourced = q * arrive(t, truth);
   const sx = mid - 120;
@@ -5653,7 +5753,7 @@ var FEED_CHART = chartOf({ x0: CARD3.left + 25, x1: CARD3.right - 25, axis: 535,
 var FEED_X = 1150;
 var FEED_Y = 530;
 var DECIDE_Y = 670;
-var PERSON = { x: L(1340, 1320), y: 344 };
+var PERSON2 = { x: L(1340, 1320), y: 344 };
 var CHECK_LEFT = 516;
 function proposalStage(s, t, q) {
   if (q <= 0) return;
@@ -5667,8 +5767,8 @@ function proposalStage(s, t, q) {
     "high"
   ]), lead = q * arrive(t, someone);
   illustrative(lead);
-  personMark(PERSON.x, PERSON.y, { alpha: lead });
-  nameText(L("有人提议", "Someone proposes"), PERSON.x, PERSON.y + 58, { alpha: lead, size: L(LABEL, NOTE) });
+  personMark(PERSON2.x, PERSON2.y, { alpha: lead });
+  nameText(L("有人提议", "Someone proposes"), PERSON2.x, PERSON2.y + 58, { alpha: lead, size: L(LABEL, NOTE) });
   const c = FEED_CHART, sv = q * arrive(t, series);
   box(CARD3.left, CARD3.top, CARD3.right - CARD3.left, CARD3.bottom - CARD3.top, { fill: P.row, stroke: P.line, width: WEIGHT, alpha: sv, radius: 8 });
   line(c.x0, c.axis, c.x1, c.axis, { color: P.line, width: WEIGHT, alpha: sv });
@@ -5767,14 +5867,14 @@ function conflictStage2(s, t, q) {
   );
   nameText(L("含义冲突", "Conflicting meanings"), CX, DOC_Y + 130, { alpha: lead });
   const o = q * arrive(t, owner), ownerName = L("经授权的领域负责人", "Authorized domain owners");
-  link(CX + 133, DOC_Y + 45, OWNER_AT.x, OWNER_AT.y - 40, { route: "hv", color: P.authority, width: WEIGHT, alpha: o, draw: { t, at: owner } });
+  link(CX + 133, DOC_Y + 45, OWNER_AT.x, OWNER_AT.y - 40, { route: "hv", color: P.authority, width: WEIGHT, alpha: q });
   personMark(OWNER_AT.x, OWNER_AT.y, { color: P.authority, alpha: o });
   force("must", OWNER_AT.x - widest6(ownerName) / 2 - 24, OWNER_AT.y + 58, 32, o);
   nameText(ownerName, OWNER_AT.x, OWNER_AT.y + 58, { alpha: o });
   const sch = q * later(t, owner, 0.7);
   tableMark(SCHEMA_X - 55, 522, 110, 76, { alpha: sch });
   nameText(L("方便的表结构", "A convenient schema"), SCHEMA_X, 634, { alpha: sch });
-  link(SCHEMA_X, 516, CX - 123, DOC_Y + 45, { route: "vh", width: WEIGHT, alpha: sch, upto: later(t, owner, 0.85) });
+  link(SCHEMA_X, 516, CX - 123, DOC_Y + 45, { route: "vh", width: WEIGHT, alpha: sch, upto: later(t, owner, 0.85), land: 0.35 });
   cross(SCHEMA_X, 430, 26, { alpha: q * later(t, owner, 1.2), width: WEIGHT });
   const tech = q * arrive(t, technical), g = q * arrive(t, grant), tw = L(260, 320), tx = L(820, 760);
   tile(L("技术决定", "Technical decision"), tx, TECH_Y, tw, tech, { edge: P.line, size: LABEL });
@@ -6222,115 +6322,6 @@ scenes["15"] = function(s, t) {
   partsStage(s, t, stageIn(t, standard2) * stageOut(t, missing));
   assumeStage(s, t, stageIn(t, missing));
 };
-
-// picture/film/scenes/f26/marks.js
-function scalesMark(xs, top, bottom, levels, { alpha = 1, lit = [], reading = alpha, tick = 14 } = {}) {
-  if (alpha <= 0) return;
-  stroke(
-    () => {
-      for (const x of xs) {
-        ctx.moveTo(x, top);
-        ctx.lineTo(x, bottom);
-      }
-    },
-    { color: P.line, width: WEIGHT, alpha }
-  );
-  const step = (bottom - top) / (levels - 1);
-  stroke(
-    () => {
-      for (const x of xs)
-        for (let k = 0; k < levels; k++) {
-          ctx.moveTo(x - tick, top + k * step);
-          ctx.lineTo(x + tick, top + k * step);
-        }
-    },
-    { color: P.ink, width: WEIGHT, alpha }
-  );
-  const read = xs.flatMap((x, i) => (lit[i] ?? -1) >= 0 ? [[x, top + lit[i] * step]] : []);
-  if (read.length && reading > 0)
-    fill(
-      () => read.forEach(([x, y], i) => {
-        if (i) ctx.moveTo(x + 10, y);
-        ctx.arc(x, y, 10, 0, Math.PI * 2);
-      }),
-      { color: P.ink, alpha: reading }
-    );
-}
-var scaleMark = (x, top, bottom, levels, { lit = -1, ...o } = {}) => scalesMark([x], top, bottom, levels, { ...o, lit: [lit] });
-var TIERS = ["S", "A", "B", "C", "D"];
-function tierRails(left, right, top, bottom, rows, { alpha = 1, shown = [1, 1, 1, 1, 1], colors = [] } = {}) {
-  if (alpha <= 0) return;
-  stroke(
-    () => {
-      for (const x of [left, right]) {
-        ctx.moveTo(x, top);
-        ctx.lineTo(x, bottom);
-      }
-    },
-    { color: P.line, width: WEIGHT, alpha }
-  );
-  TIERS.forEach((v, i) => {
-    if ((shown[i] ?? 0) > 0)
-      nameText(v, (left + right) / 2, rows[i], { alpha: alpha * shown[i], color: colors[i] ?? P.ink, set: "tiers" });
-  });
-}
-function gradeSteps(xs, y0, rise, w, { shown = [], colors = [] } = {}) {
-  xs.forEach((x, k) => {
-    const a = shown[k] ?? 0;
-    if (a > 0) line(x - w / 2, y0 - k * rise, x + w / 2, y0 - k * rise, { color: colors[k] ?? P.ink, width: WEIGHT, alpha: a });
-  });
-}
-function periodTicks(x0, x1, y, { alpha = 1, h = 18 } = {}) {
-  if (alpha <= 0) return;
-  stroke(
-    () => {
-      for (const x of [x0, x1]) {
-        ctx.moveTo(x, y - h);
-        ctx.lineTo(x, y + h);
-      }
-    },
-    { color: P.ink, width: WEIGHT, alpha }
-  );
-}
-function cycleRing(x, y, r, { alpha = 1 } = {}) {
-  if (alpha <= 0) return;
-  stroke(() => ctx.arc(x, y, r, -Math.PI * 0.25, Math.PI * 1.6), { color: P.ink, width: WEIGHT, alpha });
-}
-function questionBox(x, y, { alpha = 1, s = 26 } = {}) {
-  if (alpha <= 0) return;
-  stroke(() => ctx.roundRect(x - s / 2, y - s / 2, s, s, 2), { color: P.ink, width: WEIGHT, alpha });
-}
-var turning = (t, at2, { from = 0, by = Math.PI / 2 } = {}) => from + clamp((voiceTime(t) - voiceTime(arriveAt(at2))) / (6 * by / Math.PI)) * by;
-var flowingSince = (t, at2) => Math.max(0, voiceTime(t) - voiceTime(arriveAt(at2)));
-var STOPS = /[，。；：！？.;:!?]/u;
-var clauseCache2 = /* @__PURE__ */ new Map();
-function clauseOpens(s) {
-  if (!clauseCache2.has(s.id)) {
-    const opens2 = [0];
-    let n = 0;
-    for (const ch of s.text) {
-      if (/[\p{L}\p{N}]/u.test(ch)) n += units(ch).length;
-      else if (STOPS.test(ch)) opens2.push(n);
-    }
-    const starts = [];
-    for (const w of s.words) for (let k = 0; k < units(w.text).length; k++) starts.push(w.start);
-    clauseCache2.set(s.id, { opens: opens2, starts });
-  }
-  return clauseCache2.get(s.id);
-}
-function ahead(s, id, seconds) {
-  const from = at(s, id), a = s.anchors[id], { opens: opens2, starts } = clauseOpens(s), unit = Array.isArray(a.units) ? a.units[0] : null;
-  if (unit === null) return from - seconds;
-  const clause = starts[Math.max(...opens2.filter((n) => n <= unit))] ?? from;
-  return Math.max(from - seconds, clause - 0.15);
-}
-function early(s, id, { start = false } = {}) {
-  const from = at(s, id), a = s.anchors[id], { opens: opens2, starts } = clauseOpens(s);
-  const unit = Array.isArray(a.units) ? a.units[0] : null;
-  if (unit === null) return from;
-  const open = Math.max(...opens2.filter((n) => n <= unit)), clause = starts[open] ?? from;
-  return Math.min(from, Math.max(clause - 0.15, start ? from - 1.3 : a.end - 1.4));
-}
 
 // picture/film/scenes/f16/scene.js
 var ids26 = (s, names) => names.map((v) => at(s, v));
@@ -7052,7 +7043,7 @@ var BEND_Y = 572;
 var SPINE_X2 = L(650, 640);
 var PAGE = { w: 128, h: 160, step: 16 };
 var FRONT = [L(1066, 1060), 368];
-var NAME_GAP = L(60, 20);
+var NAME_GAP2 = L(60, 20);
 function groupsMark(alpha) {
   const { w, h, step } = PAGE, [fx, fy] = FRONT, behind = [2, 1].map((k) => [fx - k * step, fy - k * step]);
   for (const [x, y] of [...behind, FRONT]) box(x, y, w, h, { fill: P.row, alpha, radius: 0 });
@@ -7080,7 +7071,7 @@ function groupsMark(alpha) {
   );
 }
 var PILE_Y = (FRONT[1] - 2 * PAGE.step + FRONT[1] + PAGE.h) / 2;
-var NAME_RIGHT = FRONT[0] - 2 * PAGE.step - NAME_GAP;
+var NAME_RIGHT = FRONT[0] - 2 * PAGE.step - NAME_GAP2;
 function threeStage(s, t, q) {
   if (q <= 0) return;
   const [three, said, evidence, approval, rest] = ids30(s, ["three", "version", "evidence", "approval", "rest"]), version = cue(s, "包括", "Among them"), items = [version, evidence, approval], lead = q * arrive(t, three), name = L("三组必查事项", "The three groups of checks");
@@ -7967,10 +7958,11 @@ function admissionStage(s, t, q) {
     { valign: "middle", width: L(ADM.kw, 430), alpha: q, wholeLines: false }
   );
   const p = q * arrive(t, practice);
-  link(ADM.kx, ADM.y, L(gx, gx + 30), ADM.y, { width: WEIGHT, alpha: lead, end: false });
+  link(ADM.kx, ADM.y, gx, ADM.y, { width: WEIGHT, alpha: lead, end: false });
   line(gx, ADM.y - ADM.gate, gx, ADM.y + ADM.gate, { color: P.ink, width: WEIGHT, alpha: lead });
-  const tileIn = L(q * arrive(t, clauseStart(practice)), lead);
+  const tileIn = L(q * arrive(t, clauseStart(practice)), Math.max(lead * PLACE, p));
   if (en) {
+    link(gx, ADM.y, gx + 40, ADM.y, { width: WEIGHT, alpha: tileIn, end: false });
     box(gx + 40, ADM.y - 48, ADM.bw, 96, { fill: P.row, stroke: P.ink, width: WEIGHT, alpha: tileIn, radius: 8 });
     nameText(["Department", "practice"], gx + 40 + ADM.bw / 2, ADM.y, { alpha: p });
   } else {
@@ -8521,6 +8513,68 @@ function periodStage(s, t, q) {
   nameText(L("接受评定", "Assessed"), 1340, 520, { alpha: a });
   extensionTag(1460, 370, a);
 }
+var GROW = { grade: 700, tier: 1220, top: 296, bottom: 708, names: 752 };
+function growthStage(s, t, q) {
+  if (q <= 0) return;
+  const [tierHelp] = ids43(s, ["tier-help"]), lead = q * arrive(t, tierHelp), growAt = saidAt(s, "tier-help", L("成长", "grow"));
+  scaleMark(GROW.grade, GROW.top, GROW.bottom, 8, { alpha: lead, tick: 14 });
+  scaleMark(GROW.tier, GROW.top, GROW.bottom, 5, { alpha: lead, tick: 18 });
+  nameText(L("职级", "A grade"), GROW.grade, GROW.names, { alpha: lead, size: NOTE });
+  nameText(L("评定等级", "A tier"), GROW.tier, GROW.names, { alpha: lead, size: NOTE });
+  const span = GROW.bottom - GROW.top;
+  [GROW.grade, GROW.tier].forEach((x, i) => {
+    const qf = loopPhase(flowingSince(t, tierHelp) + i * 0.4, span);
+    if (qf !== null) flowDot(x, GROW.bottom - qf * span, 6, qf, { color: P.evidence, alpha: lead }, span);
+  });
+  nameText(L("帮助每位成员成长", "They help each member grow"), 960, 244, { alpha: q * arrive(t, growAt) });
+}
+var REACH2 = { x: 960, base: 670, rx: [250, 440, 630], ry: [120, 230, 340], drop: 34, whole: 290 };
+var ARC_STEPS = 48;
+var reachRun = (i, side) => Array.from({ length: ARC_STEPS + 1 }, (_, k) => {
+  const a = Math.PI / 2 + side * Math.PI * k / (2 * ARC_STEPS);
+  return [REACH2.x + REACH2.rx[i] * Math.cos(a), REACH2.base - REACH2.ry[i] * Math.sin(a)];
+});
+var reachWay = (i) => [...reachRun(i, 1).reverse(), ...reachRun(i, -1).slice(1)];
+function reachStage(s, t, q) {
+  if (q <= 0) return;
+  const [reach] = ids43(s, ["reach"]), lead = q * arrive(t, reach);
+  dot(REACH2.x, REACH2.base, 7, { color: P.ink, alpha: lead * PLACE });
+  nameText(L("能够依靠其工作的范围", "The reach of work others can rely on"), REACH2.x, REACH2.whole, {
+    alpha: lead,
+    size: NOTE,
+    color: P.muted
+  });
+  [
+    ["delivery", L("交付：可以依靠的结果", "Delivery")],
+    ["methods", L("方法和机制：本人不在时", "Methods")],
+    ["growing", L("培养别人：更多的人", "More people")]
+  ].forEach(([id, name], i) => {
+    const said = at(s, id), named = q * arrive(t, said), outer = i === REACH2.rx.length - 1, draw = { t, at: reach + 0.3 * i };
+    [1, -1].forEach(
+      (side) => path(reachRun(i, side), { color: P.ink, width: WEIGHT, alpha: Math.max(q * (outer ? 1 : PLACE), named), draw })
+    );
+    nameText(name, REACH2.x, REACH2.base - REACH2.ry[i] + REACH2.drop, { alpha: named, size: NOTE });
+    const way = reachWay(i), length = lengthOf(way), qf = loopPhase(flowingSince(t, said), length);
+    if (qf !== null) {
+      const [x, y] = along(way, qf).point;
+      flowDot(x, y, 6, qf, { color: P.evidence, alpha: named }, length);
+    }
+  });
+}
+function askStage2(s, t, q) {
+  if (q <= 0) return;
+  const [sameQuestion, whoRelies] = ids43(s, ["same-question", "who-relies"]), lead = q * arrive(t, sameQuestion);
+  nameText(L("同一个问题", "One question"), 960, 330, { alpha: lead, size: NOTE, color: P.muted });
+  nameText(L("现在谁能依靠这位成员做过的事", ["who can now rely on what the member did"]), 960, 404, {
+    alpha: q * arrive(t, whoRelies)
+  });
+  const m = q * arrive(t, whoRelies);
+  personMark(760, 596, { alpha: m });
+  nameText(L("这位成员", "This member"), 760, 668, { alpha: m, size: NOTE });
+  pileMark(1010, 570, 104, 74, 3, { alpha: m });
+  if (!en) nameText(L("做过的事", "what they did"), 1062, 668, { alpha: m, size: NOTE, color: P.muted });
+  link(796, 560, 1010, 604, { width: WEIGHT, alpha: lead, flowing: flowingSince(t, sameQuestion) });
+}
 var COL = { work: L(560, 565), divider: L(840, 777), member: L(1260, 1188), tier: L(1120, 990), grade: L(1400, 1386) };
 var RULER = { top: 590, bottom: 690 };
 function scalesStage(s, t, q) {
@@ -8761,7 +8815,11 @@ scenes["26"] = function(s, t) {
     "with-agents"
   ].map((v) => at(s, v));
   const scalesCut = L(department, at(s, "department", { end: true }));
-  periodStage(s, t, stageOut(t, scalesCut));
+  const growthCut = at(s, "tier-help"), reachCut = at(s, "reach"), askCut = at(s, "same-question");
+  periodStage(s, t, stageOut(t, growthCut));
+  growthStage(s, t, stageIn(t, growthCut) * stageOut(t, reachCut));
+  reachStage(s, t, stageIn(t, reachCut) * stageOut(t, askCut));
+  askStage2(s, t, stageIn(t, askCut) * stageOut(t, scalesCut));
   scalesStage(s, t, stageIn(t, scalesCut) * stageOut(t, allThree));
   restStage(s, t, stageIn(t, allThree) * stageOut(t, oneWay));
   flowStage(s, t, stageIn(t, oneWay) * stageOut(t, gradeShows));
@@ -9185,6 +9243,102 @@ function thresholdStage(s, t, q) {
   link(VX + 68, VY, TH.gs + 80 + dc, TH.top + L(300, 330), { width: WEIGHT, alpha: v, draw: { t, at: value }, route: "hv" });
   nameText(L("使用者记下的价值", ["The users of the result", "must record its value"]), VX, VY + 50, { alpha: v, size: NOTE, valign: "top" });
 }
+var STEP2 = {
+  head: 306,
+  scale: [620, 1300, 700],
+  scaleName: 740,
+  rows: [420, 560],
+  tile: 720,
+  w: 200,
+  h: 70,
+  way: [800, 916]
+};
+function stepStage(s, t, q) {
+  if (q <= 0) return;
+  const [nextStep, fromBas, nextAdds, fromCd, goal] = ids46(s, [
+    "next-step",
+    "from-bas",
+    "next-adds",
+    "from-cd",
+    "goal"
+  ]);
+  const lead = q * arrive(t, nextStep);
+  const [x0, x1, y] = STEP2.scale;
+  line(x0, y, x1, y, { color: P.ink, width: WEIGHT, alpha: lead });
+  for (let k = 0; k < 5; k++) {
+    const x = x0 + k * (x1 - x0) / 4;
+    line(x, y - 16, x, y + 16, { color: P.ink, width: WEIGHT, alpha: lead });
+  }
+  nameText(L("评定等级", "Tiers"), 960, STEP2.scaleName, { alpha: lead, size: NOTE });
+  nameText(L("每个评定等级，也指向下一步", "Each tier also points to a next step"), 960, STEP2.head, {
+    alpha: lead,
+    size: NOTE,
+    color: P.muted
+  });
+  const walking = loopPhase(flowingSince(t, nextStep), x1 - x0);
+  if (walking !== null) flowDot(x0 + walking * (x1 - x0), y, 6, walking, { color: P.evidence, alpha: lead });
+  [
+    { at: fromBas, to: nextAdds, y: STEP2.rows[0], say: L("B、A 或 S", "B, A or S"), note: L("上一职级多出的能力和责任", "What the next grade adds") },
+    { at: fromCd, to: goal, y: STEP2.rows[1], say: L("C 或 D", "C or D"), note: L("目标、辅导和改进期", "A goal, coaching, an improvement period") }
+  ].forEach((row) => {
+    const a = q * arrive(t, row.at), b = q * arrive(t, row.to);
+    box(STEP2.tile - STEP2.w / 2, row.y - STEP2.h / 2, STEP2.w, STEP2.h, { fill: P.row, alpha: a, radius: 8 });
+    box(STEP2.tile - STEP2.w / 2, row.y - STEP2.h / 2, STEP2.w, STEP2.h, { stroke: P.line, width: WEIGHT, alpha: a, radius: 8 });
+    nameText(row.say, STEP2.tile, row.y, { alpha: a });
+    link(STEP2.way[0], row.y, STEP2.way[1], row.y, {
+      width: WEIGHT,
+      alpha: b * 0.9 + a * 0.1,
+      flowing: flowingSince(t, row.to) + 0.4,
+      end: false
+    });
+    nameText(row.note, en ? 940 : x1, row.y, { align: en ? "left" : "right", alpha: b, size: NOTE });
+  });
+}
+var GIVE = {
+  rail: 360,
+  name: 288,
+  line: [620, 1300],
+  way: 470,
+  person: 590,
+  names: [656, 656],
+  incoming: 700,
+  reason: [758, 812]
+};
+function delegateStage2(s, t, q) {
+  if (q <= 0) return;
+  const [okDelegated, unable, hangs, noReliance] = ids46(s, ["delegated-ok", "unable", "hangs", "no-reliance"]);
+  const r = q * arrive(t, okDelegated);
+  line(GIVE.line[0], GIVE.rail, GIVE.line[1], GIVE.rail, { color: P.line, width: WEIGHT, alpha: r });
+  gearMark(960, GIVE.rail, 26, { alpha: r, turn: turning(t, okDelegated) });
+  nameText(L("委托", "Delegation"), 960, GIVE.name, { alpha: r, size: NOTE });
+  const bad = q * arrive(t, unable), ok = r * Math.max(0, 1 - 2.6 * bad);
+  personMark(960, GIVE.person, { alpha: ok, size: 1.05 });
+  nameText(L("已经表现出意愿和能力", "Has shown willingness and ability"), 960, GIVE.names[0], {
+    alpha: ok,
+    size: NOTE,
+    valign: "top"
+  });
+  link(960, GIVE.rail + 8, 960, GIVE.way, {
+    color: P.authority,
+    width: WEIGHT,
+    alpha: ok,
+    flowing: flowingSince(t, okDelegated) + 0.4,
+    end: false
+  });
+  personMark(960, GIVE.person, { alpha: bad, size: 1.05 });
+  nameText(L("无力承担的成员", "A member who cannot carry it"), 960, GIVE.incoming, {
+    alpha: bad,
+    size: NOTE,
+    valign: "top"
+  });
+  dashed(960, GIVE.rail + 8, 960, GIVE.way, { color: P.unknown, width: WEIGHT, alpha: bad });
+  nameText(L("这份责任就会悬空", "it hangs in the air"), 960, GIVE.reason[0], { alpha: q * arrive(t, hangs), size: NOTE, color: P.unknown });
+  nameText(L("依靠它的人便无所依靠", "those who rely on it have nothing"), 960, GIVE.reason[1], {
+    alpha: q * arrive(t, noReliance),
+    size: NOTE,
+    color: P.unknown
+  });
+}
 function sameStage(s, t, q) {
   if (q <= 0) return;
   const [same, sameTier, quota, forced] = ids46(s, ["same", "same-tier", "quota", "forced"]), lead = q * arrive(t, same);
@@ -9234,9 +9388,13 @@ scenes["27"] = function(s, t) {
     // In Chinese 27.12's stage cuts in on 「同样的证据」, the second of its first two marks' words, so the stage does
     // not open thin for two seconds; 27.11's picture holds over 「同样的职级」 (the second pass: a cut may move to
     // another word of its thought).
-    en ? cut("same") : saidAt(s, "same", "同样的证据")
+    en ? cut("same") : saidAt(s, "same", "同样的证据"),
+    // 27.13 cuts in on 「每个评定等级，也指向下一步」, the words that name its ladder; it holds to 27.14's clause.
+    cut("next-step"),
+    // 27.14 cuts in on 「只能委托给」, the words that name its gear and its first member; 27.13's picture holds to it.
+    cut("delegated-ok")
   ];
-  const stages = [evidenceStage, kindsStage, leadsStage2, shelfStage, tiersStage, dStage, kindStage, withinStage, nextStage2, thresholdStage, sameStage];
+  const stages = [evidenceStage, kindsStage, leadsStage2, shelfStage, tiersStage, dStage, kindStage, withinStage, nextStage2, thresholdStage, sameStage, stepStage, delegateStage2];
   stages.forEach((stage, i) => {
     const q = (i ? stageIn(t, cuts[i - 1]) : 1) * (i < cuts.length ? stageOut(t, cuts[i]) : 1);
     stage(s, t, q);
@@ -9306,10 +9464,45 @@ function judgeStage(s, t, q) {
   refusedName(L("介于两个评定等级之间的结果", "Half tiers"), 1260, 770, { alpha: q * arrive(t, half), size: NOTE });
 }
 var SEE_X = [700, 960, 1220];
-var tierWordsAt = (s) => Math.min(at(s, "only-see"), s.words.find((w) => w.start >= s.anchors.half.end - 1e-6)?.start ?? Infinity);
+var ROW3 = { y: 604, h: 96, pad: 48, gap: 48, mid: L(982, 990) };
+var TELL = {
+  // English names both people wider, so the owner stands 78 px further right and the member 62 px further left there: the
+  // opening state's lit weight then keeps its centre within the gate's 12 % while the tier is still to come
+  // (mass off_centre_mass 1518.75-1521.00 -232.6 px, 2 px past the limit).
+  owner: L(502, 580),
+  member: L(1462, 1400),
+  row: 444,
+  names: 372,
+  way: 486
+};
+function confirmStage(s, t, q) {
+  if (q <= 0) return;
+  const [confirms, told, together] = ids47(s, ["confirms", "told", "together"]), at2 = (id, word) => saidAt(s, id, word);
+  link(TELL.owner, TELL.way, TELL.member, TELL.way, {
+    color: P.authority,
+    width: WEIGHT,
+    alpha: q,
+    end: false
+  });
+  const o = q * arrive(t, confirms), m = q * arrive(t, at2("told", L("本人", "member")));
+  personMark(TELL.owner, TELL.row, { color: P.authority, alpha: o });
+  nameText(L("决策负责人", "The decision owner"), TELL.owner, TELL.names, { alpha: o });
+  const place = q * PLACE;
+  personMark(TELL.member, TELL.row, { alpha: Math.max(m, place) });
+  nameText(L("本人", "The member"), TELL.member, TELL.names, { alpha: m });
+  const cards = [
+    [L("所依据的记录", "The records it rests on"), at2("told", L("记录", "records"))],
+    [L("评定等级", "The tier"), at2("confirms", L("评定等级", "the tier"))],
+    [L("下一步", "The next step"), at2("together", L("下一步", "next step"))]
+  ], widths = cards.map(([name]) => measure(name, NOTE) + 2 * ROW3.pad), total = widths.reduce((sum, w) => sum + w, 0) + ROW3.gap * (cards.length - 1);
+  cards.reduce((x, [name, when], i) => {
+    tile(name, x + widths[i] / 2, ROW3.y, widths[i], q * arrive(t, when), { edge: P.line, h: ROW3.h, set: "confirm" });
+    return x + widths[i] + ROW3.gap;
+  }, ROW3.mid - total / 2);
+}
 function privateStage(s, t, q) {
   if (q <= 0) return;
-  const [onlySee, withName, agentFile, auto, cite, ...tags] = ids47(s, ["only-see", "with-name", "agent-file", "auto", "cite", "period", "scope", "record"]), opening2 = en ? onlySee : tierWordsAt(s), lead = q * arrive(t, opening2);
+  const [onlySee, withName, agentFile, auto, cite, ...tags] = ids47(s, ["only-see", "with-name", "agent-file", "auto", "cite", "period", "scope", "record"]), opening2 = onlySee, lead = q * arrive(t, opening2);
   scaleMark(960, 501, 601, 5, { alpha: lead, lit: 2 });
   [
     [L("本人", "The member"), P.ink],
@@ -9330,15 +9523,16 @@ function privateStage(s, t, q) {
     nameText(v, 1036, 553 + i * 30, { align: "left", alpha: a, size: NOTE, set: "tags" });
   });
   const n = q * arrive(t, withName), f = q * arrive(t, agentFile), g = q * arrive(t, auto);
-  box(500, 655, 110, 60, { stroke: P.ink, width: WEIGHT, alpha: n, radius: 4 });
-  line(518, 675, 592, 675, { color: P.ink, width: WEIGHT, alpha: n });
-  line(518, 695, 566, 695, { color: P.ink, width: WEIGHT, alpha: n });
-  refusedName(L("连同姓名公布", "Published with a name"), 555, 755, { alpha: n, size: NOTE });
-  documentMark(1335, L(636, 614), 52, 64, { alpha: f, rows: 2 });
-  agentMark(1405, L(676, 654), { alpha: f, size: 0.55 });
-  refusedName(L("放进智能体读取的文件", ["Placed in a file", "an Agent reads"]), 1365, L(755, 739), { alpha: f, size: NOTE });
-  gearMark(960, 685, 24, { alpha: g, turn: turning(t, auto) });
-  refusedName(L("自动计算", "Computed automatically"), 960, 755, { alpha: g, size: NOTE });
+  const leftRefusal = 700, middleRefusal = L(960, 1015), rightRefusal = L(1250, 1300);
+  box(leftRefusal - 55, 655, 110, 60, { stroke: P.ink, width: WEIGHT, alpha: n, radius: 4 });
+  line(leftRefusal - 37, 675, leftRefusal + 37, 675, { color: P.ink, width: WEIGHT, alpha: n });
+  line(leftRefusal - 37, 695, leftRefusal + 11, 695, { color: P.ink, width: WEIGHT, alpha: n });
+  refusedName(L("连同姓名公布", "Published with a name"), leftRefusal, 755, { alpha: n, size: NOTE });
+  documentMark(L(1220, 1270), L(636, 614), 52, 64, { alpha: f, rows: 2 });
+  agentMark(L(1290, 1340), L(676, 654), { alpha: f, size: 0.55 });
+  refusedName(L("放进智能体读取的文件", ["Placed in a file", "an Agent reads"]), rightRefusal, L(755, 739), { alpha: f, size: NOTE });
+  gearMark(middleRefusal, 685, 24, { alpha: g, turn: turning(t, auto) });
+  refusedName(L("自动计算", "Computed automatically"), middleRefusal, 755, { alpha: g, size: NOTE });
 }
 function scoreStage(s, t, q) {
   if (q <= 0) return;
@@ -9386,7 +9580,7 @@ function promoteStage(s, t, q) {
   nameText(L("晋升", "May be promoted"), 1120 + dx, 624, { alpha: pr });
   link(1010 + dx, 742, 1010 + dx, 652, { color: P.authority, width: WEIGHT, alpha: pr, draw: { t, at: promoted } });
 }
-var STEP_X3 = [...Array(8)].map((_, k) => 600 + k * 103);
+var STEP_X3 = [...Array(8)].map((_, k) => 470 + k * 140);
 function seniorStage(s, t, q) {
   if (q <= 0) return;
   const [senior, expert, further] = ids47(s, ["senior", "expert", "further"]), lead = q * arrive(t, Math.min(senior, expert));
@@ -9394,10 +9588,72 @@ function seniorStage(s, t, q) {
   gradeSteps(STEP_X3, 640, 30, 80, { shown: STEP_X3.map(() => lead), colors: STEP_X3.map(() => P.ink) });
   lit.forEach((k, i) => {
     nameText(L(["高级", "专家"][i], ["Senior", "Expert"][i]), STEP_X3[k], 680, { alpha: named[i], set: "steps" });
-    const f = q * later(t, further, 0.2 * i);
-    recordMark(STEP_X3[k] - 24, 640 - k * 30 - 92, 48, 60, { alpha: f, rows: 2 });
+    recordMark(STEP_X3[k] - 24, 640 - k * 30 - 160, 48, 60, { alpha: q * arrive(t, further), rows: 2 });
   });
-  nameText(L("另有证据要求", "Requires further evidence"), 960, 300, { alpha: q * arrive(t, further), color: P.evidence });
+  nameText(L("另有证据要求", "Requires further evidence"), 960, 276, { alpha: q * arrive(t, further), color: P.evidence });
+}
+var PASS = { pages: [770, 320, 84, 150], pageName: [854, 286], person: [1220, 600], name: 636, second: 700 };
+function passStage(s, t, q) {
+  if (q <= 0) return;
+  const [further, adopted] = ids47(s, ["further", "adopted"]), a = q * arrive(t, further), b = q * arrive(t, adopted);
+  const [px, py, pw, ph] = PASS.pages;
+  [px, px + pw].forEach((x) => documentMark(x, py, pw, ph, { alpha: a, rows: 3 }));
+  nameText(L("交给别人后依然可用的工作", "Work that holds in others' hands"), PASS.pageName[0], PASS.pageName[1], {
+    alpha: a,
+    size: NOTE,
+    valign: "bottom"
+  });
+  link(px + 2 * pw, py + ph / 2, PASS.person[0], PASS.person[1] - 40, {
+    color: P.authority,
+    width: WEIGHT,
+    alpha: a,
+    flowing: flowingSince(t, further) + 0.4,
+    end: false,
+    route: "hv"
+  });
+  personMark(PASS.person[0], PASS.person[1], { alpha: a });
+  nameText(L("别人", "Others"), PASS.person[0], PASS.name, { alpha: a * (1 - b), size: NOTE, valign: "top" });
+  nameText(L("别人已经采用的方法", "A method another person adopted"), PASS.person[0], PASS.second, {
+    alpha: b,
+    size: NOTE,
+    valign: "top"
+  });
+}
+var STANDARD = { record: [786, 300, 116, 380], absent: [1018, 300, 116, 380], names: 716 };
+function standardStage(s, t, q) {
+  if (q <= 0) return;
+  const [holds] = ids47(s, ["holds"]), a = q * arrive(t, holds);
+  const [rx, ry, rw, rh] = STANDARD.record, [ax, ay, aw, ah] = STANDARD.absent;
+  recordMark(rx, ry, rw, rh, { alpha: a, rows: 5 });
+  box(ax, ay, aw, ah, { stroke: P.unknown, width: WEIGHT, alpha: a, radius: 6, dash: [10, 8] });
+  nameText(
+    L("本人不在时仍然有效的标准", ["A standard that holds", "without the member there"]),
+    960,
+    STANDARD.names,
+    { alpha: a, size: NOTE, valign: "top" }
+  );
+}
+var KEEP2 = { person: [812, 620], record: [962, 520, 116, 150], none: [1202, 300, 116, 220], name: 702, absent: 596 };
+var KEEP_DX = en ? 0 : -100;
+function keepStage2(s, t, q) {
+  if (q <= 0) return;
+  const [keeps, noProof] = ids47(s, ["keeps", "no-proof"]), a = q * arrive(t, keeps);
+  personMark(KEEP2.person[0], KEEP2.person[1], { alpha: a });
+  const [rx, ry, rw, rh] = KEEP2.record;
+  recordMark(rx, ry, rw, rh, { alpha: a, rows: 2 });
+  nameText(L("把所知留给自己的人", "A member who keeps what they know"), KEEP2.person[0], KEEP2.name, {
+    alpha: a,
+    size: NOTE,
+    valign: "top"
+  });
+  const b = q * arrive(t, noProof), [nx, ny, nw, nh] = KEEP2.none;
+  box(nx + KEEP_DX, ny, nw, nh, { stroke: P.unknown, width: WEIGHT, alpha: b, radius: 6, dash: [10, 8] });
+  const absent = en ? "Cannot show this evidence" : ["无法提供", "这样的证据"];
+  nameText(absent, nx + nw / 2 + KEEP_DX, KEEP2.absent, {
+    alpha: b,
+    size: NOTE,
+    valign: "top"
+  });
 }
 var COL_X2 = [770, 1150];
 var ROW_TOP4 = [392, 628];
@@ -9432,10 +9688,36 @@ function pagesStage2(s, t, q) {
 }
 scenes["28"] = function(s, t) {
   const cut = (...v) => Math.min(...v.map((id) => at(s, id)));
-  const seeCut = en ? cut("only-see") : tierWordsAt(s);
+  const confirmCut = cut("confirms"), seeCut = cut("only-see");
   const anomalyCut = en ? cut("anomaly") : Math.min(cut("anomaly"), clauseStart(at(s, "anomaly")) + 0.22);
-  const cuts = [cut("owner"), cut("separately"), seeCut, anomalyCut, cut("consecutive", "promoted", "s-or-a"), cut("senior"), cut("steps")];
-  const stages = [publishStage, chooseStage2, judgeStage, privateStage, scoreStage, promoteStage, seniorStage, pagesStage2];
+  const cuts = [
+    cut("owner"),
+    cut("separately"),
+    confirmCut,
+    seeCut,
+    anomalyCut,
+    cut("consecutive", "promoted", "s-or-a"),
+    cut("senior"),
+    // 28.8 is three states, each cut on the clause that names its first mark.
+    cut("further"),
+    cut("holds"),
+    cut("keeps"),
+    cut("steps")
+  ];
+  const stages = [
+    publishStage,
+    chooseStage2,
+    judgeStage,
+    confirmStage,
+    privateStage,
+    scoreStage,
+    promoteStage,
+    seniorStage,
+    passStage,
+    standardStage,
+    keepStage2,
+    pagesStage2
+  ];
   stages.forEach((stage, i) => stage(s, t, (i ? stageIn(t, cuts[i - 1]) : 1) * (i < cuts.length ? stageOut(t, cuts[i]) : 1)));
 };
 

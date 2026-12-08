@@ -12,9 +12,11 @@ import {
   builtRule,
   listArrive,
   opens,
+  personMark,
   rails,
   saidAt,
 } from "../../case/objects.js";
+import { link } from "../../drawing/links.js";
 import { dot, line, measure } from "../../drawing/strokes.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "../../naming/terms.js";
@@ -22,6 +24,7 @@ import { LABEL, P } from "../../palette.js";
 import { L } from "../../timeline.js";
 import { at } from "../../timing/anchors.js";
 import { stageIn, stageOut } from "../../timing/stages.js";
+import { flowingSince } from "../f26/marks.js";
 import { scenes } from "../registry.js";
 
 const ids = (s, names) => names.map((v) => at(s, v));
@@ -30,7 +33,10 @@ const ids = (s, names) => names.map((v) => at(s, v));
  * boundary a row, its name on its words and what it forbids beside it, built in parts as it is said; under them,
  * still between the rails, what is welcome within them. The design's fixed frame (§3) is drawn as the rails: a closed
  * frame this size reads as a form to fill while its rows arrive. */
-const ROWS = [340, 450, 560, 670];
+const ROWS = [340, 450, 560, 670],
+  // The pair who rely on one another stands in the clear band under the fourth row's note, so its name keeps 7 px of
+  // ink clear of that note in English, where the fourth row's label runs widest.
+  RELY_Y = 872;
 // Fourth pass: each boundary's name ends 40 px before its note (right-aligned on NAME_X), so a row's name and the
 // first words of its note stand together near the centre while the note builds; the names first started at x 400 and the
 // first row leaned the stage about 110 px left for over 2 s. The English notes' first words are longer: their rows stand
@@ -164,6 +170,16 @@ function boundariesStage(s, t, q) {
       alpha: q * level,
     });
   });
+  // The conditions under which colleagues can rely on one another: two colleagues joined, standing together over the
+  // middle, their names beside them and their way's dots running on the voice's clock, so the interval between
+  // 「不能越过」 and the first boundary is never still and the picture keeps its weight near x 960.
+  const relyOn = at(s, "rely-on"),
+    c = q * arrive(t, relyOn);
+  personMark(860, RELY_Y, { alpha: c, size: 0.8 });
+  personMark(1060, RELY_Y, { alpha: c, size: 0.8 });
+  link(884, RELY_Y, 1036, RELY_Y, { width: WEIGHT, alpha: c, flowing: flowingSince(t, relyOn) + 0.4, end: false });
+  nameText(L("同事", "Colleagues"), 812, RELY_Y, { align: "right", alpha: c, size: NOTE, color: P.muted });
+  nameText(L("同事", "Colleagues"), 1108, RELY_Y, { align: "left", alpha: c, size: NOTE, color: P.muted });
   // Within these boundaries, the welcome, under the four and between the same rails.
   builtNote(
     t,

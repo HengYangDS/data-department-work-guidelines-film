@@ -370,9 +370,9 @@ scenes["01"] = function (s, t) {
 };
 /* The opening's signature, drawn outside every scene as the cover's and the credits' are (playback.js), at the time,
  * place and opacity the scene gives it, so a check that weighs a scene's marks does not weigh it (the films session,
- * 26 November 20:55). It stands 107 px higher than the cover's, so its rule and its words keep within 50 px of y 510. */
+ * 26 November 20:55). It stands at the title card's place (`TITLE_DY`), which the cover shares. */
 scenes["01"].outside = function (s, t) {
   // It leaves as the voice begins (it left 0.18 s after 「研究员」 / "researcher", 0.4 to 0.6 s later).
   const title = stageOut(t, voiceCut(s));
-  if (title > 0) titleSignature(title, title, -107);
+  if (title > 0) titleSignature(title, title);
 };

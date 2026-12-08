@@ -3,9 +3,9 @@
 
 import { ctx, layout } from "../canvas.js";
 import { box, dot, fill, labelSize, line, measure, stroke } from "../drawing/strokes.js";
-import { nameText } from "../naming/names.js";
+import { LEADING, NAME_GAP, nameText } from "../naming/names.js";
 import { NOTE } from "../naming/terms.js";
-import { P } from "../palette.js";
+import { LABEL, P } from "../palette.js";
 import { L } from "../timeline.js";
 import { clamp } from "../timing/easing.js";
 import { WEIGHT } from "./weight.js";
@@ -139,53 +139,62 @@ export function neededRing(x, y, { alpha = 1, r = 20 } = {}) {
 /* A risk level's tile: the size every level's tile takes where a level is shown as one object. */
 export const TIER = { w: 320, h: 64 };
 /* The two kinds of authority as two columns that never merge: authority to act (gold: who may decide) and authority
- * about facts (blue: what can establish a fact), a divider between them. `o` holds each part's ink; `cy` is the row
- * of the columns' marks; `o.dividerTop` and `o.dividerBottom` end the divider (cy - 80 and cy + 110 by default), and
- * `o.nameBelow` sets the questions' names under the marks (cy + 76 by default); `o.xs` the two columns' x
- * (COLUMN_X by default). */
+ * about facts (blue: what can establish a fact), a divider between them. Each column stacks its kind's name on the
+ * names' row (cy - 64), the question that name answers on the next line, and that question's mark one name gap under
+ * the question, so the name heads its question and never labels the mark: with the person's mark straight under it,
+ * authority to act read as a person, which its contract rules out (EN-13, round 0, 8 December). `o` holds each part's
+ * ink; `o.dividerTop` ends the divider at the top (cy - 80 by default), and the divider ends at the bottom with the
+ * columns' lowest ink; `o.xs` the two columns' x (COLUMN_X by default). Returns the person's mark's place. */
 export const COLUMN_X = [620, 1300];
+/* A person's mark of size s reaches 2.15 x 15s above its point (its head, `personMark`); the fact's mark is a ring of
+ * radius 32 drawn WEIGHT wide. */
+const PERSON = 1.2,
+  PERSON_RISE = 2.15 * 15 * PERSON,
+  PERSON_DROP = 15 * PERSON * (1.9 - 1.55 * Math.sin(0.08 * Math.PI)),
+  FACT_R = 32 + WEIGHT / 2;
 export function authorityColumns(cy, o) {
-  const [act, facts] = o.xs ?? COLUMN_X;
-  line(960, o.dividerTop ?? cy - 80, 960, o.dividerBottom ?? cy + 110, {
-    color: P.line,
-    width: WEIGHT,
-    alpha: o.divider ?? 0,
-  });
-  personMark(act, cy, {
-    color: P.authority,
-    alpha: o.who ?? 0,
-    size: 1.2,
-  });
-  nameText(L("行动依据", "Authority to act"), act, cy - 64, {
+  const [act, facts] = o.xs ?? COLUMN_X,
+    head = cy - 64,
+    asked = head + labelSize(LABEL) * LEADING;
+  nameText(L("行动依据", "Authority to act"), act, head, {
     color: P.authority,
     alpha: o.act ?? 0,
   });
-  nameText(L("谁可以决定", "Who may decide"), act, cy + (o.nameBelow ?? 76), {
+  const who = nameText(L("谁可以决定", "Who may decide"), act, asked, {
     alpha: o.who ?? 0,
   });
-  factMark(facts, cy + 8, { alpha: o.what ?? 0 });
-  nameText(L("事实依据", "Authority about facts"), facts, cy - 64, {
+  nameText(L("事实依据", "Authority about facts"), facts, head, {
     color: P.evidence,
     alpha: o.facts ?? 0,
   });
   // 「什么能够确立事实。」 is a whole Chinese caption cue, so the label keeps the question without its first word.
-  nameText(
-    L("能够确立事实", "What can establish a fact"),
-    facts,
-    cy + (o.nameBelow ?? 76),
-    {
-      alpha: o.what ?? 0,
-    },
-  );
+  const what = nameText(L("能够确立事实", "What can establish a fact"), facts, asked, {
+    alpha: o.what ?? 0,
+  });
+  const person = { x: act, y: who.bottom + NAME_GAP + PERSON_RISE },
+    factY = what.bottom + NAME_GAP + FACT_R;
+  personMark(person.x, person.y, {
+    color: P.authority,
+    alpha: o.who ?? 0,
+    size: PERSON,
+  });
+  factMark(facts, factY, { alpha: o.what ?? 0 });
+  line(960, o.dividerTop ?? cy - 80, 960, Math.max(person.y + PERSON_DROP, factY + FACT_R), {
+    color: P.line,
+    width: WEIGHT,
+    alpha: o.divider ?? 0,
+  });
+  return person;
 }
-/* One row of a rule set: its force bar or its refusal, and its words, centred on x. */
-export function ruleRow(v, x, y, alpha, { kind = "must", size = NOTE } = {}) {
+/* One row of a rule set: its force bar or its refusal, and its words, centred on x, or starting on it (`align` left),
+ * so the rows of one set can share one guide for their bars. */
+export function ruleRow(v, x, y, alpha, { kind = "must", size = NOTE, align = "center" } = {}) {
   if (kind === "refused") return refusedName(v, x, y, { alpha, size });
   const lines = Array.isArray(v) ? v : [v],
-    w = Math.max(...lines.map((line) => measure(line, size)));
-  if (kind === "must" || kind === "should")
-    force(kind, x - w / 2 - 24, y, rowBar(size, lines.length - 1), alpha);
-  return nameText(v, x, y, { alpha, size });
+    w = Math.max(...lines.map((line) => measure(line, size))),
+    left = align === "left" ? x : x - w / 2;
+  if (kind === "must" || kind === "should") force(kind, left - 24, y, rowBar(size, lines.length - 1), alpha);
+  return nameText(v, x, y, { alpha, size, align });
 }
 
 /* A named tile: a small card (under 60,000 px², so it is not read as a form to fill) holding one name at its centre,

@@ -26,8 +26,9 @@ import {
   sealMark,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
+import { flowDot, loopPhase } from "../../drawing/flows.js";
 import { ctx } from "../../canvas.js";
-import { dot, line, measure, stroke } from "../../drawing/strokes.js";
+import { along, dot, lengthOf, line, measure, path, stroke } from "../../drawing/strokes.js";
 import { check, cross } from "../../drawing/symbols.js";
 import { illustrative } from "../../framing/chapters.js";
 import { nameText } from "../../naming/names.js";
@@ -38,7 +39,16 @@ import { L, en } from "../../timeline.js";
 import { at, partTimes } from "../../timing/anchors.js";
 import { stageIn, stageOut } from "../../timing/stages.js";
 import { scenes } from "../registry.js";
-import { ahead, early, flowingSince, gradeSteps, periodTicks, scaleMark, scalesMark, turning } from "./marks.js";
+import {
+  ahead,
+  early,
+  flowingSince,
+  gradeSteps,
+  periodTicks,
+  scaleMark,
+  scalesMark,
+  turning,
+} from "./marks.js";
 
 /* Each member's time: the start of its words. */
 const ids = (s, names) => names.map((v) => at(s, v));
@@ -68,6 +78,105 @@ function periodStage(s, t, q) {
   balanceMark(1340, 450, { alpha: a });
   nameText(L("接受评定", "Assessed"), 1340, 520, { alpha: a });
   extensionTag(1460, 370, a);
+}
+
+/* 26.2: why the grades and tiers exist. A grade's eight levels and a tier's five stand as two tall scales, each named
+ * under it on its own words, the aim 「帮助每位成员成长」 over them on the words that say it, and a dot running up each on
+ * the voice's clock so the stage is never still. */
+const GROW = { grade: 700, tier: 1220, top: 296, bottom: 708, names: 752 };
+function growthStage(s, t, q) {
+  if (q <= 0) return;
+  const [tierHelp] = ids(s, ["tier-help"]),
+    lead = q * arrive(t, tierHelp),
+    growAt = saidAt(s, "tier-help", L("成长", "grow"));
+  scaleMark(GROW.grade, GROW.top, GROW.bottom, 8, { alpha: lead, tick: 14 });
+  scaleMark(GROW.tier, GROW.top, GROW.bottom, 5, { alpha: lead, tick: 18 });
+  nameText(L("职级", "A grade"), GROW.grade, GROW.names, { alpha: lead, size: NOTE });
+  nameText(L("评定等级", "A tier"), GROW.tier, GROW.names, { alpha: lead, size: NOTE });
+  const span = GROW.bottom - GROW.top;
+  [GROW.grade, GROW.tier].forEach((x, i) => {
+    const qf = loopPhase(flowingSince(t, tierHelp) + i * 0.4, span);
+    if (qf !== null) flowDot(x, GROW.bottom - qf * span, 6, qf, { color: P.evidence, alpha: lead }, span);
+  });
+  nameText(L("帮助每位成员成长", "They help each member grow"), 960, 244, { alpha: q * arrive(t, growAt) });
+}
+
+/* 26.3 and 26.4: growth is the reach of what others can rely on, and it widens through three things — a delivered
+ * result, methods and mechanisms that hold without the member, and more people. The reach is three arcs that widen
+ * from one point, the member's work, the whole named over them on 「能够依靠其工作的范围」. On those words the three
+ * arcs draw on from their crowns outwards, the inner first, so the reach widens as the voice says it does: the outer
+ * arc, the reach those words name, in full ink under its name, the two inside it at PLACE, under the floor of a firm
+ * mark, so neither waits for a name (at PLACE all three left 26.3 empty during its speech; in full ink the inner two
+ * waited for theirs). Each inner arc comes to full ink on its own words; each arc is named under its crown on its own
+ * words, inner to outer in the voice's order, and from its name a dot runs along it on the voice's
+ * clock, so the stage is never still. Each arc draws both ways from its crown, so the stage keeps its weight on x 960
+ * as it builds. The round-0 review of the December edition found three identical scales here and nothing widening
+ * though the voice says 「扩大……范围」 (F5, 8 December). */
+// The whole's name stands over the outer crown and the point under the inner one, so 26.3's firm marks and names, the
+// two of them alone, are balanced on the content centre (with the point's name under it, the preview refused 26.3 at
+// 17 % of the height off). Each arc's name stands 34 px under its crown, 21 px clear of the stroke and more than 60 px
+// over the crown inside it; the inner arc is 250 px wide each way so its name keeps 31 px from it at either side.
+const REACH = { x: 960, base: 670, rx: [250, 440, 630], ry: [120, 230, 340], drop: 34, whole: 290 };
+const ARC_STEPS = 48;
+/* One run of reach i from its crown to its left end (`side` 1) or its right end (`side` −1). */
+const reachRun = (i, side) =>
+  Array.from({ length: ARC_STEPS + 1 }, (_, k) => {
+    const a = Math.PI / 2 + (side * Math.PI * k) / (2 * ARC_STEPS);
+    return [REACH.x + REACH.rx[i] * Math.cos(a), REACH.base - REACH.ry[i] * Math.sin(a)];
+  });
+/* Reach i from its left end over its crown to its right end: the way its dot runs. */
+const reachWay = (i) => [...reachRun(i, 1).reverse(), ...reachRun(i, -1).slice(1)];
+function reachStage(s, t, q) {
+  if (q <= 0) return;
+  const [reach] = ids(s, ["reach"]),
+    lead = q * arrive(t, reach);
+  // The point the reach widens from stands at PLACE: it is named by no words of its own.
+  dot(REACH.x, REACH.base, 7, { color: P.ink, alpha: lead * PLACE });
+  nameText(L("能够依靠其工作的范围", "The reach of work others can rely on"), REACH.x, REACH.whole, {
+    alpha: lead,
+    size: NOTE,
+    color: P.muted,
+  });
+  [
+    ["delivery", L("交付：可以依靠的结果", "Delivery")],
+    ["methods", L("方法和机制：本人不在时", "Methods")],
+    ["growing", L("培养别人：更多的人", "More people")],
+  ].forEach(([id, name], i) => {
+    const said = at(s, id),
+      named = q * arrive(t, said),
+      outer = i === REACH.rx.length - 1,
+      draw = { t, at: reach + 0.3 * i };
+    [1, -1].forEach((side) =>
+      path(reachRun(i, side), { color: P.ink, width: WEIGHT, alpha: Math.max(q * (outer ? 1 : PLACE), named), draw }),
+    );
+    nameText(name, REACH.x, REACH.base - REACH.ry[i] + REACH.drop, { alpha: named, size: NOTE });
+    const way = reachWay(i),
+      length = lengthOf(way),
+      qf = loopPhase(flowingSince(t, said), length);
+    if (qf !== null) {
+      const [x, y] = along(way, qf).point;
+      flowDot(x, y, 6, qf, { color: P.evidence, alpha: named }, length);
+    }
+  });
+}
+
+/* 26.5: the three add up to one question — who can now rely on what this member did. The question stands over the
+ * middle on the words that ask it, with the member and the work under it, and a way between them whose dots run on the
+ * voice's clock. */
+function askStage(s, t, q) {
+  if (q <= 0) return;
+  const [sameQuestion, whoRelies] = ids(s, ["same-question", "who-relies"]),
+    lead = q * arrive(t, sameQuestion);
+  nameText(L("同一个问题", "One question"), 960, 330, { alpha: lead, size: NOTE, color: P.muted });
+  nameText(L("现在谁能依靠这位成员做过的事", ["who can now rely on what the member did"]), 960, 404, {
+    alpha: q * arrive(t, whoRelies),
+  });
+  const m = q * arrive(t, whoRelies);
+  personMark(760, 596, { alpha: m });
+  nameText(L("这位成员", "This member"), 760, 668, { alpha: m, size: NOTE });
+  pileMark(1010, 570, 104, 74, 3, { alpha: m });
+  if (!en) nameText(L("做过的事", "what they did"), 1062, 668, { alpha: m, size: NOTE, color: P.muted });
+  link(796, 560, 1010, 604, { width: WEIGHT, alpha: lead, flowing: flowingSince(t, sameQuestion) });
 }
 
 /* 26.2 to 26.4: the department judges (a balance) one piece of work (a page) and a member over a period (a person over
@@ -464,7 +573,16 @@ scenes["26"] = function (s, t) {
   // In English 26.2 cuts in on "judges", which its balance shows, after "The department" (legible 0.18 s after those
   // words end, within the sync audit's 0.5 s), so its left side stands alone for under 1.5 s (above, COL).
   const scalesCut = L(department, at(s, "department", { end: true }));
-  periodStage(s, t, stageOut(t, scalesCut));
+  // 26.2's growth passes cut on 「职级和评定等级」 / "Grades and tiers", the words that name the stage's first mark; the
+  // still run 1368.93-1394.53 s (25.6 s, the picture gate) lay from 26.1's last mark to the department's, over speech no
+  // anchor opened, so 26.2's three reaches and 26.5's question stand between them, each cut on the words that name it.
+  const growthCut = at(s, "tier-help"),
+    reachCut = at(s, "reach"),
+    askCut = at(s, "same-question");
+  periodStage(s, t, stageOut(t, growthCut));
+  growthStage(s, t, stageIn(t, growthCut) * stageOut(t, reachCut));
+  reachStage(s, t, stageIn(t, reachCut) * stageOut(t, askCut));
+  askStage(s, t, stageIn(t, askCut) * stageOut(t, scalesCut));
   scalesStage(s, t, stageIn(t, scalesCut) * stageOut(t, allThree));
   restStage(s, t, stageIn(t, allThree) * stageOut(t, oneWay));
   flowStage(s, t, stageIn(t, oneWay) * stageOut(t, gradeShows));

@@ -388,14 +388,20 @@ function projectionStage(s, t, q) {
     // The English names at the right are longer, so its stage stands a little further left.
     dx = L(0, -40),
     mid = (GRID_X[0] + GRID_X[1]) / 2 + dx;
+  // The mark the cut's word names — the first projection, 「报告」 — stands whole from the cut, and the line that
+  // gathers the four stands from the same frame, so the stage opens on legible ink instead of growing out of bare ground
+  // (design decision 4; the thin runs 581.57-583.57 s, 0.0 %). The other three arrive on their own words, and every card
+  // carries its own name as it arrives, so no mark waits for one.
+  line(GRID_LEFT + dx, GRID_GATHER_Y, GRID_RIGHT + dx, GRID_GATHER_Y, { color: P.line, width: WEIGHT, alpha: q });
   [L("报告", "Reports"), L("目录", "Catalogs"), L("缓存", "Caches"), L("智能体的摘要", "Agent summaries")].forEach((name, i) =>
-    tile(name, GRID_X[i % 2] + dx, GRID_Y[Math.floor(i / 2)], GRID_TILE.w, q * listArrive(t, kinds, i), { set: "projections", h: GRID_TILE.h }),
+    tile(name, GRID_X[i % 2] + dx, GRID_Y[Math.floor(i / 2)], GRID_TILE.w, i ? q * listArrive(t, kinds, i) : q, {
+      set: "projections",
+      h: GRID_TILE.h,
+    }),
   );
-  const named = q * arrive(t, projections),
-    gathered = q * arrive(t, Math.max(kinds[3], within(s, projections)));
-  // The line that gathers them enters with the last of them, within 1.5 s of 「投影」 ("projections"), across the
-  // stage's width over the tiles of the first row (the reading of 26 November, finding 6).
-  line(GRID_LEFT + dx, GRID_GATHER_Y, GRID_RIGHT + dx, GRID_GATHER_Y, { color: P.line, width: WEIGHT, alpha: gathered });
+  const named = q * arrive(t, projections);
+  // The gather line above is the stage's one structure mark and is drawn once, from the cut (design decision 4); a
+  // second stroke of the same geometry added nothing, since the stage's weight is 0 or 1.
   nameText(L("投影", "Projections"), GRID_RIGHT + 24 + dx, GRID_GATHER_Y, { align: "left", alpha: named });
   const sealed = q * arrive(t, designation),
     sourced = q * arrive(t, truth);

@@ -103,6 +103,34 @@ Both stages are changed so that the mark their cut's word names stands at its ar
 structure the thought names — the two conflict documents at 13.7, the four projections' gather line at 11.7 — stands
 from the same frame. Each is then read by the same gate; the floor is met by the picture, not by the measure.
 
+### Decision 5: a finding within a sampling step is repaired in the picture
+
+The re-record of thought 25.5 moved the timeline: segment 25 grew 0.24 s, every other segment lost 4.9–13.7 ms, so
+segment 13 starts 124 ms earlier and segment 28 22.5 ms later. Two findings that this Change's own checks had passed
+without then appeared — `mass off_centre_mass 28` at 1619.50–1621.00 s and `motion_pops 13` at 688.87 s — with the
+picture unchanged (`composition_sha256` equal in both records). Each had sat one sampling step inside its limit: the
+lean at 28 held 1.25 s at a 0.25 s step against the 1.5 s a run must last, and the quiet point at 13.7's schema link
+grew over the last tenth of a 0.4 s ramp, about 1.2 frames.
+
+Both are repaired where the picture is drawn, not where it is measured: 28.4's three refusals stand on one row about
+the centre (700, 960, 1250, was 555, 960, 1365), so no refusal standing alone or with one other leans the stage past
+90 px; and `link` takes a `land` share for its quiet point, a tenth by default and 35 % at 13.7, so the 13 px point
+grows over about four frames. Measured after: the lean fell from −107.6 px to −65.3 px, the pop is gone, and the
+picture tests stand at 22 pass, 7 skipped, 0 fail (`build/evidence/make-the-december-picture-whole/two-findings-after-the-25.5-retake.md`).
+
+The alternative — leaving them and re-running the check until the sampling grid fell the other way — would have
+shipped a stage that leans and a point that snaps, and the next retake would have raised them again.
+
+The row answered one finding and opened another in English: the left refusal's name reaches x 806 there and its
+cross 822–844, inside the gear's name "Computed automatically" on the row's baseline, which the Chinese
+「连同姓名公布」 does not reach. English therefore sets its row at 700, 1015 and 1300 (Chinese keeps 700, 960 and
+1250), so the gear's name starts 14 px clear of that cross and the right name 37 px clear of the centre one's. Two
+intermediate placements were measured and dropped: the gear's name a row lower (810) moved the stage's lit box
+27.5 px down and the vertical gate read 73.9 px off y 510 against its 50 px (both editions' boxes stood 46.5 px off
+before); and a middle at 1000 still left that name's ink 1.1 px inside the cross (`touching_marks` wants 3 px). Both
+records then passed — zh `b761863194c79ad8` and en `a1cdc058e7128d95`, no gated finding
+(`build/evidence/make-the-december-picture-whole/two-findings-after-the-25.5-retake.md`).
+
 ## Risks / Trade-offs
 
 - **A wrong anchor point shifts a label off its words.** The sync gate measures each label against the clause that

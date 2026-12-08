@@ -13,9 +13,10 @@ import {
   recordMark,
   refusedName,
   saidAt,
+  tile,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
-import { box, line, measure, path } from "../../drawing/strokes.js";
+import { box, dashed, line, measure, path } from "../../drawing/strokes.js";
 import { check } from "../../drawing/symbols.js";
 import { beats } from "../../naming/lists.js";
 import { nameText } from "../../naming/names.js";
@@ -24,7 +25,8 @@ import { NOTE } from "../../naming/terms.js";
 import { P } from "../../palette.js";
 import { L, en } from "../../timeline.js";
 import { at } from "../../timing/anchors.js";
-import { cycleRing, scaleMark, turning } from "../f26/marks.js";
+import { flowDot, loopPhase } from "../../drawing/flows.js";
+import { cycleRing, flowingSince, scaleMark, turning } from "../f26/marks.js";
 
 /* Each member's time: the start of its words. */
 const ids = (s, names) => names.map((v) => at(s, v));
@@ -202,6 +204,128 @@ export function thresholdStage(s, t, q) {
   else link(VX - 60, VY, TH.ga + 56, TH.top + 282, { width: WEIGHT, alpha: v, draw: { t, at: value }, route: "hv" });
   link(VX + 68, VY, TH.gs + 80 + dc, TH.top + L(300, 330), { width: WEIGHT, alpha: v, draw: { t, at: value }, route: "hv" });
   nameText(L("使用者记下的价值", ["The users of the result", "must record its value"]), VX, VY + 50, { alpha: v, size: NOTE, valign: "top" });
+}
+
+/* 27.13: every tier points to a next step. A scale of the five tiers stands across the band and is named 「评定等级」 under
+ * it on the thought's first word, with the thought's heading over it; both hold the band's middle from the start, so the
+ * passage never opens on a title alone. Under them stand two rows, one for each kind of step: the grades it starts from
+ * as a tile at the row's left, what the step leads to at its right, and the way between them whose dots run on the
+ * voice's clock. The tile is named on its own clause and the outcome on its own, so no mark waits for its name. */
+const STEP = {
+  head: 306,
+  scale: [620, 1300, 700],
+  scaleName: 740,
+  rows: [420, 560],
+  tile: 720,
+  w: 200,
+  h: 70,
+  way: [800, 916],
+};
+
+export function stepStage(s, t, q) {
+  if (q <= 0) return;
+  const [nextStep, fromBas, nextAdds, fromCd, goal] = ids(s, [
+    "next-step",
+    "from-bas",
+    "next-adds",
+    "from-cd",
+    "goal",
+  ]);
+  const lead = q * arrive(t, nextStep);
+  const [x0, x1, y] = STEP.scale;
+  // The scale: its rail across the band, a tick at each of the five tiers, and a dot running along it on the clock.
+  line(x0, y, x1, y, { color: P.ink, width: WEIGHT, alpha: lead });
+  for (let k = 0; k < 5; k++) {
+    const x = x0 + (k * (x1 - x0)) / 4;
+    line(x, y - 16, x, y + 16, { color: P.ink, width: WEIGHT, alpha: lead });
+  }
+  nameText(L("评定等级", "Tiers"), 960, STEP.scaleName, { alpha: lead, size: NOTE });
+  nameText(L("每个评定等级，也指向下一步", "Each tier also points to a next step"), 960, STEP.head, {
+    alpha: lead,
+    size: NOTE,
+    color: P.muted,
+  });
+  const walking = loopPhase(flowingSince(t, nextStep), x1 - x0);
+  if (walking !== null) flowDot(x0 + walking * (x1 - x0), y, 6, walking, { color: P.evidence, alpha: lead });
+  // Each kind of step: its grades, the way, and what the step leads to, each on the clause that names it.
+  [
+    { at: fromBas, to: nextAdds, y: STEP.rows[0], say: L("B、A 或 S", "B, A or S"), note: L("上一职级多出的能力和责任", "What the next grade adds") },
+    { at: fromCd, to: goal, y: STEP.rows[1], say: L("C 或 D", "C or D"), note: L("目标、辅导和改进期", "A goal, coaching, an improvement period") },
+  ].forEach((row) => {
+    const a = q * arrive(t, row.at),
+      b = q * arrive(t, row.to);
+    box(STEP.tile - STEP.w / 2, row.y - STEP.h / 2, STEP.w, STEP.h, { fill: P.row, alpha: a, radius: 8 });
+    box(STEP.tile - STEP.w / 2, row.y - STEP.h / 2, STEP.w, STEP.h, { stroke: P.line, width: WEIGHT, alpha: a, radius: 8 });
+    nameText(row.say, STEP.tile, row.y, { alpha: a });
+    link(STEP.way[0], row.y, STEP.way[1], row.y, {
+      width: WEIGHT,
+      alpha: b * 0.9 + a * 0.1,
+      flowing: flowingSince(t, row.to) + 0.4,
+      end: false,
+    });
+    // The Chinese note's right end stands at the scale's right end and a long English note is anchored left at x 940, so
+    // neither edition pushes its box past the scale: both keep the picture's centre on the content centre.
+    nameText(row.note, en ? 940 : x1, row.y, { align: en ? "left" : "right", alpha: b, size: NOTE });
+  });
+}
+
+/* 27.14: a responsibility the next grade adds may be given only to a member who has shown both willingness and ability
+ * to carry it. The responsibility is a rail across the band, its gear at the middle and its name 「委托」 over the gear.
+ * The member it may be given to stands under the gear, joined to the rail by a gold way whose dots run on the voice's
+ * clock, its name under it; then, on 「交给无力承担的成员」, that member gives way to one who cannot carry it and the way is
+ * drawn dashed, the film's mark for something absent: the responsibility hangs, and those who relied on it have nothing.
+ * One column stands on the band's middle in both states, so the picture holds its centre throughout. */
+const GIVE = {
+  rail: 360,
+  name: 288,
+  line: [620, 1300],
+  way: 470,
+  person: 590,
+  names: [656, 656],
+  incoming: 700,
+  reason: [758, 812],
+};
+export function delegateStage(s, t, q) {
+  if (q <= 0) return;
+  const [okDelegated, unable, hangs, noReliance] = ids(s, ["delegated-ok", "unable", "hangs", "no-reliance"]);
+  const r = q * arrive(t, okDelegated);
+  // The responsibility: the rail, its gear and its name, on the words that name them.
+  line(GIVE.line[0], GIVE.rail, GIVE.line[1], GIVE.rail, { color: P.line, width: WEIGHT, alpha: r });
+  gearMark(960, GIVE.rail, 26, { alpha: r, turn: turning(t, okDelegated) });
+  nameText(L("委托", "Delegation"), 960, GIVE.name, { alpha: r, size: NOTE });
+  // The member who can carry it: a gold way down from the rail, its dots running on the clock, its name under it. It
+  // gives way at once as the next clause names the member who cannot, so the two names never share a frame.
+  const bad = q * arrive(t, unable),
+    ok = r * Math.max(0, 1 - 2.6 * bad);
+  personMark(960, GIVE.person, { alpha: ok, size: 1.05 });
+  nameText(L("已经表现出意愿和能力", "Has shown willingness and ability"), 960, GIVE.names[0], {
+    alpha: ok,
+    size: NOTE,
+    valign: "top",
+  });
+  link(960, GIVE.rail + 8, 960, GIVE.way, {
+    color: P.authority,
+    width: WEIGHT,
+    alpha: ok,
+    flowing: flowingSince(t, okDelegated) + 0.4,
+    end: false,
+  });
+  // The member who cannot: in its place, the way drawn dashed; the responsibility hangs, and those who relied on it
+  // have nothing.
+  personMark(960, GIVE.person, { alpha: bad, size: 1.05 });
+  // The member who cannot is named on the row under the one that gives way, so the two names never share a line.
+  nameText(L("无力承担的成员", "A member who cannot carry it"), 960, GIVE.incoming, {
+    alpha: bad,
+    size: NOTE,
+    valign: "top",
+  });
+  dashed(960, GIVE.rail + 8, 960, GIVE.way, { color: P.unknown, width: WEIGHT, alpha: bad });
+  nameText(L("这份责任就会悬空", "it hangs in the air"), 960, GIVE.reason[0], { alpha: q * arrive(t, hangs), size: NOTE, color: P.unknown });
+  nameText(L("依靠它的人便无所依靠", "those who rely on it have nothing"), 960, GIVE.reason[1], {
+    alpha: q * arrive(t, noReliance),
+    size: NOTE,
+    color: P.unknown,
+  });
 }
 
 /* 27.12: the same grade and the same evidence, twice (a step and a record on each row, at the centre), must lead to the

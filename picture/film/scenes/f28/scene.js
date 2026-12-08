@@ -8,6 +8,7 @@
 import {
   WEIGHT,
   agentMark,
+  PLACE,
   arrive,
   arriveAt,
   documentMark,
@@ -31,7 +32,7 @@ import { at } from "../../timing/anchors.js";
 import { glide, glideTime } from "../../timing/pace.js";
 import { stageIn, stageOut } from "../../timing/stages.js";
 import { scenes } from "../registry.js";
-import { gradeSteps, periodTicks, scaleMark, turning } from "../f26/marks.js";
+import { flowingSince, gradeSteps, periodTicks, scaleMark, turning } from "../f26/marks.js";
 import { clauseStart } from "../../timing/cues.js";
 
 /* Each member's time: the start of its words. */
@@ -125,18 +126,78 @@ function judgeStage(s, t, q) {
  * way from each; cited with its period, scope and record (must), three tags beside it; never published with a name,
  * placed in a file an Agent reads, or computed automatically, each refused. */
 const SEE_X = [700, 960, 1220];
-/* The start of 「评定等级」, 28.4's first words in Chinese, which name its first mark (the tier's scale): the first word
- * after the half tier's anchor ends, never after 28.4's own anchor. */
-const tierWordsAt = (s) =>
-  Math.min(at(s, "only-see"), s.words.find((w) => w.start >= s.anchors.half.end - 1e-6)?.start ?? Infinity);
+/* 28.4a: the decision owner confirms the tier — the owner, the member told in person, the tier with the records it
+ * rests on, and the way on to the next step. This state holds the thought's own words 「决策负责人确认评定等级之后，
+ * 要当面告诉本人这个等级和所依据的记录，并与本人一起梳理下一步」, which stood over an empty stage before: the cut
+ * fell on 「决策」 8.5 s ahead of 28.4's anchor and drew nothing until 「只有本人」 (make-the-december-picture-whole,
+ * design decision 3). */
+// The state takes the band's middle as a row of marks on two levels: the owner at the left and the member at the right
+// of the upper level, the way that tells the member running between them under their names; the tier at the centre of
+// the lower level with the records it rests on beside it at its left and the way on to the next step at its right. The
+// tier's outline and the way that tells the member stand from the cut, as the structures the thought names, so the
+// opening frame carries a lit box across the band (make-the-december-picture-whole, design decision 4): drawn on the
+// words alone, the state opened on the owner at x 660 with 4 % of the band lit and its box 300 px left of the middle
+// for 2.8 s (thin_runs 1.1 % at 1607.90-1612.23 s, off_centre_mass -304.6 px). The records and the next step arrive on
+// their own words, each named as it arrives, so no mark waits for a name.
+// The lower level is one row of three cards, the records, the tier and the next step, each of one height with its name
+// inside, at one padding and one gap, the row's middle under the middle of the two people: the records stood as a page
+// named under it beside two cards of two heights named inside them, at gaps of 71 and 32 px (round-0 review of the
+// December edition, F6, 8 December).
+const ROW = { y: 604, h: 96, pad: 48, gap: 48, mid: L(982, 990) };
+const TELL = {
+  // English names both people wider, so the owner stands 78 px further right and the member 62 px further left there: the
+  // opening state's lit weight then keeps its centre within the gate's 12 % while the tier is still to come
+  // (mass off_centre_mass 1518.75-1521.00 -232.6 px, 2 px past the limit).
+  owner: L(502, 580),
+  member: L(1462, 1400),
+  row: 444,
+  names: 372,
+  way: 486,
+};
+function confirmStage(s, t, q) {
+  if (q <= 0) return;
+  const [confirms, told, together] = ids(s, ["confirms", "told", "together"]),
+    at2 = (id, word) => saidAt(s, id, word);
+  // The way the owner tells the member stands from the cut, between the two under their names.
+  link(TELL.owner, TELL.way, TELL.member, TELL.way, {
+    color: P.authority,
+    width: WEIGHT,
+    alpha: q,
+    end: false,
+  });
+  // The owner and the member, each named on its own words above its mark.
+  const o = q * arrive(t, confirms),
+    m = q * arrive(t, at2("told", L("本人", "member")));
+  personMark(TELL.owner, TELL.row, { color: P.authority, alpha: o });
+  nameText(L("决策负责人", "The decision owner"), TELL.owner, TELL.names, { alpha: o });
+  // The member's place stands at PLACE from the cut in both editions — under the engine's floor for a firm mark, so it
+  // waits for no name, and lit, so the standing way below the names points at a mark at both ends while the member's
+  // name waits for its words. In English it also carries the opening's weight to the right of the band (mass
+  // off_centre_mass -195.4 px at 1518.75-1520.25 s).
+  const place = q * PLACE;
+  personMark(TELL.member, TELL.row, { alpha: Math.max(m, place) });
+  nameText(L("本人", "The member"), TELL.member, TELL.names, { alpha: m });
+  // The tier, the records it rests on and the next step, each card with its name on the words that say it: a frame
+  // that stood from the cut waited 0.87 s for its name (the sync audit's seat), so each whole card arrives with its word.
+  const cards = [
+      [L("所依据的记录", "The records it rests on"), at2("told", L("记录", "records"))],
+      [L("评定等级", "The tier"), at2("confirms", L("评定等级", "the tier"))],
+      [L("下一步", "The next step"), at2("together", L("下一步", "next step"))],
+    ],
+    widths = cards.map(([name]) => measure(name, NOTE) + 2 * ROW.pad),
+    total = widths.reduce((sum, w) => sum + w, 0) + ROW.gap * (cards.length - 1);
+  cards.reduce((x, [name, when], i) => {
+    tile(name, x + widths[i] / 2, ROW.y, widths[i], q * arrive(t, when), { edge: P.line, h: ROW.h, set: "confirm" });
+    return x + widths[i] + ROW.gap;
+  }, ROW.mid - total / 2);
+}
 function privateStage(s, t, q) {
   if (q <= 0) return;
   const [onlySee, withName, agentFile, auto, cite, ...tags] = ids(s, ["only-see", "with-name", "agent-file", "auto", "cite", "period", "scope", "record"]),
-    // The scale enters with the stage, on 「评定等级」 in Chinese; the three who see it keep their words.
-    // In Chinese the stage cuts in on 「评定等级」 (the dispatcher): the scale and the first who sees it, 本人, enter
-    // with the cut (the first words of their clause), so the stage opens whole and the scale is named at once; the
-    // other two keep their words.
-    opening = en ? onlySee : tierWordsAt(s),
+    // The scale and the first who sees it, 本人, enter with the cut on 「只有本人」, the words that name them; the other
+    // two keep their words. The cut stood on 「评定等级」 before, 8.5 s ahead of this anchor, and the thought between
+    // them stood empty: `confirmStage` now holds those words.
+    opening = onlySee,
     lead = q * arrive(t, opening);
   scaleMark(960, 501, 601, 5, { alpha: lead, lit: 2 });
   [
@@ -162,16 +223,31 @@ function privateStage(s, t, q) {
   const n = q * arrive(t, withName),
     f = q * arrive(t, agentFile),
     g = q * arrive(t, auto);
-  box(500, 655, 110, 60, { stroke: P.ink, width: WEIGHT, alpha: n, radius: 4 });
-  line(518, 675, 592, 675, { color: P.ink, width: WEIGHT, alpha: n });
-  line(518, 695, 566, 695, { color: P.ink, width: WEIGHT, alpha: n });
-  refusedName(L("连同姓名公布", "Published with a name"), 555, 755, { alpha: n, size: NOTE });
-  // The three refused in the order said: left, then right, then the centre, so no partial row leans long.
-  documentMark(1335, L(636, 614), 52, 64, { alpha: f, rows: 2 });
-  agentMark(1405, L(676, 654), { alpha: f, size: 0.55 });
-  refusedName(L("放进智能体读取的文件", ["Placed in a file", "an Agent reads"]), 1365, L(755, 739), { alpha: f, size: NOTE });
-  gearMark(960, 685, 24, { alpha: g, turn: turning(t, auto) });
-  refusedName(L("自动计算", "Computed automatically"), 960, 755, { alpha: g, size: NOTE });
+  // The three refusals stand in the order said — left, right, then the centre — each on its own words, 1.4 s apart,
+  // so for the first half of 28.4 one refusal stands alone. At 555 and 1365 the left one alone put the stage's mass
+  // 107.6 px left of the centre for 1.5 s (mass off_centre_mass 1619.50-1621.00, 8 December: the run is 1.5 s at a
+  // 0.25 s step, so it was kept). Chinese sets the row at 700, 960 and 1250; English at 700, 1015 and 1300, because
+  // its longer names would meet: at 960 "Published with a name" reaches x 806 with its cross at 844, inside
+  // "Computed automatically"'s box on the row's baseline (the frame audit read that collision at 1532.1 s on
+  // 8 December), and at 1000 that name's ink still stood 1.1 px inside the cross (touching_marks, 15:03). A name of
+  // NOTE size is 272 px wide and stands at x minus 21, so at 1015 its ink starts at 858, 14 px clear of the cross, and
+  // the right name at 1220, 37 px clear of the centre one's. The left refusal stays at 700 in both, so the run
+  // measured above does not move.
+  const leftRefusal = 700,
+    middleRefusal = L(960, 1015),
+    rightRefusal = L(1250, 1300);
+  box(leftRefusal - 55, 655, 110, 60, { stroke: P.ink, width: WEIGHT, alpha: n, radius: 4 });
+  line(leftRefusal - 37, 675, leftRefusal + 37, 675, { color: P.ink, width: WEIGHT, alpha: n });
+  line(leftRefusal - 37, 695, leftRefusal + 11, 695, { color: P.ink, width: WEIGHT, alpha: n });
+  refusedName(L("连同姓名公布", "Published with a name"), leftRefusal, 755, { alpha: n, size: NOTE });
+  documentMark(L(1220, 1270), L(636, 614), 52, 64, { alpha: f, rows: 2 });
+  agentMark(L(1290, 1340), L(676, 654), { alpha: f, size: 0.55 });
+  refusedName(L("放进智能体读取的文件", ["Placed in a file", "an Agent reads"]), rightRefusal, L(755, 739), { alpha: f, size: NOTE });
+  gearMark(middleRefusal, 685, 24, { alpha: g, turn: turning(t, auto) });
+  // The gear's name stays on the row's baseline: a row lower in English moved the stage's lit box 27.5 px down, and
+  // the vertical gate read 73.9 px off y 510 for 4.7 s (off_balance and off_centre_vertical on 28.5-28.6,
+  // 8 December), where the box stood 46.5 px off before.
+  refusedName(L("自动计算", "Computed automatically"), middleRefusal, 755, { alpha: g, size: NOTE });
 }
 
 /* 28.5: an anomaly in a metric (a rust point standing off its line, the line named) must be investigated through cases
@@ -284,11 +360,9 @@ function promoteStage(s, t, q) {
 }
 
 /* 28.7: entering senior or expert needs further evidence: the eight steps of 26.9, two of them, senior and expert, named
- * and lit, each with a blue record beside it; then the growth page, its tile gold as the map draws it, and four list
- * pages under it, each named with the narration's words, holding as many rows as its list has items in the guidelines
- * (the five steps of assessment, eight grades' requirements, five tier definitions; the hiring bar a plain page), in
- * two rows of two; a beat on each as the narration says they are in the guidelines. */
-const STEP_X = [...Array(8)].map((_, k) => 600 + k * 103);
+ * and lit, each with a blue record beside it. The steps give way at 「交给别人」 to 28.8's three states. */
+// The steps span the safe width (470 to 1450), so 28.7's picture fills half of it and its records stand at its ends.
+const STEP_X = [...Array(8)].map((_, k) => 470 + k * 140);
 function seniorStage(s, t, q) {
   if (q <= 0) return;
   const [senior, expert, further] = ids(s, ["senior", "expert", "further"]),
@@ -298,10 +372,102 @@ function seniorStage(s, t, q) {
   gradeSteps(STEP_X, 640, 30, 80, { shown: STEP_X.map(() => lead), colors: STEP_X.map(() => P.ink) });
   lit.forEach((k, i) => {
     nameText(L(["高级", "专家"][i], ["Senior", "Expert"][i]), STEP_X[k], 680, { alpha: named[i], set: "steps" });
-    const f = q * later(t, further, 0.2 * i);
-    recordMark(STEP_X[k] - 24, 640 - k * 30 - 92, 48, 60, { alpha: f, rows: 2 });
+    // Both records arrive on 「另有证据要求」, the words that name them: staggered 0.2 s apart, the second was still
+    // under a third of its ink when 28.8's cut took the stage off (review finding 12).
+    recordMark(STEP_X[k] - 24, 640 - k * 30 - 160, 48, 60, { alpha: q * arrive(t, further), rows: 2 });
   });
-  nameText(L("另有证据要求", "Requires further evidence"), 960, 300, { alpha: q * arrive(t, further), color: P.evidence });
+  nameText(L("另有证据要求", "Requires further evidence"), 960, 276, { alpha: q * arrive(t, further), color: P.evidence });
+}
+
+/* 28.8 is three states, each on the clause that names it. Each spans the content band and holds its middle: two marks
+ * about x 600-1330, the names they are read by in reach of them, and a box tall enough to fill two fifths of the band.
+ * 1. 「交给别人后依然可用的工作」：two pages of the work, passed to another person by a gold way whose dots run on the
+ *    voice's clock; the person is 「别人」 as that clause says it, and 「别人已经采用的方法」names what they took up.
+ * 2. 「本人不在时仍然有效的标准」：the standard as a record, and beside it a dashed frame where the member would stand,
+ *    the film's mark for something absent, so the standard is shown holding without them.
+ * 3. 「把所知留给自己的人」：the member with the record they keep, and beside them a dashed frame for the evidence they
+ *    cannot show. */
+const PASS = { pages: [770, 320, 84, 150], pageName: [854, 286], person: [1220, 600], name: 636, second: 700 };
+function passStage(s, t, q) {
+  if (q <= 0) return;
+  const [further, adopted] = ids(s, ["further", "adopted"]),
+    a = q * arrive(t, further),
+    b = q * arrive(t, adopted);
+  const [px, py, pw, ph] = PASS.pages;
+  // Two pages of the work, touching, one mark, named once over them on the words that name them.
+  [px, px + pw].forEach((x) => documentMark(x, py, pw, ph, { alpha: a, rows: 3 }));
+  nameText(L("交给别人后依然可用的工作", "Work that holds in others' hands"), PASS.pageName[0], PASS.pageName[1], {
+    alpha: a,
+    size: NOTE,
+    valign: "bottom",
+  });
+  link(px + 2 * pw, py + ph / 2, PASS.person[0], PASS.person[1] - 40, {
+    color: P.authority,
+    width: WEIGHT,
+    alpha: a,
+    flowing: flowingSince(t, further) + 0.4,
+    end: false,
+    route: "hv",
+  });
+  personMark(PASS.person[0], PASS.person[1], { alpha: a });
+  // The person is 「别人」 while the clause says who holds the work; the method they took up is named at its own words.
+  nameText(L("别人", "Others"), PASS.person[0], PASS.name, { alpha: a * (1 - b), size: NOTE, valign: "top" });
+  nameText(L("别人已经采用的方法", "A method another person adopted"), PASS.person[0], PASS.second, {
+    alpha: b,
+    size: NOTE,
+    valign: "top",
+  });
+}
+
+/* The standard's record and the frame where the member would stand are one mark each, of one size, set about x 960;
+ * the frame keeps the record's place for the member, so the pair reads as the standard holding without them. */
+const STANDARD = { record: [786, 300, 116, 380], absent: [1018, 300, 116, 380], names: 716 };
+function standardStage(s, t, q) {
+  if (q <= 0) return;
+  const [holds] = ids(s, ["holds"]),
+    a = q * arrive(t, holds);
+  const [rx, ry, rw, rh] = STANDARD.record,
+    [ax, ay, aw, ah] = STANDARD.absent;
+  recordMark(rx, ry, rw, rh, { alpha: a, rows: 5 });
+  // Where the member would stand, nothing: a dashed frame, the film's mark for something absent.
+  box(ax, ay, aw, ah, { stroke: P.unknown, width: WEIGHT, alpha: a, radius: 6, dash: [10, 8] });
+  nameText(
+    L("本人不在时仍然有效的标准", ["A standard that holds", "without the member there"]),
+    960,
+    STANDARD.names,
+    { alpha: a, size: NOTE, valign: "top" },
+  );
+}
+
+// In Chinese the evidence's name is shorter than its English counterpart, so once the dashed frame arrives the state's lit
+// centre falls right of the band's middle there; the frame and its name stand 100 px further left in Chinese, while the
+// member and the record they keep hold the places that keep the earlier state centred.
+const KEEP = { person: [812, 620], record: [962, 520, 116, 150], none: [1202, 300, 116, 220], name: 702, absent: 596 };
+const KEEP_DX = en ? 0 : -100;
+function keepStage(s, t, q) {
+  if (q <= 0) return;
+  const [keeps, noProof] = ids(s, ["keeps", "no-proof"]),
+    a = q * arrive(t, keeps);
+  personMark(KEEP.person[0], KEEP.person[1], { alpha: a });
+  const [rx, ry, rw, rh] = KEEP.record;
+  recordMark(rx, ry, rw, rh, { alpha: a, rows: 2 });
+  nameText(L("把所知留给自己的人", "A member who keeps what they know"), KEEP.person[0], KEEP.name, {
+    alpha: a,
+    size: NOTE,
+    valign: "top",
+  });
+  const b = q * arrive(t, noProof),
+    [nx, ny, nw, nh] = KEEP.none;
+  // The evidence they cannot show: a dashed frame where it would stand.
+  box(nx + KEEP_DX, ny, nw, nh, { stroke: P.unknown, width: WEIGHT, alpha: b, radius: 6, dash: [10, 8] });
+  // The name is the narration's own 「无法提供这样的证据」, laid in two lines in Chinese so that it clears the record
+  // the member keeps; wholeOf joins them back to the same characters in the same order.
+  const absent = en ? "Cannot show this evidence" : ["无法提供", "这样的证据"];
+  nameText(absent, nx + nw / 2 + KEEP_DX, KEEP.absent, {
+    alpha: b,
+    size: NOTE,
+    valign: "top",
+  });
 }
 /* The four lists in two rows of two, in the order said, on one trunk from the page's tile, as chapter 8 sets its
  * delivery page's lists (f22/c.js): each row stands centred as it is said (the third pass: in one row from the left,
@@ -346,17 +512,44 @@ function pagesStage(s, t, q) {
 
 scenes["28"] = function (s, t) {
   const cut = (...v) => Math.min(...v.map((id) => at(s, id)));
-  // In Chinese 28.4 cuts in on 「评定等级」, the words that name its first mark (the tier's scale), 0.8 s before its
-  // anchor 「只有本人……」 (the second pass: a cut on the words naming the stage's first mark), so 28.3's last state
-  // does not stand still over 3.5 s on the derived timing.
-  const seeCut = en ? cut("only-see") : tierWordsAt(s);
+  // 28.4 is two states, each cut on the words that name its first mark: the confirmation on 「要当面告诉本人」 and
+  // who sees the tier on 「只有本人」 (design decision 3). The second pass keeps its own cut, so the first state's
+  // words get a picture instead of standing still into it.
+  const confirmCut = cut("confirms"),
+    seeCut = cut("only-see");
   // In Chinese the score stage cuts in on the clause 「指标出现异常」 whose first word 「指标」 names its first mark, the
   // metric's line: cut in on the anomaly's anchor, which follows that word, the name stood 0.75 s after its words (the
   // sync audit of 27 November, 867.43 s over words ending 866.92 s). The cut stands 0.4 s after that word, when the line
   // and its name are nearly whole; at 0.18 s they were still faint and the frame read thin during speech
   // (866.87-867.23 s). English opens on "An anomaly", its own first mark.
   const anomalyCut = en ? cut("anomaly") : Math.min(cut("anomaly"), clauseStart(at(s, "anomaly")) + 0.22);
-  const cuts = [cut("owner"), cut("separately"), seeCut, anomalyCut, cut("consecutive", "promoted", "s-or-a"), cut("senior"), cut("steps")];
-  const stages = [publishStage, chooseStage, judgeStage, privateStage, scoreStage, promoteStage, seniorStage, pagesStage];
+  const cuts = [
+    cut("owner"),
+    cut("separately"),
+    confirmCut,
+    seeCut,
+    anomalyCut,
+    cut("consecutive", "promoted", "s-or-a"),
+    cut("senior"),
+    // 28.8 is three states, each cut on the clause that names its first mark.
+    cut("further"),
+    cut("holds"),
+    cut("keeps"),
+    cut("steps"),
+  ];
+  const stages = [
+    publishStage,
+    chooseStage,
+    judgeStage,
+    confirmStage,
+    privateStage,
+    scoreStage,
+    promoteStage,
+    seniorStage,
+    passStage,
+    standardStage,
+    keepStage,
+    pagesStage,
+  ];
   stages.forEach((stage, i) => stage(s, t, (i ? stageIn(t, cuts[i - 1]) : 1) * (i < cuts.length ? stageOut(t, cuts[i]) : 1)));
 };

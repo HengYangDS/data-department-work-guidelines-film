@@ -298,7 +298,7 @@
       ],
       "text": "有四条底线，不能越过；它们是同事之间能够互相依靠的条件。第一，说真话：不捏造、不隐瞒、不选择性地呈现事实，也不把不确定说成确定。第二，守边界：不越过对象、时间、专业能力、权限、数据、安全、合规和行动的限度。第三，点明负责人：判断、决定、改动和验收，都必须有负责的人。第四，不虚报完成：没有与说法相符的当前证据，不能说结果已经完成、正确、可用，或者已被采用。在这四条底线之内，欢迎自主、探索和创造。将要越过底线时，必须停下、讲明并上报；已经越过时，必须停止受影响的行动、如实披露、在权限内纠正，并按风险上报。",
       "anchored_groups": [
-        "有{four}四条底线{/four}，不能越过；它们是同事之间能够互相依靠的条件。第一，{first}说真话{/first}：{first-q}不捏造、不隐瞒、不选择性地呈现事实{/first-q}，{first-q2}也不把不确定说成确定{/first-q2}。",
+        "有{four}四条底线{/four}，{beyond}不能越过{/beyond}；{rely-on}它们是同事之间能够互相依靠的条件{/rely-on}。第一，{first}说真话{/first}：{first-q}不捏造、不隐瞒、不选择性地呈现事实{/first-q}，{first-q2}也不把不确定说成确定{/first-q2}。",
         "第二，{second}守边界{/second}：{second-q}不越过对象、时间、专业能力、权限、数据、安全、合规和行动的限度{/second-q}。",
         "第三，{third}点明负责人{/third}：{third-q}判断、决定、改动和验收，都必须有负责的人{/third-q}。",
         "第四，{fourth}不虚报完成{/fourth}：{fourth-q}没有与说法相符的当前证据，不能说结果已经完成、正确、可用，或者已被采用{/fourth-q}。",
@@ -1034,10 +1034,10 @@
       "text": "这一时期结束时，研究员的工作要接受评定。职级和评定等级，是为了帮助每位成员成长。成员的成长，在于扩大别人能够依靠其工作的范围。交付，为别人提供可以依靠的结果；建立方法和机制，留下本人不在时别人也能依靠的方法、检查和标准；培养别人，让更多的人做出可以依靠的结果。它们都归结为同一个问题：现在谁能依靠这位成员做过的事。部门把一件工作，与一位成员一段时期的专业能力和工作表现，分开评判，各有各的标准。使用工作评分时，它评的是一件工作的交付风险；评定等级，按成员本人的职级，评一个时期的工作。职级，说明成员已经证明能够可靠承担的责任。三者都只看成员做过的工作。证据只单向支撑：工作记录支撑评定等级，几个时期的评定等级连同实际承担的责任，支撑职级的变化。确定评定等级，不能用一件工作代替整个时期的记录；也不能凭一个时期确定职级。职级说明的，是成员在被授权时能够承担的责任；它本身不授予权限。八个职级分为器、术、法、道四段。借助智能体完成的工作，在成员划定了边界、检查了结果、并为它负责时，算作成员的工作。",
       "anchored_groups": [
         "{period}这一时期结束时{/period}，{researcher}研究员的工作{/researcher}要{assessed}接受评定{/assessed}。",
-        "职级和评定等级，是为了帮助每位成员成长。",
-        "成员的成长，在于扩大别人能够依靠其工作的范围。",
-        "交付，为别人提供可以依靠的结果；建立方法和机制，留下本人不在时别人也能依靠的方法、检查和标准；培养别人，让更多的人做出可以依靠的结果。",
-        "它们都归结为同一个问题：现在谁能依靠这位成员做过的事。",
+        "{tier-help}职级和评定等级{/tier-help}，是为了帮助每位成员成长。",
+        "成员的成长，在于{reach}扩大别人能够依靠其工作的范围{/reach}。",
+        "{delivery}交付{/delivery}，{gives}为别人提供可以依靠的结果{/gives}；{methods}建立方法和机制{/methods}，{leaves}留下本人不在时别人也能依靠的方法、检查和标准{/leaves}；{growing}培养别人{/growing}，{more}让更多的人做出可以依靠的结果{/more}。",
+        "{same-question}它们都归结为同一个问题{/same-question}：{who-relies}现在谁能依靠这位成员做过的事{/who-relies}。",
         "{department}部门{/department}把{piece}一件工作{/piece}，与{member-period}一位成员一段时期的专业能力和工作表现{/member-period}，{apart}分开评判{/apart}，{standard}各有各的标准{/standard}。",
         "使用{score}工作评分{/score}时，它评的是{risk}一件工作的交付风险{/risk}；{tier}评定等级{/tier}，{own-grade}按成员本人的职级{/own-grade}，{period-work}评一个时期的工作{/period-work}。",
         "{grade}职级{/grade}，说明成员{carry}已经证明能够可靠承担的责任{/carry}。",
@@ -1098,8 +1098,8 @@
         "{for-s}能否到 S{/for-s}，看{responsibility}上一职级多出的一项责任{/responsibility}是否{delegated}委托给本人{/delegated}，并由本人{full-cycle}承担了一个完整周期{/full-cycle}。",
         "{a-must}评定为 A，必须有{/a-must}{three-evidence}至少三件独立的证据{/three-evidence}，{two-works}来自至少两件不同的工作{/two-works}；{s-must}评定为 S，必须有{/s-must}{delegation-record}委托记录{/delegation-record}和{cycle-record}这项责任一个完整周期的记录{/cycle-record}；两者都要有{value}使用者记下的价值{/value}。",
         "{same}同样的职级和同样的证据{/same}，{same-tier}必须得出同样的评定等级{/same-tier}；不能{quota}设比例{/quota}，也不能{forced}强制分布{/forced}。",
-        "每个评定等级，也指向下一步：从 B、A 或 S 出发，是上一职级多出的能力和责任；从 C 或 D 出发，是目标、辅导和改进期。",
-        "上一职级多出的责任，只能委托给已经表现出意愿和能力的成员；交给无力承担的成员，这份责任就会悬空，依靠它的人便无所依靠。"
+        "{next-step}每个评定等级，也指向下一步{/next-step}：{from-bas}从 B、A 或 S 出发{/from-bas}，{next-adds}是上一职级多出的能力和责任{/next-adds}；{from-cd}从 C 或 D 出发{/from-cd}，{goal}是目标、辅导和改进期{/goal}。",
+        "上一职级多出的责任，{delegated-ok}只能委托给已经表现出意愿和能力的成员{/delegated-ok}；{unable}交给无力承担的成员{/unable}，{hangs}这份责任就会悬空{/hangs}，{no-reliance}依靠它的人便无所依靠{/no-reliance}。"
       ]
     },
     {
@@ -1137,11 +1137,11 @@
         "{before-period}每个时期开始之前{/before-period}，{publish}必须先公布{/publish}{length}时期的长短{/length}、{requirements}各职级的要求{/requirements}、{definitions}评定等级的定义{/definitions}、{evidence-rules}证据规则{/evidence-rules}和{procedure}评定程序{/procedure}。",
         "{owner}决策负责人{/owner}选{two-assessors}两位了解这项工作的评定人{/two-assessors}，{not-member}两人都不是成员本人{/not-member}。",
         "{separately}两人各自{/separately}{original}依据原始记录书面评定{/original}，{summaries}不依据摘要{/summaries}；{reconcile}再按证据协调{/reconcile}，{average}不取平均{/average}，也不给出{half}介于两个评定等级之间的结果{/half}。",
-        "决策负责人确认评定等级之后，要当面告诉本人这个等级和所依据的记录，并与本人一起梳理下一步。",
+        "{confirms}决策负责人确认评定等级之后{/confirms}，{told}要当面告诉本人这个等级和所依据的记录{/told}，{together}并与本人一起梳理下一步{/together}。",
         "评定等级{only-see}只有本人、评定人和决策负责人能看到{/only-see}，{with-name}不连同姓名公布{/with-name}，{agent-file}不放进智能体读取的文件{/agent-file}，{auto}也不自动计算{/auto}；{cite}引用时，必须连同{/cite}它的{period}时期{/period}、{scope}范围{/scope}和{record}记录{/record}。",
         "指标出现{anomaly}异常{/anomaly}，必须借助案例和机制调查，不能{equated}直接等同于个人表现{/equated}。",
         "只有{consecutive}连续至少两个时期{/consecutive}{s-or-a}在本职级评定为 S 或 A{/s-or-a}，并且已经{actual}在实际工作中{/actual}{carrying}承担上一职级的一项责任{/carrying}，成员{promoted}才可以晋升{/promoted}。",
-        "进入{senior}高级{/senior}和{expert}专家{/expert}，还要有{further}交给别人后依然可用的工作{/further}：别人已经采用的方法，本人不在时仍然有效的标准；把所知留给自己的人，无法提供这样的证据。",
+        "进入{senior}高级{/senior}和{expert}专家{/expert}，还要有{further}交给别人后依然可用的工作{/further}：{adopted}别人已经采用的方法{/adopted}，{holds}本人不在时仍然有效的标准{/holds}；{keeps}把所知留给自己的人{/keeps}，{no-proof}无法提供这样的证据{/no-proof}。",
         "{steps}评定的步骤{/steps}、{grade-reqs}各职级的要求{/grade-reqs}、{five-tiers}五个评定等级的定义{/five-tiers}和{hiring}招聘的标准{/hiring}，{in-guidelines}都列在原文{/in-guidelines}。"
       ]
     },
