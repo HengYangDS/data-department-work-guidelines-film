@@ -22,10 +22,10 @@ credits_duration = 3
 # and analyst readings stand in content/<code>/ and its 16:9 cover at
 # assets/cover/ddwg-cover-<code>.png.
 [editions.zh]
-summary = "从判断、数据与交付，讲到人与人工智能的协作、沟通和持续改进。片中的例子都是示意，不代表指南已经部署或被采用。"
+summary = "影片从一份看上去很好的回测出发，依次讲到依据与底线、这项工作要支持的决定、当时能够知道什么、交给智能体的边界、上报、改进和成长，最后回到这份回测。片中的例子都是示意，不代表指南已经部署或被采用。"
 
 [editions.en]
-summary = "From judgment, data and delivery to human–AI collaboration, communication and continuous improvement. Its examples are illustrative, and the film does not claim the guidelines are deployed or adopted."
+summary = "The film moves from a backtest that looks strong through authority and boundaries, the decision the work serves, what could be known then, a boundary for the Agent, escalation, improvement and growth, and returns to the backtest. Its examples are illustrative, and the film does not claim the guidelines are deployed or adopted."
 # A term that reads as one name stays on one caption line, as do a verb and the object it
 # takes, and a modifier and the noun it qualifies.
 caption_terms = [
@@ -356,15 +356,6 @@ lines = ["units"]
 listener = "Yang HENG"
 date = "2026-12-01 22:14 CST"
 note = "Owner-words D-99, his words verbatim: 「三处都对」 (said between 22:12:25 and 22:14:25). Seed 91813, narrated anew on 0.41.0; heard as the approved 任一 and 本职级 where the recognizer heard 任意 and 本质及; the clip ~/Movies/ddwg-fused-film-zh-27-hearing-2026-12-01/zh-27.6.m4a, made from this take."
-
-[[narration.heard]]
-edition = "zh"
-thought = "27.7"
-take = "45b5d2b3ffd9e6be0424afc9075bc02077b3e0079d1c221fae128f8b41baef40"
-lines = ["units"]
-listener = "Yang HENG"
-date = "2026-12-01 22:14 CST"
-note = "Owner-words D-99, his words verbatim: 「三处都对」 (said between 22:12:25 and 22:14:25). Seed 4704, narrated anew on 0.41.0; heard as the approved D 之上 where the recognizer heard 地质上; the clip ~/Movies/ddwg-fused-film-zh-27-hearing-2026-12-01/zh-27.7.m4a, made from this take."
 
 # The film-bound sources, each tracked file whose exact bytes the build of the published films
 # reads, which `filmkit release` records with its SHA-256: the list content/release.json held at

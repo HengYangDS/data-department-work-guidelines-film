@@ -228,21 +228,6 @@
     },
     "23": {
       "groups": {
-        "4": {
-          "seed": 91809,
-          "text_sha256": "570268299530c503100fd42a944081cd191c05f00c72ace8b4c013912763d697",
-          "spoken_sha256": "570268299530c503100fd42a944081cd191c05f00c72ace8b4c013912763d697"
-        },
-        "2": {
-          "seed": 107647,
-          "text_sha256": "33f8d9c94c68d0f653bd06b35797b5c4ad96c7911e2c5b9a2287ea4d99832613",
-          "spoken_sha256": "33f8d9c94c68d0f653bd06b35797b5c4ad96c7911e2c5b9a2287ea4d99832613"
-        },
-        "5": {
-          "seed": 107647,
-          "text_sha256": "ab067565512cce7d6d3fcfea84e259266d41a7d1b41197c995db74d4340cd087",
-          "spoken_sha256": "ab067565512cce7d6d3fcfea84e259266d41a7d1b41197c995db74d4340cd087"
-        },
         "3": {
           "seed": 155161,
           "text_sha256": "da61340d91501505cb5698c4b88d70fbc9162bbdd643a92edcdcbf4e02b615cc",
@@ -251,6 +236,16 @@
             "spoken_text": "Containment, direct repair and prevention of recurrence should be distinct layers; the first two alone are no systemic fix. Prevention must use the lightest measure sufficient for the risk, and an existing asset must be improved or linked before another is created. ",
             "cut_sample": 215760
           }
+        },
+        "4": {
+          "seed": 91809,
+          "text_sha256": "570268299530c503100fd42a944081cd191c05f00c72ace8b4c013912763d697",
+          "spoken_sha256": "570268299530c503100fd42a944081cd191c05f00c72ace8b4c013912763d697"
+        },
+        "5": {
+          "seed": 107647,
+          "text_sha256": "ab067565512cce7d6d3fcfea84e259266d41a7d1b41197c995db74d4340cd087",
+          "spoken_sha256": "ab067565512cce7d6d3fcfea84e259266d41a7d1b41197c995db74d4340cd087"
         }
       }
     },
@@ -268,17 +263,7 @@
       }
     },
     "25": {
-      "groups": {
-        "1": {
-          "seed": 91811,
-          "text_sha256": "f9c79bf88fadf9ec7e96dad523d067e0089c513cccdb58c48f0e6364ddf0c1ee",
-          "spoken_sha256": "f9c79bf88fadf9ec7e96dad523d067e0089c513cccdb58c48f0e6364ddf0c1ee",
-          "run_on": {
-            "spoken_text": "High-risk signals must be escalated when observed, and a calendar must not delay containment or a decision. ",
-            "cut_sample": 220320
-          }
-        }
-      }
+      "groups": {}
     },
     "26": {
       "groups": {
@@ -314,15 +299,6 @@
             "cut_sample": 166080
           }
         },
-        "5": {
-          "seed": 147246,
-          "text_sha256": "3834e17458216c859d4f03fe81135d54c23421552a0faaabb526d5998fcb3259",
-          "spoken_sha256": "3834e17458216c859d4f03fe81135d54c23421552a0faaabb526d5998fcb3259",
-          "run_on": {
-            "spoken_text": "Whatever the other records show, the tier is D when any of three conditions holds: a requirement the period's assignments touched has no result that was accepted and used; an agreed improvement period ended in the period with a requirement it named still not met; or the work crossed the same non-negotiable boundary twice or more in the period. ",
-            "cut_sample": 234960
-          }
-        },
         "8": {
           "seed": 107651,
           "text_sha256": "2e5059220fd37c18a916cd6b1e09dd5ad6ea77216988e424cde7817a2e455568",
@@ -353,6 +329,15 @@
           "seed": 107639,
           "text_sha256": "f6c87ceec0b7b148754e15923003f145ce8330d1635a2f70df08c722b908605d",
           "spoken_sha256": "f6c87ceec0b7b148754e15923003f145ce8330d1635a2f70df08c722b908605d"
+        }
+      }
+    },
+    "16": {
+      "groups": {
+        "3": {
+          "seed": 99721,
+          "text_sha256": "579a199e0a5ab7aa3d1af69eb4e2cc9b00b573b109fddbee30cca84dfc98a852",
+          "spoken_sha256": "579a199e0a5ab7aa3d1af69eb4e2cc9b00b573b109fddbee30cca84dfc98a852"
         }
       }
     }

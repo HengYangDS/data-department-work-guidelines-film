@@ -1087,6 +1087,21 @@
       "term": "当面",
       "kind": "contextual-mandarin-word",
       "target_reading": "dāng miàn"
+    },
+    {
+      "term": "效率",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "xiào lǜ"
+    },
+    {
+      "term": "对应",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "duì yìng"
+    },
+    {
+      "term": "答案",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "dá àn"
     }
   ],
   "sandhi": "Natural Mandarin connected-speech tone sandhi and weak grammatical syllables; never force isolated citation tones.",

@@ -248,23 +248,10 @@
     },
     "12": {
       "groups": {
-        "2": {
-          "seed": 107636,
-          "text_sha256": "940a5d51e9c7865e689853ee143e103266ae63b52eea17f319a0c8ea3245fa93",
-          "spoken_sha256": "940a5d51e9c7865e689853ee143e103266ae63b52eea17f319a0c8ea3245fa93",
-          "run_on": {
-            "spoken_text": "还必须检查修订、回填和重述，以及原文列出的四种偏差，并讲明缺失、延迟、冲突和异常的影响。",
-            "cut_sample": 156240
-          }
-        },
-        "5": {
-          "seed": 91798,
-          "text_sha256": "769703121e82b480c599d2aa6c104f2bc7edf9ed4710dfeddbb4ae7e23db4406",
-          "spoken_sha256": "769703121e82b480c599d2aa6c104f2bc7edf9ed4710dfeddbb4ae7e23db4406",
-          "run_on": {
-            "spoken_text": "能分辨好结果是否来自事后数值的最小检验，是比对更正前后的快照，并查明每个数值的可得时间和更正记录。",
-            "cut_sample": 165840
-          }
+        "1": {
+          "seed": 99717,
+          "text_sha256": "9bae2c9e5c142e4f04a0f1b86cf12cd413d5dc8315bca67ddd8bfe24b26811d7",
+          "spoken_sha256": "9bae2c9e5c142e4f04a0f1b86cf12cd413d5dc8315bca67ddd8bfe24b26811d7"
         }
       }
     },
@@ -350,15 +337,6 @@
     },
     "17": {
       "groups": {
-        "5": {
-          "seed": 91803,
-          "text_sha256": "8319c2f9b073a4135593948859b074beef090d69944a2c2fed9cc030ab6ab37b",
-          "spoken_sha256": "8319c2f9b073a4135593948859b074beef090d69944a2c2fed9cc030ab6ab37b",
-          "run_on": {
-            "spoken_text": "这项用途的决策负责人，要在发布窗口之前选择；证据收集在现有委托内继续，这项用途在证据支持并获准入之前，保持待定。",
-            "cut_sample": 236880
-          }
-        },
         "3": {
           "seed": 99722,
           "text_sha256": "b4885e0e6fe90baeaaf6f06df7b409f2bffe2fa4963080fa192ac57b84e4d40f",
@@ -461,20 +439,6 @@
     },
     "25": {
       "groups": {
-        "6": {
-          "seed": 91811,
-          "text_sha256": "bebc50ad894e5d32075c88bb10acb61e8d0781ff58e55d5aee178a3fe786d5c8",
-          "spoken_sha256": "bebc50ad894e5d32075c88bb10acb61e8d0781ff58e55d5aee178a3fe786d5c8",
-          "run_on": {
-            "spoken_text": "紧急，不能让不确定的结果变得可靠，也不授予行动的权限。",
-            "cut_sample": 198480
-          }
-        },
-        "1": {
-          "seed": 99730,
-          "text_sha256": "9817b01ea0a07d85a2e1ee18d1760d4a3c3e2d189a45e736c2af2fa93d19c881",
-          "spoken_sha256": "9817b01ea0a07d85a2e1ee18d1760d4a3c3e2d189a45e736c2af2fa93d19c881"
-        },
         "4": {
           "seed": 91811,
           "text_sha256": "d250e4cd850b6e8798994b2084e47dec3385278496165176cf8d7cc73552eea1",
@@ -484,6 +448,15 @@
           "seed": 91811,
           "text_sha256": "ff4a7497f96a1d1a32d2eff0b58edaf220f9248716ecb27621beadf29933ae7d",
           "spoken_sha256": "ff4a7497f96a1d1a32d2eff0b58edaf220f9248716ecb27621beadf29933ae7d"
+        },
+        "6": {
+          "seed": 91811,
+          "text_sha256": "bebc50ad894e5d32075c88bb10acb61e8d0781ff58e55d5aee178a3fe786d5c8",
+          "spoken_sha256": "bebc50ad894e5d32075c88bb10acb61e8d0781ff58e55d5aee178a3fe786d5c8",
+          "run_on": {
+            "spoken_text": "紧急，不能让不确定的结果变得可靠，也不授予行动的权限。",
+            "cut_sample": 198480
+          }
         },
         "11": {
           "seed": 115568,
@@ -522,6 +495,15 @@
           "seed": 91813,
           "text_sha256": "31ffff2ce5e530aae5fb7a77b49b7e97fc7befd4b53ca824301c366ff2d4af46",
           "spoken_sha256": "31ffff2ce5e530aae5fb7a77b49b7e97fc7befd4b53ca824301c366ff2d4af46"
+        },
+        "7": {
+          "seed": 139327,
+          "text_sha256": "95d060e921941bc0f86998f887efb97ca3a9a88eb536c80d96206813a9257296",
+          "spoken_sha256": "95d060e921941bc0f86998f887efb97ca3a9a88eb536c80d96206813a9257296",
+          "run_on": {
+            "spoken_text": "在本职级之内：能否到 C，看任务涉及的每项要求是否都有被验收并使用的结果；能否到 B，看每项要求是否都有一个这样的结果，其中的关键判断出自本人。",
+            "cut_sample": 208080
+          }
         }
       }
     },
