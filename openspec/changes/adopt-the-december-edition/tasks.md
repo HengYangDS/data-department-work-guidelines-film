@@ -54,6 +54,10 @@ measurement — runs as the child of one host ticket, `ethos host run --wait <se
       configuration no longer declares, and the prose gate passes.
 - [x] 4.2 Record the edition in `CHANGELOG.md` under `Unreleased`. Done when the Markdown checks
       pass.
+- [ ] 4.3 Bring every tracked text that describes the edition to it: `README.md`, `CONTRIBUTING.md`, each
+      script's release texts, the player summaries in `content/film.toml` and `VERSION`, the release texts and
+      the version at the owner's word on the round-0 sheet. Done when no tracked text names the 1.3.1 edition's
+      runtime, chapters, examples or version.
 
 ## 5. Build
 
@@ -94,8 +98,12 @@ measurement — runs as the child of one host ticket, `ethos host run --wait <se
 - [ ] 6.2 Open the edition's own review after the rebuild, with the record's 信、达、雅 levels and
       floors. Done when every level passes with each dimension at its floor and no material
       finding, or each finding left open is named with the Change that carries it — the picture
-      findings of the four previews and the 25.5 join belong to the next Change, and the release
-      waits for them.
+      findings of the four previews belong to the picture work's Change, and the release waits for
+      them. The 25.5 ending is closed here, not carried forward: measured on 8 December, the join
+      took no part (every join of segment 25 released 0 samples) and the take passed `ending()` only
+      on 4.06 ms of end dither, so a re-record of that thought was the repair; the engine's take
+      criterion counting that dither as sound is a defect of `filmkit`'s `decay` and `ending`, judged
+      at a take's audible end, and belongs to an engine Change of its own.
 
 ## Evidence
 
