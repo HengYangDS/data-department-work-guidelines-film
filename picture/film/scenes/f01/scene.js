@@ -155,8 +155,8 @@ const RING_Y = WIDE.top - 66;
 function thenStage(s, t, q) {
   if (q <= 0) return;
   const c = WIDE,
-    [decisions, each, available, today, then] = ids(s, [
-      "decisions",
+    [simulates, each, available, today, then] = ids(s, [
+      "simulates",
       "each-time",
       "available",
       "today",
@@ -186,8 +186,12 @@ function thenStage(s, t, q) {
     alpha: q,
   });
   illustrative(q);
-  // The decisions made before the correction, on one gold bracket under the axis, all before the republication.
-  const decIn = q * arrive(t, decisions),
+  // The decisions made before the correction, on one gold bracket under the axis, all before the republication. They
+  // arrive with the stage, on the thought's first words, inside the clause that names them and 0.7 to 0.8 s ahead of
+  // 「更正之前作出的决策」 / "decisions made before the correction" (the sync audit allows 1.5 s), so the case gives way
+  // to a new name as the thought begins: on their own words the case's names held 1.16 s (zh) and 1.23 s (en) into
+  // it (round 0 of the December edition, EN-11).
+  const decIn = q * arrive(t, simulates),
     [d0, d1, d2] = c.decisions,
     under = c.axis + 40;
   stroke(
@@ -358,7 +362,8 @@ function fourStage(s, t, q) {
 
 scenes["01"] = function (s, t) {
   const first = voiceCut(s);
-  const needs = at(s, "decisions"),
+  // What the backtest needed cuts in on its thought's first words, 「回测模拟」 / "The backtest simulates" (EN-11).
+  const needs = at(s, "simulates"),
     work = Math.min(
       ...ids(s, ["judgments", "assets", "actions", "explained", "checked", "relied", "limits"]),
     ),

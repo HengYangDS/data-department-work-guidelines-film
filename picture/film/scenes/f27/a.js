@@ -24,6 +24,7 @@ import { NOTE } from "../../naming/terms.js";
 import { LABEL, P } from "../../palette.js";
 import { L, en } from "../../timeline.js";
 import { at } from "../../timing/anchors.js";
+import { thoughtStart } from "../../timing/pauses.js";
 import { early, turning } from "../f26/marks.js";
 
 /* Each member's time: the start of its words. */
@@ -55,10 +56,14 @@ export function evidenceStage(s, t, q) {
  * the narration names are written as they are said: the first over the page, by its first row; the second at the right
  * and the third at the left, each at its row's level and joined to it by a short line. A named row ends in a blue
  * point. */
+/* 27.2's cut: on the count, 「九类」, in Chinese; in English on the thought's first word, since "The guidelines list"
+ * comes before "nine kinds" and the evidence stage held over those words 1.09 s with no name of them (the round-1
+ * check of the English review's EN-11 rule, 9 December). The page and its name come with the cut. */
+export const kindsCut = (s) => (en ? thoughtStart(at(s, "nine")) : at(s, "nine"));
 export function kindsStage(s, t, q) {
   if (q <= 0) return;
-  const [nine, ...kinds] = ids(s, ["nine", "delegation-records", "states", "predictions"]),
-    lead = q * arrive(t, nine);
+  const [, ...kinds] = ids(s, ["nine", "delegation-records", "states", "predictions"]),
+    lead = q * arrive(t, kindsCut(s));
   // The list page drawn large (the first mark enlarged, the second pass), so the stage opens on a firm picture; its
   // nine rows stand with it from the count's words, so it never stands empty; a named row ends in a blue point on its
   // words.

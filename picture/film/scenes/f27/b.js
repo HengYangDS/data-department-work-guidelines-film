@@ -169,9 +169,10 @@ export function dStage(s, t, q) {
   const anyAt = L(any, Math.min(early(s, "any"), ahead(s, "any", 1))),
     w = q * arrive(t, anyAt);
   // Each column's way down stands once its column's words do (their first part), so no way waits for its name.
-  // In Chinese the second column's way waits for its second clause, 「仍有它列明的要求未达到」, the name within its reach
-  // (the engine's seat check on the retaken timeline: it stood 1.37 s before it).
-  [requirement, L(unmet, improvement), crossed].forEach((id, i) => {
+  // The second column's way waits for its second clause, 「仍有它列明的要求未达到」 / "with a requirement it named still not
+  // met", the name within its reach (the engine's seat check on the retaken Chinese timeline: it stood 1.37 s before it;
+  // and in English since the December edition's narration, 1.20 s: the English picture check of 9 December, 1432.43 s).
+  [requirement, unmet, crossed].forEach((id, i) => {
     const from = Math.max(id, anyAt);
     // The three stems start at one height, under the lowest column's words: the middle column's started 30 px lower
     // and the three read as three different drops (the English reading of the 85ea26e9 preview, minor list).
@@ -203,10 +204,11 @@ export function dStage(s, t, q) {
  * in Chinese it stands lower, at 630, so its cross also stands over 60 px from 「D 之上」. */
 // In Chinese everything right of the bracket stands on one left edge, `edge`: 「区别在性质」, the two names of the
 // labels sheet's row 9 and 「数量」 (the reading of the 035o preview, finding 1). The boxes stand 25 px from the rail
-// and the names 25 px from the bracket, as in 035n; to hold the finished stage, wider by 「D 之上，各有一个」, within 50 px
-// of x 960, the rails stand 16 px further left, and 「区别在性质」 enters as early in its clause as the sync audit
-// allows (`early`), so the rails stand alone, about 100 px left, for under rule 3's 1.5 s.
-const KIND = { left: L(769, 700), right: L(949, 880), rows: [330, 400, 470, 540, 610] };
+// and the names 25 px from the bracket, as in 035n; to hold the finished stage, wider by its widest line,
+// 「D 之上，每个评定等级」, within 50 px of x 960, the rails stand 44 px further left (16 px until round 1 of the December
+// edition, which moved them 28 px more), and 「区别在性质」 enters as early in its clause as the sync audit allows (`early`),
+// so the rails stand alone, about 130 px left, for under rule 3's 1.5 s.
+const KIND = { left: L(741, 700), right: L(921, 880), rows: [330, 400, 470, 540, 610] };
 export function kindStage(s, t, q) {
   if (q <= 0) return;
   const [adjacent, kind, amount, aboveD, question] = ids(s, ["adjacent", "kind", "amount", "above-d", "question"]),
@@ -231,7 +233,7 @@ export function kindStage(s, t, q) {
   line(rail, KIND.rows[0] - 20, rail, KIND.rows[3] + 20, { color: P.ink, width: WEIGHT, alpha: above });
   line(rail - 14, KIND.rows[0] - 20, rail, KIND.rows[0] - 20, { color: P.ink, width: WEIGHT, alpha: above });
   line(rail - 14, KIND.rows[3] + 20, rail, KIND.rows[3] + 20, { color: P.ink, width: WEIGHT, alpha: above });
-  // In Chinese the narration's own clause, 「D 之上，各有一个是或否的问题」, as two names, one a line, each on its words,
+  // In Chinese the narration's own clause, 「D 之上，每个评定等级对应一个问题，答案只有是或否」, as two names, each on its words,
   // and no muted 「D 之上」 under the bracket, so it is not written twice (the owner's labels sheet, row 9); English keeps
   // "Above D" under the bracket and its one name.
   if (en) {
@@ -243,10 +245,22 @@ export function kindStage(s, t, q) {
       size: NOTE,
     });
   } else {
+    // Three lines on one left edge: 「D 之上，每个评定等级」 on its words, then 「对应一个问题，」 over 「答案只有是或否」, one name
+    // broken at its comma, each line joining on its own clause. On one line the second name stood the stage 119 px right
+    // of x 960 to the cut, and its second clause stood before it opened (round 1 of the December edition, 9 December).
     const mid = (KIND.rows[1] + KIND.rows[2]) / 2,
-      step = labelSize(NOTE) * LEADING;
-    nameText("D 之上，各有一个", edge, mid - step / 2, { align: "left", alpha: above, size: NOTE });
-    nameText("是或否的问题", edge, mid + step / 2, { align: "left", alpha: qs, size: NOTE });
+      em = labelSize(NOTE),
+      step = em * LEADING,
+      answer = ["对应一个问题，", "答案只有是或否"];
+    nameText("D 之上，每个评定等级", edge, mid - step, { align: "left", alpha: above, size: NOTE });
+    growName(t, answer, partTimes(s, "question", answer), edge, mid - em / 2, {
+      alpha: q,
+      size: NOTE,
+      valign: "top",
+      align: "left",
+      build: true,
+      width: Math.max(...answer.map((v) => measure(v, NOTE))) + 2,
+    });
   }
 }
 

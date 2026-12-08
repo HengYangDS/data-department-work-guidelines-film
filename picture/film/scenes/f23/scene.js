@@ -211,7 +211,7 @@ function explainStage(s, t, q) {
   const pv = q * arrive(t, preserve),
     gd = q * arrive(t, inGuidelines),
     pr = fl - 30,
-    guide = L("见原文", "In the guidelines");
+    guide = L("见原文", "Analysis and Decisions");
   nameText(L("保留症状、复现和复查的要求", "What to preserve, reproduce and recheck"), pr, WHY.fy - 6, { align: "right", valign: "bottom", alpha: pv, size: NOTE, color: P.muted });
   documentMark(pr - measure(guide, NOTE) - 46, WHY.fy + 10, 30, 40, { alpha: gd, rows: 2 });
   nameText(guide, pr, WHY.fy + 30, { align: "right", alpha: gd, size: NOTE });

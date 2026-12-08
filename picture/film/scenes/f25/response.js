@@ -10,7 +10,7 @@
  * Every change stands on an anchor of the script. This is the skeleton: ten stages and their cuts, drawn in as each
  * stage is written. */
 
-import { WEIGHT, arrive, arriveAt, boundaryFrame, builtNote, force, gearMark, later, listArrive, personMark, recordMark, sealMark, tile } from "../../case/objects.js";
+import { WEIGHT, arrive, arriveAt, boundaryFrame, builtNote, completes, force, gearMark, later, listArrive, personMark, recordMark, sealMark, tile } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
 import { box, line, measure, stroke } from "../../drawing/strokes.js";
 import { check, cross } from "../../drawing/symbols.js";
@@ -136,15 +136,17 @@ export function recordStage(s, t, q) {
     top = whoY + 56,
     head = L(32, 34),
     // The three names in one row under their heading, each joining in turn: as a column they made the stage 60 px
-    // taller than its opening allows (above).
+    // taller than its opening allows (above). Each is whole before the thought's last word ends (`completes`): since
+    // the round-0 sheet the English heading's words close the thought, and on the voice's clock the third name stood
+    // faint into the cut (the English geometry check of 9 December, 1276.83 s).
     gap = 40,
     // The list shares the statement's left edge (second pass of 27 November; the English reading of the 0.35.0
     // preview, item 10: the statement, the list and the record's name stood on three left edges).
     lx = whoLeft;
-  nameText(L("记录的其余内容", "The rest of what it holds"), lx, top, { align: "left", alpha: rr, size: NOTE });
+  nameText(L("记录的其余内容", "What else the record must hold"), lx, top, { align: "left", alpha: rr, size: NOTE });
   let ix = lx;
   [L("措施的期限", "The measure’s expiry"), L("接手的负责人", "Takeover owner"), L("回滚的条件", "Rollback condition")].forEach((name, i) => {
-    nameText(name, ix, top + head, { align: "left", alpha: q * later(t, rest, 0.35 * (i + 1)), size: NOTE, color: P.muted, set: "record" });
+    nameText(name, ix, top + head, { align: "left", alpha: q * completes(t, rest, 0.35 * (i + 1)), size: NOTE, color: P.muted, set: "record" });
     ix += measure(name, NOTE) + gap;
   });
   line(lx - 24, top + 22, lx - 24, top + head + 14, { color: P.line, width: WEIGHT, alpha: rr });

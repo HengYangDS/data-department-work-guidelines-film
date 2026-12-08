@@ -31,8 +31,9 @@ import { LABEL, P } from "../../palette.js";
 import { L } from "../../timeline.js";
 import { at } from "../../timing/anchors.js";
 import { clamp, mix, ramp } from "../../timing/easing.js";
-import { SECOND } from "../../drawing/levels.js";
+import { SECOND, mutedLevel } from "../../drawing/levels.js";
 import { blend } from "../../drawing/colour.js";
+import { thoughtStart } from "../../timing/pauses.js";
 import { stageIn, stageOut } from "../../timing/stages.js";
 import { scenes } from "../registry.js";
 
@@ -142,6 +143,12 @@ function boardStage(s, t, q) {
       ["refute", L(["什么观察能推翻它"], ["The observation that could refute it"])],
     ],
   ];
+  // As 10.4 opens, its thought turning to the four others, the fact's and the hypothesis's case statements and what each
+  // is stated with give way to the list's second level, and return to full ink as the picture is said to write each out,
+  // so the board leaves whole. In English 10.4 opens on "The analysis page's table lists what to state alongside", 2.6 s
+  // before its first kind is named, and the board stood still through it for 4.2 s (the English picture check of
+  // 9 December, 471.23 s).
+  const level = mix(mix(1, SECOND, ramp(t, arriveAt(thoughtStart(again[0])), 0.4)), 1, ramp(t, arriveAt(shows), 0.4));
   said.forEach(([statement, withIt], i) => {
     const x = CELL_X[i],
       top = ROW_TOP[0];
@@ -151,12 +158,12 @@ function boardStage(s, t, q) {
       set: "kinds",
     });
     // Each part in its place on its own words (035s; the whole line stood 0.7 s before "republished its prices").
-    const body = builtNote(t, s, statement, x, top + BODY_DY, { centred: true, wholeLines: false, width: 640, alpha: q });
+    const body = builtNote(t, s, statement, x, top + BODY_DY, { centred: true, wholeLines: false, width: 640, alpha: q * level });
     // A short rule between the statement and what it is stated with, drawn on as that is said.
     const rule = body.bottom + STEP * 0.45;
     link(x - 80, rule, x + 80, rule, {
       width: WEIGHT,
-      alpha: q * arrive(t, at(s, withIt[0])),
+      alpha: q * arrive(t, at(s, withIt[0])) * level,
       draw: { t, at: at(s, withIt[0]) },
       end: false,
     });
@@ -164,7 +171,7 @@ function boardStage(s, t, q) {
       centred: true,
       width: 640,
       color: P.muted,
-      alpha: q,
+      alpha: q * mutedLevel(level),
     });
   });
   // The four others: one name a cell, its lines centred on x, each line with its colour and ink.

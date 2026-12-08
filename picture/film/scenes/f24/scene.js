@@ -43,6 +43,7 @@ import { clamp, mix, ramp } from "../../timing/easing.js";
 import { voiceTime } from "../../timing/pauses.js";
 import { glide } from "../../timing/pace.js";
 import { stageIn, stageOut } from "../../timing/stages.js";
+import { ahead } from "../f26/marks.js";
 import { scenes } from "../registry.js";
 
 const ids = (s, names) => names.map((v) => at(s, v));
@@ -409,12 +410,20 @@ function proposalStage(s, t, q) {
     ax = L(770, 730),
     rx = 1190;
   link(960, 436, ax, ty - 40, { route: "vh", width: WEIGHT, alpha: e, draw: { t, at: every } });
-  tile(L("存档每次交付", "The archiving of every delivery"), ax, ty, tw, e, { edge: P.ink });
-  // Moved: the department rule enters up to 1.3 s ahead of 「部门的规则」 / "a department rule", never before the archiving.
-  const rAt = soon(s, rule, every),
-    r = q * arrive(t, rAt);
+  tile(L("每次交付都存档", "The archiving of every delivery"), ax, ty, tw, e, { edge: P.ink });
+  // Moved: the department rule enters up to 1.3 s ahead of 「部门的规则」 / "a department rule", never before the archiving,
+  // nor before its own clause opens (`ahead`): since the round-0 sheet 「并定为部门的规则」 is a clause of its own, and on the
+  // archiving's words the rule stood before it (the Chinese picture check of 9 December, 1233.90 s). In Chinese its
+  // tile stands at PLACE from the archiving's words, so the stage's box holds its extent while the name waits for its
+  // clause: with the tile on its clause alone the stage stood thin 2.1 s (the stretch's audit of the same day).
+  const rAt = Math.max(soon(s, rule, every), ahead(s, "dept-rule", 1.3)),
+    r = q * arrive(t, rAt),
+    placed = L(Math.max(e * PLACE, r), r);
   link(ax + tw / 2, ty, rx - 178, ty, { width: WEIGHT, alpha: r, draw: { t, at: rAt } });
-  tile(L("部门的规则", "A department rule"), rx, ty, 340, r, { edge: P.authority, dashed: 1 });
+  // The tile's own marks (forms.js `tile`, dashed), its ground and edge at the tile's place and its name on its words.
+  box(rx - 170, ty - 32, 340, 64, { fill: P.row, alpha: placed, radius: 8 });
+  box(rx - 170, ty - 32, 340, 64, { stroke: P.authority, width: WEIGHT, alpha: placed, radius: 8, dash: [10, 8] });
+  nameText(L("部门的规则", "A department rule"), rx, ty, { alpha: r, size: NOTE });
   extensionTag(rx + 170, ty - 66, r);
   // One anomaly is not yet a trend, at the lower left.
   // The anomaly's time line runs across the stage, so the stage keeps its extent while the rest arrives.
@@ -558,7 +567,7 @@ function admissionStage(s, t, q) {
   link(L(867, 1062), NEED_Y[1], gx, ADM.y + ADM.gate + 2, { route: "hv", width: WEIGHT, alpha: lower, draw: { t, at: needs[1] }, end: false });
   const d = q * arrive(t, details);
   documentMark(gx + L(140, 60), 640, 60, 76, { alpha: d, rows: 3 });
-  nameText(L("见原文", "In the guidelines"), gx + L(170, 90), 756, { alpha: d, size: NOTE });
+  nameText(L("见原文", "Practice and Evolution"), gx + L(170, 90), 756, { alpha: d, size: NOTE });
 }
 
 /* 24.10: necessary safeguards do not wait for an incident or for practice admission (evolve.md:39-42): the safeguard
@@ -607,7 +616,7 @@ function safeguardStage(s, t, q) {
   const nd = q * arrive(t, notDecide);
   if (L(true, false)) {
     link(gx + 46, GUARD.row, 840, GUARD.row, { width: WEIGHT, alpha: im, draw: { t, at: implementation } });
-    tile("相称的实现", 1040, GUARD.row, 380, im, { edge: P.ink });
+    tile("相称的实现方式", 1040, GUARD.row, 380, im, { edge: P.ink });
     nameText("不用来决定义务是否适用", 1040, GUARD.row + 72, { alpha: nd, size: NOTE, color: P.muted });
   } else {
     // "not whether the obligation applies." is a whole English caption cue, so the English is one name over it and the

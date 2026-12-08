@@ -298,7 +298,11 @@ function scalesStage(s, t, q) {
 
 /* 26.5: all three rest only on the work the member did: the three scales, gathered by one way down to the member's
  * work, a pile of pages. The stage names only what they rest on (the owner, 25 and 26 November: say what a thing rests
- * on, not what it excludes), so no trait is drawn. */
+ * on, not what it excludes), so no trait is drawn. The pile and its name stand with the stage, from the thought's first
+ * words, inside its one clause and 0.6 s (zh) and 1.1 s (en) ahead of 「成员做过的工作」 / "work the member did" (the
+ * sync audit allows 1.5 s), so the scales' stage brings a name of its own as it cuts in; the ways down still draw on
+ * those words. With the pile on its words, the three scales' names, the previous stage's own, held 1.39 s into the
+ * English thought (round 0 of the December edition, EN-11). */
 const REST_X = [760, 960, 1160];
 function restStage(s, t, q) {
   if (q <= 0) return;
@@ -313,8 +317,8 @@ function restStage(s, t, q) {
   for (const x of REST_X) link(x, 456 + DY, x, 486 + DY, { width: WEIGHT, alpha: d, draw: { t, at: did }, end: false });
   line(REST_X[0], 486 + DY, REST_X[2], 486 + DY, { color: P.line, width: WEIGHT, alpha: d });
   link(960, 486 + DY, 960, 520 + DY, { width: WEIGHT, alpha: d, draw: { t, at: did }, end: false });
-  pileMark(912, 540 + DY, 84, 62, 3, { alpha: d });
-  nameText(L("成员做过的工作", "Work the member did"), 960, 640 + DY, { alpha: d });
+  pileMark(912, 540 + DY, 84, 62, 3, { alpha: lead });
+  nameText(L("成员做过的工作", "Work the member did"), 960, 640 + DY, { alpha: lead });
 }
 
 /* 26.6 and 26.7: evidence runs one way, left to right, its dots running on the voice's clock, named over it; on it the

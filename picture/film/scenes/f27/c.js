@@ -9,6 +9,7 @@ import {
   documentMark,
   force,
   gearMark,
+  later,
   personMark,
   recordMark,
   refusedName,
@@ -25,6 +26,7 @@ import { NOTE } from "../../naming/terms.js";
 import { P } from "../../palette.js";
 import { L, en } from "../../timeline.js";
 import { at } from "../../timing/anchors.js";
+import { ramp } from "../../timing/easing.js";
 import { flowDot, loopPhase } from "../../drawing/flows.js";
 import { cycleRing, flowingSince, scaleMark, turning } from "../f26/marks.js";
 
@@ -294,9 +296,13 @@ export function delegateStage(s, t, q) {
   gearMark(960, GIVE.rail, 26, { alpha: r, turn: turning(t, okDelegated) });
   nameText(L("委托", "Delegation"), 960, GIVE.name, { alpha: r, size: NOTE });
   // The member who can carry it: a gold way down from the rail, its dots running on the clock, its name under it. It
-  // gives way at once as the next clause names the member who cannot, so the two names never share a frame.
-  const bad = q * arrive(t, unable),
-    ok = r * Math.max(0, 1 - 2.6 * bad);
+  // gives way as the next clause names the member who cannot, over 0.35 s from that clause's entrance, eased to its end,
+  // and the member who cannot follows it (`later`), so the two names never share a frame and nothing goes out within
+  // one. Cut off at 2.6 times the other's entering ink, a running dot of the way at ink 85 went out within a frame (the
+  // English picture check of 9 December, 1506.00 s); faded over 0.15 s while the other came, its name went out from ink
+  // 77 within a frame and the gold way turned dashed within one (the stretch's audits of the same day).
+  const ok = r * (1 - ramp(t, arriveAt(unable), 0.35)),
+    bad = q * later(t, unable, 0.35);
   personMark(960, GIVE.person, { alpha: ok, size: 1.05 });
   nameText(L("已经表现出意愿和能力", "Has shown willingness and ability"), 960, GIVE.names[0], {
     alpha: ok,

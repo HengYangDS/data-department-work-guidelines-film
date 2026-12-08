@@ -9,6 +9,7 @@
  * stage would otherwise stand thin or still (18.1's purpose in Chinese, 18.2's cut). */
 
 import {
+  PLACE,
   WEIGHT,
   arrive,
   balanceMark,
@@ -33,11 +34,12 @@ import { listLevel } from "../../naming/lists.js";
 import { nameText, wrapName } from "../../naming/names.js";
 import { NOTE } from "../../naming/terms.js";
 import { LABEL, P } from "../../palette.js";
-import { L } from "../../timeline.js";
+import { L, en } from "../../timeline.js";
 import { at } from "../../timing/anchors.js";
 import { cue } from "../../timing/cues.js";
 import { mix } from "../../timing/easing.js";
 import { stageIn, stageOut } from "../../timing/stages.js";
+import { ahead } from "../f26/marks.js";
 import { scenes } from "../registry.js";
 
 const ids = (s, names) => names.map((v) => at(s, v));
@@ -248,10 +250,17 @@ function pointerStage(s, t, q) {
   };
   stroke(rowsOf(L(800, 740), PAIRS.mid - 30), { color: P.muted, width: WEIGHT, alpha: lead });
   stroke(rowsOf(PAIRS.mid + 30, 1200), { color: P.evidence, width: WEIGHT, alpha: c });
-  // The communication page's practices, a page each, down the left.
+  // The communication page's practices, a page each, down the left. In English, whose second sentence names the two
+  // pages before the practices since the round-0 sheet, the pages' places stand at PLACE from "The communication and
+  // analysis pages", meetings and review before sending come to full ink up to 1.3 s and 0.8 s ahead of their words,
+  // within their sentence (`ahead`), and the analysis page's tile enters on "analysis": with the tile on the sentence's
+  // first word and each practice on its own words, the right-hand pages held the engine's mass 116 px and 124 px right
+  // for 2.75 s and 1.5 s (the English picture check of 9 December, 894.00 s and 898.50 s).
+  const placed = L(0, q * PLACE * arrive(t, pages)),
+    enter = L(practice, [ahead(s, "meetings", 1.3), practice[1], ahead(s, "sending", 0.8)]);
   [L("会议", "Meetings"), L("决定文件", "Decision documents"), L("发出之前的做法", "Review before sending")].forEach((name, i) => {
-    const a = q * arrive(t, practice[i]);
-    documentMark(PRACTICE.x - 28, PRACTICE.y[i], 56, 72, { alpha: a, rows: 0 });
+    const a = q * arrive(t, enter[i]);
+    documentMark(PRACTICE.x - 28, PRACTICE.y[i], 56, 72, { alpha: Math.max(placed, a), rows: 0 });
     nameText(name, PRACTICE.x, PRACTICE.y[i] + 98, { alpha: a * listLevel(t, practice, i), size: NOTE, set: "practices" });
   });
   // The analysis page: the three states of decision readiness, a page of three rows, each named.
@@ -267,7 +276,7 @@ function pointerStage(s, t, q) {
   // keeps its gap under the page and grows down.
   nameText(L("决定的三种就绪状态", ["Three states", "of readiness", "for a decision"]), READY.x + READY.w / 2, L(582, 608), { alpha: r, size: NOTE });
   // The analysis page's tile as high as the communication page's, its English name on one line.
-  tile(L("分析与决定", "Analysis and Decisions"), ANALYSIS_X, 300, L(200, 340), q * arrive(t, pages), { edge: P.authority, h: 72, set: "pages" });
+  tile(L("分析与决定", "Analysis and Decisions"), ANALYSIS_X, 300, L(200, 340), q * arrive(t, en ? saidAt(s, "pages", "analysis") : pages), { edge: P.authority, h: 72, set: "pages" });
   ruleRow(L("其中有必须遵守的", "Some of it required"), PAIRS.mid, 750, q * arrive(t, required), { kind: "must", size: LABEL });
 }
 

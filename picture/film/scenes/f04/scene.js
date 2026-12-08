@@ -23,12 +23,12 @@ import {
   saidAt,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
-import { box, line, measure, stroke } from "../../drawing/strokes.js";
+import { box, labelSize, line, measure, stroke } from "../../drawing/strokes.js";
 import { cross } from "../../drawing/symbols.js";
 import { ctx } from "../../canvas.js";
 import { illustrative } from "../../framing/chapters.js";
 import { listLevel } from "../../naming/lists.js";
-import { nameText } from "../../naming/names.js";
+import { LEADING, nameText } from "../../naming/names.js";
 import { NOTE } from "../../naming/terms.js";
 import { P } from "../../palette.js";
 import { L, en } from "../../timeline.js";
@@ -330,21 +330,32 @@ function knowableStage(s, t, q) {
       size: NOTE,
       set: "needs",
     });
+    // 「可得时间」 is defined only at 12.2, six and a half minutes on: here a light line says what it means, in the
+    // definition's own words (round 0 of the December edition, F4; the owner's sheet of 9 December, section 4).
+    if (i === 1)
+      nameText(L("从何时起可以获得", "when it became accessible"), x, 766 + labelSize(NOTE) * LEADING, {
+        color: P.muted,
+        alpha: a,
+        size: NOTE,
+      });
   });
 }
 
 scenes["04"] = function (s, t) {
-  const [primary, account, falseTrue, however] = ids(s, [
+  // The two kinds of authority cut in on 04.5's first words, 「行动依据」 / "Authority to act", the name of the left
+  // column they open with, so the leads do not hold over the thought: cut on "cannot make a false fact true" they held
+  // 1.15 s into it in English (round 0 of the December edition, EN-11).
+  const [primary, account, toAct, however] = ids(s, [
       "primary",
       "account",
-      "false-true",
+      "authority-to-act",
       "however",
     ]),
     conflicts = conflictWord(s);
   columnsStage(s, t, stageOut(t, primary));
   primaryStage(s, t, stageIn(t, primary) * stageOut(t, account));
-  leadsStage(s, t, stageIn(t, account) * stageOut(t, falseTrue));
-  neitherStage(s, t, stageIn(t, falseTrue) * stageOut(t, conflicts));
+  leadsStage(s, t, stageIn(t, account) * stageOut(t, toAct));
+  neitherStage(s, t, stageIn(t, toAct) * stageOut(t, conflicts));
   conflictStage(s, t, stageIn(t, conflicts) * stageOut(t, however));
   knowableStage(s, t, stageIn(t, however));
 };

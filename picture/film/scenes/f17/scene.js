@@ -116,7 +116,7 @@ function writeStage(s, t, q) {
   nameText(who, left + 52, 212, { align: "left", alpha: lead });
   const parts = openBoard(BOARD.left, BOARD.right, BOARD.top, BOARD.bottom, lead, BOARD.cuts);
   // Risk: the request, built as it is said, its stop sign on "do not admit".
-  const request = L(["修订后的价格历史，", "暂不要准入", "这次历史模拟"], ["Do not admit ", "the revised price history ", "for this historical simulation yet"]),
+  const request = L(["这次历史模拟，", "暂不要准入", "修订后的价格历史"], ["Do not admit ", "the revised price history ", "for this historical simulation yet"]),
     halt = partTimes(s, "not-yet", request)[L(1, 0)];
   stopMark(MARK_X, 290, 16, { alpha: q * arrive(t, halt) });
   builtNote(t, s, ["not-yet", request], TEXT_X, 276, { size: LABEL, width: 620, alpha: q });
@@ -134,7 +134,7 @@ function writeStage(s, t, q) {
   });
   // When they became knowable: a value needed and not held; unverified, in rust.
   const k = q * arrive(t, knowable),
-    knowName = L("何时变得可以知道", "When they became knowable");
+    knowName = L("从何时起能够知道", "When they became knowable");
   neededRing(MARK_X, 396, { alpha: k, r: 16 });
   nameText(knowName, TEXT_X, 396, { align: "left", alpha: k, size: NOTE });
   // 40 px after it, 1.5 em and more (pass 041e: 28 px, 1.14 em, stood under 0.41.0's row floor).
@@ -213,7 +213,7 @@ function optionsStage(s, t, q) {
   // Or this result rescheduled: its way past the release to a later point.
   const r = q * arrive(t, reschedule);
   link(CARD.x + CARD.w, CARD.y + 20, LATER_X, LINE_Y - 12, { route: "hv", width: WEIGHT, alpha: r, draw: { t, at: reschedule } });
-  nameText(L("改期发布这项结果", "Reschedule this result"), (CARD.x + CARD.w + LATER_X) / 2, CARD.y - 14, { alpha: r });
+  nameText(L("这项结果改期发布", "Reschedule this result"), (CARD.x + CARD.w + LATER_X) / 2, CARD.y - 14, { alpha: r });
   const d = q * arrive(t, delays);
   link(PAGE_X + 8, LINE_Y, LATER_X - 8, LINE_Y, { color: P.ink, width: WEIGHT, alpha: d, draw: { t, at: delays }, end: false });
   line(LATER_X, LINE_Y - 18, LATER_X, LINE_Y + 18, { color: P.ink, width: WEIGHT, alpha: q * arrive(t, deadline) });
@@ -222,7 +222,7 @@ function optionsStage(s, t, q) {
     t,
     s,
     [
-      ["delays", [L("那会推迟它，", "Delays it ")]],
+      ["delays", [L("代价是推迟，", "Delays it ")]],
       ["deadline", [L("并要重新定期限", "and requires a new deadline")]],
     ],
     (PAGE_X + LATER_X) / 2,

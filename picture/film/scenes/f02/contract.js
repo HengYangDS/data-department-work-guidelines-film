@@ -4,7 +4,6 @@
 
 import { WEIGHT, arrive, documentMark, listArrive, pips } from "../../case/objects.js";
 import { box, labelSize, line, measure, stroke } from "../../drawing/strokes.js";
-import { beats } from "../../naming/lists.js";
 import { nameText } from "../../naming/names.js";
 import { blockHeight, growName, growTexts } from "../../naming/parts.js";
 import { NOTE } from "../../naming/terms.js";
@@ -84,8 +83,6 @@ export function contractStage(s, t, q) {
   nameText(L("工作质量契约", "Work-quality contract"), AXIS, 396, {
     alpha: lead,
   });
-  // "This contract applies": the contract beats as it is named again, before the nine functions cut in.
-  beats(t, AXIS, 269, 100, [at(s, "this-contract")], { alpha: lead });
   // The count, its pips and the failures' rule come together with the count's clause: in Chinese, 「针对四种失败」
   // after the comma, from 0.25 s before 「针对」; in English, "a work-quality contract against four failures" is one
   // clause, and they come 1.3 s before "four failures", or with the contract. The count and its pips stand on the

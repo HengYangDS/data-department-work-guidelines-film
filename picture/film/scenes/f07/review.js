@@ -12,6 +12,7 @@ import { NOTE } from "../../naming/terms.js";
 import { P } from "../../palette.js";
 import { L, en } from "../../timeline.js";
 import { at } from "../../timing/anchors.js";
+import { ahead } from "../f26/marks.js";
 
 /* No task called low risk to avoid a necessary record; at every level the five must remain clear. The record and
  * the refused call stand in one row at the top; the five, with their must bar, between rails below, the rails
@@ -21,12 +22,19 @@ import { at } from "../../timing/anchors.js";
  * 4.2% of the band, under filmkit's thin-run limit of 10%. */
 /* Pass r1-11b, Chinese only: the record comes on its own words, 「必要的记录」, and the call at the start of its clause,
  * 「就把任务说成低风险」, so the record does not stand alone at the left for 1.5 s (the engine's mass audit read −163 px
- * for exactly 1.5 s); the stage, its rails with it, cuts in on the first of the two. English says the call first and
- * keeps its times. */
+ * for exactly 1.5 s); the stage, its rails with it, cuts in on the first of the two, 0.72 s into the thought. English
+ * cuts in on the thought's first words, "No task", with the call, 0.65 s ahead of "called low risk", and the record
+ * enters early in its clause (`ahead`), 1.2 s ahead of "a necessary record", so the call does not lean alone at the
+ * right for 1.5 s: cut on the call's own words, the review's names held 1.08 s into the thought (round 0 of the
+ * December edition, EN-11). Chinese keeps its cut, whose review names hold 0.91 s: cut on 「不能」 with the record, the
+ * one name of its first clause, the record leaned alone −358 px for 1.75 s, and with the rails alone the stage stood
+ * empty through 0.54 s of speech (the engine's audits on a probe, 9 December). */
 const lowCallTimes = (s) =>
   en
-    ? [at(s, "to-avoid"), at(s, "low-call")]
+    ? [ahead(s, "to-avoid", 0.9), at(s, "no-task")]
     : [saidAt(s, "to-avoid", "必要的记录"), saidAt(s, "low-call", "就") - 0.15];
+/* Where the stage cuts in: the first of its two names' times. */
+export const lowCallCut = (s) => Math.min(...lowCallTimes(s));
 
 const ids = (s, names) => names.map((v) => at(s, v));
 
@@ -160,8 +168,7 @@ export function reviewStage(s, t, q) {
 export function lowCallStage(s, t, q) {
   if (q <= 0) return;
   const [avoid, call] = lowCallTimes(s),
-    first = Math.min(avoid, call),
-    lead = q * arrive(t, first),
+    lead = q * arrive(t, lowCallCut(s)),
     skipped = q * arrive(t, avoid),
     called = q * arrive(t, call);
   rails(440, 1480, 300, 740, lead);

@@ -128,7 +128,7 @@ function judgeStage(s, t, q) {
 const SEE_X = [700, 960, 1220];
 /* 28.4a: the decision owner confirms the tier — the owner, the member told in person, the tier with the records it
  * rests on, and the way on to the next step. This state holds the thought's own words 「决策负责人确认评定等级之后，
- * 要当面告诉本人这个等级和所依据的记录，并与本人一起梳理下一步」, which stood over an empty stage before: the cut
+ * 要当面告诉本人这个评定等级和所依据的记录，并与本人一起梳理下一步」, which stood over an empty stage before: the cut
  * fell on 「决策」 8.5 s ahead of 28.4's anchor and drew nothing until 「只有本人」 (make-the-december-picture-whole,
  * design decision 3). */
 // The state takes the band's middle as a row of marks on two levels: the owner at the left and the member at the right
@@ -385,7 +385,7 @@ function seniorStage(s, t, q) {
  *    voice's clock; the person is 「别人」 as that clause says it, and 「别人已经采用的方法」names what they took up.
  * 2. 「本人不在时仍然有效的标准」：the standard as a record, and beside it a dashed frame where the member would stand,
  *    the film's mark for something absent, so the standard is shown holding without them.
- * 3. 「把所知留给自己的人」：the member with the record they keep, and beside them a dashed frame for the evidence they
+ * 3. 「不与人分享所知的人」：the member with the record they keep, and beside them a dashed frame for the evidence they
  *    cannot show. */
 const PASS = { pages: [770, 320, 84, 150], pageName: [854, 286], person: [1220, 600], name: 636, second: 700 };
 function passStage(s, t, q) {
@@ -451,7 +451,7 @@ function keepStage(s, t, q) {
   personMark(KEEP.person[0], KEEP.person[1], { alpha: a });
   const [rx, ry, rw, rh] = KEEP.record;
   recordMark(rx, ry, rw, rh, { alpha: a, rows: 2 });
-  nameText(L("把所知留给自己的人", "A member who keeps what they know"), KEEP.person[0], KEEP.name, {
+  nameText(L("不与人分享所知的人", "A member who keeps what they know"), KEEP.person[0], KEEP.name, {
     alpha: a,
     size: NOTE,
     valign: "top",
@@ -506,7 +506,9 @@ function pagesStage(s, t, q) {
     const whole = names[i].join(L("", " ")),
       step = labelSize(NOTE) * 1.3;
     names[i].forEach((v, k) => text(v, cx, y + PAGE.h + 36 + k * step, NOTE, { align: "center", alpha: a, whole, set: "lists" }));
-    beats(t, cx, y + PAGE.h / 2, 70, [guidelines], { alpha: a });
+    // A beat on each page, on the words that say it is in the guidelines, or, where those words come first, as in
+    // English since the round-0 sheet, once the page has arrived (reader 3 of that sheet, n10).
+    beats(t, cx, y + PAGE.h / 2, 70, [Math.max(guidelines, arriveAt(when) + 0.4)], { alpha: a });
   });
 }
 

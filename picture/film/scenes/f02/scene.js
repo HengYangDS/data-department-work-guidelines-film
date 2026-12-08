@@ -18,7 +18,7 @@ const ids = (s, names) => names.map((v) => at(s, v));
 scenes["02"] = function (s, t) {
   const [contract, nine, work, map] = ids(s, [
     "contract",
-    "nine",
+    "this-contract",
     "work",
     "use",
   ]);

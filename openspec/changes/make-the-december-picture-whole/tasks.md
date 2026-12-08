@@ -98,6 +98,15 @@ that write or churn the script and the modules run here, in the session; only th
       carry `verdict: "pass"` with no gated finding: passed 8 December 22:13, zh 50881 frames, 0 gated, 20 recorded,
       en 48091 frames, 0 gated, 19 recorded, both on composition `36f962a2389f`
       (`log-check-picture-both-4.txt` in the landing's evidence).
+- [x] 7.3 Cut the bridges of the English review's EN-11 that hold the previous picture over 1.0 s with no label of
+      the new thought's first clause on the new thought's first word: 01.5, 02.5, 04.5 and 26.9 in both editions,
+      07.9, 16.4 and 27.2 in English (the Chinese 07.9 cut is refused by the engine's audits and holds 0.91 s; Chinese
+      16.4 opens on its roles, not its page; Chinese 27.2 cuts on its count). 27.8 keeps its cut on C's words and is
+      declared: a stage opened on its
+      heading alone is thin during speech, and C's question may not come before its clause. Done when each changed
+      stretch passes the engine's light audit (`filmkit preview <edition> --span <from>-<to> --audit-only`) and its
+      sync report no longer lists the thought as held over (or holds it at most 1.0 s). The audits wait on fresh
+      `check`, `narrate`, `assemble:zh` and `assemble:en` nodes.
 
 ## Evidence
 

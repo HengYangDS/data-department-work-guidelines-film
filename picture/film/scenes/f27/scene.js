@@ -8,14 +8,14 @@ import { en } from "../../timeline.js";
 import { at } from "../../timing/anchors.js";
 import { stageIn, stageOut } from "../../timing/stages.js";
 import { scenes } from "../registry.js";
-import { evidenceStage, kindsStage, leadsStage, shelfStage } from "./a.js";
+import { evidenceStage, kindsCut, kindsStage, leadsStage, shelfStage } from "./a.js";
 import { dStage, kindStage, tiersStage, withinStage } from "./b.js";
 import { delegateStage, nextStage, sameStage, stepStage, thresholdStage } from "./c.js";
 
 scenes["27"] = function (s, t) {
   const cut = (...v) => Math.min(...v.map((id) => at(s, id)));
   const cuts = [
-    cut("nine"),
+    kindsCut(s),
     cut("self"),
     cut("left-by", "delegation"),
     cut("read-at"),

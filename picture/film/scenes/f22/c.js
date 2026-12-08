@@ -1,6 +1,6 @@
 /* 22.4 and 22.5. 22.4 (human-agent.md:182-198; deliver.md:95-113, 123-132; data.md:315-330): the delivery page, its tile as the map draws it, and under it four pages, each named with what the narration says of it, on its words, holding as many rows as its list has items in the guidelines (nine states, eight observations, three things to identify before handover, the three parts of a completion report); the narration gives no count for the last two. 22.5 (data.md:329-330): passing checks, and the way from them to the decisions of acceptance, admission or release, refused. Every change stands on an anchor of the script. */
 
-import { WEIGHT, arrive, documentMark, later, tile } from '../../case/objects.js';
+import { WEIGHT, arrive, arriveAt, documentMark, later, tile } from '../../case/objects.js';
 import { link } from '../../drawing/links.js';
 import { labelSize, line, text } from '../../drawing/strokes.js';
 import { check, cross } from '../../drawing/symbols.js';
@@ -73,8 +73,10 @@ export function pagesStage(s, t, q) {
       step = labelSize(NOTE) * 1.3;
     lines.forEach((v, k) => text(v, cx, y + PAGE.h + 36 + k * step, NOTE, { align: 'center', alpha: a, whole, set: 'lists' }));
   });
-  // The last two lists are in the guidelines: a beat on each page, on the words that say so.
-  for (const i of [2, 3]) beats(t, at4(i)[0], at4(i)[1] + PAGE.h / 2, 70, [guidelines], { alpha: q * arrive(t, lists[i]) });
+  // The last two lists are in the guidelines: a beat on each page, on the words that say so, or, where those words come
+  // first, as in English since the round-0 sheet, once the page has arrived (reader 3 of that sheet, n10).
+  for (const i of [2, 3])
+    beats(t, at4(i)[0], at4(i)[1] + PAGE.h / 2, 70, [Math.max(guidelines, arriveAt(lists[i]) + 0.4)], { alpha: q * arrive(t, lists[i]) });
 }
 
 export function grantsStage(s, t, q) {

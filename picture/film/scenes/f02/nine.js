@@ -56,7 +56,7 @@ const GRID = {
 export function nineStage(s, t, q) {
   if (q <= 0) return;
   const [count, six, three, methods, tradeoffs, binds] = ids(s, [
-      "nine",
+      "this-contract",
       "six",
       "three",
       "methods",
@@ -68,7 +68,8 @@ export function nineStage(s, t, q) {
     columnAt = (k) => arriveAt(six) + 0.15 + 0.25 * k,
     bandAt = (k) => arriveAt(three) + 0.15 + 0.25 * k;
   // 「全部九类职能」 / "all nine of the department's functions": the heading keeps a phrase of it, wide enough that
-  // its pips stand within reach of it.
+  // its pips stand within reach of it. It comes with the stage, on the clause's first words, 「这份契约」 / "The
+  // contract", so the stage that cuts in there is named at once (round 0, EN-11).
   nameText(L("全部九类职能", "The department’s functions"), 960, 292, {
     alpha: head,
   });

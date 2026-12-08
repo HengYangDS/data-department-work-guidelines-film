@@ -23,7 +23,7 @@ import {
   tile,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
-import { early } from "../f26/marks.js";
+import { ahead, early } from "../f26/marks.js";
 import { line, measure } from "../../drawing/strokes.js";
 import { check, cross } from "../../drawing/symbols.js";
 import { illustrative } from "../../framing/chapters.js";
@@ -186,10 +186,11 @@ function dutyStage(s, t, q) {
 
 /* The collaboration page (16.4, 16.5): four list pages, two by two, on either side of one upright line, each named
  * with what the narration says of it, beside it on the outer side; the page itself, its tile as the map draws it, gold,
- * over the line, joined to it as it is named. The stage opens on 「保留」 / "retain", the first list's last words, with
+ * over the line, joined to it as it is named. In Chinese the stage opens on 「保留」, the first list's last words, with
  * the first two pages and the line: the second list is said within 1.5 s, in the same clause, so the stage never stands
- * on one page at its side (D-69 rule 3, the second pass). A page holds as many rows as its list has items where the
- * count is said or the source lists one (five roles, five things the Agent confirms, five kinds of situation); the
+ * on one page at its side (D-69 rule 3, the second pass); in English it opens on the thought's first words (round 0,
+ * EN-11), and the second name enters ahead of its words (below). A page holds as many rows as its list has items where
+ * the count is said or the source lists one (five roles, five things the Agent confirms, five kinds of situation); the
  * parallel conditions, which have no clean count, are a plain page. Under the grid, the rule with its must bar and the
  * stop sign. */
 // Second pass of 27 November: in English the first two names stand on one line each, and the spine 10 px right of
@@ -214,17 +215,21 @@ const PAGE_NAMES = L(
     ["Five kinds", "of situation"],
   ],
 );
-export const pagesOpen = (s) => saidAt(s, "roles", L("保留", "retain"));
+export const pagesOpen = (s) => (en ? at(s, "page") : saidAt(s, "roles", "保留"));
 function pageStage(s, t, q) {
   if (q <= 0) return;
   const [page, stopEscalate] = ids(s, ["page", "stop-escalate"]),
-    [, confirm, parallel, fiveKinds] = ids(s, ["roles", "confirm", "parallel", "five-kinds"]),
+    [roles, parallel, fiveKinds] = ids(s, ["roles", "parallel", "five-kinds"]),
     open = pagesOpen(s),
-    lists = [open, open, parallel, fiveKinds],
-    // Pass 035r: the English second name joins its page on its own words, "What an Agent must confirm", 0.5 s after
-    // the stage opens on "retain" (the English reading of 035q, finding 4); the page stands with the first, so the
-    // stage still never stands on one page at its side. In Chinese the two names are one clause and enter together.
-    named = [open, L(open, confirm), parallel, fiveKinds];
+    first = L(open, roles),
+    lists = [first, first, parallel, fiveKinds],
+    // In English the stage opens on "The collaboration page" (round 0, EN-11), the tile and spine with it, and the
+    // first two pages on "what each of five roles"; the second name joins its page 1.2 s ahead of its own words, "What
+    // an Agent must confirm", within its clause (`ahead`), so the stage never stands long on one page's name at its side.
+    // Joined on its words (pass 035r, after the English reading of 035q, finding 4), it left the first name holding the
+    // box 188 px left for 2.2 s once the stage opened on its first words (the English picture check of 9 December,
+    // 780.23 s). In Chinese the stage opens on 「保留」 and the two names, one clause, enter together.
+    named = [first, L(open, ahead(s, "confirm", 1.2)), parallel, fiveKinds];
   const spine = q * arrive(t, open);
   line(SPINE_X, SPINE.top, SPINE_X, SPINE.bottom, { color: P.line, width: WEIGHT, alpha: spine });
   const p = q * arrive(t, page);
@@ -247,12 +252,14 @@ function pageStage(s, t, q) {
     }
     // Its lines are the shared setter's, in its place (the wrapping rule, 27 November). They join with the name, the
     // second page's later lines on their own words (pass 041e: in Chinese 「必须确认的事项」 stood 1.7 s before them on
-    // 「保留」, over the film's lead of 1.5 s within a clause).
-    const lines = wrapName(name, PLACE_W[i], NOTE);
+    // 「保留」, over the film's lead of 1.5 s within a clause), and in English the third page's too, so the picture
+    // changes again before 16.5 (it stood still 4.4 s from "the conditions": the English picture check of 9 December).
+    const lines = wrapName(name, PLACE_W[i], NOTE),
+      own = [null, "confirm", L(null, "parallel"), null][i];
     builtLabel(
       t,
       lines,
-      lines.map((v, k) => (i === 1 && k ? saidAt(s, "confirm", v) : named[i])),
+      lines.map((v, k) => (own && k ? saidAt(s, own, v) : named[i])),
       right ? x + PAGE_W + 20 : x - 20,
       cy,
       { align: right ? "left" : "right", alpha: q, size: NOTE, set: "lists" },

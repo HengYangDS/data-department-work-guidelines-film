@@ -10,7 +10,7 @@
  * Every change stands on an anchor of the script. This is the skeleton: ten stages and their cuts, drawn in as each
  * stage is written. */
 
-import { WEIGHT, arrive, documentMark, force, later, personMark, saidAt, tile } from "../../case/objects.js";
+import { WEIGHT, arrive, builtNote, documentMark, force, later, personMark, saidAt, tile } from "../../case/objects.js";
 import { ctx } from "../../canvas.js";
 import { link } from "../../drawing/links.js";
 import { box, labelSize, line, measure, stroke, text } from "../../drawing/strokes.js";
@@ -39,7 +39,8 @@ export function stepMark(x, y, n, alpha) {
 
 /* 25.1: the practice page as the map draws it, gold, and under it three list pages with as many rows as the narration
  * counts (four conditions, three reviews, eight hard risks), each named with the narration's own words; a must bar
- * stands before the first two, as the narration says they must be left and kept. The lists themselves are not named. */
+ * stands before the first two, as the narration says they must be left and kept. The lists themselves are not named.
+ * Under the third, what the narration says cannot offset its risks, refused. */
 /* D-69, second pass and build-up pass: in both editions the tile stands over the middle and the first list under it, on
  * one bar that reaches both sides; the second list hangs at the bar's left and the third at its right. The bar and its
  * stem are the page's way to its lists: in Chinese they enter on 「还列出」, the words that say the page lists them, so
@@ -68,11 +69,11 @@ export function pointerStage(s, t, q) {
     musts = [leave, keep, null],
     // L() reads both editions' values, so the Chinese words are looked up only in Chinese.
     bar = L(true, false) ? saidAt(s, "page", "还列出") : four,
-    first = L(leave, four),
+    first = four,
     lead = q * arrive(t, page);
   tile(L("实践与演进", "Practice and Evolution"), GROUP_X, PAGE_Y, 384, lead, { edge: P.authority, h: 96, set: "pages" });
   const names = L(
-    [["四种情形"], ["三类必须保留", "目的的定期复盘"], ["八种硬风险"]],
+    [["四种情形"], ["三类定期复盘，", "各自的目的都必须保留"], ["八种风险"]],
     [["Four conditions"], "Three periodic reviews", ["Eight hard risks"]],
   );
   const stem = q * arrive(t, bar);
@@ -90,17 +91,45 @@ export function pointerStage(s, t, q) {
       line(x - 29, ry, x + (k % 2 ? 9 : 27), ry, { color: P.ink, width: WEIGHT, alpha: a });
     }
     // Its lines are the shared setter's, in a place 260 px wide in English, short of its neighbours' names (the
-    // wrapping rule, 27 November).
+    // wrapping rule, 27 November). In Chinese the second list's two lines are two names, each joining on its own clause,
+    // 「三类定期复盘，」 on 「三类」 and 「各自的目的都必须保留」 on its words, and the must bar with the second, which says
+    // 「必须」: one name broken at its comma kept its first line at 65 % of the second, under the wrapping rule's 80 %, and
+    // stood its second line before its clause (the Chinese picture check of 9 December, 1282.83 s); a bar at the second
+    // line's edge before it joined waited 1.1 s for a name (the stretch's audit of the same day).
     const nameLines = wrapName(names[i], L(Infinity, 260), NOTE),
       lines = nameLines.length,
       step = labelSize(NOTE) * 1.3,
-      whole = nameLines.join(L("", " ")),
+      apart = L(i === 1, false),
+      joins = nameLines.map((v, j) => (apart && j ? saidAt(s, "keep", v) : heads[i])),
       ny = y + 110;
-    nameLines.forEach((v, j) => text(v, x, ny + j * step, NOTE, { align: "center", alpha: a, whole, set: "lists" }));
+    nameLines.forEach((v, j) =>
+      text(v, x, ny + j * step, NOTE, {
+        align: "center",
+        alpha: q * arrive(t, joins[j]),
+        whole: apart ? v : nameLines.join(L("", " ")),
+        set: "lists",
+      }),
+    );
     if (musts[i] !== null) {
       const w = Math.max(...nameLines.map((v) => measure(v, NOTE)));
-      force("must", x - w / 2 - 24, ny + (step * (lines - 1)) / 2, labelSize(NOTE) * (1 + 0.3 * (lines - 1)) + 8, q * arrive(t, Math.max(musts[i], heads[i])));
+      force("must", x - w / 2 - 24, ny + (step * (lines - 1)) / 2, labelSize(NOTE) * (1 + 0.3 * (lines - 1)) + 8, q * arrive(t, Math.max(musts[i], ...joins)));
     }
+  });
+  // What cannot offset the eight risks, since the round-0 sheet said in 25.1: fluency, effort and an Agent's efficiency,
+  // muted under the third list's name, each joining on its words, refused by a cross as 「抵消」 / "offset" is said, so the
+  // picture answers the clause (it stood still 6.3 s in Chinese and 4.4 s in English, the picture checks of 9 December).
+  // Each part, and the cross at the right, moves the stage's box, so no still state of the lower box lasts 2 s.
+  const offsets = builtNote(t, s, ["eight", L(["表述再流畅、", "付出再多、", "智能体的效率再高"], ["Fluency, ", "effort ", "or Agent efficiency"])], LIST_X[2], LIST_Y + 110 + labelSize(NOTE) / 2 + 20, {
+      centred: true,
+      wholeLines: false,
+      width: L(measure("表述再流畅、付出再多、", NOTE) + 2, Infinity),
+      color: P.muted,
+      alpha: q,
+    }),
+    size = Math.min(26, labelSize(NOTE) * 0.9);
+  cross(LIST_X[2] + offsets.widest / 2 + 16 + size / 2, (offsets.top + offsets.bottom) / 2, size, {
+    alpha: q * arrive(t, saidAt(s, "eight", L("抵消", "offset"))),
+    width: WEIGHT,
   });
 }
 
@@ -159,11 +188,13 @@ export function threatStage(s, t, q) {
     widths = fails.map(([name]) => Math.max(200, measure(name, NOTE) + 64)),
     gap = 30;
   let x = 960 - (widths.reduce((a, b) => a + b, 0) + gap * (widths.length - 1)) / 2;
-  // Build-up pass, English: the second and third failure tiles enter on the first word at most 0.5 s and 0.6 s before their own
-  // words, so the row is not left of the middle for long; the first keeps its entrance.
+  // Build-up pass, English: the second and third failure tiles enter on the first word at most 0.5 s and 1.2 s before their
+  // own words, so the row is not left of the middle for long; the first keeps its entrance. Since the December edition's
+  // narration the third enters with the second, on "a production failure": at 0.6 s the first two held the engine's mass
+  // at −113 px for 1.75 s (the English picture check of 9 December, 1232.00 s).
   const centres = fails.map((_, i) => x + widths.slice(0, i).reduce((a, b) => a + b, 0) + i * gap + widths[i] / 2);
   fails.forEach(([name, said], i) => {
-    tile(name, centres[i], THREAT.y, widths[i], q * arrive(t, i ? L(saidAt(s, "failures", said), soon(s, saidAt(s, "failures", said), failures, i === 1 ? 0.5 : 0.6)) : saidAt(s, "failures", said)), { edge: P.unknown, set: "failures", h: 80 });
+    tile(name, centres[i], THREAT.y, widths[i], q * arrive(t, i ? L(saidAt(s, "failures", said), soon(s, saidAt(s, "failures", said), failures, i === 1 ? 0.5 : 1.2)) : saidAt(s, "failures", said)), { edge: P.unknown, set: "failures", h: 80 });
     x += widths[i] + gap;
   });
   const th = q * arrive(t, threatens);
