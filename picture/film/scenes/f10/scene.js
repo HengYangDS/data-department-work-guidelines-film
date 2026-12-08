@@ -147,8 +147,9 @@ function boardStage(s, t, q) {
   // is stated with give way to the list's second level, and return to full ink as the picture is said to write each out,
   // so the board leaves whole. In English 10.4 opens on "The analysis page's table lists what to state alongside", 2.6 s
   // before its first kind is named, and the board stood still through it for 4.2 s (the English picture check of
-  // 9 December, 471.23 s).
-  const level = mix(mix(1, SECOND, ramp(t, arriveAt(thoughtStart(again[0])), 0.4)), 1, ramp(t, arriveAt(shows), 0.4));
+  // 9 December, 471.23 s). The step back takes 0.1 s, as the four others' returns do: over 0.4 s the still scan of the
+  // packaged English film read it as no change, 471.00 to 475.40 s with 3.71 s of speech (9 December).
+  const level = mix(mix(1, SECOND, ramp(t, arriveAt(thoughtStart(again[0])), 0.1)), 1, ramp(t, arriveAt(shows), 0.4));
   said.forEach(([statement, withIt], i) => {
     const x = CELL_X[i],
       top = ROW_TOP[0];

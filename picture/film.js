@@ -4979,7 +4979,7 @@ function boardStage(s, t, q) {
       ["refute", L(["什么观察能推翻它"], ["The observation that could refute it"])]
     ]
   ];
-  const level = mix(mix(1, SECOND, ramp(t, arriveAt(thoughtStart(again[0])), 0.4)), 1, ramp(t, arriveAt(shows), 0.4));
+  const level = mix(mix(1, SECOND, ramp(t, arriveAt(thoughtStart(again[0])), 0.1)), 1, ramp(t, arriveAt(shows), 0.4));
   said.forEach(([statement, withIt], i) => {
     const x = CELL_X[i], top = ROW_TOP[0];
     nameText(KINDS[i], x, top + NAME_DY, {
