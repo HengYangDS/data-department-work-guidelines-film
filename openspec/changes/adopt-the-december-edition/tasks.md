@@ -98,11 +98,18 @@ measurement — runs as the child of one host ticket, `ethos host run --wait <se
       is answered in `build/evidence/…/review-answers.md`; 6 were refuted from the pinned release's
       own code, 21 changed in the code, 7 left to the picture work's Change with the reason, and
       the duplicated helpers stay as design decision 14 declares them.
-- [ ] 6.2 Open the edition's own review after the rebuild, with the record's 信、达、雅 levels and
+- [x] 6.2 Open the edition's own review after the rebuild, with the record's 信、达、雅 levels and
       floors. Done when every level passes with each dimension at its floor and no material
       finding, or each finding left open is named with the Change that carries it — the picture
       findings of the four previews belong to the picture work's Change, and the release waits for
-      them. The 25.5 ending is closed here, not carried forward: measured on 8 December, the join
+      them. Both editions' round-2 reviews ran on Opus on 10 December over the packaged films of
+      `build/artifacts/review/round-2/` (`build/evidence/reviews/round-2/zh-review.md` and
+      `en-review.md`). zh: overall 96.9, every dimension at or above 95, no material finding, every
+      finding a note. en: overall 98.5, no material finding; narration_performance stands at 94 on
+      EN-21 (27.14 at 7.5 syllables a second, round 1's EN-08), left open and carried by filmkit's
+      `let-narration-converge`, whose own text says each slice is admitted as a Change of its own —
+      the selection slice that adds a rate line. The film keeps the take: D-138's hearing approved
+      it and the disposition's reason records his ear (D-79, 7.4) as its acceptance. The 25.5 ending is closed here, not carried forward: measured on 8 December, the join
       took no part (every join of segment 25 released 0 samples) and the take passed `ending()` only
       on 4.06 ms of end dither, so a re-record of that thought was the repair; the engine's take
       criterion counting that dither as sound is a defect of `filmkit`'s `decay` and `ending`, judged
