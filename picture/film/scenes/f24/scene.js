@@ -481,7 +481,12 @@ function proposalStage(s, t, q) {
 // (the kinds 40 px further right: -2 to +50, then +131). The two must bars stand left of the kinds (560), so the
 // finished stage stands within 50 px too. In English the requirements stand 12 px lower, so the kinds' second line,
 // under the way, stands 33 px clear of "A bounded trial", not 21 px (035t, item 7).
-const ADM = { y: 530, kx: L(640, 550), kw: L(500, 330), gx: L(1190, 1210), bw: L(160, 200), list: L(760, 730), bar: L(560, 420), gate: L(140, 96) },
+// In English no tile and no last part of the way stand before "department practice": the tile stood from the stage's
+// first words, empty, then at PLACE, 3.1 s before its name (round 1 of the December edition's review, EN-10). While it
+// is to come, the kinds, the way and the gate stand `away` px further right, so the row is centred without the tile (its
+// box stood 80 px left), and they glide to their places as the tile comes with its name; the English gate stands 24 px
+// taller either way, so the row alone covers a tenth of the band (it read 8.5 %, the thin-runs gate).
+const ADM = { y: 530, kx: L(640, 550), kw: L(500, 330), gx: L(1190, 1210), bw: L(160, 200), list: L(760, 730), bar: L(560, 420), gate: L(140, 120), away: L(0, 80) },
   GROUND_Y = [340, 390, 440],
   NEED_Y = [640, 690, 740].map((y) => y + L(0, 12));
 function admissionStage(s, t, q) {
@@ -490,12 +495,13 @@ function admissionStage(s, t, q) {
     grounds = ids(s, ["problem", "risk", "obligation"]),
     needs = ids(s, ["trial", "owner", "benefit"]),
     lead = q * arrive(t, kinds),
-    gx = ADM.gx;
+    dx = ADM.away * (1 - glide(t, arriveAt(practice), ADM.away)),
+    gx = ADM.gx + dx;
   const block = builtNote(
     t,
     s,
     ["kinds", L(["规则、", "模板、", "工具、", "智能体工作流", "或平台机制"], ["A rule, ", "template, ", "tool, ", "Agent workflow ", "or platform mechanism"])],
-    ADM.kx,
+    ADM.kx + dx,
     // The kinds stand under the way, which starts at their left edge (below).
     ADM.y + L(36, 48),
     // In English the kinds take 430 px, where the shared setter keeps the wrapping rule with its break before "or",
@@ -513,26 +519,22 @@ function admissionStage(s, t, q) {
     { valign: "middle", width: L(ADM.kw, 430), alpha: q, wholeLines: false },
   );
   // The way to department practice and its gate stand with the stage, so it opens whole; the practice's name joins on
-  // its words (in English inside the tile that stands from the start; in Chinese with the tile, below).
+  // its words, with its tile (below).
   const p = q * arrive(t, practice);
-  link(ADM.kx, ADM.y, gx, ADM.y, { width: WEIGHT, alpha: lead, end: false });
+  link(ADM.kx + dx, ADM.y, gx, ADM.y, { width: WEIGHT, alpha: lead, end: false });
   // The gate stands tall, from the grounds' row to the requirements', so the opening row fills its share of the band.
   line(gx, ADM.y - ADM.gate, gx, ADM.y + ADM.gate, { color: P.ink, width: WEIGHT, alpha: lead });
-  // In English the tile stands from the stage's first words, though its name waits: with the kinds at 620 and the tile
-  // on its name, the box stood 76 px right for 4.5 s. In Chinese the tile and its name enter together at the opening of
-  // their clause (above, ADM): entered so at the earlier places, the opening's box ran from the kinds to the gate alone
-  // and read −130 px for the 4.3 s the name waits (the engine's off_centre_builds, ch6-11 zh 535.93-540.23 s), and with
-  // the kinds and the gate 110 px right and the gate 192 px tall it covered 7.4 % of the band (thin_runs).
-  // In English the tile and its last 40 px of way stand at PLACE until "department practice" is said, then come to full
-  // ink with the name: in full ink from the stage's first words the frame stood empty for 3.2 s (round 0 of the
-  // December edition, EN-10, 8 December); entering on its name alone left the opening's box -80 px and its mass
-  // -158 px for 3.2 s, thin at 8.5 % (the stretch's audit of the same day).
-  const tileIn = L(q * arrive(t, clauseStart(practice)), Math.max(lead * PLACE, p));
+  // In Chinese the tile and its name enter together at the opening of their clause (above, ADM): entered so at the
+  // earlier places, the opening's box ran from the kinds to the gate alone and read −130 px for the 4.3 s the name
+  // waits (the engine's off_centre_builds, ch6-11 zh 535.93-540.23 s), and with the kinds and the gate 110 px right and
+  // the gate 192 px tall it covered 7.4 % of the band (thin_runs). In English the tile, its last 40 px of way and its
+  // name come together on "department practice", as the row glides to its place (above, ADM).
   if (en) {
-    link(gx, ADM.y, gx + 40, ADM.y, { width: WEIGHT, alpha: tileIn, end: false });
-    box(gx + 40, ADM.y - 48, ADM.bw, 96, { fill: P.row, stroke: P.ink, width: WEIGHT, alpha: tileIn, radius: 8 });
+    link(gx, ADM.y, gx + 40, ADM.y, { width: WEIGHT, alpha: p, end: false });
+    box(gx + 40, ADM.y - 48, ADM.bw, 96, { fill: P.row, stroke: P.ink, width: WEIGHT, alpha: p, radius: 8 });
     nameText(["Department", "practice"], gx + 40 + ADM.bw / 2, ADM.y, { alpha: p });
   } else {
+    const tileIn = q * arrive(t, clauseStart(practice));
     link(gx, ADM.y, gx + 24, ADM.y, { width: WEIGHT, alpha: tileIn, end: false });
     tile("部门的做法", gx + 24 + ADM.bw / 2, ADM.y, ADM.bw, tileIn, { edge: P.ink });
   }

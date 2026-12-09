@@ -894,6 +894,7 @@ function beats(t, x, y, r, ats2, { color = P.ink, alpha = 1, lit = 0 } = {}) {
       width: Math.max(1, 3.5 * flash, lit > 0 ? 2 : 0)
     });
 }
+var building = (t, ats2, step = 48, lead = 0.1) => step * ats2.slice(1).reduce((v, at2) => v + 1 - glide(t, at2 - lead, step), 0);
 
 // picture/film/case/arrival.js
 var opens = (t, s) => ramp(t, s.words[0].start - 0.45, 0.4);
@@ -4709,20 +4710,24 @@ var BOARD_BOTTOM = 790;
 var ROW_RULE = 574;
 var B_DY = -54;
 var GROUP_TOP = 366;
+var framesAt = (s) => {
+  const pointer = Math.min(...ids19(s, ["record", "four-groups"]));
+  return en ? thoughtStart(pointer) : pointer;
+};
 function frameStage(s, t, q) {
   if (q <= 0) return;
   const [record, groups] = ids19(s, ["record", "four-groups"]);
-  const heading = L("四组问题", "Four groups of questions"), recordName = L("现有的记录", "The existing record"), hw = widest2(heading), rw = widest2(recordName, NOTE), row = 24 + hw + 48 + 36 + 14 + rw, x0 = 960 - row / 2, head = q * arrive(t, groups), kept2 = q * arrive(t, L(record, Math.max(groups, record - 1.4)));
+  const heading = L("四组问题", "Four groups of questions"), recordName = L("现有的记录", "The existing record"), hw = widest2(heading), rw = widest2(recordName, NOTE), row = 24 + hw + 48 + 36 + 14 + rw, x0 = 960 - row / 2, head = q * arrive(t, L(groups, framesAt(s))), kept2 = q * arrive(t, L(record, framesAt(s))), keptName = q * arrive(t, L(record, Math.max(framesAt(s), record - 1.4)));
   force("must", x0, 360 + B_DY, 36, head);
   nameText(heading, x0 + 24, 360 + B_DY, { align: "left", alpha: head });
   recordMark(x0 + 24 + hw + 48, 336 + B_DY, 36, 48, { alpha: kept2, rows: 2 });
   nameText(recordName, x0 + 24 + hw + 48 + 50, 360 + B_DY, {
     align: "left",
-    alpha: kept2,
+    alpha: keptName,
     size: NOTE
   });
   const said = ids19(s, ["who-decides", "problem", "known", "ownership"]), pointer = Math.min(record, groups);
-  const columns = q * arrive(t, L(pointer, Math.max(pointer, said[0] - 1.4)));
+  const columns = q * arrive(t, L(pointer, Math.max(pointer, said[0] - 1.5)));
   rails(EDGES[0], EDGES[2], BOARD_TOP, BOARD_BOTTOM, columns);
   stroke(
     () => {
@@ -4896,7 +4901,7 @@ function caseStage3(s, t, q) {
 }
 scenes["09"] = function(s, t) {
   const [constraints, backtest] = ids19(s, ["constraints", "this-backtest"]);
-  const pointer = Math.min(...ids19(s, ["record", "four-groups"]));
+  const pointer = framesAt(s);
   const boxed = en ? saidAt(s, "constraints", "also") : constraints;
   firstStage(s, t, stageOut(t, pointer));
   frameStage(s, t, stageIn(t, pointer) * stageOut(t, boxed));
@@ -5043,7 +5048,9 @@ function changeStage(s, t, q) {
     // it is 273.6 px wide in its 320 px cell, 22.9 and 23.5 px from the dividers; the clearance walk's headless width
     // estimate (−1 px) is wrong for this pair, and its report names the pair with the font's figures.
     L("比较标准", "Comparison criterion"),
-    L("时间截点", "Time cutoff")
+    // The narration's own 「截止时点」, as 10.5 and 15.3 say it (round 1 of the December edition's review, F3: the
+    // label had given the cutoff a second name). Four characters, as 「比较标准」, in its 320 px cell.
+    L("截止时点", "Time cutoff")
   ].forEach((name, i) => {
     nameText(name, FOUR_X2[i], 470, {
       alpha: q * listArrive(t, four, i),
@@ -6580,7 +6587,7 @@ function writeStage(s, t, q) {
   );
   const e = q * arrive(t, exploratory);
   documentMark(MARK_X - 24, mid(2) - 31, 48, 62, { alpha: e, rows: 2 });
-  nameText(L("已经保持为探索性的", "Kept exploratory"), TEXT_X2, mid(2), { align: "left", alpha: e });
+  nameText(L("仍标为探索性的", "Kept exploratory"), TEXT_X2, mid(2), { align: "left", alpha: e });
   const advise = q * arrive(t, L(clauseStart(recommend), recommend));
   let adviseX = TEXT_X2;
   for (const piece of L(["建议这次发布", "不含这项历史结果"], ["Leave this historical result out of the planned release"])) {
@@ -6941,13 +6948,6 @@ function notDecisionsStage(s, t, q) {
 var RULE_PAGE = { x: 870, y: 340, w: 180, h: 240 };
 var RULE_ALONE_Y = 650;
 var ruleHead = () => [L("写给人读的文字，", "Writing for a person "), L("必须做到信、达、雅。", "must have fidelity, clarity and elegance.")];
-function ruleStage2(s, t, q) {
-  if (q <= 0) return;
-  const [writing, mustHave] = ids29(s, ["writing", "must-have"]), head = ruleHead(), start = 960 - widthOf(head) / 2 + 40;
-  documentMark(RULE_PAGE.x, RULE_PAGE.y, RULE_PAGE.w, RULE_PAGE.h, { alpha: q * arrive(t, writing), rows: 5 });
-  sentence(head, [writing, mustHave], 960, RULE_ALONE_Y, q, t, 80);
-  force("must", start - 24, RULE_ALONE_Y, 34, q * arrive(t, mustHave));
-}
 var RANK_R = [11, 8, 5];
 var BODY_IDS = ["xin-body", "da-body", "ya-body"];
 var TERM_X = L(785, 590);
@@ -6957,17 +6957,20 @@ var RULE_Y2 = 367;
 var ONE_Y = L(470, [470, 504]);
 var ITEM_Y2 = L([570, 642, 696], [570, 638, 694]);
 var PREC_Y = 748;
+var ONE_CLEAR = 0.75;
 function definitionStage(s, t, q) {
   if (q <= 0) return;
   const [writing, mustHave, root, before, order, prevails] = ids29(s, ["writing", "must-have", "root", "before", "order", "prevails"]), terms = ids29(s, ["xin", "da", "ya"]), lead = q * arrive(t, writing);
-  const head = ruleHead(), start = 960 - widthOf(head) / 2 + 40;
-  documentMark(start - 92, RULE_Y2 - 24, 36, 48, { alpha: lead, rows: 2 });
-  sentence(head, [writing, mustHave], 960, RULE_Y2, q, t, 80);
-  force("must", start - 24, RULE_Y2, 34, q * arrive(t, mustHave));
-  if (L(true, false)) sentence(["以信为根，", "达而后雅。"], [root, before], 960, ONE_Y, q, t);
+  const head = ruleHead(), start = 960 - widthOf(head) / 2 + 40, rise = RULE_ALONE_Y - RULE_Y2, riseAt = arriveAt(root), risen = glide(t, riseAt, rise), ruleY = RULE_ALONE_Y - rise * risen;
+  documentMark(RULE_PAGE.x, RULE_PAGE.y, RULE_PAGE.w, RULE_PAGE.h, { alpha: lead * (1 - ramp(t, riseAt, 0.1)), rows: 5 });
+  documentMark(start - 92, RULE_Y2 - 24, 36, 48, { alpha: lead * risen, rows: 2 });
+  sentence(head, [writing, mustHave], 960, ruleY, q, t, 80);
+  force("must", start - 24, ruleY, 34, q * arrive(t, mustHave));
+  const one = q * clamp((risen - ONE_CLEAR) / (1 - ONE_CLEAR));
+  if (L(true, false)) sentence(["以信为根，", "达而后雅。"], [root, before], 960, ONE_Y, one, t);
   else {
-    sentence(["Fidelity is the root; "], [root], 960, ONE_Y[0], q, t);
-    sentence(["clarity comes before elegance."], [before], 960, ONE_Y[1], q, t);
+    sentence(["Fidelity is the root; "], [root], 960, ONE_Y[0], one, t);
+    sentence(["clarity comes before elegance."], [before], 960, ONE_Y[1], one, t);
   }
   const items = [
     [
@@ -7014,13 +7017,12 @@ function sentence(texts, words, x, y, q, t, shift = 0) {
   });
 }
 scenes["19"] = function(s, t) {
-  const [options, made, inPrinciple, writing, root] = ids29(s, ["options", "made", "in-principle", "writing", "root"]);
+  const [options, made, inPrinciple, writing] = ids29(s, ["options", "made", "in-principle", "writing"]);
   choiceStage(s, t, stageOut(t, options));
   optionsStage2(s, t, stageIn(t, options) * stageOut(t, made));
   recordStage2(s, t, stageIn(t, made) * stageOut(t, inPrinciple));
   notDecisionsStage(s, t, stageIn(t, inPrinciple) * stageOut(t, writing));
-  ruleStage2(s, t, stageIn(t, writing) * stageOut(t, root));
-  definitionStage(s, t, stageIn(t, root));
+  definitionStage(s, t, stageIn(t, writing));
 };
 
 // picture/film/scenes/f20/scene.js
@@ -7942,17 +7944,17 @@ function proposalStage2(s, t, q) {
   gearMark(1400, ry, 26, { alpha: g });
   nameText(L("补救的办法", "A remedy"), 1460, ry, { align: "left", alpha: g });
 }
-var ADM = { y: 530, kx: L(640, 550), kw: L(500, 330), gx: L(1190, 1210), bw: L(160, 200), list: L(760, 730), bar: L(560, 420), gate: L(140, 96) };
+var ADM = { y: 530, kx: L(640, 550), kw: L(500, 330), gx: L(1190, 1210), bw: L(160, 200), list: L(760, 730), bar: L(560, 420), gate: L(140, 120), away: L(0, 80) };
 var GROUND_Y = [340, 390, 440];
 var NEED_Y2 = [640, 690, 740].map((y) => y + L(0, 12));
 function admissionStage(s, t, q) {
   if (q <= 0) return;
-  const [kinds, practice, establish, require2, details] = ids38(s, ["kinds", "practice", "establish", "require", "details"]), grounds = ids38(s, ["problem", "risk", "obligation"]), needs = ids38(s, ["trial", "owner", "benefit"]), lead = q * arrive(t, kinds), gx = ADM.gx;
+  const [kinds, practice, establish, require2, details] = ids38(s, ["kinds", "practice", "establish", "require", "details"]), grounds = ids38(s, ["problem", "risk", "obligation"]), needs = ids38(s, ["trial", "owner", "benefit"]), lead = q * arrive(t, kinds), dx = ADM.away * (1 - glide(t, arriveAt(practice), ADM.away)), gx = ADM.gx + dx;
   const block = builtNote(
     t,
     s,
     ["kinds", L(["规则、", "模板、", "工具、", "智能体工作流", "或平台机制"], ["A rule, ", "template, ", "tool, ", "Agent workflow ", "or platform mechanism"])],
-    ADM.kx,
+    ADM.kx + dx,
     // The kinds stand under the way, which starts at their left edge (below).
     ADM.y + L(36, 48),
     // In English the kinds take 430 px, where the shared setter keeps the wrapping rule with its break before "or",
@@ -7970,14 +7972,14 @@ function admissionStage(s, t, q) {
     { valign: "middle", width: L(ADM.kw, 430), alpha: q, wholeLines: false }
   );
   const p = q * arrive(t, practice);
-  link(ADM.kx, ADM.y, gx, ADM.y, { width: WEIGHT, alpha: lead, end: false });
+  link(ADM.kx + dx, ADM.y, gx, ADM.y, { width: WEIGHT, alpha: lead, end: false });
   line(gx, ADM.y - ADM.gate, gx, ADM.y + ADM.gate, { color: P.ink, width: WEIGHT, alpha: lead });
-  const tileIn = L(q * arrive(t, clauseStart(practice)), Math.max(lead * PLACE, p));
   if (en) {
-    link(gx, ADM.y, gx + 40, ADM.y, { width: WEIGHT, alpha: tileIn, end: false });
-    box(gx + 40, ADM.y - 48, ADM.bw, 96, { fill: P.row, stroke: P.ink, width: WEIGHT, alpha: tileIn, radius: 8 });
+    link(gx, ADM.y, gx + 40, ADM.y, { width: WEIGHT, alpha: p, end: false });
+    box(gx + 40, ADM.y - 48, ADM.bw, 96, { fill: P.row, stroke: P.ink, width: WEIGHT, alpha: p, radius: 8 });
     nameText(["Department", "practice"], gx + 40 + ADM.bw / 2, ADM.y, { alpha: p });
   } else {
+    const tileIn = q * arrive(t, clauseStart(practice));
     link(gx, ADM.y, gx + 24, ADM.y, { width: WEIGHT, alpha: tileIn, end: false });
     tile("部门的做法", gx + 24 + ADM.bw / 2, ADM.y, ADM.bw, tileIn, { edge: P.ink });
   }
@@ -8103,15 +8105,15 @@ function stepMark(x, y, n, alpha) {
   box(x - 22, y - 22, 44, 44, { stroke: P.ink, width: WEIGHT, alpha, radius: 22 });
   for (let k = 0; k < n; k++) box(x - 5 + (n === 2 ? k ? 8 : -8 : 0), y - 5, 10, 10, { fill: P.ink, alpha, radius: 5 });
 }
-var GROUP_X = L(990, 960);
-var LIST_X2 = L([990, 670, 1310], [960, 700, 1220]);
+var GROUP_X = 960;
+var LIST_X2 = L([640, 960, 1280], [700, 960, 1220]);
 var LIST_Y2 = L(660, 530);
 var LIST_ROWS = [4, 3, 8];
 var PAGE_Y = L(340, 350);
 var BAR_Y2 = L(560, 430);
 function pointerStage2(s, t, q) {
   if (q <= 0) return;
-  const [page, four, leave, three, keep, eight] = ids39(s, ["page", "four", "leave", "three", "keep", "eight"]), heads = [four, three, eight], musts = [leave, keep, null], bar = L(true, false) ? saidAt(s, "page", "还列出") : four, first = four, lead = q * arrive(t, page);
+  const [page, four, leave, three, keep, eight] = ids39(s, ["page", "four", "leave", "three", "keep", "eight"]), heads = [four, three, eight], musts = [leave, keep, null], bar = L(true, false) ? saidAt(s, "page", "还列出") : four, first = four, lead = q * arrive(t, page), dx = building(t, heads, (LIST_X2[1] - LIST_X2[0]) / 2);
   tile(L("实践与演进", "Practice and Evolution"), GROUP_X, PAGE_Y, 384, lead, { edge: P.authority, h: 96, set: "pages" });
   const names = L(
     [["四种情形"], ["三类定期复盘，", "各自的目的都必须保留"], ["八种风险"]],
@@ -8119,9 +8121,9 @@ function pointerStage2(s, t, q) {
   );
   const stem = q * arrive(t, bar);
   link(GROUP_X, PAGE_Y + 48, GROUP_X, BAR_Y2, { width: WEIGHT, alpha: stem, draw: { t, at: bar }, end: false });
-  line(LIST_X2[1], BAR_Y2, LIST_X2[2], BAR_Y2, { color: P.line, width: WEIGHT, alpha: stem });
-  LIST_X2.forEach((x, i) => {
-    const a = q * arrive(t, heads[i]), enter = i ? heads[i] : first, p = q * arrive(t, enter), y = LIST_Y2;
+  line(LIST_X2[0], BAR_Y2, LIST_X2[2], BAR_Y2, { color: P.line, width: WEIGHT, alpha: stem });
+  LIST_X2.forEach((place, i) => {
+    const x = place + dx, a = q * arrive(t, heads[i]), enter = i ? heads[i] : first, p = q * arrive(t, enter), y = LIST_Y2;
     link(x, BAR_Y2, x, LIST_Y2 - 84, { width: WEIGHT, alpha: p, draw: { t, at: enter }, end: false });
     documentMark(x - 45, y - 75, 90, 150, { alpha: p, rows: 0 });
     for (let k = 0; k < LIST_ROWS[i]; k++) {
@@ -8142,14 +8144,14 @@ function pointerStage2(s, t, q) {
       force("must", x - w / 2 - 24, ny + step * (lines - 1) / 2, labelSize(NOTE) * (1 + 0.3 * (lines - 1)) + 8, q * arrive(t, Math.max(musts[i], ...joins)));
     }
   });
-  const offsets = builtNote(t, s, ["eight", L(["表述再流畅、", "付出再多、", "智能体的效率再高"], ["Fluency, ", "effort ", "or Agent efficiency"])], LIST_X2[2], LIST_Y2 + 110 + labelSize(NOTE) / 2 + 20, {
+  const offsets = builtNote(t, s, ["eight", L(["表述再流畅、", "付出再多、", "智能体的效率再高"], ["Fluency, ", "effort ", "or Agent efficiency"])], LIST_X2[2] + dx, LIST_Y2 + 110 + labelSize(NOTE) / 2 + 20, {
     centred: true,
     wholeLines: false,
     width: L(measure("表述再流畅、付出再多、", NOTE) + 2, Infinity),
     color: P.muted,
     alpha: q
   }), size = Math.min(26, labelSize(NOTE) * 0.9);
-  cross(LIST_X2[2] + offsets.widest / 2 + 16 + size / 2, (offsets.top + offsets.bottom) / 2, size, {
+  cross(LIST_X2[2] + dx + offsets.widest / 2 + 16 + size / 2, (offsets.top + offsets.bottom) / 2, size, {
     alpha: q * arrive(t, saidAt(s, "eight", L("抵消", "offset"))),
     width: WEIGHT
   });
@@ -9630,46 +9632,35 @@ function seniorStage(s, t, q) {
   });
   nameText(L("另有证据要求", "Requires further evidence"), 960, 276, { alpha: q * arrive(t, further), color: P.evidence });
 }
-var PASS = { pages: [770, 320, 84, 150], pageName: [854, 286], person: [1220, 600], name: 636, second: 700 };
-function passStage(s, t, q) {
+var HELD = {
+  name: 296,
+  pages: [888, 336, 72, 112],
+  bar: 500,
+  // In English the bar starts 40 px further right, so the first example's wide name does not hold the box 94 px left
+  // for 1.7 s before the second comes (off_centre_builds, the stretch's audit of 9 December).
+  cols: L([680, 1240], [720, 1240]),
+  hang: 536,
+  names: 652
+};
+function heldStage(s, t, q) {
   if (q <= 0) return;
-  const [further, adopted] = ids47(s, ["further", "adopted"]), a = q * arrive(t, further), b = q * arrive(t, adopted);
-  const [px, py, pw, ph] = PASS.pages;
+  const [further, adopted, holds] = ids47(s, ["further", "adopted", "holds"]), a = q * arrive(t, further);
+  nameText(L("交给别人后依然可用的工作", "Work that holds in others' hands"), 960, HELD.name, { alpha: a });
+  const [px, py, pw, ph] = HELD.pages;
   [px, px + pw].forEach((x) => documentMark(x, py, pw, ph, { alpha: a, rows: 3 }));
-  nameText(L("交给别人后依然可用的工作", "Work that holds in others' hands"), PASS.pageName[0], PASS.pageName[1], {
-    alpha: a,
-    size: NOTE,
-    valign: "bottom"
-  });
-  link(px + 2 * pw, py + ph / 2, PASS.person[0], PASS.person[1] - 40, {
-    color: P.authority,
-    width: WEIGHT,
-    alpha: a,
-    flowing: flowingSince(t, further) + 0.4,
-    end: false,
-    route: "hv"
-  });
-  personMark(PASS.person[0], PASS.person[1], { alpha: a });
-  nameText(L("别人", "Others"), PASS.person[0], PASS.name, { alpha: a * (1 - b), size: NOTE, valign: "top" });
-  nameText(L("别人已经采用的方法", "A method another person adopted"), PASS.person[0], PASS.second, {
-    alpha: b,
-    size: NOTE,
-    valign: "top"
-  });
-}
-var STANDARD = { record: [786, 300, 116, 380], absent: [1018, 300, 116, 380], names: 716 };
-function standardStage(s, t, q) {
-  if (q <= 0) return;
-  const [holds] = ids47(s, ["holds"]), a = q * arrive(t, holds);
-  const [rx, ry, rw, rh] = STANDARD.record, [ax, ay, aw, ah] = STANDARD.absent;
-  recordMark(rx, ry, rw, rh, { alpha: a, rows: 5 });
-  box(ax, ay, aw, ah, { stroke: P.unknown, width: WEIGHT, alpha: a, radius: 6, dash: [10, 8] });
-  nameText(
-    L("本人不在时仍然有效的标准", ["A standard that holds", "without the member there"]),
-    960,
-    STANDARD.names,
-    { alpha: a, size: NOTE, valign: "top" }
-  );
+  link(960, py + ph + 4, 960, HELD.bar, { width: WEIGHT, alpha: a, draw: { t, at: further }, end: false });
+  line(HELD.cols[0], HELD.bar, HELD.cols[1], HELD.bar, { color: P.line, width: WEIGHT, alpha: a });
+  const [left, right] = HELD.cols, m = q * arrive(t, adopted), h = q * arrive(t, holds);
+  link(left, HELD.bar, left, HELD.hang, { width: WEIGHT, alpha: m, draw: { t, at: adopted }, end: false });
+  documentMark(left - 66, 556, 48, 64, { alpha: m, rows: 2 });
+  personMark(left + 30, 594, { alpha: m });
+  link(right, HELD.bar, right, HELD.hang, { width: WEIGHT, alpha: h, draw: { t, at: holds }, end: false });
+  recordMark(right - 62, 548, 52, 80, { alpha: h, rows: 3 });
+  box(right + 10, 548, 52, 80, { stroke: P.unknown, width: WEIGHT, alpha: h, radius: 6, dash: [10, 8] });
+  [
+    [L("别人已经采用的方法", "A method another person adopted"), left, m],
+    [L("本人不在时仍然有效的标准", ["A standard that holds", "without the member there"]), right, h]
+  ].forEach(([v, x, alpha]) => nameText(v, x, HELD.names, { alpha, size: NOTE, valign: "top", set: "held" }));
 }
 var KEEP2 = { person: [812, 620], record: [962, 520, 116, 150], none: [1202, 300, 116, 220], name: 702, absent: 596 };
 var KEEP_DX = en ? 0 : -100;
@@ -9701,9 +9692,9 @@ var at42 = (i) => [COL_X2[i % 2], ROW_TOP4[Math.floor(i / 2)]];
 var ROWS5 = [5, 8, 5, 0];
 function pagesStage2(s, t, q) {
   if (q <= 0) return;
-  const [steps, ...lists] = ids47(s, ["steps", "grade-reqs", "five-tiers", "hiring"]), [guidelines] = ids47(s, ["in-guidelines"]), p = q * arrive(t, steps);
+  const [steps, ...lists] = ids47(s, ["steps", "grade-reqs", "five-tiers", "hiring"]), [guidelines] = ids47(s, ["in-guidelines"]), open = Math.min(steps, guidelines), p = q * arrive(t, open);
   tile(L("职级、评定等级与成长", "Grades, Tiers, and Growth"), 960, 300, 384, p, { edge: P.authority, h: 72, set: "pages" });
-  link(TRUNK2.x, 338, TRUNK2.x, TRUNK2.bar, { width: WEIGHT, alpha: p, draw: { t, at: steps }, end: false });
+  link(TRUNK2.x, 338, TRUNK2.x, TRUNK2.bar, { width: WEIGHT, alpha: p, draw: { t, at: open }, end: false });
   line(COL_X2[0], TRUNK2.bar, COL_X2[1], TRUNK2.bar, { color: P.line, width: WEIGHT, alpha: p });
   line(TRUNK2.x, TRUNK2.bar, TRUNK2.x, TRUNK2.low, { color: P.line, width: WEIGHT, alpha: p });
   const names = L(
@@ -9736,11 +9727,12 @@ scenes["28"] = function(s, t) {
     anomalyCut,
     cut("consecutive", "promoted", "s-or-a"),
     cut("senior"),
-    // 28.8 is three states, each cut on the clause that names its first mark.
+    // 28.8 is two states, each cut on the clause that names its first mark: the group with its two examples, and the
+    // member who keeps what they know.
     cut("further"),
-    cut("holds"),
     cut("keeps"),
-    cut("steps")
+    // The pages' stage cuts in on the first words that point to them (pagesStage): in English "The grades page".
+    cut("steps", "in-guidelines")
   ];
   const stages = [
     publishStage,
@@ -9751,8 +9743,7 @@ scenes["28"] = function(s, t) {
     scoreStage,
     promoteStage,
     seniorStage,
-    passStage,
-    standardStage,
+    heldStage,
     keepStage2,
     pagesStage2
   ];

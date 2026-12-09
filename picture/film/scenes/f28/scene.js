@@ -32,7 +32,7 @@ import { at } from "../../timing/anchors.js";
 import { glide, glideTime } from "../../timing/pace.js";
 import { stageIn, stageOut } from "../../timing/stages.js";
 import { scenes } from "../registry.js";
-import { flowingSince, gradeSteps, periodTicks, scaleMark, turning } from "../f26/marks.js";
+import { gradeSteps, periodTicks, scaleMark, turning } from "../f26/marks.js";
 import { clauseStart } from "../../timing/cues.js";
 
 /* Each member's time: the start of its words. */
@@ -360,7 +360,7 @@ function promoteStage(s, t, q) {
 }
 
 /* 28.7: entering senior or expert needs further evidence: the eight steps of 26.9, two of them, senior and expert, named
- * and lit, each with a blue record beside it. The steps give way at 「交给别人」 to 28.8's three states. */
+ * and lit, each with a blue record beside it. The steps give way at 「交给别人」 to 28.8's two states. */
 // The steps span the safe width (470 to 1450), so 28.7's picture fills half of it and its records stand at its ends.
 const STEP_X = [...Array(8)].map((_, k) => 470 + k * 140);
 function seniorStage(s, t, q) {
@@ -379,64 +379,50 @@ function seniorStage(s, t, q) {
   nameText(L("另有证据要求", "Requires further evidence"), 960, 276, { alpha: q * arrive(t, further), color: P.evidence });
 }
 
-/* 28.8 is three states, each on the clause that names it. Each spans the content band and holds its middle: two marks
- * about x 600-1330, the names they are read by in reach of them, and a box tall enough to fill two fifths of the band.
- * 1. 「交给别人后依然可用的工作」：two pages of the work, passed to another person by a gold way whose dots run on the
- *    voice's clock; the person is 「别人」 as that clause says it, and 「别人已经采用的方法」names what they took up.
- * 2. 「本人不在时仍然有效的标准」：the standard as a record, and beside it a dashed frame where the member would stand,
- *    the film's mark for something absent, so the standard is shown holding without them.
- * 3. 「不与人分享所知的人」：the member with the record they keep, and beside them a dashed frame for the evidence they
- *    cannot show. */
-const PASS = { pages: [770, 320, 84, 150], pageName: [854, 286], person: [1220, 600], name: 636, second: 700 };
-function passStage(s, t, q) {
+/* 28.8 is two states, each on the clause that names it.
+ * 1. 「交给别人后依然可用的工作」 and its two examples, one list under the group's name, as the narration sets them side by
+ *    side: the work, two pages under the name, its trunk down to a bar that reaches both examples; on 「别人已经采用的
+ *    方法」 another person with the method they took up, at the left; on 「本人不在时仍然有效的标准」 the standard as a
+ *    record beside a dashed frame where the member would stand (the film's mark for something absent), at the right.
+ *    Each example comes with its words and both stand whole to the cut, a list declared as such. The examples stood as
+ *    two stages, the second cut in on 「本人不在时」 and standing alone, so the group and the first example never stood
+ *    with the second (round 1 of the December edition's review, F2).
+ * 2. 「不与人分享所知的人」：the member with the record they keep, and beside them a dashed frame for the evidence they
+ *    cannot show; it cuts in on its own clause, so the list leaves whole. */
+const HELD = {
+  name: 296,
+  pages: [888, 336, 72, 112],
+  bar: 500,
+  // In English the bar starts 40 px further right, so the first example's wide name does not hold the box 94 px left
+  // for 1.7 s before the second comes (off_centre_builds, the stretch's audit of 9 December).
+  cols: L([680, 1240], [720, 1240]),
+  hang: 536,
+  names: 652,
+};
+function heldStage(s, t, q) {
   if (q <= 0) return;
-  const [further, adopted] = ids(s, ["further", "adopted"]),
-    a = q * arrive(t, further),
-    b = q * arrive(t, adopted);
-  const [px, py, pw, ph] = PASS.pages;
-  // Two pages of the work, touching, one mark, named once over them on the words that name them.
+  const [further, adopted, holds] = ids(s, ["further", "adopted", "holds"]),
+    a = q * arrive(t, further);
+  // The group: its name over the work, two pages touching, and the work's trunk down to the bar both examples hang from.
+  nameText(L("交给别人后依然可用的工作", "Work that holds in others' hands"), 960, HELD.name, { alpha: a });
+  const [px, py, pw, ph] = HELD.pages;
   [px, px + pw].forEach((x) => documentMark(x, py, pw, ph, { alpha: a, rows: 3 }));
-  nameText(L("交给别人后依然可用的工作", "Work that holds in others' hands"), PASS.pageName[0], PASS.pageName[1], {
-    alpha: a,
-    size: NOTE,
-    valign: "bottom",
-  });
-  link(px + 2 * pw, py + ph / 2, PASS.person[0], PASS.person[1] - 40, {
-    color: P.authority,
-    width: WEIGHT,
-    alpha: a,
-    flowing: flowingSince(t, further) + 0.4,
-    end: false,
-    route: "hv",
-  });
-  personMark(PASS.person[0], PASS.person[1], { alpha: a });
-  // The person is 「别人」 while the clause says who holds the work; the method they took up is named at its own words.
-  nameText(L("别人", "Others"), PASS.person[0], PASS.name, { alpha: a * (1 - b), size: NOTE, valign: "top" });
-  nameText(L("别人已经采用的方法", "A method another person adopted"), PASS.person[0], PASS.second, {
-    alpha: b,
-    size: NOTE,
-    valign: "top",
-  });
-}
-
-/* The standard's record and the frame where the member would stand are one mark each, of one size, set about x 960;
- * the frame keeps the record's place for the member, so the pair reads as the standard holding without them. */
-const STANDARD = { record: [786, 300, 116, 380], absent: [1018, 300, 116, 380], names: 716 };
-function standardStage(s, t, q) {
-  if (q <= 0) return;
-  const [holds] = ids(s, ["holds"]),
-    a = q * arrive(t, holds);
-  const [rx, ry, rw, rh] = STANDARD.record,
-    [ax, ay, aw, ah] = STANDARD.absent;
-  recordMark(rx, ry, rw, rh, { alpha: a, rows: 5 });
-  // Where the member would stand, nothing: a dashed frame, the film's mark for something absent.
-  box(ax, ay, aw, ah, { stroke: P.unknown, width: WEIGHT, alpha: a, radius: 6, dash: [10, 8] });
-  nameText(
-    L("本人不在时仍然有效的标准", ["A standard that holds", "without the member there"]),
-    960,
-    STANDARD.names,
-    { alpha: a, size: NOTE, valign: "top" },
-  );
+  link(960, py + ph + 4, 960, HELD.bar, { width: WEIGHT, alpha: a, draw: { t, at: further }, end: false });
+  line(HELD.cols[0], HELD.bar, HELD.cols[1], HELD.bar, { color: P.line, width: WEIGHT, alpha: a });
+  // The two examples, each hung from the bar on its own words.
+  const [left, right] = HELD.cols,
+    m = q * arrive(t, adopted),
+    h = q * arrive(t, holds);
+  link(left, HELD.bar, left, HELD.hang, { width: WEIGHT, alpha: m, draw: { t, at: adopted }, end: false });
+  documentMark(left - 66, 556, 48, 64, { alpha: m, rows: 2 });
+  personMark(left + 30, 594, { alpha: m });
+  link(right, HELD.bar, right, HELD.hang, { width: WEIGHT, alpha: h, draw: { t, at: holds }, end: false });
+  recordMark(right - 62, 548, 52, 80, { alpha: h, rows: 3 });
+  box(right + 10, 548, 52, 80, { stroke: P.unknown, width: WEIGHT, alpha: h, radius: 6, dash: [10, 8] });
+  [
+    [L("别人已经采用的方法", "A method another person adopted"), left, m],
+    [L("本人不在时仍然有效的标准", ["A standard that holds", "without the member there"]), right, h],
+  ].forEach(([v, x, alpha]) => nameText(v, x, HELD.names, { alpha, size: NOTE, valign: "top", set: "held" }));
 }
 
 // In Chinese the evidence's name is shorter than its English counterpart, so once the dashed frame arrives the state's lit
@@ -482,9 +468,14 @@ function pagesStage(s, t, q) {
   if (q <= 0) return;
   const [steps, ...lists] = ids(s, ["steps", "grade-reqs", "five-tiers", "hiring"]),
     [guidelines] = ids(s, ["in-guidelines"]),
-    p = q * arrive(t, steps);
+    // The page, its trunk and its bar come with the stage, on the first of the words that point to the pages: in
+    // Chinese the first list's, 「评定的步骤」, and in English "The grades page", the page itself, which opens the
+    // thought (round 1 of the December edition's review, EN-11: the cut on "steps" held 28.8's names over those words
+    // for 1.3 s).
+    open = Math.min(steps, guidelines),
+    p = q * arrive(t, open);
   tile(L("职级、评定等级与成长", "Grades, Tiers, and Growth"), 960, 300, 384, p, { edge: P.authority, h: 72, set: "pages" });
-  link(TRUNK.x, 338, TRUNK.x, TRUNK.bar, { width: WEIGHT, alpha: p, draw: { t, at: steps }, end: false });
+  link(TRUNK.x, 338, TRUNK.x, TRUNK.bar, { width: WEIGHT, alpha: p, draw: { t, at: open }, end: false });
   line(COL_X[0], TRUNK.bar, COL_X[1], TRUNK.bar, { color: P.line, width: WEIGHT, alpha: p });
   line(TRUNK.x, TRUNK.bar, TRUNK.x, TRUNK.low, { color: P.line, width: WEIGHT, alpha: p });
   const names = L(
@@ -533,11 +524,12 @@ scenes["28"] = function (s, t) {
     anomalyCut,
     cut("consecutive", "promoted", "s-or-a"),
     cut("senior"),
-    // 28.8 is three states, each cut on the clause that names its first mark.
+    // 28.8 is two states, each cut on the clause that names its first mark: the group with its two examples, and the
+    // member who keeps what they know.
     cut("further"),
-    cut("holds"),
     cut("keeps"),
-    cut("steps"),
+    // The pages' stage cuts in on the first words that point to them (pagesStage): in English "The grades page".
+    cut("steps", "in-guidelines"),
   ];
   const stages = [
     publishStage,
@@ -548,8 +540,7 @@ scenes["28"] = function (s, t) {
     scoreStage,
     promoteStage,
     seniorStage,
-    passStage,
-    standardStage,
+    heldStage,
     keepStage,
     pagesStage,
   ];

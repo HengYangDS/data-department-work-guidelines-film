@@ -5,11 +5,13 @@
  * two phrases that are not decisions; and the owner's definition of 信、达、雅 (agentic-workstation-notes
  * rules/AGENTS.md, its first section), set as the narration says it, character for character: its one line, its three
  * items, and the order of precedence when they conflict, each on its words. Every change stands on an anchor of the
- * script; the definition's first sentence stands as a stage of its own until 「以信为根」 (the anchor `root`). */
+ * script; the definition's first sentence stands alone, low, until 「以信为根」 (the anchor `root`), then glides to the
+ * definition's top. */
 
 import {
   WEIGHT,
   arrive,
+  arriveAt,
   builtNote,
   documentMark,
   extensionTag,
@@ -32,6 +34,8 @@ import { NOTE } from "../../naming/terms.js";
 import { LABEL, P } from "../../palette.js";
 import { L } from "../../timeline.js";
 import { at, partTimes } from "../../timing/anchors.js";
+import { clamp, ramp } from "../../timing/easing.js";
+import { glide } from "../../timing/pace.js";
 import { stageIn, stageOut } from "../../timing/stages.js";
 import { scenes } from "../registry.js";
 import { CARD, PAGE_X, releaseLine, releaseMark, resultCard } from "../f17/case.js";
@@ -171,22 +175,16 @@ function notDecisionsStage(s, t, q) {
  * texts, where the narration pauses within it, so no label is a whole cue (the engine's sync audit).
  *
  * The rule is said alone for some seconds, then the definition is built down from it. The rule therefore stands first
- * as a stage of its own, centred, under the page of writing it governs drawn large; on 「以信为根」 the stage cuts to
- * the whole definition, the rule at its top with its page small, and the rest built down under it, the one line set
- * low enough that the opening states cover a tenth of the picture (D-69, design.md §14 rule 3; the engine's cover
- * gates). */
+ * centred, under the page of writing it governs drawn large; on 「以信为根」 it glides up to the definition's top as one
+ * structural glide, the large page giving way in 0.1 s as the glide starts, before the rule reaches it (over 0.4 s a
+ * fade is too gentle for the packaged film's still scan, as 10's step back records), and its small page coming in
+ * beside the rule as it rises; the one line joins under the rule once the rule has passed its row, and
+ * the rest is built down under it, the one line set low enough that the opening states cover a tenth of the picture
+ * (D-69, design.md §14 rule 3; the engine's cover gates). Until round 1 of the December edition's review the rule stood
+ * as a stage of its own and a cut on 「以信为根」 repainted it 283 px higher, which read as a leap (N11). */
 const RULE_PAGE = { x: 870, y: 340, w: 180, h: 240 },
   RULE_ALONE_Y = 650;
 const ruleHead = () => [L("写给人读的文字，", "Writing for a person "), L("必须做到信、达、雅。", "must have fidelity, clarity and elegance.")];
-function ruleStage(s, t, q) {
-  if (q <= 0) return;
-  const [writing, mustHave] = ids(s, ["writing", "must-have"]),
-    head = ruleHead(),
-    start = 960 - widthOf(head) / 2 + 40;
-  documentMark(RULE_PAGE.x, RULE_PAGE.y, RULE_PAGE.w, RULE_PAGE.h, { alpha: q * arrive(t, writing), rows: 5 });
-  sentence(head, [writing, mustHave], 960, RULE_ALONE_Y, q, t, 80);
-  force("must", start - 24, RULE_ALONE_Y, 34, q * arrive(t, mustHave));
-}
 // The rank line has three dots that descend, 信 then 达 then 雅: one constant, so the precedence is in the marks.
 const RANK_R = [11, 8, 5];
 // The items' block is centred on the stage, its terms' column and its sentences together; the Chinese sentences wrap at
@@ -202,23 +200,33 @@ const BODY_IDS = ["xin-body", "da-body", "ya-body"],
   RULE_Y = 367,
   ONE_Y = L(470, [470, 504]),
   ITEM_Y = L([570, 642, 696], [570, 638, 694]),
-  PREC_Y = 748;
+  PREC_Y = 748,
+  // The share of the rule's rise after which its ink has cleared the one line's row (y 470, the rule's centre above
+  // y 437): the one line comes to full ink over the rest of the rise, so the rule never passes through it.
+  ONE_CLEAR = 0.75;
 function definitionStage(s, t, q) {
   if (q <= 0) return;
   const [writing, mustHave, root, before, order, prevails] = ids(s, ["writing", "must-have", "root", "before", "order", "prevails"]),
     terms = ids(s, ["xin", "da", "ya"]),
     lead = q * arrive(t, writing);
-  // The rule: writing for a person, a page, must have the three, with the must bar.
+  // The rule: writing for a person, a page, must have the three, with the must bar; centred low under its large page
+  // while it is said alone, and from 「以信为根」 / "Fidelity is the root" gliding up to the definition's top.
   const head = ruleHead(),
-    start = 960 - widthOf(head) / 2 + 40;
-  documentMark(start - 92, RULE_Y - 24, 36, 48, { alpha: lead, rows: 2 });
-  sentence(head, [writing, mustHave], 960, RULE_Y, q, t, 80);
-  force("must", start - 24, RULE_Y, 34, q * arrive(t, mustHave));
-  // The one line.
-  if (L(true, false)) sentence(["以信为根，", "达而后雅。"], [root, before], 960, ONE_Y, q, t);
+    start = 960 - widthOf(head) / 2 + 40,
+    rise = RULE_ALONE_Y - RULE_Y,
+    riseAt = arriveAt(root),
+    risen = glide(t, riseAt, rise),
+    ruleY = RULE_ALONE_Y - rise * risen;
+  documentMark(RULE_PAGE.x, RULE_PAGE.y, RULE_PAGE.w, RULE_PAGE.h, { alpha: lead * (1 - ramp(t, riseAt, 0.1)), rows: 5 });
+  documentMark(start - 92, RULE_Y - 24, 36, 48, { alpha: lead * risen, rows: 2 });
+  sentence(head, [writing, mustHave], 960, ruleY, q, t, 80);
+  force("must", start - 24, ruleY, 34, q * arrive(t, mustHave));
+  // The one line, once the rule has passed its row.
+  const one = q * clamp((risen - ONE_CLEAR) / (1 - ONE_CLEAR));
+  if (L(true, false)) sentence(["以信为根，", "达而后雅。"], [root, before], 960, ONE_Y, one, t);
   else {
-    sentence(["Fidelity is the root; "], [root], 960, ONE_Y[0], q, t);
-    sentence(["clarity comes before elegance."], [before], 960, ONE_Y[1], q, t);
+    sentence(["Fidelity is the root; "], [root], 960, ONE_Y[0], one, t);
+    sentence(["clarity comes before elegance."], [before], 960, ONE_Y[1], one, t);
   }
   // The three items.
   const items = [
@@ -273,11 +281,10 @@ function sentence(texts, words, x, y, q, t, shift = 0) {
 }
 
 scenes["19"] = function (s, t) {
-  const [options, made, inPrinciple, writing, root] = ids(s, ["options", "made", "in-principle", "writing", "root"]);
+  const [options, made, inPrinciple, writing] = ids(s, ["options", "made", "in-principle", "writing"]);
   choiceStage(s, t, stageOut(t, options));
   optionsStage(s, t, stageIn(t, options) * stageOut(t, made));
   recordStage(s, t, stageIn(t, made) * stageOut(t, inPrinciple));
   notDecisionsStage(s, t, stageIn(t, inPrinciple) * stageOut(t, writing));
-  ruleStage(s, t, stageIn(t, writing) * stageOut(t, root));
-  definitionStage(s, t, stageIn(t, root));
+  definitionStage(s, t, stageIn(t, writing));
 };

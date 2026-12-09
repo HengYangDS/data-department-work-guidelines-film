@@ -239,7 +239,9 @@ function changeStage(s, t, q) {
     // it is 273.6 px wide in its 320 px cell, 22.9 and 23.5 px from the dividers; the clearance walk's headless width
     // estimate (−1 px) is wrong for this pair, and its report names the pair with the font's figures.
     L("比较标准", "Comparison criterion"),
-    L("时间截点", "Time cutoff"),
+    // The narration's own 「截止时点」, as 10.5 and 15.3 say it (round 1 of the December edition's review, F3: the
+    // label had given the cutoff a second name). Four characters, as 「比较标准」, in its 320 px cell.
+    L("截止时点", "Time cutoff"),
   ].forEach((name, i) => {
     nameText(name, FOUR_X[i], 470, {
       alpha: q * listArrive(t, four, i),

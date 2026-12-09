@@ -15,6 +15,7 @@ import { ctx } from "../../canvas.js";
 import { link } from "../../drawing/links.js";
 import { box, labelSize, line, measure, stroke, text } from "../../drawing/strokes.js";
 import { cross } from "../../drawing/symbols.js";
+import { building } from "../../naming/lists.js";
 import { nameText, wrapName } from "../../naming/names.js";
 import { NOTE } from "../../naming/terms.js";
 import { LABEL, P } from "../../palette.js";
@@ -41,22 +42,26 @@ export function stepMark(x, y, n, alpha) {
  * counts (four conditions, three reviews, eight hard risks), each named with the narration's own words; a must bar
  * stands before the first two, as the narration says they must be left and kept. The lists themselves are not named.
  * Under the third, what the narration says cannot offset its risks, refused. */
-/* D-69, second pass and build-up pass: in both editions the tile stands over the middle and the first list under it, on
- * one bar that reaches both sides; the second list hangs at the bar's left and the third at its right. The bar and its
- * stem are the page's way to its lists: in Chinese they enter on 「还列出」, the words that say the page lists them, so
- * the tile does not stand alone for the two and a half seconds before the first list's words; the tile stands high, the
- * bar 220 px under it and as wide as the lists' row, so the opening covers a tenth of the band; the first list stands
- * under the stem and the two others at one pitch either side of it (the Chinese reading of the 0.35.0 preview, finding 4;
- * in English, finding 6: 260 px, so "Three periodic reviews" stands 26 px clear of the must bar of "Four conditions"; at
- * 280 px the state of the first two lists held the engine's mass at −94 px for 1.75 s).
+/* D-69, second pass and build-up pass: in both editions the tile stands over the middle, on one bar that reaches both
+ * sides. The bar and its stem are the page's way to its lists: in Chinese they enter on 「还列出」, the words that say
+ * the page lists them, so the tile does not stand alone for the two and a half seconds before the first list's words;
+ * the tile stands high, the bar 220 px under it and as wide as the lists' row, so the opening covers a tenth of the band
+ * (the Chinese reading of the 0.35.0 preview, finding 4; in English, finding 6: a pitch of 260 px, so "Three periodic
+ * reviews" stands clear of its neighbours' names and bars).
+ * The three lists stand left to right in the order said, four, three, eight, and the row builds as a spoken list does
+ * (`building`): each list at its place in the row, the row standing half a pitch right for each list still to come and
+ * closing that half pitch as a glide on the next list's words, so the first list enters under the stem and the row is
+ * centred under the page as it grows. They stood centre, left, right, and read 三、四、八 at rest, against the spoken
+ * 四、三、八 (round 1 of the December edition's review, N10). The page and the row stand on x 960 in both editions: the
+ * Chinese stood 30 px right while the second list's two-line name stood at the left, and in this order that shift held
+ * the finished stage 65 px right for 2.9 s while the offsets were said (off_centre_held, the stretch's audit of
+ * 9 December).
  * The first list's page
  * enters on 「必须留下」, the start of its own words' predicate (0.9 s before 「四种情形」), its rows and name on their
  * own words. In English the bar and
  * the first list enter on its words, which follow the page's within a second and a half. */
-// In Chinese the page, its stem and the lists stand 30 px right of the middle, so the state with the first two lists
-// (the second's name two lines at the left) does not stand 50 px left for 2 s (the engine's off_centre_held).
-const GROUP_X = L(990, 960),
-  LIST_X = L([990, 670, 1310], [960, 700, 1220]),
+const GROUP_X = 960,
+  LIST_X = L([640, 960, 1280], [700, 960, 1220]),
   LIST_Y = L(660, 530),
   LIST_ROWS = [4, 3, 8],
   PAGE_Y = L(340, 350),
@@ -70,7 +75,9 @@ export function pointerStage(s, t, q) {
     // L() reads both editions' values, so the Chinese words are looked up only in Chinese.
     bar = L(true, false) ? saidAt(s, "page", "还列出") : four,
     first = four,
-    lead = q * arrive(t, page);
+    lead = q * arrive(t, page),
+    // The row's offset while lists are still to come: half a pitch for each, closed on each further list's words.
+    dx = building(t, heads, (LIST_X[1] - LIST_X[0]) / 2);
   tile(L("实践与演进", "Practice and Evolution"), GROUP_X, PAGE_Y, 384, lead, { edge: P.authority, h: 96, set: "pages" });
   const names = L(
     [["四种情形"], ["三类定期复盘，", "各自的目的都必须保留"], ["八种风险"]],
@@ -78,9 +85,11 @@ export function pointerStage(s, t, q) {
   );
   const stem = q * arrive(t, bar);
   link(GROUP_X, PAGE_Y + 48, GROUP_X, BAR_Y, { width: WEIGHT, alpha: stem, draw: { t, at: bar }, end: false });
-  line(LIST_X[1], BAR_Y, LIST_X[2], BAR_Y, { color: P.line, width: WEIGHT, alpha: stem });
-  LIST_X.forEach((x, i) => {
-    const a = q * arrive(t, heads[i]),
+  // The bar stands at the whole row's width under the page; the lists hang from it at their places in the building row.
+  line(LIST_X[0], BAR_Y, LIST_X[2], BAR_Y, { color: P.line, width: WEIGHT, alpha: stem });
+  LIST_X.forEach((place, i) => {
+    const x = place + dx,
+      a = q * arrive(t, heads[i]),
       enter = i ? heads[i] : first,
       p = q * arrive(t, enter),
       y = LIST_Y;
@@ -119,7 +128,7 @@ export function pointerStage(s, t, q) {
   // muted under the third list's name, each joining on its words, refused by a cross as 「抵消」 / "offset" is said, so the
   // picture answers the clause (it stood still 6.3 s in Chinese and 4.4 s in English, the picture checks of 9 December).
   // Each part, and the cross at the right, moves the stage's box, so no still state of the lower box lasts 2 s.
-  const offsets = builtNote(t, s, ["eight", L(["表述再流畅、", "付出再多、", "智能体的效率再高"], ["Fluency, ", "effort ", "or Agent efficiency"])], LIST_X[2], LIST_Y + 110 + labelSize(NOTE) / 2 + 20, {
+  const offsets = builtNote(t, s, ["eight", L(["表述再流畅、", "付出再多、", "智能体的效率再高"], ["Fluency, ", "effort ", "or Agent efficiency"])], LIST_X[2] + dx, LIST_Y + 110 + labelSize(NOTE) / 2 + 20, {
       centred: true,
       wholeLines: false,
       width: L(measure("表述再流畅、付出再多、", NOTE) + 2, Infinity),
@@ -127,7 +136,7 @@ export function pointerStage(s, t, q) {
       alpha: q,
     }),
     size = Math.min(26, labelSize(NOTE) * 0.9);
-  cross(LIST_X[2] + offsets.widest / 2 + 16 + size / 2, (offsets.top + offsets.bottom) / 2, size, {
+  cross(LIST_X[2] + dx + offsets.widest / 2 + 16 + size / 2, (offsets.top + offsets.bottom) / 2, size, {
     alpha: q * arrive(t, saidAt(s, "eight", L("抵消", "offset"))),
     width: WEIGHT,
   });

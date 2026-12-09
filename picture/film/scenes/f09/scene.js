@@ -30,6 +30,7 @@ import { LABEL, P } from "../../palette.js";
 import { L, en } from "../../timeline.js";
 import { at } from "../../timing/anchors.js";
 import { clauseStart } from "../../timing/cues.js";
+import { thoughtStart } from "../../timing/pauses.js";
 import { stageIn, stageOut } from "../../timing/stages.js";
 import { scenes } from "../registry.js";
 
@@ -97,37 +98,48 @@ const EDGES = [240, 960, 1680],
   ROW_RULE = 574;
 const B_DY = -54,
   GROUP_TOP = 366;
+/* When the four groups' stage opens: on the first of the words that point to them, and in English on the first word of
+ * the thought, "Framing", the clause that names them (scenes["09"]). */
+const framesAt = (s) => {
+  const pointer = Math.min(...ids(s, ["record", "four-groups"]));
+  return en ? thoughtStart(pointer) : pointer;
+};
 function frameStage(s, t, q) {
   if (q <= 0) return;
   const [record, groups] = ids(s, ["record", "four-groups"]);
-  // The heading, its must bar, and the existing record the answers are written in.
+  // The heading, its must bar, and the existing record the answers are written in. In English the heading and its bar
+  // come with the stage on "Framing", 0.9 s ahead of "four groups of questions", within their clause.
   const heading = L("四组问题", "Four groups of questions"),
     recordName = L("现有的记录", "The existing record"),
     hw = widest(heading),
     rw = widest(recordName, NOTE),
     row = 24 + hw + 48 + 36 + 14 + rw,
     x0 = 960 - row / 2,
-    head = q * arrive(t, groups),
-    // In English the record comes with the heading, 1.2 s before "the existing record" and inside its clause, so three
-    // firm marks stand while the columns wait for their first group (filmkit's thin-during-speech gate).
-    kept = q * arrive(t, L(record, Math.max(groups, record - 1.4)));
+    head = q * arrive(t, L(groups, framesAt(s))),
+    // In English the record's mark comes with the heading, so three firm marks stand from the cut (filmkit's
+    // thin-during-speech gate), and its name 1.4 s before "the existing record", inside its clause (with the mark, on
+    // "Framing", it stood 1.7 s ahead: the sync audit's ahead-in-clause, 9 December).
+    kept = q * arrive(t, L(record, framesAt(s))),
+    keptName = q * arrive(t, L(record, Math.max(framesAt(s), record - 1.4)));
   force("must", x0, 360 + B_DY, 36, head);
   nameText(heading, x0 + 24, 360 + B_DY, { align: "left", alpha: head });
   recordMark(x0 + 24 + hw + 48, 336 + B_DY, 36, 48, { alpha: kept, rows: 2 });
   nameText(recordName, x0 + 24 + hw + 48 + 50, 360 + B_DY, {
     align: "left",
-    alpha: kept,
+    alpha: keptName,
     size: NOTE,
   });
   // The columns stand with the stage, from the first of the words that point to the four groups. Fourth pass: in
-  // English they come 1.4 s before the first group is said, inside the sentence that names the four groups and goes
-  // on to say each (the English grid stood empty 2.3 s on the 0.34.0 timing). The Chinese thought opens with
+  // English they come before the first group is said, inside the sentence that names the four groups and goes on to say
+  // each (the English grid stood empty 2.3 s on the 0.34.0 timing): 1.5 s before it since the cut moved to "Framing",
+  // so the heading's row does not stand alone 1.5 s (sparse_runs 427.57-429.13 at 1.4 s, the stretch's audit of
+  // 9 December). The Chinese thought opens with
   // 「界定问题，」 before the record, so its columns stay with 「现有的记录」, 1.1 s before 「四组问题」: 1.4 s before
   // its first group, the thought's two-second instant would hold only the record, 0.6% of the band and 19% high
   // (filmkit's thin_lit and off_centre gates).
   const said = ids(s, ["who-decides", "problem", "known", "ownership"]),
     pointer = Math.min(record, groups);
-  const columns = q * arrive(t, L(pointer, Math.max(pointer, said[0] - 1.4)));
+  const columns = q * arrive(t, L(pointer, Math.max(pointer, said[0] - 1.5)));
   rails(EDGES[0], EDGES[2], BOARD_TOP, BOARD_BOTTOM, columns);
   stroke(
     () => {
@@ -354,8 +366,10 @@ function caseStage(s, t, q) {
 scenes["09"] = function (s, t) {
   const [constraints, backtest] = ids(s, ["constraints", "this-backtest"]);
   // The four groups' stage cuts in on the first of the words that point to them, 「现有的记录」 / "four groups of
-  // questions".
-  const pointer = Math.min(...ids(s, ["record", "four-groups"]));
+  // questions"; in English on the thought's first word, "Framing", whose clause names the four groups 0.9 s later
+  // (round 1 of the December edition's review, EN-11: on "four" the decision and its depth held over "Framing must
+  // answer" for 1.1 s with no name of it), and the heading comes with the cut (frameStage).
+  const pointer = framesAt(s);
   // The constraints' stage cuts in on their word. The English clause opens on it, so there the cut waits for
   // "also", the latest word whose cut keeps the box's name within 0.5 s of the word's end, and the problem's last item,
   // which joins on its clause's first word (frameStage), stands whole before it (pass 041b: on "must" it stood 0.35 s).

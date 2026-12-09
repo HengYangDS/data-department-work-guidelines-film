@@ -166,10 +166,11 @@ function writeStage(s, t, q) {
     mid(1),
     { align: "left", alpha: q, size: LABEL },
   );
-  // Containment: the file, kept exploratory.
+  // Containment: the file, kept exploratory. The Chinese name is the narration's own 「仍标为探索性的」 (round 1 of the
+  // December edition's review, F1: the name had rendered the English word for word, not the voice's words).
   const e = q * arrive(t, exploratory);
   documentMark(MARK_X - 24, mid(2) - 31, 48, 62, { alpha: e, rows: 2 });
-  nameText(L("已经保持为探索性的", "Kept exploratory"), TEXT_X, mid(2), { align: "left", alpha: e });
+  nameText(L("仍标为探索性的", "Kept exploratory"), TEXT_X, mid(2), { align: "left", alpha: e });
   // Decision: the recommendation, and what is obtained and rechecked meanwhile, an action.
   // Not the whole clause 「建议这次发布不含这项历史结果」, a whole Chinese caption cue: two texts side by side on the one
   // anchor, which read as one sentence, character for character. The English is one text and equals no cue. In

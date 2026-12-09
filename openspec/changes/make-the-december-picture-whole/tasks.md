@@ -108,6 +108,19 @@ that write or churn the script and the modules run here, in the session; only th
       sync report no longer lists the thought as held over (or holds it at most 1.0 s). The audits wait on fresh
       `check`, `narrate`, `assemble:zh` and `assemble:en` nodes.
 
+## 8. The edition review's round-1 picture findings
+
+- [ ] 8.1 Repair the picture findings of the edition review's round 1 that need no new spoken word, in the picture's
+      modules and not in the measure: zh F1 (17.4's label paints the narration's own 「仍标为探索性的」), zh F3 (10.5's
+      label paints the narration's 「截止时点」), zh F2 (28.8's two examples stand as one list under their group, in
+      both editions), zh N10 (25.1's three lists stand in their spoken order), zh N11 (19.5's heading moves to its new
+      place, not repainted there), en EN-10 (24.9 draws no tile before its name), en EN-11 (09.2 and 28.9 cut on the
+      new thought's first word, or the held picture names its first clause). Done when each changed stretch passes the
+      engine's light audit (`filmkit preview <edition> --span <from>-<to> --audit-only`) in both editions and the
+      picture tests pass.
+- [ ] 8.2 Run both editions' picture checks on the repaired picture, under one host ticket. Done when both records
+      carry `verdict: "pass"` with no gated finding.
+
 ## Evidence
 
 `build/evidence/make-the-december-picture-whole/` holds each heavy run's START/DONE lines (`START-*.txt`), the
