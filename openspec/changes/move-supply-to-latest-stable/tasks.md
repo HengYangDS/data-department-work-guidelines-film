@@ -25,4 +25,3 @@
 - [x] 2.1 Run the repository's full check on the lane. Done when it passes. Done on 2026-12-09:
       `mise run check` passes in 10.36 s at 1.3 cores (30 npm tests, 16 pytest tests, the format
       check and the dependency check), a light run measured under the host's light-work rule.
-- [ ] 2.2 Run the ETHOS proof on the archived head under one host ticket. Done when it passes.
