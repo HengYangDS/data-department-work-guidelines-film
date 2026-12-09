@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to the DDWG introduction films and their build are recorded here. The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/), and releases follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
+All notable changes to the DDWG introduction films and their build are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/), and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
@@ -21,7 +21,7 @@ All notable changes to the DDWG introduction films and their build are recorded 
   Chinese and 676 and 932 in English, and one credits block leaves about 1698 and 1605.
 - The review's text quotes the shared definition of 信、达、雅 instead of paraphrasing it, and asks
   for the edition's own runtime instead of a whole multiple of five minutes.
-- The repository runs ETHOS 0.2.0-beta.12 instead of 0.2.0-beta.10, the hosted GitHub job installs
+- The repository runs ETHOS 0.2.0-beta.14 instead of 0.2.0-beta.10, the hosted GitHub job installs
   Mise 2026.11.14 instead of 2026.11.8, and the hosted jobs keep their CI artifacts for 14 days.
 - Mise, npm and uv take a release only once it is a day old: Mise's `minimum_release_age` is 24
   hours, npm reads `min-release-age=1` from the repository's own `.config/npm/npmrc`, and uv's
@@ -39,9 +39,18 @@ All notable changes to the DDWG introduction films and their build are recorded 
   engine stays at mlx-audio 0.5.8 and MLX 0.32.3. No film is rebuilt; the films of 1.3.1 are
   unchanged. The December edition below moves filmkit, the picture packages and the speech
   engine past that supply.
-- coverage stays at 7.17.0, where that supply moved it to 7.17.5: the December lock is
-  coherent only at 7.17.0 without the network, and the bump returns with the next lock
-  refresh that can reach PyPI.
+- The supply moves again to the latest stable releases that are a day old, on the owner's direction
+  of 8 December 2026 for every repository that ETHOS governs: Node 26.14.0 instead of 26.13.1, uv
+  0.13.13 instead of 0.13.10, the hosted GitHub job's Mise 2026.12.5 instead of 2026.11.14, and
+  Prettier 3.10.2, @puppeteer/browsers 3.3.1, HyperFrames 0.10.22 and puppeteer-core 26.0.0, the
+  last across its major. The uv and npm locks take the newest releases their declarations admit,
+  Transformers 5.27.0 and httpx2 2.18.1 among them, and the uv lock gains kernels and tomlkit with
+  Transformers. Python stays at 3.12.16, since `pyproject.toml` declares `>=3.12,<3.15`; filmkit
+  stays at the version the December edition pins, with the speech engine at mlx-audio 0.5.8 and MLX
+  0.32.3, and the undici override at 7.30.2 because 8 is a new major. No film is rebuilt; the films
+  of 1.3.1 are unchanged.
+- coverage moves to 7.18.0, the pin that supply moved it to on 8 December; the December lock is
+  regenerated under the merged declarations, so it takes that release.
 
 ### Removed
 
