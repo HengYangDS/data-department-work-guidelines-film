@@ -57,7 +57,10 @@ measurement — runs as the child of one host ticket, `ethos host run --wait <se
 - [ ] 4.3 Bring every tracked text that describes the edition to it: `README.md`, `CONTRIBUTING.md`, each
       script's release texts, the player summaries in `content/film.toml` and `VERSION`, the release texts and
       the version at the owner's word on the round-0 sheet. Done when no tracked text names the 1.3.1 edition's
-      runtime, chapters, examples or version.
+      runtime, chapters, examples or version. Read 9 December: `VERSION` holds 2.0.0; both scripts' release
+      blocks and `content/film.toml`'s two player summaries carry the approved texts; the README's two
+      statements that name the current edition (`v1.3.1`) and the download example change with the release
+      itself, when 2.0.0 becomes the published edition.
 
 ## 5. Build
 

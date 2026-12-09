@@ -388,7 +388,7 @@ function measureStage(s, t, q) {
     // The flag 0.9 s ahead of its words since the English audit of 9 December: with the table alone the snapshot and the
     // availability time held the mass 128 px left for 1.5 s; the flag's ink at the right ends the run inside 1.4 s, and
     // its name stands well inside the sync audit's 1.5 s lead.
-    f = q * arrive(t, Math.min(flag, changedValues - 1.4)),
+    f = q * arrive(t, en ? Math.min(flag, changedValues - 1.4) : flag),
     cx = 1240;
   tableMark(cx - 60, FLOW_Y - 154, 120, 84, { alpha: ch });
   line(cx - 48, FLOW_Y - 112, cx + 48, FLOW_Y - 112, { color: P.unknown, width: WEIGHT, alpha: ch });

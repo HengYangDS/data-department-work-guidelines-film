@@ -94,9 +94,14 @@ function conditionsStage(s, t, q) {
     lead = q * arrive(t, data);
   const heading = L("八项条件", "All eight conditions"),
     head = q * arrive(t, eight);
+  // The heading and its bar yield as 13.2 begins, with the page mark: the stage turns from "all eight hold" to the label
+  // the data carries, and the twelve names 13.2 keeps (the eight tiles, the data, the lasting system, the tag, and its
+  // own name on the tail's words) then stand under the engine's twelve without the heading (the geometry check of
+  // 9 December read thirteen at 627 s).
+  const yieldHead = 1 - ramp(t, arriveAt(any), 0.4);
   rails(240, 1680, RAILS.top, RAILS.bottom, head);
-  force("must", 960 - widest(heading) / 2 - 24, COND_HEAD_Y, 32, q * arrive(t, hold));
-  nameText(heading, 960, COND_HEAD_Y, { alpha: head });
+  force("must", 960 - widest(heading) / 2 - 24, COND_HEAD_Y, 32, q * arrive(t, hold) * yieldHead);
+  nameText(heading, 960, COND_HEAD_Y, { alpha: head * yieldHead });
   // English, since the round-1 sheet, names no page aloud here: the data page, as 23.2 and 24.9 point to a page, a small
   // page and its name, in the heading's row after it. It points to where 13.1's eight conditions are listed and yields
   // as 13.2 begins, so the stage keeps to twelve names when the data's label joins it (thirteen with the page, the

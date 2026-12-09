@@ -5706,9 +5706,10 @@ function conditionsStage(s, t, q) {
   if (q <= 0) return;
   const [data, system, eight, hold, any] = ids23(s, ["data", "system", "eight", "hold", "any"]), lead = q * arrive(t, data);
   const heading = L("八项条件", "All eight conditions"), head = q * arrive(t, eight);
+  const yieldHead = 1 - ramp(t, arriveAt(any), 0.4);
   rails(240, 1680, RAILS2.top, RAILS2.bottom, head);
-  force("must", 960 - widest6(heading) / 2 - 24, COND_HEAD_Y, 32, q * arrive(t, hold));
-  nameText(heading, 960, COND_HEAD_Y, { alpha: head });
+  force("must", 960 - widest6(heading) / 2 - 24, COND_HEAD_Y, 32, q * arrive(t, hold) * yieldHead);
+  nameText(heading, 960, COND_HEAD_Y, { alpha: head * yieldHead });
   if (en) {
     const px = 960 + widest6(heading) / 2 + 40, page = head * (1 - ramp(t, arriveAt(any), 0.4));
     documentMark(px, COND_HEAD_Y - 16, 24, 32, { alpha: page, rows: 2 });
@@ -7094,11 +7095,11 @@ function returnsStage(s, t, q) {
   nameText(L("智能体的摘要", "The Agent's summary"), 965, 790, { alpha: m });
 }
 var CHECK_SIZE = L(LABEL, NOTE);
-var ROW_Y4 = [650, 695, 740, 785];
+var ROW_Y4 = L([610, 655, 700, 745], [650, 695, 740, 785]);
 var BEND_Y = 572;
 var SPINE_X2 = L(650, 640);
 var PAGE = { w: 128, h: 160, step: 16 };
-var FRONT = [L(1066, 1060), 408];
+var FRONT = [L(1066, 1060), L(368, 408)];
 var NAME_GAP2 = L(60, 20);
 function groupsMark(alpha) {
   const { w, h, step } = PAGE, [fx, fy] = FRONT, behind = [2, 1].map((k) => [fx - k * step, fy - k * step]);
@@ -7136,8 +7137,8 @@ function threeStage(s, t, q) {
   nameText(name, NAME_RIGHT, PILE_Y, { align: "right", alpha: lead });
   if (en) {
     const pileX = FRONT[0] - 2 * PAGE.step + (PAGE.w + 2 * PAGE.step) / 2;
-    tile(PAGES[5][1], pileX, 296, 384, lead, { edge: P.authority, h: 72, set: "pages" });
-    link(pileX, 334, pileX, FRONT[1] - 2 * PAGE.step - 2, { width: WEIGHT, alpha: lead, end: false });
+    tile(PAGES[5][1], pileX, L(256, 296), 384, lead, { edge: P.authority, h: 72, set: "pages" });
+    link(pileX, L(294, 334), pileX, FRONT[1] - 2 * PAGE.step - 2, { width: WEIGHT, alpha: lead, end: false });
   }
   const g = q * arrive(t, version), wayX = FRONT[0] + PAGE.w / 2;
   link(wayX, FRONT[1] + PAGE.h + 4, SPINE_X2, ROW_Y4[0], { route: "vhv", mid: BEND_Y, width: WEIGHT, alpha: g, draw: { t, at: version }, end: false });
@@ -7460,7 +7461,7 @@ function narrowStage(s, t, q) {
 var ids35 = (s, names) => names.map((v) => at(s, v));
 var RAIL_Y = 610;
 var CARD_X3 = L(850, 770);
-var CARD_Y = 420;
+var CARD_Y = L(380, 420);
 var UNSAID_AT = [4.3, 5, 5.7, 8.3, 6.4];
 var X = (i) => 960 + (i - 4) * L(164, 196);
 var STATES = L(
@@ -7474,7 +7475,7 @@ function ladderStage(s, t, q) {
   illustrative(lead);
   line(X(0) - 40, RAIL_Y, X(8) + 40, RAIL_Y, { color: P.line, width: WEIGHT, alpha: lead });
   STATES.forEach((name, i) => {
-    const a = q * (i in said ? arrive(t, said[i]) : later(t, rerun, UNSAID_AT[unsaid.indexOf(i)]));
+    const a = q * (i in said ? arrive(t, said[i]) : later(t, rerun, L(0.3 * (unsaid.indexOf(i) + 1), UNSAID_AT[unsaid.indexOf(i)])));
     ring2(X(i), a);
     nameText(name, X(i), RAIL_Y + 36, { alpha: a, size: NOTE, set: "states", valign: "top" });
   });
@@ -7747,7 +7748,7 @@ function measureStage(s, t, q) {
   nameText(L("快照", "Snapshot"), sx, FLOW_Y + 212, { alpha: k });
   line(sx - 80, FLOW_Y + 120, sx - 80, FLOW_Y + 160, { color: P.evidence, width: WEIGHT, alpha: av });
   nameText(L("可得时间", "Availability time"), sx - 104, FLOW_Y + 140, { align: "right", alpha: av, color: P.evidence });
-  const chAt = L(changedValues, soon2(s, changedValues, availability, 1.55)), ch = q * arrive(t, chAt), f = q * arrive(t, Math.min(flag, changedValues - 1.4)), cx = 1240;
+  const chAt = L(changedValues, soon2(s, changedValues, availability, 1.55)), ch = q * arrive(t, chAt), f = q * arrive(t, en ? Math.min(flag, changedValues - 1.4) : flag), cx = 1240;
   tableMark(cx - 60, FLOW_Y - 154, 120, 84, { alpha: ch });
   line(cx - 48, FLOW_Y - 112, cx + 48, FLOW_Y - 112, { color: P.unknown, width: WEIGHT, alpha: ch });
   nameText(L("历史数值一旦被改动", "Any change to historical values"), cx, FLOW_Y - 200, { alpha: ch, size: NOTE });

@@ -23,7 +23,7 @@ const RAIL_Y = 610,
   CARD_X = L(850, 770),
   // The card 40 px lower since the English audit of 9 December: with the rail it stood 68 px above the content centre
   // while the states to come were still unnamed (the reviewers' 50 px).
-  CARD_Y = 420,
+  CARD_Y = L(380, 420),
   // The five states the narration does not name fill the ladder across the thought, not in a row at its start (English
   // audit of 9 December: at 0.3 s steps the four at the left stood alone against the card and the lit mass held 141 px
   // left of x 960 for 3.75 s; the finished ladder leans 94 px right, so the last one, Blocked, joins after "use" is
@@ -53,7 +53,7 @@ export function ladderStage(s, t, q) {
   illustrative(lead);
   line(X(0) - 40, RAIL_Y, X(8) + 40, RAIL_Y, { color: P.line, width: WEIGHT, alpha: lead });
   STATES.forEach((name, i) => {
-    const a = q * (i in said ? arrive(t, said[i]) : later(t, rerun, UNSAID_AT[unsaid.indexOf(i)]));
+    const a = q * (i in said ? arrive(t, said[i]) : later(t, rerun, L(0.3 * (unsaid.indexOf(i) + 1), UNSAID_AT[unsaid.indexOf(i)])));
     ring(X(i), a);
     nameText(name, X(i), RAIL_Y + 36, { alpha: a, size: NOTE, set: 'states', valign: 'top' });
   });

@@ -79,7 +79,7 @@ function returnsStage(s, t, q) {
  * own clause, so the pile stands alone under 2 s, drawn large enough to cover a twenty-fifth of the picture (the
  * engine's cover gates). */
 const CHECK_SIZE = L(LABEL, NOTE),
-  ROW_Y = [650, 695, 740, 785],
+  ROW_Y = L([610, 655, 700, 745], [650, 695, 740, 785]),
   BEND_Y = 572,
   SPINE_X = L(650, 640);
 /* The three groups, three pages as one stroke: the two behind step up and left and stay closed (only the edges the page
@@ -92,7 +92,7 @@ const PAGE = { w: 128, h: 160, step: 16 },
   // 20 px lower since the English audit of 9 December: the thought's picture (the page's tile over the pile, the pile
   // and its name, the first checks) stood 79 px above the content centre at its instants, 1.2 px past the engine's
   // 77.76 px limit; the tile moves with it, 60 px above the pile's top page.
-  FRONT = [L(1066, 1060), 408],
+  FRONT = [L(1066, 1060), L(368, 408)],
   NAME_GAP = L(60, 20);
 function groupsMark(alpha) {
   const { w, h, step } = PAGE,
@@ -141,8 +141,8 @@ function threeStage(s, t, q) {
   // draws it, gold, stands over the pile with the list's own words, its way down to the pile's top page.
   if (en) {
     const pileX = FRONT[0] - 2 * PAGE.step + (PAGE.w + 2 * PAGE.step) / 2;
-    tile(PAGES[5][1], pileX, 296, 384, lead, { edge: P.authority, h: 72, set: "pages" });
-    link(pileX, 334, pileX, FRONT[1] - 2 * PAGE.step - 2, { width: WEIGHT, alpha: lead, end: false });
+    tile(PAGES[5][1], pileX, L(256, 296), 384, lead, { edge: P.authority, h: 72, set: "pages" });
+    link(pileX, L(294, 334), pileX, FRONT[1] - 2 * PAGE.step - 2, { width: WEIGHT, alpha: lead, end: false });
   }
   // The way leaves the front page alone, down and across to the column's first row; each later row's way down the
   // column is drawn as it is said, so no part of the way waits for a name.
