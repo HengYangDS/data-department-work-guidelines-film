@@ -622,6 +622,13 @@ function safeguardStage(s, t, q) {
     size: NOTE,
     color: P.muted,
   });
+  // Within existing authority, said after the refusal (the whole check of 9 December: the stage held still 3.7 s in
+  // English and 3.8 s in Chinese while it was said): one muted name under the line, on its words.
+  nameText(L("在现有权限内落实", "Within existing authority"), 960, GUARD.line + 34, {
+    alpha: q * arrive(t, cue(s, "现有权限", "existing authority")),
+    size: NOTE,
+    color: P.muted,
+  });
   // The trial: it chooses and verifies the implementation, not whether the obligation applies.
   const tr = q * arrive(t, trial),
     im = q * arrive(t, implementation),

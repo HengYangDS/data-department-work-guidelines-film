@@ -76,8 +76,11 @@ export function nextStage(s, t, q) {
   beats(t, S_X, 270, 46, [forS], { alpha: lead });
   // The chief grade and what the decision owner states, said after the next grade is named (the English audit of
   // 9 December: the stage held still 4.3 s while they were said): two muted names, each on its words.
-  if (en)
-    nameText("The chief grade", 960, NEXT.y - 84, { alpha: q * arrive(t, cue(s, "首席", "the chief grade")), size: NOTE, color: P.muted });
+  nameText(L("首席看决策负责人写明的标准", "The chief grade"), 960, NEXT.y - 84, {
+    alpha: q * arrive(t, cue(s, "首席", "the chief grade")),
+    size: NOTE,
+    color: P.muted,
+  });
   const b = q * arrive(t, requiresB);
   letterTile("B", 980, OWN_Y - 44, b);
   check(1030, OWN_Y - 70, 26, { alpha: b, draw: { t, at: requiresB }, width: WEIGHT });

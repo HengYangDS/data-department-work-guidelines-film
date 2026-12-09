@@ -151,13 +151,12 @@ function conditionsStage(s, t, q) {
   });
   // A limited use needs its own evidence and permission, said after the tag's four words (the English audit of
   // 9 December: the stage held still 3.9 s): one muted name under the tag, on its words.
-  if (en)
-    nameText("Its own evidence and permission", DATA.left + 24, tagTop + 92, {
-      align: "left",
-      alpha: q * arrive(t, cue(s, "自己的证据", "its own evidence")),
-      size: NOTE,
-      color: P.muted,
-    });
+  nameText(L("自己的证据和权限", "Its own evidence and permission"), DATA.left + 24, tagTop + 92, {
+    align: "left",
+    alpha: q * arrive(t, cue(s, "自己的证据", "its own evidence")),
+    size: NOTE,
+    color: P.muted,
+  });
 }
 
 /* Permission before the use (13.3, its first sentence): a time line, the use's start a tick; production evidence
@@ -514,7 +513,9 @@ function listsStage(s, t, q) {
     h: 96,
     set: "pages",
   });
-  const head = q * arrive(t, five),
+  // In Chinese the heading joins 1.4 s ahead of its words, at the stage's first word at the latest: on its own words it
+  // left the tile's name alone for 1.5 s and the frame covered 0 % of the band (the whole check of 9 December).
+  const head = q * arrive(t, en ? five : Math.max(page, five - 1.4)),
     heading = L("五张带有必须条目的清单", "Five more lists with required items");
   link(960, y0 - 112, 960, y0 - 80, { width: WEIGHT, alpha: head, end: false });
   force("must", 960 - widest(heading) / 2 - 24, y0 - 48, 36, head);

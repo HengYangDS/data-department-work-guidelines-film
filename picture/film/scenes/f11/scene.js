@@ -38,6 +38,7 @@ import { NOTE } from "../../naming/terms.js";
 import { LABEL, P } from "../../palette.js";
 import { L } from "../../timeline.js";
 import { at } from "../../timing/anchors.js";
+import { cue } from "../../timing/cues.js";
 import { clamp, ramp } from "../../timing/easing.js";
 import { voiceTime } from "../../timing/pauses.js";
 import { stageIn, stageOut } from "../../timing/stages.js";
@@ -271,22 +272,29 @@ function unknownStage(s, t, q) {
   box(FENCE.left + 10, FENCE.top + 8, 84, FENCE.bottom - FENCE.top - 16, { stroke: P.line, width: WEIGHT, alpha: agentIn, radius: 8 });
   agentMark(FENCE.left + 52, mid, { alpha: agentIn });
   nameText(L("委托范围", "Delegated scope"), FENCE.left + 52, FENCE.bottom + 30, { alpha: agentIn, size: NOTE });
-  // Exploration needs permission too: a seal under the scope, its name and what it covers at its right.
-  const sealed = q * arrive(t, needs),
-    sealY = FENCE.bottom + 22 + SEAL.r;
-  link(SEAL.x, FENCE.bottom, SEAL.x, sealY - SEAL.r - 4, { color: P.authority, width: WEIGHT, alpha: sealed, draw: { t, at: needs }, end: false });
+  // Exploration needs permission too: a seal under the scope, its name and what it covers at its right. The seal and its
+  // name arrive on the word 「权限」 / "Permission" itself since the whole check of 9 December read the name legible
+  // 2.8 s before it in Chinese (the anchor opens with 「要有采集和这项用途的」), and 6 px lower, so the thought's picture
+  // clears the engine's 388.8 px fill.
+  const sealAt = saidAt(s, "needs", L("权限", "Permission")),
+    sealed = q * arrive(t, sealAt),
+    sealY = FENCE.bottom + 22 + SEAL.r + 6;
+  link(SEAL.x, FENCE.bottom, SEAL.x, sealY - SEAL.r - 4, { color: P.authority, width: WEIGHT, alpha: sealed, draw: { t, at: sealAt }, end: false });
   sealMark(SEAL.x, sealY, SEAL.r, { alpha: sealed });
   nameText(L("权限", "Permission"), SEAL.x + 46, sealY - 16, { align: "left", alpha: sealed });
   nameText(L("采集、处理和这项用途", "Acquisition, processing and the intended use"), SEAL.x + 46, sealY + 20, {
     align: "left",
-    color: P.muted,
     alpha: q * later(t, needs, 0.35),
     size: NOTE,
   });
   // Never a durable trusted asset: the way to it refused, the asset at the scope's right.
-  const refused = q * arrive(t, asset);
-  link(FENCE.right + 4, mid, FENCE.right + 64, mid, { width: WEIGHT, alpha: refused, draw: { t, at: asset } });
-  cross(FENCE.right + 34, mid, 26, { alpha: q * later(t, asset, 0.4), width: WEIGHT });
+  // The refused way and its cross on their own words, "but it must not be presented as": the tile still arrives on
+  // "a durable trusted asset" (the whole check of 9 December: set on `asset` alone, the stage held still 4.2 s).
+  const refuseAt = cue(s, "但不能", "but it must"),
+    refused = q * arrive(t, asset),
+    barred = q * arrive(t, refuseAt);
+  link(FENCE.right + 4, mid, FENCE.right + 64, mid, { width: WEIGHT, alpha: barred, draw: { t, at: refuseAt } });
+  cross(FENCE.right + 34, mid, 26, { alpha: q * later(t, refuseAt, 0.4), width: WEIGHT });
   tile(L("长期可信的资产", "A durable trusted asset"), FENCE.right + 72 + ASSET_W / 2, mid, ASSET_W, refused, { edge: P.line });
 }
 
@@ -330,13 +338,16 @@ function pathStage(s, t, q) {
   tableMark(tempX, INPUT_Y - 40, 80, 80, { alpha: temp });
   nameText(tempName, tempX + 100, INPUT_Y, { align: "left", alpha: temp });
   const fast = q * arrive(t, quickly);
-  link(960, GATHER_Y, 960, GEAR_Y - reach, { width: WEIGHT, alpha: fast, draw: { t, at: quickly }, end: false });
+  // The way down, to the gate, draws from the stage's own first words since the whole check of 9 December: drawn from
+  // 「快速推进」 alone, the opening stood 95 px high and covered 6.5 % of the band for 2.5 s. The gear still turns on its
+  // own word, in the gap the two ways leave for it.
+  link(960, GATHER_Y, 960, GEAR_Y - reach, { width: WEIGHT, alpha: lead, draw: { t, at: code }, end: false });
   gearMark(960, GEAR_Y, GEAR_R, { alpha: fast, turn: clamp((voiceTime(t) - voiceTime(arriveAt(quickly))) / 2) * Math.PI });
   nameText(L("快速推进", "Move quickly"), 960 - GEAR_R * 1.32 - 16, GEAR_Y, { align: "right", alpha: fast });
   // The way on from the gear, its gate, and the paths beyond.
   const gateIn = q * arrive(t, fit),
     gateName = L("证明适合", ["Shown fit", "for that use"]);
-  link(960, GEAR_Y + reach, 960, GATE_Y - 10, { width: WEIGHT, alpha: fast, draw: { t, at: quickly }, end: false });
+  link(960, GEAR_Y + reach, 960, GATE_Y - 10, { width: WEIGHT, alpha: lead, draw: { t, at: code }, end: false });
   box(886, GATE_Y - 6, 148, 12, { fill: P.ink, alpha: gateIn, radius: 3 });
   force("must", 1066, GATE_Y, L(32, 60), gateIn);
   nameText(gateName, 1090, GATE_Y, { align: "left", alpha: gateIn, size: NOTE });

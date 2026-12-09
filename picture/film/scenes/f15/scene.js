@@ -255,8 +255,10 @@ function partsStage(s, t, q) {
   );
   // The handoff's own three things, said after the four parts are named (the English audit of 9 December: the card held
   // still 5.3 s while they were said): named in one muted row under the card, each on its words.
-  if (en) {
-    const handoff = ["The owner", "The recovery path", "Who approves irreversible actions"],
+  {
+    const handoff = en
+        ? ["The owner", "The recovery path", "Who approves irreversible actions"]
+        : ["负责人", "恢复路径", "不可逆操作的批准人"],
       wide = handoff.map((v) => measure(v, NOTE)),
       gap3 = 1.6 * 24.64,
       left3 = 960 - (wide.reduce((a, b) => a + b, 0) + gap3 * 2) / 2;
@@ -264,7 +266,10 @@ function partsStage(s, t, q) {
     handoff.forEach((v, r) => {
       nameText(v, x3, CARD.bottom + 36, {
         align: "left",
-        alpha: q * arrive(t, [cue(s, "负责人", "the owner"), cue(s, "恢复路径", "the recovery path"), cue(s, "不可逆", "irreversible actions")][r]),
+        alpha: q * arrive(t,
+          en
+            ? [cue(s, "负责人", "the owner"), cue(s, "恢复路径", "the recovery path"), cue(s, "不可逆", "irreversible actions")][r]
+            : [cue(s, "负责人", "the owner"), cue(s, "恢复路径", "the recovery path"), cue(s, "不可逆", "irreversible actions")][r]),
         size: NOTE,
         color: P.muted,
       });

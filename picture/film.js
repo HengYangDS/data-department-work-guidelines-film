@@ -2986,7 +2986,7 @@ function limitsStage(s, t, q) {
     ROW_Y[3],
     { align: "left", alpha: own, size: NOTE }
   );
-  const judged = q * arrive(t, expertise), refused = q * arrive(t, grantsNo), sealed = q * arrive(t, word), y = ROW_Y[4], judgment = L("专业判断", "Professional judgment"), judgeLeft = endingAt([154, measure(judgment)], [0]);
+  const judged = q * arrive(t, expertise), refused = q * arrive(t, L(Math.max(at(s, "competent"), grantsNo - 1.4), grantsNo)), sealed = q * arrive(t, word), y = ROW_Y[4], judgment = L("专业判断", "Professional judgment"), judgeLeft = endingAt([154, measure(judgment)], [0]);
   personMark(judgeLeft + 20, y + 4, {
     alpha: q * arrive(t, at(s, "competent")),
     size: 0.85
@@ -5387,19 +5387,18 @@ function unknownStage(s, t, q) {
   box(FENCE.left + 10, FENCE.top + 8, 84, FENCE.bottom - FENCE.top - 16, { stroke: P.line, width: WEIGHT, alpha: agentIn, radius: 8 });
   agentMark(FENCE.left + 52, mid, { alpha: agentIn });
   nameText(L("委托范围", "Delegated scope"), FENCE.left + 52, FENCE.bottom + 30, { alpha: agentIn, size: NOTE });
-  const sealed = q * arrive(t, needs), sealY = FENCE.bottom + 22 + SEAL.r;
-  link(SEAL.x, FENCE.bottom, SEAL.x, sealY - SEAL.r - 4, { color: P.authority, width: WEIGHT, alpha: sealed, draw: { t, at: needs }, end: false });
+  const sealAt = saidAt(s, "needs", L("权限", "Permission")), sealed = q * arrive(t, sealAt), sealY = FENCE.bottom + 22 + SEAL.r + 6;
+  link(SEAL.x, FENCE.bottom, SEAL.x, sealY - SEAL.r - 4, { color: P.authority, width: WEIGHT, alpha: sealed, draw: { t, at: sealAt }, end: false });
   sealMark(SEAL.x, sealY, SEAL.r, { alpha: sealed });
   nameText(L("权限", "Permission"), SEAL.x + 46, sealY - 16, { align: "left", alpha: sealed });
   nameText(L("采集、处理和这项用途", "Acquisition, processing and the intended use"), SEAL.x + 46, sealY + 20, {
     align: "left",
-    color: P.muted,
     alpha: q * later(t, needs, 0.35),
     size: NOTE
   });
-  const refused = q * arrive(t, asset);
-  link(FENCE.right + 4, mid, FENCE.right + 64, mid, { width: WEIGHT, alpha: refused, draw: { t, at: asset } });
-  cross(FENCE.right + 34, mid, 26, { alpha: q * later(t, asset, 0.4), width: WEIGHT });
+  const refuseAt = cue(s, "但不能", "but it must"), refused = q * arrive(t, asset), barred = q * arrive(t, refuseAt);
+  link(FENCE.right + 4, mid, FENCE.right + 64, mid, { width: WEIGHT, alpha: barred, draw: { t, at: refuseAt } });
+  cross(FENCE.right + 34, mid, 26, { alpha: q * later(t, refuseAt, 0.4), width: WEIGHT });
   tile(L("长期可信的资产", "A durable trusted asset"), FENCE.right + 72 + ASSET_W / 2, mid, ASSET_W, refused, { edge: P.line });
 }
 var INPUT_Y = 410;
@@ -5420,11 +5419,11 @@ function pathStage(s, t, q) {
   tableMark(tempX, INPUT_Y - 40, 80, 80, { alpha: temp });
   nameText(tempName, tempX + 100, INPUT_Y, { align: "left", alpha: temp });
   const fast = q * arrive(t, quickly);
-  link(960, GATHER_Y, 960, GEAR_Y - reach, { width: WEIGHT, alpha: fast, draw: { t, at: quickly }, end: false });
+  link(960, GATHER_Y, 960, GEAR_Y - reach, { width: WEIGHT, alpha: lead, draw: { t, at: code }, end: false });
   gearMark(960, GEAR_Y, GEAR_R, { alpha: fast, turn: clamp((voiceTime(t) - voiceTime(arriveAt(quickly))) / 2) * Math.PI });
   nameText(L("快速推进", "Move quickly"), 960 - GEAR_R * 1.32 - 16, GEAR_Y, { align: "right", alpha: fast });
   const gateIn = q * arrive(t, fit), gateName = L("证明适合", ["Shown fit", "for that use"]);
-  link(960, GEAR_Y + reach, 960, GATE_Y - 10, { width: WEIGHT, alpha: fast, draw: { t, at: quickly }, end: false });
+  link(960, GEAR_Y + reach, 960, GATE_Y - 10, { width: WEIGHT, alpha: lead, draw: { t, at: code }, end: false });
   box(886, GATE_Y - 6, 148, 12, { fill: P.ink, alpha: gateIn, radius: 3 });
   force("must", 1066, GATE_Y, L(32, 60), gateIn);
   nameText(gateName, 1090, GATE_Y, { align: "left", alpha: gateIn, size: NOTE });
@@ -5737,13 +5736,12 @@ function conditionsStage(s, t, q) {
     text(v, x, tagTop + 26, NOTE, { align: "left", alpha: q * arrive(t, words[i]), whole, set: "labels" });
     x += measure(v, NOTE) + gap;
   });
-  if (en)
-    nameText("Its own evidence and permission", DATA.left + 24, tagTop + 92, {
-      align: "left",
-      alpha: q * arrive(t, cue(s, "自己的证据", "its own evidence")),
-      size: NOTE,
-      color: P.muted
-    });
+  nameText(L("自己的证据和权限", "Its own evidence and permission"), DATA.left + 24, tagTop + 92, {
+    align: "left",
+    alpha: q * arrive(t, cue(s, "自己的证据", "its own evidence")),
+    size: NOTE,
+    color: P.muted
+  });
 }
 var USE_LINE = { left: 360, right: 1480, y: 620 };
 var BEGINS_X = 1e3;
@@ -5953,7 +5951,7 @@ function listsStage(s, t, q) {
     h: 96,
     set: "pages"
   });
-  const head = q * arrive(t, five), heading = L("五张带有必须条目的清单", "Five more lists with required items");
+  const head = q * arrive(t, en ? five : Math.max(page, five - 1.4)), heading = L("五张带有必须条目的清单", "Five more lists with required items");
   link(960, y0 - 112, 960, y0 - 80, { width: WEIGHT, alpha: head, end: false });
   force("must", 960 - widest6(heading) / 2 - 24, y0 - 48, 36, head);
   nameText(heading, 960, y0 - 48, { alpha: head });
@@ -6104,7 +6102,7 @@ function checksStage(s, t, q) {
   force("must", BLOCK_X - widest7(said) / 2 - 24, PATH.y + 136, 36, e);
   nameText(said, BLOCK_X, PATH.y + 136, { alpha: e });
 }
-var DX2 = L(0, 30);
+var DX2 = L(0, 12);
 var SCOPE = { x: 960 + DX2, y: 590 };
 var OWNER = { x: L(1180, 1250), y: 344 };
 var RECORD = { left: L(700, 660), top: 290, w: 96, h: 120 };
@@ -6306,13 +6304,16 @@ function partsStage(s, t, q) {
       }
     }
   );
-  if (en) {
-    const handoff = ["The owner", "The recovery path", "Who approves irreversible actions"], wide = handoff.map((v) => measure(v, NOTE)), gap3 = 1.6 * 24.64, left3 = 960 - (wide.reduce((a, b) => a + b, 0) + gap3 * 2) / 2;
+  {
+    const handoff = en ? ["The owner", "The recovery path", "Who approves irreversible actions"] : ["负责人", "恢复路径", "不可逆操作的批准人"], wide = handoff.map((v) => measure(v, NOTE)), gap3 = 1.6 * 24.64, left3 = 960 - (wide.reduce((a, b) => a + b, 0) + gap3 * 2) / 2;
     let x3 = left3;
     handoff.forEach((v, r) => {
       nameText(v, x3, CARD4.bottom + 36, {
         align: "left",
-        alpha: q * arrive(t, [cue(s, "负责人", "the owner"), cue(s, "恢复路径", "the recovery path"), cue(s, "不可逆", "irreversible actions")][r]),
+        alpha: q * arrive(
+          t,
+          en ? [cue(s, "负责人", "the owner"), cue(s, "恢复路径", "the recovery path"), cue(s, "不可逆", "irreversible actions")][r] : [cue(s, "负责人", "the owner"), cue(s, "恢复路径", "the recovery path"), cue(s, "不可逆", "irreversible actions")][r]
+        ),
         size: NOTE,
         color: P.muted
       });
@@ -7229,7 +7230,7 @@ function firstStage2(s, t, q) {
 }
 var TOP = 82;
 var LOW2 = 614;
-var CARD_X2 = L(680, 650);
+var CARD_X2 = L(680, 690);
 var M = chartOf({ x0: CARD_X2 - 170, x1: CARD_X2 + 330, axis: 455 + TOP, cy: 400 + TOP, sy: 0.3 });
 var GEAR_X3 = CARD_X2 + 40;
 var RING_X = 1340;
@@ -7246,13 +7247,13 @@ function dutyStage2(s, t, q) {
   cross((CARD_X2 + 158 + RING_X - 50) / 2, 405 + TOP, 26, { alpha: q * later(t, said, 0.45), width: WEIGHT });
   neededRing(RING_X, 405 + TOP, { alpha: i, r: 28 });
   nameText(L("当时可以获得的信息", ["Information", "available then"]), RING_X, TOP + L(348, 328), { alpha: i });
-  const g = q * arrive(t, replace), gname = L("替换或剔除", "Replaced or excluded");
-  link(GEAR_X3, 484 + TOP, GEAR_X3, LOW2 - 36, { width: WEIGHT, alpha: g, draw: { t, at: replace }, end: false });
-  gearMark(GEAR_X3, LOW2, 28, { alpha: g });
-  force("must", GEAR_X3 - widest14(gname) / 2 - 24, LOW2 + 70, 32, g);
-  nameText(gname, GEAR_X3, LOW2 + 70, { alpha: g });
+  const gearX = L(GEAR_X3, GEAR_X3 + 60), g = q * arrive(t, replace), gname = L("替换或剔除", "Replaced or excluded");
+  link(gearX, 484 + TOP, gearX, LOW2 - 36, { width: WEIGHT, alpha: g, draw: { t, at: replace }, end: false });
+  gearMark(gearX, LOW2, 28, { alpha: g });
+  force("must", gearX - 40 - widest14(gname) - 24, LOW2 + 70, 32, g);
+  nameText(gname, gearX - 40, LOW2 + 70, { align: "right", alpha: g });
   const r = q * arrive(t, rerun);
-  link(GEAR_X3 + 38, LOW2, RERUN.x - 8, LOW2, { width: WEIGHT, alpha: r, draw: { t, at: rerun } });
+  link(gearX + 38, LOW2, RERUN.x - 8, LOW2, { width: WEIGHT, alpha: r, draw: { t, at: rerun } });
   backtestCard(RERUN.x, LOW2 - 85, RERUN.w, 150, { alpha: r, name: 0, rise: 70 });
   nameText(L("重新运行受影响的结果", "The affected results rerun"), RERUN.x + RERUN.w / 2, LOW2 + 122, { alpha: r });
   const a = q * arrive(t, admission);
@@ -7347,23 +7348,24 @@ function gapStage2(s, t, q) {
 function nextStage(s, t, q) {
   if (q <= 0) return;
   const [unknown, validity, vendor, snap, history, recheck, admission] = ids33(s, ["unknown", "validity", "vendor", "snap", "history", "recheck", "admission-2"]), lead = q * arrive(t, unknown), unproved = q * arrive(t, validity), on = (v) => q * arrive(t, v), hop = (x1, x2, a, b) => link(x1, 700, x2, 700, { width: WEIGHT, alpha: on(Math.max(a, b)), draw: { t, at: Math.max(a, b) } });
+  const rowVendor = L(ROW.vendor, 620), rowItems = L(ROW.items, 820);
   illustrative(lead);
   snapshot(lead, lead);
   extensionTag(G.x1, TAG_Y, lead);
   nameText(L("可得时间不明", "Availability is unknown"), MIDX, OVER_Y, { alpha: lead });
   line(GAP[0], BAND_Y, GAP[1], BAND_Y, { color: P.unknown, width: WEIGHT, alpha: unproved });
   nameText(L("当时的有效性", "Point-in-time validity"), MIDX, L(608, 600), { color: P.unknown, alpha: unproved });
-  const first = L("更正前的快照", "The earlier snapshot"), second = L("更正记录", "Correction history"), reach = ROW.items + 68 + Math.max(measure(first, LABEL), measure(second, LABEL)) + 24, top = L(672, 662), bottom = 752, way = (x1, y1, x2, y2, mid, a, b, end = true) => link(x1, y1, x2, y2, { route: "hvh", mid, width: WEIGHT, alpha: on(Math.max(a, b)), draw: { t, at: Math.max(a, b) }, end });
-  documentMark(ROW.vendor - 28, 665, 56, 70, { alpha: on(vendor), rows: 2 });
-  nameText(L("供应商", "The vendor"), ROW.vendor, 786, { alpha: on(vendor) });
-  documentMark(ROW.items, top - 30, 48, 60, { alpha: on(snap), rows: 2 });
-  nameText(first, ROW.items + 68, top, { align: "left", alpha: on(snap) });
-  recordMark(ROW.items, bottom - 30, 48, 60, { alpha: on(history) });
-  nameText(second, ROW.items + 68, bottom, { align: "left", alpha: on(history) });
+  const first = L("更正前的快照", "The earlier snapshot"), second = L("更正记录", "Correction history"), reach = rowItems + 68 + Math.max(measure(first, LABEL), measure(second, LABEL)) + 24, top = L(672, 662), bottom = 752, way = (x1, y1, x2, y2, mid, a, b, end = true) => link(x1, y1, x2, y2, { route: "hvh", mid, width: WEIGHT, alpha: on(Math.max(a, b)), draw: { t, at: Math.max(a, b) }, end });
+  documentMark(rowVendor - 28, 665, 56, 70, { alpha: on(vendor), rows: 2 });
+  nameText(L("供应商", "The vendor"), rowVendor, 786, { alpha: on(vendor) });
+  documentMark(rowItems, top - 30, 48, 60, { alpha: on(snap), rows: 2 });
+  nameText(first, rowItems + 68, top, { align: "left", alpha: on(snap) });
+  recordMark(rowItems, bottom - 30, 48, 60, { alpha: on(history) });
+  nameText(second, rowItems + 68, bottom, { align: "left", alpha: on(history) });
   gearMark(ROW.gear, 700, 28, { alpha: on(recheck) });
   nameText(L("重新核对可得时间", "Recheck availability"), ROW.gear, 786, { alpha: on(recheck) });
   tile(L("用途准入", "Use admission"), ROW.tile, 700, 260, on(admission), { edge: P.authority });
-  const fork = ROW.vendor + 36, into = ROW.items - 16;
+  const fork = rowVendor + 36, into = rowItems - 16;
   way(fork, 700, into, top, (fork + into) / 2, vendor, snap);
   way(fork, 700, into, bottom, (fork + into) / 2, vendor, history);
   way(reach, top, ROW.gear - 50, 700, (reach + ROW.gear - 50) / 2, snap, recheck);
@@ -8086,6 +8088,11 @@ function safeguardStage(s, t, q) {
     size: NOTE,
     color: P.muted
   });
+  nameText(L("在现有权限内落实", "Within existing authority"), 960, GUARD.line + 34, {
+    alpha: q * arrive(t, cue(s, "现有权限", "existing authority")),
+    size: NOTE,
+    color: P.muted
+  });
   const tr = q * arrive(t, trial), im = q * arrive(t, implementation), gx = L(640, 540);
   gearMark(gx, GUARD.row, 28, { alpha: tr, turn: clamp((voiceTime(t) - voiceTime(arriveAt(trial))) / 3) * (Math.PI / 2) });
   nameText(L("试行", "The trial"), gx, GUARD.row + 70, { alpha: tr });
@@ -8480,6 +8487,12 @@ function verifyStage(s, t, q) {
   const r = q * arrive(t, repeated), dx = L(0, -40), gx = 1130 + dx;
   [710, 790, 870].forEach((x, i) => box(x + dx - 14, VER.mech - 14, 28, 28, { fill: P.unknown, alpha: q * later(t, repeated, 0.3 * i), radius: 4 }));
   nameText(L("同类的紧急例外反复出现", "Repeated emergency exceptions of one kind"), 790 + dx, L(VER.mech + 56, VER.mech + 70), { alpha: r, size: NOTE });
+  if (!en)
+    nameText("补全记录、复查原因", 960, VER.tiles + 58, {
+      alpha: q * arrive(t, cue(s, "补全记录", "complete the record")),
+      size: NOTE,
+      color: P.muted
+    });
   const m = q * arrive(t, mustMech), mech = q * arrive(t, mechanism), mechName = L("机制问题", "A mechanism problem");
   link(900 + dx, VER.mech, gx - 44, VER.mech, { width: WEIGHT, alpha: m, draw: { t, at: mustMech }, end: false });
   gearMark(gx, VER.mech, 26, { alpha: mech });
@@ -9279,8 +9292,11 @@ function nextStage2(s, t, q) {
   letterTile("S", S_X, 270, lead);
   beats(t, A_X, 270, 46, [forA], { alpha: lead });
   beats(t, S_X, 270, 46, [forS], { alpha: lead });
-  if (en)
-    nameText("The chief grade", 960, NEXT.y - 84, { alpha: q * arrive(t, cue(s, "首席", "the chief grade")), size: NOTE, color: P.muted });
+  nameText(L("首席看决策负责人写明的标准", "The chief grade"), 960, NEXT.y - 84, {
+    alpha: q * arrive(t, cue(s, "首席", "the chief grade")),
+    size: NOTE,
+    color: P.muted
+  });
   const b = q * arrive(t, requiresB);
   letterTile("B", 980, OWN_Y2 - 44, b);
   check(1030, OWN_Y2 - 70, 26, { alpha: b, draw: { t, at: requiresB }, width: WEIGHT });
@@ -9677,7 +9693,7 @@ var PERIODS = [630, 810, 990, 1170];
 function promoteStage(s, t, q) {
   if (q <= 0) return;
   ctx.save();
-  ctx.translate(0, -30);
+  ctx.translate(0, L(-14, -30));
   const [consecutive, sOrA, actual, carrying, promoted] = ids47(s, ["consecutive", "s-or-a", "actual", "carrying", "promoted"]);
   const lineAt = consecutive, c0 = q * arrive(t, lineAt), c = q * arrive(t, consecutive), mid = (PERIODS[1] + PERIODS[3]) / 2;
   line(PERIODS[0] - 20, 500, 1310, 500, { color: P.line, width: WEIGHT, alpha: c0 });

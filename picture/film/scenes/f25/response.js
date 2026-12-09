@@ -19,6 +19,7 @@ import { NOTE } from "../../naming/terms.js";
 import { LABEL, P } from "../../palette.js";
 import { L, en } from "../../timeline.js";
 import { at } from "../../timing/anchors.js";
+import { cue } from "../../timing/cues.js";
 import { clamp } from "../../timing/easing.js";
 import { voiceTime } from "../../timing/pauses.js";
 
@@ -213,6 +214,15 @@ export function verifyStage(s, t, q) {
     gx = 1130 + dx;
   [710, 790, 870].forEach((x, i) => box(x + dx - 14, VER.mech - 14, 28, 28, { fill: P.unknown, alpha: q * later(t, repeated, 0.3 * i), radius: 4 }));
   nameText(L("同类的紧急例外反复出现", "Repeated emergency exceptions of one kind"), 790 + dx, L(VER.mech + 56, VER.mech + 70), { alpha: r, size: NOTE });
+  // The correction's own two acts, said after its name (the whole check of 9 December: the stage held still 3.7 s while
+  // 「核验修正、补全记录、复查原因」 was said, and the name above can lead its clause by no more than 0.3 s): a muted
+  // line under 「核验修正」, on its words.
+  if (!en)
+    nameText("补全记录、复查原因", 960, VER.tiles + 58, {
+      alpha: q * arrive(t, cue(s, "补全记录", "complete the record")),
+      size: NOTE,
+      color: P.muted,
+    });
   const m = q * arrive(t, mustMech),
     mech = q * arrive(t, mechanism),
     mechName = L("机制问题", "A mechanism problem");

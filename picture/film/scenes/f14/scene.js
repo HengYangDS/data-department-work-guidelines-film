@@ -217,8 +217,9 @@ function checksStage(s, t, q) {
  * it, each named on its words, written into the existing work record at the top left as it is said. The stage is cut
  * on 「实质改变」 / "materially", the scope's words just said, so the scope never stands alone and thin for 2 s; it
  * stands at the centre, so each later state stands centred too (D-69 rule 3 and the engine's gates, the second pass). */
-// The English names at the left are longer, so its stage stands 30 px further right.
-const DX = L(0, 30),
+// The English names at the left are longer, so its stage stands further right; 12 px since the whole check of
+// 9 December, whose review read the build 91.3 px right (the limit 90).
+const DX = L(0, 12),
   SCOPE = { x: 960 + DX, y: 590 },
   // 16 px higher, and the decision's name 60 px under the owner's, so the two names, both right-aligned, stand a full
   // em and more apart (the English reading of chapters 6 to 11, finding 10).

@@ -104,7 +104,7 @@ const TOP = 82,
   // its must bar, with the card and the open place, do not pull the lit mass more than 90 px left (rule 3 as this
   // release's engine applies it); in English the card 10 px left.
   LOW = 614,
-  CARD_X = L(680, 650),
+  CARD_X = L(680, 690),
   M = chartOf({ x0: CARD_X - 170, x1: CARD_X + 330, axis: 455 + TOP, cy: 400 + TOP, sy: 0.3 }),
   // The gear stands under the card's right half, so it and its must bar sit nearer the centre.
   GEAR_X = CARD_X + 40,
@@ -130,14 +130,18 @@ export function dutyStage(s, t, q) {
   // Named above its open place, 10 px clear of it, so the name keeps clear of use admission's tile and of the rerun's
   // card below, and the stage's box does not reach right of the tile (the English name on two lines).
   nameText(L("当时可以获得的信息", ["Information", "available then"]), RING_X, TOP + L(348, 328), { alpha: i });
-  const g = q * arrive(t, replace),
+  // The gear, its bar and its name 60 px further right in English since the whole check of 9 December: they joined the
+  // card's left mass while the refused phrase was said, and the mass held 116 px left of x 960 for 1.5 s.
+  const gearX = L(GEAR_X, GEAR_X + 60),
+    g = q * arrive(t, replace),
     gname = L("替换或剔除", "Replaced or excluded");
-  link(GEAR_X, 484 + TOP, GEAR_X, LOW - 36, { width: WEIGHT, alpha: g, draw: { t, at: replace }, end: false });
-  gearMark(GEAR_X, LOW, 28, { alpha: g });
-  force("must", GEAR_X - widest(gname) / 2 - 24, LOW + 70, 32, g);
-  nameText(gname, GEAR_X, LOW + 70, { alpha: g });
+  link(gearX, 484 + TOP, gearX, LOW - 36, { width: WEIGHT, alpha: g, draw: { t, at: replace }, end: false });
+  gearMark(gearX, LOW, 28, { alpha: g });
+  // The gear's name now ends 40 px left of the gear: moved right, it ran into the way from the rerun card.
+  force("must", gearX - 40 - widest(gname) - 24, LOW + 70, 32, g);
+  nameText(gname, gearX - 40, LOW + 70, { align: "right", alpha: g });
   const r = q * arrive(t, rerun);
-  link(GEAR_X + 38, LOW, RERUN.x - 8, LOW, { width: WEIGHT, alpha: r, draw: { t, at: rerun } });
+  link(gearX + 38, LOW, RERUN.x - 8, LOW, { width: WEIGHT, alpha: r, draw: { t, at: rerun } });
   backtestCard(RERUN.x, LOW - 85, RERUN.w, 150, { alpha: r, name: 0, rise: 70 });
   nameText(L("重新运行受影响的结果", "The affected results rerun"), RERUN.x + RERUN.w / 2, LOW + 122, { alpha: r });
   const a = q * arrive(t, admission);

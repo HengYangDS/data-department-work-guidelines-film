@@ -103,6 +103,9 @@ export function nextStage(s, t, q) {
     unproved = q * arrive(t, validity),
     on = (v) => q * arrive(t, v),
     hop = (x1, x2, a, b) => link(x1, 700, x2, 700, { width: WEIGHT, alpha: on(Math.max(a, b)), draw: { t, at: Math.max(a, b) } });
+  // The vendor and its two things 60 px right in English since the whole check of 9 December: the mass held 116 px
+  // left of x 960 for 1.5 s while "replaced or excluded" was said.
+  const rowVendor = L(ROW.vendor, 620), rowItems = L(ROW.items, 820);
   illustrative(lead);
   snapshot(lead, lead);
   extensionTag(G.x1, TAG_Y, lead);
@@ -114,23 +117,23 @@ export function nextStage(s, t, q) {
   // The vendor holds both things to obtain, side by side, and the recheck needs both: the earlier snapshot and the correction history are not steps of one another.
   const first = L('更正前的快照', 'The earlier snapshot'),
     second = L('更正记录', 'Correction history'),
-    reach = ROW.items + 68 + Math.max(measure(first, LABEL), measure(second, LABEL)) + 24,
+    reach = rowItems + 68 + Math.max(measure(first, LABEL), measure(second, LABEL)) + 24,
     // The upper item's page stands clear of the validity's name above it (20 px in Chinese, 10 px or more in English).
     top = L(672, 662),
     bottom = 752,
     way = (x1, y1, x2, y2, mid, a, b, end = true) =>
       link(x1, y1, x2, y2, { route: 'hvh', mid, width: WEIGHT, alpha: on(Math.max(a, b)), draw: { t, at: Math.max(a, b) }, end });
-  documentMark(ROW.vendor - 28, 665, 56, 70, { alpha: on(vendor), rows: 2 });
-  nameText(L('供应商', 'The vendor'), ROW.vendor, 786, { alpha: on(vendor) });
-  documentMark(ROW.items, top - 30, 48, 60, { alpha: on(snap), rows: 2 });
-  nameText(first, ROW.items + 68, top, { align: 'left', alpha: on(snap) });
-  recordMark(ROW.items, bottom - 30, 48, 60, { alpha: on(history) });
-  nameText(second, ROW.items + 68, bottom, { align: 'left', alpha: on(history) });
+  documentMark(rowVendor - 28, 665, 56, 70, { alpha: on(vendor), rows: 2 });
+  nameText(L('供应商', 'The vendor'), rowVendor, 786, { alpha: on(vendor) });
+  documentMark(rowItems, top - 30, 48, 60, { alpha: on(snap), rows: 2 });
+  nameText(first, rowItems + 68, top, { align: 'left', alpha: on(snap) });
+  recordMark(rowItems, bottom - 30, 48, 60, { alpha: on(history) });
+  nameText(second, rowItems + 68, bottom, { align: 'left', alpha: on(history) });
   gearMark(ROW.gear, 700, 28, { alpha: on(recheck) });
   nameText(L('重新核对可得时间', 'Recheck availability'), ROW.gear, 786, { alpha: on(recheck) });
   tile(L('用途准入', 'Use admission'), ROW.tile, 700, 260, on(admission), { edge: P.authority });
-  const fork = ROW.vendor + 36,
-    into = ROW.items - 16;
+  const fork = rowVendor + 36,
+    into = rowItems - 16;
   way(fork, 700, into, top, (fork + into) / 2, vendor, snap);
   way(fork, 700, into, bottom, (fork + into) / 2, vendor, history);
   way(reach, top, ROW.gear - 50, 700, (reach + ROW.gear - 50) / 2, snap, recheck);

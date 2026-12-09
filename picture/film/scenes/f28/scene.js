@@ -325,9 +325,10 @@ function promoteStage(s, t, q) {
   if (q <= 0) return;
   // The stage 30 px higher since the English audit of 9 December: its thought's picture stood 81 px below y 500 (the
   // engine's 77.76 px limit) and its finished state 71 px below y 510 for 3 s (the reviewers' 50 px). The marks keep
-  // their places among themselves; the whole stage is composed 30 px up.
+  // their places among themselves; the whole stage is composed 30 px up in English and 46 in Chinese, whose own
+  // finished state stood 65 px low in the whole check of 9 December.
   ctx.save();
-  ctx.translate(0, -30);
+  ctx.translate(0, L(-14, -30));
   const [consecutive, sOrA, actual, carrying, promoted] = ids(s, ["consecutive", "s-or-a", "actual", "carrying", "promoted"]);
   const lineAt = consecutive,
     c0 = q * arrive(t, lineAt),

@@ -366,7 +366,9 @@ function limitsStage(s, t, q) {
   );
   // Professional judgment belongs to the competent; it grants no authority: a refused way to the seal.
   const judged = q * arrive(t, expertise),
-    refused = q * arrive(t, grantsNo),
+    // The refused way and its cross 1.4 s ahead in Chinese since the whole check of 9 December: the stage held still
+    // 3.57 s while "but professional ability itself grants no" was said, the marks all placed by 172.5.
+    refused = q * arrive(t, L(Math.max(at(s, "competent"), grantsNo - 1.4), grantsNo)),
     sealed = q * arrive(t, word),
     y = ROW_Y[4],
     judgment = L("专业判断", "Professional judgment"),
