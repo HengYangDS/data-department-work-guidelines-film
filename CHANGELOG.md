@@ -23,6 +23,16 @@ All notable changes to the DDWG introduction films and their build are recorded 
   filmkit stays at 0.22.3, and with it HyperFrames 0.9.46 and the undici override, and the speech
   engine stays at mlx-audio 0.5.8 and MLX 0.32.3. No film is rebuilt; the films of 1.3.1 are
   unchanged.
+- The supply moves again to the latest stable releases that are a day old, on the owner's direction
+  of 8 December 2026 for every repository that ETHOS governs: Node 26.14.0 instead of 26.13.1, uv
+  0.13.13 instead of 0.13.10, the hosted GitHub job's Mise 2026.12.5 instead of 2026.11.14, and
+  Prettier 3.10.2, @puppeteer/browsers 3.3.1, HyperFrames 0.10.22 and puppeteer-core 26.0.0, the
+  last across its major. The uv and npm locks take the newest releases their declarations admit,
+  Transformers 5.27.0 and httpx2 2.18.1 among them, and the uv lock gains kernels and tomlkit with
+  Transformers. Python stays at 3.12.16, since `pyproject.toml` declares `>=3.12,<3.15`; filmkit
+  stays at the version the December edition pins, with the speech engine at mlx-audio 0.5.8 and MLX
+  0.32.3, and the undici override at 7.30.2 because 8 is a new major. No film is rebuilt; the films
+  of 1.3.1 are unchanged.
 
 ### Removed
 
