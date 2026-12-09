@@ -2,19 +2,28 @@
 
 ### Requirement: A film declares its parameters
 
-A film SHALL declare, in one `film.toml`, its file prefix, delivery folder, entry page, its
-author, its source manifest, the length of its credits in whole seconds, and each edition's
-summary and caption terms. It SHALL declare its picture, its player colours, its review prompt,
-floors and dimensions, its pronunciation contract, its narration's flow, terms and hearings, its
-caption rate exceptions, its release's sources and the forms it keeps against the register check.
-Each edition's script, voice reference, pronunciation and readings SHALL stand in
-`content/<code>/` at the places its code derives, and its reference recording and cover at the
-places the film's prefix and the code derive; an edition's folder SHALL hold no player page. Each
-edition's script SHALL declare its title, chapters, editorial intent, voice performance, caption
-timing and segments, and SHALL state no author, language, duration, frame rate or credits. The
-engine SHALL derive the film's author, the 60 fps frame rate and each segment's chapter index and
-title from the declaration and the script's chapters. The engine SHALL refuse an invalid or
-incomplete declaration or script before any work, naming each failing field.
+The film SHALL declare its parameters in one `film.toml` the engine reads first, and SHALL refuse
+an invalid or incomplete declaration or script before any work. Each script SHALL declare its
+title, chapters, editorial intent, voice performance, caption timing and segments, and SHALL state
+no author, language, duration, frame rate or credits. The engine SHALL derive the author, the 60
+fps frame rate and each segment's chapter index and title from the declaration and the script's
+chapters.
+
+#### Scenario: The declaration holds every parameter
+
+- **WHEN** a film's declaration is read
+- **THEN** it holds the film's file prefix, delivery folder, entry page, author, source manifest,
+  the length of its credits in whole seconds, and each edition's summary, caption terms, picture,
+  player colours, review prompt, floors and dimensions, pronunciation contract, narration flow,
+  terms and hearings, caption rate exceptions, and its release's sources and register-check forms
+
+#### Scenario: Each edition's content stands at its derived place
+
+- **WHEN** an edition is built
+- **THEN** its script, voice reference, pronunciation and readings stand in `content/<code>/` at
+  the places its code derives, and its reference recording and cover at the places the film's
+  prefix and the code derive
+- **AND** no edition's folder holds a player page
 
 #### Scenario: An invalid declaration refuses before work
 
@@ -52,7 +61,6 @@ incomplete declaration or script before any work, naming each failing field.
   declared readings file
 - **AND** a change to the declared readings changes the plan it derives, so no reading comes
   from the engine's own content
-
 ### Requirement: The engine is a pinned release
 
 The film SHALL take its engine from one filmkit release, pinned by its tag and commit in the

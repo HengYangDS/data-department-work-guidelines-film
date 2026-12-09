@@ -49,14 +49,11 @@ adoption.
 
 ### Requirement: Exact Native Media And Connected Performance
 
-The production SHALL produce independently understandable Chinese and English
-editions, each as long as its narration — the whole seconds its speech and designed pauses give,
-and no more than 1800 — at native progressive 60 fps as a UHD master and a 1080p viewing film,
-each with captions and without them, with the
-selected narrator, 48 kHz
-stereo narration only, no music and purposeful orderly 2D motion. It SHALL
-qualify actual changed media and all transitions before it replaces the viewing
-edition, and each film SHALL carry the release metadata its script declares.
+The production SHALL produce independently understandable Chinese and English editions, each as
+long as its narration and no more than 1800 seconds, at native progressive 60 fps as a UHD master
+and a 1080p viewing film, each with captions and without them, with 48 kHz stereo narration only
+and no music. It SHALL qualify actual changed media and all transitions before it replaces the
+viewing edition, and each film SHALL carry the release metadata its script declares.
 
 #### Scenario: Revised edition preserves the release contract
 
@@ -71,6 +68,7 @@ edition, and each film SHALL carry the release metadata its script declares.
   moving geometry, source bindings and current delivery hashes are verified
 - **AND** small single-line captions, a designed cover, author metadata, a
   transcript, chapters, a usable player and source and license bindings exist
+- **AND** the motion is purposeful and orderly, in 2D, on the film's fixed canvas
 - **AND** each film reads back the release metadata its script declares
 - **AND** model review and unobserved human listening remain separately stated
 
@@ -83,15 +81,11 @@ edition, and each film SHALL carry the release metadata its script declares.
 
 ### Requirement: Designed pauses preserve speech and runtime
 
-The assembly SHALL keep every recorded speech sample. It SHALL set distinct
-thought, question, paragraph, chapter, opening and closing pauses from the
-script's declared pause policy, moving only measured quiet within a thought. The
-native quiet beside each inserted designed quiet SHALL fade into and out of it.
-It SHALL give each edition the runtime its speech and designed pauses make,
-rounded up to the next whole second, and lay the fraction the rounding adds in the
-gaps within their declared ranges and in the credits; no clip, thought pause or
-closing quiet changes. Each soundtrack SHALL be 48 kHz stereo and no longer than
-1800 seconds.
+The assembly SHALL keep every recorded speech sample, and SHALL set each pause kind the script's
+policy declares, moving only measured quiet within a thought. The native quiet beside an inserted
+pause SHALL fade into and out of it. It SHALL give each edition the runtime its speech and pauses
+make, rounded up to the next whole second, and lay the rounding's fraction in the gaps within
+their ranges and in the credits. Each soundtrack SHALL be 48 kHz stereo, at most 1800 seconds.
 
 #### Scenario: Pauses fit the exact runtime
 
@@ -101,7 +95,9 @@ closing quiet changes. Each soundtrack SHALL be 48 kHz stereo and no longer than
 - **AND** the fraction the rounding adds goes to the gaps within their declared ranges and the
   rest to the credits
 - **AND** speech is neither accelerated nor padded with long silence
+- **AND** no clip, thought pause or closing quiet changes
 - **AND** no inserted designed quiet begins or ends on a step in the native quiet
+- **AND** thought, question, paragraph, chapter, opening and closing pauses are each distinct
 - **AND** an incomplete pause policy refuses before output
 
 ### Requirement: Independently understandable bilingual narrative
