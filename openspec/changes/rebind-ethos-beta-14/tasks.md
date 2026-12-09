@@ -54,8 +54,12 @@ without `-B`.
       0.2.0-beta.14, and no other release is named as the one it runs; the 0.2.0-beta.10 entry of
       1.3.0 stays as released history. `npm run format:markdown:check` reports every matched file in
       Prettier style.
-- [ ] 2.2 Run the repository's check on the lane head. Done when `mise run check` passes, and its
+- [x] 2.2 Run the repository's check on the lane head. Done when `mise run check` passes, and its
       test counts and duration are recorded here.
+      Met on 2026-12-09: at `534c53f`, as the child of one host ticket (queued 21:38:10, released
+      21:45:44; entry readings pressure 1 and 2393.06M of 3072.00M swap), `mise run check` passed:
+      the dependency checks, 30 Node tests, the Markdown check and 16 Python tests in 0.94 s,
+      `Finished in 18.25s`. The lines are in `build/evidence/rebind-ethos-beta-14/`.
 
 ## Workflow follow-up
 
