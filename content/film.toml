@@ -269,15 +269,6 @@ note = "Owner-words D-47, his words verbatim: 「都清楚」 (with D-46, 13:03:
 
 [[narration.heard]]
 edition = "en"
-thought = "27.9"
-take = "1fe051b84cec47ef82b62b17083f365d7de256fee43f8adc6e09bac42970083c"
-lines = ["units"]
-listener = "Yang HENG"
-date = "2026-11-25 07:30 CST"
-note = "Owner-words D-62, his words verbatim: 「四段都对」. Seed 4704; heard as the approved 'requires B. For A, the question', the opening A as the letter, where the recognizer heard 'requires B for A. The question'; the clip trial-fused/ear-check/en-27.9.m4a, made from this take."
-
-[[narration.heard]]
-edition = "en"
 thought = "27.11"
 take = "45f14fbd2a2dd0dca2e860345db157fb3b502a2ae0809e699153e259a2d20338"
 lines = ["units"]
@@ -397,3 +388,8 @@ reason = "The words run at about 30 characters per second, and no cue boundary i
 edition = "en"
 text = "they are the conditions under which colleagues"
 reason = "The words run at about 30 characters per second, and no cue boundary inside them brings a cue to 25 or less; they are kept as written."
+
+[[captions.rate_exceptions]]
+edition = "en"
+text = "The researcher’s measure goes"
+reason = "Thought 23.5 opens fast after its join: its first cue runs at 25.9 characters per second on the take of 9 December, and the breaks the caption rules admit give 25.4 to 27.3; four rounds of twenty candidates found no take that passes both the units and the rate line. The words are kept as written."

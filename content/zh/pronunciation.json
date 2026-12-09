@@ -185,11 +185,6 @@
       "target_reading": "zhǐ zēng jiā"
     },
     {
-      "term": "只打开",
-      "kind": "contextual-mandarin-word",
-      "target_reading": "zhǐ dǎ kāi"
-    },
-    {
       "term": "只是",
       "kind": "contextual-mandarin-word",
       "target_reading": "zhǐ shì"
@@ -1102,6 +1097,16 @@
       "term": "答案",
       "kind": "contextual-mandarin-word",
       "target_reading": "dá àn"
+    },
+    {
+      "term": "落实",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "luò shí"
+    },
+    {
+      "term": "一种",
+      "kind": "contextual-mandarin-word",
+      "target_reading": "yì zhǒng"
     }
   ],
   "sandhi": "Natural Mandarin connected-speech tone sandhi and weak grammatical syllables; never force isolated citation tones.",

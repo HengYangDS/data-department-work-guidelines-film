@@ -54,17 +54,7 @@
       }
     },
     "03": {
-      "groups": {
-        "3": {
-          "seed": 107627,
-          "text_sha256": "43b35ca016e73e1a5a312c7508b47e73efa8c4df340f99651e116fe96069a4de",
-          "spoken_sha256": "43b35ca016e73e1a5a312c7508b47e73efa8c4df340f99651e116fe96069a4de",
-          "run_on": {
-            "spoken_text": "Then come effective contracts, policies, specifications and decision records; and last, work plans, provisional agreements and personal preferences. ",
-            "cut_sample": 250320
-          }
-        }
-      }
+      "groups": {}
     },
     "04": {
       "groups": {
@@ -201,30 +191,10 @@
       }
     },
     "20": {
-      "groups": {
-        "2": {
-          "seed": 107644,
-          "text_sha256": "64c16807c4028993e0909db68a117baf110ce92e9c49edd1388cafe7ad2f9a0a",
-          "spoken_sha256": "64c16807c4028993e0909db68a117baf110ce92e9c49edd1388cafe7ad2f9a0a",
-          "run_on": {
-            "spoken_text": "Even checked output becomes a team fact only once its source and limits are recorded in the authoritative system.",
-            "cut_sample": 252240
-          }
-        }
-      }
+      "groups": {}
     },
     "21": {
-      "groups": {
-        "3": {
-          "seed": 91807,
-          "text_sha256": "c828697a338066d28f05a217b11aa4f1b21c63c3e9a2c3ef565e614d44c960dc",
-          "spoken_sha256": "c828697a338066d28f05a217b11aa4f1b21c63c3e9a2c3ef565e614d44c960dc",
-          "run_on": {
-            "spoken_text": "For other dates the research team kept no delivery from the time; the Agent stopped there as delegated and completed the rest. ",
-            "cut_sample": 204720
-          }
-        }
-      }
+      "groups": {}
     },
     "23": {
       "groups": {
@@ -243,9 +213,13 @@
           "spoken_sha256": "570268299530c503100fd42a944081cd191c05f00c72ace8b4c013912763d697"
         },
         "5": {
-          "seed": 107647,
-          "text_sha256": "ab067565512cce7d6d3fcfea84e259266d41a7d1b41197c995db74d4340cd087",
-          "spoken_sha256": "ab067565512cce7d6d3fcfea84e259266d41a7d1b41197c995db74d4340cd087"
+          "seed": 186837,
+          "text_sha256": "ebe4009057e5474c5ebb6c6195829d63d7c16be77c35f6417fdefb41f6f1fe84",
+          "spoken_sha256": "ebe4009057e5474c5ebb6c6195829d63d7c16be77c35f6417fdefb41f6f1fe84",
+          "run_on": {
+            "spoken_text": "The measure has an owner and a review date.",
+            "cut_sample": 225360
+          }
         }
       }
     },
@@ -285,20 +259,6 @@
     },
     "27": {
       "groups": {
-        "2": {
-          "seed": 107651,
-          "text_sha256": "834ea8f13c897a75a183a6e2c36e559e29635b9559d483a37fb2b45a1326caf5",
-          "spoken_sha256": "834ea8f13c897a75a183a6e2c36e559e29635b9559d483a37fb2b45a1326caf5"
-        },
-        "3": {
-          "seed": 107651,
-          "text_sha256": "c9adcbf9b5eef81584724a176dc8ddfeb3e84038e1cb9ae0a7d60f9aea6b1154",
-          "spoken_sha256": "c9adcbf9b5eef81584724a176dc8ddfeb3e84038e1cb9ae0a7d60f9aea6b1154",
-          "run_on": {
-            "spoken_text": "The delegation, the escalation, the decision record, the hypothesis written down in advance, and the check with its trial run, all left by this period's work, are records of that kind. ",
-            "cut_sample": 166080
-          }
-        },
         "8": {
           "seed": 107651,
           "text_sha256": "2e5059220fd37c18a916cd6b1e09dd5ad6ea77216988e424cde7817a2e455568",
@@ -315,20 +275,20 @@
           "seed": 202680,
           "text_sha256": "11b4b43a642c63f80052774611e24a0386873d197e9adce923d735d2f2d71834",
           "spoken_sha256": "11b4b43a642c63f80052774611e24a0386873d197e9adce923d735d2f2d71834"
-        },
-        "7": {
-          "seed": 99733,
-          "text_sha256": "5f4ac26fb77bfbe01be41defd1ed113d0480979df6f87194c0b750d350cefa02",
-          "spoken_sha256": "5f4ac26fb77bfbe01be41defd1ed113d0480979df6f87194c0b750d350cefa02"
         }
       }
     },
     "15": {
       "groups": {
-        "6": {
-          "seed": 107639,
-          "text_sha256": "f6c87ceec0b7b148754e15923003f145ce8330d1635a2f70df08c722b908605d",
-          "spoken_sha256": "f6c87ceec0b7b148754e15923003f145ce8330d1635a2f70df08c722b908605d"
+        "2": {
+          "seed": 91801,
+          "text_sha256": "39f84b5c34caca714f4a4a1de195aefb6e5f34c6c94fe1b65e2eda014a43e736",
+          "spoken_sha256": "39f84b5c34caca714f4a4a1de195aefb6e5f34c6c94fe1b65e2eda014a43e736"
+        },
+        "3": {
+          "seed": 91801,
+          "text_sha256": "d96665c926c5b71f1c7cc77dc8de3a16c97fba09f54c024891d612d651106c66",
+          "spoken_sha256": "d96665c926c5b71f1c7cc77dc8de3a16c97fba09f54c024891d612d651106c66"
         }
       }
     },
@@ -338,6 +298,38 @@
           "seed": 99721,
           "text_sha256": "579a199e0a5ab7aa3d1af69eb4e2cc9b00b573b109fddbee30cca84dfc98a852",
           "spoken_sha256": "579a199e0a5ab7aa3d1af69eb4e2cc9b00b573b109fddbee30cca84dfc98a852"
+        },
+        "5": {
+          "seed": 107640,
+          "text_sha256": "2e40f3c2304363c6d1a54f12227ea1d7950937fd89308fd541051d77539f86ed",
+          "spoken_sha256": "2e40f3c2304363c6d1a54f12227ea1d7950937fd89308fd541051d77539f86ed"
+        }
+      }
+    },
+    "11": {
+      "groups": {
+        "5": {
+          "seed": 91797,
+          "text_sha256": "e65a5ab78be22123c6c428b4bf32cfe0f2f5a0cdbd841847cb3c37950f88a0d6",
+          "spoken_sha256": "e65a5ab78be22123c6c428b4bf32cfe0f2f5a0cdbd841847cb3c37950f88a0d6"
+        }
+      }
+    },
+    "12": {
+      "groups": {
+        "6": {
+          "seed": 123474,
+          "text_sha256": "3aa00790c6013c5c20021791cd905077f7900a4f93b0bf765300d7ca637b068f",
+          "spoken_sha256": "3aa00790c6013c5c20021791cd905077f7900a4f93b0bf765300d7ca637b068f"
+        }
+      }
+    },
+    "14": {
+      "groups": {
+        "4": {
+          "seed": 99719,
+          "text_sha256": "9618fdd9aca6d5db873fa1ebb53ca6b937eea08fb89632bb1d5d95a59dbbe780",
+          "spoken_sha256": "9618fdd9aca6d5db873fa1ebb53ca6b937eea08fb89632bb1d5d95a59dbbe780"
         }
       }
     }
