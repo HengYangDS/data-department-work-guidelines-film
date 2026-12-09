@@ -6,6 +6,7 @@
  * availability time and the correction history. Every change stands on an anchor of the script. */
 
 import {
+  PAGES,
   WEIGHT,
   arrive,
   later,
@@ -13,6 +14,7 @@ import {
   builtNote,
   chartOf,
   correction,
+  documentMark,
   extensionTag,
   factMark,
   force,
@@ -33,7 +35,7 @@ import { beats } from "../../naming/lists.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "../../naming/terms.js";
 import { LABEL, P } from "../../palette.js";
-import { L } from "../../timeline.js";
+import { L, en } from "../../timeline.js";
 import { at } from "../../timing/anchors.js";
 import { mix } from "../../timing/easing.js";
 import { stageIn, stageOut } from "../../timing/stages.js";
@@ -153,10 +155,12 @@ function checkStage(s, t, q) {
   line(c.x0, c.axis, c.x1, c.axis, { color: P.line, width: WEIGHT, alpha: lead });
   line(c.x0, c.axis, c.x0, c.axis - 180, { color: P.line, width: WEIGHT, alpha: lead });
   correction(c, lead, { published: 0.62 });
-  // Each part in its place on its own words (035s; set whole, 「和重述」 stood 1.0 s before its words).
-  const block = builtNote(t, s, ["revisions", L(["修订、回填", "和重述"], ["Revisions, backfills", " and restatements"])], 960, 562, {
+  // Each part in its place on its own words (035s; set whole, 「和重述」 stood 1.0 s before its words). English says the
+  // three as one list since the round-1 sheet, "Revisions, backfills, restatements", on one line (439 px): broken after
+  // its second comma, it left one of its three words on the last line (the engine's wrapping rule, 9 December).
+  const block = builtNote(t, s, ["revisions", L(["修订、回填", "和重述"], ["Revisions, backfills,", " restatements"])], 960, 562, {
     alpha: q,
-    width: 400,
+    width: L(400, 460),
     size: LABEL,
     centred: true,
     wholeLines: false,
@@ -164,6 +168,13 @@ function checkStage(s, t, q) {
   force("must", block.left - 24, (block.top + block.bottom) / 2, block.bottom - block.top, q * arrive(t, check));
   const heading = q * arrive(t, four);
   nameText(L("四种偏差", "Four sources of bias"), 960, BIAS_Y - 60, { alpha: heading });
+  // English, since the round-1 sheet, names no page aloud: the data page, as 23.2 and 24.9 point to a page, a small
+  // page and its name, in the heading's row after it.
+  if (en) {
+    const px = 960 + measure("Four sources of bias") / 2 + 40;
+    documentMark(px, BIAS_Y - 76, 24, 32, { alpha: heading, rows: 2 });
+    nameText(PAGES[2][1], px + 40, BIAS_Y - 60, { align: "left", alpha: heading, size: NOTE });
+  }
   BIAS.forEach((name, i) =>
     tile(name, BIAS_X[i], BIAS_Y, 260, q * later(t, four, 0.35 * (i + 1)), { set: "bias", size: NOTE }),
   );

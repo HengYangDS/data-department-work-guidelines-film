@@ -6,10 +6,12 @@
  * cut and first check; in Chinese, 20.3's source and system). */
 
 import {
+  PAGES,
   WEIGHT,
   agentMark,
   arrive,
   chartOf,
+  completes,
   correction,
   documentMark,
   extensionTag,
@@ -21,6 +23,7 @@ import {
   personMark,
   recordMark,
   tableMark,
+  tile,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
 import { ctx } from "../../canvas.js";
@@ -31,7 +34,7 @@ import { listLevel } from "../../naming/lists.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "../../naming/terms.js";
 import { LABEL, P } from "../../palette.js";
-import { L } from "../../timeline.js";
+import { L, en } from "../../timeline.js";
 import { at } from "../../timing/anchors.js";
 import { cue } from "../../timing/cues.js";
 import { stageIn, stageOut } from "../../timing/stages.js";
@@ -72,11 +75,11 @@ function returnsStage(s, t, q) {
  * the guidelines, a page named so. The pile stands at the centre, named beside it; the checks stand below it in one
  * column at the left, its names reaching under the pile, in reading order, so each state stands balanced (D-69,
  * design.md §14 rule 3). The stage cuts in on
- * 「必查事项」 ("checks the page requires") and the first check comes with 「其中包括」 ("Among them"), the start of its
+ * 「必查事项」 ("required checks") and the first check comes with 「其中包括」 ("Among them"), the start of its
  * own clause, so the pile stands alone under 2 s, drawn large enough to cover a twenty-fifth of the picture (the
  * engine's cover gates). */
 const CHECK_SIZE = L(LABEL, NOTE),
-  ROW_Y = [610, 655, 700, 745],
+  ROW_Y = [650, 695, 740, 785],
   BEND_Y = 572,
   SPINE_X = L(650, 640);
 /* The three groups, three pages as one stroke: the two behind step up and left and stay closed (only the edges the page
@@ -86,7 +89,10 @@ const PAGE = { w: 128, h: 160, step: 16 },
   // In English the pile stands 45 px left of where it began, and in Chinese its name 40 px further from it, so the pile
   // and its name do not pull the lit mass more than 90 px right while they stand alone (rule 3 as this release's engine
   // applies it); the Chinese pile keeps its place, so the first check's state covers a tenth of the band.
-  FRONT = [L(1066, 1060), 368],
+  // 20 px lower since the English audit of 9 December: the thought's picture (the page's tile over the pile, the pile
+  // and its name, the first checks) stood 79 px above the content centre at its instants, 1.2 px past the engine's
+  // 77.76 px limit; the tile moves with it, 60 px above the pile's top page.
+  FRONT = [L(1066, 1060), 408],
   NAME_GAP = L(60, 20);
 function groupsMark(alpha) {
   const { w, h, step } = PAGE,
@@ -120,14 +126,24 @@ const PILE_Y = (FRONT[1] - 2 * PAGE.step + FRONT[1] + PAGE.h) / 2,
   NAME_RIGHT = FRONT[0] - 2 * PAGE.step - NAME_GAP;
 function threeStage(s, t, q) {
   if (q <= 0) return;
-  const [three, said, evidence, approval, rest] = ids(s, ["three", "version", "evidence", "approval", "rest"]),
+  const [three, said, evidence, approval] = ids(s, ["three", "version", "evidence", "approval"]),
+    // Chinese says that the rest is in the guidelines (「其余细目见原文」); English, since the round-1 sheet, does not, so
+    // "In the guidelines" follows 20.2's own last check within the thought.
+    rest = en ? null : at(s, "rest"),
     version = cue(s, "包括", "Among them"),
     items = [version, evidence, approval],
     lead = q * arrive(t, three),
-    name = L("三组必查事项", "The three groups of checks");
+    name = L("三组必查事项", "Three groups of required checks");
   groupsMark(lead);
   force("must", NAME_RIGHT - widest(name) - 24, PILE_Y, 32, lead);
   nameText(name, NAME_RIGHT, PILE_Y, { align: "right", alpha: lead });
+  // English, since the round-1 sheet, names no page aloud in the chapter: the collaboration page's tile, as the map
+  // draws it, gold, stands over the pile with the list's own words, its way down to the pile's top page.
+  if (en) {
+    const pileX = FRONT[0] - 2 * PAGE.step + (PAGE.w + 2 * PAGE.step) / 2;
+    tile(PAGES[5][1], pileX, 296, 384, lead, { edge: P.authority, h: 72, set: "pages" });
+    link(pileX, 334, pileX, FRONT[1] - 2 * PAGE.step - 2, { width: WEIGHT, alpha: lead, end: false });
+  }
   // The way leaves the front page alone, down and across to the column's first row; each later row's way down the
   // column is drawn as it is said, so no part of the way waits for a name.
   const g = q * arrive(t, version),
@@ -136,7 +152,7 @@ function threeStage(s, t, q) {
   const place = (i) => [SPINE_X, ROW_Y[i]],
     drop = (i, alpha) => i && line(SPINE_X, ROW_Y[i - 1], SPINE_X, ROW_Y[i], { color: P.line, width: WEIGHT, alpha });
   [
-    L("在当前版本上运行", "Verification ran on the current version"),
+    L("核验在当前版本上运行", "Verification ran on the current version"),
     L("说法是否超出证据", "The claim stays inside its evidence"),
     L("决策负责人的明确批准", "The decision owner's explicit approval"),
   ].forEach((v, i) => {
@@ -148,7 +164,7 @@ function threeStage(s, t, q) {
     check(x + 56, y, 26, { alpha: a, draw: { t, at: i ? items[i] : said }, width: WEIGHT });
     nameText(v, x + 90, y, { align: "left", alpha: a * listLevel(t, items, i), set: "checks", size: CHECK_SIZE });
   });
-  const r = q * arrive(t, rest),
+  const r = q * (en ? completes(t, approval, 0.3) : arrive(t, rest)),
     [rx, ry] = place(3);
   drop(3, Math.min(r, g));
   link(rx, ry, rx + 30, ry, { width: WEIGHT, alpha: r, end: false });
@@ -166,10 +182,12 @@ function enteredStage(s, t, q) {
     lead = q * arrive(t, output),
     // In Chinese the source and the system come with their clause's first words, 「也要」 and 「来源和限度」, so the
     // checked output does not stand alone for over 1.5 s (the engine's cover gates).
-    [srcAt, sysAt] = [L(cue(s, "也要", "its source"), source), L(cue(s, "来源和限度", "the authoritative system"), entered)],
+    [srcAt, sysAt] = en ? [source, entered] : [cue(s, "也要", "its source"), cue(s, "来源和限度", "that work's authoritative system")],
     // The four stand in one column down the centre, top to bottom, each named at its right, so the column stands
     // centred whichever end the edition names first (D-69, design.md §14 rule 3; the engine's gates).
-    X = 930,
+    // The English column 30 px further left since the English audit of 9 December: its finished state stood 50.7 px
+    // right of the centre (the reviewers' 50 px), the English names at its right being the longer.
+    X = L(930, 915),
     // Names alternate sides down the column: right, left, right, left. The column stands DY lower than it began, so the
     // output and its source do not stand high while the system is still to come.
     DY = 20,
@@ -187,20 +205,23 @@ function enteredStage(s, t, q) {
   nameText(L("来源和限度", "Its source and limits"), LEFT, 480 + DY, { align: "right", alpha: src });
   const sys = q * arrive(t, sysAt);
   tableMark(X - 50, 570 + DY, 100, 80, { alpha: sys, rows: 3, cols: 3 });
-  nameText(L("权威系统", "The authoritative system"), RIGHT, 610 + DY, { align: "left", alpha: sys });
-  const ring = q * arrive(t, fact),
+  nameText(L("这项工作的权威系统", "That work’s authoritative system"), RIGHT, 610 + DY, { align: "left", alpha: sys });
+  // The team's fact on its own words, which in Chinese open with 「长期作为」, before the anchor's 「团队的事实」.
+  const factAt = cue(s, "长期作为团队的事实", "a durable team fact"),
+    ring = q * arrive(t, factAt),
     solid = later(t, Math.max(source, entered), 0.25);
   neededRing(X, 730 + DY, { alpha: ring * (1 - solid), r: 30 });
   factMark(X, 730 + DY, { alpha: ring * solid });
-  nameText(L("团队的事实", "A team fact"), LEFT, 730 + DY, { align: "right", alpha: ring });
+  nameText(L("长期作为团队的事实", "A durable team fact"), LEFT, 730 + DY, { align: "right", alpha: ring });
   way(399, 426, output, srcAt);
   way(534, 566, srcAt, sysAt);
-  way(654, 696, sysAt, fact);
+  way(654, 696, sysAt, factAt);
 }
 
 scenes["20"] = function (s, t) {
   const [output] = ids(s, ["output"]),
-    three = cue(s, "必查事项", "checks the page");
+    // On the list's own last words: 「必查事项」, "required checks" (until the round-1 sheet "checks the page").
+    three = cue(s, "必查事项", "required checks");
   returnsStage(s, t, stageOut(t, three));
   threeStage(s, t, stageIn(t, three) * stageOut(t, output));
   enteredStage(s, t, stageIn(t, output));

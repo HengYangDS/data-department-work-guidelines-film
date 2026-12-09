@@ -19,6 +19,7 @@ import {
   personMark,
   rails,
   recordMark,
+  saidAt,
   tile,
 } from "../../case/objects.js";
 import { ctx } from "../../canvas.js";
@@ -28,7 +29,7 @@ import { illustrative } from "../../framing/chapters.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "../../naming/terms.js";
 import { LABEL, P } from "../../palette.js";
-import { L } from "../../timeline.js";
+import { L, en } from "../../timeline.js";
 import { at } from "../../timing/anchors.js";
 import { clamp, mix, ramp } from "../../timing/easing.js";
 import { SECOND, mutedLevel } from "../../drawing/levels.js";
@@ -435,33 +436,37 @@ function modelStage(s, t, q) {
   const seven = q * arrive(t, errors),
     name = L("七种应当检查的推理错误", [
       "Seven reasoning errors",
-      "that should be checked",
+      "should be checked",
     ]);
   documentMark(640, 560, 100, 170, { alpha: seven, rows: 7 });
   force("should", 784, 645, 44, seven);
   nameText(name, 806, 645, { align: "left", alpha: seven });
 }
 
-/* The analysis page (10.8): the map of the eight pages, the analysis page lit in gold. */
+/* The analysis page (10.8): the map of the eight pages, the analysis page lit in gold. Chinese names the page last
+ * (「也列在《分析与决定》一页」) and the map cuts in on it. English, since the round-1 sheet, names no page: the map takes
+ * the list's own words and cuts in on their last, "checked", so the seven errors stand named first; the page lights as
+ * it comes, so nothing changes after the segment's last word. */
+const mapCut = (s) => (en ? saidAt(s, "errors", "checked") : at(s, "page"));
 function mapStage(s, t, q) {
   if (q <= 0) return;
-  const page = at(s, "page");
+  const page = mapCut(s);
   pageMap(520, {
     alpha: q * arrive(t, page),
     lit: 1,
-    lift: clamp(ramp(t, arriveAt(page) + 0.3, 0.4)),
+    lift: clamp(ramp(t, arriveAt(page) + L(0.3, 0), 0.4)),
   });
 }
 
 scenes["10"] = function (s, t) {
-  const [discussion, subject, before, bounded, model, page] = ids(s, [
+  const [discussion, subject, before, bounded, model] = ids(s, [
       "discussion",
       "subject",
       "before",
       "bounded",
       "model",
-      "page",
     ]),
+    page = mapCut(s),
     change = Math.min(discussion, subject);
   boardStage(s, t, stageOut(t, change));
   changeStage(s, t, stageIn(t, change) * stageOut(t, before));

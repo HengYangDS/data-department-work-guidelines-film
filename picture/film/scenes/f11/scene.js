@@ -38,7 +38,7 @@ import { NOTE } from "../../naming/terms.js";
 import { LABEL, P } from "../../palette.js";
 import { L } from "../../timeline.js";
 import { at } from "../../timing/anchors.js";
-import { clamp } from "../../timing/easing.js";
+import { clamp, ramp } from "../../timing/easing.js";
 import { voiceTime } from "../../timing/pauses.js";
 import { stageIn, stageOut } from "../../timing/stages.js";
 import { scenes } from "../registry.js";
@@ -163,7 +163,9 @@ function exploreStage(s, t, q) {
     my = SCOPE_BOX.top + SCOPE_BOX.h / 2,
     mx = SCOPE_BOX.left + SCOPE_BOX.w / 2,
     fence = q * arrive(t, Math.max(thisUse, within(s, scope))),
-    used = q * arrive(t, L(explore, thisUse));
+    // In English the use enters on "the proposed use", but no more than 1.4 s before its own word "exploratory": on the
+    // anchor alone it became legible 1.53 s ahead, 0.03 s past the sync audit's lead (English audit of 9 December).
+    used = q * arrive(t, L(explore, Math.max(thisUse, explore - 1.4)));
   // The evidence, an open place named over it, its stem down onto the scope.
   neededRing(EVIDENCE.x, EVIDENCE.y, { alpha: lead, r: 26 });
   nameText(L("证据", "The evidence"), EVIDENCE.x, EVIDENCE.y - 54, { alpha: lead });

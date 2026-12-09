@@ -142,7 +142,7 @@ export function nineStage(s, t, q) {
     member = q * arrive(t, at(s, "members"));
   nameText(
     L(
-      "责任领域，不是部门或组织图",
+      "责任领域，不是下设部门或组织架构图",
       "Areas of responsibility, not departments or an organization chart",
     ),
     960,

@@ -71,7 +71,7 @@ export function mapStage(s, t, q) {
     alpha: door,
     draw: { t, at: entry },
   });
-  nameText(L("入口", "An entry"), 580, MAP_Y + 148, {
+  nameText(L("入口", "An entry point"), 580, MAP_Y + 148, {
     align: "left",
     alpha: door,
     size: NOTE,

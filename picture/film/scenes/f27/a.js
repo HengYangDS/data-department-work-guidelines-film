@@ -3,18 +3,19 @@
  * derivation-2026-11-23.md:243). Every change stands on an anchor of the script; no stage has a frame (D-69). */
 
 import {
+  PAGES,
+  PLACE,
   WEIGHT,
   arrive,
   opens,
   documentMark,
   extensionTag,
-  force,
-  gearMark,
   listArrive,
   personMark,
   recordMark,
   ruleRow,
   tableMark,
+  tile,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
 import { box, dot, line, measure } from "../../drawing/strokes.js";
@@ -25,7 +26,7 @@ import { LABEL, P } from "../../palette.js";
 import { L, en } from "../../timeline.js";
 import { at } from "../../timing/anchors.js";
 import { thoughtStart } from "../../timing/pauses.js";
-import { early, turning } from "../f26/marks.js";
+import { early } from "../f26/marks.js";
 
 /* Each member's time: the start of its words. */
 const ids = (s, names) => names.map((v) => at(s, v));
@@ -66,10 +67,13 @@ export function kindsStage(s, t, q) {
     lead = q * arrive(t, kindsCut(s));
   // The list page drawn large (the first mark enlarged, the second pass), so the stage opens on a firm picture; its
   // nine rows stand with it from the count's words, so it never stands empty; a named row ends in a blue point on its
-  // words.
-  const page = { x: 790, y: 290, w: 340, h: 410 },
+  // words. English, since the round-1 sheet, names no page aloud in the chapter: the grades page's tile, as the map
+  // draws it, gold, stands over the list with the page, the stage 40 px lower to give it room over the first kind's
+  // name.
+  const page = { x: 790, y: L(290, 330), w: 340, h: 410 },
     rowY = (k) => page.y + 42 + k * 41;
   documentMark(page.x, page.y, page.w, page.h, { alpha: lead, rows: 0 });
+  if (en) tile(PAGES[7][1], page.x + page.w / 2, page.y - 130, 384, lead, { edge: P.authority, h: 72, set: "pages" });
   const [d, st, pr] = kinds.map((v) => q * arrive(t, v)),
     named = { 0: d, 1: st, 3: pr };
   for (let k = 0; k < 9; k++)
@@ -144,54 +148,62 @@ export function leadsStage(s, t, q) {
   ruleRow(L("证据", "Evidence"), 960, 776, q * arrive(t, notEvidence), { kind: "refused", size: LABEL });
 }
 
-/* 27.4: the records the researcher's work left this period, each a card on two rows, drawn as the chapters that made
- * it drew it, named on its words: the delegation (chapter 6, four parts, the stop strip in rust), the escalation
- * (chapter 7, four rows with their force bars), the decision record (chapter 7, a ruled record under the gold bracket
- * of a decision), the hypothesis written down in advance (chapter 4, a record and its time before the comparison's),
- * and the check with its trial run (chapter 9, the ingestion's flag on a changed row; the trial a turning gear). They
- * are records of that kind: a blue line under them all. The period's records are the film's own
- * (derivation-2026-11-23.md:243): one tag on the row. */
-// Two rows, each built from its centre outward in the order the narration names them, so every partial state stands
-// balanced: the delegation, the escalation and the decision record above; the hypothesis and the check below.
-// The upper row 300 px apart and its cards 150 px square, so the upper row alone covers a tenth of the band; the rows
-// at 300 and 540, the heading between them, and the line of that kind under the lower row with its name set in it,
-// so the finished stage stands within 50 px of y 510 and the upper row alone within 12% of the frame.
-// (English: the lower row's two cards 460 px apart, so the one-line name of the hypothesis and the check's name stand
-// apart, the fourth pass.)
-const SHELF_X = [960, 640, 1280, L(760, 720), L(1160, 1180)],
-  SHELF_Y = [L(290, 270), L(290, 270), L(290, 270), L(540, 584), L(540, 584)],
+/* 27.4: the records the researcher's work left this period, each a card, drawn as the chapters that made it drew it,
+ * named on its words: the delegation (chapter 6, four parts, the stop strip in rust), the decision record (chapter 7,
+ * a ruled record under the gold bracket of a decision), the hypothesis written down in advance (chapter 4, a record and
+ * its time before the comparison's), and the check that flags changes to historical values (chapter 9, the ingestion's
+ * flag on a changed row). They are records of that kind: a blue line under them all. The period's records are the
+ * film's own (derivation-2026-11-23.md:243): one tag on the row. Since the round-1 sheet the thought names neither the
+ * escalation nor the check's trial run, so the escalation's card and the trial's gear are gone with their words. */
+// Three cards above, built from the centre outward in the order the narration names them, so every partial state
+// stands balanced: the delegation at the centre, the decision record at its left, the hypothesis at its right; the
+// check under them at the centre, the heading between the rows. The upper row 320 px apart and its cards 150 px
+// square, so the upper row alone covers a tenth of the band; the line of that kind under the check with its name set
+// in it, so the finished stage stands near y 510. In English the hypothesis's name stands on one line (400 px), 38 px
+// clear of the delegation's beside it: broken after "down" its last line spanned 0.43 of the first, and "in advance"
+// stood 2.5 s before its words (the engine's wrapping rule and sync audit, 9 December).
+const SHELF_X = [960, 640, 1280, 960],
+  SHELF_Y = [L(290, 270), L(290, 270), L(290, 270), L(540, 584)],
   CARD = { w: 150, h: 140 };
 export function shelfStage(s, t, q) {
   if (q <= 0) return;
-  const [leftBy, such, ...cards] = ids(s, ["left-by", "such", "delegation", "escalation", "decision-record", "hypothesis", "check"]),
+  const [leftBy, such, ...cards] = ids(s, ["left-by", "such", "delegation", "decision-record", "hypothesis", "check"]),
     lead = q * arrive(t, Math.min(cards[0], leftBy));
   illustrative(lead);
-  nameText(L("研究员这一时期留下的", "All left by this period’s work"), 900, L(510, 500), { alpha: q * arrive(t, leftBy) });
-  extensionTag(L(1060, 1152), L(510, 500), q * arrive(t, leftBy), "left");
+  // The heading and its tag stand between the rows; in English 14 px lower, near the middle of the wider gap between
+  // the English rows.
+  const headY = L(510, 524);
+  nameText(L("研究员这一时期留下的", "All left by this period’s work"), 900, headY, { alpha: q * arrive(t, leftBy) });
+  extensionTag(L(1060, 1152), headY, q * arrive(t, leftBy), "left");
   const names = [
     L("委托", "The delegation"),
-    L("上报", "The escalation"),
     L("决定记录", "The decision record"),
     L("事先写下的假设", "Hypothesis written down in advance"),
-    L("那项检查和它的试运行", "The check with its trial run"),
+    L("提示历史数值改动的检查", "The check that flags changes to historical values"),
   ];
-  // In Chinese the heading is said first: the cards of its clause (the upper row and the hypothesis) enter early in
-  // it (`early`), one by one in the order said, so the stage does not stand on its heading alone; English says the
-  // cards first and keeps their words.
-  // English says the cards in one clause, one every 0.8 s: the hypothesis (the lower row's first card) enters early
-  // in it (`early`, within the sync audit's lead), so the stage has both rows before its third second.
+  // In Chinese the heading is said first: the cards of its clause (the upper row) enter early in it (`early`), one by
+  // one in the order said, so the stage does not stand on its heading alone; English says the cards first and keeps
+  // their words.
+  // English says the cards in one clause, one every 0.8 s: the hypothesis enters early in it (`early`, within the sync
+  // audit's lead), so the stage has its upper row before its third second.
   const times = cards.map((when, i) =>
     en
-      ? i === 3
+      ? i === 2
         ? early(s, "hypothesis", { start: true })
         : when
-      : i < 4
-        ? early(s, ["delegation", "escalation", "decision-record", "hypothesis"][i], { start: true })
+      : i < 3
+        ? early(s, ["delegation", "decision-record", "hypothesis"][i], { start: true })
         : when,
   );
   cards.forEach((_, i) => {
     const when = times[i],
-      a = q * arrive(t, when),
+      named = q * arrive(t, when),
+      // The check is said last, after the upper row: its card stands at PLACE before its words, waiting for no name, so
+      // the upper row and the heading do not hold the stage 100 px high while it waits: in Chinese from the upper row's
+      // last card (-103 px for 3.0 s without it, the Chinese stretch's audit on the new narration, 9 December), in
+      // English from the stage's first card (the upper row alone stood -135 px for 3.1 s, the English stretch's audit
+      // of the same day).
+      a = i < 3 ? named : q * Math.max(PLACE * arrive(t, times[L(2, 0)]), arrive(t, when)),
       x = SHELF_X[i] - CARD.w / 2,
       y = SHELF_Y[i],
       cx = SHELF_X[i];
@@ -202,32 +214,25 @@ export function shelfStage(s, t, q) {
       for (const k of [1, 2, 3]) line(x + 18, y + (ch * k) / 4, x + CARD.w - 18, y + (ch * k) / 4, { color: P.line, width: WEIGHT, alpha: a });
       box(x + 22, y + (ch * 3) / 4 + 10, 8, ch / 4 - 20, { fill: P.unknown, alpha: a, radius: 2 });
     } else if (i === 1) {
-      // The escalation: four rows, each with its force bar: must, should, should, must.
-      ["must", "should", "should", "must"].forEach((kind, k) => {
-        const ry = y + 30 + k * 30;
-        force(kind, x + 30, ry, 24, a);
-        line(x + 50, ry, x + (k % 2 ? 104 : 124), ry, { color: P.ink, width: WEIGHT, alpha: a });
-      });
-    } else if (i === 2) {
       // The decision record: a gold bracket (a decision) over rows of what was recorded.
       line(x + 24, y + 34, x + CARD.w - 24, y + 34, { color: P.authority, width: WEIGHT, alpha: a });
       line(x + 24, y + 34, x + 24, y + 50, { color: P.authority, width: WEIGHT, alpha: a });
       line(x + CARD.w - 24, y + 34, x + CARD.w - 24, y + 50, { color: P.authority, width: WEIGHT, alpha: a });
       for (const k of [0, 1, 2]) line(x + 30, y + 72 + k * 26, x + (k % 2 ? 96 : 120), y + 72 + k * 26, { color: P.evidence, width: WEIGHT, alpha: a });
-    } else if (i === 3) {
+    } else if (i === 2) {
       // The hypothesis written in advance: rows of the record, and its time before the comparison's on a short line.
       for (const k of [0, 1]) line(x + 30, y + 40 + k * 30, x + (k ? 96 : 120), y + 40 + k * 30, { color: P.evidence, width: WEIGHT, alpha: a });
       line(x + 22, y + 116, x + CARD.w - 22, y + 116, { color: P.line, width: WEIGHT, alpha: a });
       line(x + 52, y + 102, x + 52, y + 130, { color: P.evidence, width: WEIGHT, alpha: a });
       line(x + 108, y + 102, x + 108, y + 130, { color: P.ink, width: WEIGHT, alpha: a });
     } else {
-      // The check: a table whose changed row is flagged in rust; its trial run, a turning gear.
-      tableMark(x + 24, y + 26, 70, 56, { alpha: a, rows: 2, cols: 2 });
-      line(x + 30, y + 54, x + 88, y + 54, { color: P.unknown, width: WEIGHT, alpha: a });
-      line(x + 108, y + 28, x + 108, y + 66, { color: P.unknown, width: WEIGHT, alpha: a });
-      gearMark(cx, y + 108, 18, { alpha: a, turn: turning(t, when) });
+      // The check: a table whose changed row is flagged in rust, the flag at its right; without the trial's gear the
+      // table and its flag stand larger, centred on the card.
+      tableMark(x + 22, y + 34, 84, 72, { alpha: a, rows: 2, cols: 2 });
+      line(x + 28, y + 70, x + 100, y + 70, { color: P.unknown, width: WEIGHT, alpha: a });
+      line(x + 124, y + 40, x + 124, y + 100, { color: P.unknown, width: WEIGHT, alpha: a });
     }
-    nameText(names[i], cx, y + ch + 14, { alpha: a, size: NOTE, valign: "top" });
+    nameText(names[i], cx, y + ch + 14, { alpha: named, size: NOTE, valign: "top" });
   });
   const k = q * arrive(t, such);
   const such_ = L("这样的记录", "Records of that kind"),

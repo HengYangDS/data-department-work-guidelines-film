@@ -1,4 +1,4 @@
-/* 21.4 and 21.5, the second finding: for other dates the research team kept no delivery from the time (an extension that it occurs here, derivation-2026-11-23.md:237); the earlier snapshot is the card 15.2 drew, now with the dates it lacks as a gap, so that card is no longer drawn whole; the values needed there stand as dashed blue rings on dashed stems (needed, not held). The Agent stops at the gap as delegated and the rest of the comparison completes (human-agent.md:51, 179-180). Where availability is unknown, validity stays unproved; the next steps run from the vendor to use admission (data.md:74-76, 155-158); authorized exploratory analysis goes on within that limit. The extension tag stays on the card through all three stages. Every change stands on an anchor of the script. */
+/* 21.4 and 21.5, the second finding: for other dates the research team kept no delivery from that time (an extension that it occurs here, derivation-2026-11-23.md:237); the earlier snapshot is the card 15.2 drew, now with the dates it lacks as a gap, so that card is no longer drawn whole; the values needed there stand as dashed blue rings on dashed stems (needed, not held). The Agent stops at the gap as delegated and the rest of the comparison completes (human-agent.md:51, 179-180). Where availability is unknown, validity stays unproved; the next steps run from the vendor to use admission (data.md:74-76, 155-158); authorized exploratory analysis goes on within that limit. The extension tag stays on the card through all three stages. Every change stands on an anchor of the script. */
 
 import { WEIGHT, agentMark, arrive, arriveAt, boundaryFrame, chartOf, documentMark, extensionTag, gearMark, recordMark, stopMark, tile, trace } from '../../case/objects.js';
 import { ctx } from '../../canvas.js';
@@ -70,7 +70,7 @@ export function gapStage(s, t, q) {
   extensionTag(G.x1, TAG_Y, lead);
   line(GAP[0], BAND_Y, GAP[1], BAND_Y, { color: P.ink, width: WEIGHT, alpha: lead });
   nameText(L('另一部分日期', 'Other dates'), GAP[1] + 36, BAND_Y, { align: 'left', alpha: lead });
-  nameText(L('没有存下当时的交付', 'No delivery from the time'), MIDX, OVER_Y - 16, { alpha: gone });
+  nameText(L('没有存下当时的交付', 'No delivery from that time'), MIDX, OVER_Y - 16, { alpha: gone });
   agentMark(380, 700, { alpha: a });
   nameText(L('智能体', 'The Agent'), 380, 648, { alpha: a });
   link(414, 700, GAP[0] - 34, 700, { width: WEIGHT, alpha: Math.min(a, halted), draw: { t, at: stops } });

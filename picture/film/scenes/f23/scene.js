@@ -13,6 +13,7 @@ import {
   backtestCard,
   builtLabel,
   builtNote,
+  completes,
   documentMark,
   extensionTag,
   force,
@@ -27,7 +28,7 @@ import {
   tile,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
-import { box, line, measure } from "../../drawing/strokes.js";
+import { box, labelSize, line, measure } from "../../drawing/strokes.js";
 import { cross } from "../../drawing/symbols.js";
 import { illustrative } from "../../framing/chapters.js";
 import { listLevel } from "../../naming/lists.js";
@@ -36,6 +37,7 @@ import { NOTE } from "../../naming/terms.js";
 import { LABEL, P } from "../../palette.js";
 import { L, en } from "../../timeline.js";
 import { at } from "../../timing/anchors.js";
+import { cue } from "../../timing/cues.js";
 import { stageIn, stageOut } from "../../timing/stages.js";
 import { scenes } from "../registry.js";
 
@@ -106,18 +108,19 @@ function askStage(s, t, q) {
 const WHY = { bar: 300, left: L(500, 480), right: 1440, fy: L(680, 710), gap: 480, name: 594 };
 function explainStage(s, t, q) {
   if (q <= 0) return;
-  const [failure, explain, directCause, systemGap, preserve, inGuidelines, changed, missed, noArchive, noCheck] = ids(s, [
+  const [failure, explain, directCause, systemGap, changed, missed, noArchive, noCheck] = ids(s, [
       "failure",
       "explain",
       "direct-cause",
       "system-gap",
-      "preserve",
-      "in-guidelines",
       "changed",
       "missed",
       "no-archive",
       "no-check",
     ]),
+    // Chinese says what to preserve and where it is (「保留症状、复现和复查的要求，见原文」); English, since the round-1
+    // sheet, says neither, so its pointer and page take 23.2's own last words, "must be explained".
+    [preserve, inGuidelines] = en ? [explain, null] : ids(s, ["preserve", "in-guidelines"]),
     lead = q * arrive(t, failure),
     // The failure's kinds on one line in Chinese and three in English, in a box under 60,000 px² (with its stroke), so
     // it is not read as a container to fill.
@@ -209,7 +212,8 @@ function explainStage(s, t, q) {
   nameText(L("历史数值被改动时提示", "flagged a change to history"), xs[2], WHY.name + L(56, 72), { valign: "top", alpha: q * later(t, noCheck, 0.5), size: NOTE, color: P.muted });
   // What to preserve, reproduce and recheck is the guidelines' own: a pointer at the failure's left.
   const pv = q * arrive(t, preserve),
-    gd = q * arrive(t, inGuidelines),
+    // In English the page follows the pointer within the thought, whole before its last word ends.
+    gd = q * (en ? completes(t, explain, 0.25) : arrive(t, inGuidelines)),
     pr = fl - 30,
     guide = L("见原文", "Analysis and Decisions");
   nameText(L("保留症状、复现和复查的要求", "What to preserve, reproduce and recheck"), pr, WHY.fy - 6, { align: "right", valign: "bottom", alpha: pv, size: NOTE, color: P.muted });
@@ -353,15 +357,21 @@ function measureStage(s, t, q) {
   const ing = q * arrive(t, ingestion);
   link(500, FLOW_Y, 904, FLOW_Y, { width: WEIGHT, alpha: ing, draw: { t, at: ingestion }, end: false });
   link(1016, FLOW_Y, 1500, FLOW_Y, { width: WEIGHT, alpha: ing, draw: { t, at: ingestion } });
-  // Named over the way's start, so the way is named while it draws.
-  nameText(L("现有的数据接入流程", "The existing ingestion"), L(500, 420), FLOW_Y - 96, { align: "left", alpha: ing });
+  // Named over the way's start, so the way is named while it draws. Since the round-1 sheet the name says whose
+  // ingestion it is, on its own first words (「研究部」 is said before the anchor's 「现有的」); in English in two lines,
+  // broken at the phrase, its last line where the one line stood, so it keeps clear of the measure's name beside it.
+  nameText(L("研究部现有的数据接入流程", ["The research team’s", "existing ingestion"]), L(500, 420), FLOW_Y - 96 + L(0, labelSize(LABEL) / 2), {
+    align: "left",
+    valign: L("middle", "bottom"),
+    alpha: q * arrive(t, cue(s, "研究部现有的数据接入流程", "the research team’s existing ingestion")),
+  });
   [1110, 1190].forEach((x, i) =>
     documentMark(x - 26, FLOW_Y - 34, 52, 68, { alpha: q * later(t, ingestion, 0.3 + 0.25 * i), rows: 2 }),
   );
   // What it keeps at each delivery: the snapshot and its availability time.
   const k = q * arrive(t, snapshot),
     av = q * arrive(t, availability),
-    sx = 700;
+    sx = L(700, 760);
   link(sx, FLOW_Y + 4, sx, FLOW_Y + 56, { width: WEIGHT, alpha: k, draw: { t, at: snapshot }, end: false });
   recordMark(sx - 48, FLOW_Y + 60, 96, 110, { alpha: k });
   nameText(L("快照", "Snapshot"), sx, FLOW_Y + 212, { alpha: k });
@@ -370,9 +380,15 @@ function measureStage(s, t, q) {
   // What it flags: a change to historical values, over the way.
   // Moved, in English: the table of historical values and its name enter on the first word at most 1.0 s before their
   // words, in the same clause, so the stage keeps a right-hand mass while the availability time is said.
-  const chAt = L(changedValues, soon(s, changedValues, availability, 1.0)),
+  // 1.7 s before its words since the English audit of 9 December: at 1.0 s the snapshot and the availability time stood
+  // alone at the left for 2.0 s, the lit mass 128 px left of x 960 (rule 3 as this release's engine applies it); 1.7 s
+  // keeps the table in the same clause and inside the sync audit's 1.5 s lead of legible ink.
+  const chAt = L(changedValues, soon(s, changedValues, availability, 1.55)),
     ch = q * arrive(t, chAt),
-    f = q * arrive(t, flag),
+    // The flag 0.9 s ahead of its words since the English audit of 9 December: with the table alone the snapshot and the
+    // availability time held the mass 128 px left for 1.5 s; the flag's ink at the right ends the run inside 1.4 s, and
+    // its name stands well inside the sync audit's 1.5 s lead.
+    f = q * arrive(t, Math.min(flag, changedValues - 1.4)),
     cx = 1240;
   tableMark(cx - 60, FLOW_Y - 154, 120, 84, { alpha: ch });
   line(cx - 48, FLOW_Y - 112, cx + 48, FLOW_Y - 112, { color: P.unknown, width: WEIGHT, alpha: ch });

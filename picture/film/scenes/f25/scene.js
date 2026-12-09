@@ -11,6 +11,7 @@
  * stage is written. */
 
 import { at } from "../../timing/anchors.js";
+import { en } from "../../timeline.js";
 import { stageIn, stageOut } from "../../timing/stages.js";
 import { scenes } from "../registry.js";
 import { pointerStage, signalStage, threatStage } from "./signal.js";
@@ -34,6 +35,9 @@ scenes["25"] = function (s, t) {
     "managers",
     "conflict",
   ]);
+  // 25.11 cuts in on its first mark's words: in Chinese the first case, 「目标冲突」, which opens the thought; in English,
+  // which since the round-1 sheet says the rule before the five cases, the management system.
+  const repairCut = en ? at(s, "repair") : conflict;
   pointerStage(s, t, stageOut(t, signal));
   signalStage(s, t, stageIn(t, signal) * stageOut(t, failures));
   threatStage(s, t, stageIn(t, failures) * stageOut(t, first));
@@ -43,6 +47,6 @@ scenes["25"] = function (s, t) {
   urgencyStage(s, t, stageIn(t, urgency) * stageOut(t, recordingFirst));
   recordStage(s, t, stageIn(t, recordingFirst) * stageOut(t, controlled));
   verifyStage(s, t, stageIn(t, controlled) * stageOut(t, managers));
-  managersStage(s, t, stageIn(t, managers) * stageOut(t, conflict));
-  repairStage(s, t, stageIn(t, conflict));
+  managersStage(s, t, stageIn(t, managers) * stageOut(t, repairCut));
+  repairStage(s, t, stageIn(t, repairCut));
 };

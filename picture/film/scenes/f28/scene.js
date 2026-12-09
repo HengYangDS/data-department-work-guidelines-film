@@ -21,6 +21,8 @@ import {
   saidAt,
   tile,
 } from "../../case/objects.js";
+import { builtLabel } from "../../case/text.js";
+import { ctx } from "../../canvas.js";
 import { link } from "../../drawing/links.js";
 import { box, dot, labelSize, line, measure, text } from "../../drawing/strokes.js";
 import { beats } from "../../naming/lists.js";
@@ -321,6 +323,11 @@ function scoreStage(s, t, q) {
 const PERIODS = [630, 810, 990, 1170];
 function promoteStage(s, t, q) {
   if (q <= 0) return;
+  // The stage 30 px higher since the English audit of 9 December: its thought's picture stood 81 px below y 500 (the
+  // engine's 77.76 px limit) and its finished state 71 px below y 510 for 3 s (the reviewers' 50 px). The marks keep
+  // their places among themselves; the whole stage is composed 30 px up.
+  ctx.save();
+  ctx.translate(0, -30);
   const [consecutive, sOrA, actual, carrying, promoted] = ids(s, ["consecutive", "s-or-a", "actual", "carrying", "promoted"]);
   const lineAt = consecutive,
     c0 = q * arrive(t, lineAt),
@@ -352,11 +359,34 @@ function promoteStage(s, t, q) {
     dx = L(40, 0);
   line(800 + dx, 742, 1000 + dx, 742, { color: P.ink, width: WEIGHT, alpha: r });
   gearMark(900 + dx, 702, 22, { alpha: r, turn: turning(t, carrying) });
-  nameText(L("承担上一职级的一项责任", ["Carrying a responsibility", "of the next grade"]), 776 + dx, 702, { align: "right", alpha: r, size: NOTE });
+  // Its two lines join on their own words since the English audit of 9 December: set whole on `carrying`, "of the next
+  // grade" stood legible 2.0 s before "of" (the sync audit's lead is 1.5 s). The second line joins on the first "of"
+  // after `carrying`, which begins it.
+  const ofAt = en ? (s.words.find((w) => w.text === "of" && w.start >= carrying)?.start ?? carrying + 1.5) : carrying;
+  builtLabel(
+    t,
+    L("承担上一职级的一项责任", ["Carrying a responsibility", "of the next grade"]),
+    en ? [carrying, ofAt] : [carrying],
+    776 + dx,
+    702,
+    { align: "right", alpha: q, size: NOTE },
+  );
   nameText(L("在实际工作中", "In actual work"), 776 + dx, L(652, 636), { align: "right", alpha: a, size: NOTE, color: P.muted });
+  // The exception, since the round-1 sheet said in 28.7: leading a team below senior does not count. Muted, on its
+  // words. In Chinese, one line of fourteen characters, it stands on the gear's row at the right of the gold way, across
+  // the turning gear from the responsibility it limits: under that name it held the finished stage 68.5 px left and
+  // 54 px low for 3.7 s (the Chinese stretch's audit on the new narration, 9 December). In English, in two lines broken
+  // at the phrase, under the responsibility carried.
+  nameText(L("未到高级时带领团队，不计在内", ["Other than leading", "a team below senior"]), L(1035, 776) + dx, L(702, 770), {
+    align: L("left", "right"),
+    alpha: q * arrive(t, at(s, "except")),
+    size: NOTE,
+    color: P.muted,
+  });
   line(1020 + dx, 652, 1220 + dx, 652, { color: P.ink, width: WEIGHT, alpha: pr });
   nameText(L("晋升", "May be promoted"), 1120 + dx, 624, { alpha: pr });
   link(1010 + dx, 742, 1010 + dx, 652, { color: P.authority, width: WEIGHT, alpha: pr, draw: { t, at: promoted } });
+  ctx.restore();
 }
 
 /* 28.7: entering senior or expert needs further evidence: the eight steps of 26.9, two of them, senior and expert, named
@@ -372,8 +402,9 @@ function seniorStage(s, t, q) {
   gradeSteps(STEP_X, 640, 30, 80, { shown: STEP_X.map(() => lead), colors: STEP_X.map(() => P.ink) });
   lit.forEach((k, i) => {
     nameText(L(["高级", "专家"][i], ["Senior", "Expert"][i]), STEP_X[k], 680, { alpha: named[i], set: "steps" });
-    // Both records arrive on 「另有证据要求」, the words that name them: staggered 0.2 s apart, the second was still
-    // under a third of its ink when 28.8's cut took the stage off (review finding 12).
+    // Both records are named by the picture's own words 「另有证据要求」 / "Requires further evidence", not by the
+    // narration's, and both arrive on 28.8's 「还要有…工作」; they arrive together, as a stagger of 0.2 s left the
+    // second under a third of its ink when 28.8's cut took the stage off (review finding 12).
     recordMark(STEP_X[k] - 24, 640 - k * 30 - 160, 48, 60, { alpha: q * arrive(t, further), rows: 2 });
   });
   nameText(L("另有证据要求", "Requires further evidence"), 960, 276, { alpha: q * arrive(t, further), color: P.evidence });

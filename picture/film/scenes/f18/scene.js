@@ -138,7 +138,12 @@ function gapStage(s, t, q) {
 /* An important update in four parts (18.3): one open board under its heading; the first part, the conclusion or
  * present state, with the should bar on its words; the other three named on theirs, their must bars as "must be given"
  * is said. */
-const UPDATE = { left: 480, right: 1440, top: 300, bottom: 780 };
+const UPDATE = { left: 480, right: 1440, top: 300, bottom: 780 },
+  // Since the round-1 sheet the second part names the current risks or blockers too. In English its one line (743 px)
+  // stands on the board, which is 960 px wide: wrapped at ROW_W it took three lines, as no two-line break keeps the
+  // wrapping rule, in a row 120 px tall. The rows share its left edge, so the block moves 100 px or so left as before
+  // it stood centred on its widest line.
+  BASIS = L("依据、影响和当前的风险或阻碍", ["Its basis, impact and current risks or blockers"]);
 function updateStage(s, t, q) {
   if (q <= 0) return;
   const [update, lead_, basis, needed, next, given] = ids(s, ["update", "lead", "basis", "decision-needed", "next", "given"]),
@@ -154,13 +159,13 @@ function updateStage(s, t, q) {
     // The four names share one left edge, and so their bars one line, the block centred on the board.
     rowsLeft = 960 - (24 + Math.max(...[
       L("结论或现状", "The conclusion or present state"),
-      L("依据和影响", "Its basis and impact"),
+      BASIS,
       L("需要由谁在何时之前作出的决定", "Any decision needed from whom and by when"),
       L("下一步的负责人、期限和完成条件", "The next action’s owner, due time and completion condition"),
     ].map((v) => widest(wrapName(v, ROW_W))))) / 2,
     rows = [
       [L("结论或现状", "The conclusion or present state"), lead_, "should"],
-      [L("依据和影响", "Its basis and impact"), basis, "must"],
+      [BASIS, basis, "must"],
       [L("需要由谁在何时之前作出的决定", "Any decision needed from whom and by when"), needed, "must"],
       [L("下一步的负责人、期限和完成条件", "The next action’s owner, due time and completion condition"), next, "must"],
     ];
@@ -186,7 +191,10 @@ function updateStage(s, t, q) {
  * Chinese, 「新证据推翻了立场」, all on the evidence's words, as before. */
 const WHAT_X = L(760, 780),
   RULE_X = L(1190, 1225),
-  ROW_Y = [460, 670];
+  // The two rows 60 px further apart since the English audit of 9 December: the thought's picture stood 802 by 341 px,
+  // under the engine's 864 × 388.8 fill, on a stage whose marks reach 738 px wide; 430 and 700 put its centre within
+  // the limit and give the box its height.
+  ROW_Y = [430, 700];
 const unknownCut = (s) => L(at(s, "said"), cue(s, "不知道", "not known"));
 /* The two rules' names share one left edge, so their bars stand on one line, the wider name centred on RULE_X. */
 const RULES = [L("必须说不知道", "Must be said plainly"), L("必须立即修正", "Must be revised at once")],
@@ -250,12 +258,13 @@ function pointerStage(s, t, q) {
   };
   stroke(rowsOf(L(800, 740), PAIRS.mid - 30), { color: P.muted, width: WEIGHT, alpha: lead });
   stroke(rowsOf(PAIRS.mid + 30, 1200), { color: P.evidence, width: WEIGHT, alpha: c });
-  // The communication page's practices, a page each, down the left. In English, whose second sentence names the two
-  // pages before the practices since the round-0 sheet, the pages' places stand at PLACE from "The communication and
-  // analysis pages", meetings and review before sending come to full ink up to 1.3 s and 0.8 s ahead of their words,
-  // within their sentence (`ahead`), and the analysis page's tile enters on "analysis": with the tile on the sentence's
-  // first word and each practice on its own words, the right-hand pages held the engine's mass 116 px and 124 px right
-  // for 2.75 s and 1.5 s (the English picture check of 9 December, 894.00 s and 898.50 s).
+  // The communication page's practices, a page each, down the left. In English the pages' places stand at PLACE from
+  // the second sentence's first words ("There are also practices for meetings" since the round-1 sheet; until then "The
+  // communication and analysis pages"), meetings and review before sending come to full ink up to 1.3 s and 0.8 s ahead
+  // of their words, within their sentence (`ahead`), and the analysis page's tile enters with the readiness it holds
+  // (below): with the tile on the sentence's first word and each practice on its own words, the right-hand pages held
+  // the engine's mass 116 px and 124 px right for 2.75 s and 1.5 s (the English picture check of 9 December, 894.00 s
+  // and 898.50 s).
   const placed = L(0, q * PLACE * arrive(t, pages)),
     enter = L(practice, [ahead(s, "meetings", 1.3), practice[1], ahead(s, "sending", 0.8)]);
   [L("会议", "Meetings"), L("决定文件", "Decision documents"), L("发出之前的做法", "Review before sending")].forEach((name, i) => {
@@ -275,9 +284,10 @@ function pointerStage(s, t, q) {
   // In English three lines (the owner's labels sheet, row 3), the first where the first of the two stood, so the block
   // keeps its gap under the page and grows down.
   nameText(L("决定的三种就绪状态", ["Three states", "of readiness", "for a decision"]), READY.x + READY.w / 2, L(582, 608), { alpha: r, size: NOTE });
-  // The analysis page's tile as high as the communication page's, its English name on one line.
-  tile(L("分析与决定", "Analysis and Decisions"), ANALYSIS_X, 300, L(200, 340), q * arrive(t, en ? saidAt(s, "pages", "analysis") : pages), { edge: P.authority, h: 72, set: "pages" });
-  ruleRow(L("其中有必须遵守的", "Some of it required"), PAIRS.mid, 750, q * arrive(t, required), { kind: "must", size: LABEL });
+  // The analysis page's tile as high as the communication page's, its English name on one line. English, since the
+  // round-1 sheet, names no page in 18.5: the tile comes with the page's own content, the three states of readiness.
+  tile(L("分析与决定", "Analysis and Decisions"), ANALYSIS_X, 300, L(200, 340), q * arrive(t, en ? readiness : pages), { edge: P.authority, h: 72, set: "pages" });
+  ruleRow(L("其中有必须遵守的", "Parts of each required"), PAIRS.mid, 750, q * arrive(t, required), { kind: "must", size: LABEL });
 }
 
 scenes["18"] = function (s, t) {

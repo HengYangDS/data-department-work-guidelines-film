@@ -10,14 +10,14 @@
  * Every change stands on an anchor of the script. This is the skeleton: ten stages and their cuts, drawn in as each
  * stage is written. */
 
-import { WEIGHT, arrive, arriveAt, boundaryFrame, builtNote, completes, force, gearMark, later, listArrive, personMark, recordMark, sealMark, tile } from "../../case/objects.js";
+import { PAGES, PLACE, WEIGHT, arrive, arriveAt, boundaryFrame, builtNote, completes, documentMark, force, gearMark, later, listArrive, personMark, recordMark, sealMark, tile } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
 import { box, line, measure, stroke } from "../../drawing/strokes.js";
 import { check, cross } from "../../drawing/symbols.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "../../naming/terms.js";
 import { LABEL, P } from "../../palette.js";
-import { L } from "../../timeline.js";
+import { L, en } from "../../timeline.js";
 import { at } from "../../timing/anchors.js";
 import { clamp } from "../../timing/easing.js";
 import { voiceTime } from "../../timing/pauses.js";
@@ -59,7 +59,9 @@ export function urgencyStage(s, t, q) {
   // This name and the seal's leave with their marks at the cut: held over the next stage's first words, 「授予行动的权限」
   // stood under its condition and read as its answer (the readings of the 0.35.0 preview, Chinese finding 1 and
   // English finding 1). A cut is not a fade, so neither stands faint.
-  nameText(L("不确定的结果", "An uncertain result"), ux, uy + 70, { alpha: u });
+  // 80 px under the ring since the English audit of 9 December: at 70 the thought's picture stood 785 by 385 px, under
+  // the engine's 388.8 px fill; the name is its lowest mark, and nothing stands below it.
+  nameText(L("不确定的结果", "An uncertain result"), ux, uy + 78, { alpha: u });
   link(cx, cy + 44, ux, uy - 38, { route: "vh", mid: null, width: WEIGHT, alpha: u, end: false });
   link(ux + 40, uy, 1072 + dx, uy, { width: WEIGHT, alpha: r, draw: { t, at: reliable } });
   cross(980 + dx, uy, 26, { alpha: q * later(t, reliable, 0.4), width: WEIGHT });
@@ -144,6 +146,14 @@ export function recordStage(s, t, q) {
     // preview, item 10: the statement, the list and the record's name stood on three left edges).
     lx = whoLeft;
   nameText(L("记录的其余内容", "What else the record must hold"), lx, top, { align: "left", alpha: rr, size: NOTE });
+  // English, since the round-1 sheet, names no page aloud: the practice page, as 23.2 points to a page, its name with a
+  // small page before it, at the heading's left in its row, short of the list's bar.
+  if (en) {
+    const pr = lx - 52,
+      page = PAGES[6][1];
+    documentMark(pr - measure(page, NOTE) - 46, top - 20, 30, 40, { alpha: rr, rows: 2 });
+    nameText(page, pr, top, { align: "right", alpha: rr, size: NOTE });
+  }
   let ix = lx;
   [L("措施的期限", "The measure’s expiry"), L("接手的负责人", "Takeover owner"), L("回滚的条件", "Rollback condition")].forEach((name, i) => {
     nameText(name, ix, top + head, { align: "left", alpha: q * completes(t, rest, 0.35 * (i + 1)), size: NOTE, color: P.muted, set: "record" });
@@ -274,58 +284,78 @@ export function managersStage(s, t, q) {
   );
 }
 
-/* 25.11: when goals conflict, resources run short or decisions stall, the management system should be repaired before a
- * member's capability is blamed (evolve.md:213-215): the three, rust tiles on their words, and the guidelines' two
- * other cases by name, muted (picture words, fit §3 B); the way to the management system first, with its should bar;
- * blame on a member's capability after it, in the line colour.
- * D-69, second pass: the three cases stand as a triangle over the middle, the first two side by side from the first
- * word and the third under them, so the opening fills its share of the band; the guidelines' other cases stand at the
- * third's left; the way runs down from the third to the management system and on to blame. */
-const CASE = { x: [720, 1200, 960], y: [410, 410, 524], h: 84 },
-  REP = { x: 960, repair: 670 };
+/* 25.11: in some situations the management system should be repaired before a member's capability is blamed
+ * (evolve.md:213-215). Chinese names three, goals conflict, resources run short or decisions stall, as rust tiles on
+ * their words, and the guidelines' two other cases by name, muted (picture words, fit §3 B); English, since the round-1
+ * sheet, names all five, each a rust tile on its words. The way from the cases to the management system, with its
+ * should bar; blame on a member's capability in the line colour.
+ * D-69, second pass: the cases stand over the middle, the first two side by side from the first word and the rest under
+ * them, so the opening fills its share of the band; the way runs down from the middle of the last row to the
+ * management system.
+ * Since the round-1 sheet the Chinese says 「在归咎于成员的能力之前，应当先修复管理体系」: the two stand as the voice says
+ * them, blame at the left on its words and the management system at the way's foot on its own, with no line between
+ * them (the line from the repair to the blame drew the order the sheet removed); the other cases stand at the third's
+ * right, so the stage keeps its balance with blame at the left. English says the rule first, "In five situations, the
+ * management system should be repaired before a member's capability is blamed", then the five: its stage cuts in on
+ * "the management system" (scene 25's cuts), the five tiles' places stand at PLACE from the cut, two over three in the
+ * order said, each coming to full ink with its name, and the way is drawn as the first case is named. */
+const CASE = L({ x: [720, 1200, 960], y: [410, 410, 524], w: 290 }, { x: [815, 1105, 670, 960, 1250], y: [410, 410, 524, 524, 524], w: 260 }),
+  CASE_H = 84,
+  REP = { x: 960, repair: 670 },
+  /* Where the way down to the management system leaves the cases: the foot of the middle tile of the last row, whose
+   * row the stage rules from its cut, so the picture covers the sparse gate's 4 % of the band before the first case is
+   * named (the English audit of 9 December read 3.5 % for 3.5 s). */
+  WAY_TOP = CASE.y.at(-1) + CASE_H / 2;
 
 export function repairStage(s, t, q) {
   if (q <= 0) return;
-  const [conflict, short, stall, should, repair, blame, further] = ids(s, [
-      "conflict",
-      "short",
-      "stall",
-      "should",
-      "repair",
-      "blame",
-      "further",
-    ]),
-    lead = q * arrive(t, conflict);
-  // Moved: 资源不足 / "resources run short" enters with 目标冲突 / "goals conflict"; 决定停滞 / "decisions stall" up to
-  // 1.3 s ahead of its words, never before 资源不足's.
-  const sAt = soon(s, short, conflict);
-  [
-    [conflict, L("目标冲突", "Goals conflict")],
-    [sAt, L("资源不足", "Resources run short")],
-    [soon(s, stall, short), L("决定停滞", "Decisions stall")],
-  ].forEach(([when, name], i) => tile(name, CASE.x[i], CASE.y[i], 290, q * arrive(t, when), { edge: P.unknown, set: "cases", h: CASE.h }));
-  // The guidelines' other cases, by name (picture words), at the left of the third case.
-  const fu = q * arrive(t, further),
-    fx = CASE.x[2] - 170;
-  nameText(L("其他情形", "Further cases"), fx, CASE.y[2] - 30, { align: "right", alpha: fu, size: NOTE });
-  // In Chinese the films session set 「优先级反复变动」 and 「接口让人误判」 (27 November): 「优先级漂移」 was judged a calque
-  // that fails 達 by two independent readers (the Chinese reading of the 85ea26e9 preview, and the sheets' reader), and
-  // 「接口误导」 read as the interface doing the misleading; English is unchanged.
-  [L("优先级反复变动", "Priorities drift"), L("接口让人误判", "Interfaces mislead")].forEach((name, i) =>
-    // 25.11 ends the chapter: both stand within the words of 「原文还列了其他情形」, before the chapter's fade.
-    nameText(name, fx, CASE.y[2] + 12 + i * 38, { align: "right", alpha: q * later(t, further, 0.15 * (i + 1)), size: NOTE, color: P.muted, set: "further" }),
-  );
-  // The management system first; then, if at all, a member's capability.
+  const [conflict, short, stall, should, repair, blame] = ids(s, ["conflict", "short", "stall", "should", "repair", "blame"]);
+  if (en) {
+    const named = [conflict, at(s, "drift"), short, stall, at(s, "mislead")];
+    ["Goals conflict", "Priorities drift", "Resources run short", "Decisions stall", "Interfaces mislead"].forEach((name, i) => {
+      const x = CASE.x[i],
+        y = CASE.y[i],
+        a = q * arrive(t, named[i]);
+      // The placeholders stay under the film's place ink: at half ink they were firm marks waiting 4 s for their names.
+      box(x - CASE.w / 2, y - CASE_H / 2, CASE.w, CASE_H, { stroke: P.ink, width: WEIGHT, alpha: q * PLACE * (1 - a), radius: 8 });
+      tile(name, x, y, CASE.w, a, { edge: P.unknown, set: "cases", h: CASE_H });
+    });
+  } else {
+    // Moved: 资源不足 enters with 目标冲突; 决定停滞 up to 1.3 s ahead of its words, never before 资源不足's.
+    const further = at(s, "further");
+    [
+      [conflict, "目标冲突"],
+      [soon(s, short, conflict), "资源不足"],
+      [soon(s, stall, short), "决定停滞"],
+    ].forEach(([when, name], i) => tile(name, CASE.x[i], CASE.y[i], CASE.w, q * arrive(t, when), { edge: P.unknown, set: "cases", h: CASE_H }));
+    // The guidelines' other cases, by name (picture words), at the right of the third case. The films session set
+    // 「优先级反复变动」 and 「接口让人误判」 (27 November): 「优先级漂移」 was judged a calque that fails 達 by two independent
+    // readers (the Chinese reading of the 85ea26e9 preview, and the sheets' reader), and 「接口误导」 read as the interface
+    // doing the misleading. 25.11 ends the chapter: both stand within the words of 「原文还列了其他情形」, before the
+    // chapter's fade.
+    const fx = CASE.x[2] + CASE.w / 2 + 25;
+    nameText("其他情形", fx, CASE.y[2] - 30, { align: "left", alpha: q * arrive(t, further), size: NOTE });
+    ["优先级反复变动", "接口让人误判"].forEach((name, i) =>
+      nameText(name, fx, CASE.y[2] + 12 + i * 38, { align: "left", alpha: q * later(t, further, 0.15 * (i + 1)), size: NOTE, color: P.muted, set: "further" }),
+    );
+  }
+  // The management system; and, before it is repaired, no blame on a member's capability.
   const r = q * arrive(t, repair),
     sh = q * arrive(t, should),
-    b = q * arrive(t, blame);
-  link(REP.x, CASE.y[2] + CASE.h / 2, REP.x, REP.repair - L(40, 56), { width: WEIGHT, alpha: r, draw: { t, at: repair } });
-  if (L(true, false)) {
-    // 先修复管理体系 at the way's foot, and blame after it, to its right.
+    b = q * arrive(t, blame),
+    wayAt = L(repair, conflict);
+  // The row's rule, from the stage's cut: the five cases stand in two rows on it, so the stage's opening covers the
+  // sparse gate's 4 % of the band before the first case is named (3.5 % for 3.5 s, the English audit of 9 December).
+  const row = CASE.x.slice(2),
+    rowLeft = Math.min(...row) - CASE.w / 2,
+    rowRight = Math.max(...row) + CASE.w / 2;
+  line(rowLeft, WAY_TOP, rowRight, WAY_TOP, { color: P.line, width: WEIGHT, alpha: q });
+  link(REP.x, WAY_TOP, REP.x, REP.repair - L(40, 56), { width: WEIGHT, alpha: q * arrive(t, wayAt), draw: { t, at: wayAt } });
+  if (!en) {
+    // Blame at the left, said first; the management system at the way's foot with its should bar, said after it.
+    tile("归咎于成员的能力", REP.x - 340, REP.repair, 280, b, { set: "blame" });
     force("should", REP.x - 130 - 30, REP.repair, 64, sh);
     tile("先修复管理体系", REP.x, REP.repair, 260, r, { edge: P.ink });
-    link(REP.x + 130, REP.repair, REP.x + 180, REP.repair, { width: WEIGHT, alpha: b, draw: { t, at: blame } });
-    tile("归咎于成员的能力", REP.x + 320, REP.repair, 280, b, { set: "blame" });
   } else {
     // "the management system should be repaired" is a whole English caption cue, so the English is one name over it
     // and the next cue, broken so that no line is a cue: "The management system / should be repaired before a member’s

@@ -8,6 +8,7 @@
  * the page itself. Every change stands on an anchor of the script. */
 
 import {
+  PAGES,
   PLACE,
   WEIGHT,
   agentMark,
@@ -41,6 +42,7 @@ import { NOTE } from "../../naming/terms.js";
 import { LABEL, P } from "../../palette.js";
 import { L, en } from "../../timeline.js";
 import { at, partTimes } from "../../timing/anchors.js";
+import { cue } from "../../timing/cues.js";
 import { mix, ramp } from "../../timing/easing.js";
 import { thoughtEnd } from "../../timing/pauses.js";
 import { glide, glideTime } from "../../timing/pace.js";
@@ -95,6 +97,16 @@ function conditionsStage(s, t, q) {
   rails(240, 1680, RAILS.top, RAILS.bottom, head);
   force("must", 960 - widest(heading) / 2 - 24, COND_HEAD_Y, 32, q * arrive(t, hold));
   nameText(heading, 960, COND_HEAD_Y, { alpha: head });
+  // English, since the round-1 sheet, names no page aloud here: the data page, as 23.2 and 24.9 point to a page, a small
+  // page and its name, in the heading's row after it. It points to where 13.1's eight conditions are listed and yields
+  // as 13.2 begins, so the stage keeps to twelve names when the data's label joins it (thirteen with the page, the
+  // engine's name load, 9 December).
+  if (en) {
+    const px = 960 + widest(heading) / 2 + 40,
+      page = head * (1 - ramp(t, arriveAt(any), 0.4));
+    documentMark(px, COND_HEAD_Y - 16, 24, 32, { alpha: page, rows: 2 });
+    nameText(PAGES[2][1], px + 40, COND_HEAD_Y, { align: "left", alpha: page, size: NOTE });
+  }
   // All eight stand before 「必须全部成立」 / "must hold" ends: they follow the heading at even steps (0.35 s at most),
   // each whole before the voice's clock starts to slow, 0.4 s before the thought's last word ends. At 0.35 s the sixth
   // to eighth waited through the pause into 13.2 in English, and the fifth to eighth in Chinese (the English reading of
@@ -132,6 +144,15 @@ function conditionsStage(s, t, q) {
     text(v, x, tagTop + 26, NOTE, { align: "left", alpha: q * arrive(t, words[i]), whole, set: "labels" });
     x += measure(v, NOTE) + gap;
   });
+  // A limited use needs its own evidence and permission, said after the tag's four words (the English audit of
+  // 9 December: the stage held still 3.9 s): one muted name under the tag, on its words.
+  if (en)
+    nameText("Its own evidence and permission", DATA.left + 24, tagTop + 92, {
+      align: "left",
+      alpha: q * arrive(t, cue(s, "自己的证据", "its own evidence")),
+      size: NOTE,
+      color: P.muted,
+    });
 }
 
 /* Permission before the use (13.3, its first sentence): a time line, the use's start a tick; production evidence
@@ -415,7 +436,7 @@ function conflictStage(s, t, q) {
   // A convenient schema does not resolve it (picture words, data.md:250-251).
   const sch = q * later(t, owner, 0.7);
   tableMark(SCHEMA_X - 55, 522, 110, 76, { alpha: sch });
-  nameText(L("方便的表结构", "A convenient schema"), SCHEMA_X, 634, { alpha: sch });
+  nameText(L("图省事的表结构", "A convenient schema"), SCHEMA_X, 634, { alpha: sch });
   // The quiet point grows over the ramp's last 35 %, not its last tenth: at a tenth of this 0.4 s ramp the 13 px point
   // went from nothing to whole within one frame and the motion audit read a pop at 688.87 s (8 December).
   link(SCHEMA_X, 516, CX - 123, DOC_Y + 45, { route: "vh", width: WEIGHT, alpha: sch, upto: later(t, owner, 0.85), land: 0.35 });

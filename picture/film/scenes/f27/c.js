@@ -26,6 +26,7 @@ import { NOTE } from "../../naming/terms.js";
 import { P } from "../../palette.js";
 import { L, en } from "../../timeline.js";
 import { at } from "../../timing/anchors.js";
+import { cue } from "../../timing/cues.js";
 import { ramp } from "../../timing/easing.js";
 import { flowDot, loopPhase } from "../../drawing/flows.js";
 import { cycleRing, flowingSince, scaleMark, turning } from "../f26/marks.js";
@@ -73,6 +74,10 @@ export function nextStage(s, t, q) {
   letterTile("S", S_X, 270, lead);
   beats(t, A_X, 270, 46, [forA], { alpha: lead });
   beats(t, S_X, 270, 46, [forS], { alpha: lead });
+  // The chief grade and what the decision owner states, said after the next grade is named (the English audit of
+  // 9 December: the stage held still 4.3 s while they were said): two muted names, each on its words.
+  if (en)
+    nameText("The chief grade", 960, NEXT.y - 84, { alpha: q * arrive(t, cue(s, "首席", "the chief grade")), size: NOTE, color: P.muted });
   const b = q * arrive(t, requiresB);
   letterTile("B", 980, OWN_Y - 44, b);
   check(1030, OWN_Y - 70, 26, { alpha: b, draw: { t, at: requiresB }, width: WEIGHT });
@@ -97,6 +102,18 @@ export function nextStage(s, t, q) {
   gearMark(S_X, 548, 20, { alpha: d, turn: turning(t, delegated) });
   cycleRing(S_X, 548, 40, { alpha: c });
   nameText(L("一个完整周期", "Carried it for a full cycle"), S_X, 604, { alpha: c, size: NOTE, valign: "top" });
+  // The exception, since the round-1 sheet said in 27.10: leading a team below senior does not count. Muted, on its
+  // words. In Chinese, one line of fourteen characters, it stands under the full cycle's name, a line below it, as the
+  // exception to what was carried: at the cycle's right it held the finished stage 111.5 px right for 3.4 s (the
+  // Chinese stretch's audit on the new narration, 9 December). In English, in two lines broken at the phrase, at the
+  // right of the carried responsibility.
+  nameText(L("未到高级时带领团队，不计在内", ["Other than leading", "a team below senior"]), L(S_X, S_X + 70), L(636, 548), {
+    align: L("center", "left"),
+    valign: L("top", "middle"),
+    alpha: q * arrive(t, at(s, "except")),
+    size: NOTE,
+    color: P.muted,
+  });
 }
 
 /* 27.11: what each rests on: A (must) on at least three independent pieces of evidence (three records, touching, one

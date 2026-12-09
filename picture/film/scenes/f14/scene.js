@@ -28,7 +28,7 @@ import { beats, listLevel } from "../../naming/lists.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "../../naming/terms.js";
 import { LABEL, P } from "../../palette.js";
-import { L } from "../../timeline.js";
+import { L, en } from "../../timeline.js";
 import { at } from "../../timing/anchors.js";
 import { mix } from "../../timing/easing.js";
 import { stageIn, stageOut } from "../../timing/stages.js";
@@ -278,12 +278,13 @@ function scopeStage(s, t, q) {
 /* The five questions to answer before acting (14.5), on the delivery page: one list page with as many rows as the
  * questions, its rows drawn on one after another, named under it; the page's tile as the map draws it, gold, over it.
  * The questions themselves are not named: the narration sends the viewer to the page, and the stage stands under 5 s.
- * The stage opens on 「问题」 / "acting", the last words of the page's name, so the page waits alone under a second
- * before its tile is named (the second pass). */
+ * The stage opens on 「问题」 / "acting", the last words of the list's name, so the page waits alone under a second
+ * before its tile is named (the second pass). English, since the round-1 sheet, names no page: its tile takes the
+ * list's own words and comes with the stage. */
 export const questionsOpen = (s) => saidAt(s, "five", L("问题", "acting"));
 function questionsStage(s, t, q) {
   if (q <= 0) return;
-  const page = at(s, "page"),
+  const page = en ? at(s, "five") : at(s, "page"),
     open = questionsOpen(s),
     lead = q * arrive(t, open);
   documentMark(870, 392, 180, 236, { alpha: lead, rows: 0 });
@@ -291,7 +292,7 @@ function questionsStage(s, t, q) {
     const ry = 392 + 66 + k * 34;
     line(898, ry, 898 + (k % 2 ? 80 : 112), ry, { color: P.ink, width: WEIGHT, alpha: q * later(t, open, 0.1 + 0.15 * k) });
   }
-  nameText(L("动手前要回答的五个问题", "The five questions to answer before acting"), 960, 664, { alpha: lead });
+  nameText(L("动手前要回答的五个问题", "Five questions before acting"), 960, 664, { alpha: lead });
   const p = q * arrive(t, page);
   tile(L("执行与交付", "Execution and Delivery"), 960, 300, 384, p, { edge: P.authority, h: 96, set: "pages" });
   link(960, 348, 960, 394, { width: WEIGHT, alpha: p, draw: { t, at: page }, end: false });

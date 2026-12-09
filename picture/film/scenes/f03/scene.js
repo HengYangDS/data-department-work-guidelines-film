@@ -27,11 +27,11 @@ import {
   sealMark,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
-import { box, line, measure, stroke } from "../../drawing/strokes.js";
+import { box, labelSize, line, measure, stroke } from "../../drawing/strokes.js";
 import { cross } from "../../drawing/symbols.js";
 import { illustrative } from "../../framing/chapters.js";
-import { beats } from "../../naming/lists.js";
-import { nameText } from "../../naming/names.js";
+import { beats, listLevel } from "../../naming/lists.js";
+import { LEADING, nameText } from "../../naming/names.js";
 import { NOTE } from "../../naming/terms.js";
 import { P } from "../../palette.js";
 import { L, en } from "../../timeline.js";
@@ -216,10 +216,17 @@ const endingAt = (widths, gaps) =>
  * bar stands in that 24 px, and a rule of two lines is set left on the edge too (the English reading saw four left
  * edges and one centred block). */
 const textLeft = () => GUTTER[1] + 24;
-function mustFrom(v, y, alpha) {
-  const lines = Array.isArray(v) ? v : [v];
-  force("must", GUTTER[1], y, rowBar(NOTE, lines.length - 1), alpha);
-  nameText(v, textLeft(), y, { align: "left", alpha, size: NOTE });
+/* A must row's rule, member i of the list `rows`: its first line on the row's time and each further line on its own
+ * words (`joins`, one a further line), so a rule of two clauses never stands before its second; its bar beside the
+ * lines joined, a line taller as each joins (as builtRule's). Since the round-1 sheet both rules of 03.6 hold two
+ * clauses: 「…并解决所有冲突」 / "…and any conflict resolved…", and 「讲明冲突和它的影响…」 / "…with its impact…". */
+function mustFrom(v, y, t, rows, i, q, joins = []) {
+  const lines = Array.isArray(v) ? v : [v],
+    level = q * listLevel(t, rows, i),
+    joined = joins.reduce((n, when) => n + arrive(t, when), 0),
+    step = labelSize(NOTE) * LEADING;
+  force("must", GUTTER[1], y - (step * (lines.length - 1 - joined)) / 2, rowBar(NOTE, joined), level * arrive(t, rows[i]));
+  builtLabel(t, lines, [rows[i], ...joins], textLeft(), y, { alpha: level, size: NOTE, align: "left" });
 }
 function limitsStage(s, t, q) {
   if (q <= 0) return;
@@ -277,9 +284,13 @@ function limitsStage(s, t, q) {
     size: NOTE,
   });
   mustFrom(
-    L("在行动之前确立这项权限", "Established before acting"),
+    L(["在行动之前确立这项权限", "并解决所有冲突"], ["Established, and any conflict", "resolved, before acting"]),
     ROW_Y[1],
-    q * listArrive(t, rows, 1),
+    t,
+    rows,
+    1,
+    q,
+    [saidAt(s, "establish", L("并解决所有冲突", "resolved"))],
   );
   // A conflict of project rules with the guidelines: the project's rules and the conflict, each named as it is said
   // (Chinese says the rules first and the conflict last, English the reverse), then what must happen to it.
@@ -316,12 +327,13 @@ function limitsStage(s, t, q) {
     size: NOTE,
   });
   mustFrom(
-    L("在行动之前交给有权的人决定", [
-      "Go to an authorized",
-      "decision before acting",
-    ]),
+    L(["讲明冲突和它的影响", "交给有权的人决定"], ["Go, with its impact,", "to an authorized decision"]),
     ROW_Y[2],
-    q * listArrive(t, rows, 2),
+    t,
+    rows,
+    2,
+    q,
+    [saidAt(s, "decide-first", L("交给有权的人决定", "to an authorized decision"))],
   );
   // No Agent, tool or repository file grants itself authority: the Agent and a file, and the refusal.
   const own = q * listArrive(t, rows, 3),

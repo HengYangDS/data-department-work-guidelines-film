@@ -139,8 +139,8 @@ function reachStage(s, t, q) {
   });
   [
     ["delivery", L("交付：可以依靠的结果", "Delivery")],
-    ["methods", L("方法和机制：本人不在时", "Methods")],
-    ["growing", L("培养别人：更多的人", "More people")],
+    ["methods", L("方法和机制：本人不在也能依靠", "Methods")],
+    ["growing", L("培养别人：更多可依靠的人", "More people")],
   ].forEach(([id, name], i) => {
     const said = at(s, id),
       named = q * arrive(t, said),
@@ -149,7 +149,11 @@ function reachStage(s, t, q) {
     [1, -1].forEach((side) =>
       path(reachRun(i, side), { color: P.ink, width: WEIGHT, alpha: Math.max(q * (outer ? 1 : PLACE), named), draw }),
     );
-    nameText(name, REACH.x, REACH.base - REACH.ry[i] + REACH.drop, { alpha: named, size: NOTE });
+    // The middle arc's name, fourteen characters since the round-1 sheet's label sweep, stands 12 px lower: at the
+    // common drop its ends reached the arc's stroke and the dot running on it (the Chinese stretch's audit on the new
+    // narration, 9 December). The other two keep the common drop.
+    const drop = REACH.drop + (i === 1 && !en ? 12 : 0);
+    nameText(name, REACH.x, REACH.base - REACH.ry[i] + drop, { alpha: named, size: NOTE });
     const way = reachWay(i),
       length = lengthOf(way),
       qf = loopPhase(flowingSince(t, said), length);
@@ -448,26 +452,32 @@ function authorityStage(s, t, q) {
   scaleMark(AUTH.grade, 280, 530, 8, { alpha: lead, lit: 4, tick: 22 });
   nameText(L("职级", "A grade"), AUTH.grade, 242, { alpha: lead });
   // The gear and the seal each enter early in their clause (`early`), so the stage does not stand on its grade alone
-  // nor lean on the side said first; each name keeps the sync rules.
+  // nor lean on the side said first; each name keeps the sync rules. Since the round-1 sheet Chinese says the seal's
+  // clause first (「经授权的负责人指派时，成员能够承担的责任」): the gear stands at PLACE from the seal's words, waiting
+  // for no name, and comes to full ink early in its own clause, so the grade and the seal do not lean right while the
+  // seal's clause is said (127 px for 2.1 s, the Chinese stretch's audit on the new narration, 9 December).
   const carryAt = early(s, "can-carry", { start: true }),
-    c = q * arrive(t, carryAt);
+    sealAt = early(s, "authorized", { start: true }),
+    c = q * arrive(t, carryAt),
+    gear = en ? c : q * Math.max(PLACE * arrive(t, sealAt), arrive(t, carryAt));
   link(AUTH.grade - 28, 430, AUTH.carry, AUTH.low - 40, { width: WEIGHT, alpha: c, draw: { t, at: carryAt }, route: "hv" });
-  gearMark(AUTH.carry, AUTH.low, 28, { alpha: c, turn: turning(t, carryAt) });
+  gearMark(AUTH.carry, AUTH.low, 28, { alpha: gear, turn: turning(t, carryAt) });
   nameText(L("能够承担的责任", ["The responsibility", "a member can carry"]), AUTH.carry - 40, AUTH.low + 50, { alpha: c, size: NOTE, valign: "top" });
   // The seal enters early in its clause (`early`), so the stage does not lean on the gear while its words wait. In
   // English it stands there at PLACE, waiting for no name, and comes to full ink on "when the authorized", each line of
   // its name on its own words (pass 041f: at full ink early in the clause, "The authorized" stood alone under it 1.4 s
   // before its words, the English reading of 041e, finding 1; on its words alone, the grade and the gear leaned
-  // 110 px left for 2.0 s, the frame audit's off_centre_builds; pass 041e had set the second line on its words).
-  const sealAt = early(s, "authorized", { start: true }),
-    a = q * (en ? Math.max(PLACE * arrive(t, sealAt), arrive(t, authorized)) : arrive(t, sealAt)),
+  // 110 px left for 2.0 s, the frame audit's off_centre_builds; pass 041e had set the second line on its words). The
+  // Chinese name, one line of ten characters since the round-1 sheet, stands centred under the seal, so it reaches no
+  // further right than it must.
+  const a = q * (en ? Math.max(PLACE * arrive(t, sealAt), arrive(t, authorized)) : arrive(t, sealAt)),
     both = Math.max(authorized, canCarry);
   sealMark(AUTH.seal, AUTH.low, 26, { alpha: a });
   builtLabel(
     t,
-    L(["在被授权时"], ["The authorized", "owner assigns it"]),
+    L(["经授权的负责人指派时"], ["The authorized", "owner assigns it"]),
     en ? [saidAt(s, "authorized", "the authorized"), saidAt(s, "authorized", "owner assigns it")] : [sealAt],
-    AUTH.seal + 40,
+    L(AUTH.seal, AUTH.seal + 40),
     AUTH.low + 50,
     { alpha: q, size: NOTE, color: P.authority, valign: "top" },
   );

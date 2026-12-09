@@ -5,6 +5,7 @@
  * report's release window. Every change stands on an anchor of the script. */
 
 import {
+  PAGES,
   WEIGHT,
   arrive,
   backtestCard,
@@ -21,10 +22,10 @@ import {
   tile,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
-import { box, labelSize, line, measure, stroke } from "../../drawing/strokes.js";
+import { box, labelSize, line, measure, stroke, text } from "../../drawing/strokes.js";
 import { ctx } from "../../canvas.js";
 import { illustrative } from "../../framing/chapters.js";
-import { LEADING, nameText } from "../../naming/names.js";
+import { LEADING, nameText, wholeOf } from "../../naming/names.js";
 import { NOTE } from "../../naming/terms.js";
 import { LABEL, P } from "../../palette.js";
 import { L, en } from "../../timeline.js";
@@ -97,7 +98,9 @@ const EDGES = [240, 960, 1680],
   BOARD_BOTTOM = 790,
   ROW_RULE = 574;
 const B_DY = -54,
-  GROUP_TOP = 366;
+  GROUP_TOP = 366,
+  // The space between the English roles on their row: 40 px, over the 1.5 em the film keeps between two names on a row.
+  ROLE_GAP = 40;
 /* When the four groups' stage opens: on the first of the words that point to them, and in English on the first word of
  * the thought, "Framing", the clause that names them (scenes["09"]). */
 const framesAt = (s) => {
@@ -123,6 +126,9 @@ function frameStage(s, t, q) {
     keptName = q * arrive(t, L(record, Math.max(framesAt(s), record - 1.4)));
   force("must", x0, 360 + B_DY, 36, head);
   nameText(heading, x0 + 24, 360 + B_DY, { align: "left", alpha: head });
+  // English, since the round-1 sheet, names no page aloud in the chapter: the analysis page's tile, as the map draws
+  // it, gold, stands over the heading with it (13.8's form: the page over its lists).
+  if (en) tile(PAGES[1][1], 960, 222, 384, head, { edge: P.authority, h: 72, set: "pages" });
   recordMark(x0 + 24 + hw + 48, 336 + B_DY, 36, 48, { alpha: kept, rows: 2 });
   nameText(recordName, x0 + 24 + hw + 48 + 50, 360 + B_DY, {
     align: "left",
@@ -167,7 +173,7 @@ function frameStage(s, t, q) {
         "比较基准",
         "目标",
         "成功标准",
-        "非目标",
+        "不做的事",
         "约束",
       ],
       [
@@ -200,16 +206,28 @@ function frameStage(s, t, q) {
     // The problem's eight items stand in two columns of four, in their order, so its column stays near x 960.
     const blocks = items[i] && items[i].length > 4 ? [items[i].slice(0, 4), items[i].slice(4)] : [items[i]];
     // A list stands as its items, each its own name, where the stage keeps to the twelve names a frame may hold (the
-    // wrapping rule, 27 November): the two questions of what is known in Chinese, the three roles in English. The
-    // problem's eight items stay two blocks: as items they would bring the stage to nineteen names.
-    const asItems = i === L(2, 3);
+    // wrapping rule, 27 November): the two questions of what is known in Chinese. The problem's eight items stay two
+    // blocks: as items they would bring the stage to nineteen names. The English roles stood as three names until the
+    // analysis page's tile joined the stage (the round-1 sheet), which brought it to thirteen (the engine's name load,
+    // 9 December): they stand on one row, one name of three parts, as 13.2's tag of four labels, since a block of their
+    // three lines would leave one of its five words on the last (the wrapping rule).
+    const asItems = !en && i === 2,
+      asRow = en && i === 3;
     blocks.forEach((block, k) => {
       if (!block) return;
       const bx = blocks.length > 1 ? x + (k ? 140 : -140) : x,
         by = named.bottom + 18,
         o = { valign: "top", color: P.muted, alpha: q * arrive(t, said[i]), size: NOTE };
       if (asItems) block.forEach((v, r) => nameText(v, bx, by + r * labelSize(NOTE) * LEADING, o));
-      else if (i === 1 && k === 1) {
+      else if (asRow) {
+        const widths = block.map((v) => measure(v, NOTE)),
+          whole = wholeOf(block);
+        let left = bx - (widths.reduce((sum, w) => sum + w, 0) + ROLE_GAP * (block.length - 1)) / 2;
+        block.forEach((v, r) => {
+          text(v, left, by + labelSize(NOTE) / 2, NOTE, { align: "left", color: P.muted, alpha: o.alpha, whole });
+          left += widths[r] + ROLE_GAP;
+        });
+      } else if (i === 1 && k === 1) {
         // The problem's last item, the constraints, is said in the next thought (09.3): it joins its block on the
         // first word of its clause, 「还必须写明约束」 / "Constraints must also be named", and stands until the
         // constraints' stage cuts in (pass 041a: with its block, it stood 5.3 s and 5.6 s before that clause).

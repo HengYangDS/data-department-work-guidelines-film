@@ -42,7 +42,7 @@ export function claimStage(s, t, q) {
     lead = q * arrive(t, claim),
     title = L('每个完成的说法', 'Every completion claim'),
     names = L(
-      ['说的是什么', '对象和版本', '何时', '由谁', '用什么方法', '覆盖了什么', '没有证明'],
+      ['说的是什么', '对象和版本', '何时', '由谁', '用什么方法', '覆盖了什么', '什么没有证明'],
       ['What is claimed', 'Subject and version', 'Verified when', 'By whom', 'By what method', 'Covering what', 'Leaving what unproved'],
     );
   documentMark(DOC.x - DOC.w / 2, DOC.y, DOC.w, DOC.h, { alpha: lead, rows: 4 });

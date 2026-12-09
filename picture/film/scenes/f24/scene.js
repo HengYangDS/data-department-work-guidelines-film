@@ -16,6 +16,7 @@ import {
   backtestCard,
   builtNote,
   chartOf,
+  completes,
   documentMark,
   extensionTag,
   force,
@@ -37,6 +38,7 @@ import { nameText } from "../../naming/names.js";
 import { NOTE } from "../../naming/terms.js";
 import { LABEL, P } from "../../palette.js";
 import { L, en } from "../../timeline.js";
+import { builtLabel } from "../../case/text.js";
 import { at } from "../../timing/anchors.js";
 import { clauseStart, cue } from "../../timing/cues.js";
 import { clamp, mix, ramp } from "../../timing/easing.js";
@@ -469,9 +471,10 @@ function proposalStage(s, t, q) {
  * is balanced while the kinds are said; the three grounds stand over the row and the three requirements under it, each
  * set with its must bar at the left and its way to the gate, one from above and one from below. */
 // Second pass of 27 November: the Chinese kinds take 500 px, so 「规则、模板、工具、智能体工作流或平台机制」 stands on one
-// line (491 px; no break at its marks keeps the wrapping rule); in English the must bars stand 70 px further left, so
-// "Must be established" stands on one line (222 px; no two-line break of it keeps the rule) 34 px clear of the
-// grounds' line.
+// line (491 px; no break at its marks keeps the wrapping rule); in English the must bars stand further left, so the
+// first must line ("Must be established" until the round-1 sheet, now "Only once established" on one line, 244 px)
+// ends 32 px clear of the grounds' line, as the grounds stand 30 px right of it (the bars stood at 420 until 9 December,
+// which left it 12 px).
 // In Chinese the tile enters with its name, at the opening of its own clause (「要成为部门的做法之前」), so it never stands
 // empty (it stood empty 3.8 s: the 035k reader), and the way ends at the gate until then, its last 24 px to the tile
 // drawn with the tile (it ran 32 px past the gate into nothing: the 035l reader). The tile is a note-size tile 160 px
@@ -486,12 +489,12 @@ function proposalStage(s, t, q) {
 // is to come, the kinds, the way and the gate stand `away` px further right, so the row is centred without the tile (its
 // box stood 80 px left), and they glide to their places as the tile comes with its name; the English gate stands 24 px
 // taller either way, so the row alone covers a tenth of the band (it read 8.5 %, the thin-runs gate).
-const ADM = { y: 530, kx: L(640, 550), kw: L(500, 330), gx: L(1190, 1210), bw: L(160, 200), list: L(760, 730), bar: L(560, 420), gate: L(140, 120), away: L(0, 80) },
+const ADM = { y: 530, kx: L(640, 550), kw: L(500, 330), gx: L(1190, 1210), bw: L(160, 200), list: L(760, 730), bar: L(560, 400), gate: L(140, 120), away: L(0, 80) },
   GROUND_Y = [340, 390, 440],
   NEED_Y = [640, 690, 740].map((y) => y + L(0, 12));
 function admissionStage(s, t, q) {
   if (q <= 0) return;
-  const [kinds, practice, establish, require, details] = ids(s, ["kinds", "practice", "establish", "require", "details"]),
+  const [kinds, practice, establish, require] = ids(s, ["kinds", "practice", "establish", "require"]),
     grounds = ids(s, ["problem", "risk", "obligation"]),
     needs = ids(s, ["trial", "owner", "benefit"]),
     lead = q * arrive(t, kinds),
@@ -538,17 +541,25 @@ function admissionStage(s, t, q) {
     link(gx, ADM.y, gx + 24, ADM.y, { width: WEIGHT, alpha: tileIn, end: false });
     tile("部门的做法", gx + 24 + ADM.bw / 2, ADM.y, ADM.bw, tileIn, { edge: P.ink });
   }
-  const est = q * arrive(t, establish),
-    estName = L("必须先确立", "Must be established");
+  const est = q * arrive(t, establish);
   force("must", ADM.bar, GROUND_Y[1], 120, est);
-  // Both must lines in ink, as every must line of the film stands (second pass of 27 November).
-  nameText(estName, ADM.bar + 24, GROUND_Y[1], { align: "left", alpha: est, size: NOTE });
+  // Both must lines in ink, as every must line of the film stands (second pass of 27 November). English since the
+  // round-1 sheet: "Only once established", one line of two parts, each on its own words, as the sentence says "only
+  // once" before the grounds and "is established" after them. Broken after "Only once" it left one of its three words
+  // on the last line (the engine's wrapping rule, 9 December); on one line it ends 32 px clear of the grounds' line.
+  if (en)
+    builtNote(t, s, ["establish", ["Only once ", "established"]], ADM.bar + 24, GROUND_Y[1], {
+      valign: "middle",
+      alpha: q,
+      wholeLines: false,
+    });
+  else nameText("必须先确立", ADM.bar + 24, GROUND_Y[1], { align: "left", alpha: est, size: NOTE });
   [L("已观察到的问题", "An observed problem"), L("有依据的实质风险", "A substantiated material risk"), L("适用的义务", "An applicable obligation")].forEach(
     (name, i) => nameText(name, ADM.list, GROUND_Y[i], { align: "left", alpha: q * listArrive(t, grounds, i), set: "grounds" }),
   );
   line(ADM.list - 30, GROUND_Y[0], ADM.list - 30, GROUND_Y[2], { color: P.line, width: WEIGHT, alpha: q * arrive(t, grounds[0]) });
   const req = q * arrive(t, require),
-    reqName = L("并要求", "Are required");
+    reqName = L("并要求", "Also required");
   force("must", ADM.bar, NEED_Y[1], 120, req);
   nameText(reqName, ADM.bar + 24, NEED_Y[1], { align: "left", alpha: req, size: NOTE });
   [L("有边界的试行", "A bounded trial"), L("负责人", "A responsible owner"), L("净收益的证据", "Evidence of net benefit")].forEach((name, i) =>
@@ -567,7 +578,9 @@ function admissionStage(s, t, q) {
     wx = L(1013, 1125);
   link(wx, GROUND_Y[1], gx, ADM.y - ADM.gate - 2, { route: "hv", width: WEIGHT, alpha: upper, draw: { t, at: grounds[1] }, end: false });
   link(L(867, 1062), NEED_Y[1], gx, ADM.y + ADM.gate + 2, { route: "hv", width: WEIGHT, alpha: lower, draw: { t, at: needs[1] }, end: false });
-  const d = q * arrive(t, details);
+  // The details' page. Chinese still says where they are (「细目见原文」); English, since the round-1 sheet, does not, so
+  // its page takes 24.9's own last words, "are also required", and follows them within the thought.
+  const d = q * (en ? completes(t, require, 0.25) : arrive(t, at(s, "details")));
   documentMark(gx + L(140, 60), 640, 60, 76, { alpha: d, rows: 3 });
   nameText(L("见原文", "Practice and Evolution"), gx + L(170, 90), 756, { alpha: d, size: NOTE });
 }

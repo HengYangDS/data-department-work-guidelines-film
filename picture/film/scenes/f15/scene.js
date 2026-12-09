@@ -23,6 +23,7 @@ import {
   personMark,
   pileMark,
   refusedName,
+  rowBar,
   saidAt,
   stopMark,
   trace,
@@ -36,6 +37,7 @@ import { NOTE } from "../../naming/terms.js";
 import { LABEL, P } from "../../palette.js";
 import { L, en } from "../../timeline.js";
 import { at } from "../../timing/anchors.js";
+import { cue } from "../../timing/cues.js";
 import { clamp } from "../../timing/easing.js";
 import { voiceTime } from "../../timing/pauses.js";
 import { stageIn, stageOut } from "../../timing/stages.js";
@@ -251,6 +253,24 @@ function partsStage(s, t, q) {
       }
     },
   );
+  // The handoff's own three things, said after the four parts are named (the English audit of 9 December: the card held
+  // still 5.3 s while they were said): named in one muted row under the card, each on its words.
+  if (en) {
+    const handoff = ["The owner", "The recovery path", "Who approves irreversible actions"],
+      wide = handoff.map((v) => measure(v, NOTE)),
+      gap3 = 1.6 * 24.64,
+      left3 = 960 - (wide.reduce((a, b) => a + b, 0) + gap3 * 2) / 2;
+    let x3 = left3;
+    handoff.forEach((v, r) => {
+      nameText(v, x3, CARD.bottom + 36, {
+        align: "left",
+        alpha: q * arrive(t, [cue(s, "负责人", "the owner"), cue(s, "恢复路径", "the recovery path"), cue(s, "不可逆", "irreversible actions")][r]),
+        size: NOTE,
+        color: P.muted,
+      });
+      x3 += wide[r] + gap3;
+    });
+  }
 }
 
 /* When the Agent goes on and when it stops (15.6): missing context that does not materially affect direction, safety
@@ -289,7 +309,7 @@ function assumeStage(s, t, q) {
   line(WAY_ON.left, GO_Y, 936, GO_Y, { color: P.line, width: WEIGHT, alpha: lead });
   line(984, GO_Y, WAY_ON.right, GO_Y, { color: P.line, width: WEIGHT, alpha: lead });
   nameText(L("缺少的背景", "Missing context"), 960, GO_Y - L(80, 70), { alpha: lead });
-  nameText(L(["不实质影响方向、安全或权限"], ["Does not materially affect", "direction, safety or authority"]), 960, GO_Y + L(64, 74), {
+  nameText(L(["不实质影响方向、安全或权限"], ["Does not materially affect", "direction, safety or authority"]), 960, GO_Y + L(64, 70), {
     alpha: q * arrive(t, notAffect),
     size: NOTE,
     color: P.muted,
@@ -301,8 +321,11 @@ function assumeStage(s, t, q) {
   link(ASK_AGENT_X, 564, WAY_ON.left, GO_Y, { route: "vh", width: WEIGHT, alpha: a, draw: { t, at: agent }, end: false });
   const g = q * arrive(t, Math.min(should, go));
   gearMark(1430, GO_Y, 26, { alpha: g, turn: clamp((voiceTime(t) - voiceTime(arriveAt(Math.min(should, go)))) / 3) * (Math.PI / 2) });
-  const goName = L("带着讲明的假设继续", "Continue on stated assumptions");
-  force("should", 1430 - widest(goName, NOTE) / 2 - 24, GO_Y + 70, 30, q * arrive(t, should));
+  // Since the round-1 sheet the assumptions are reasonable ones: in English the name stands in two lines broken at the
+  // phrase, as on one line (548 px) it reached the note of what the missing context does not affect; its bar is the
+  // two lines' height.
+  const goName = L("带着讲明的合理假设继续", ["Continue on reasonable", "stated assumptions"]);
+  force("should", 1430 - widest(goName, NOTE) / 2 - 24, GO_Y + 70, rowBar(NOTE, L(0, 1)), q * arrive(t, should));
   nameText(goName, 1430, GO_Y + 70, { alpha: q * arrive(t, go), size: NOTE });
   // What, if it cannot be established, stops it.
   [L("对象", "The target"), L("事实依据", "Fact source"), L("负责人", "Owner"), L("权限", "Authority"), L("后果", "Consequence")].forEach(

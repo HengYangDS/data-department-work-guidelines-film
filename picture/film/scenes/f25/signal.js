@@ -10,7 +10,7 @@
  * Every change stands on an anchor of the script. This is the skeleton: ten stages and their cuts, drawn in as each
  * stage is written. */
 
-import { WEIGHT, arrive, builtNote, documentMark, force, later, personMark, saidAt, tile } from "../../case/objects.js";
+import { WEIGHT, arrive, builtLabel, builtNote, documentMark, force, later, personMark, saidAt, tile } from "../../case/objects.js";
 import { ctx } from "../../canvas.js";
 import { link } from "../../drawing/links.js";
 import { box, labelSize, line, measure, stroke, text } from "../../drawing/strokes.js";
@@ -140,6 +140,18 @@ export function pointerStage(s, t, q) {
     alpha: q * arrive(t, saidAt(s, "eight", L("抵消", "offset"))),
     width: WEIGHT,
   });
+  // The four conditions' own condition, since the round-1 sheet said in 25.1: that any of them creates a material
+  // risk. Muted under the first list's name, at the height of the offsets under the third, each line on its words; in
+  // English in two lines broken at the phrase, so it keeps clear of the second list's name.
+  const condition = at(s, "condition");
+  builtLabel(
+    t,
+    L(["任何一种带来实质风险"], ["Once any creates", "a material risk"]),
+    [condition, ...(en ? [saidAt(s, "condition", "a material risk")] : [])],
+    LIST_X[0] + dx,
+    LIST_Y + 110 + labelSize(NOTE) / 2 + 20,
+    { alpha: q, size: NOTE, color: P.muted, valign: "top" },
+  );
 }
 
 /* 25.2: a high-risk signal must be escalated when observed (evolve.md:168-169): the signal, a small rust mark on a

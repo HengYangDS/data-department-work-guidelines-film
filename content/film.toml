@@ -107,6 +107,13 @@ edition = "en"
 lines = ["Five kinds", "of responsibility"]
 reason = "13.8's third list name: its first line spans 63 % of the second, since on one line it stands 64 px from the name before it and reads as one run with it, and broken it stands 121 px off; the owner chose the phrase break over the share on 2026-12-01."
 
+# An English name broken at its own comma against the wrapping rule's share, decided on 2026-12-09 under the
+# picture's delegation (D-121): at the text's marks it is the only two-line break, and one line does not fit.
+[[picture.wrapping.exceptions]]
+edition = "en"
+lines = ["Go, with its impact,", "to an authorized decision"]
+reason = "03.6's rule: its short line spans 76.6 % of the longer (212.5 of 277.4 px at 24.64 px), since at the text's marks this is the only two-line break — the others end a line on a lead word or leave a last line of one word — and one line needs 495.7 px against the 384 px from the must bar's right edge to the frame line."
+
 # A name written whole again by the echo-cuts sheet (sheet-echo-cuts.zh.md, row 16), its exception approved with it
 # by the owner on 2026-11-29 (D-90).
 [[picture.wrapping.exceptions]]
