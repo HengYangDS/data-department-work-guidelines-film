@@ -83,8 +83,8 @@ reason = "09.2's left column: the first four items of the problem itself in the 
 
 [[picture.wrapping.exceptions]]
 edition = "zh"
-lines = ["目标", "成功标准", "非目标", "约束"]
-reason = "09.2's right column: the last four items of the problem itself in the source, listed in the picture and not read out; its shortest line spans 50 % of the widest, and set one item to a name the stage would show nineteen names (labels sheet, row 13)."
+lines = ["目标", "成功标准", "不做的事", "约束"]
+reason = "09.2's right column: the last four items of the problem itself in the source, listed in the picture and not read out; its shortest line spans 50 % of the widest, and set one item to a name the stage would show nineteen names (labels sheet, row 13). The third line was 「非目标」 until the owner approved 「不做的事」 on 9 December 2026 (D-134), which keeps the line's length."
 
 [[picture.wrapping.exceptions]]
 edition = "en"
