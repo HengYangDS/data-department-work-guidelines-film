@@ -8,9 +8,9 @@ Author: Yang HENG.
 
 ## The films
 
-All four films of each edition are published as release assets, together with their captions, transcripts, covers, independent review records and `SHA256SUMS`. The release record `content/release.json`, which `filmkit release` writes when an edition is released, records each asset's name, size and SHA-256, the digests of the soundtrack and of the two staged pictures, with captions and without them, that each edition was made from, and those of the film-bound sources: the scripts, casts, pronunciations and readings, reference recordings, source manifest, covers, fonts, composition and entry page whose exact bytes the build reads. The independent review of the `v1.3.0` films scored the Chinese edition 98.8 and the English edition 96.6 out of 100, with every one of its twelve dimensions at 96 or above, each of its three levels, 信, 达 and 雅, passing and no material or minor finding; the published review records list its notes. That review scores the audio from automated evidence; human listening is a separate acceptance.
+All four films of each edition are published as release assets, together with their captions, transcripts, covers, independent review records and `SHA256SUMS`. The release record `content/release.json`, which `filmkit release` writes when an edition is released, records each asset's name, size and SHA-256, the digests of the soundtrack and of the two staged pictures, with captions and without them, that each edition was made from, and those of the film-bound sources: the scripts, casts, pronunciations and readings, reference recordings, source manifest, covers, fonts, composition and entry page whose exact bytes the build reads. The independent review of the December edition scored the Chinese edition 96.9 and the English edition 98.5 out of 100, with every one of the Chinese edition's twelve dimensions at 95 or above and no material finding in either edition; the English edition's narration performance stands at 94 on one thought's rate, left open and carried by the engine's narration Change. The published review records list its notes. That review scores the audio from automated evidence; human listening is a separate acceptance.
 
-The films of `v1.3.1` are the current editions, and those of `v1.3.0`, `v1.2.0` and `v1.0.0` stay available as those releases' assets. A release that changes only how the films are built publishes no films of its own, and its tag names the source that rebuilds them. This tree builds the December edition from the guidelines' `v10.3.0`, its growth page included; that edition is released after its own review.
+The films of `v2.0.0` are the current editions, and those of `v1.3.1`, `v1.3.0`, `v1.2.0` and `v1.0.0` stay available as those releases' assets. A release that changes only how the films are built publishes no films of its own, and its tag names the source that rebuilds them.
 
 ## Rebuilding the films
 
@@ -51,7 +51,7 @@ The stages also run one at a time, through `filmkit check`, `filmkit narrate`, `
 Download the release assets into `build/artifacts/release/` and compare:
 
 ```bash
-gh release download v1.3.1 --repo HengYangDS/data-department-work-guidelines-film --dir build/artifacts/release
+gh release download v2.0.0 --repo HengYangDS/data-department-work-guidelines-film --dir build/artifacts/release
 ```
 
 ```bash

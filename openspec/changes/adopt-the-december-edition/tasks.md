@@ -54,13 +54,13 @@ measurement — runs as the child of one host ticket, `ethos host run --wait <se
       configuration no longer declares, and the prose gate passes.
 - [x] 4.2 Record the edition in `CHANGELOG.md` under `Unreleased`. Done when the Markdown checks
       pass.
-- [ ] 4.3 Bring every tracked text that describes the edition to it: `README.md`, `CONTRIBUTING.md`, each
+- [x] 4.3 Bring every tracked text that describes the edition to it: `README.md`, `CONTRIBUTING.md`, each
       script's release texts, the player summaries in `content/film.toml` and `VERSION`, the release texts and
       the version at the owner's word on the round-0 sheet. Done when no tracked text names the 1.3.1 edition's
       runtime, chapters, examples or version. Read 9 December: `VERSION` holds 2.0.0; both scripts' release
       blocks and `content/film.toml`'s two player summaries carry the approved texts; the README's two
       statements that name the current edition (`v1.3.1`) and the download example change with the release
-      itself, when 2.0.0 becomes the published edition.
+      itself, when 2.0.0 becomes the published edition. At the release on 10 December: the README names `v2.0.0` as the current editions, its download example reads `v2.0.0`, its review paragraph carries round 2's scores (Chinese 96.9 with every dimension at 95 or above and no material finding; English 98.5, narration performance 94 on EN-21, carried by filmkit's `let-narration-converge`), and the sentence that the edition is released after its own review is gone.
 
 ## 5. Build
 
