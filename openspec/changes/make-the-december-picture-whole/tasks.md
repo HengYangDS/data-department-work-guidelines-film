@@ -110,16 +110,18 @@ that write or churn the script and the modules run here, in the session; only th
 
 ## 8. The edition review's round-1 picture findings
 
-- [ ] 8.1 Repair the picture findings of the edition review's round 1 that need no new spoken word, in the picture's
+- [x] 8.1 Repair the picture findings of the edition review's round 1 that need no new spoken word, in the picture's
       modules and not in the measure: zh F1 (17.4's label paints the narration's own 「仍标为探索性的」), zh F3 (10.5's
       label paints the narration's 「截止时点」), zh F2 (28.8's two examples stand as one list under their group, in
       both editions), zh N10 (25.1's three lists stand in their spoken order), zh N11 (19.5's heading moves to its new
       place, not repainted there), en EN-10 (24.9 draws no tile before its name), en EN-11 (09.2 and 28.9 cut on the
       new thought's first word, or the held picture names its first clause). Done when each changed stretch passes the
       engine's light audit (`filmkit preview <edition> --span <from>-<to> --audit-only`) in both editions and the
-      picture tests pass.
-- [ ] 8.2 Run both editions' picture checks on the repaired picture, under one host ticket. Done when both records
-      carry `verdict: "pass"` with no gated finding.
+      picture tests pass: measured 9 December, all 14 stretches `pass` on composition `752aab1fd3f0`, the picture
+      tests 22 pass, 0 fail (`build/evidence/adopt-the-december-edition/round-1-picture-repairs.md`).
+- [x] 8.2 Run both editions' picture checks on the repaired picture, under one host ticket. Done when both records
+      carry `verdict: "pass"` with no gated finding: passed 9 December 08:45, zh 51301 frames, en 48481 frames, no
+      gated finding (`log-check-picture-round-1-repairs.txt` in the landing's evidence).
 
 ## Evidence
 
