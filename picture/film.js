@@ -7753,7 +7753,8 @@ function partsStage2(s, t, q) {
     212,
     { alpha: lead }
   );
-  const parts = openBoard(BOARD2.left, BOARD2.right, BOARD2.top, BOARD2.bottom, lead, BOARD2.cuts);
+  const [first, , last] = BOARD2.cuts, cuts = [first, (first + last) / 2, last];
+  const parts = openBoard(BOARD2.left, BOARD2.right, BOARD2.top, BOARD2.bottom, lead, cuts);
   parts.forEach(([y0, y1], k) => {
     const n = ROWS3[k];
     for (let r = 0; r < n; r++) {

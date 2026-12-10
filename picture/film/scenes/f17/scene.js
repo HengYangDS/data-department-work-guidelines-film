@@ -422,7 +422,13 @@ function partsStage(s, t, q) {
     212,
     { alpha: lead },
   );
-  const parts = openBoard(BOARD.left, BOARD.right, BOARD.top, BOARD.bottom, lead, BOARD.cuts);
+  // The two one-row parts, the impact and the containment, stand at one height here (91 px each): the case's own cuts,
+  // which fit what the researcher wrote in them, left them at 100 and 82 px under two identical rows (round 4 of the
+  // December edition's review, N23). The board opens anew on this stage (17.5 and 17.6 show none), so the line between
+  // them standing 9 px higher than in 17.2-17.4 is seen as no move.
+  const [first, , last] = BOARD.cuts,
+    cuts = [first, (first + last) / 2, last];
+  const parts = openBoard(BOARD.left, BOARD.right, BOARD.top, BOARD.bottom, lead, cuts);
   parts.forEach(([y0, y1], k) => {
     const n = ROWS[k];
     for (let r = 0; r < n; r++) {
