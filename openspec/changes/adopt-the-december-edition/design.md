@@ -164,6 +164,21 @@ Each half carries its own 3-second credits, which the merged film has once, so t
     through each voice span, the first and last frames) hashed with its kind, colour, alpha,
     width, dash, sampled geometry and text, equal frame for frame to the same trace of the bundle
     before the split (`build/evidence/adopt-the-december-edition/paint-trace.txt`).
+15. **The edition adopts `v0.45.0`'s speaking-rate control before it ships.** The owner's words of
+    10 December put the engine's own control of a thought's speaking rate ahead of this edition and
+    it ships after that (D-155, D-156). `content/film.toml`'s `[narration.flow]` declares
+    `speaking_rate_limit = { en = 6.90 }`, the English line the owner named (D-160); no Chinese
+    line stands, because the Chinese edition's fastest thought reads 7.31 and he held only the
+    English edition to one. The English cast binds two rate references — 0.92, which he heard and
+    kept as his voice (D-159), and 0.85, which he chose for 27.1 (D-161) — each made once by
+    `filmkit edit --edits` with one tempo and bound by digest and derivation; 0.97 is not declared.
+    A thought the line refuses is narrated again from the reference of its tempo: nine at 0.92
+    (17.3 needs two of its three seeds), 27.1 at 0.85, and 26.12 keeps a retake at 0.92 on his
+    「都重录」. Both editions are rebuilt on the new takes, the four picture repairs are checked on
+    the new media, and round 5 judges them. The film also takes what 0.44.2 and 0.45.0 moved:
+    Python `>=3.14,<3.15`, ETHOS 0.2.0-beta.14, `puppeteer-core` 26.0.0 and
+    `@puppeteer/browsers` 3.3.1. A take at 6.90 or below that still misses the review's span, or
+    one whose voice he hears as no longer his, goes back to him (27.14 is the one seen so far).
 
 ## Risks / Trade-offs
 

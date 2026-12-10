@@ -27,6 +27,9 @@ landing.
 
 - `pyproject.toml` and `uv.lock` pin filmkit `v0.44.1`; `package.json` and `package-lock.json`
   declare the npm packages at the versions that release names.
+- The edition moves to filmkit `v0.45.0` before it ships: `requires-python = ">=3.14,<3.15"`,
+  the speaking-rate line `en = 6.90` and the English cast's two rate references, 0.92 and 0.85, on
+  the owner's words of 10 December (D-155, D-159, D-160, D-161).
 - `content/` becomes the December edition: `content/zh/` and `content/en/` each holding its
   script, pronunciation, readings and voice reference; `film.toml` in the release's declaration;
   the source manifest pinned to `019e53b92b0657061fe2939d20707535d72d5019` with its concept

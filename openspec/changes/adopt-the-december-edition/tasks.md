@@ -123,6 +123,35 @@ measurement — runs as the child of one host ticket, `ethos host run --wait <se
       criterion counting that dither as sound is a defect of `filmkit`'s `decay` and `ending`, judged
       at a take's audible end, and belongs to an engine Change of its own.
 
+## 7. The speaking rate
+
+- [ ] 7.1 Move the pin to filmkit `v0.45.0` and what the releases between moved:
+      `requires-python = ">=3.14,<3.15"`, the lock made again, `puppeteer-core` 26.0.0 and
+      `@puppeteer/browsers` 3.3.1, and ETHOS 0.2.0-beta.14 in place of the old pin before the floor
+      moves (design decision 15). Done when the frozen install reports 0.45.0 and the dependency
+      check passes.
+- [ ] 7.2 Declare the line and the references (design decision 15): `speaking_rate_limit =
+      { en = 6.90 }` in `content/film.toml`; the English cast's `rate_references` at 0.92 and 0.85,
+      its two "used as recorded" sentences rewritten to name them; 26.12's retake at 0.92 and
+      27.1's at 0.85. Done when the film's check passes and no spoken word of either narration text
+      changes.
+- [ ] 7.3 Make and bind the two reference recordings with `filmkit edit --edits`, one tempo a run.
+      Done when each file's digest is the cast's and each derivation names Rubber Band 4.0.0, its
+      options and the tempo (0.92 `29e0a22c…`, 0.85 `3556f4df…`).
+- [ ] 7.4 Narrate the English edition under one host ticket; each refused thought is narrated from
+      its tempo's reference. Done when the run ends 0 and the judgment records every thought at or
+      below 6.90, or names why one cannot be.
+- [ ] 7.5 Rebuild both editions and run the technical verify under host tickets; check the four
+      picture repairs (N24, N25, EN-26, 28.8's flash) on the new media. Done when both builds end 0,
+      each edition is at most 1800 seconds, and `verify --technical-only` refuses nothing the
+      release writes.
+- [ ] 7.6 Open round 5 with the round-4 dispositions (`round-4-findings.md`). Done when both
+      editions' reviews record every dimension at its floor and no material finding.
+- [ ] 7.7 The owner's listening of the changed English thoughts, 27.9's full stop and the whole
+      edition. Done when his words are recorded and answered.
+- [ ] 7.8 Release v2.0.0. Done when `filmkit release` writes the record and both forges carry the
+      edition.
+
 ## Evidence
 
 `build/evidence/adopt-the-december-edition/` holds each heavy run's START/DONE lines
