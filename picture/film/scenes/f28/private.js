@@ -12,22 +12,13 @@ import {
   refusedName,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
-import {
-  box,
-  line,
-} from "../../drawing/strokes.js";
+import { box, line } from "../../drawing/strokes.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "../../naming/terms.js";
 import { P } from "../../palette.js";
-import {
-  L,
-  en,
-} from "../../timeline.js";
+import { L, en } from "../../timeline.js";
 import { at } from "../../timing/anchors.js";
-import {
-  scaleMark,
-  turning,
-} from "../f26/marks.js";
+import { scaleMark, turning } from "../f26/marks.js";
 import { ids } from "./stage.js";
 
 export function privateStage(s, t, q) {

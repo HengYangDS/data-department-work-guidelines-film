@@ -14,11 +14,7 @@ import {
   tile,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
-import {
-  box,
-  line,
-  measure,
-} from "../../drawing/strokes.js";
+import { box, line, measure } from "../../drawing/strokes.js";
 import { check } from "../../drawing/symbols.js";
 import { illustrative } from "../../framing/chapters.js";
 import { nameText } from "../../naming/names.js";

@@ -1,26 +1,14 @@
 /* Stage split out of scene.js on 10 December 2026, when the declared formatter took that file past the 500-line ceiling. */
 
 import { ctx } from "../../canvas.js";
-import {
-  WEIGHT,
-  arrive,
-  gearMark,
-  saidAt,
-} from "../../case/objects.js";
+import { WEIGHT, arrive, gearMark, saidAt } from "../../case/objects.js";
 import { builtLabel } from "../../case/text.js";
 import { link } from "../../drawing/links.js";
-import {
-  box,
-  line,
-  text,
-} from "../../drawing/strokes.js";
+import { box, line, text } from "../../drawing/strokes.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "../../naming/terms.js";
 import { P } from "../../palette.js";
-import {
-  L,
-  en,
-} from "../../timeline.js";
+import { L, en } from "../../timeline.js";
 import { at } from "../../timing/anchors.js";
 import { turning } from "../f26/marks.js";
 import { ids } from "./stage.js";

@@ -12,24 +12,14 @@ import {
   tile,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
-import {
-  box,
-  line,
-  stroke,
-} from "../../drawing/strokes.js";
+import { box, line, stroke } from "../../drawing/strokes.js";
 import { cross } from "../../drawing/symbols.js";
 import { nameText } from "../../naming/names.js";
-import {
-  LABEL,
-  P,
-} from "../../palette.js";
+import { LABEL, P } from "../../palette.js";
 import { L } from "../../timeline.js";
 import { at } from "../../timing/anchors.js";
 import { ramp } from "../../timing/easing.js";
-import {
-  ids,
-  widest,
-} from "./stage.js";
+import { ids, widest } from "./stage.js";
 
 export function conflictStage(s, t, q) {
   if (q <= 0) return;

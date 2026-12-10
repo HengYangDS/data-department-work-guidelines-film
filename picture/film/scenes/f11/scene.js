@@ -532,7 +532,6 @@ function pathStage(s, t, q) {
   );
 }
 
-
 scenes["11"] = function (s, t) {
   const [code, reports] = ids(s, ["code", "reports"]),
     evidence = exploreOpen(s),

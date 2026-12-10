@@ -15,38 +15,17 @@ import {
 } from "../../case/objects.js";
 import { SECOND } from "../../drawing/levels.js";
 import { link } from "../../drawing/links.js";
-import {
-  box,
-  line,
-  measure,
-  stroke,
-  text,
-} from "../../drawing/strokes.js";
+import { box, line, measure, stroke, text } from "../../drawing/strokes.js";
 import { check } from "../../drawing/symbols.js";
-import {
-  nameText,
-  wholeOf,
-} from "../../naming/names.js";
+import { nameText, wholeOf } from "../../naming/names.js";
 import { NOTE } from "../../naming/terms.js";
-import {
-  LABEL,
-  P,
-} from "../../palette.js";
-import {
-  L,
-  en,
-} from "../../timeline.js";
+import { LABEL, P } from "../../palette.js";
+import { L, en } from "../../timeline.js";
 import { at } from "../../timing/anchors.js";
 import { cue } from "../../timing/cues.js";
-import {
-  mix,
-  ramp,
-} from "../../timing/easing.js";
+import { mix, ramp } from "../../timing/easing.js";
 import { thoughtEnd } from "../../timing/pauses.js";
-import {
-  ids,
-  widest,
-} from "./stage.js";
+import { ids, widest } from "./stage.js";
 
 /* The eight conditions (13.1, data.md:82-93), a pointed list: the heading on its words, the must bar as "must hold"
  * is said, the eight in the guidelines' order, one every 0.35 s from the count; under them the data's way into a

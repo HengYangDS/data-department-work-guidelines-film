@@ -11,15 +11,8 @@ import {
   tile,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
-import {
-  box,
-  line,
-  measure,
-} from "../../drawing/strokes.js";
-import {
-  check,
-  cross,
-} from "../../drawing/symbols.js";
+import { box, line, measure } from "../../drawing/strokes.js";
+import { check, cross } from "../../drawing/symbols.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "../../naming/terms.js";
 import { P } from "../../palette.js";

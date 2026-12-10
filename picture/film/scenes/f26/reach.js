@@ -1,28 +1,12 @@
 /* Scene stage split out of scene.js on 10 December 2026, when the declared formatter took that file past the 500-line ceiling. */
 
-import {
-  PLACE,
-  WEIGHT,
-  arrive,
-} from "../../case/objects.js";
-import {
-  flowDot,
-  loopPhase,
-} from "../../drawing/flows.js";
-import {
-  along,
-  dot,
-  lengthOf,
-  path,
-  stroke,
-} from "../../drawing/strokes.js";
+import { PLACE, WEIGHT, arrive } from "../../case/objects.js";
+import { flowDot, loopPhase } from "../../drawing/flows.js";
+import { along, dot, lengthOf, path, stroke } from "../../drawing/strokes.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "../../naming/terms.js";
 import { P } from "../../palette.js";
-import {
-  L,
-  en,
-} from "../../timeline.js";
+import { L, en } from "../../timeline.js";
 import { at } from "../../timing/anchors.js";
 import { flowingSince } from "./marks.js";
 import { ids } from "./stage.js";

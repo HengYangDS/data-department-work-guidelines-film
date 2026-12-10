@@ -14,15 +14,9 @@ import { link } from "../../drawing/links.js";
 import { box } from "../../drawing/strokes.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "../../naming/terms.js";
-import {
-  L,
-  en,
-} from "../../timeline.js";
+import { L, en } from "../../timeline.js";
 import { at } from "../../timing/anchors.js";
-import {
-  glide,
-  glideTime,
-} from "../../timing/pace.js";
+import { glide, glideTime } from "../../timing/pace.js";
 import { ids } from "./stage.js";
 
 export function judgeStage(s, t, q) {
