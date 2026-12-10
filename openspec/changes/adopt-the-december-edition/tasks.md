@@ -125,12 +125,12 @@ measurement — runs as the child of one host ticket, `ethos host run --wait <se
 
 ## 7. The speaking rate
 
-- [ ] 7.1 Move the pin to filmkit `v0.45.0` and what the releases between moved:
+- [x] 7.1 Move the pin to filmkit `v0.45.0` and what the releases between moved:
       `requires-python = ">=3.14,<3.15"`, the lock made again, `puppeteer-core` 26.0.0 and
       `@puppeteer/browsers` 3.3.1, and ETHOS 0.2.0-beta.14 in place of the old pin before the floor
       moves (design decision 15). Done when the frozen install reports 0.45.0 and the dependency
       check passes.
-- [ ] 7.2 Declare the line and the references (design decision 15): in `content/film.toml`, the
+- [x] 7.2 Declare the line and the references (design decision 15): in `content/film.toml`, the
       flow's `speaking_rate_limit` reads `{ en = 6.90 }`; the English cast's `rate_references` stand
       at 0.92 and 0.85,
       its two "used as recorded" sentences rewritten to name them; 26.12's retake at 0.92 and
