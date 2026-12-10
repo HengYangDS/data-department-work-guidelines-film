@@ -491,15 +491,17 @@ function measureStage(s, t, q) {
   });
   link(1016, FLOW_Y, 1500, FLOW_Y, { width: WEIGHT, alpha: ing, draw: { t, at: ingestion } });
   // Named over the way's start, so the way is named while it draws. Since the round-1 sheet the name says whose
-  // ingestion it is, on its own first words (「研究部」 is said before the anchor's 「现有的」); in English in two lines,
-  // broken at the phrase, its last line where the one line stood, so it keeps clear of the measure's name beside it.
+  // ingestion it is, on its own first words (「研究部」 is said before the anchor's 「现有的」); in two lines in both
+  // editions, broken at the phrase, its last line where one line stood, so it keeps clear of the measure's name beside
+  // it: in one line the Chinese name ended 11 px before that name on the same baseline, and the two read as one run in
+  // the reverse of the spoken order (round 4 of the December edition's review, N24).
   nameText(
-    L("研究部现有的数据接入流程", ["The research team’s", "existing ingestion"]),
-    L(500, 420),
-    FLOW_Y - 96 + L(0, labelSize(LABEL) / 2),
+    L(["研究部现有的", "数据接入流程"], ["The research team’s", "existing ingestion"]),
+    420,
+    FLOW_Y - 96 + labelSize(LABEL) / 2,
     {
       align: "left",
-      valign: L("middle", "bottom"),
+      valign: "bottom",
       alpha:
         q * arrive(t, cue(s, "研究部现有的数据接入流程", "the research team’s existing ingestion")),
     },

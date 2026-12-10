@@ -9487,12 +9487,12 @@ function measureStage(s, t, q) {
   });
   link(1016, FLOW_Y, 1500, FLOW_Y, { width: WEIGHT, alpha: ing, draw: { t, at: ingestion } });
   nameText(
-    L("研究部现有的数据接入流程", ["The research team’s", "existing ingestion"]),
-    L(500, 420),
-    FLOW_Y - 96 + L(0, labelSize(LABEL) / 2),
+    L(["研究部现有的", "数据接入流程"], ["The research team’s", "existing ingestion"]),
+    420,
+    FLOW_Y - 96 + labelSize(LABEL) / 2,
     {
       align: "left",
-      valign: L("middle", "bottom"),
+      valign: "bottom",
       alpha: q * arrive(t, cue(s, "研究部现有的数据接入流程", "the research team’s existing ingestion"))
     }
   );
@@ -12985,7 +12985,7 @@ function scoreStage(s, t, q) {
 var STEP_X3 = [...Array(8)].map((_, k) => 470 + k * 140);
 function seniorStage(s, t, q) {
   if (q <= 0) return;
-  const [senior, expert, further] = ids47(s, ["senior", "expert", "further"]), lead = q * arrive(t, Math.min(senior, expert));
+  const [senior, expert] = ids47(s, ["senior", "expert"]), lead = q * arrive(t, Math.min(senior, expert));
   const lit = [4, 6], named = [q * arrive(t, senior), q * arrive(t, expert)];
   gradeSteps(STEP_X3, 640, 30, 80, {
     shown: STEP_X3.map(() => lead),
@@ -12997,12 +12997,12 @@ function seniorStage(s, t, q) {
       set: "steps"
     });
     recordMark(STEP_X3[k] - 24, 640 - k * 30 - 160, 48, 60, {
-      alpha: q * arrive(t, further),
+      alpha: named[i],
       rows: 2
     });
   });
   nameText(L("另有证据要求", "Requires further evidence"), 960, 276, {
-    alpha: q * arrive(t, further),
+    alpha: named[0],
     color: P.evidence
   });
 }

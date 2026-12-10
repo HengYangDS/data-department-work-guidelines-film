@@ -281,7 +281,7 @@ import { promoteStage } from "./promote.js";
 const STEP_X = [...Array(8)].map((_, k) => 470 + k * 140);
 function seniorStage(s, t, q) {
   if (q <= 0) return;
-  const [senior, expert, further] = ids(s, ["senior", "expert", "further"]),
+  const [senior, expert] = ids(s, ["senior", "expert"]),
     lead = q * arrive(t, Math.min(senior, expert));
   const lit = [4, 6],
     named = [q * arrive(t, senior), q * arrive(t, expert)];
@@ -295,15 +295,16 @@ function seniorStage(s, t, q) {
       set: "steps",
     });
     // Both records are named by the picture's own words 「另有证据要求」 / "Requires further evidence", not by the
-    // narration's, and both arrive on 28.8's 「还要有…工作」; they arrive together, as a stagger of 0.2 s left the
-    // second under a third of its ink when 28.8's cut took the stage off (review finding 12).
+    // narration's. Each arrives with its grade's name and the heading with the first: keyed to 28.8's 「还要有…工作」,
+    // whose anchor is also the cut to the next stage, they stood 0.15 s and read as a flash (round 4 of the December
+    // edition's review, N25); a stagger after that anchor had left the second under a third of its ink (finding 12).
     recordMark(STEP_X[k] - 24, 640 - k * 30 - 160, 48, 60, {
-      alpha: q * arrive(t, further),
+      alpha: named[i],
       rows: 2,
     });
   });
   nameText(L("另有证据要求", "Requires further evidence"), 960, 276, {
-    alpha: q * arrive(t, further),
+    alpha: named[0],
     color: P.evidence,
   });
 }
