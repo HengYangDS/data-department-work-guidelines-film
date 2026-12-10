@@ -117,7 +117,7 @@ measurement — runs as the child of one host ticket, `ethos host run --wait <se
       it holds is below the floor, whether its finding is a note or not. The owner answered
       「重录 27.14」 (D-149) and left the choice of take to this session (D-150); thought 27.14 was
       re-recorded with seed 115570, the slowest natural take the audition passed, and both editions
-      were rebuilt on it. Round 4 judges the new media (`round-4-prep/changes.md`). The 25.5 ending is closed here, not carried forward: measured on 8 December, the join
+      were rebuilt on it. Round 4 judged the new media (`round-4-prep/changes.md`): Chinese 96.3, 雅 refused on two minor picture findings present since round 3 (N24 at 23.5, N25 at 28.8); English 98.2, 达 refused on EN-21 alone (27.14 at 7.06 syllables a second). N24, N25 and the English note EN-26 are repaired in the picture (`fb7cce4`, `47a68bd`); EN-21 waits for filmkit's `control-the-speaking-rate` (owner-words D-155, D-156), after which both editions are rebuilt and round 5 opens. The 25.5 ending is closed here, not carried forward: measured on 8 December, the join
       took no part (every join of segment 25 released 0 samples) and the take passed `ending()` only
       on 4.06 ms of end dither, so a re-record of that thought was the repair; the engine's take
       criterion counting that dither as sound is a defect of `filmkit`'s `decay` and `ending`, judged
