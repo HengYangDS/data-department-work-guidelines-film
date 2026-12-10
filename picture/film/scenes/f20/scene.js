@@ -218,9 +218,12 @@ function enteredStage(s, t, q) {
       : [cue(s, "也要", "its source"), cue(s, "来源和限度", "that work's authoritative system")],
     // The four stand in one column down the centre, top to bottom, each named at its right, so the column stands
     // centred whichever end the edition names first (D-69, design.md §14 rule 3; the engine's gates).
-    // The English column 30 px further left since the English audit of 9 December: its finished state stood 50.7 px
-    // right of the centre (the reviewers' 50 px), the English names at its right being the longer.
-    X = L(930, 915),
+    // The English column 20 px left of where it began: on 9 December its finished state stood 50.7 px right of the
+    // centre (the reviewers' 50 px), the English names at its right being the longer, and 30 px left of that its build
+    // leaned 93 px left between "its source" and "that work's authoritative system", two names on the left and one on
+    // the right, over the engine's 90 px for 1.5 s once the narration of 10 December moved it; at 925 the build leans
+    // about 83 px and the finished state stands about 31 px right.
+    X = L(930, 925),
     // Names alternate sides down the column: right, left, right, left. The column stands DY lower than it began, so the
     // output and its source do not stand high while the system is still to come.
     DY = 20,

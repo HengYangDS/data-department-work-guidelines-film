@@ -8510,7 +8510,7 @@ function threeStage(s, t, q) {
 }
 function enteredStage(s, t, q) {
   if (q <= 0) return;
-  const [output, source, entered] = ids30(s, ["output", "source", "entered", "fact"]), lead = q * arrive(t, output), [srcAt, sysAt] = en ? [source, entered] : [cue(s, "也要", "its source"), cue(s, "来源和限度", "that work's authoritative system")], X2 = L(930, 915), DY = 20, RIGHT = X2 + 72, LEFT = X2 - 72, way = (y1, y2, a, b) => {
+  const [output, source, entered] = ids30(s, ["output", "source", "entered", "fact"]), lead = q * arrive(t, output), [srcAt, sysAt] = en ? [source, entered] : [cue(s, "也要", "its source"), cue(s, "来源和限度", "that work's authoritative system")], X2 = L(930, 925), DY = 20, RIGHT = X2 + 72, LEFT = X2 - 72, way = (y1, y2, a, b) => {
     const w = Math.max(a, b);
     link(X2, y1 + DY, X2, y2 + DY, { width: WEIGHT, alpha: q * arrive(t, w), draw: { t, at: w } });
   };
