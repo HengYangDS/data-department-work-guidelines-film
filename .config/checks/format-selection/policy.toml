@@ -32,3 +32,21 @@ format_check = "ethos prove --full --execute --json"
 validation_owner = "film-checks"
 validation_command = "ethos prove --full --execute --json"
 mutation_policy = "forbidden"
+
+# The readings and the release record are the engine's own writes: `filmkit` writes each whole,
+# indented by two spaces, every array expanded, and `filmkit check` holds them to that form
+# (filmkit's docs/film-layout.md, "The sources the engine writes"). ETHOS's formatter would lay
+# them out otherwise, so this carrier declares them and the format gate leaves them. The scripts
+# and casts are the same engine writes and already stand under `film-media-bound-sources`.
+[[ownership]]
+id = "engine-written-readings-and-release"
+paths = [
+  "content/*/readings.json",
+  "content/release.json",
+]
+format_owner = "immutable-carrier"
+format_command = "not-applicable:engine-written-source"
+format_check = "ethos prove --full --execute --json"
+validation_owner = "film-checks"
+validation_command = "ethos prove --full --execute --json"
+mutation_policy = "forbidden"
