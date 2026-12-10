@@ -123,6 +123,12 @@
             "spoken_text": "Before any comparison, the researcher writes the hypothesis, and the observation that would refute it, into the work record. ",
             "cut_sample": 146640
           }
+        },
+        "6": {
+          "seed": 99715,
+          "text_sha256": "a336b931190ec8a811c6e034ce94a4acc85e8e3401307ebbbd2a83e0dd3c1991",
+          "spoken_sha256": "a336b931190ec8a811c6e034ce94a4acc85e8e3401307ebbbd2a83e0dd3c1991",
+          "tempo": 0.92
         }
       }
     },
@@ -137,6 +143,12 @@
           "seed": 99718,
           "text_sha256": "9d494c01e9a2d8059f667920a25488d7b899e392e0b7db40e14ba82f7ff6f7a1",
           "spoken_sha256": "9d494c01e9a2d8059f667920a25488d7b899e392e0b7db40e14ba82f7ff6f7a1"
+        },
+        "2": {
+          "seed": 107637,
+          "text_sha256": "705c352dfc2fb772dec03ab3187ae8618818cc7d4c46a585f0079360ac8842c2",
+          "spoken_sha256": "705c352dfc2fb772dec03ab3187ae8618818cc7d4c46a585f0079360ac8842c2",
+          "tempo": 0.92
         }
       }
     },
@@ -161,9 +173,10 @@
     "17": {
       "groups": {
         "4": {
-          "seed": 99722,
+          "seed": 91803,
           "text_sha256": "099efe098934d82579cc9e03fb0d54def6153bcb846aa75dc673c3a75eac2275",
-          "spoken_sha256": "099efe098934d82579cc9e03fb0d54def6153bcb846aa75dc673c3a75eac2275"
+          "spoken_sha256": "099efe098934d82579cc9e03fb0d54def6153bcb846aa75dc673c3a75eac2275",
+          "tempo": 0.92
         },
         "6": {
           "seed": 107641,
@@ -174,6 +187,12 @@
           "seed": 107641,
           "text_sha256": "f936ea52e9ca31ea1c1e851b8cb3f92a9f485067fbee40c8621cd3474cca8886",
           "spoken_sha256": "f936ea52e9ca31ea1c1e851b8cb3f92a9f485067fbee40c8621cd3474cca8886"
+        },
+        "3": {
+          "seed": 91803,
+          "text_sha256": "d98b6ab16a0317e5815f42abe0dd996fdf9942d34cf5eda73d62abd127f76fa0",
+          "spoken_sha256": "d98b6ab16a0317e5815f42abe0dd996fdf9942d34cf5eda73d62abd127f76fa0",
+          "tempo": 0.92
         }
       }
     },
@@ -194,7 +213,14 @@
       "groups": {}
     },
     "21": {
-      "groups": {}
+      "groups": {
+        "5": {
+          "seed": 99726,
+          "text_sha256": "78ef78cf724f808c6fede1f7edf13ceeaffafd11ae50ce3f1cd7e01e85e284c6",
+          "spoken_sha256": "78ef78cf724f808c6fede1f7edf13ceeaffafd11ae50ce3f1cd7e01e85e284c6",
+          "tempo": 0.92
+        }
+      }
     },
     "23": {
       "groups": {
@@ -233,6 +259,12 @@
             "spoken_text": "The model review lead checks the narrowed backtest against them and accepts it: it states which dates it covers, which remain unproved, and that the researcher will obtain the missing snapshots from the vendor. ",
             "cut_sample": 89040
           }
+        },
+        "8": {
+          "seed": 91810,
+          "text_sha256": "b0b52e7c5776ce337373fda5bb1acca5ab733069ab85f72aaec90f7187c8ab9e",
+          "spoken_sha256": "b0b52e7c5776ce337373fda5bb1acca5ab733069ab85f72aaec90f7187c8ab9e",
+          "tempo": 0.92
         }
       }
     },
@@ -262,9 +294,16 @@
           "spoken_sha256": "2e5059220fd37c18a916cd6b1e09dd5ad6ea77216988e424cde7817a2e455568"
         },
         "14": {
-          "seed": 115570,
+          "seed": 91813,
           "text_sha256": "3b6a5b5bd5eaf1973816c103f97d6d89dd8081a39d340e0872cfca71f2112907",
-          "spoken_sha256": "3b6a5b5bd5eaf1973816c103f97d6d89dd8081a39d340e0872cfca71f2112907"
+          "spoken_sha256": "3b6a5b5bd5eaf1973816c103f97d6d89dd8081a39d340e0872cfca71f2112907",
+          "tempo": 0.92
+        },
+        "1": {
+          "seed": 123489,
+          "text_sha256": "e827ff72912b1e1c8abf4c5756a77c1571ebab8bb3ed78d1ce9c01d6f5dacc10",
+          "spoken_sha256": "e827ff72912b1e1c8abf4c5756a77c1571ebab8bb3ed78d1ce9c01d6f5dacc10",
+          "tempo": 0.85
         }
       }
     },
@@ -291,6 +330,12 @@
           "seed": 91801,
           "text_sha256": "d96665c926c5b71f1c7cc77dc8de3a16c97fba09f54c024891d612d651106c66",
           "spoken_sha256": "d96665c926c5b71f1c7cc77dc8de3a16c97fba09f54c024891d612d651106c66"
+        },
+        "1": {
+          "seed": 91801,
+          "text_sha256": "dae5bdbfda38b5dd018ab8837a37c9b0cf6b60784223e8a56d98c2015c5c9af0",
+          "spoken_sha256": "dae5bdbfda38b5dd018ab8837a37c9b0cf6b60784223e8a56d98c2015c5c9af0",
+          "tempo": 0.92
         }
       }
     },
@@ -323,6 +368,12 @@
           "seed": 123474,
           "text_sha256": "3aa00790c6013c5c20021791cd905077f7900a4f93b0bf765300d7ca637b068f",
           "spoken_sha256": "3aa00790c6013c5c20021791cd905077f7900a4f93b0bf765300d7ca637b068f"
+        },
+        "2": {
+          "seed": 107636,
+          "text_sha256": "c1ce0536ae9c75733c1323b2bc189fa12a52286d012523fe97c3a35f1c47f0f2",
+          "spoken_sha256": "c1ce0536ae9c75733c1323b2bc189fa12a52286d012523fe97c3a35f1c47f0f2",
+          "tempo": 0.92
         }
       }
     },

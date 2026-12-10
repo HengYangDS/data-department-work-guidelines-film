@@ -139,7 +139,7 @@ measurement — runs as the child of one host ticket, `ethos host run --wait <se
 - [x] 7.3 Make and bind the two reference recordings with `filmkit edit --edits`, one tempo a run.
       Done when each file's digest is the cast's and each derivation names Rubber Band 4.0.0, its
       options and the tempo (0.92 `29e0a22c…`, 0.85 `3556f4df…`).
-- [ ] 7.4 Narrate the English edition under one host ticket; each refused thought is narrated from
+- [x] 7.4 Narrate the English edition under one host ticket; each refused thought is narrated from
       its tempo's reference. Done when the run ends 0 and the judgment records every thought at or
       below 6.90, or names why one cannot be.
 - [ ] 7.5 Rebuild both editions and run the technical verify under host tickets; check the four
