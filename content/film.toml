@@ -254,6 +254,11 @@ dimensions = [
   "visual_aesthetics_and_color",
 ]
 
+# The fastest a thought of an edition may be spoken, in syllables a second over its aligned
+# words: the English line the owner set at 6.90 (owner-words D-160). No Chinese line.
+[narration.flow]
+speaking_rate_limit = { en = 6.90 }
+
 # The owner's hearings of takes whose words the recognizer misheard (owner-words D-44, D-56, D-62),
 # each bound to its take's audio SHA-256: it settles the lines it names for that take alone.
 [[narration.heard]]

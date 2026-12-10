@@ -33,9 +33,9 @@
     "scope": "The English narrator of every film from the December editions on: the released voice's take 03.1, one in-context rendition from the released English reference, used unchanged as the reference.",
     "performance_intent": "Selected neutral magnetic female narrator from the identity-root reference; clear, lively connected explanation; firm sentence endings; no theatrical delivery.",
     "energy_curve": "Curious opening, purposeful explanatory body, firmer decisions, settled coda.",
-    "pacing_profile": "Ear-first copy spoken at the voice's native rate from the unmodified identity root. Speech is never time-stretched or pitch-shifted. No native pause inside a thought outlasts the declared inner cap. Designed quiet separates complete thoughts and paragraphs, longer after longer ones, each thought boundary outlasts the longest pause inside its thought by at least three fifths, and the coda settles on its own longer pause after every thought; the remaining runtime opens the picture between paragraphs and chapters within declared bounds.",
+    "pacing_profile": "Ear-first copy spoken at the voice's native rate from the unmodified identity root. A thought spoken faster than the edition's line of 6.90 syllables a second is narrated anew from a slower copy of the reference, made once by Rubber Band at a declared tempo and bound by its digest; the speech itself is never time-stretched or pitch-shifted. No native pause inside a thought outlasts the declared inner cap. Designed quiet separates complete thoughts and paragraphs, longer after longer ones, each thought boundary outlasts the longest pause inside its thought by at least three fifths, and the coda settles on its own longer pause after every thought; the remaining runtime opens the picture between paragraphs and chapters within declared bounds.",
     "provider_notes": {
-      "native": "Identity-root ICL reference and fixed seed; natural punctuation only; no instruction tokens, pitch or tempo transform, or music."
+      "native": "Identity-root ICL reference and fixed seed, or one of the cast's rate references for a thought the speaking-rate line refuses; natural punctuation only; no instruction tokens, no pitch or tempo transform of the speech, and no music."
     }
   },
   "icl_repetition_penalty": 1.05,
@@ -245,10 +245,7 @@
           "seed": 107650,
           "text_sha256": "118560a5aa2302f6e13e373e33b77e55094efdc0f9230441652e3dd34c61a51c",
           "spoken_sha256": "118560a5aa2302f6e13e373e33b77e55094efdc0f9230441652e3dd34c61a51c",
-          "run_on": {
-            "spoken_text": "The eight grades fall into four bands: tools, craft, method and direction. ",
-            "cut_sample": 154320
-          }
+          "tempo": 0.92
         },
         "4": {
           "seed": 107650,
@@ -338,5 +335,107 @@
         }
       }
     }
-  }
+  },
+  "rate_references": [
+    {
+      "tempo": 0.92,
+      "reference_sha256": "29e0a22cb4bc62cfd9ce2abe661cc6166a10c654ef90eaebb39535435ab064fa",
+      "derivation": {
+        "identity_root": {
+          "path": "assets/audio/narrator-identity.wav",
+          "sha256": "a355801a8b16ca11925457678516329c04c4f2b2a66e76ef60457eea4872aa25"
+        },
+        "steps": [
+          {
+            "made": "the released films' English reference, spoken in the identity recording's voice by the Qwen3-TTS Base model, as the film's NOTICE states",
+            "request_not_recorded": "the request or requests that made it (mode, text, seed and settings) were not kept with it",
+            "recorded": "the English reference of every English edition released of the ETHOS film, 1.0.0 to 2.0.1, of the full DDWG film, 1.0.0 to 1.3.1, and of the DDWG essentials film, 1.0.0 to 1.0.2; the owner approved English samples of the ETHOS film narrated from it on 2 November 2026, and on 22 November 2026, by ear, preferred its timbre to three derived English voices and kept that timbre for the December editions",
+            "made_sha256": "a763e48e15c5dc8abeda9b47da53c47db628b9ea602c79e657ab04653d318786"
+          },
+          {
+            "mode": "icl",
+            "text": "The guidelines apply to members and the Agents they delegate to: AI systems that investigate, reason and act within a delegated boundary. Direction, authorization, decisions and responsibility for consequences stay with people. ",
+            "prompt_text": "ēthos connects human judgment with Agent action. Open Spec keeps formal intent. A Git reference changes only when its current state permits it.",
+            "seed": 4680,
+            "language": "English",
+            "temperature": 0.46,
+            "max_tokens": 2100,
+            "icl_repetition_penalty": 1.05,
+            "take": "take 03.1: the first take of the full DDWG film's thought 03.1, narrated with no retake from the released reference in that film's trial clone on 22 November 2026; its bytes are the reference's",
+            "made_sha256": "d0dc2a657d36dc57b86b2ee5aa205d4a795db47ec9e33a5115af721c98754a43",
+            "recorded": "picked on 22 November 2026 by measure from 13 of the released voice's own takes tried as references: one of three whose every test thought read at least 18.0 dB with a natural ending and no higher pitch, and of those the one that lengthened the narration least; approved by the owner on 23 November 2026 as the English reference of the December editions, the one English voice of every film, and its timbre accepted by him by ear the same day on a narrated segment"
+          },
+          {
+            "tool": "rubberband",
+            "version": "4.0.0",
+            "options": [
+              "-3",
+              "-F",
+              "-q",
+              "-T"
+            ],
+            "tempo": 0.92,
+            "made_sha256": "29e0a22cb4bc62cfd9ce2abe661cc6166a10c654ef90eaebb39535435ab064fa"
+          }
+        ],
+        "scope": "The English narrator of every film from the December editions on: the released voice's take 03.1, one in-context rendition from the released English reference, used unchanged as the reference.",
+        "performance_intent": "Selected neutral magnetic female narrator from the identity-root reference; clear, lively connected explanation; firm sentence endings; no theatrical delivery.",
+        "energy_curve": "Curious opening, purposeful explanatory body, firmer decisions, settled coda.",
+        "pacing_profile": "Ear-first copy spoken at the voice's native rate from the unmodified identity root. A thought spoken faster than the edition's line of 6.90 syllables a second is narrated anew from a slower copy of the reference, made once by Rubber Band at a declared tempo and bound by its digest; the speech itself is never time-stretched or pitch-shifted. No native pause inside a thought outlasts the declared inner cap. Designed quiet separates complete thoughts and paragraphs, longer after longer ones, each thought boundary outlasts the longest pause inside its thought by at least three fifths, and the coda settles on its own longer pause after every thought; the remaining runtime opens the picture between paragraphs and chapters within declared bounds.",
+        "provider_notes": {
+          "native": "Identity-root ICL reference and fixed seed, or one of the cast's rate references for a thought the speaking-rate line refuses; natural punctuation only; no instruction tokens, no pitch or tempo transform of the speech, and no music."
+        }
+      }
+    },
+    {
+      "tempo": 0.85,
+      "reference_sha256": "3556f4df8a6d1bfa5de73951b21fa850957f5765a0aef7185ea5bf7b77029a70",
+      "derivation": {
+        "identity_root": {
+          "path": "assets/audio/narrator-identity.wav",
+          "sha256": "a355801a8b16ca11925457678516329c04c4f2b2a66e76ef60457eea4872aa25"
+        },
+        "steps": [
+          {
+            "made": "the released films' English reference, spoken in the identity recording's voice by the Qwen3-TTS Base model, as the film's NOTICE states",
+            "request_not_recorded": "the request or requests that made it (mode, text, seed and settings) were not kept with it",
+            "recorded": "the English reference of every English edition released of the ETHOS film, 1.0.0 to 2.0.1, of the full DDWG film, 1.0.0 to 1.3.1, and of the DDWG essentials film, 1.0.0 to 1.0.2; the owner approved English samples of the ETHOS film narrated from it on 2 November 2026, and on 22 November 2026, by ear, preferred its timbre to three derived English voices and kept that timbre for the December editions",
+            "made_sha256": "a763e48e15c5dc8abeda9b47da53c47db628b9ea602c79e657ab04653d318786"
+          },
+          {
+            "mode": "icl",
+            "text": "The guidelines apply to members and the Agents they delegate to: AI systems that investigate, reason and act within a delegated boundary. Direction, authorization, decisions and responsibility for consequences stay with people. ",
+            "prompt_text": "ēthos connects human judgment with Agent action. Open Spec keeps formal intent. A Git reference changes only when its current state permits it.",
+            "seed": 4680,
+            "language": "English",
+            "temperature": 0.46,
+            "max_tokens": 2100,
+            "icl_repetition_penalty": 1.05,
+            "take": "take 03.1: the first take of the full DDWG film's thought 03.1, narrated with no retake from the released reference in that film's trial clone on 22 November 2026; its bytes are the reference's",
+            "made_sha256": "d0dc2a657d36dc57b86b2ee5aa205d4a795db47ec9e33a5115af721c98754a43",
+            "recorded": "picked on 22 November 2026 by measure from 13 of the released voice's own takes tried as references: one of three whose every test thought read at least 18.0 dB with a natural ending and no higher pitch, and of those the one that lengthened the narration least; approved by the owner on 23 November 2026 as the English reference of the December editions, the one English voice of every film, and its timbre accepted by him by ear the same day on a narrated segment"
+          },
+          {
+            "tool": "rubberband",
+            "version": "4.0.0",
+            "options": [
+              "-3",
+              "-F",
+              "-q",
+              "-T"
+            ],
+            "tempo": 0.85,
+            "made_sha256": "3556f4df8a6d1bfa5de73951b21fa850957f5765a0aef7185ea5bf7b77029a70"
+          }
+        ],
+        "scope": "The English narrator of every film from the December editions on: the released voice's take 03.1, one in-context rendition from the released English reference, used unchanged as the reference.",
+        "performance_intent": "Selected neutral magnetic female narrator from the identity-root reference; clear, lively connected explanation; firm sentence endings; no theatrical delivery.",
+        "energy_curve": "Curious opening, purposeful explanatory body, firmer decisions, settled coda.",
+        "pacing_profile": "Ear-first copy spoken at the voice's native rate from the unmodified identity root. A thought spoken faster than the edition's line of 6.90 syllables a second is narrated anew from a slower copy of the reference, made once by Rubber Band at a declared tempo and bound by its digest; the speech itself is never time-stretched or pitch-shifted. No native pause inside a thought outlasts the declared inner cap. Designed quiet separates complete thoughts and paragraphs, longer after longer ones, each thought boundary outlasts the longest pause inside its thought by at least three fifths, and the coda settles on its own longer pause after every thought; the remaining runtime opens the picture between paragraphs and chapters within declared bounds.",
+        "provider_notes": {
+          "native": "Identity-root ICL reference and fixed seed, or one of the cast's rate references for a thought the speaking-rate line refuses; natural punctuation only; no instruction tokens, no pitch or tempo transform of the speech, and no music."
+        }
+      }
+    }
+  ]
 }
