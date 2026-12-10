@@ -57,21 +57,21 @@ GitHub Actions runs the same portable proof.
 
 ## Rebuild the films
 
-`film:supply` is the only step that reaches the network; `film:build` then narrates, assembles, renders, packages and verifies both editions offline, writing only below `build/`:
+`filmkit supply` is the only step that reaches the network; `filmkit narrate --edition all` and `filmkit build all` then narrate, assemble, render, package and verify both editions offline, writing only below `build/`:
 
 ```bash
-mise run film:supply
-mise run film:build
+uv run --python 3.12 --frozen --offline filmkit supply
+uv run --python 3.12 --frozen --offline filmkit narrate --edition all
+uv run --python 3.12 --frozen --offline filmkit build all
 ```
 
-With the published release assets in `build/artifacts/release/`, as the README describes, compare the rebuild under the reproduction standard, then verify the films and their reproduction with the host gates:
+With the published release assets in `build/artifacts/release/`, as the README describes, compare the rebuild under the reproduction standard with `filmkit verify --release build/artifacts/release`, then verify the films and their reproduction with the host gates:
 
 ```bash
-mise run film:compare
 ethos prove --host --gate film-media --gate film-reproduction --execute
 ```
 
-A reviewed edition is delivered to its Documents folder with `mise run film:deliver`, which reads every delivered file back.
+A reviewed edition is delivered to its folder with `filmkit deliver`, which reads every delivered file back, and its release record and staged assets are written with `filmkit release`.
 
 ## Commit
 

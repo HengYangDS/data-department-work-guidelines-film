@@ -60,7 +60,7 @@ measurement — runs as the child of one host ticket, `ethos host run --wait <se
       runtime, chapters, examples or version. Read 9 December: `VERSION` holds 2.0.0; both scripts' release
       blocks and `content/film.toml`'s two player summaries carry the approved texts; the README's two
       statements that name the current edition (`v1.3.1`) and the download example change with the release
-      itself, when 2.0.0 becomes the published edition. At the release on 10 December: the README names `v2.0.0` as the current editions, its download example reads `v2.0.0`, its review paragraph carries round 2's scores (Chinese 96.9 with every dimension at 95 or above and no material finding; English 98.5, narration performance 94 on EN-21, carried by filmkit's `let-narration-converge`), and the sentence that the edition is released after its own review is gone.
+      itself, when 2.0.0 becomes the published edition. At the release on 10 December: the README names `v2.0.0` as the current editions, its download example reads `v2.0.0`, its review paragraph carries round 2's scores (Chinese 96.9 with every dimension at 95 or above and no material finding; English 98.5, narration performance 94 on EN-21, carried by filmkit's `let-narration-converge`), and the sentence that the edition is released after its own review is gone. `CONTRIBUTING.md`'s rebuild section now names the release's own commands — `filmkit supply`, `narrate --edition all`, `build all`, `verify --release`, `deliver` and `release` — where the `mise run film:*` tasks the configuration no longer declares stood.
 
 ## 5. Build
 
@@ -77,7 +77,12 @@ measurement — runs as the child of one host ticket, `ethos host run --wait <se
       that produced the tracked December bundle, and every authored file of the tree is at most 500
       effective lines by the gate's own measure — `case/objects.js`, `scenes/f02`, `scenes/f07` and
       `scenes/f25` were split for that, and the paint trace of both editions is equal to the trace
-      taken before the split (`paint-trace.txt`).
+      taken before the split (`paint-trace.txt`). On 10 December the proof's `native-static` gate,
+      run for the first time on this tree, named 102 dead bindings across the modules, 15 more in
+      the bundle they compose, and two `window` uses the lint policy did not declare; each binding
+      was removed with nothing else changed, the bundle recomposed, the policy now names
+      `framing/screen.js` as a browser module, and the picture tests stayed at 22 pass and 7
+      skipped (`lint-cleanup.md`).
 - [x] 5.4 Record what `filmkit verify --technical-only` reads after the split, and what it means
       for this Change's review. Done when each refusal is attributed in the evidence: the four
       `stage-picture` records and the `check-picture` records are stale against the rebuilt
