@@ -2,7 +2,7 @@
  * that names what it holds. */
 
 import { ctx, layout } from "../canvas.js";
-import { box, dot, fill, labelSize, line, measure, stroke } from "../drawing/strokes.js";
+import { box, dot, labelSize, line, measure, stroke } from "../drawing/strokes.js";
 import { LEADING, NAME_GAP, nameText } from "../naming/names.js";
 import { NOTE } from "../naming/terms.js";
 import { LABEL, P } from "../palette.js";

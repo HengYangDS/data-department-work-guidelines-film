@@ -28,15 +28,14 @@ import {
 import { link } from "../../drawing/links.js";
 import { flowDot, loopPhase } from "../../drawing/flows.js";
 import { ctx } from "../../canvas.js";
-import { along, dot, lengthOf, line, measure, path, stroke } from "../../drawing/strokes.js";
+import { dot, line, measure, stroke } from "../../drawing/strokes.js";
 import { check, cross } from "../../drawing/symbols.js";
 import { illustrative } from "../../framing/chapters.js";
 import { nameText } from "../../naming/names.js";
-import { growName } from "../../naming/parts.js";
 import { NOTE } from "../../naming/terms.js";
 import { P } from "../../palette.js";
 import { L, en } from "../../timeline.js";
-import { at, partTimes } from "../../timing/anchors.js";
+import { at } from "../../timing/anchors.js";
 import { stageIn, stageOut } from "../../timing/stages.js";
 import { scenes } from "../registry.js";
 import { ids } from "./stage.js";
@@ -124,25 +123,8 @@ function growthStage(s, t, q) {
 // two of them alone, are balanced on the content centre (with the point's name under it, the preview refused 26.3 at
 // 17 % of the height off). Each arc's name stands 34 px under its crown, 21 px clear of the stroke and more than 60 px
 // over the crown inside it; the inner arc is 250 px wide each way so its name keeps 31 px from it at either side.
-const REACH = { x: 960, base: 670, rx: [250, 440, 630], ry: [120, 230, 340], drop: 34, whole: 290 };
-const ARC_STEPS = 48;
-/* One run of reach i from its crown to its left end (`side` 1) or its right end (`side` −1). */
-const reachRun = (i, side) =>
-  Array.from({ length: ARC_STEPS + 1 }, (_, k) => {
-    const a = Math.PI / 2 + (side * Math.PI * k) / (2 * ARC_STEPS);
-    return [REACH.x + REACH.rx[i] * Math.cos(a), REACH.base - REACH.ry[i] * Math.sin(a)];
-  });
-/* Reach i from its left end over its crown to its right end: the way its dot runs. */
 import { reachStage } from "./reach.js";
 import { askStage } from "./ask.js";
-const COL = {
-    work: L(560, 565),
-    divider: L(840, 777),
-    member: L(1260, 1188),
-    tier: L(1120, 990),
-    grade: L(1400, 1386),
-  },
-  RULER = { top: 590, bottom: 690 };
 import { scalesStage } from "./scales.js";
 const REST_X = [760, 960, 1160];
 function restStage(s, t, q) {
@@ -543,7 +525,7 @@ scenes["26"] = function (s, t) {
     "with-agents",
   ].map((v) => at(s, v));
   // In English 26.2 cuts in on "judges", which its balance shows, after "The department" (legible 0.18 s after those
-  // words end, within the sync audit's 0.5 s), so its left side stands alone for under 1.5 s (above, COL).
+  // words end, within the sync audit's 0.5 s), so its left side stands alone for under 1.5 s (above, the column).
   const scalesCut = L(department, at(s, "department", { end: true }));
   // 26.2's growth passes cut on 「职级和评定等级」 / "Grades and tiers", the words that name the stage's first mark; the
   // still run 1368.93-1394.53 s (25.6 s, the picture gate) lay from 26.1's last mark to the department's, over speech no

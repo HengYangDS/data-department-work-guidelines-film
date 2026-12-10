@@ -155,12 +155,7 @@ const wordsBefore = (s, id, n) => {
 
 export function secondStage(s, t, q) {
   if (q <= 0) return;
-  const [second, affected, lead2, response] = ids(s, [
-      "second",
-      "affected-work",
-      "lead",
-      "response",
-    ]),
+  const [second, affected, , response] = ids(s, ["second", "affected-work", "lead", "response"]),
     lead = q * arrive(t, second),
     [sx, sy] = SECOND.step,
     px = SECOND.x,
@@ -205,18 +200,17 @@ export function secondStage(s, t, q) {
 
 export function keepStage(s, t, q) {
   if (q <= 0) return;
-  const [person, preserve, inputs, versions, impact, verifyCorrection, more, escalateUp, owner] =
-      ids(s, [
-        "person",
-        "preserve",
-        "inputs",
-        "versions",
-        "impact",
-        "verify-correction",
-        "more",
-        "escalate-up",
-        "owner",
-      ]),
+  const [person, , inputs, versions, impact, verifyCorrection, more, escalateUp, owner] = ids(s, [
+      "person",
+      "preserve",
+      "inputs",
+      "versions",
+      "impact",
+      "verify-correction",
+      "more",
+      "escalate-up",
+      "owner",
+    ]),
     [px, py] = KEEP.person,
     p = q * arrive(t, person);
   // "That person": the same person, named as before, beating as the narration names it again.

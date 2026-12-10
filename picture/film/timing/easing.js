@@ -20,5 +20,5 @@ const bezier = (x1, y1, x2, y2) => (q) => {
   }
   return 3 * (1 - u) ** 2 * u * y1 + 3 * (1 - u) * u ** 2 * y2 + u ** 3;
 };
-export const standard = bezier(0.4, 0, 0.2, 1);
+export const standard = /* @__PURE__ */ bezier(0.4, 0, 0.2, 1);
 export const soon = (t, start, duration = 0.55) => standard((t - start) / duration);

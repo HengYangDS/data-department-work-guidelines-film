@@ -9,19 +9,16 @@
  * cuts, drawn in as each stage is written. */
 
 import {
-  PLACE,
   WEIGHT,
   arrive,
   arriveAt,
   backtestCard,
   builtNote,
   chartOf,
-  completes,
   documentMark,
   extensionTag,
   force,
   gearMark,
-  later,
   listArrive,
   neededRing,
   personMark,
@@ -31,21 +28,18 @@ import {
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
 import { box, line, measure } from "../../drawing/strokes.js";
-import { check, cross } from "../../drawing/symbols.js";
+import { check } from "../../drawing/symbols.js";
 import { illustrative } from "../../framing/chapters.js";
 import { listLevel } from "../../naming/lists.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "../../naming/terms.js";
 import { LABEL, P } from "../../palette.js";
-import { L, en } from "../../timeline.js";
-import { builtLabel } from "../../case/text.js";
-import { at } from "../../timing/anchors.js";
-import { clauseStart, cue } from "../../timing/cues.js";
+import { L } from "../../timeline.js";
+import { cue } from "../../timing/cues.js";
 import { clamp, mix, ramp } from "../../timing/easing.js";
 import { voiceTime } from "../../timing/pauses.js";
 import { glide } from "../../timing/pace.js";
 import { stageIn, stageOut } from "../../timing/stages.js";
-import { ahead } from "../f26/marks.js";
 import { scenes } from "../registry.js";
 import { ids } from "./stage.js";
 

@@ -8,13 +8,11 @@ import {
   completes,
   documentMark,
   force,
-  later,
   listArrive,
   tile,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
 import { box, line } from "../../drawing/strokes.js";
-import { check, cross } from "../../drawing/symbols.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "../../naming/terms.js";
 import { P } from "../../palette.js";
@@ -37,7 +35,7 @@ export function admissionStage(s, t, q) {
     lead = q * arrive(t, kinds),
     dx = ADM.away * (1 - glide(t, arriveAt(practice), ADM.away)),
     gx = ADM.gx + dx;
-  const block = builtNote(
+  builtNote(
     t,
     s,
     [

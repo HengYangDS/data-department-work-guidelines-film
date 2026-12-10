@@ -12,7 +12,6 @@ import {
   arrive,
   arriveAt,
   later,
-  builtNote,
   documentMark,
   force,
   gearMark,
@@ -20,7 +19,6 @@ import {
   neededRing,
   opens,
   personMark,
-  recordMark,
   saidAt,
   sealMark,
   stopMark,
@@ -32,14 +30,13 @@ import { link } from "../../drawing/links.js";
 import { box, line, measure, stroke } from "../../drawing/strokes.js";
 import { check, cross } from "../../drawing/symbols.js";
 import { beats } from "../../naming/lists.js";
-import { hangOf, nameText } from "../../naming/names.js";
-import { growTexts } from "../../naming/parts.js";
+import { nameText } from "../../naming/names.js";
 import { NOTE } from "../../naming/terms.js";
 import { LABEL, P } from "../../palette.js";
 import { L } from "../../timeline.js";
 import { at } from "../../timing/anchors.js";
 import { cue } from "../../timing/cues.js";
-import { clamp, ramp } from "../../timing/easing.js";
+import { clamp } from "../../timing/easing.js";
 import { voiceTime } from "../../timing/pauses.js";
 import { stageIn, stageOut } from "../../timing/stages.js";
 import { scenes } from "../registry.js";

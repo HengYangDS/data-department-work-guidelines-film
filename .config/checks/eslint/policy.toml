@@ -4,6 +4,7 @@ paths = [
   "picture/film/canvas.js",
   "picture/film/playback.js",
   "picture/film/timeline.js",
+  "picture/film/framing/screen.js",
 ]
 globals = ["browser"]
-reason = "the composition runs in the render page that picture/index.html loads: the bundle and the modules that read the page's timeline and canvas and give it the frame renderer use window and document, browser globals"
+reason = "the composition runs in the render page that picture/index.html loads: the bundle and the modules that read the page's timeline and canvas and give it the frame renderer use window and document, browser globals; the framing's screen reads the page's current scene off window"

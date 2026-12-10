@@ -77,7 +77,7 @@ const ITEM_X = L([610, 850, 1090], [640, 880, 1120]),
   CHAIN_Y = TIME_Y - L(174, 170);
 function beforeStage(s, t, q) {
   if (q <= 0) return;
-  const [comparison, first, visible, commitment, form, shrink, chain, skip] = ids(s, [
+  const [comparison, first, visible, , form, shrink, chain, skip] = ids(s, [
       "comparison",
       "first",
       "visible",

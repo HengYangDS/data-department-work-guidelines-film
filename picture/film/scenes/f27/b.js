@@ -130,16 +130,15 @@ const COND_X = L([1008, 628, 1388], [995, 486, 1518]),
 export function dStage(s, t, q) {
   if (q <= 0) return;
   const [any, whatever, isD, requirement, , improvement, unmet, crossed] = ids(s, [
-      "any",
-      "whatever",
-      "is-d",
-      "requirement",
-      "unaccepted",
-      "improvement",
-      "unmet",
-      "crossed",
-    ]),
-    lead = q * arrive(t, Math.min(any, whatever, isD));
+    "any",
+    "whatever",
+    "is-d",
+    "requirement",
+    "unaccepted",
+    "improvement",
+    "unmet",
+    "crossed",
+  ]);
   // The three marks, each with its words.
   const c1 = q * arrive(t, requirement),
     c2 = q * arrive(t, improvement),

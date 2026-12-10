@@ -7,22 +7,18 @@
 
 import {
   WEIGHT,
-  agentMark,
   PLACE,
   arrive,
   arriveAt,
   documentMark,
   force,
   gearMark,
-  later,
   personMark,
   recordMark,
   refusedName,
   saidAt,
   tile,
 } from "../../case/objects.js";
-import { builtLabel } from "../../case/text.js";
-import { ctx } from "../../canvas.js";
 import { link } from "../../drawing/links.js";
 import { box, dot, labelSize, line, measure, text } from "../../drawing/strokes.js";
 import { beats } from "../../naming/lists.js";
@@ -31,11 +27,10 @@ import { NOTE } from "../../naming/terms.js";
 import { P } from "../../palette.js";
 import { L, en } from "../../timeline.js";
 import { at } from "../../timing/anchors.js";
-import { glide, glideTime } from "../../timing/pace.js";
 import { stageIn, stageOut } from "../../timing/stages.js";
 import { scenes } from "../registry.js";
 import { ids } from "./stage.js";
-import { gradeSteps, periodTicks, scaleMark, turning } from "../f26/marks.js";
+import { gradeSteps, periodTicks, turning } from "../f26/marks.js";
 import { clauseStart } from "../../timing/cues.js";
 
 /* Each member's time: the start of its words. */
@@ -158,7 +153,7 @@ const TELL = {
 };
 function confirmStage(s, t, q) {
   if (q <= 0) return;
-  const [confirms, told, together] = ids(s, ["confirms", "told", "together"]),
+  const [confirms] = ids(s, ["confirms", "told", "together"]),
     at2 = (id, word) => saidAt(s, id, word);
   // The way the owner tells the member stands from the cut, between the two under their names.
   link(TELL.owner, TELL.way, TELL.member, TELL.way, {

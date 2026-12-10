@@ -2,7 +2,7 @@
 
 import { PLACE, WEIGHT, arrive } from "../../case/objects.js";
 import { flowDot, loopPhase } from "../../drawing/flows.js";
-import { along, dot, lengthOf, path, stroke } from "../../drawing/strokes.js";
+import { along, dot, lengthOf, path } from "../../drawing/strokes.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "../../naming/terms.js";
 import { P } from "../../palette.js";

@@ -7,9 +7,7 @@
  * and the convenient schema's (picture words); and the data page's five more lists, each named with its count under
  * the page itself. Every change stands on an anchor of the script. */
 
-import { ctx } from "../../canvas.js";
 import {
-  PAGES,
   PLACE,
   WEIGHT,
   agentMark,
@@ -26,24 +24,21 @@ import {
   later,
   listArrive,
   personMark,
-  rails,
   recordMark,
   sealMark,
-  tableMark,
   tile,
 } from "../../case/objects.js";
 import { SECOND } from "../../drawing/levels.js";
 import { link } from "../../drawing/links.js";
-import { box, labelSize, line, measure, stroke, text } from "../../drawing/strokes.js";
+import { box, labelSize, line, measure, text } from "../../drawing/strokes.js";
 import { check, cross } from "../../drawing/symbols.js";
 import { illustrative } from "../../framing/chapters.js";
-import { nameText, wholeOf, wrapName } from "../../naming/names.js";
+import { nameText, wrapName } from "../../naming/names.js";
 import { NOTE } from "../../naming/terms.js";
 import { LABEL, P } from "../../palette.js";
 import { L, en } from "../../timeline.js";
-import { at, partTimes } from "../../timing/anchors.js";
-import { cue } from "../../timing/cues.js";
-import { mix, ramp } from "../../timing/easing.js";
+import { partTimes } from "../../timing/anchors.js";
+import { mix } from "../../timing/easing.js";
 import { glide, glideTime } from "../../timing/pace.js";
 import { thoughtEnd } from "../../timing/pauses.js";
 import { stageIn, stageOut } from "../../timing/stages.js";

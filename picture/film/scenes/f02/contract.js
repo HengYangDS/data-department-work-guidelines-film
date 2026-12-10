@@ -3,7 +3,7 @@
  * that a reader opens from the question at hand. Every change stands on an anchor of the script. */
 
 import { WEIGHT, arrive, documentMark, listArrive, pips } from "../../case/objects.js";
-import { box, labelSize, line, measure, stroke } from "../../drawing/strokes.js";
+import { box, labelSize, line, measure } from "../../drawing/strokes.js";
 import { nameText } from "../../naming/names.js";
 import { blockHeight, growName, growTexts } from "../../naming/parts.js";
 import { NOTE } from "../../naming/terms.js";

@@ -15,14 +15,11 @@ import {
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
 import { box, line, measure } from "../../drawing/strokes.js";
-import { check } from "../../drawing/symbols.js";
 import { illustrative } from "../../framing/chapters.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "../../naming/terms.js";
 import { P } from "../../palette.js";
 import { L } from "../../timeline.js";
-import { at } from "../../timing/anchors.js";
-import { glide } from "../../timing/pace.js";
 import { ahead } from "../f26/marks.js";
 import { ids } from "./stage.js";
 

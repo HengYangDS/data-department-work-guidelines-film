@@ -11,7 +11,7 @@ import {
   force,
   listArrive,
 } from "../../case/objects.js";
-import { dot, line, measure, stroke } from "../../drawing/strokes.js";
+import { dot, measure, stroke } from "../../drawing/strokes.js";
 import { illustrative } from "../../framing/chapters.js";
 import { beats } from "../../naming/lists.js";
 import { nameText } from "../../naming/names.js";

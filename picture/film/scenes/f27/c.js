@@ -14,7 +14,6 @@ import {
   recordMark,
   refusedName,
   saidAt,
-  tile,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
 import { box, dashed, line, measure, path } from "../../drawing/strokes.js";

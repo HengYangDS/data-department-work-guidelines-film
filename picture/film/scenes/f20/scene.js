@@ -209,7 +209,7 @@ function threeStage(s, t, q) {
  * on its own words and each way when both its ends are there. */
 function enteredStage(s, t, q) {
   if (q <= 0) return;
-  const [output, source, entered, fact] = ids(s, ["output", "source", "entered", "fact"]),
+  const [output, source, entered] = ids(s, ["output", "source", "entered", "fact"]),
     lead = q * arrive(t, output),
     // In Chinese the source and the system come with their clause's first words, 「也要」 and 「来源和限度」, so the
     // checked output does not stand alone for over 1.5 s (the engine's cover gates).

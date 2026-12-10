@@ -1,7 +1,7 @@
 /* The case's words: refused names and the rule that a cross never stands beside a negation, and long phrases built
  * in parts on their own words. */
 
-import { box, labelSize, line, measure, stroke, text } from "../drawing/strokes.js";
+import { box, labelSize, measure, text } from "../drawing/strokes.js";
 import { cross } from "../drawing/symbols.js";
 import { growName, growTexts } from "../naming/parts.js";
 import { rejectedName } from "../naming/rejected.js";

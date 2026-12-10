@@ -33,18 +33,6 @@ var ease = (q) => {
   return q * q * (3 - 2 * q);
 };
 var ramp = (t, start, duration = 0.7) => ease((t - start) / duration);
-var bezier = (x1, y1, x2, y2) => (q) => {
-  q = clamp(q);
-  let u = q;
-  for (let i = 0; i < 8; i++) {
-    const x = 3 * (1 - u) ** 2 * u * x1 + 3 * (1 - u) * u ** 2 * x2 + u ** 3 - q;
-    const dx = 3 * (1 - u) ** 2 * x1 + 6 * (1 - u) * u * (x2 - x1) + 3 * u ** 2 * (1 - x2);
-    if (Math.abs(x) < 1e-5 || Math.abs(dx) < 1e-6) break;
-    u = clamp(u - x / dx);
-  }
-  return 3 * (1 - u) ** 2 * u * y1 + 3 * (1 - u) * u ** 2 * y2 + u ** 3;
-};
-var standard = bezier(0.4, 0, 0.2, 1);
 
 // picture/film/timing/cues.js
 var units = (v) => v.replace(/[^\p{L}\p{N}]/gu, "").toLowerCase();
@@ -981,13 +969,6 @@ function republication(c, alpha) {
     alpha
   });
 }
-var CHART_SMALL = chartOf({
-  x0: 560,
-  x1: 1060,
-  axis: 500,
-  cy: 430,
-  sy: 0.4
-});
 function miniSeries(c, alpha) {
   line(c.x0, c.axis, c.x1, c.axis, { color: P.line, width: WEIGHT, alpha });
   line(c.x0, c.axis, c.x0, c.axis - 150, {
@@ -3867,7 +3848,7 @@ var NOTE_W = 440;
 var noteW = (i, kind) => en ? { what: MUST_X - 50 - WHAT_X, must: LEVEL_RAILS[1] - 10 - MUST_X }[kind] : NOTE_W;
 function levelsStage(s, t, q) {
   if (q <= 0) return;
-  const [levels, low, standard2, high] = ids13(s, ["levels", "low", "standard", "high"]), lead = q * arrive(t, levels), named = [low, standard2, high];
+  const [levels, low, standard, high] = ids13(s, ["levels", "low", "standard", "high"]), lead = q * arrive(t, levels), named = [low, standard, high];
   nameText(L("三档", "Three levels"), 960, 230, { alpha: lead });
   rails(LEVEL_RAILS[0], LEVEL_RAILS[1], 270, 860, lead);
   stroke(
@@ -4150,7 +4131,7 @@ function tierTile(name, c, alpha, gold, ink = 0, beat = 0) {
 }
 function caseTierStage(s, t, q) {
   if (q <= 0) return;
-  const [task, , uncertainty, standard2, only, funds, none] = ids15(s, [
+  const [task, , uncertainty, standard, only, funds, none] = ids15(s, [
     "this-task",
     "crosses",
     "uncertainty",
@@ -4169,7 +4150,7 @@ function caseTierStage(s, t, q) {
   extensionTag(CASE_X + CASE_W, 414, lead);
   illustrative(lead);
   nameText(L("这项任务", "This task"), CASE_X + CASE_W / 2, 614, { alpha: lead });
-  const set = q * arrive(t, standard2), highAt = saidAt(s, "none-other", L("高风险档", "high risk")), refused = q * arrive(t, highAt);
+  const set = q * arrive(t, standard), highAt = saidAt(s, "none-other", L("高风险档", "high risk")), refused = q * arrive(t, highAt);
   const again = (words) => saidAt(s, "l1l2", words), swell = (when) => {
     const p = clamp((t - when - 0.05) / 0.5);
     return p > 0 && p < 1 ? Math.sin(Math.PI * p) : 0;
@@ -4178,7 +4159,7 @@ function caseTierStage(s, t, q) {
     L("标准档", "Standard"),
     STD,
     set,
-    ramp(t, arriveAt(standard2) + 0.3, 0.4),
+    ramp(t, arriveAt(standard) + 0.3, 0.4),
     0,
     swell(again(L("标准档", "standard")))
   );
@@ -4202,7 +4183,7 @@ function caseTierStage(s, t, q) {
     mid: WAY_MID,
     width: WEIGHT,
     alpha: set,
-    draw: { t, at: standard2 }
+    draw: { t, at: standard }
   });
   const notHigh = [only, funds, none];
   [
@@ -4497,7 +4478,6 @@ function laterStage(s, t, q) {
   });
 }
 var ROLE_X = [560, 960, 1360];
-var ROLE_MARK = [{ color: P.ink }, { color: P.authority }, { color: P.authority, outline: true }];
 function inferStage(s, t, q) {
   if (q <= 0) return;
   const roles = ids18(s, ["lead", "owner", "acceptor"]), [policy, same] = ids18(s, ["policy", "same"]), lead = q * arrive(t, roles[0]);
@@ -5826,7 +5806,7 @@ var BIAS_X = [555, 825, 1095, 1365];
 var BIAS_Y = 272;
 function checkStage(s, t, q) {
   if (q <= 0) return;
-  const [check2, revisions, four, explain, effects] = ids22(s, [
+  const [check2, revisions, four, explain] = ids22(s, [
     "check",
     "revisions",
     "four-biases",
@@ -6613,7 +6593,7 @@ var FORM_FOOT = TIME_Y2 - L(170, 165);
 var CHAIN_Y = TIME_Y2 - L(174, 170);
 function beforeStage(s, t, q) {
   if (q <= 0) return;
-  const [comparison, first, visible, commitment, form, shrink, chain, skip] = ids24(s, [
+  const [comparison, first, visible, , form, shrink, chain, skip] = ids24(s, [
     "comparison",
     "first",
     "visible",
@@ -7067,7 +7047,7 @@ function delegateStage(s, t, q) {
 }
 function partsStage(s, t, q) {
   if (q <= 0) return;
-  const [standard2, four] = ids25(s, ["standard-high", "four"]), names = ids25(s, ["purpose", "deliverable", "constraints", "verification"]), lead = q * arrive(t, standard2);
+  const [standard, four] = ids25(s, ["standard-high", "four"]), names = ids25(s, ["purpose", "deliverable", "constraints", "verification"]), lead = q * arrive(t, standard);
   nameText(L("标准档和高风险档的委托", "A delegation of standard or high-risk work"), 960, 200, {
     alpha: lead
   });
@@ -7215,7 +7195,7 @@ function assumeStage(s, t, q) {
   nameText(ask, OPEN_X[4] + 194, STOP_Y2 + 70, { align: "left", alpha: halt });
 }
 scenes["15"] = function(s, t) {
-  const [earlier, deliveries, researcher, standard2, missing] = ids25(s, [
+  const [earlier, deliveries, researcher, standard, missing] = ids25(s, [
     "earlier",
     "deliveries",
     "researcher",
@@ -7224,8 +7204,8 @@ scenes["15"] = function(s, t) {
   ]), snapshots = Math.min(earlier, deliveries);
   extendStage(s, t, stageOut(t, snapshots));
   archiveStage(s, t, stageIn(t, snapshots) * stageOut(t, researcher));
-  delegateStage(s, t, stageIn(t, researcher) * stageOut(t, standard2));
-  partsStage(s, t, stageIn(t, standard2) * stageOut(t, missing));
+  delegateStage(s, t, stageIn(t, researcher) * stageOut(t, standard));
+  partsStage(s, t, stageIn(t, standard) * stageOut(t, missing));
   assumeStage(s, t, stageIn(t, missing));
 };
 
@@ -7526,7 +7506,7 @@ function writeStage(s, t, q) {
   if (q <= 0) return;
   const [
     writes,
-    notYet,
+    ,
     vendor,
     knowable,
     unverified,
@@ -8530,7 +8510,7 @@ function threeStage(s, t, q) {
 }
 function enteredStage(s, t, q) {
   if (q <= 0) return;
-  const [output, source, entered, fact] = ids30(s, ["output", "source", "entered", "fact"]), lead = q * arrive(t, output), [srcAt, sysAt] = en ? [source, entered] : [cue(s, "也要", "its source"), cue(s, "来源和限度", "that work's authoritative system")], X2 = L(930, 915), DY = 20, RIGHT = X2 + 72, LEFT = X2 - 72, way = (y1, y2, a, b) => {
+  const [output, source, entered] = ids30(s, ["output", "source", "entered", "fact"]), lead = q * arrive(t, output), [srcAt, sysAt] = en ? [source, entered] : [cue(s, "也要", "its source"), cue(s, "来源和限度", "that work's authoritative system")], X2 = L(930, 915), DY = 20, RIGHT = X2 + 72, LEFT = X2 - 72, way = (y1, y2, a, b) => {
     const w = Math.max(a, b);
     link(X2, y1 + DY, X2, y2 + DY, { width: WEIGHT, alpha: q * arrive(t, w), draw: { t, at: w } });
   };
@@ -9660,7 +9640,7 @@ function admissionStage(s, t, q) {
     "establish",
     "require"
   ]), grounds = ids38(s, ["problem", "risk", "obligation"]), needs = ids38(s, ["trial", "owner", "benefit"]), lead = q * arrive(t, kinds), dx = ADM.away * (1 - glide(t, arriveAt(practice), ADM.away)), gx = ADM.gx + dx;
-  const block = builtNote(
+  builtNote(
     t,
     s,
     [
@@ -9895,14 +9875,14 @@ var ITEM_X3 = [690, 870, 1050, 1230];
 var ITEM_Y3 = 560;
 function leftStage(s, t, q) {
   if (q <= 0) return;
-  const [standard2, high, repeated, beforeComplete, mustLeave, home] = ids38(s, [
+  const [standard, high, repeated, beforeComplete, mustLeave, home] = ids38(s, [
     "standard",
     "high",
     "repeated",
     "before-complete",
     "must-leave",
     "system"
-  ]), kinds = [standard2, soon4(s, high, standard2), soon4(s, repeated, high)], items = ids38(s, ["test", "monitor", "rule-asset", "recovery"]);
+  ]), kinds = [standard, soon4(s, high, standard), soon4(s, repeated, high)], items = ids38(s, ["test", "monitor", "rule-asset", "recovery"]);
   [
     L("标准档", "Standard"),
     L("高风险档", "High-risk"),
@@ -10586,12 +10566,7 @@ var wordsBefore = (s, id, n) => {
 };
 function secondStage(s, t, q) {
   if (q <= 0) return;
-  const [second, affected, lead2, response] = ids40(s, [
-    "second",
-    "affected-work",
-    "lead",
-    "response"
-  ]), lead = q * arrive(t, second), [sx, sy] = SECOND2.step, px = SECOND2.x, py = SECOND2.y;
+  const [second, affected, , response] = ids40(s, ["second", "affected-work", "lead", "response"]), lead = q * arrive(t, second), [sx, sy] = SECOND2.step, px = SECOND2.x, py = SECOND2.y;
   stepMark(sx, sy, 2, lead);
   nameText(L("第二步", "Second"), sx + 40, sy, { align: "left", alpha: lead });
   const p = q * arrive(t, affected);
@@ -10626,7 +10601,7 @@ function secondStage(s, t, q) {
 }
 function keepStage(s, t, q) {
   if (q <= 0) return;
-  const [person, preserve, inputs, versions, impact, verifyCorrection, more, escalateUp, owner] = ids40(s, [
+  const [person, , inputs, versions, impact, verifyCorrection, more, escalateUp, owner] = ids40(s, [
     "person",
     "preserve",
     "inputs",
@@ -11140,9 +11115,9 @@ function scalesStage(s, t, q) {
   const [
     department,
     piece,
-    memberPeriod,
+    ,
     apart,
-    standard2,
+    standard,
     score,
     risk,
     tier,
@@ -11194,7 +11169,7 @@ function scalesStage(s, t, q) {
       alpha: mp,
       size: NOTE
     });
-  const own = q * arrive(t, standard2);
+  const own = q * arrive(t, standard);
   line(COL.work, 590, COL.work, 620, { color: P.line, width: WEIGHT, alpha: own });
   line(COL.member, 616, COL.member, 624, { color: P.line, width: WEIGHT, alpha: own });
   line(COL.tier, 624, COL.grade, 624, { color: P.line, width: WEIGHT, alpha: own });
@@ -11297,13 +11272,6 @@ function growthStage(s, t, q) {
     alpha: q * arrive(t, growAt)
   });
 }
-var COL2 = {
-  work: L(560, 565),
-  divider: L(840, 777),
-  member: L(1260, 1188),
-  tier: L(1120, 990),
-  grade: L(1400, 1386)
-};
 var REST_X = [760, 960, 1160];
 function restStage(s, t, q) {
   if (q <= 0) return;
@@ -11895,7 +11863,7 @@ function dStage(s, t, q) {
     "improvement",
     "unmet",
     "crossed"
-  ]), lead = q * arrive(t, Math.min(any, whatever, isD));
+  ]);
   const c1 = q * arrive(t, requirement), c2 = q * arrive(t, improvement), c3 = q * arrive(t, crossed);
   neededRing(COND_X2[0], 330, { alpha: c1 });
   path(
@@ -12944,7 +12912,7 @@ var TELL = {
 };
 function confirmStage(s, t, q) {
   if (q <= 0) return;
-  const [confirms, told, together] = ids47(s, ["confirms", "told", "together"]), at2 = (id, word) => saidAt(s, id, word);
+  const [confirms] = ids47(s, ["confirms", "told", "together"]), at2 = (id, word) => saidAt(s, id, word);
   link(TELL.owner, TELL.way, TELL.member, TELL.way, {
     color: P.authority,
     width: WEIGHT,

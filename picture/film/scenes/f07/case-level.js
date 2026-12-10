@@ -15,7 +15,7 @@ import {
   saidAt,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
-import { box, stroke } from "../../drawing/strokes.js";
+import { box } from "../../drawing/strokes.js";
 import { cross } from "../../drawing/symbols.js";
 import { illustrative } from "../../framing/chapters.js";
 import { nameText } from "../../naming/names.js";

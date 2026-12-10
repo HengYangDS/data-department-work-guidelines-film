@@ -7,8 +7,8 @@ import { growName } from "../../naming/parts.js";
 import { NOTE } from "../../naming/terms.js";
 import { P } from "../../palette.js";
 import { L, en } from "../../timeline.js";
-import { at, partTimes } from "../../timing/anchors.js";
-import { ahead, early, periodTicks, scaleMark } from "./marks.js";
+import { partTimes } from "../../timing/anchors.js";
+import { ahead, periodTicks, scaleMark } from "./marks.js";
 import { ids } from "./stage.js";
 
 export function scalesStage(s, t, q) {
@@ -16,7 +16,7 @@ export function scalesStage(s, t, q) {
   const [
       department,
       piece,
-      memberPeriod,
+      ,
       apart,
       standard,
       score,

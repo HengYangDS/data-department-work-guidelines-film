@@ -12,12 +12,11 @@ import {
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
 import { box, line, measure } from "../../drawing/strokes.js";
-import { check, cross } from "../../drawing/symbols.js";
+import { cross } from "../../drawing/symbols.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "../../naming/terms.js";
 import { P } from "../../palette.js";
 import { L } from "../../timeline.js";
-import { at } from "../../timing/anchors.js";
 import { cue } from "../../timing/cues.js";
 import { clamp } from "../../timing/easing.js";
 import { voiceTime } from "../../timing/pauses.js";

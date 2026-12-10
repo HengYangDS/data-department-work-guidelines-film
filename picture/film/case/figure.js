@@ -60,14 +60,6 @@ export function republication(c, alpha) {
   });
 }
 
-/* The case's series at the size of a stage's corner: its axis, a short value axis and the correction over it. */
-export const CHART_SMALL = chartOf({
-  x0: 560,
-  x1: 1060,
-  axis: 500,
-  cy: 430,
-  sy: 0.4,
-});
 export function miniSeries(c, alpha) {
   line(c.x0, c.axis, c.x1, c.axis, { color: P.line, width: WEIGHT, alpha });
   line(c.x0, c.axis, c.x0, c.axis - 150, {

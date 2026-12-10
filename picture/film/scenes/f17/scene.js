@@ -110,7 +110,7 @@ function writeStage(s, t, q) {
   if (q <= 0) return;
   const [
       writes,
-      notYet,
+      ,
       vendor,
       knowable,
       unverified,

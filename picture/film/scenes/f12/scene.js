@@ -28,7 +28,7 @@ import {
   trace,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
-import { box, line, measure, stroke } from "../../drawing/strokes.js";
+import { box, line, measure } from "../../drawing/strokes.js";
 import { cross } from "../../drawing/symbols.js";
 import { illustrative } from "../../framing/chapters.js";
 import { beats } from "../../naming/lists.js";
@@ -199,7 +199,7 @@ const BIAS = L(
   BIAS_Y = 272;
 function checkStage(s, t, q) {
   if (q <= 0) return;
-  const [check, revisions, four, explain, effects] = ids(s, [
+  const [check, revisions, four, explain] = ids(s, [
       "check",
       "revisions",
       "four-biases",

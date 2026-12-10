@@ -5,7 +5,7 @@
 import { ctx } from "../../canvas.js";
 import { WEIGHT, agentMark, arrive, arriveAt, personMark, pips } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
-import { box, line, stroke } from "../../drawing/strokes.js";
+import { box, stroke } from "../../drawing/strokes.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "../../naming/terms.js";
 import { P } from "../../palette.js";

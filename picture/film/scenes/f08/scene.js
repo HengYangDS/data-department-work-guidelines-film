@@ -248,7 +248,6 @@ function laterStage(s, t, q) {
  * which may be one person where policy permits, joined under them to that one person; over the persons, the ways that
  * would read one role's authority from another's, each refused with a cross; the rule with its must bar at the foot. */
 const ROLE_X = [560, 960, 1360];
-const ROLE_MARK = [{ color: P.ink }, { color: P.authority }, { color: P.authority, outline: true }];
 function inferStage(s, t, q) {
   if (q <= 0) return;
   const roles = ids(s, ["lead", "owner", "acceptor"]),

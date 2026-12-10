@@ -17,7 +17,7 @@ import { line, measure } from "../../drawing/strokes.js";
 import { hangOf, nameText } from "../../naming/names.js";
 import { growTexts } from "../../naming/parts.js";
 import { NOTE } from "../../naming/terms.js";
-import { LABEL, P } from "../../palette.js";
+import { P } from "../../palette.js";
 import { L } from "../../timeline.js";
 import { ids, widest } from "./stage.js";
 
