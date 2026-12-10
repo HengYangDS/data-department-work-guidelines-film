@@ -136,7 +136,7 @@ measurement — runs as the child of one host ticket, `ethos host run --wait <se
       its two "used as recorded" sentences rewritten to name them; 26.12's retake at 0.92 and
       27.1's at 0.85. Done when the film's check passes and no spoken word of either narration text
       changes.
-- [ ] 7.3 Make and bind the two reference recordings with `filmkit edit --edits`, one tempo a run.
+- [x] 7.3 Make and bind the two reference recordings with `filmkit edit --edits`, one tempo a run.
       Done when each file's digest is the cast's and each derivation names Rubber Band 4.0.0, its
       options and the tempo (0.92 `29e0a22c…`, 0.85 `3556f4df…`).
 - [ ] 7.4 Narrate the English edition under one host ticket; each refused thought is narrated from
