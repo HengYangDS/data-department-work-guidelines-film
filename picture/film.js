@@ -12470,7 +12470,7 @@ function stepStage(s, t, q) {
     nameText(row.say, STEP2.tile, row.y, { alpha: a });
     link(STEP2.way[0], row.y, STEP2.way[1], row.y, {
       width: WEIGHT,
-      alpha: b * 0.9 + a * 0.1,
+      alpha: b,
       flowing: flowingSince(t, row.to) + 0.4,
       end: false
     });

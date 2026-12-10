@@ -432,9 +432,11 @@ export function stepStage(s, t, q) {
       radius: 8,
     });
     nameText(row.say, STEP.tile, row.y, { alpha: a });
+    // The way is drawn on the words that name where it leads, at full ink with that name: drawn faint with its box, it
+    // rested at 1.3:1 for 1.0-1.5 s waiting for the name (round 4 of the December edition's review, EN-26).
     link(STEP.way[0], row.y, STEP.way[1], row.y, {
       width: WEIGHT,
-      alpha: b * 0.9 + a * 0.1,
+      alpha: b,
       flowing: flowingSince(t, row.to) + 0.4,
       end: false,
     });
