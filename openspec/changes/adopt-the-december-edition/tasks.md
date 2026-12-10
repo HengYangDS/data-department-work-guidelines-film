@@ -111,10 +111,13 @@ measurement — runs as the child of one host ticket, `ethos host run --wait <se
       `build/artifacts/review/round-2/` (`build/evidence/reviews/round-2/zh-review.md` and
       `en-review.md`). zh: overall 96.9, every dimension at or above 95, no material finding, every
       finding a note. en: overall 98.5, no material finding; narration_performance stands at 94 on
-      EN-21 (27.14 at 7.5 syllables a second, round 1's EN-08), left open and carried by filmkit's
-      `let-narration-converge`, whose own text says each slice is admitted as a Change of its own —
-      the selection slice that adds a rate line. The film keeps the take: D-138's hearing approved
-      it and the disposition's reason records his ear (D-79, 7.4) as its acceptance. The 25.5 ending is closed here, not carried forward: measured on 8 December, the join
+      EN-21 (27.14 at 7.5 syllables a second, round 1's EN-08). Round 3, opened after the dead
+      bindings were removed and both editions rebuilt, returned the same two scores on the new
+      films. The record refused both rounds on that one dimension: a level fails while a dimension
+      it holds is below the floor, whether its finding is a note or not. The owner answered
+      「重录 27.14」 (D-149) and left the choice of take to this session (D-150); thought 27.14 was
+      re-recorded with seed 115570, the slowest natural take the audition passed, and both editions
+      were rebuilt on it. Round 4 judges the new media (`round-4-prep/changes.md`). The 25.5 ending is closed here, not carried forward: measured on 8 December, the join
       took no part (every join of segment 25 released 0 samples) and the take passed `ending()` only
       on 4.06 ms of end dither, so a re-record of that thought was the repair; the engine's take
       criterion counting that dither as sound is a defect of `filmkit`'s `decay` and `ending`, judged
