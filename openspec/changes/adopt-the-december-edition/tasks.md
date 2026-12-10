@@ -130,8 +130,9 @@ measurement — runs as the child of one host ticket, `ethos host run --wait <se
       `@puppeteer/browsers` 3.3.1, and ETHOS 0.2.0-beta.14 in place of the old pin before the floor
       moves (design decision 15). Done when the frozen install reports 0.45.0 and the dependency
       check passes.
-- [ ] 7.2 Declare the line and the references (design decision 15): `speaking_rate_limit =
-      { en = 6.90 }` in `content/film.toml`; the English cast's `rate_references` at 0.92 and 0.85,
+- [ ] 7.2 Declare the line and the references (design decision 15): in `content/film.toml`, the
+      flow's `speaking_rate_limit` reads `{ en = 6.90 }`; the English cast's `rate_references` stand
+      at 0.92 and 0.85,
       its two "used as recorded" sentences rewritten to name them; 26.12's retake at 0.92 and
       27.1's at 0.85. Done when the film's check passes and no spoken word of either narration text
       changes.
