@@ -56,17 +56,30 @@ function choiceStage(s, t, q) {
   releaseLine(lead);
   personMark(HEAD_X, HEAD_Y, { alpha: lead, color: P.authority });
   nameText(L("研究负责人", "The head of research"), HEAD_X, HEAD_Y + 66, { alpha: lead });
-  nameText(L("报告内容的决策负责人", ["The decision owner", "of the report's content"]), HEAD_X, HEAD_Y + L(102, 116), {
-    alpha: q * arrive(t, owner),
-    size: NOTE,
-    color: P.muted,
-  });
+  nameText(
+    L("报告内容的决策负责人", ["The decision owner", "of the report's content"]),
+    HEAD_X,
+    HEAD_Y + L(102, 116),
+    {
+      alpha: q * arrive(t, owner),
+      size: NOTE,
+      color: P.muted,
+    },
+  );
   // Decided: the release page turns gold under his way, and goes ahead; the result, named as it is said, apart.
   const d = q * arrive(t, decides);
   releaseMark(d, P.authority);
-  link(HEAD_X + 40, HEAD_Y - 8, PAGE_X, 462, { route: "hv", color: P.authority, width: WEIGHT, alpha: d, draw: { t, at: decides } });
+  link(HEAD_X + 40, HEAD_Y - 8, PAGE_X, 462, {
+    route: "hv",
+    color: P.authority,
+    width: WEIGHT,
+    alpha: d,
+    draw: { t, at: decides },
+  });
   extensionTag(PAGE_X + 50, 452, d, "left");
-  nameText(L("这次发布不含这项结果", "The release goes ahead without this result"), PAGE_X, 652, { alpha: d });
+  nameText(L("这次发布不含这项结果", "The release goes ahead without this result"), PAGE_X, 652, {
+    alpha: d,
+  });
   const r = q * arrive(t, saidAt(s, "decides", L("这项结果", "this result")));
   resultCard(r);
   nameText(L("这项结果", "This result"), CARD.x + CARD.w / 2, CARD.y + CARD.h + 36, { alpha: r });
@@ -76,7 +89,13 @@ function choiceStage(s, t, q) {
  * the authorized person, gold, and the seal of authorization; a long analysis, its way to the seal refused. */
 function optionsStage(s, t, q) {
   if (q <= 0) return;
-  const [options, statusQuo, authorized, analysis, standIn] = ids(s, ["options", "status-quo", "authorized", "analysis", "stand-in"]),
+  const [options, statusQuo, authorized, analysis, standIn] = ids(s, [
+      "options",
+      "status-quo",
+      "authorized",
+      "analysis",
+      "stand-in",
+    ]),
     lead = q * arrive(t, options);
   // The options above at the centre, said first and alone; the authorized person and the seal below at the left; the
   // long analysis below at the right, its way to the seal refused (D-69, design.md §14 rule 3; the engine's gates).
@@ -89,7 +108,13 @@ function optionsStage(s, t, q) {
   documentMark(O.x, O.y, 150, 190, { alpha: lead, rows: 0 });
   nameText(L("方案", "Options"), O.x + 75, O.y - 40, { alpha: lead });
   const quo = q * arrive(t, statusQuo);
-  [0, 1, 2].forEach((k) => line(O.x + 26, O.y + 56 + k * 46, O.x + 120, O.y + 56 + k * 46, { color: P.ink, width: WEIGHT, alpha: k ? lead : Math.max(lead * 0.62, quo) }));
+  [0, 1, 2].forEach((k) =>
+    line(O.x + 26, O.y + 56 + k * 46, O.x + 120, O.y + 56 + k * 46, {
+      color: P.ink,
+      width: WEIGHT,
+      alpha: k ? lead : Math.max(lead * 0.62, quo),
+    }),
+  );
   force("should", O.x + 190, O.y + 56, 30, quo);
   nameText(L("维持现状", "The status quo"), O.x + 214, O.y + 56, { align: "left", alpha: quo });
   const who = q * arrive(t, authorized);
@@ -101,9 +126,16 @@ function optionsStage(s, t, q) {
   nameText(L("再长的分析", "A long analysis"), LONG.x + 45, LONG.y + 198, { alpha: long });
   const refuse = q * arrive(t, standIn),
     crossX = (LONG.x - 4 + WHO_X + 36) / 2;
-  link(LONG.x - 4, WAY_Y, WHO_X + 36, WAY_Y, { width: WEIGHT, alpha: refuse, draw: { t, at: standIn } });
+  link(LONG.x - 4, WAY_Y, WHO_X + 36, WAY_Y, {
+    width: WEIGHT,
+    alpha: refuse,
+    draw: { t, at: standIn },
+  });
   cross(crossX, WAY_Y, 26, { alpha: q * later(t, standIn, 0.4), width: WEIGHT });
-  nameText(L("代替授权", "Stand in for authorization"), crossX, WAY_Y + 44, { alpha: refuse, size: NOTE });
+  nameText(L("代替授权", "Stand in for authorization"), crossX, WAY_Y + 44, {
+    alpha: refuse,
+    size: NOTE,
+  });
 }
 
 /* The decision record (19.3): once a choice is made, the existing work record, a ruled page, with the must bar; its
@@ -111,7 +143,14 @@ function optionsStage(s, t, q) {
  * the first action, its owner and its completion condition. */
 // Two columns of one width, the divider midway between the rails, which stand where they did (the English reading of
 // chapters 6 to 11, finding 9); in English the right column's longest name on two lines, so it fits its column.
-const FIELDS = { left: L(650, 560), mid: L(990, 1000), right: L(1330, 1440), top: 380, bottom: 760, inset: 30 },
+const FIELDS = {
+    left: L(650, 560),
+    mid: L(990, 1000),
+    right: L(1330, 1440),
+    top: 380,
+    bottom: 760,
+    inset: 30,
+  },
   FIELD_Y = [420, 488, 556, 624, 692];
 function recordStage(s, t, q) {
   if (q <= 0) return;
@@ -121,8 +160,16 @@ function recordStage(s, t, q) {
     lead = q * arrive(t, made);
   // The fields' rails, and the divider between the decision's fields and the first action's, a mark of its own.
   rails(FIELDS.left, FIELDS.right, FIELDS.top, FIELDS.bottom, lead);
-  line(FIELDS.mid, FIELDS.top, FIELDS.mid, FIELDS.bottom, { color: P.line, width: WEIGHT, alpha: lead });
-  nameText(L("决定作出后", "Once a choice is made"), 960, 252, { alpha: lead, size: NOTE, color: P.muted });
+  line(FIELDS.mid, FIELDS.top, FIELDS.mid, FIELDS.bottom, {
+    color: P.line,
+    width: WEIGHT,
+    alpha: lead,
+  });
+  nameText(L("决定作出后", "Once a choice is made"), 960, 252, {
+    alpha: lead,
+    size: NOTE,
+    color: P.muted,
+  });
   const r = q * arrive(t, record),
     head = L("必须在现有的工作记录里写明", "The existing work record must state"),
     w = widest(head),
@@ -130,11 +177,31 @@ function recordStage(s, t, q) {
   recordMark(left, 270, 56, 72, { alpha: r, rows: 3 });
   force("must", left + 80, 306, 34, r);
   nameText(head, left + 104, 306, { align: "left", alpha: r });
-  [L("决定了什么", "What was decided"), L("由谁", "By whom"), L("在哪一天", "On what date"), L("为什么", "Why"), L("重新审视的条件", "Its revisit trigger")].forEach(
-    (name, i) => field(name, FIELDS.left + FIELDS.inset, FIELD_Y[i], q * arrive(t, decided[i]) * listLevel(t, decided, i)),
+  [
+    L("决定了什么", "What was decided"),
+    L("由谁", "By whom"),
+    L("在哪一天", "On what date"),
+    L("为什么", "Why"),
+    L("重新审视的条件", "Its revisit trigger"),
+  ].forEach((name, i) =>
+    field(
+      name,
+      FIELDS.left + FIELDS.inset,
+      FIELD_Y[i],
+      q * arrive(t, decided[i]) * listLevel(t, decided, i),
+    ),
   );
-  [L("第一项行动", "The first action"), L("它的负责人", "Its owner"), L("完成条件", "Its completion condition")].forEach((name, i) =>
-    field(name, FIELDS.mid + FIELDS.inset, FIELD_Y[i], q * arrive(t, action[i]) * listLevel(t, action, i)),
+  [
+    L("第一项行动", "The first action"),
+    L("它的负责人", "Its owner"),
+    L("完成条件", "Its completion condition"),
+  ].forEach((name, i) =>
+    field(
+      name,
+      FIELDS.mid + FIELDS.inset,
+      FIELD_Y[i],
+      q * arrive(t, action[i]) * listLevel(t, action, i),
+    ),
   );
 }
 /* A field of a record: its blue row and its name. */
@@ -146,7 +213,11 @@ function field(name, x, y, alpha) {
 /* Not decisions (19.4): two phrases, each a note, their ways to a decision refused. */
 function notDecisionsStage(s, t, q) {
   if (q <= 0) return;
-  const [inPrinciple, progressing, notDecisions] = ids(s, ["in-principle", "progressing", "not-decisions"]),
+  const [inPrinciple, progressing, notDecisions] = ids(s, [
+      "in-principle",
+      "progressing",
+      "not-decisions",
+    ]),
     lead = q * arrive(t, inPrinciple);
   // The two notes side by side above, the decisions' tile below at the centre, so the notes stand centred while the
   // tile is still to come (D-69, design.md §14 rule 3; the engine's gates).
@@ -163,10 +234,25 @@ function notDecisionsStage(s, t, q) {
   });
   const n = q * arrive(t, notDecisions);
   tile(L("决定", "Decisions"), 960, TILE_Y, 260, n, { edge: P.authority, size: LABEL });
-  link(NOTE_X[0], NOTE_Y + 146, 900, TILE_Y - 36, { route: "vhv", mid: BEND, width: WEIGHT, alpha: n, draw: { t, at: notDecisions } });
-  link(NOTE_X[1], NOTE_Y + 146, 1020, TILE_Y - 36, { route: "vhv", mid: BEND, width: WEIGHT, alpha: n, draw: { t, at: notDecisions } });
+  link(NOTE_X[0], NOTE_Y + 146, 900, TILE_Y - 36, {
+    route: "vhv",
+    mid: BEND,
+    width: WEIGHT,
+    alpha: n,
+    draw: { t, at: notDecisions },
+  });
+  link(NOTE_X[1], NOTE_Y + 146, 1020, TILE_Y - 36, {
+    route: "vhv",
+    mid: BEND,
+    width: WEIGHT,
+    alpha: n,
+    draw: { t, at: notDecisions },
+  });
   cross((NOTE_X[0] + 900) / 2, BEND, 26, { alpha: q * later(t, notDecisions, 0.4), width: WEIGHT });
-  cross((NOTE_X[1] + 1020) / 2, BEND, 26, { alpha: q * later(t, notDecisions, 0.4), width: WEIGHT });
+  cross((NOTE_X[1] + 1020) / 2, BEND, 26, {
+    alpha: q * later(t, notDecisions, 0.4),
+    width: WEIGHT,
+  });
 }
 
 /* 信、达、雅 (19.5), the owner's definition as the narration says it, character for character: the rule with its must
@@ -184,7 +270,10 @@ function notDecisionsStage(s, t, q) {
  * as a stage of its own and a cut on 「以信为根」 repainted it 283 px higher, which read as a leap (N11). */
 const RULE_PAGE = { x: 870, y: 340, w: 180, h: 240 },
   RULE_ALONE_Y = 650;
-const ruleHead = () => [L("写给人读的文字，", "Writing for a person "), L("必须做到信、达、雅。", "must have fidelity, clarity and elegance.")];
+const ruleHead = () => [
+  L("写给人读的文字，", "Writing for a person "),
+  L("必须做到信、达、雅。", "must have fidelity, clarity and elegance."),
+];
 // The rank line has three dots that descend, 信 then 达 then 雅: one constant, so the precedence is in the marks.
 const RANK_R = [11, 8, 5];
 // The items' block is centred on the stage, its terms' column and its sentences together; the Chinese sentences wrap at
@@ -206,7 +295,14 @@ const BODY_IDS = ["xin-body", "da-body", "ya-body"],
   ONE_CLEAR = 0.75;
 function definitionStage(s, t, q) {
   if (q <= 0) return;
-  const [writing, mustHave, root, before, order, prevails] = ids(s, ["writing", "must-have", "root", "before", "order", "prevails"]),
+  const [writing, mustHave, root, before, order, prevails] = ids(s, [
+      "writing",
+      "must-have",
+      "root",
+      "before",
+      "order",
+      "prevails",
+    ]),
     terms = ids(s, ["xin", "da", "ya"]),
     lead = q * arrive(t, writing);
   // The rule: writing for a person, a page, must have the three, with the must bar; centred low under its large page
@@ -217,7 +313,10 @@ function definitionStage(s, t, q) {
     riseAt = arriveAt(root),
     risen = glide(t, riseAt, rise),
     ruleY = RULE_ALONE_Y - rise * risen;
-  documentMark(RULE_PAGE.x, RULE_PAGE.y, RULE_PAGE.w, RULE_PAGE.h, { alpha: lead * (1 - ramp(t, riseAt, 0.1)), rows: 5 });
+  documentMark(RULE_PAGE.x, RULE_PAGE.y, RULE_PAGE.w, RULE_PAGE.h, {
+    alpha: lead * (1 - ramp(t, riseAt, 0.1)),
+    rows: 5,
+  });
   documentMark(start - 92, RULE_Y - 24, 36, 48, { alpha: lead * risen, rows: 2 });
   sentence(head, [writing, mustHave], 960, ruleY, q, t, 80);
   force("must", start - 24, ruleY, 34, q * arrive(t, mustHave));
@@ -234,33 +333,76 @@ function definitionStage(s, t, q) {
       L("信，是忠实：", "Fidelity:"),
       L(
         ["意思、", "事实、", "限定条件、", "由谁做、", "由谁负责、", "不确定之处，", "都不走样。"],
-        ["meaning, ", "facts, ", "conditions and limits, ", "who does the work ", "and who is responsible, ", "and what is uncertain ", "all stay intact."],
+        [
+          "meaning, ",
+          "facts, ",
+          "conditions and limits, ",
+          "who does the work ",
+          "and who is responsible, ",
+          "and what is uncertain ",
+          "all stay intact.",
+        ],
       ),
     ],
     [
       L("达，是通达：", "Clarity:"),
-      L(["读者读得懂，", "也能据此判断和行动。"], ["the reader understands the text ", "and can judge and act on it."]),
+      L(
+        ["读者读得懂，", "也能据此判断和行动。"],
+        ["the reader understands the text ", "and can judge and act on it."],
+      ),
     ],
     [
       L("雅，是有文采：", "Elegance:"),
-      L(["在信和达之上，", "让文字得体而有美感。"], ["on top of fidelity and clarity, ", "the writing is fitting and beautiful."]),
+      L(
+        ["在信和达之上，", "让文字得体而有美感。"],
+        ["on top of fidelity and clarity, ", "the writing is fitting and beautiful."],
+      ),
     ],
   ];
   items.forEach(([term, body], i) => {
-    nameText(term, TERM_X, ITEM_Y[i], { align: "right", alpha: q * arrive(t, terms[i]), set: "terms" });
+    nameText(term, TERM_X, ITEM_Y[i], {
+      align: "right",
+      alpha: q * arrive(t, terms[i]),
+      set: "terms",
+    });
     // Each item's words join as they are said, so the long thought keeps moving.
-    builtNote(t, s, [BODY_IDS[i], body], BODY_X, ITEM_Y[i], { size: L(LABEL, NOTE), width: BODY_W, valign: "middle", alpha: q });
+    builtNote(t, s, [BODY_IDS[i], body], BODY_X, ITEM_Y[i], {
+      size: L(LABEL, NOTE),
+      width: BODY_W,
+      valign: "middle",
+      alpha: q,
+    });
   });
   // The order when they conflict: a rank down the three terms, drawn while the precedence is said, and its words.
-  const [first, second] = partTimes(s, "prevails", L(["信优先于达，", "达优先于雅"], ["fidelity prevails over clarity ", "and clarity over elegance"])),
+  const [first, second] = partTimes(
+      s,
+      "prevails",
+      L(
+        ["信优先于达，", "达优先于雅"],
+        ["fidelity prevails over clarity ", "and clarity over elegance"],
+      ),
+    ),
     rank = (k) => q * arrive(t, k ? second : first);
   dot(TERM_X + 30, ITEM_Y[0], RANK_R[0], { color: P.ink, alpha: rank(0) });
-  link(TERM_X + 30, ITEM_Y[0] + RANK_R[0] + 5, TERM_X + 30, ITEM_Y[1] - RANK_R[1] - 5, { width: WEIGHT, alpha: rank(0), draw: { t, at: first }, end: false });
+  link(TERM_X + 30, ITEM_Y[0] + RANK_R[0] + 5, TERM_X + 30, ITEM_Y[1] - RANK_R[1] - 5, {
+    width: WEIGHT,
+    alpha: rank(0),
+    draw: { t, at: first },
+    end: false,
+  });
   dot(TERM_X + 30, ITEM_Y[1], RANK_R[1], { color: P.ink, alpha: rank(0) });
-  link(TERM_X + 30, ITEM_Y[1] + RANK_R[1] + 5, TERM_X + 30, ITEM_Y[2] - RANK_R[2] - 5, { width: WEIGHT, alpha: rank(1), draw: { t, at: second }, end: false });
+  link(TERM_X + 30, ITEM_Y[1] + RANK_R[1] + 5, TERM_X + 30, ITEM_Y[2] - RANK_R[2] - 5, {
+    width: WEIGHT,
+    alpha: rank(1),
+    draw: { t, at: second },
+    end: false,
+  });
   dot(TERM_X + 30, ITEM_Y[2], RANK_R[2], { color: P.ink, alpha: rank(1) });
   sentence(
-    L(["取舍：三者冲突时，", "信优先于达，达优先于雅。"], ["When they conflict, fidelity prevails over clarity and clarity over elegance."]),
+    L(
+      ["取舍：三者冲突时，", "信优先于达，达优先于雅。"],
+      ["When they conflict, fidelity prevails over clarity and clarity over elegance."],
+    ),
     L([order, prevails], [order]),
     960,
     PREC_Y,
@@ -281,7 +423,12 @@ function sentence(texts, words, x, y, q, t, shift = 0) {
 }
 
 scenes["19"] = function (s, t) {
-  const [options, made, inPrinciple, writing] = ids(s, ["options", "made", "in-principle", "writing"]);
+  const [options, made, inPrinciple, writing] = ids(s, [
+    "options",
+    "made",
+    "in-principle",
+    "writing",
+  ]);
   choiceStage(s, t, stageOut(t, options));
   optionsStage(s, t, stageIn(t, options) * stageOut(t, made));
   recordStage(s, t, stageIn(t, made) * stageOut(t, inPrinciple));

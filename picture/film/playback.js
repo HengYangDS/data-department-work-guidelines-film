@@ -89,10 +89,7 @@ function drawAt(t) {
   drawScene(v, t, keep);
   refusals(layout);
   // A chapter card already shows while the previous chapter's last scene fades out.
-  chapterCard(
-    next && opensChapter(next) && t >= next.start - 0.15 ? next : s,
-    t,
-  );
+  chapterCard(next && opensChapter(next) && t >= next.start - 0.15 ? next : s, t);
   runningHead(s, t);
   caption(t);
   publish(t);

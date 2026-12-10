@@ -23,7 +23,13 @@ import { units } from "../../timing/cues.js";
  * scale i's reading on a tick. Scales stated together are one mark that the stage names once (pass 041f: drawn one by
  * one, 26.6's three periods were three members of a list to the engine's seat check, each waiting for a name of its
  * own, though "Tiers over several periods" names them). */
-export function scalesMark(xs, top, bottom, levels, { alpha = 1, lit = [], reading = alpha, tick = 14 } = {}) {
+export function scalesMark(
+  xs,
+  top,
+  bottom,
+  levels,
+  { alpha = 1, lit = [], reading = alpha, tick = 14 } = {},
+) {
   if (alpha <= 0) return;
   stroke(
     () => {
@@ -63,7 +69,14 @@ export const scaleMark = (x, top, bottom, levels, { lit = -1, ...o } = {}) =>
 export const TIERS = ["S", "A", "B", "C", "D"];
 /* The tiers stated together: two open rails from `top` to `bottom` at left and right, the letters centred between them
  * at `rows`. `shown[i]` is each letter's ink (S, A, B, C, D). */
-export function tierRails(left, right, top, bottom, rows, { alpha = 1, shown = [1, 1, 1, 1, 1], colors = [] } = {}) {
+export function tierRails(
+  left,
+  right,
+  top,
+  bottom,
+  rows,
+  { alpha = 1, shown = [1, 1, 1, 1, 1], colors = [] } = {},
+) {
   if (alpha <= 0) return;
   stroke(
     () => {
@@ -76,7 +89,11 @@ export function tierRails(left, right, top, bottom, rows, { alpha = 1, shown = [
   );
   TIERS.forEach((v, i) => {
     if ((shown[i] ?? 0) > 0)
-      nameText(v, (left + right) / 2, rows[i], { alpha: alpha * shown[i], color: colors[i] ?? P.ink, set: "tiers" });
+      nameText(v, (left + right) / 2, rows[i], {
+        alpha: alpha * shown[i],
+        color: colors[i] ?? P.ink,
+        set: "tiers",
+      });
   });
 }
 /* The eight grades as steps rising left to right: step k's bar is `w` wide, centred on xs[k], at y0 - k * rise.
@@ -84,7 +101,12 @@ export function tierRails(left, right, top, bottom, rows, { alpha = 1, shown = [
 export function gradeSteps(xs, y0, rise, w, { shown = [], colors = [] } = {}) {
   xs.forEach((x, k) => {
     const a = shown[k] ?? 0;
-    if (a > 0) line(x - w / 2, y0 - k * rise, x + w / 2, y0 - k * rise, { color: colors[k] ?? P.ink, width: WEIGHT, alpha: a });
+    if (a > 0)
+      line(x - w / 2, y0 - k * rise, x + w / 2, y0 - k * rise, {
+        color: colors[k] ?? P.ink,
+        width: WEIGHT,
+        alpha: a,
+      });
   });
 }
 /* A period on a time line at y: its two ticks, ink. */
@@ -103,12 +125,20 @@ export function periodTicks(x0, x1, y, { alpha = 1, h = 18 } = {}) {
 /* A full cycle: a ring around a mark, open at its top right where the cycle closes, ink. */
 export function cycleRing(x, y, r, { alpha = 1 } = {}) {
   if (alpha <= 0) return;
-  stroke(() => ctx.arc(x, y, r, -Math.PI * 0.25, Math.PI * 1.6), { color: P.ink, width: WEIGHT, alpha });
+  stroke(() => ctx.arc(x, y, r, -Math.PI * 0.25, Math.PI * 1.6), {
+    color: P.ink,
+    width: WEIGHT,
+    alpha,
+  });
 }
 /* A yes-or-no question of a tier: a small open square, ink, ticked in blue where the answer is yes (`yes`). */
 export function questionBox(x, y, { alpha = 1, s = 26 } = {}) {
   if (alpha <= 0) return;
-  stroke(() => ctx.roundRect(x - s / 2, y - s / 2, s, s, 2), { color: P.ink, width: WEIGHT, alpha });
+  stroke(() => ctx.roundRect(x - s / 2, y - s / 2, s, s, 2), {
+    color: P.ink,
+    width: WEIGHT,
+    alpha,
+  });
 }
 /* A gear's turn on the voice's clock: a quarter turn over the 3 s of voice after it arrives at `at`, then at rest, as
  * chapters 6 and 9 turn theirs, so nothing turns in the quiet between thoughts. */

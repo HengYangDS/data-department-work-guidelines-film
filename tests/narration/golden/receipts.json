@@ -1,1486 +1,1484 @@
 {
- "en": {
-  "language": "English",
-  "reference": "assets/audio/en/narration-reference.wav",
-  "normalization": [],
-  "pronunciation_contract": "content/en/pronunciation.json",
-  "pronunciation_contract_sha256": "218ba8ea9c08a6fe1cf7dfac6af14d62a27dbd198ce4202f1d779a5aa815c509",
-  "segment": {
-   "id": "23",
-   "text": "The rerun is still awaiting verification. The researcher now asks why the deliveries of that period were not archived, and why the vendor's revision was not detected in time. For an incident, anomaly, delay, quality problem or recurring dispute, both the direct cause and why the existing system did not prevent or detect it in time must be explained; what to preserve, reproduce and recheck is in the guidelines. The direct cause here is the vendor's change to historical values; the system missed it because that period's deliveries were not archived, and no check flagged a change to history. Containment, direct repair and prevention of recurrence should be distinct layers; the first two alone are no systemic fix. Prevention must use the lightest measure sufficient for the risk, and an existing asset must be improved or linked before another is created. The researcher's measure goes into the existing ingestion: it keeps each vendor delivery's snapshot with its availability time, and flags any change to historical values. The measure has an owner and a review date.",
-   "utterance_groups": [
-    "The rerun is still awaiting verification. The researcher now asks why the deliveries of that period were not archived, and why the vendor's revision was not detected in time. ",
-    "For an incident, anomaly, delay, quality problem or recurring dispute, both the direct cause and why the existing system did not prevent or detect it in time must be explained; what to preserve, reproduce and recheck is in the guidelines. ",
-    "The direct cause here is the vendor's change to historical values; the system missed it because that period's deliveries were not archived, and no check flagged a change to history. ",
-    "Containment, direct repair and prevention of recurrence should be distinct layers; the first two alone are no systemic fix. Prevention must use the lightest measure sufficient for the risk, and an existing asset must be improved or linked before another is created. ",
-    "The researcher's measure goes into the existing ingestion: it keeps each vendor delivery's snapshot with its availability time, and flags any change to historical values. ",
-    "The measure has an owner and a review date."
-   ],
-   "spoken_text": "The rerun is still awaiting verification. The researcher now asks why the deliveries of that period were not archived, and why the vendor's revision was not detected in time. For an incident, anomaly, delay, quality problem or recurring dispute, both the direct cause and why the existing system did not prevent or detect it in time must be explained; what to preserve, reproduce and recheck is in the guidelines. The direct cause here is the vendor's change to historical values; the system missed it because that period's deliveries were not archived, and no check flagged a change to history. Containment, direct repair and prevention of recurrence should be distinct layers; the first two alone are no systemic fix. Prevention must use the lightest measure sufficient for the risk, and an existing asset must be improved or linked before another is created. The researcher's measure goes into the existing ingestion: it keeps each vendor delivery's snapshot with its availability time, and flags any change to historical values. The measure has an owner and a review date."
-  },
-  "cast": {
-   "reference_text": "The guidelines apply to members and the Agents they delegate to: AI systems that investigate, reason and act within a delegated boundary. Direction, authorization, decisions and responsibility for consequences stay with people. ",
-   "full_narration_seed": 4677,
-   "full_narration_temperature": 0.46,
-   "full_narration_max_tokens": 2100,
-   "reference_sha256": "d0dc2a657d36dc57b86b2ee5aa205d4a795db47ec9e33a5115af721c98754a43",
-   "derivation": {
-    "identity_root": {
-     "path": "assets/audio/narrator-identity.wav",
-     "sha256": "a355801a8b16ca11925457678516329c04c4f2b2a66e76ef60457eea4872aa25"
+  "en": {
+    "language": "English",
+    "reference": "assets/audio/en/narration-reference.wav",
+    "normalization": [],
+    "pronunciation_contract": "content/en/pronunciation.json",
+    "pronunciation_contract_sha256": "218ba8ea9c08a6fe1cf7dfac6af14d62a27dbd198ce4202f1d779a5aa815c509",
+    "segment": {
+      "id": "23",
+      "text": "The rerun is still awaiting verification. The researcher now asks why the deliveries of that period were not archived, and why the vendor's revision was not detected in time. For an incident, anomaly, delay, quality problem or recurring dispute, both the direct cause and why the existing system did not prevent or detect it in time must be explained; what to preserve, reproduce and recheck is in the guidelines. The direct cause here is the vendor's change to historical values; the system missed it because that period's deliveries were not archived, and no check flagged a change to history. Containment, direct repair and prevention of recurrence should be distinct layers; the first two alone are no systemic fix. Prevention must use the lightest measure sufficient for the risk, and an existing asset must be improved or linked before another is created. The researcher's measure goes into the existing ingestion: it keeps each vendor delivery's snapshot with its availability time, and flags any change to historical values. The measure has an owner and a review date.",
+      "utterance_groups": [
+        "The rerun is still awaiting verification. The researcher now asks why the deliveries of that period were not archived, and why the vendor's revision was not detected in time. ",
+        "For an incident, anomaly, delay, quality problem or recurring dispute, both the direct cause and why the existing system did not prevent or detect it in time must be explained; what to preserve, reproduce and recheck is in the guidelines. ",
+        "The direct cause here is the vendor's change to historical values; the system missed it because that period's deliveries were not archived, and no check flagged a change to history. ",
+        "Containment, direct repair and prevention of recurrence should be distinct layers; the first two alone are no systemic fix. Prevention must use the lightest measure sufficient for the risk, and an existing asset must be improved or linked before another is created. ",
+        "The researcher's measure goes into the existing ingestion: it keeps each vendor delivery's snapshot with its availability time, and flags any change to historical values. ",
+        "The measure has an owner and a review date."
+      ],
+      "spoken_text": "The rerun is still awaiting verification. The researcher now asks why the deliveries of that period were not archived, and why the vendor's revision was not detected in time. For an incident, anomaly, delay, quality problem or recurring dispute, both the direct cause and why the existing system did not prevent or detect it in time must be explained; what to preserve, reproduce and recheck is in the guidelines. The direct cause here is the vendor's change to historical values; the system missed it because that period's deliveries were not archived, and no check flagged a change to history. Containment, direct repair and prevention of recurrence should be distinct layers; the first two alone are no systemic fix. Prevention must use the lightest measure sufficient for the risk, and an existing asset must be improved or linked before another is created. The researcher's measure goes into the existing ingestion: it keeps each vendor delivery's snapshot with its availability time, and flags any change to historical values. The measure has an owner and a review date."
     },
-    "steps": [
-     {
-      "made": "the released films' English reference, spoken in the identity recording's voice by the Qwen3-TTS Base model, as the film's NOTICE states",
-      "request_not_recorded": "the request or requests that made it (mode, text, seed and settings) were not kept with it",
-      "recorded": "the English reference of every English edition released of the ETHOS film, 1.0.0 to 2.0.1, of the full DDWG film, 1.0.0 to 1.3.1, and of the DDWG essentials film, 1.0.0 to 1.0.2; the owner approved English samples of the ETHOS film narrated from it on 2 November 2026, and on 22 November 2026, by ear, preferred its timbre to three derived English voices and kept that timbre for the December editions",
-      "made_sha256": "a763e48e15c5dc8abeda9b47da53c47db628b9ea602c79e657ab04653d318786"
-     },
-     {
-      "mode": "icl",
-      "text": "The guidelines apply to members and the Agents they delegate to: AI systems that investigate, reason and act within a delegated boundary. Direction, authorization, decisions and responsibility for consequences stay with people. ",
-      "prompt_text": "ēthos connects human judgment with Agent action. Open Spec keeps formal intent. A Git reference changes only when its current state permits it.",
-      "seed": 4680,
-      "language": "English",
-      "temperature": 0.46,
-      "max_tokens": 2100,
-      "icl_repetition_penalty": 1.05,
-      "take": "take 03.1: the first take of the full DDWG film's thought 03.1, narrated with no retake from the released reference in that film's trial clone on 22 November 2026; its bytes are the reference's",
-      "made_sha256": "d0dc2a657d36dc57b86b2ee5aa205d4a795db47ec9e33a5115af721c98754a43",
-      "recorded": "picked on 22 November 2026 by measure from 13 of the released voice's own takes tried as references: one of three whose every test thought read at least 18.0 dB with a natural ending and no higher pitch, and of those the one that lengthened the narration least; approved by the owner on 23 November 2026 as the English reference of the December editions, the one English voice of every film, and its timbre accepted by him by ear the same day on a narrated segment"
-     }
-    ],
-    "scope": "The English narrator of every film from the December editions on: the released voice's take 03.1, one in-context rendition from the released English reference, used unchanged as the reference.",
-    "performance_intent": "Selected neutral magnetic female narrator from the identity-root reference; clear, lively connected explanation; firm sentence endings; no theatrical delivery.",
-    "energy_curve": "Curious opening, purposeful explanatory body, firmer decisions, settled coda.",
-    "pacing_profile": "Ear-first copy spoken at the voice's native rate from the unmodified identity root. Speech is never time-stretched or pitch-shifted. No native pause inside a thought outlasts the declared inner cap. Designed quiet separates complete thoughts and paragraphs, longer after longer ones, each thought boundary outlasts the longest pause inside its thought by at least three fifths, and the coda settles on its own longer pause after every thought; the remaining runtime opens the picture between paragraphs and chapters within declared bounds.",
-    "provider_notes": {
-     "native": "Identity-root ICL reference and fixed seed; natural punctuation only; no instruction tokens, pitch or tempo transform, or music."
-    }
-   },
-   "icl_repetition_penalty": 1.05,
-   "retakes": {
-    "02": {
-     "groups": {
-      "3": {
-       "seed": 91788,
-       "text_sha256": "0960df23c2c6c02272750481dc94e7deb656d7ef665978aa36a76f27f111248e",
-       "spoken_sha256": "0960df23c2c6c02272750481dc94e7deb656d7ef665978aa36a76f27f111248e",
-       "run_on": {
-        "spoken_text": "The third is communication that leaves no one able to decide or act; the fourth, AI that produces more material without making judgment or outcomes more reliable. ",
-        "cut_sample": 177360
-       }
-      }
-     }
-    },
-    "03": {
-     "groups": {
-      "3": {
-       "seed": 107627,
-       "text_sha256": "43b35ca016e73e1a5a312c7508b47e73efa8c4df340f99651e116fe96069a4de",
-       "spoken_sha256": "43b35ca016e73e1a5a312c7508b47e73efa8c4df340f99651e116fe96069a4de",
-       "run_on": {
-        "spoken_text": "Then come effective contracts, policies, specifications and decision records; and last, work plans, provisional agreements and personal preferences. ",
-        "cut_sample": 250320
-       }
-      }
-     }
-    },
-    "04": {
-     "groups": {
-      "4": {
-       "seed": 91790,
-       "text_sha256": "30b4cc6b821882ff16724c483420df7c14032b6b69d33e2eea572e1dfd40ce61",
-       "spoken_sha256": "30b4cc6b821882ff16724c483420df7c14032b6b69d33e2eea572e1dfd40ce61",
-       "run_on": {
-        "spoken_text": "Authority to act cannot make a false fact true, and factual evidence does not itself grant permission to act. ",
-        "cut_sample": 166320
-       }
-      }
-     }
-    },
-    "05": {
-     "groups": {
-      "2": {
-       "seed": 107629,
-       "text_sha256": "8b7e86fcf7224b7c4066f2ce66767fa27cc5f9335178e327993a1cdd639cf94c",
-       "spoken_sha256": "8b7e86fcf7224b7c4066f2ce66767fa27cc5f9335178e327993a1cdd639cf94c"
-      }
-     }
-    },
-    "06": {
-     "groups": {
-      "2": {
-       "seed": 107630,
-       "text_sha256": "18a179640c79801896aa6451ea7faae24b487fce2b42c56b91108597d6918724",
-       "spoken_sha256": "18a179640c79801896aa6451ea7faae24b487fce2b42c56b91108597d6918724",
-       "run_on": {
-        "spoken_text": "Only the affected step stops; other authorized work that does not depend on it may continue.",
-        "cut_sample": 213840
-       }
-      }
-     }
-    },
-    "07": {
-     "groups": {
-      "3": {
-       "seed": 91793,
-       "text_sha256": "9a78f4b9146ea5cb9a17ed812688c80c1554f7c15c63a9e4738b22e205ecebbd",
-       "spoken_sha256": "9a78f4b9146ea5cb9a17ed812688c80c1554f7c15c63a9e4738b22e205ecebbd",
-       "run_on": {
-        "spoken_text": "Standard covers cross-role or extended work, competing options or material uncertainty; the problem, options, execution path and acceptance must be recorded in the existing work record. ",
-        "cut_sample": 219600
-       }
-      },
-      "7": {
-       "seed": 147226,
-       "text_sha256": "4f1918704de8cb375d0f649a0943e77f311e1f962ecfb13382c1575af9470904",
-       "spoken_sha256": "4f1918704de8cb375d0f649a0943e77f311e1f962ecfb13382c1575af9470904",
-       "run_on": {
-        "spoken_text": "Where policy or an authorized decision requires a separate reviewer, the author cannot fill that role; technical checks support review, but replace neither judgment, authorization nor human acceptance. ",
-        "cut_sample": 171600
-       }
-      }
-     }
-    },
-    "10": {
-     "groups": {
-      "5": {
-       "seed": 91796,
-       "text_sha256": "7c38101f1127cc256b2cf4aeaa85c110e8c7b3a41e439b2778fca7cd1535d581",
-       "spoken_sha256": "7c38101f1127cc256b2cf4aeaa85c110e8c7b3a41e439b2778fca7cd1535d581",
-       "run_on": {
-        "spoken_text": "Before any comparison, the researcher writes the hypothesis, and the observation that would refute it, into the work record. ",
-        "cut_sample": 146640
-       }
-      }
-     }
-    },
-    "13": {
-     "groups": {
-      "5": {
-       "seed": 131394,
-       "text_sha256": "8b89b00683da27e57d20be049d4eb132bd0047eacaa3f6f3bb4228798ce9d36d",
-       "spoken_sha256": "8b89b00683da27e57d20be049d4eb132bd0047eacaa3f6f3bb4228798ce9d36d"
-      },
-      "8": {
-       "seed": 99718,
-       "text_sha256": "9d494c01e9a2d8059f667920a25488d7b899e392e0b7db40e14ba82f7ff6f7a1",
-       "spoken_sha256": "9d494c01e9a2d8059f667920a25488d7b899e392e0b7db40e14ba82f7ff6f7a1"
-      }
-     }
-    },
-    "01": {
-     "groups": {
-      "8": {
-       "seed": 91787,
-       "text_sha256": "5d96e5d47e1edd953a1c49c4061bb9cf91833681c98ccd92b30e7a830d249302",
-       "spoken_sha256": "5d96e5d47e1edd953a1c49c4061bb9cf91833681c98ccd92b30e7a830d249302"
-      }
-     }
-    },
-    "08": {
-     "groups": {
-      "3": {
-       "seed": 99713,
-       "text_sha256": "001c57350626c8377630caea25d314072acb36085a8535f7811c1df0b7319fce",
-       "spoken_sha256": "001c57350626c8377630caea25d314072acb36085a8535f7811c1df0b7319fce"
-      }
-     }
-    },
-    "17": {
-     "groups": {
-      "4": {
-       "seed": 99722,
-       "text_sha256": "099efe098934d82579cc9e03fb0d54def6153bcb846aa75dc673c3a75eac2275",
-       "spoken_sha256": "099efe098934d82579cc9e03fb0d54def6153bcb846aa75dc673c3a75eac2275"
-      },
-      "6": {
-       "seed": 107641,
-       "text_sha256": "abb04ecd1a9a0ea6bf021a00b8d271f901eaf5b89d72215dd7ef10baf3cfe4aa",
-       "spoken_sha256": "abb04ecd1a9a0ea6bf021a00b8d271f901eaf5b89d72215dd7ef10baf3cfe4aa"
-      },
-      "7": {
-       "seed": 107641,
-       "text_sha256": "f936ea52e9ca31ea1c1e851b8cb3f92a9f485067fbee40c8621cd3474cca8886",
-       "spoken_sha256": "f936ea52e9ca31ea1c1e851b8cb3f92a9f485067fbee40c8621cd3474cca8886"
-      }
-     }
-    },
-    "19": {
-     "groups": {
-      "3": {
-       "seed": 107643,
-       "text_sha256": "2d9aa759d849961453fa06df76ce6e2666fd8d77f59ceafc94f865ca89def601",
-       "spoken_sha256": "2d9aa759d849961453fa06df76ce6e2666fd8d77f59ceafc94f865ca89def601",
-       "run_on": {
-        "spoken_text": "'Agreed in principle' and 'continue progressing' are not decisions. ",
-        "cut_sample": 252240
-       }
-      }
-     }
-    },
-    "20": {
-     "groups": {
-      "2": {
-       "seed": 107644,
-       "text_sha256": "64c16807c4028993e0909db68a117baf110ce92e9c49edd1388cafe7ad2f9a0a",
-       "spoken_sha256": "64c16807c4028993e0909db68a117baf110ce92e9c49edd1388cafe7ad2f9a0a",
-       "run_on": {
-        "spoken_text": "Even checked output becomes a team fact only once its source and limits are recorded in the authoritative system.",
-        "cut_sample": 252240
-       }
-      }
-     }
-    },
-    "21": {
-     "groups": {
-      "3": {
-       "seed": 91807,
-       "text_sha256": "c828697a338066d28f05a217b11aa4f1b21c63c3e9a2c3ef565e614d44c960dc",
-       "spoken_sha256": "c828697a338066d28f05a217b11aa4f1b21c63c3e9a2c3ef565e614d44c960dc",
-       "run_on": {
-        "spoken_text": "For other dates the research team kept no delivery from the time; the Agent stopped there as delegated and completed the rest. ",
-        "cut_sample": 204720
-       }
-      }
-     }
-    },
-    "23": {
-     "groups": {
-      "4": {
-       "seed": 91809,
-       "text_sha256": "570268299530c503100fd42a944081cd191c05f00c72ace8b4c013912763d697",
-       "spoken_sha256": "570268299530c503100fd42a944081cd191c05f00c72ace8b4c013912763d697"
-      },
-      "2": {
-       "seed": 107647,
-       "text_sha256": "33f8d9c94c68d0f653bd06b35797b5c4ad96c7911e2c5b9a2287ea4d99832613",
-       "spoken_sha256": "33f8d9c94c68d0f653bd06b35797b5c4ad96c7911e2c5b9a2287ea4d99832613"
-      },
-      "5": {
-       "seed": 107647,
-       "text_sha256": "ab067565512cce7d6d3fcfea84e259266d41a7d1b41197c995db74d4340cd087",
-       "spoken_sha256": "ab067565512cce7d6d3fcfea84e259266d41a7d1b41197c995db74d4340cd087"
-      },
-      "3": {
-       "seed": 155161,
-       "text_sha256": "da61340d91501505cb5698c4b88d70fbc9162bbdd643a92edcdcbf4e02b615cc",
-       "spoken_sha256": "da61340d91501505cb5698c4b88d70fbc9162bbdd643a92edcdcbf4e02b615cc",
-       "run_on": {
-        "spoken_text": "Containment, direct repair and prevention of recurrence should be distinct layers; the first two alone are no systemic fix. Prevention must use the lightest measure sufficient for the risk, and an existing asset must be improved or linked before another is created. ",
-        "cut_sample": 215760
-       }
-      }
-     }
-    },
-    "24": {
-     "groups": {
-      "5": {
-       "seed": 107648,
-       "text_sha256": "2436326e553d227e2fa4039f9f906d307d6a2881c40983f0b992119d7a1769c5",
-       "spoken_sha256": "2436326e553d227e2fa4039f9f906d307d6a2881c40983f0b992119d7a1769c5",
-       "run_on": {
-        "spoken_text": "The model review lead checks the narrowed backtest against them and accepts it: it states which dates it covers, which remain unproved, and that the researcher will obtain the missing snapshots from the vendor. ",
-        "cut_sample": 89040
-       }
-      }
-     }
-    },
-    "25": {
-     "groups": {
-      "1": {
-       "seed": 91811,
-       "text_sha256": "f9c79bf88fadf9ec7e96dad523d067e0089c513cccdb58c48f0e6364ddf0c1ee",
-       "spoken_sha256": "f9c79bf88fadf9ec7e96dad523d067e0089c513cccdb58c48f0e6364ddf0c1ee",
-       "run_on": {
-        "spoken_text": "High-risk signals must be escalated when observed, and a calendar must not delay containment or a decision. ",
-        "cut_sample": 220320
-       }
-      }
-     }
-    },
-    "26": {
-     "groups": {
-      "12": {
-       "seed": 107650,
-       "text_sha256": "118560a5aa2302f6e13e373e33b77e55094efdc0f9230441652e3dd34c61a51c",
-       "spoken_sha256": "118560a5aa2302f6e13e373e33b77e55094efdc0f9230441652e3dd34c61a51c",
-       "run_on": {
-        "spoken_text": "The eight grades fall into four bands: tools, craft, method and direction. ",
-        "cut_sample": 154320
-       }
-      },
-      "4": {
-       "seed": 107650,
-       "text_sha256": "37210c3bb20da72b302c3901c74b8f7deb283aff2d0ae477d8559e95cd7ef2cc",
-       "spoken_sha256": "37210c3bb20da72b302c3901c74b8f7deb283aff2d0ae477d8559e95cd7ef2cc"
-      }
-     }
-    },
-    "27": {
-     "groups": {
-      "2": {
-       "seed": 107651,
-       "text_sha256": "834ea8f13c897a75a183a6e2c36e559e29635b9559d483a37fb2b45a1326caf5",
-       "spoken_sha256": "834ea8f13c897a75a183a6e2c36e559e29635b9559d483a37fb2b45a1326caf5"
-      },
-      "3": {
-       "seed": 107651,
-       "text_sha256": "c9adcbf9b5eef81584724a176dc8ddfeb3e84038e1cb9ae0a7d60f9aea6b1154",
-       "spoken_sha256": "c9adcbf9b5eef81584724a176dc8ddfeb3e84038e1cb9ae0a7d60f9aea6b1154",
-       "run_on": {
-        "spoken_text": "The delegation, the escalation, the decision record, the hypothesis written down in advance, and the check with its trial run, all left by this period's work, are records of that kind. ",
-        "cut_sample": 166080
-       }
-      },
-      "5": {
-       "seed": 147246,
-       "text_sha256": "3834e17458216c859d4f03fe81135d54c23421552a0faaabb526d5998fcb3259",
-       "spoken_sha256": "3834e17458216c859d4f03fe81135d54c23421552a0faaabb526d5998fcb3259",
-       "run_on": {
-        "spoken_text": "Whatever the other records show, the tier is D when any of three conditions holds: a requirement the period's assignments touched has no result that was accepted and used; an agreed improvement period ended in the period with a requirement it named still not met; or the work crossed the same non-negotiable boundary twice or more in the period. ",
-        "cut_sample": 234960
-       }
-      },
-      "8": {
-       "seed": 107651,
-       "text_sha256": "2e5059220fd37c18a916cd6b1e09dd5ad6ea77216988e424cde7817a2e455568",
-       "spoken_sha256": "2e5059220fd37c18a916cd6b1e09dd5ad6ea77216988e424cde7817a2e455568"
-      }
-     }
-    },
-    "29": {
-     "groups": {}
-    },
-    "28": {
-     "groups": {
-      "5": {
-       "seed": 202680,
-       "text_sha256": "11b4b43a642c63f80052774611e24a0386873d197e9adce923d735d2f2d71834",
-       "spoken_sha256": "11b4b43a642c63f80052774611e24a0386873d197e9adce923d735d2f2d71834"
-      },
-      "7": {
-       "seed": 99733,
-       "text_sha256": "5f4ac26fb77bfbe01be41defd1ed113d0480979df6f87194c0b750d350cefa02",
-       "spoken_sha256": "5f4ac26fb77bfbe01be41defd1ed113d0480979df6f87194c0b750d350cefa02"
-      }
-     }
-    },
-    "15": {
-     "groups": {
-      "6": {
-       "seed": 107639,
-       "text_sha256": "f6c87ceec0b7b148754e15923003f145ce8330d1635a2f70df08c722b908605d",
-       "spoken_sha256": "f6c87ceec0b7b148754e15923003f145ce8330d1635a2f70df08c722b908605d"
-      }
-     }
-    }
-   }
-  },
-  "record": {
-   "id": "23",
-   "path": "build/evidence/editions/en/ear-first/recordings/23-7b92ae1fc2de.wav",
-   "text": "The rerun is still awaiting verification. The researcher now asks why the deliveries of that period were not archived, and why the vendor's revision was not detected in time. For an incident, anomaly, delay, quality problem or recurring dispute, both the direct cause and why the existing system did not prevent or detect it in time must be explained; what to preserve, reproduce and recheck is in the guidelines. The direct cause here is the vendor's change to historical values; the system missed it because that period's deliveries were not archived, and no check flagged a change to history. Containment, direct repair and prevention of recurrence should be distinct layers; the first two alone are no systemic fix. Prevention must use the lightest measure sufficient for the risk, and an existing asset must be improved or linked before another is created. The researcher's measure goes into the existing ingestion: it keeps each vendor delivery's snapshot with its availability time, and flags any change to historical values. The measure has an owner and a review date.",
-   "spoken_text": "The rerun is still awaiting verification. The researcher now asks why the deliveries of that period were not archived, and why the vendor's revision was not detected in time. For an incident, anomaly, delay, quality problem or recurring dispute, both the direct cause and why the existing system did not prevent or detect it in time must be explained; what to preserve, reproduce and recheck is in the guidelines. The direct cause here is the vendor's change to historical values; the system missed it because that period's deliveries were not archived, and no check flagged a change to history. Containment, direct repair and prevention of recurrence should be distinct layers; the first two alone are no systemic fix. Prevention must use the lightest measure sufficient for the risk, and an existing asset must be improved or linked before another is created. The researcher's measure goes into the existing ingestion: it keeps each vendor delivery's snapshot with its availability time, and flags any change to historical values. The measure has an owner and a review date.",
-   "text_sha256": "b928925fc9700077d116694fb1d2bad34bf9482a9f48d3aec0a3821de2b0d43f",
-   "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16",
-   "revision": "a6eb4f68e4b056f1215157bb696209bc82a6db48",
-   "reference_sha256": "d0dc2a657d36dc57b86b2ee5aa205d4a795db47ec9e33a5115af721c98754a43",
-   "reference_mode": "icl",
-   "duration": 55.95,
-   "sample_rate": 24000,
-   "elapsed": 81.35340004204772,
-   "wav_sha256": "42f7cd4e2c967cdc21db84d5a5c5d7b903eda8cb2728168c4c73f6d98137308a",
-   "scope": "Synthetic narrator based only on selected synthetic reference; no real-person imitation; pronunciation/timing acceptance remains required",
-   "fingerprint": "7b92ae1fc2de8dd3b919fcedf6a503d941c96a7cc513e859971fb13578610922",
-   "decoder": "official native chunked_decode",
-   "stream": false,
-   "chunks": 6,
-   "seed": 4700,
-   "temperature": 0.46,
-   "reference_text_sha256": "c8c3a96b006b802f19af0e7adc6224350153f51cf9bda7abaa46c3df72ba4956",
-   "language": "English",
-   "reference_audio": "assets/audio/en/narration-reference.wav",
-   "pronunciation_contract": "content/en/pronunciation.json",
-   "pronunciation_contract_sha256": "218ba8ea9c08a6fe1cf7dfac6af14d62a27dbd198ce4202f1d779a5aa815c509",
-   "reference_treatment": null,
-   "post_pitch_transform": false,
-   "post_tempo_transform": false,
-   "icl_repetition_penalty": 1.05,
-   "utterance_groups": {
-    "policy": "Source-exact native complete thoughts; preserve all tails; quiet minimum 0.30s",
-    "records": [
-     {
-      "parent_fingerprint": "7b92ae1fc2de8dd3b919fcedf6a503d941c96a7cc513e859971fb13578610922",
-      "reference_audio": "assets/audio/en/narration-reference.wav",
-      "reference_sha256": "d0dc2a657d36dc57b86b2ee5aa205d4a795db47ec9e33a5115af721c98754a43",
+    "cast": {
       "reference_text": "The guidelines apply to members and the Agents they delegate to: AI systems that investigate, reason and act within a delegated boundary. Direction, authorization, decisions and responsibility for consequences stay with people. ",
-      "reference_treatment": null,
+      "full_narration_seed": 4677,
+      "full_narration_temperature": 0.46,
+      "full_narration_max_tokens": 2100,
+      "reference_sha256": "d0dc2a657d36dc57b86b2ee5aa205d4a795db47ec9e33a5115af721c98754a43",
+      "derivation": {
+        "identity_root": {
+          "path": "assets/audio/narrator-identity.wav",
+          "sha256": "a355801a8b16ca11925457678516329c04c4f2b2a66e76ef60457eea4872aa25"
+        },
+        "steps": [
+          {
+            "made": "the released films' English reference, spoken in the identity recording's voice by the Qwen3-TTS Base model, as the film's NOTICE states",
+            "request_not_recorded": "the request or requests that made it (mode, text, seed and settings) were not kept with it",
+            "recorded": "the English reference of every English edition released of the ETHOS film, 1.0.0 to 2.0.1, of the full DDWG film, 1.0.0 to 1.3.1, and of the DDWG essentials film, 1.0.0 to 1.0.2; the owner approved English samples of the ETHOS film narrated from it on 2 November 2026, and on 22 November 2026, by ear, preferred its timbre to three derived English voices and kept that timbre for the December editions",
+            "made_sha256": "a763e48e15c5dc8abeda9b47da53c47db628b9ea602c79e657ab04653d318786"
+          },
+          {
+            "mode": "icl",
+            "text": "The guidelines apply to members and the Agents they delegate to: AI systems that investigate, reason and act within a delegated boundary. Direction, authorization, decisions and responsibility for consequences stay with people. ",
+            "prompt_text": "ēthos connects human judgment with Agent action. Open Spec keeps formal intent. A Git reference changes only when its current state permits it.",
+            "seed": 4680,
+            "language": "English",
+            "temperature": 0.46,
+            "max_tokens": 2100,
+            "icl_repetition_penalty": 1.05,
+            "take": "take 03.1: the first take of the full DDWG film's thought 03.1, narrated with no retake from the released reference in that film's trial clone on 22 November 2026; its bytes are the reference's",
+            "made_sha256": "d0dc2a657d36dc57b86b2ee5aa205d4a795db47ec9e33a5115af721c98754a43",
+            "recorded": "picked on 22 November 2026 by measure from 13 of the released voice's own takes tried as references: one of three whose every test thought read at least 18.0 dB with a natural ending and no higher pitch, and of those the one that lengthened the narration least; approved by the owner on 23 November 2026 as the English reference of the December editions, the one English voice of every film, and its timbre accepted by him by ear the same day on a narrated segment"
+          }
+        ],
+        "scope": "The English narrator of every film from the December editions on: the released voice's take 03.1, one in-context rendition from the released English reference, used unchanged as the reference.",
+        "performance_intent": "Selected neutral magnetic female narrator from the identity-root reference; clear, lively connected explanation; firm sentence endings; no theatrical delivery.",
+        "energy_curve": "Curious opening, purposeful explanatory body, firmer decisions, settled coda.",
+        "pacing_profile": "Ear-first copy spoken at the voice's native rate from the unmodified identity root. Speech is never time-stretched or pitch-shifted. No native pause inside a thought outlasts the declared inner cap. Designed quiet separates complete thoughts and paragraphs, longer after longer ones, each thought boundary outlasts the longest pause inside its thought by at least three fifths, and the coda settles on its own longer pause after every thought; the remaining runtime opens the picture between paragraphs and chapters within declared bounds.",
+        "provider_notes": {
+          "native": "Identity-root ICL reference and fixed seed; natural punctuation only; no instruction tokens, pitch or tempo transform, or music."
+        }
+      },
+      "icl_repetition_penalty": 1.05,
+      "retakes": {
+        "02": {
+          "groups": {
+            "3": {
+              "seed": 91788,
+              "text_sha256": "0960df23c2c6c02272750481dc94e7deb656d7ef665978aa36a76f27f111248e",
+              "spoken_sha256": "0960df23c2c6c02272750481dc94e7deb656d7ef665978aa36a76f27f111248e",
+              "run_on": {
+                "spoken_text": "The third is communication that leaves no one able to decide or act; the fourth, AI that produces more material without making judgment or outcomes more reliable. ",
+                "cut_sample": 177360
+              }
+            }
+          }
+        },
+        "03": {
+          "groups": {
+            "3": {
+              "seed": 107627,
+              "text_sha256": "43b35ca016e73e1a5a312c7508b47e73efa8c4df340f99651e116fe96069a4de",
+              "spoken_sha256": "43b35ca016e73e1a5a312c7508b47e73efa8c4df340f99651e116fe96069a4de",
+              "run_on": {
+                "spoken_text": "Then come effective contracts, policies, specifications and decision records; and last, work plans, provisional agreements and personal preferences. ",
+                "cut_sample": 250320
+              }
+            }
+          }
+        },
+        "04": {
+          "groups": {
+            "4": {
+              "seed": 91790,
+              "text_sha256": "30b4cc6b821882ff16724c483420df7c14032b6b69d33e2eea572e1dfd40ce61",
+              "spoken_sha256": "30b4cc6b821882ff16724c483420df7c14032b6b69d33e2eea572e1dfd40ce61",
+              "run_on": {
+                "spoken_text": "Authority to act cannot make a false fact true, and factual evidence does not itself grant permission to act. ",
+                "cut_sample": 166320
+              }
+            }
+          }
+        },
+        "05": {
+          "groups": {
+            "2": {
+              "seed": 107629,
+              "text_sha256": "8b7e86fcf7224b7c4066f2ce66767fa27cc5f9335178e327993a1cdd639cf94c",
+              "spoken_sha256": "8b7e86fcf7224b7c4066f2ce66767fa27cc5f9335178e327993a1cdd639cf94c"
+            }
+          }
+        },
+        "06": {
+          "groups": {
+            "2": {
+              "seed": 107630,
+              "text_sha256": "18a179640c79801896aa6451ea7faae24b487fce2b42c56b91108597d6918724",
+              "spoken_sha256": "18a179640c79801896aa6451ea7faae24b487fce2b42c56b91108597d6918724",
+              "run_on": {
+                "spoken_text": "Only the affected step stops; other authorized work that does not depend on it may continue.",
+                "cut_sample": 213840
+              }
+            }
+          }
+        },
+        "07": {
+          "groups": {
+            "3": {
+              "seed": 91793,
+              "text_sha256": "9a78f4b9146ea5cb9a17ed812688c80c1554f7c15c63a9e4738b22e205ecebbd",
+              "spoken_sha256": "9a78f4b9146ea5cb9a17ed812688c80c1554f7c15c63a9e4738b22e205ecebbd",
+              "run_on": {
+                "spoken_text": "Standard covers cross-role or extended work, competing options or material uncertainty; the problem, options, execution path and acceptance must be recorded in the existing work record. ",
+                "cut_sample": 219600
+              }
+            },
+            "7": {
+              "seed": 147226,
+              "text_sha256": "4f1918704de8cb375d0f649a0943e77f311e1f962ecfb13382c1575af9470904",
+              "spoken_sha256": "4f1918704de8cb375d0f649a0943e77f311e1f962ecfb13382c1575af9470904",
+              "run_on": {
+                "spoken_text": "Where policy or an authorized decision requires a separate reviewer, the author cannot fill that role; technical checks support review, but replace neither judgment, authorization nor human acceptance. ",
+                "cut_sample": 171600
+              }
+            }
+          }
+        },
+        "10": {
+          "groups": {
+            "5": {
+              "seed": 91796,
+              "text_sha256": "7c38101f1127cc256b2cf4aeaa85c110e8c7b3a41e439b2778fca7cd1535d581",
+              "spoken_sha256": "7c38101f1127cc256b2cf4aeaa85c110e8c7b3a41e439b2778fca7cd1535d581",
+              "run_on": {
+                "spoken_text": "Before any comparison, the researcher writes the hypothesis, and the observation that would refute it, into the work record. ",
+                "cut_sample": 146640
+              }
+            }
+          }
+        },
+        "13": {
+          "groups": {
+            "5": {
+              "seed": 131394,
+              "text_sha256": "8b89b00683da27e57d20be049d4eb132bd0047eacaa3f6f3bb4228798ce9d36d",
+              "spoken_sha256": "8b89b00683da27e57d20be049d4eb132bd0047eacaa3f6f3bb4228798ce9d36d"
+            },
+            "8": {
+              "seed": 99718,
+              "text_sha256": "9d494c01e9a2d8059f667920a25488d7b899e392e0b7db40e14ba82f7ff6f7a1",
+              "spoken_sha256": "9d494c01e9a2d8059f667920a25488d7b899e392e0b7db40e14ba82f7ff6f7a1"
+            }
+          }
+        },
+        "01": {
+          "groups": {
+            "8": {
+              "seed": 91787,
+              "text_sha256": "5d96e5d47e1edd953a1c49c4061bb9cf91833681c98ccd92b30e7a830d249302",
+              "spoken_sha256": "5d96e5d47e1edd953a1c49c4061bb9cf91833681c98ccd92b30e7a830d249302"
+            }
+          }
+        },
+        "08": {
+          "groups": {
+            "3": {
+              "seed": 99713,
+              "text_sha256": "001c57350626c8377630caea25d314072acb36085a8535f7811c1df0b7319fce",
+              "spoken_sha256": "001c57350626c8377630caea25d314072acb36085a8535f7811c1df0b7319fce"
+            }
+          }
+        },
+        "17": {
+          "groups": {
+            "4": {
+              "seed": 99722,
+              "text_sha256": "099efe098934d82579cc9e03fb0d54def6153bcb846aa75dc673c3a75eac2275",
+              "spoken_sha256": "099efe098934d82579cc9e03fb0d54def6153bcb846aa75dc673c3a75eac2275"
+            },
+            "6": {
+              "seed": 107641,
+              "text_sha256": "abb04ecd1a9a0ea6bf021a00b8d271f901eaf5b89d72215dd7ef10baf3cfe4aa",
+              "spoken_sha256": "abb04ecd1a9a0ea6bf021a00b8d271f901eaf5b89d72215dd7ef10baf3cfe4aa"
+            },
+            "7": {
+              "seed": 107641,
+              "text_sha256": "f936ea52e9ca31ea1c1e851b8cb3f92a9f485067fbee40c8621cd3474cca8886",
+              "spoken_sha256": "f936ea52e9ca31ea1c1e851b8cb3f92a9f485067fbee40c8621cd3474cca8886"
+            }
+          }
+        },
+        "19": {
+          "groups": {
+            "3": {
+              "seed": 107643,
+              "text_sha256": "2d9aa759d849961453fa06df76ce6e2666fd8d77f59ceafc94f865ca89def601",
+              "spoken_sha256": "2d9aa759d849961453fa06df76ce6e2666fd8d77f59ceafc94f865ca89def601",
+              "run_on": {
+                "spoken_text": "'Agreed in principle' and 'continue progressing' are not decisions. ",
+                "cut_sample": 252240
+              }
+            }
+          }
+        },
+        "20": {
+          "groups": {
+            "2": {
+              "seed": 107644,
+              "text_sha256": "64c16807c4028993e0909db68a117baf110ce92e9c49edd1388cafe7ad2f9a0a",
+              "spoken_sha256": "64c16807c4028993e0909db68a117baf110ce92e9c49edd1388cafe7ad2f9a0a",
+              "run_on": {
+                "spoken_text": "Even checked output becomes a team fact only once its source and limits are recorded in the authoritative system.",
+                "cut_sample": 252240
+              }
+            }
+          }
+        },
+        "21": {
+          "groups": {
+            "3": {
+              "seed": 91807,
+              "text_sha256": "c828697a338066d28f05a217b11aa4f1b21c63c3e9a2c3ef565e614d44c960dc",
+              "spoken_sha256": "c828697a338066d28f05a217b11aa4f1b21c63c3e9a2c3ef565e614d44c960dc",
+              "run_on": {
+                "spoken_text": "For other dates the research team kept no delivery from the time; the Agent stopped there as delegated and completed the rest. ",
+                "cut_sample": 204720
+              }
+            }
+          }
+        },
+        "23": {
+          "groups": {
+            "4": {
+              "seed": 91809,
+              "text_sha256": "570268299530c503100fd42a944081cd191c05f00c72ace8b4c013912763d697",
+              "spoken_sha256": "570268299530c503100fd42a944081cd191c05f00c72ace8b4c013912763d697"
+            },
+            "2": {
+              "seed": 107647,
+              "text_sha256": "33f8d9c94c68d0f653bd06b35797b5c4ad96c7911e2c5b9a2287ea4d99832613",
+              "spoken_sha256": "33f8d9c94c68d0f653bd06b35797b5c4ad96c7911e2c5b9a2287ea4d99832613"
+            },
+            "5": {
+              "seed": 107647,
+              "text_sha256": "ab067565512cce7d6d3fcfea84e259266d41a7d1b41197c995db74d4340cd087",
+              "spoken_sha256": "ab067565512cce7d6d3fcfea84e259266d41a7d1b41197c995db74d4340cd087"
+            },
+            "3": {
+              "seed": 155161,
+              "text_sha256": "da61340d91501505cb5698c4b88d70fbc9162bbdd643a92edcdcbf4e02b615cc",
+              "spoken_sha256": "da61340d91501505cb5698c4b88d70fbc9162bbdd643a92edcdcbf4e02b615cc",
+              "run_on": {
+                "spoken_text": "Containment, direct repair and prevention of recurrence should be distinct layers; the first two alone are no systemic fix. Prevention must use the lightest measure sufficient for the risk, and an existing asset must be improved or linked before another is created. ",
+                "cut_sample": 215760
+              }
+            }
+          }
+        },
+        "24": {
+          "groups": {
+            "5": {
+              "seed": 107648,
+              "text_sha256": "2436326e553d227e2fa4039f9f906d307d6a2881c40983f0b992119d7a1769c5",
+              "spoken_sha256": "2436326e553d227e2fa4039f9f906d307d6a2881c40983f0b992119d7a1769c5",
+              "run_on": {
+                "spoken_text": "The model review lead checks the narrowed backtest against them and accepts it: it states which dates it covers, which remain unproved, and that the researcher will obtain the missing snapshots from the vendor. ",
+                "cut_sample": 89040
+              }
+            }
+          }
+        },
+        "25": {
+          "groups": {
+            "1": {
+              "seed": 91811,
+              "text_sha256": "f9c79bf88fadf9ec7e96dad523d067e0089c513cccdb58c48f0e6364ddf0c1ee",
+              "spoken_sha256": "f9c79bf88fadf9ec7e96dad523d067e0089c513cccdb58c48f0e6364ddf0c1ee",
+              "run_on": {
+                "spoken_text": "High-risk signals must be escalated when observed, and a calendar must not delay containment or a decision. ",
+                "cut_sample": 220320
+              }
+            }
+          }
+        },
+        "26": {
+          "groups": {
+            "12": {
+              "seed": 107650,
+              "text_sha256": "118560a5aa2302f6e13e373e33b77e55094efdc0f9230441652e3dd34c61a51c",
+              "spoken_sha256": "118560a5aa2302f6e13e373e33b77e55094efdc0f9230441652e3dd34c61a51c",
+              "run_on": {
+                "spoken_text": "The eight grades fall into four bands: tools, craft, method and direction. ",
+                "cut_sample": 154320
+              }
+            },
+            "4": {
+              "seed": 107650,
+              "text_sha256": "37210c3bb20da72b302c3901c74b8f7deb283aff2d0ae477d8559e95cd7ef2cc",
+              "spoken_sha256": "37210c3bb20da72b302c3901c74b8f7deb283aff2d0ae477d8559e95cd7ef2cc"
+            }
+          }
+        },
+        "27": {
+          "groups": {
+            "2": {
+              "seed": 107651,
+              "text_sha256": "834ea8f13c897a75a183a6e2c36e559e29635b9559d483a37fb2b45a1326caf5",
+              "spoken_sha256": "834ea8f13c897a75a183a6e2c36e559e29635b9559d483a37fb2b45a1326caf5"
+            },
+            "3": {
+              "seed": 107651,
+              "text_sha256": "c9adcbf9b5eef81584724a176dc8ddfeb3e84038e1cb9ae0a7d60f9aea6b1154",
+              "spoken_sha256": "c9adcbf9b5eef81584724a176dc8ddfeb3e84038e1cb9ae0a7d60f9aea6b1154",
+              "run_on": {
+                "spoken_text": "The delegation, the escalation, the decision record, the hypothesis written down in advance, and the check with its trial run, all left by this period's work, are records of that kind. ",
+                "cut_sample": 166080
+              }
+            },
+            "5": {
+              "seed": 147246,
+              "text_sha256": "3834e17458216c859d4f03fe81135d54c23421552a0faaabb526d5998fcb3259",
+              "spoken_sha256": "3834e17458216c859d4f03fe81135d54c23421552a0faaabb526d5998fcb3259",
+              "run_on": {
+                "spoken_text": "Whatever the other records show, the tier is D when any of three conditions holds: a requirement the period's assignments touched has no result that was accepted and used; an agreed improvement period ended in the period with a requirement it named still not met; or the work crossed the same non-negotiable boundary twice or more in the period. ",
+                "cut_sample": 234960
+              }
+            },
+            "8": {
+              "seed": 107651,
+              "text_sha256": "2e5059220fd37c18a916cd6b1e09dd5ad6ea77216988e424cde7817a2e455568",
+              "spoken_sha256": "2e5059220fd37c18a916cd6b1e09dd5ad6ea77216988e424cde7817a2e455568"
+            }
+          }
+        },
+        "29": {
+          "groups": {}
+        },
+        "28": {
+          "groups": {
+            "5": {
+              "seed": 202680,
+              "text_sha256": "11b4b43a642c63f80052774611e24a0386873d197e9adce923d735d2f2d71834",
+              "spoken_sha256": "11b4b43a642c63f80052774611e24a0386873d197e9adce923d735d2f2d71834"
+            },
+            "7": {
+              "seed": 99733,
+              "text_sha256": "5f4ac26fb77bfbe01be41defd1ed113d0480979df6f87194c0b750d350cefa02",
+              "spoken_sha256": "5f4ac26fb77bfbe01be41defd1ed113d0480979df6f87194c0b750d350cefa02"
+            }
+          }
+        },
+        "15": {
+          "groups": {
+            "6": {
+              "seed": 107639,
+              "text_sha256": "f6c87ceec0b7b148754e15923003f145ce8330d1635a2f70df08c722b908605d",
+              "spoken_sha256": "f6c87ceec0b7b148754e15923003f145ce8330d1635a2f70df08c722b908605d"
+            }
+          }
+        }
+      }
+    },
+    "record": {
+      "id": "23",
+      "path": "build/evidence/editions/en/ear-first/recordings/23-7b92ae1fc2de.wav",
+      "text": "The rerun is still awaiting verification. The researcher now asks why the deliveries of that period were not archived, and why the vendor's revision was not detected in time. For an incident, anomaly, delay, quality problem or recurring dispute, both the direct cause and why the existing system did not prevent or detect it in time must be explained; what to preserve, reproduce and recheck is in the guidelines. The direct cause here is the vendor's change to historical values; the system missed it because that period's deliveries were not archived, and no check flagged a change to history. Containment, direct repair and prevention of recurrence should be distinct layers; the first two alone are no systemic fix. Prevention must use the lightest measure sufficient for the risk, and an existing asset must be improved or linked before another is created. The researcher's measure goes into the existing ingestion: it keeps each vendor delivery's snapshot with its availability time, and flags any change to historical values. The measure has an owner and a review date.",
+      "spoken_text": "The rerun is still awaiting verification. The researcher now asks why the deliveries of that period were not archived, and why the vendor's revision was not detected in time. For an incident, anomaly, delay, quality problem or recurring dispute, both the direct cause and why the existing system did not prevent or detect it in time must be explained; what to preserve, reproduce and recheck is in the guidelines. The direct cause here is the vendor's change to historical values; the system missed it because that period's deliveries were not archived, and no check flagged a change to history. Containment, direct repair and prevention of recurrence should be distinct layers; the first two alone are no systemic fix. Prevention must use the lightest measure sufficient for the risk, and an existing asset must be improved or linked before another is created. The researcher's measure goes into the existing ingestion: it keeps each vendor delivery's snapshot with its availability time, and flags any change to historical values. The measure has an owner and a review date.",
+      "text_sha256": "b928925fc9700077d116694fb1d2bad34bf9482a9f48d3aec0a3821de2b0d43f",
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16",
+      "revision": "a6eb4f68e4b056f1215157bb696209bc82a6db48",
+      "reference_sha256": "d0dc2a657d36dc57b86b2ee5aa205d4a795db47ec9e33a5115af721c98754a43",
+      "reference_mode": "icl",
+      "duration": 55.95,
+      "sample_rate": 24000,
+      "elapsed": 81.35340004204772,
+      "wav_sha256": "42f7cd4e2c967cdc21db84d5a5c5d7b903eda8cb2728168c4c73f6d98137308a",
+      "scope": "Synthetic narrator based only on selected synthetic reference; no real-person imitation; pronunciation/timing acceptance remains required",
+      "fingerprint": "7b92ae1fc2de8dd3b919fcedf6a503d941c96a7cc513e859971fb13578610922",
+      "decoder": "official native chunked_decode",
+      "stream": false,
+      "chunks": 6,
       "seed": 4700,
       "temperature": 0.46,
-      "max_tokens": 2100,
+      "reference_text_sha256": "c8c3a96b006b802f19af0e7adc6224350153f51cf9bda7abaa46c3df72ba4956",
       "language": "English",
-      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16",
-      "revision": "a6eb4f68e4b056f1215157bb696209bc82a6db48",
-      "decoder": "official native chunked_decode",
-      "stream": false,
-      "pronunciation_contract_sha256": "218ba8ea9c08a6fe1cf7dfac6af14d62a27dbd198ce4202f1d779a5aa815c509",
-      "icl_repetition_penalty": 1.05,
-      "text": "The rerun is still awaiting verification. The researcher now asks why the deliveries of that period were not archived, and why the vendor's revision was not detected in time. ",
-      "spoken_text": "The rerun is still awaiting verification. The researcher now asks why the deliveries of that period were not archived, and why the vendor's revision was not detected in time. ",
-      "index": 1,
-      "fingerprint": "e8e6d53d7376ba595db71306fcf52183822cfdd09eac0850b8eab7a7a544c9fc",
-      "path": "build/evidence/editions/en/ear-first/recordings/23-7b92ae1fc2de/01-e8e6d53d7376.wav",
-      "wav_sha256": "1579e7fdf8b24b4919e708d236e5b29697946a673e4d534f7f140ca1631c7ea5",
-      "frames": 213120,
-      "sample_rate": 24000,
-      "native_chunks": 1,
-      "post_pitch_transform": false,
-      "post_tempo_transform": false,
-      "receipt": "build/evidence/editions/en/ear-first/recordings/23-7b92ae1fc2de/01-e8e6d53d7376.json",
-      "receipt_sha256": "cdec1b5c7b1c6c12268dc5ee3ce1b9633fef993264b545acb29bf516d49f20a1",
-      "start_sample": 0
-     },
-     {
-      "parent_fingerprint": "7b92ae1fc2de8dd3b919fcedf6a503d941c96a7cc513e859971fb13578610922",
       "reference_audio": "assets/audio/en/narration-reference.wav",
-      "reference_sha256": "d0dc2a657d36dc57b86b2ee5aa205d4a795db47ec9e33a5115af721c98754a43",
-      "reference_text": "The guidelines apply to members and the Agents they delegate to: AI systems that investigate, reason and act within a delegated boundary. Direction, authorization, decisions and responsibility for consequences stay with people. ",
-      "reference_treatment": null,
-      "seed": 107647,
-      "temperature": 0.46,
-      "max_tokens": 2100,
-      "language": "English",
-      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16",
-      "revision": "a6eb4f68e4b056f1215157bb696209bc82a6db48",
-      "decoder": "official native chunked_decode",
-      "stream": false,
+      "pronunciation_contract": "content/en/pronunciation.json",
       "pronunciation_contract_sha256": "218ba8ea9c08a6fe1cf7dfac6af14d62a27dbd198ce4202f1d779a5aa815c509",
-      "icl_repetition_penalty": 1.05,
-      "text": "For an incident, anomaly, delay, quality problem or recurring dispute, both the direct cause and why the existing system did not prevent or detect it in time must be explained; what to preserve, reproduce and recheck is in the guidelines. ",
-      "spoken_text": "For an incident, anomaly, delay, quality problem or recurring dispute, both the direct cause and why the existing system did not prevent or detect it in time must be explained; what to preserve, reproduce and recheck is in the guidelines. ",
-      "index": 2,
-      "fingerprint": "028ec9c9ffcf06f623a484f8df76fe2e3511a0f26f6b2e3b2052c1e81383f123",
-      "path": "build/evidence/editions/en/ear-first/recordings/23-7b92ae1fc2de/02-028ec9c9ffcf.wav",
-      "wav_sha256": "d5e45b153b9e159a1d6937145c26186d0f3a5972daddb9ecc7292454ab66c7b2",
-      "frames": 305280,
-      "sample_rate": 24000,
-      "native_chunks": 1,
+      "reference_treatment": null,
       "post_pitch_transform": false,
       "post_tempo_transform": false,
-      "receipt": "build/evidence/editions/en/ear-first/recordings/23-7b92ae1fc2de/02-028ec9c9ffcf.json",
-      "receipt_sha256": "88b108af500a0e312b4f8805313337d64076e093ecece3d3c54c0019e200473d",
-      "start_sample": 213120
-     },
-     {
-      "parent_fingerprint": "7b92ae1fc2de8dd3b919fcedf6a503d941c96a7cc513e859971fb13578610922",
-      "reference_audio": "assets/audio/en/narration-reference.wav",
-      "reference_sha256": "d0dc2a657d36dc57b86b2ee5aa205d4a795db47ec9e33a5115af721c98754a43",
-      "reference_text": "The guidelines apply to members and the Agents they delegate to: AI systems that investigate, reason and act within a delegated boundary. Direction, authorization, decisions and responsibility for consequences stay with people. ",
-      "reference_treatment": null,
-      "seed": 155161,
-      "temperature": 0.46,
-      "max_tokens": 2100,
-      "language": "English",
-      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16",
-      "revision": "a6eb4f68e4b056f1215157bb696209bc82a6db48",
-      "decoder": "official native chunked_decode",
-      "stream": false,
-      "pronunciation_contract_sha256": "218ba8ea9c08a6fe1cf7dfac6af14d62a27dbd198ce4202f1d779a5aa815c509",
       "icl_repetition_penalty": 1.05,
-      "text": "The direct cause here is the vendor's change to historical values; the system missed it because that period's deliveries were not archived, and no check flagged a change to history. ",
-      "spoken_text": "The direct cause here is the vendor's change to historical values; the system missed it because that period's deliveries were not archived, and no check flagged a change to history. ",
-      "run_on": {
-       "spoken_text": "Containment, direct repair and prevention of recurrence should be distinct layers; the first two alone are no systemic fix. Prevention must use the lightest measure sufficient for the risk, and an existing asset must be improved or linked before another is created. ",
-       "cut_sample": 215760
-      },
-      "index": 3,
-      "fingerprint": "2a716a91d7d3766fc2acce2ee2d65167d0e7a5fb6ef3e23ab544a5401c2ef681",
-      "path": "build/evidence/editions/en/ear-first/recordings/23-7b92ae1fc2de/03-2a716a91d7d3.wav",
-      "wav_sha256": "98d1e18b783640ba97e4e507fd4b7d9eba5f62e63780d901b70fb77a76f9bbd8",
-      "frames": 215760,
-      "sample_rate": 24000,
-      "native_chunks": 1,
-      "native_frames": 535680,
-      "post_pitch_transform": false,
-      "post_tempo_transform": false,
-      "receipt": "build/evidence/editions/en/ear-first/recordings/23-7b92ae1fc2de/03-2a716a91d7d3.json",
-      "receipt_sha256": "83a75167d9082c7cd9af386cc3b300ccfa4ce3fcfdfbb04de7ba2eaedd2bacd8",
-      "start_sample": 518400
-     },
-     {
-      "parent_fingerprint": "7b92ae1fc2de8dd3b919fcedf6a503d941c96a7cc513e859971fb13578610922",
-      "reference_audio": "assets/audio/en/narration-reference.wav",
-      "reference_sha256": "d0dc2a657d36dc57b86b2ee5aa205d4a795db47ec9e33a5115af721c98754a43",
-      "reference_text": "The guidelines apply to members and the Agents they delegate to: AI systems that investigate, reason and act within a delegated boundary. Direction, authorization, decisions and responsibility for consequences stay with people. ",
-      "reference_treatment": null,
-      "seed": 91809,
-      "temperature": 0.46,
-      "max_tokens": 2100,
-      "language": "English",
-      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16",
-      "revision": "a6eb4f68e4b056f1215157bb696209bc82a6db48",
-      "decoder": "official native chunked_decode",
-      "stream": false,
-      "pronunciation_contract_sha256": "218ba8ea9c08a6fe1cf7dfac6af14d62a27dbd198ce4202f1d779a5aa815c509",
-      "icl_repetition_penalty": 1.05,
-      "text": "Containment, direct repair and prevention of recurrence should be distinct layers; the first two alone are no systemic fix. Prevention must use the lightest measure sufficient for the risk, and an existing asset must be improved or linked before another is created. ",
-      "spoken_text": "Containment, direct repair and prevention of recurrence should be distinct layers; the first two alone are no systemic fix. Prevention must use the lightest measure sufficient for the risk, and an existing asset must be improved or linked before another is created. ",
-      "index": 4,
-      "fingerprint": "4b7b01a590c30cf1a57b6c4e7313c60a4d2595af3a7b3000b1afcc499e374237",
-      "path": "build/evidence/editions/en/ear-first/recordings/23-7b92ae1fc2de/04-4b7b01a590c3.wav",
-      "wav_sha256": "a6888681c3cc805e81fff2b7ea4f1b558afdc27b4c89fa0df3214b3c1bc71d00",
-      "frames": 334080,
-      "sample_rate": 24000,
-      "native_chunks": 1,
-      "post_pitch_transform": false,
-      "post_tempo_transform": false,
-      "receipt": "build/evidence/editions/en/ear-first/recordings/23-7b92ae1fc2de/04-4b7b01a590c3.json",
-      "receipt_sha256": "39dbfd75f7a168be0cdb6cf2a49fa14534553d62aef8327d2d12ecc961b8ebcd",
-      "start_sample": 734160
-     },
-     {
-      "parent_fingerprint": "7b92ae1fc2de8dd3b919fcedf6a503d941c96a7cc513e859971fb13578610922",
-      "reference_audio": "assets/audio/en/narration-reference.wav",
-      "reference_sha256": "d0dc2a657d36dc57b86b2ee5aa205d4a795db47ec9e33a5115af721c98754a43",
-      "reference_text": "The guidelines apply to members and the Agents they delegate to: AI systems that investigate, reason and act within a delegated boundary. Direction, authorization, decisions and responsibility for consequences stay with people. ",
-      "reference_treatment": null,
-      "seed": 107647,
-      "temperature": 0.46,
-      "max_tokens": 2100,
-      "language": "English",
-      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16",
-      "revision": "a6eb4f68e4b056f1215157bb696209bc82a6db48",
-      "decoder": "official native chunked_decode",
-      "stream": false,
-      "pronunciation_contract_sha256": "218ba8ea9c08a6fe1cf7dfac6af14d62a27dbd198ce4202f1d779a5aa815c509",
-      "icl_repetition_penalty": 1.05,
-      "text": "The researcher's measure goes into the existing ingestion: it keeps each vendor delivery's snapshot with its availability time, and flags any change to historical values. ",
-      "spoken_text": "The researcher's measure goes into the existing ingestion: it keeps each vendor delivery's snapshot with its availability time, and flags any change to historical values. ",
-      "index": 5,
-      "fingerprint": "b032177e0ce94eba2a3af6aa3a0c23d432f5ebb77f68ac3a9a6ea72d53db0c1d",
-      "path": "build/evidence/editions/en/ear-first/recordings/23-7b92ae1fc2de/05-b032177e0ce9.wav",
-      "wav_sha256": "c8ee066d80ce6c94342dc7b1df7110623613bc0c6eea5c3462d24de16c973f2f",
-      "frames": 215040,
-      "sample_rate": 24000,
-      "native_chunks": 1,
-      "post_pitch_transform": false,
-      "post_tempo_transform": false,
-      "receipt": "build/evidence/editions/en/ear-first/recordings/23-7b92ae1fc2de/05-b032177e0ce9.json",
-      "receipt_sha256": "fb31760eb92c8df680515eef693c113ecd1451d027d596a8f242628191282d6f",
-      "start_sample": 1068240
-     },
-     {
-      "parent_fingerprint": "7b92ae1fc2de8dd3b919fcedf6a503d941c96a7cc513e859971fb13578610922",
-      "reference_audio": "assets/audio/en/narration-reference.wav",
-      "reference_sha256": "d0dc2a657d36dc57b86b2ee5aa205d4a795db47ec9e33a5115af721c98754a43",
-      "reference_text": "The guidelines apply to members and the Agents they delegate to: AI systems that investigate, reason and act within a delegated boundary. Direction, authorization, decisions and responsibility for consequences stay with people. ",
-      "reference_treatment": null,
-      "seed": 4700,
-      "temperature": 0.46,
-      "max_tokens": 2100,
-      "language": "English",
-      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16",
-      "revision": "a6eb4f68e4b056f1215157bb696209bc82a6db48",
-      "decoder": "official native chunked_decode",
-      "stream": false,
-      "pronunciation_contract_sha256": "218ba8ea9c08a6fe1cf7dfac6af14d62a27dbd198ce4202f1d779a5aa815c509",
-      "icl_repetition_penalty": 1.05,
-      "text": "The measure has an owner and a review date.",
-      "spoken_text": "The measure has an owner and a review date.",
-      "index": 6,
-      "fingerprint": "e938e202dc2b819de282ba06ba1512219f44a98359f9e0bd6b5929f83cc14e40",
-      "path": "build/evidence/editions/en/ear-first/recordings/23-7b92ae1fc2de/06-e938e202dc2b.wav",
-      "wav_sha256": "7939d69a706b25e4a78144f202eb86e765d1ab85aa19e0a5e4fcb865202e6e11",
-      "frames": 59520,
-      "sample_rate": 24000,
-      "native_chunks": 1,
-      "post_pitch_transform": false,
-      "post_tempo_transform": false,
-      "receipt": "build/evidence/editions/en/ear-first/recordings/23-7b92ae1fc2de/06-e938e202dc2b.json",
-      "receipt_sha256": "fd6625cd63d42e8a50adfee8c351eb589737917e0f836369ad287d24012edd9f",
-      "start_sample": 1283280
-     }
-    ],
-    "joins": [
-     {
-      "after_group": 1,
-      "source_sample": 213120,
-      "native_quiet_frames": 16285,
-      "added_quiet_frames": 0,
-      "removed_samples": 0,
-      "listening_accepted": false
-     },
-     {
-      "after_group": 2,
-      "source_sample": 518400,
-      "native_quiet_frames": 13872,
-      "added_quiet_frames": 0,
-      "removed_samples": 0,
-      "listening_accepted": false
-     },
-     {
-      "after_group": 3,
-      "source_sample": 734160,
-      "native_quiet_frames": 18345,
-      "added_quiet_frames": 0,
-      "removed_samples": 0,
-      "listening_accepted": false
-     },
-     {
-      "after_group": 4,
-      "source_sample": 1068240,
-      "native_quiet_frames": 19822,
-      "added_quiet_frames": 0,
-      "removed_samples": 0,
-      "listening_accepted": false
-     },
-     {
-      "after_group": 5,
-      "source_sample": 1283280,
-      "native_quiet_frames": 15183,
-      "added_quiet_frames": 0,
-      "removed_samples": 0,
-      "listening_accepted": false
-     }
-    ],
-    "listening_accepted": false
-   }
-  }
- },
- "zh": {
-  "language": "Chinese",
-  "reference": "assets/audio/zh/narration-reference.wav",
-  "normalization": [],
-  "pronunciation_contract": "content/zh/pronunciation.json",
-  "pronunciation_contract_sha256": "bc6890df6a1d354f803e75afe9b00cdffddf6d3cfa0087f2f5dede9b15d46005",
-  "segment": {
-   "id": "15",
-   "text": "智能体在委托的边界内，扩展人的调查、推理和行动能力；方向、授权、决定和对后果的责任，仍在人这里。更正之前的快照，来自研究部存档的供应商历次交付。研究员这样委托智能体：按研究截止时点，比对供应商更正前后的价格快照，只读，报告每个数值的来源和观察时间、差异，以及无法核实的部分。更正前的快照缺失，或者需要写入生产，就停下；不批准这份数据的使用。标准档和高风险档的委托，写明四个方面：目的和范围，交付物，约束和权限，以及核验和交接。缺少的背景不实质影响方向、安全或权限时，智能体应当带着讲明的假设继续；对象、事实依据、负责人、权限或后果无法确定时，必须停下来问。",
-   "utterance_groups": [
-    "智能体在委托的边界内，扩展人的调查、推理和行动能力；方向、授权、决定和对后果的责任，仍在人这里。",
-    "更正之前的快照，来自研究部存档的供应商历次交付。",
-    "研究员这样委托智能体：按研究截止时点，比对供应商更正前后的价格快照，只读，报告每个数值的来源和观察时间、差异，以及无法核实的部分。",
-    "更正前的快照缺失，或者需要写入生产，就停下；不批准这份数据的使用。",
-    "标准档和高风险档的委托，写明四个方面：目的和范围，交付物，约束和权限，以及核验和交接。",
-    "缺少的背景不实质影响方向、安全或权限时，智能体应当带着讲明的假设继续；对象、事实依据、负责人、权限或后果无法确定时，必须停下来问。"
-   ],
-   "spoken_text": "智能体在委托的边界内，扩展人的调查、推理和行动能力；方向、授权、决定和对后果的责任，仍在人这里。更正之前的快照，来自研究部存档的供应商历次交付。研究员这样委托智能体：按研究截止时点，比对供应商更正前后的价格快照，只读，报告每个数值的来源和观察时间、差异，以及无法核实的部分。更正前的快照缺失，或者需要写入生产，就停下；不批准这份数据的使用。标准档和高风险档的委托，写明四个方面：目的和范围，交付物，约束和权限，以及核验和交接。缺少的背景不实质影响方向、安全或权限时，智能体应当带着讲明的假设继续；对象、事实依据、负责人、权限或后果无法确定时，必须停下来问。"
-  },
-  "cast": {
-   "reference_text": "一份数据做完了，可下一位用它的人，能靠它做判断吗？他们需要知道每个数字是什么意思，对应哪个时间，依据从哪里来，能用在什么地方。",
-   "full_narration_seed": 4677,
-   "full_narration_temperature": 0.46,
-   "full_narration_max_tokens": 1900,
-   "reference_sha256": "289d4486d5f38e3aa4027511fe4ca22a3a82a9b60750bd05d7ed429a7e7669e7",
-   "derivation": {
-    "identity_root": {
-     "path": "assets/audio/narrator-identity.wav",
-     "sha256": "a355801a8b16ca11925457678516329c04c4f2b2a66e76ef60457eea4872aa25",
-     "reference_text_sha256": "bed9b794bdb7e67dbf1060aebcbfa0e159c78334e1a6bf6b4d251626b66bcb05"
-    },
-    "steps": [
-     {
-      "mode": "speaker-embedding",
-      "text": "一份数据做完了，可下一位用它的人，能靠它做判断吗？他们需要知道每个数字是什么意思，对应哪个时间，依据从哪里来，能用在什么地方。",
-      "seed": 86770,
-      "language": "Chinese",
-      "temperature": 0.46,
-      "top_k": 50,
-      "top_p": 0.9,
-      "repetition_penalty": 1.05,
-      "max_tokens": 1900,
-      "made_sha256": "1f7740154ec409455c4ee45d9fd93c23592019aac6f6ed1dbf27a0566e44eae4"
-     },
-     {
-      "mode": "icl",
-      "text": "我们以证据连接人的判断与智能体的行动。规范保存正式接受的意图，证据记录实际发生的事。看清关系，决定下一步；条件改变，就重新判断。",
-      "prompt_text": "一份数据做完了，可下一位用它的人，能靠它做判断吗？他们需要知道每个数字是什么意思，对应哪个时间，依据从哪里来，能用在什么地方。",
-      "seed": 55849,
-      "language": "Chinese",
-      "temperature": 0.46,
-      "top_k": 50,
-      "top_p": 0.9,
-      "repetition_penalty": 1.05,
-      "max_tokens": 1900,
-      "made_sha256": "8b50cf9ad3064fb51c304a27a64f805e679f3cf05099ca7657623965491cdf42",
-      "recorded": "accepted by the owner by ear on 5 November 2026, offered beside the identity recording and the clear Chinese reference of the full DDWG film and the ETHOS film's first edition (SHA-256 7ff6347ed4231943944ef27bfc708cfcf796619b3988b2b99bc21be71ae338da), speaking the same text",
-      "reason": "the identity recording is breathy and holds two codebook-0 zero frames; under mlx-audio 0.6.4, 35 of 54 first takes narrated from it ended inside their last syllable (3 November 2026), against 54 of 54 natural endings from this reference, which is clearer and has none"
-     },
-     {
-      "mode": "icl",
-      "text": "一份数据做完了，可下一位用它的人，能靠它做判断吗？他们需要知道每个数字是什么意思，对应哪个时间，依据从哪里来，能用在什么地方。",
-      "prompt_text": "我们以证据连接人的判断与智能体的行动。规范保存正式接受的意图，证据记录实际发生的事。看清关系，决定下一步；条件改变，就重新判断。",
-      "seed": 55849,
-      "language": "Chinese",
-      "temperature": 0.46,
-      "top_k": 50,
-      "top_p": 0.9,
-      "repetition_penalty": 1.05,
-      "max_tokens": 1900,
-      "candidate": "zh-direct-55849",
-      "made_sha256": "289d4486d5f38e3aa4027511fe4ca22a3a82a9b60750bd05d7ed429a7e7669e7",
-      "recorded": "chosen by the owner by ear on 22 November 2026 from three recordings of one passage, and preferred by him the same day to six designed voice samples; on 23 November 2026 the owner made it the one Chinese voice of every film from the December editions on and accepted its timbre by ear on a narrated segment"
-     }
-    ],
-    "silence_treatment": "After each step, only the edges were trimmed, to 0.1 s around the first and last 10 ms frame above -45 dBFS; inner quiet was kept and nothing else changed: no time-stretch, pitch shift or recast.",
-    "scope": "The Chinese narrator of every film from the December editions on: zh-direct-55849, one in-context rendition from the recording that step 2 made, SHA-256 8b50cf9ad3064fb51c304a27a64f805e679f3cf05099ca7657623965491cdf42, which two steps derived from the identity recording.",
-    "performance_intent": "Selected neutral magnetic female narrator from the identity-root reference; clear, lively connected explanation; firm sentence endings; no theatrical delivery.",
-    "energy_curve": "Curious opening, purposeful explanatory body, firmer decisions, settled coda.",
-    "pacing_profile": "Ear-first copy spoken at the voice's native rate from the clear reference derived from the unmodified identity root. Speech is never time-stretched or pitch-shifted. No native pause inside a thought outlasts the declared inner cap, and each one lasts at least the floor of its punctuation, so a sentence end inside a thought is heard as a longer break than a clause mark and a clause mark as a longer one than a comma; a long run of speech takes a breath at the comma nearest its middle. Designed quiet separates complete thoughts and paragraphs, longer after longer ones, each thought boundary outlasts the longest pause inside its thought by at least a fifth, and the coda settles on its own longer pause after every thought; the remaining runtime opens the picture between paragraphs and chapters within declared bounds.",
-    "provider_notes": {
-     "native": "Identity-root ICL reference and fixed seed; natural punctuation only; no instruction tokens, pitch or tempo transform, or music."
+      "utterance_groups": {
+        "policy": "Source-exact native complete thoughts; preserve all tails; quiet minimum 0.30s",
+        "records": [
+          {
+            "parent_fingerprint": "7b92ae1fc2de8dd3b919fcedf6a503d941c96a7cc513e859971fb13578610922",
+            "reference_audio": "assets/audio/en/narration-reference.wav",
+            "reference_sha256": "d0dc2a657d36dc57b86b2ee5aa205d4a795db47ec9e33a5115af721c98754a43",
+            "reference_text": "The guidelines apply to members and the Agents they delegate to: AI systems that investigate, reason and act within a delegated boundary. Direction, authorization, decisions and responsibility for consequences stay with people. ",
+            "reference_treatment": null,
+            "seed": 4700,
+            "temperature": 0.46,
+            "max_tokens": 2100,
+            "language": "English",
+            "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16",
+            "revision": "a6eb4f68e4b056f1215157bb696209bc82a6db48",
+            "decoder": "official native chunked_decode",
+            "stream": false,
+            "pronunciation_contract_sha256": "218ba8ea9c08a6fe1cf7dfac6af14d62a27dbd198ce4202f1d779a5aa815c509",
+            "icl_repetition_penalty": 1.05,
+            "text": "The rerun is still awaiting verification. The researcher now asks why the deliveries of that period were not archived, and why the vendor's revision was not detected in time. ",
+            "spoken_text": "The rerun is still awaiting verification. The researcher now asks why the deliveries of that period were not archived, and why the vendor's revision was not detected in time. ",
+            "index": 1,
+            "fingerprint": "e8e6d53d7376ba595db71306fcf52183822cfdd09eac0850b8eab7a7a544c9fc",
+            "path": "build/evidence/editions/en/ear-first/recordings/23-7b92ae1fc2de/01-e8e6d53d7376.wav",
+            "wav_sha256": "1579e7fdf8b24b4919e708d236e5b29697946a673e4d534f7f140ca1631c7ea5",
+            "frames": 213120,
+            "sample_rate": 24000,
+            "native_chunks": 1,
+            "post_pitch_transform": false,
+            "post_tempo_transform": false,
+            "receipt": "build/evidence/editions/en/ear-first/recordings/23-7b92ae1fc2de/01-e8e6d53d7376.json",
+            "receipt_sha256": "cdec1b5c7b1c6c12268dc5ee3ce1b9633fef993264b545acb29bf516d49f20a1",
+            "start_sample": 0
+          },
+          {
+            "parent_fingerprint": "7b92ae1fc2de8dd3b919fcedf6a503d941c96a7cc513e859971fb13578610922",
+            "reference_audio": "assets/audio/en/narration-reference.wav",
+            "reference_sha256": "d0dc2a657d36dc57b86b2ee5aa205d4a795db47ec9e33a5115af721c98754a43",
+            "reference_text": "The guidelines apply to members and the Agents they delegate to: AI systems that investigate, reason and act within a delegated boundary. Direction, authorization, decisions and responsibility for consequences stay with people. ",
+            "reference_treatment": null,
+            "seed": 107647,
+            "temperature": 0.46,
+            "max_tokens": 2100,
+            "language": "English",
+            "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16",
+            "revision": "a6eb4f68e4b056f1215157bb696209bc82a6db48",
+            "decoder": "official native chunked_decode",
+            "stream": false,
+            "pronunciation_contract_sha256": "218ba8ea9c08a6fe1cf7dfac6af14d62a27dbd198ce4202f1d779a5aa815c509",
+            "icl_repetition_penalty": 1.05,
+            "text": "For an incident, anomaly, delay, quality problem or recurring dispute, both the direct cause and why the existing system did not prevent or detect it in time must be explained; what to preserve, reproduce and recheck is in the guidelines. ",
+            "spoken_text": "For an incident, anomaly, delay, quality problem or recurring dispute, both the direct cause and why the existing system did not prevent or detect it in time must be explained; what to preserve, reproduce and recheck is in the guidelines. ",
+            "index": 2,
+            "fingerprint": "028ec9c9ffcf06f623a484f8df76fe2e3511a0f26f6b2e3b2052c1e81383f123",
+            "path": "build/evidence/editions/en/ear-first/recordings/23-7b92ae1fc2de/02-028ec9c9ffcf.wav",
+            "wav_sha256": "d5e45b153b9e159a1d6937145c26186d0f3a5972daddb9ecc7292454ab66c7b2",
+            "frames": 305280,
+            "sample_rate": 24000,
+            "native_chunks": 1,
+            "post_pitch_transform": false,
+            "post_tempo_transform": false,
+            "receipt": "build/evidence/editions/en/ear-first/recordings/23-7b92ae1fc2de/02-028ec9c9ffcf.json",
+            "receipt_sha256": "88b108af500a0e312b4f8805313337d64076e093ecece3d3c54c0019e200473d",
+            "start_sample": 213120
+          },
+          {
+            "parent_fingerprint": "7b92ae1fc2de8dd3b919fcedf6a503d941c96a7cc513e859971fb13578610922",
+            "reference_audio": "assets/audio/en/narration-reference.wav",
+            "reference_sha256": "d0dc2a657d36dc57b86b2ee5aa205d4a795db47ec9e33a5115af721c98754a43",
+            "reference_text": "The guidelines apply to members and the Agents they delegate to: AI systems that investigate, reason and act within a delegated boundary. Direction, authorization, decisions and responsibility for consequences stay with people. ",
+            "reference_treatment": null,
+            "seed": 155161,
+            "temperature": 0.46,
+            "max_tokens": 2100,
+            "language": "English",
+            "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16",
+            "revision": "a6eb4f68e4b056f1215157bb696209bc82a6db48",
+            "decoder": "official native chunked_decode",
+            "stream": false,
+            "pronunciation_contract_sha256": "218ba8ea9c08a6fe1cf7dfac6af14d62a27dbd198ce4202f1d779a5aa815c509",
+            "icl_repetition_penalty": 1.05,
+            "text": "The direct cause here is the vendor's change to historical values; the system missed it because that period's deliveries were not archived, and no check flagged a change to history. ",
+            "spoken_text": "The direct cause here is the vendor's change to historical values; the system missed it because that period's deliveries were not archived, and no check flagged a change to history. ",
+            "run_on": {
+              "spoken_text": "Containment, direct repair and prevention of recurrence should be distinct layers; the first two alone are no systemic fix. Prevention must use the lightest measure sufficient for the risk, and an existing asset must be improved or linked before another is created. ",
+              "cut_sample": 215760
+            },
+            "index": 3,
+            "fingerprint": "2a716a91d7d3766fc2acce2ee2d65167d0e7a5fb6ef3e23ab544a5401c2ef681",
+            "path": "build/evidence/editions/en/ear-first/recordings/23-7b92ae1fc2de/03-2a716a91d7d3.wav",
+            "wav_sha256": "98d1e18b783640ba97e4e507fd4b7d9eba5f62e63780d901b70fb77a76f9bbd8",
+            "frames": 215760,
+            "sample_rate": 24000,
+            "native_chunks": 1,
+            "native_frames": 535680,
+            "post_pitch_transform": false,
+            "post_tempo_transform": false,
+            "receipt": "build/evidence/editions/en/ear-first/recordings/23-7b92ae1fc2de/03-2a716a91d7d3.json",
+            "receipt_sha256": "83a75167d9082c7cd9af386cc3b300ccfa4ce3fcfdfbb04de7ba2eaedd2bacd8",
+            "start_sample": 518400
+          },
+          {
+            "parent_fingerprint": "7b92ae1fc2de8dd3b919fcedf6a503d941c96a7cc513e859971fb13578610922",
+            "reference_audio": "assets/audio/en/narration-reference.wav",
+            "reference_sha256": "d0dc2a657d36dc57b86b2ee5aa205d4a795db47ec9e33a5115af721c98754a43",
+            "reference_text": "The guidelines apply to members and the Agents they delegate to: AI systems that investigate, reason and act within a delegated boundary. Direction, authorization, decisions and responsibility for consequences stay with people. ",
+            "reference_treatment": null,
+            "seed": 91809,
+            "temperature": 0.46,
+            "max_tokens": 2100,
+            "language": "English",
+            "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16",
+            "revision": "a6eb4f68e4b056f1215157bb696209bc82a6db48",
+            "decoder": "official native chunked_decode",
+            "stream": false,
+            "pronunciation_contract_sha256": "218ba8ea9c08a6fe1cf7dfac6af14d62a27dbd198ce4202f1d779a5aa815c509",
+            "icl_repetition_penalty": 1.05,
+            "text": "Containment, direct repair and prevention of recurrence should be distinct layers; the first two alone are no systemic fix. Prevention must use the lightest measure sufficient for the risk, and an existing asset must be improved or linked before another is created. ",
+            "spoken_text": "Containment, direct repair and prevention of recurrence should be distinct layers; the first two alone are no systemic fix. Prevention must use the lightest measure sufficient for the risk, and an existing asset must be improved or linked before another is created. ",
+            "index": 4,
+            "fingerprint": "4b7b01a590c30cf1a57b6c4e7313c60a4d2595af3a7b3000b1afcc499e374237",
+            "path": "build/evidence/editions/en/ear-first/recordings/23-7b92ae1fc2de/04-4b7b01a590c3.wav",
+            "wav_sha256": "a6888681c3cc805e81fff2b7ea4f1b558afdc27b4c89fa0df3214b3c1bc71d00",
+            "frames": 334080,
+            "sample_rate": 24000,
+            "native_chunks": 1,
+            "post_pitch_transform": false,
+            "post_tempo_transform": false,
+            "receipt": "build/evidence/editions/en/ear-first/recordings/23-7b92ae1fc2de/04-4b7b01a590c3.json",
+            "receipt_sha256": "39dbfd75f7a168be0cdb6cf2a49fa14534553d62aef8327d2d12ecc961b8ebcd",
+            "start_sample": 734160
+          },
+          {
+            "parent_fingerprint": "7b92ae1fc2de8dd3b919fcedf6a503d941c96a7cc513e859971fb13578610922",
+            "reference_audio": "assets/audio/en/narration-reference.wav",
+            "reference_sha256": "d0dc2a657d36dc57b86b2ee5aa205d4a795db47ec9e33a5115af721c98754a43",
+            "reference_text": "The guidelines apply to members and the Agents they delegate to: AI systems that investigate, reason and act within a delegated boundary. Direction, authorization, decisions and responsibility for consequences stay with people. ",
+            "reference_treatment": null,
+            "seed": 107647,
+            "temperature": 0.46,
+            "max_tokens": 2100,
+            "language": "English",
+            "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16",
+            "revision": "a6eb4f68e4b056f1215157bb696209bc82a6db48",
+            "decoder": "official native chunked_decode",
+            "stream": false,
+            "pronunciation_contract_sha256": "218ba8ea9c08a6fe1cf7dfac6af14d62a27dbd198ce4202f1d779a5aa815c509",
+            "icl_repetition_penalty": 1.05,
+            "text": "The researcher's measure goes into the existing ingestion: it keeps each vendor delivery's snapshot with its availability time, and flags any change to historical values. ",
+            "spoken_text": "The researcher's measure goes into the existing ingestion: it keeps each vendor delivery's snapshot with its availability time, and flags any change to historical values. ",
+            "index": 5,
+            "fingerprint": "b032177e0ce94eba2a3af6aa3a0c23d432f5ebb77f68ac3a9a6ea72d53db0c1d",
+            "path": "build/evidence/editions/en/ear-first/recordings/23-7b92ae1fc2de/05-b032177e0ce9.wav",
+            "wav_sha256": "c8ee066d80ce6c94342dc7b1df7110623613bc0c6eea5c3462d24de16c973f2f",
+            "frames": 215040,
+            "sample_rate": 24000,
+            "native_chunks": 1,
+            "post_pitch_transform": false,
+            "post_tempo_transform": false,
+            "receipt": "build/evidence/editions/en/ear-first/recordings/23-7b92ae1fc2de/05-b032177e0ce9.json",
+            "receipt_sha256": "fb31760eb92c8df680515eef693c113ecd1451d027d596a8f242628191282d6f",
+            "start_sample": 1068240
+          },
+          {
+            "parent_fingerprint": "7b92ae1fc2de8dd3b919fcedf6a503d941c96a7cc513e859971fb13578610922",
+            "reference_audio": "assets/audio/en/narration-reference.wav",
+            "reference_sha256": "d0dc2a657d36dc57b86b2ee5aa205d4a795db47ec9e33a5115af721c98754a43",
+            "reference_text": "The guidelines apply to members and the Agents they delegate to: AI systems that investigate, reason and act within a delegated boundary. Direction, authorization, decisions and responsibility for consequences stay with people. ",
+            "reference_treatment": null,
+            "seed": 4700,
+            "temperature": 0.46,
+            "max_tokens": 2100,
+            "language": "English",
+            "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16",
+            "revision": "a6eb4f68e4b056f1215157bb696209bc82a6db48",
+            "decoder": "official native chunked_decode",
+            "stream": false,
+            "pronunciation_contract_sha256": "218ba8ea9c08a6fe1cf7dfac6af14d62a27dbd198ce4202f1d779a5aa815c509",
+            "icl_repetition_penalty": 1.05,
+            "text": "The measure has an owner and a review date.",
+            "spoken_text": "The measure has an owner and a review date.",
+            "index": 6,
+            "fingerprint": "e938e202dc2b819de282ba06ba1512219f44a98359f9e0bd6b5929f83cc14e40",
+            "path": "build/evidence/editions/en/ear-first/recordings/23-7b92ae1fc2de/06-e938e202dc2b.wav",
+            "wav_sha256": "7939d69a706b25e4a78144f202eb86e765d1ab85aa19e0a5e4fcb865202e6e11",
+            "frames": 59520,
+            "sample_rate": 24000,
+            "native_chunks": 1,
+            "post_pitch_transform": false,
+            "post_tempo_transform": false,
+            "receipt": "build/evidence/editions/en/ear-first/recordings/23-7b92ae1fc2de/06-e938e202dc2b.json",
+            "receipt_sha256": "fd6625cd63d42e8a50adfee8c351eb589737917e0f836369ad287d24012edd9f",
+            "start_sample": 1283280
+          }
+        ],
+        "joins": [
+          {
+            "after_group": 1,
+            "source_sample": 213120,
+            "native_quiet_frames": 16285,
+            "added_quiet_frames": 0,
+            "removed_samples": 0,
+            "listening_accepted": false
+          },
+          {
+            "after_group": 2,
+            "source_sample": 518400,
+            "native_quiet_frames": 13872,
+            "added_quiet_frames": 0,
+            "removed_samples": 0,
+            "listening_accepted": false
+          },
+          {
+            "after_group": 3,
+            "source_sample": 734160,
+            "native_quiet_frames": 18345,
+            "added_quiet_frames": 0,
+            "removed_samples": 0,
+            "listening_accepted": false
+          },
+          {
+            "after_group": 4,
+            "source_sample": 1068240,
+            "native_quiet_frames": 19822,
+            "added_quiet_frames": 0,
+            "removed_samples": 0,
+            "listening_accepted": false
+          },
+          {
+            "after_group": 5,
+            "source_sample": 1283280,
+            "native_quiet_frames": 15183,
+            "added_quiet_frames": 0,
+            "removed_samples": 0,
+            "listening_accepted": false
+          }
+        ],
+        "listening_accepted": false
+      }
     }
-   },
-   "icl_repetition_penalty": 1.05,
-   "retakes": {
-    "01": {
-     "groups": {
-      "4": {
-       "seed": 107625,
-       "text_sha256": "f093e3053937648a277fed5b5ae9954a266f2e438c16816814216bef6d27f43d",
-       "spoken_sha256": "f093e3053937648a277fed5b5ae9954a266f2e438c16816814216bef6d27f43d",
-       "run_on": {
-        "spoken_text": "回测模拟的是更正之前作出的决策，需要的是每个决策时刻研究员可以获得的数值。",
-        "cut_sample": 158160
-       }
-      },
-      "8": {
-       "seed": 99706,
-       "text_sha256": "eb4be1194ea7186bbb9149f5598234427be8fbed1d26da21aa9e149080ee978f",
-       "spoken_sha256": "eb4be1194ea7186bbb9149f5598234427be8fbed1d26da21aa9e149080ee978f",
-       "run_on": {
-        "spoken_text": "数据工作的价值，不在于拿到一个文件、做出一张表、写完一份报告，或者启动一个流程。",
-        "cut_sample": 137280
-       }
-      }
-     }
-    },
-    "02": {
-     "groups": {
-      "3": {
-       "seed": 91788,
-       "text_sha256": "8ee7d5b1c84e3c7c903bc3d7bbbe91aaa9701339987ebacff6241ee066051101",
-       "spoken_sha256": "8ee7d5b1c84e3c7c903bc3d7bbbe91aaa9701339987ebacff6241ee066051101",
-       "run_on": {
-        "spoken_text": "三是沟通之后，没有人能够决定或行动；四是人工智能只增加材料，判断和结果并没有因此更可靠。",
-        "cut_sample": 160080
-       }
-      },
-      "8": {
-       "seed": 170978,
-       "text_sha256": "43f262238ce172ced4b8e331c714d2ac3e18d9965f11498da477da67f239266e",
-       "spoken_sha256": "43f262238ce172ced4b8e331c714d2ac3e18d9965f11498da477da67f239266e"
-      },
-      "7": {
-       "seed": 107626,
-       "text_sha256": "e52c75460865d238371958914c6cccfa83a901e52b7beaedd20cded8d680f61d",
-       "spoken_sha256": "e52c75460865d238371958914c6cccfa83a901e52b7beaedd20cded8d680f61d"
-      },
-      "9": {
-       "seed": 91788,
-       "text_sha256": "a0604b35569c8bdb6e980575047ddfd0523ad120a590b3a14f1899486bcd6261",
-       "spoken_sha256": "a0604b35569c8bdb6e980575047ddfd0523ad120a590b3a14f1899486bcd6261"
-      },
-      "10": {
-       "seed": 155140,
-       "text_sha256": "27c5c6a8ec9bcada073bf5e2ffc531c0f5a443a16f1cfd7ae2598b6b79e78ba0",
-       "spoken_sha256": "27c5c6a8ec9bcada073bf5e2ffc531c0f5a443a16f1cfd7ae2598b6b79e78ba0",
-       "run_on": {
-        "spoken_text": "看上去很好的结果要不要用，先要分清两个问题：谁可以决定，什么能够确立事实。",
-        "cut_sample": 119760
-       }
-      }
-     }
-    },
-    "03": {
-     "groups": {
-      "7": {
-       "seed": 91789,
-       "text_sha256": "576edc270b7eb3a1f0600dc0cab6f7cb21de5d31ae7032d1cea5a2cdd958cf80",
-       "spoken_sha256": "576edc270b7eb3a1f0600dc0cab6f7cb21de5d31ae7032d1cea5a2cdd958cf80",
-       "run_on": {
-        "spoken_text": "专业判断，属于具备相关能力、又能接触事实的人；但专业能力本身，不授予决定或行动的权限。",
-        "cut_sample": 119760
-       }
-      }
-     }
-    },
-    "04": {
-     "groups": {
-      "6": {
-       "seed": 91790,
-       "text_sha256": "5f6c4d49f5450f6348146e8c1bae5d76814d12dc65c935419f5533dc9c65f34a",
-       "spoken_sha256": "5f6c4d49f5450f6348146e8c1bae5d76814d12dc65c935419f5533dc9c65f34a",
-       "run_on": {
-        "spoken_text": "结果再好，也不能确立当时能够知道什么；要确立这一点，需要更正之前的快照、它的可得时间和更正记录。",
-        "cut_sample": 210000
-       }
-      },
-      "3": {
-       "seed": 99709,
-       "text_sha256": "ce373f617fdfa0be0c3deb456b90c53b8159d5eaeb64e21ea58c13d14b928131",
-       "spoken_sha256": "ce373f617fdfa0be0c3deb456b90c53b8159d5eaeb64e21ea58c13d14b928131"
-      },
-      "7": {
-       "seed": 107628,
-       "text_sha256": "1225bc9cbff21872fbe42a76d8bd1429a6fe0b62c64ffadfc98dec115d453b76",
-       "spoken_sha256": "1225bc9cbff21872fbe42a76d8bd1429a6fe0b62c64ffadfc98dec115d453b76"
-      }
-     }
-    },
-    "07": {
-     "groups": {
-      "2": {
-       "seed": 91793,
-       "text_sha256": "9bbb01be9f68a079e263833a5fed1c31c7907a7d267adf3eb65c0b24b737633e",
-       "spoken_sha256": "9bbb01be9f68a079e263833a5fed1c31c7907a7d267adf3eb65c0b24b737633e"
-      },
-      "3": {
-       "seed": 107631,
-       "text_sha256": "380e94f4d08f3fcda08846392ee712f16ae95d364b4ae5c8d0c9a1212cd9d6f9",
-       "spoken_sha256": "380e94f4d08f3fcda08846392ee712f16ae95d364b4ae5c8d0c9a1212cd9d6f9"
-      },
-      "8": {
-       "seed": 91793,
-       "text_sha256": "4ceb25c212d13f1e3803967921be9e05e1d359dbb792adf666f9fcb5a9bfbdc6",
-       "spoken_sha256": "4ceb25c212d13f1e3803967921be9e05e1d359dbb792adf666f9fcb5a9bfbdc6"
-      },
-      "11": {
-       "seed": 91793,
-       "text_sha256": "39049e0ccdfe8de8182e018000afe9b4f95364a6195923e51425df10529eaabd",
-       "spoken_sha256": "39049e0ccdfe8de8182e018000afe9b4f95364a6195923e51425df10529eaabd"
-      }
-     }
-    },
-    "08": {
-     "groups": {
-      "1": {
-       "seed": 99713,
-       "text_sha256": "2174bbab88364ee3336cbbdcbe735304ea3a4ccc15a18fb98b71f0cbbcdc3e4c",
-       "spoken_sha256": "2174bbab88364ee3336cbbdcbe735304ea3a4ccc15a18fb98b71f0cbbcdc3e4c",
-       "run_on": {
-        "spoken_text": "回测能否算作完成，由研究部的模型复核负责人验收；研究员是任务负责人。",
-        "cut_sample": 150960
-       }
-      },
-      "2": {
-       "seed": 99713,
-       "text_sha256": "3d1abb3fc2d94aa188162e45bc2f941f601787f26998796ee689f2370c2ed266",
-       "spoken_sha256": "3d1abb3fc2d94aa188162e45bc2f941f601787f26998796ee689f2370c2ed266",
-       "run_on": {
-        "spoken_text": "把结果用于投资决策，是以后另一项用途决定：它涉及资金，属于高风险档，不在这项任务之内。",
-        "cut_sample": 149520
-       }
-      }
-     }
-    },
-    "09": {
-     "groups": {
-      "4": {
-       "seed": 107633,
-       "text_sha256": "5b6b05d82571e8f46b49a243f8aea32368c4503e1588bac8628e02e510e52517",
-       "spoken_sha256": "5b6b05d82571e8f46b49a243f8aea32368c4503e1588bac8628e02e510e52517"
-      }
-     }
-    },
-    "10": {
-     "groups": {
-      "3": {
-       "seed": 107634,
-       "text_sha256": "6c40d198b7ebd69d6d67f1377c72eac554593942502352bd61317a7780d27bc7",
-       "spoken_sha256": "6c40d198b7ebd69d6d67f1377c72eac554593942502352bd61317a7780d27bc7",
-       "run_on": {
-        "spoken_text": "推论、判断、决定和行动，各要带上什么，原文的表里都有，画面上也逐一写出。",
-        "cut_sample": 133200
-       }
-      },
-      "5": {
-       "seed": 91796,
-       "text_sha256": "020e7b48b5ef0c710e36a128a2eaa24adf5ec97846117344a0bc57222ba9d642",
-       "spoken_sha256": "020e7b48b5ef0c710e36a128a2eaa24adf5ec97846117344a0bc57222ba9d642"
-      }
-     }
-    },
-    "11": {
-     "groups": {
-      "1": {
-       "seed": 147230,
-       "text_sha256": "b928a8e6bf9836f39e83e48307cd3ae419aee1d87a8d1ac15b8f2c695a226eb4",
-       "spoken_sha256": "b928a8e6bf9836f39e83e48307cd3ae419aee1d87a8d1ac15b8f2c695a226eb4",
-       "run_on": {
-        "spoken_text": "文件能读、图表好看、模型信号有希望，本身都不能证明它的含义、质量、权限或可复现性。",
-        "cut_sample": 100560
-       }
-      }
-     }
-    },
-    "12": {
-     "groups": {
-      "2": {
-       "seed": 107636,
-       "text_sha256": "940a5d51e9c7865e689853ee143e103266ae63b52eea17f319a0c8ea3245fa93",
-       "spoken_sha256": "940a5d51e9c7865e689853ee143e103266ae63b52eea17f319a0c8ea3245fa93",
-       "run_on": {
-        "spoken_text": "还必须检查修订、回填和重述，以及原文列出的四种偏差，并讲明缺失、延迟、冲突和异常的影响。",
-        "cut_sample": 156240
-       }
-      },
-      "5": {
-       "seed": 91798,
-       "text_sha256": "769703121e82b480c599d2aa6c104f2bc7edf9ed4710dfeddbb4ae7e23db4406",
-       "spoken_sha256": "769703121e82b480c599d2aa6c104f2bc7edf9ed4710dfeddbb4ae7e23db4406",
-       "run_on": {
-        "spoken_text": "能分辨好结果是否来自事后数值的最小检验，是比对更正前后的快照，并查明每个数值的可得时间和更正记录。",
-        "cut_sample": 165840
-       }
-      }
-     }
-    },
-    "13": {
-     "groups": {
-      "4": {
-       "seed": 91799,
-       "text_sha256": "18f00af45a4cc36c752e0983489d2411b2e8ceeaec704df6dcf0597b274a7056",
-       "spoken_sha256": "18f00af45a4cc36c752e0983489d2411b2e8ceeaec704df6dcf0597b274a7056",
-       "run_on": {
-        "spoken_text": "那是另一项决定；既然有人提出，生产的检查就适用，而生产属于高风险档。",
-        "cut_sample": 117840
-       }
-      },
-      "3": {
-       "seed": 186827,
-       "text_sha256": "6793b47571caeba4c1aca380d7e9d5233a78017d0bd2dbbad86ec6b8395f7119",
-       "spoken_sha256": "6793b47571caeba4c1aca380d7e9d5233a78017d0bd2dbbad86ec6b8395f7119"
-      }
-     }
-    },
-    "05": {
-     "groups": {
-      "4": {
-       "seed": 107629,
-       "text_sha256": "9e0370e587891bd637fe694067cb28a4aacf37696868e3978644ff0d7821b3e9",
-       "spoken_sha256": "9e0370e587891bd637fe694067cb28a4aacf37696868e3978644ff0d7821b3e9"
-      }
-     }
-    },
-    "14": {
-     "groups": {
-      "1": {
-       "seed": 107638,
-       "text_sha256": "e366ff543b9b7e4df9f2480e6372f391511df07cc6b831c89c096fc40b94aaaa",
-       "spoken_sha256": "e366ff543b9b7e4df9f2480e6372f391511df07cc6b831c89c096fc40b94aaaa",
-       "run_on": {
-        "spoken_text": "动手之前，必须先讲明承诺、负责人和完成条件；形式可以随风险缩小，信任链不能跳过任何一环。",
-        "cut_sample": 73680
-       }
-      }
-     }
-    },
-    "15": {
-     "groups": {
-      "5": {
-       "seed": 99720,
-       "text_sha256": "27654f9650eda5595519cf7e83b11d963aec937bdc1e4ec56cee29ebcceb11d6",
-       "spoken_sha256": "27654f9650eda5595519cf7e83b11d963aec937bdc1e4ec56cee29ebcceb11d6",
-       "run_on": {
-        "spoken_text": "缺少的背景不实质影响方向、安全或权限时，智能体应当带着讲明的假设继续；对象、事实依据、负责人、权限或后果无法确定时，必须停下来问。",
-        "cut_sample": 211920
-       }
-      },
-      "4": {
-       "seed": 107639,
-       "text_sha256": "10a6be9ba4ebcf906e2e54f2ff39cd945b1b938714191e95e454f84656eb00bd",
-       "spoken_sha256": "10a6be9ba4ebcf906e2e54f2ff39cd945b1b938714191e95e454f84656eb00bd"
-      }
-     }
-    },
-    "16": {
-     "groups": {
-      "1": {
-       "seed": 99721,
-       "text_sha256": "a601c042dd8e306d2bbceca37d4f5e8f18c758948687d63496e86ba22c2976b4",
-       "spoken_sha256": "a601c042dd8e306d2bbceca37d4f5e8f18c758948687d63496e86ba22c2976b4",
-       "run_on": {
-        "spoken_text": "调用智能体的人，对它的背景、权限、核验和结果负责。",
-        "cut_sample": 171600
-       }
-      },
-      "5": {
-       "seed": 107640,
-       "text_sha256": "c55a6ed30c6a635806d58fba2cbc100746cf71a5024e5e5f4934b4620d334b76",
-       "spoken_sha256": "c55a6ed30c6a635806d58fba2cbc100746cf71a5024e5e5f4934b4620d334b76",
-       "run_on": {
-        "spoken_text": "比对还在进行，报告的发布窗口已经临近。",
-        "cut_sample": 146640
-       }
-      }
-     }
-    },
-    "17": {
-     "groups": {
-      "5": {
-       "seed": 91803,
-       "text_sha256": "8319c2f9b073a4135593948859b074beef090d69944a2c2fed9cc030ab6ab37b",
-       "spoken_sha256": "8319c2f9b073a4135593948859b074beef090d69944a2c2fed9cc030ab6ab37b",
-       "run_on": {
-        "spoken_text": "这项用途的决策负责人，要在发布窗口之前选择；证据收集在现有委托内继续，这项用途在证据支持并获准入之前，保持待定。",
-        "cut_sample": 236880
-       }
-      },
-      "3": {
-       "seed": 99722,
-       "text_sha256": "b4885e0e6fe90baeaaf6f06df7b409f2bffe2fa4963080fa192ac57b84e4d40f",
-       "spoken_sha256": "b4885e0e6fe90baeaaf6f06df7b409f2bffe2fa4963080fa192ac57b84e4d40f"
-      }
-     }
-    },
-    "18": {
-     "groups": {
-      "3": {
-       "seed": 91804,
-       "text_sha256": "6cb92a627213b4bd57b2386bc06688bffc9727c87df74fecd95568b224660da7",
-       "spoken_sha256": "6cb92a627213b4bd57b2386bc06688bffc9727c87df74fecd95568b224660da7",
-       "run_on": {
-        "spoken_text": "不知道，就必须说不知道；新证据推翻了立场，必须立即修正。",
-        "cut_sample": 282240
-       }
-      },
-      "4": {
-       "seed": 147237,
-       "text_sha256": "baebd4da3251c773cfb6b89be6316a81ce8373aaa4afb36776ae2c55a2da03f2",
-       "spoken_sha256": "baebd4da3251c773cfb6b89be6316a81ce8373aaa4afb36776ae2c55a2da03f2",
-       "run_on": {
-        "spoken_text": "含糊的保证，应当换成别人能核对的说法，《沟通》一页列了六组对照；会议、决定文件、决定的三种就绪状态和发出之前的做法，也写在《沟通》和《分析与决定》两页，其中有必须遵守的。",
-        "cut_sample": 121680
-       }
-      }
-     }
-    },
-    "20": {
-     "groups": {
-      "3": {
-       "seed": 99725,
-       "text_sha256": "1ed1e1e259fdae6092be667acbe859e73516321a27e1c79735e637c7e1c6a78e",
-       "spoken_sha256": "1ed1e1e259fdae6092be667acbe859e73516321a27e1c79735e637c7e1c6a78e",
-       "run_on": {
-        "spoken_text": "在一部分日期上，更正前的快照显示，更正后的数值在模拟决策之后才可以获得。",
-        "cut_sample": 135120
-       }
-      }
-     }
-    },
-    "22": {
-     "groups": {
-      "2": {
-       "seed": 99727,
-       "text_sha256": "7dcc73c17000ad83017abc2b11c950451f2f166dd409c6ff2beb6982806474a2",
-       "spoken_sha256": "7dcc73c17000ad83017abc2b11c950451f2f166dd409c6ff2beb6982806474a2",
-       "run_on": {
-        "spoken_text": "重新运行的结果已经存在，约定的检查还没有通过，它处在等待核验的状态，不能说成快完成了；核验不等于发布，发布也不等于被使用。",
-        "cut_sample": 89760
-       }
-      },
-      "5": {
-       "seed": 107646,
-       "text_sha256": "b413b8d3aee5c9472defc17248b5617f39d16a058c05238995f15b8d35964e26",
-       "spoken_sha256": "b413b8d3aee5c9472defc17248b5617f39d16a058c05238995f15b8d35964e26",
-       "run_on": {
-        "spoken_text": "重新运行的回测还在等待核验。研究员接着追查：那段时间的交付为什么没有存档，供应商的修订为什么没有被及时发现。",
-        "cut_sample": 98640
-       }
-      }
-     }
-    },
-    "23": {
-     "groups": {
-      "1": {
-       "seed": 91809,
-       "text_sha256": "8ac331d85a0e9ef7576831da2ab2f1d6fd5bdd403b7080df35777d43bbd56e1b",
-       "spoken_sha256": "8ac331d85a0e9ef7576831da2ab2f1d6fd5bdd403b7080df35777d43bbd56e1b",
-       "run_on": {
-        "spoken_text": "出现事故、异常、延迟、质量问题或反复的争议，必须既讲直接原因，也讲现有体系为什么没能及时防止或发现；保留症状、复现和复查的要求，见原文。",
-        "cut_sample": 221520
-       }
-      },
-      "4": {
-       "seed": 107647,
-       "text_sha256": "40e799eee697b71b61f23d63fabd62ae108c1c5945675ed3eca45933bc2bdeb7",
-       "spoken_sha256": "40e799eee697b71b61f23d63fabd62ae108c1c5945675ed3eca45933bc2bdeb7",
-       "run_on": {
-        "spoken_text": "研究员选的措施，放在现有的数据接入流程里：存下供应商每次交付的快照和可得时间，历史数值一旦被改动就提示。",
-        "cut_sample": 338640
-       }
-      }
-     }
-    },
-    "24": {
-     "groups": {
-      "2": {
-       "seed": 91810,
-       "text_sha256": "252f7a9633004eed6b4b9002999dab1ebb1f3e873aca2bdd27c99618fb559191",
-       "spoken_sha256": "252f7a9633004eed6b4b9002999dab1ebb1f3e873aca2bdd27c99618fb559191"
-      },
-      "6": {
-       "seed": 99729,
-       "text_sha256": "34156da59fbf81623447405b4e3860ceea551b0da51444b8f378bf260fe8469e",
-       "spoken_sha256": "34156da59fbf81623447405b4e3860ceea551b0da51444b8f378bf260fe8469e"
-      }
-     }
-    },
-    "25": {
-     "groups": {
-      "6": {
-       "seed": 91811,
-       "text_sha256": "bebc50ad894e5d32075c88bb10acb61e8d0781ff58e55d5aee178a3fe786d5c8",
-       "spoken_sha256": "bebc50ad894e5d32075c88bb10acb61e8d0781ff58e55d5aee178a3fe786d5c8",
-       "run_on": {
-        "spoken_text": "紧急，不能让不确定的结果变得可靠，也不授予行动的权限。",
-        "cut_sample": 198480
-       }
-      },
-      "1": {
-       "seed": 99730,
-       "text_sha256": "9817b01ea0a07d85a2e1ee18d1760d4a3c3e2d189a45e736c2af2fa93d19c881",
-       "spoken_sha256": "9817b01ea0a07d85a2e1ee18d1760d4a3c3e2d189a45e736c2af2fa93d19c881"
-      },
-      "4": {
-       "seed": 91811,
-       "text_sha256": "d250e4cd850b6e8798994b2084e47dec3385278496165176cf8d7cc73552eea1",
-       "spoken_sha256": "d250e4cd850b6e8798994b2084e47dec3385278496165176cf8d7cc73552eea1"
-      },
-      "5": {
-       "seed": 107649,
-       "text_sha256": "ff4a7497f96a1d1a32d2eff0b58edaf220f9248716ecb27621beadf29933ae7d",
-       "spoken_sha256": "ff4a7497f96a1d1a32d2eff0b58edaf220f9248716ecb27621beadf29933ae7d"
-      },
-      "11": {
-       "seed": 115568,
-       "text_sha256": "2793fa3a5cbcdf9802f3d19234b1f10e02e288b6a699ae8d27ffe4149b6a2a21",
-       "spoken_sha256": "2793fa3a5cbcdf9802f3d19234b1f10e02e288b6a699ae8d27ffe4149b6a2a21"
-      }
-     }
-    },
-    "26": {
-     "groups": {
-      "3": {
-       "seed": 99731,
-       "text_sha256": "636c0b5fab52c2cb7a852b8591de3b330a667b57aa813966f410fbbb971e42ed",
-       "spoken_sha256": "636c0b5fab52c2cb7a852b8591de3b330a667b57aa813966f410fbbb971e42ed"
-      },
-      "13": {
-       "seed": 107650,
-       "text_sha256": "60343b30c1cb48b7ac18c67587b3986884f3c1a1bf3afb5a1e4a1f2a0245a12a",
-       "spoken_sha256": "60343b30c1cb48b7ac18c67587b3986884f3c1a1bf3afb5a1e4a1f2a0245a12a"
-      }
-     }
-    },
-    "27": {
-     "groups": {
-      "3": {
-       "seed": 91813,
-       "text_sha256": "354cf8d726eb152a5781637c9c3ab3f74a1d227dce7dc710f5495529e9ce0558",
-       "spoken_sha256": "354cf8d726eb152a5781637c9c3ab3f74a1d227dce7dc710f5495529e9ce0558"
-      },
-      "6": {
-       "seed": 91813,
-       "text_sha256": "b58fed85a53dd9d1be700738e8678ef31f1083daebeaee2bccee8590d2d3b419",
-       "spoken_sha256": "b58fed85a53dd9d1be700738e8678ef31f1083daebeaee2bccee8590d2d3b419"
-      },
-      "14": {
-       "seed": 91813,
-       "text_sha256": "31ffff2ce5e530aae5fb7a77b49b7e97fc7befd4b53ca824301c366ff2d4af46",
-       "spoken_sha256": "31ffff2ce5e530aae5fb7a77b49b7e97fc7befd4b53ca824301c366ff2d4af46"
-      }
-     }
-    },
-    "28": {
-     "groups": {
-      "7": {
-       "seed": 91814,
-       "text_sha256": "ec38238b71a5ac8ffa5ba62297dbe15ab5ac9f7f9cf01beaf0cbad0601490d88",
-       "spoken_sha256": "ec38238b71a5ac8ffa5ba62297dbe15ab5ac9f7f9cf01beaf0cbad0601490d88"
-      }
-     }
-    },
-    "29": {
-     "groups": {}
-    }
-   }
   },
-  "record": {
-   "id": "15",
-   "path": "build/evidence/editions/zh/ear-first/recordings/15-083f0480ea1c.wav",
-   "text": "智能体在委托的边界内，扩展人的调查、推理和行动能力；方向、授权、决定和对后果的责任，仍在人这里。更正之前的快照，来自研究部存档的供应商历次交付。研究员这样委托智能体：按研究截止时点，比对供应商更正前后的价格快照，只读，报告每个数值的来源和观察时间、差异，以及无法核实的部分。更正前的快照缺失，或者需要写入生产，就停下；不批准这份数据的使用。标准档和高风险档的委托，写明四个方面：目的和范围，交付物，约束和权限，以及核验和交接。缺少的背景不实质影响方向、安全或权限时，智能体应当带着讲明的假设继续；对象、事实依据、负责人、权限或后果无法确定时，必须停下来问。",
-   "spoken_text": "智能体在委托的边界内，扩展人的调查、推理和行动能力；方向、授权、决定和对后果的责任，仍在人这里。更正之前的快照，来自研究部存档的供应商历次交付。研究员这样委托智能体：按研究截止时点，比对供应商更正前后的价格快照，只读，报告每个数值的来源和观察时间、差异，以及无法核实的部分。更正前的快照缺失，或者需要写入生产，就停下；不批准这份数据的使用。标准档和高风险档的委托，写明四个方面：目的和范围，交付物，约束和权限，以及核验和交接。缺少的背景不实质影响方向、安全或权限时，智能体应当带着讲明的假设继续；对象、事实依据、负责人、权限或后果无法确定时，必须停下来问。",
-   "text_sha256": "78efddf3206c630564d9d194d8ea47fd8b421370e45095ed5a5572a4478a8c42",
-   "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16",
-   "revision": "a6eb4f68e4b056f1215157bb696209bc82a6db48",
-   "reference_sha256": "289d4486d5f38e3aa4027511fe4ca22a3a82a9b60750bd05d7ed429a7e7669e7",
-   "reference_mode": "icl",
-   "duration": 52.43004166666667,
-   "sample_rate": 24000,
-   "elapsed": 95.85173637489788,
-   "wav_sha256": "c3acd4954c346e278884e46e8da3df72453c8ca11c243a7c989d65b964aeb359",
-   "scope": "Synthetic narrator based only on selected synthetic reference; no real-person imitation; pronunciation/timing acceptance remains required",
-   "fingerprint": "083f0480ea1c258559dd796d6572fad84cfe3421f36f21f46478cf1052156143",
-   "decoder": "official native chunked_decode",
-   "stream": false,
-   "chunks": 6,
-   "seed": 4692,
-   "temperature": 0.46,
-   "reference_text_sha256": "06a98a81006d1db7b47d505c915824a0712ea0a053c6fbefaffa680d6480f187",
-   "language": "Chinese",
-   "reference_audio": "assets/audio/zh/narration-reference.wav",
-   "pronunciation_contract": "content/zh/pronunciation.json",
-   "pronunciation_contract_sha256": "bc6890df6a1d354f803e75afe9b00cdffddf6d3cfa0087f2f5dede9b15d46005",
-   "reference_treatment": null,
-   "post_pitch_transform": false,
-   "post_tempo_transform": false,
-   "icl_repetition_penalty": 1.05,
-   "utterance_groups": {
-    "policy": "Source-exact native complete thoughts; preserve all tails; quiet minimum 0.30s",
-    "records": [
-     {
-      "parent_fingerprint": "083f0480ea1c258559dd796d6572fad84cfe3421f36f21f46478cf1052156143",
-      "reference_audio": "assets/audio/zh/narration-reference.wav",
-      "reference_sha256": "289d4486d5f38e3aa4027511fe4ca22a3a82a9b60750bd05d7ed429a7e7669e7",
+  "zh": {
+    "language": "Chinese",
+    "reference": "assets/audio/zh/narration-reference.wav",
+    "normalization": [],
+    "pronunciation_contract": "content/zh/pronunciation.json",
+    "pronunciation_contract_sha256": "bc6890df6a1d354f803e75afe9b00cdffddf6d3cfa0087f2f5dede9b15d46005",
+    "segment": {
+      "id": "15",
+      "text": "智能体在委托的边界内，扩展人的调查、推理和行动能力；方向、授权、决定和对后果的责任，仍在人这里。更正之前的快照，来自研究部存档的供应商历次交付。研究员这样委托智能体：按研究截止时点，比对供应商更正前后的价格快照，只读，报告每个数值的来源和观察时间、差异，以及无法核实的部分。更正前的快照缺失，或者需要写入生产，就停下；不批准这份数据的使用。标准档和高风险档的委托，写明四个方面：目的和范围，交付物，约束和权限，以及核验和交接。缺少的背景不实质影响方向、安全或权限时，智能体应当带着讲明的假设继续；对象、事实依据、负责人、权限或后果无法确定时，必须停下来问。",
+      "utterance_groups": [
+        "智能体在委托的边界内，扩展人的调查、推理和行动能力；方向、授权、决定和对后果的责任，仍在人这里。",
+        "更正之前的快照，来自研究部存档的供应商历次交付。",
+        "研究员这样委托智能体：按研究截止时点，比对供应商更正前后的价格快照，只读，报告每个数值的来源和观察时间、差异，以及无法核实的部分。",
+        "更正前的快照缺失，或者需要写入生产，就停下；不批准这份数据的使用。",
+        "标准档和高风险档的委托，写明四个方面：目的和范围，交付物，约束和权限，以及核验和交接。",
+        "缺少的背景不实质影响方向、安全或权限时，智能体应当带着讲明的假设继续；对象、事实依据、负责人、权限或后果无法确定时，必须停下来问。"
+      ],
+      "spoken_text": "智能体在委托的边界内，扩展人的调查、推理和行动能力；方向、授权、决定和对后果的责任，仍在人这里。更正之前的快照，来自研究部存档的供应商历次交付。研究员这样委托智能体：按研究截止时点，比对供应商更正前后的价格快照，只读，报告每个数值的来源和观察时间、差异，以及无法核实的部分。更正前的快照缺失，或者需要写入生产，就停下；不批准这份数据的使用。标准档和高风险档的委托，写明四个方面：目的和范围，交付物，约束和权限，以及核验和交接。缺少的背景不实质影响方向、安全或权限时，智能体应当带着讲明的假设继续；对象、事实依据、负责人、权限或后果无法确定时，必须停下来问。"
+    },
+    "cast": {
       "reference_text": "一份数据做完了，可下一位用它的人，能靠它做判断吗？他们需要知道每个数字是什么意思，对应哪个时间，依据从哪里来，能用在什么地方。",
-      "reference_treatment": null,
-      "seed": 4692,
-      "temperature": 0.46,
-      "max_tokens": 1900,
-      "language": "Chinese",
-      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16",
-      "revision": "a6eb4f68e4b056f1215157bb696209bc82a6db48",
-      "decoder": "official native chunked_decode",
-      "stream": false,
-      "pronunciation_contract_sha256": "bc6890df6a1d354f803e75afe9b00cdffddf6d3cfa0087f2f5dede9b15d46005",
-      "icl_repetition_penalty": 1.05,
-      "text": "智能体在委托的边界内，扩展人的调查、推理和行动能力；方向、授权、决定和对后果的责任，仍在人这里。",
-      "spoken_text": "智能体在委托的边界内，扩展人的调查、推理和行动能力；方向、授权、决定和对后果的责任，仍在人这里。",
-      "index": 1,
-      "fingerprint": "6d2129cb3b5572d116931bcf927f88a1b5c47ca1f97b0ea4e8852988fbfcf4b2",
-      "path": "build/evidence/editions/zh/ear-first/recordings/15-083f0480ea1c/01-6d2129cb3b55.wav",
-      "wav_sha256": "403f8a6be45397b2d70a7f4afa5b016afb66909f059a6ceb1d14988dc23328de",
-      "frames": 228480,
-      "sample_rate": 24000,
-      "native_chunks": 1,
-      "post_pitch_transform": false,
-      "post_tempo_transform": false,
-      "receipt": "build/evidence/editions/zh/ear-first/recordings/15-083f0480ea1c/01-6d2129cb3b55.json",
-      "receipt_sha256": "1f3b0468e8da5d2eaf7688585626c08beb9935fdcd1a57bc5f3fe298bdfa0666",
-      "start_sample": 0
-     },
-     {
-      "parent_fingerprint": "083f0480ea1c258559dd796d6572fad84cfe3421f36f21f46478cf1052156143",
-      "reference_audio": "assets/audio/zh/narration-reference.wav",
+      "full_narration_seed": 4677,
+      "full_narration_temperature": 0.46,
+      "full_narration_max_tokens": 1900,
       "reference_sha256": "289d4486d5f38e3aa4027511fe4ca22a3a82a9b60750bd05d7ed429a7e7669e7",
-      "reference_text": "一份数据做完了，可下一位用它的人，能靠它做判断吗？他们需要知道每个数字是什么意思，对应哪个时间，依据从哪里来，能用在什么地方。",
-      "reference_treatment": null,
-      "seed": 4692,
-      "temperature": 0.46,
-      "max_tokens": 1900,
-      "language": "Chinese",
-      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16",
-      "revision": "a6eb4f68e4b056f1215157bb696209bc82a6db48",
-      "decoder": "official native chunked_decode",
-      "stream": false,
-      "pronunciation_contract_sha256": "bc6890df6a1d354f803e75afe9b00cdffddf6d3cfa0087f2f5dede9b15d46005",
-      "icl_repetition_penalty": 1.05,
-      "text": "更正之前的快照，来自研究部存档的供应商历次交付。",
-      "spoken_text": "更正之前的快照，来自研究部存档的供应商历次交付。",
-      "index": 2,
-      "fingerprint": "b76a9facb71a0bed0e69a4d4b1ca886abbb0460de35a2db7ef937791a6ec5bb4",
-      "path": "build/evidence/editions/zh/ear-first/recordings/15-083f0480ea1c/02-b76a9facb71a.wav",
-      "wav_sha256": "e4fc15b5bf80eb02744bf9480078900febc8c8b3e0ea6d43a0983548be89fa6f",
-      "frames": 101760,
-      "sample_rate": 24000,
-      "native_chunks": 1,
-      "post_pitch_transform": false,
-      "post_tempo_transform": false,
-      "receipt": "build/evidence/editions/zh/ear-first/recordings/15-083f0480ea1c/02-b76a9facb71a.json",
-      "receipt_sha256": "b146874b00d0740cd4bd70ac102ee83882db8afbbfa94f99549bf646e5f97012",
-      "start_sample": 228480
-     },
-     {
-      "parent_fingerprint": "083f0480ea1c258559dd796d6572fad84cfe3421f36f21f46478cf1052156143",
-      "reference_audio": "assets/audio/zh/narration-reference.wav",
-      "reference_sha256": "289d4486d5f38e3aa4027511fe4ca22a3a82a9b60750bd05d7ed429a7e7669e7",
-      "reference_text": "一份数据做完了，可下一位用它的人，能靠它做判断吗？他们需要知道每个数字是什么意思，对应哪个时间，依据从哪里来，能用在什么地方。",
-      "reference_treatment": null,
-      "seed": 4692,
-      "temperature": 0.46,
-      "max_tokens": 1900,
-      "language": "Chinese",
-      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16",
-      "revision": "a6eb4f68e4b056f1215157bb696209bc82a6db48",
-      "decoder": "official native chunked_decode",
-      "stream": false,
-      "pronunciation_contract_sha256": "bc6890df6a1d354f803e75afe9b00cdffddf6d3cfa0087f2f5dede9b15d46005",
-      "icl_repetition_penalty": 1.05,
-      "text": "研究员这样委托智能体：按研究截止时点，比对供应商更正前后的价格快照，只读，报告每个数值的来源和观察时间、差异，以及无法核实的部分。",
-      "spoken_text": "研究员这样委托智能体：按研究截止时点，比对供应商更正前后的价格快照，只读，报告每个数值的来源和观察时间、差异，以及无法核实的部分。",
-      "index": 3,
-      "fingerprint": "c4a57e1974df986e5b32e8e74249e72bc2579cacabf6bc28c6e5f42d11ec9c5a",
-      "path": "build/evidence/editions/zh/ear-first/recordings/15-083f0480ea1c/03-c4a57e1974df.wav",
-      "wav_sha256": "d5891c43a245b74804c0ffb8a3f98776a84485ea809796f518db31d879e67b9d",
-      "frames": 278400,
-      "sample_rate": 24000,
-      "native_chunks": 1,
-      "post_pitch_transform": false,
-      "post_tempo_transform": false,
-      "receipt": "build/evidence/editions/zh/ear-first/recordings/15-083f0480ea1c/03-c4a57e1974df.json",
-      "receipt_sha256": "b6536ace649ac8636d0ed29ad9ee3800d788640001fb3c7a426b5f180e5ba6c1",
-      "start_sample": 330240
-     },
-     {
-      "parent_fingerprint": "083f0480ea1c258559dd796d6572fad84cfe3421f36f21f46478cf1052156143",
-      "reference_audio": "assets/audio/zh/narration-reference.wav",
-      "reference_sha256": "289d4486d5f38e3aa4027511fe4ca22a3a82a9b60750bd05d7ed429a7e7669e7",
-      "reference_text": "一份数据做完了，可下一位用它的人，能靠它做判断吗？他们需要知道每个数字是什么意思，对应哪个时间，依据从哪里来，能用在什么地方。",
-      "reference_treatment": null,
-      "seed": 107639,
-      "temperature": 0.46,
-      "max_tokens": 1900,
-      "language": "Chinese",
-      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16",
-      "revision": "a6eb4f68e4b056f1215157bb696209bc82a6db48",
-      "decoder": "official native chunked_decode",
-      "stream": false,
-      "pronunciation_contract_sha256": "bc6890df6a1d354f803e75afe9b00cdffddf6d3cfa0087f2f5dede9b15d46005",
-      "icl_repetition_penalty": 1.05,
-      "text": "更正前的快照缺失，或者需要写入生产，就停下；不批准这份数据的使用。",
-      "spoken_text": "更正前的快照缺失，或者需要写入生产，就停下；不批准这份数据的使用。",
-      "index": 4,
-      "fingerprint": "eea23a13d33fde0febcdae19709387defcdaff2a2d17a817b0a3ebbf3cacfba3",
-      "path": "build/evidence/editions/zh/ear-first/recordings/15-083f0480ea1c/04-eea23a13d33f.wav",
-      "wav_sha256": "de08823a9f3734df15b0c748441cbf4e44f2c25f48542bad157b3d8430d9f62a",
-      "frames": 155521,
-      "sample_rate": 24000,
-      "native_chunks": 1,
-      "post_pitch_transform": false,
-      "post_tempo_transform": false,
-      "receipt": "build/evidence/editions/zh/ear-first/recordings/15-083f0480ea1c/04-eea23a13d33f.json",
-      "receipt_sha256": "356af7c604417ea0d13f6129abae25a08cf3755fa39bfc00371388972817f33a",
-      "start_sample": 608640
-     },
-     {
-      "parent_fingerprint": "083f0480ea1c258559dd796d6572fad84cfe3421f36f21f46478cf1052156143",
-      "reference_audio": "assets/audio/zh/narration-reference.wav",
-      "reference_sha256": "289d4486d5f38e3aa4027511fe4ca22a3a82a9b60750bd05d7ed429a7e7669e7",
-      "reference_text": "一份数据做完了，可下一位用它的人，能靠它做判断吗？他们需要知道每个数字是什么意思，对应哪个时间，依据从哪里来，能用在什么地方。",
-      "reference_treatment": null,
-      "seed": 99720,
-      "temperature": 0.46,
-      "max_tokens": 1900,
-      "language": "Chinese",
-      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16",
-      "revision": "a6eb4f68e4b056f1215157bb696209bc82a6db48",
-      "decoder": "official native chunked_decode",
-      "stream": false,
-      "pronunciation_contract_sha256": "bc6890df6a1d354f803e75afe9b00cdffddf6d3cfa0087f2f5dede9b15d46005",
-      "icl_repetition_penalty": 1.05,
-      "text": "标准档和高风险档的委托，写明四个方面：目的和范围，交付物，约束和权限，以及核验和交接。",
-      "spoken_text": "标准档和高风险档的委托，写明四个方面：目的和范围，交付物，约束和权限，以及核验和交接。",
-      "run_on": {
-       "spoken_text": "缺少的背景不实质影响方向、安全或权限时，智能体应当带着讲明的假设继续；对象、事实依据、负责人、权限或后果无法确定时，必须停下来问。",
-       "cut_sample": 211920
+      "derivation": {
+        "identity_root": {
+          "path": "assets/audio/narrator-identity.wav",
+          "sha256": "a355801a8b16ca11925457678516329c04c4f2b2a66e76ef60457eea4872aa25",
+          "reference_text_sha256": "bed9b794bdb7e67dbf1060aebcbfa0e159c78334e1a6bf6b4d251626b66bcb05"
+        },
+        "steps": [
+          {
+            "mode": "speaker-embedding",
+            "text": "一份数据做完了，可下一位用它的人，能靠它做判断吗？他们需要知道每个数字是什么意思，对应哪个时间，依据从哪里来，能用在什么地方。",
+            "seed": 86770,
+            "language": "Chinese",
+            "temperature": 0.46,
+            "top_k": 50,
+            "top_p": 0.9,
+            "repetition_penalty": 1.05,
+            "max_tokens": 1900,
+            "made_sha256": "1f7740154ec409455c4ee45d9fd93c23592019aac6f6ed1dbf27a0566e44eae4"
+          },
+          {
+            "mode": "icl",
+            "text": "我们以证据连接人的判断与智能体的行动。规范保存正式接受的意图，证据记录实际发生的事。看清关系，决定下一步；条件改变，就重新判断。",
+            "prompt_text": "一份数据做完了，可下一位用它的人，能靠它做判断吗？他们需要知道每个数字是什么意思，对应哪个时间，依据从哪里来，能用在什么地方。",
+            "seed": 55849,
+            "language": "Chinese",
+            "temperature": 0.46,
+            "top_k": 50,
+            "top_p": 0.9,
+            "repetition_penalty": 1.05,
+            "max_tokens": 1900,
+            "made_sha256": "8b50cf9ad3064fb51c304a27a64f805e679f3cf05099ca7657623965491cdf42",
+            "recorded": "accepted by the owner by ear on 5 November 2026, offered beside the identity recording and the clear Chinese reference of the full DDWG film and the ETHOS film's first edition (SHA-256 7ff6347ed4231943944ef27bfc708cfcf796619b3988b2b99bc21be71ae338da), speaking the same text",
+            "reason": "the identity recording is breathy and holds two codebook-0 zero frames; under mlx-audio 0.6.4, 35 of 54 first takes narrated from it ended inside their last syllable (3 November 2026), against 54 of 54 natural endings from this reference, which is clearer and has none"
+          },
+          {
+            "mode": "icl",
+            "text": "一份数据做完了，可下一位用它的人，能靠它做判断吗？他们需要知道每个数字是什么意思，对应哪个时间，依据从哪里来，能用在什么地方。",
+            "prompt_text": "我们以证据连接人的判断与智能体的行动。规范保存正式接受的意图，证据记录实际发生的事。看清关系，决定下一步；条件改变，就重新判断。",
+            "seed": 55849,
+            "language": "Chinese",
+            "temperature": 0.46,
+            "top_k": 50,
+            "top_p": 0.9,
+            "repetition_penalty": 1.05,
+            "max_tokens": 1900,
+            "candidate": "zh-direct-55849",
+            "made_sha256": "289d4486d5f38e3aa4027511fe4ca22a3a82a9b60750bd05d7ed429a7e7669e7",
+            "recorded": "chosen by the owner by ear on 22 November 2026 from three recordings of one passage, and preferred by him the same day to six designed voice samples; on 23 November 2026 the owner made it the one Chinese voice of every film from the December editions on and accepted its timbre by ear on a narrated segment"
+          }
+        ],
+        "silence_treatment": "After each step, only the edges were trimmed, to 0.1 s around the first and last 10 ms frame above -45 dBFS; inner quiet was kept and nothing else changed: no time-stretch, pitch shift or recast.",
+        "scope": "The Chinese narrator of every film from the December editions on: zh-direct-55849, one in-context rendition from the recording that step 2 made, SHA-256 8b50cf9ad3064fb51c304a27a64f805e679f3cf05099ca7657623965491cdf42, which two steps derived from the identity recording.",
+        "performance_intent": "Selected neutral magnetic female narrator from the identity-root reference; clear, lively connected explanation; firm sentence endings; no theatrical delivery.",
+        "energy_curve": "Curious opening, purposeful explanatory body, firmer decisions, settled coda.",
+        "pacing_profile": "Ear-first copy spoken at the voice's native rate from the clear reference derived from the unmodified identity root. Speech is never time-stretched or pitch-shifted. No native pause inside a thought outlasts the declared inner cap, and each one lasts at least the floor of its punctuation, so a sentence end inside a thought is heard as a longer break than a clause mark and a clause mark as a longer one than a comma; a long run of speech takes a breath at the comma nearest its middle. Designed quiet separates complete thoughts and paragraphs, longer after longer ones, each thought boundary outlasts the longest pause inside its thought by at least a fifth, and the coda settles on its own longer pause after every thought; the remaining runtime opens the picture between paragraphs and chapters within declared bounds.",
+        "provider_notes": {
+          "native": "Identity-root ICL reference and fixed seed; natural punctuation only; no instruction tokens, pitch or tempo transform, or music."
+        }
       },
-      "index": 5,
-      "fingerprint": "db6071fd62e5399a9d3bb8388c21e247fb2bde85e11efc1a5588005c52cb17c0",
-      "path": "build/evidence/editions/zh/ear-first/recordings/15-083f0480ea1c/05-db6071fd62e5.wav",
-      "wav_sha256": "3e45d88ce69bd2adf7574b34d8a83725ddcf4d7e731c880f0ee24318644dd7cd",
-      "frames": 211920,
-      "sample_rate": 24000,
-      "native_chunks": 1,
-      "native_frames": 501120,
-      "post_pitch_transform": false,
-      "post_tempo_transform": false,
-      "receipt": "build/evidence/editions/zh/ear-first/recordings/15-083f0480ea1c/05-db6071fd62e5.json",
-      "receipt_sha256": "9d3893e54bdd12d01aa355d85347f81de78431c3e78393c38bf745d43ebe74d1",
-      "start_sample": 764161
-     },
-     {
-      "parent_fingerprint": "083f0480ea1c258559dd796d6572fad84cfe3421f36f21f46478cf1052156143",
-      "reference_audio": "assets/audio/zh/narration-reference.wav",
-      "reference_sha256": "289d4486d5f38e3aa4027511fe4ca22a3a82a9b60750bd05d7ed429a7e7669e7",
-      "reference_text": "一份数据做完了，可下一位用它的人，能靠它做判断吗？他们需要知道每个数字是什么意思，对应哪个时间，依据从哪里来，能用在什么地方。",
-      "reference_treatment": null,
-      "seed": 4692,
-      "temperature": 0.46,
-      "max_tokens": 1900,
-      "language": "Chinese",
+      "icl_repetition_penalty": 1.05,
+      "retakes": {
+        "01": {
+          "groups": {
+            "4": {
+              "seed": 107625,
+              "text_sha256": "f093e3053937648a277fed5b5ae9954a266f2e438c16816814216bef6d27f43d",
+              "spoken_sha256": "f093e3053937648a277fed5b5ae9954a266f2e438c16816814216bef6d27f43d",
+              "run_on": {
+                "spoken_text": "回测模拟的是更正之前作出的决策，需要的是每个决策时刻研究员可以获得的数值。",
+                "cut_sample": 158160
+              }
+            },
+            "8": {
+              "seed": 99706,
+              "text_sha256": "eb4be1194ea7186bbb9149f5598234427be8fbed1d26da21aa9e149080ee978f",
+              "spoken_sha256": "eb4be1194ea7186bbb9149f5598234427be8fbed1d26da21aa9e149080ee978f",
+              "run_on": {
+                "spoken_text": "数据工作的价值，不在于拿到一个文件、做出一张表、写完一份报告，或者启动一个流程。",
+                "cut_sample": 137280
+              }
+            }
+          }
+        },
+        "02": {
+          "groups": {
+            "3": {
+              "seed": 91788,
+              "text_sha256": "8ee7d5b1c84e3c7c903bc3d7bbbe91aaa9701339987ebacff6241ee066051101",
+              "spoken_sha256": "8ee7d5b1c84e3c7c903bc3d7bbbe91aaa9701339987ebacff6241ee066051101",
+              "run_on": {
+                "spoken_text": "三是沟通之后，没有人能够决定或行动；四是人工智能只增加材料，判断和结果并没有因此更可靠。",
+                "cut_sample": 160080
+              }
+            },
+            "8": {
+              "seed": 170978,
+              "text_sha256": "43f262238ce172ced4b8e331c714d2ac3e18d9965f11498da477da67f239266e",
+              "spoken_sha256": "43f262238ce172ced4b8e331c714d2ac3e18d9965f11498da477da67f239266e"
+            },
+            "7": {
+              "seed": 107626,
+              "text_sha256": "e52c75460865d238371958914c6cccfa83a901e52b7beaedd20cded8d680f61d",
+              "spoken_sha256": "e52c75460865d238371958914c6cccfa83a901e52b7beaedd20cded8d680f61d"
+            },
+            "9": {
+              "seed": 91788,
+              "text_sha256": "a0604b35569c8bdb6e980575047ddfd0523ad120a590b3a14f1899486bcd6261",
+              "spoken_sha256": "a0604b35569c8bdb6e980575047ddfd0523ad120a590b3a14f1899486bcd6261"
+            },
+            "10": {
+              "seed": 155140,
+              "text_sha256": "27c5c6a8ec9bcada073bf5e2ffc531c0f5a443a16f1cfd7ae2598b6b79e78ba0",
+              "spoken_sha256": "27c5c6a8ec9bcada073bf5e2ffc531c0f5a443a16f1cfd7ae2598b6b79e78ba0",
+              "run_on": {
+                "spoken_text": "看上去很好的结果要不要用，先要分清两个问题：谁可以决定，什么能够确立事实。",
+                "cut_sample": 119760
+              }
+            }
+          }
+        },
+        "03": {
+          "groups": {
+            "7": {
+              "seed": 91789,
+              "text_sha256": "576edc270b7eb3a1f0600dc0cab6f7cb21de5d31ae7032d1cea5a2cdd958cf80",
+              "spoken_sha256": "576edc270b7eb3a1f0600dc0cab6f7cb21de5d31ae7032d1cea5a2cdd958cf80",
+              "run_on": {
+                "spoken_text": "专业判断，属于具备相关能力、又能接触事实的人；但专业能力本身，不授予决定或行动的权限。",
+                "cut_sample": 119760
+              }
+            }
+          }
+        },
+        "04": {
+          "groups": {
+            "6": {
+              "seed": 91790,
+              "text_sha256": "5f6c4d49f5450f6348146e8c1bae5d76814d12dc65c935419f5533dc9c65f34a",
+              "spoken_sha256": "5f6c4d49f5450f6348146e8c1bae5d76814d12dc65c935419f5533dc9c65f34a",
+              "run_on": {
+                "spoken_text": "结果再好，也不能确立当时能够知道什么；要确立这一点，需要更正之前的快照、它的可得时间和更正记录。",
+                "cut_sample": 210000
+              }
+            },
+            "3": {
+              "seed": 99709,
+              "text_sha256": "ce373f617fdfa0be0c3deb456b90c53b8159d5eaeb64e21ea58c13d14b928131",
+              "spoken_sha256": "ce373f617fdfa0be0c3deb456b90c53b8159d5eaeb64e21ea58c13d14b928131"
+            },
+            "7": {
+              "seed": 107628,
+              "text_sha256": "1225bc9cbff21872fbe42a76d8bd1429a6fe0b62c64ffadfc98dec115d453b76",
+              "spoken_sha256": "1225bc9cbff21872fbe42a76d8bd1429a6fe0b62c64ffadfc98dec115d453b76"
+            }
+          }
+        },
+        "07": {
+          "groups": {
+            "2": {
+              "seed": 91793,
+              "text_sha256": "9bbb01be9f68a079e263833a5fed1c31c7907a7d267adf3eb65c0b24b737633e",
+              "spoken_sha256": "9bbb01be9f68a079e263833a5fed1c31c7907a7d267adf3eb65c0b24b737633e"
+            },
+            "3": {
+              "seed": 107631,
+              "text_sha256": "380e94f4d08f3fcda08846392ee712f16ae95d364b4ae5c8d0c9a1212cd9d6f9",
+              "spoken_sha256": "380e94f4d08f3fcda08846392ee712f16ae95d364b4ae5c8d0c9a1212cd9d6f9"
+            },
+            "8": {
+              "seed": 91793,
+              "text_sha256": "4ceb25c212d13f1e3803967921be9e05e1d359dbb792adf666f9fcb5a9bfbdc6",
+              "spoken_sha256": "4ceb25c212d13f1e3803967921be9e05e1d359dbb792adf666f9fcb5a9bfbdc6"
+            },
+            "11": {
+              "seed": 91793,
+              "text_sha256": "39049e0ccdfe8de8182e018000afe9b4f95364a6195923e51425df10529eaabd",
+              "spoken_sha256": "39049e0ccdfe8de8182e018000afe9b4f95364a6195923e51425df10529eaabd"
+            }
+          }
+        },
+        "08": {
+          "groups": {
+            "1": {
+              "seed": 99713,
+              "text_sha256": "2174bbab88364ee3336cbbdcbe735304ea3a4ccc15a18fb98b71f0cbbcdc3e4c",
+              "spoken_sha256": "2174bbab88364ee3336cbbdcbe735304ea3a4ccc15a18fb98b71f0cbbcdc3e4c",
+              "run_on": {
+                "spoken_text": "回测能否算作完成，由研究部的模型复核负责人验收；研究员是任务负责人。",
+                "cut_sample": 150960
+              }
+            },
+            "2": {
+              "seed": 99713,
+              "text_sha256": "3d1abb3fc2d94aa188162e45bc2f941f601787f26998796ee689f2370c2ed266",
+              "spoken_sha256": "3d1abb3fc2d94aa188162e45bc2f941f601787f26998796ee689f2370c2ed266",
+              "run_on": {
+                "spoken_text": "把结果用于投资决策，是以后另一项用途决定：它涉及资金，属于高风险档，不在这项任务之内。",
+                "cut_sample": 149520
+              }
+            }
+          }
+        },
+        "09": {
+          "groups": {
+            "4": {
+              "seed": 107633,
+              "text_sha256": "5b6b05d82571e8f46b49a243f8aea32368c4503e1588bac8628e02e510e52517",
+              "spoken_sha256": "5b6b05d82571e8f46b49a243f8aea32368c4503e1588bac8628e02e510e52517"
+            }
+          }
+        },
+        "10": {
+          "groups": {
+            "3": {
+              "seed": 107634,
+              "text_sha256": "6c40d198b7ebd69d6d67f1377c72eac554593942502352bd61317a7780d27bc7",
+              "spoken_sha256": "6c40d198b7ebd69d6d67f1377c72eac554593942502352bd61317a7780d27bc7",
+              "run_on": {
+                "spoken_text": "推论、判断、决定和行动，各要带上什么，原文的表里都有，画面上也逐一写出。",
+                "cut_sample": 133200
+              }
+            },
+            "5": {
+              "seed": 91796,
+              "text_sha256": "020e7b48b5ef0c710e36a128a2eaa24adf5ec97846117344a0bc57222ba9d642",
+              "spoken_sha256": "020e7b48b5ef0c710e36a128a2eaa24adf5ec97846117344a0bc57222ba9d642"
+            }
+          }
+        },
+        "11": {
+          "groups": {
+            "1": {
+              "seed": 147230,
+              "text_sha256": "b928a8e6bf9836f39e83e48307cd3ae419aee1d87a8d1ac15b8f2c695a226eb4",
+              "spoken_sha256": "b928a8e6bf9836f39e83e48307cd3ae419aee1d87a8d1ac15b8f2c695a226eb4",
+              "run_on": {
+                "spoken_text": "文件能读、图表好看、模型信号有希望，本身都不能证明它的含义、质量、权限或可复现性。",
+                "cut_sample": 100560
+              }
+            }
+          }
+        },
+        "12": {
+          "groups": {
+            "2": {
+              "seed": 107636,
+              "text_sha256": "940a5d51e9c7865e689853ee143e103266ae63b52eea17f319a0c8ea3245fa93",
+              "spoken_sha256": "940a5d51e9c7865e689853ee143e103266ae63b52eea17f319a0c8ea3245fa93",
+              "run_on": {
+                "spoken_text": "还必须检查修订、回填和重述，以及原文列出的四种偏差，并讲明缺失、延迟、冲突和异常的影响。",
+                "cut_sample": 156240
+              }
+            },
+            "5": {
+              "seed": 91798,
+              "text_sha256": "769703121e82b480c599d2aa6c104f2bc7edf9ed4710dfeddbb4ae7e23db4406",
+              "spoken_sha256": "769703121e82b480c599d2aa6c104f2bc7edf9ed4710dfeddbb4ae7e23db4406",
+              "run_on": {
+                "spoken_text": "能分辨好结果是否来自事后数值的最小检验，是比对更正前后的快照，并查明每个数值的可得时间和更正记录。",
+                "cut_sample": 165840
+              }
+            }
+          }
+        },
+        "13": {
+          "groups": {
+            "4": {
+              "seed": 91799,
+              "text_sha256": "18f00af45a4cc36c752e0983489d2411b2e8ceeaec704df6dcf0597b274a7056",
+              "spoken_sha256": "18f00af45a4cc36c752e0983489d2411b2e8ceeaec704df6dcf0597b274a7056",
+              "run_on": {
+                "spoken_text": "那是另一项决定；既然有人提出，生产的检查就适用，而生产属于高风险档。",
+                "cut_sample": 117840
+              }
+            },
+            "3": {
+              "seed": 186827,
+              "text_sha256": "6793b47571caeba4c1aca380d7e9d5233a78017d0bd2dbbad86ec6b8395f7119",
+              "spoken_sha256": "6793b47571caeba4c1aca380d7e9d5233a78017d0bd2dbbad86ec6b8395f7119"
+            }
+          }
+        },
+        "05": {
+          "groups": {
+            "4": {
+              "seed": 107629,
+              "text_sha256": "9e0370e587891bd637fe694067cb28a4aacf37696868e3978644ff0d7821b3e9",
+              "spoken_sha256": "9e0370e587891bd637fe694067cb28a4aacf37696868e3978644ff0d7821b3e9"
+            }
+          }
+        },
+        "14": {
+          "groups": {
+            "1": {
+              "seed": 107638,
+              "text_sha256": "e366ff543b9b7e4df9f2480e6372f391511df07cc6b831c89c096fc40b94aaaa",
+              "spoken_sha256": "e366ff543b9b7e4df9f2480e6372f391511df07cc6b831c89c096fc40b94aaaa",
+              "run_on": {
+                "spoken_text": "动手之前，必须先讲明承诺、负责人和完成条件；形式可以随风险缩小，信任链不能跳过任何一环。",
+                "cut_sample": 73680
+              }
+            }
+          }
+        },
+        "15": {
+          "groups": {
+            "5": {
+              "seed": 99720,
+              "text_sha256": "27654f9650eda5595519cf7e83b11d963aec937bdc1e4ec56cee29ebcceb11d6",
+              "spoken_sha256": "27654f9650eda5595519cf7e83b11d963aec937bdc1e4ec56cee29ebcceb11d6",
+              "run_on": {
+                "spoken_text": "缺少的背景不实质影响方向、安全或权限时，智能体应当带着讲明的假设继续；对象、事实依据、负责人、权限或后果无法确定时，必须停下来问。",
+                "cut_sample": 211920
+              }
+            },
+            "4": {
+              "seed": 107639,
+              "text_sha256": "10a6be9ba4ebcf906e2e54f2ff39cd945b1b938714191e95e454f84656eb00bd",
+              "spoken_sha256": "10a6be9ba4ebcf906e2e54f2ff39cd945b1b938714191e95e454f84656eb00bd"
+            }
+          }
+        },
+        "16": {
+          "groups": {
+            "1": {
+              "seed": 99721,
+              "text_sha256": "a601c042dd8e306d2bbceca37d4f5e8f18c758948687d63496e86ba22c2976b4",
+              "spoken_sha256": "a601c042dd8e306d2bbceca37d4f5e8f18c758948687d63496e86ba22c2976b4",
+              "run_on": {
+                "spoken_text": "调用智能体的人，对它的背景、权限、核验和结果负责。",
+                "cut_sample": 171600
+              }
+            },
+            "5": {
+              "seed": 107640,
+              "text_sha256": "c55a6ed30c6a635806d58fba2cbc100746cf71a5024e5e5f4934b4620d334b76",
+              "spoken_sha256": "c55a6ed30c6a635806d58fba2cbc100746cf71a5024e5e5f4934b4620d334b76",
+              "run_on": {
+                "spoken_text": "比对还在进行，报告的发布窗口已经临近。",
+                "cut_sample": 146640
+              }
+            }
+          }
+        },
+        "17": {
+          "groups": {
+            "5": {
+              "seed": 91803,
+              "text_sha256": "8319c2f9b073a4135593948859b074beef090d69944a2c2fed9cc030ab6ab37b",
+              "spoken_sha256": "8319c2f9b073a4135593948859b074beef090d69944a2c2fed9cc030ab6ab37b",
+              "run_on": {
+                "spoken_text": "这项用途的决策负责人，要在发布窗口之前选择；证据收集在现有委托内继续，这项用途在证据支持并获准入之前，保持待定。",
+                "cut_sample": 236880
+              }
+            },
+            "3": {
+              "seed": 99722,
+              "text_sha256": "b4885e0e6fe90baeaaf6f06df7b409f2bffe2fa4963080fa192ac57b84e4d40f",
+              "spoken_sha256": "b4885e0e6fe90baeaaf6f06df7b409f2bffe2fa4963080fa192ac57b84e4d40f"
+            }
+          }
+        },
+        "18": {
+          "groups": {
+            "3": {
+              "seed": 91804,
+              "text_sha256": "6cb92a627213b4bd57b2386bc06688bffc9727c87df74fecd95568b224660da7",
+              "spoken_sha256": "6cb92a627213b4bd57b2386bc06688bffc9727c87df74fecd95568b224660da7",
+              "run_on": {
+                "spoken_text": "不知道，就必须说不知道；新证据推翻了立场，必须立即修正。",
+                "cut_sample": 282240
+              }
+            },
+            "4": {
+              "seed": 147237,
+              "text_sha256": "baebd4da3251c773cfb6b89be6316a81ce8373aaa4afb36776ae2c55a2da03f2",
+              "spoken_sha256": "baebd4da3251c773cfb6b89be6316a81ce8373aaa4afb36776ae2c55a2da03f2",
+              "run_on": {
+                "spoken_text": "含糊的保证，应当换成别人能核对的说法，《沟通》一页列了六组对照；会议、决定文件、决定的三种就绪状态和发出之前的做法，也写在《沟通》和《分析与决定》两页，其中有必须遵守的。",
+                "cut_sample": 121680
+              }
+            }
+          }
+        },
+        "20": {
+          "groups": {
+            "3": {
+              "seed": 99725,
+              "text_sha256": "1ed1e1e259fdae6092be667acbe859e73516321a27e1c79735e637c7e1c6a78e",
+              "spoken_sha256": "1ed1e1e259fdae6092be667acbe859e73516321a27e1c79735e637c7e1c6a78e",
+              "run_on": {
+                "spoken_text": "在一部分日期上，更正前的快照显示，更正后的数值在模拟决策之后才可以获得。",
+                "cut_sample": 135120
+              }
+            }
+          }
+        },
+        "22": {
+          "groups": {
+            "2": {
+              "seed": 99727,
+              "text_sha256": "7dcc73c17000ad83017abc2b11c950451f2f166dd409c6ff2beb6982806474a2",
+              "spoken_sha256": "7dcc73c17000ad83017abc2b11c950451f2f166dd409c6ff2beb6982806474a2",
+              "run_on": {
+                "spoken_text": "重新运行的结果已经存在，约定的检查还没有通过，它处在等待核验的状态，不能说成快完成了；核验不等于发布，发布也不等于被使用。",
+                "cut_sample": 89760
+              }
+            },
+            "5": {
+              "seed": 107646,
+              "text_sha256": "b413b8d3aee5c9472defc17248b5617f39d16a058c05238995f15b8d35964e26",
+              "spoken_sha256": "b413b8d3aee5c9472defc17248b5617f39d16a058c05238995f15b8d35964e26",
+              "run_on": {
+                "spoken_text": "重新运行的回测还在等待核验。研究员接着追查：那段时间的交付为什么没有存档，供应商的修订为什么没有被及时发现。",
+                "cut_sample": 98640
+              }
+            }
+          }
+        },
+        "23": {
+          "groups": {
+            "1": {
+              "seed": 91809,
+              "text_sha256": "8ac331d85a0e9ef7576831da2ab2f1d6fd5bdd403b7080df35777d43bbd56e1b",
+              "spoken_sha256": "8ac331d85a0e9ef7576831da2ab2f1d6fd5bdd403b7080df35777d43bbd56e1b",
+              "run_on": {
+                "spoken_text": "出现事故、异常、延迟、质量问题或反复的争议，必须既讲直接原因，也讲现有体系为什么没能及时防止或发现；保留症状、复现和复查的要求，见原文。",
+                "cut_sample": 221520
+              }
+            },
+            "4": {
+              "seed": 107647,
+              "text_sha256": "40e799eee697b71b61f23d63fabd62ae108c1c5945675ed3eca45933bc2bdeb7",
+              "spoken_sha256": "40e799eee697b71b61f23d63fabd62ae108c1c5945675ed3eca45933bc2bdeb7",
+              "run_on": {
+                "spoken_text": "研究员选的措施，放在现有的数据接入流程里：存下供应商每次交付的快照和可得时间，历史数值一旦被改动就提示。",
+                "cut_sample": 338640
+              }
+            }
+          }
+        },
+        "24": {
+          "groups": {
+            "2": {
+              "seed": 91810,
+              "text_sha256": "252f7a9633004eed6b4b9002999dab1ebb1f3e873aca2bdd27c99618fb559191",
+              "spoken_sha256": "252f7a9633004eed6b4b9002999dab1ebb1f3e873aca2bdd27c99618fb559191"
+            },
+            "6": {
+              "seed": 99729,
+              "text_sha256": "34156da59fbf81623447405b4e3860ceea551b0da51444b8f378bf260fe8469e",
+              "spoken_sha256": "34156da59fbf81623447405b4e3860ceea551b0da51444b8f378bf260fe8469e"
+            }
+          }
+        },
+        "25": {
+          "groups": {
+            "6": {
+              "seed": 91811,
+              "text_sha256": "bebc50ad894e5d32075c88bb10acb61e8d0781ff58e55d5aee178a3fe786d5c8",
+              "spoken_sha256": "bebc50ad894e5d32075c88bb10acb61e8d0781ff58e55d5aee178a3fe786d5c8",
+              "run_on": {
+                "spoken_text": "紧急，不能让不确定的结果变得可靠，也不授予行动的权限。",
+                "cut_sample": 198480
+              }
+            },
+            "1": {
+              "seed": 99730,
+              "text_sha256": "9817b01ea0a07d85a2e1ee18d1760d4a3c3e2d189a45e736c2af2fa93d19c881",
+              "spoken_sha256": "9817b01ea0a07d85a2e1ee18d1760d4a3c3e2d189a45e736c2af2fa93d19c881"
+            },
+            "4": {
+              "seed": 91811,
+              "text_sha256": "d250e4cd850b6e8798994b2084e47dec3385278496165176cf8d7cc73552eea1",
+              "spoken_sha256": "d250e4cd850b6e8798994b2084e47dec3385278496165176cf8d7cc73552eea1"
+            },
+            "5": {
+              "seed": 107649,
+              "text_sha256": "ff4a7497f96a1d1a32d2eff0b58edaf220f9248716ecb27621beadf29933ae7d",
+              "spoken_sha256": "ff4a7497f96a1d1a32d2eff0b58edaf220f9248716ecb27621beadf29933ae7d"
+            },
+            "11": {
+              "seed": 115568,
+              "text_sha256": "2793fa3a5cbcdf9802f3d19234b1f10e02e288b6a699ae8d27ffe4149b6a2a21",
+              "spoken_sha256": "2793fa3a5cbcdf9802f3d19234b1f10e02e288b6a699ae8d27ffe4149b6a2a21"
+            }
+          }
+        },
+        "26": {
+          "groups": {
+            "3": {
+              "seed": 99731,
+              "text_sha256": "636c0b5fab52c2cb7a852b8591de3b330a667b57aa813966f410fbbb971e42ed",
+              "spoken_sha256": "636c0b5fab52c2cb7a852b8591de3b330a667b57aa813966f410fbbb971e42ed"
+            },
+            "13": {
+              "seed": 107650,
+              "text_sha256": "60343b30c1cb48b7ac18c67587b3986884f3c1a1bf3afb5a1e4a1f2a0245a12a",
+              "spoken_sha256": "60343b30c1cb48b7ac18c67587b3986884f3c1a1bf3afb5a1e4a1f2a0245a12a"
+            }
+          }
+        },
+        "27": {
+          "groups": {
+            "3": {
+              "seed": 91813,
+              "text_sha256": "354cf8d726eb152a5781637c9c3ab3f74a1d227dce7dc710f5495529e9ce0558",
+              "spoken_sha256": "354cf8d726eb152a5781637c9c3ab3f74a1d227dce7dc710f5495529e9ce0558"
+            },
+            "6": {
+              "seed": 91813,
+              "text_sha256": "b58fed85a53dd9d1be700738e8678ef31f1083daebeaee2bccee8590d2d3b419",
+              "spoken_sha256": "b58fed85a53dd9d1be700738e8678ef31f1083daebeaee2bccee8590d2d3b419"
+            },
+            "14": {
+              "seed": 91813,
+              "text_sha256": "31ffff2ce5e530aae5fb7a77b49b7e97fc7befd4b53ca824301c366ff2d4af46",
+              "spoken_sha256": "31ffff2ce5e530aae5fb7a77b49b7e97fc7befd4b53ca824301c366ff2d4af46"
+            }
+          }
+        },
+        "28": {
+          "groups": {
+            "7": {
+              "seed": 91814,
+              "text_sha256": "ec38238b71a5ac8ffa5ba62297dbe15ab5ac9f7f9cf01beaf0cbad0601490d88",
+              "spoken_sha256": "ec38238b71a5ac8ffa5ba62297dbe15ab5ac9f7f9cf01beaf0cbad0601490d88"
+            }
+          }
+        },
+        "29": {
+          "groups": {}
+        }
+      }
+    },
+    "record": {
+      "id": "15",
+      "path": "build/evidence/editions/zh/ear-first/recordings/15-083f0480ea1c.wav",
+      "text": "智能体在委托的边界内，扩展人的调查、推理和行动能力；方向、授权、决定和对后果的责任，仍在人这里。更正之前的快照，来自研究部存档的供应商历次交付。研究员这样委托智能体：按研究截止时点，比对供应商更正前后的价格快照，只读，报告每个数值的来源和观察时间、差异，以及无法核实的部分。更正前的快照缺失，或者需要写入生产，就停下；不批准这份数据的使用。标准档和高风险档的委托，写明四个方面：目的和范围，交付物，约束和权限，以及核验和交接。缺少的背景不实质影响方向、安全或权限时，智能体应当带着讲明的假设继续；对象、事实依据、负责人、权限或后果无法确定时，必须停下来问。",
+      "spoken_text": "智能体在委托的边界内，扩展人的调查、推理和行动能力；方向、授权、决定和对后果的责任，仍在人这里。更正之前的快照，来自研究部存档的供应商历次交付。研究员这样委托智能体：按研究截止时点，比对供应商更正前后的价格快照，只读，报告每个数值的来源和观察时间、差异，以及无法核实的部分。更正前的快照缺失，或者需要写入生产，就停下；不批准这份数据的使用。标准档和高风险档的委托，写明四个方面：目的和范围，交付物，约束和权限，以及核验和交接。缺少的背景不实质影响方向、安全或权限时，智能体应当带着讲明的假设继续；对象、事实依据、负责人、权限或后果无法确定时，必须停下来问。",
+      "text_sha256": "78efddf3206c630564d9d194d8ea47fd8b421370e45095ed5a5572a4478a8c42",
       "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16",
       "revision": "a6eb4f68e4b056f1215157bb696209bc82a6db48",
+      "reference_sha256": "289d4486d5f38e3aa4027511fe4ca22a3a82a9b60750bd05d7ed429a7e7669e7",
+      "reference_mode": "icl",
+      "duration": 52.43004166666667,
+      "sample_rate": 24000,
+      "elapsed": 95.85173637489788,
+      "wav_sha256": "c3acd4954c346e278884e46e8da3df72453c8ca11c243a7c989d65b964aeb359",
+      "scope": "Synthetic narrator based only on selected synthetic reference; no real-person imitation; pronunciation/timing acceptance remains required",
+      "fingerprint": "083f0480ea1c258559dd796d6572fad84cfe3421f36f21f46478cf1052156143",
       "decoder": "official native chunked_decode",
       "stream": false,
+      "chunks": 6,
+      "seed": 4692,
+      "temperature": 0.46,
+      "reference_text_sha256": "06a98a81006d1db7b47d505c915824a0712ea0a053c6fbefaffa680d6480f187",
+      "language": "Chinese",
+      "reference_audio": "assets/audio/zh/narration-reference.wav",
+      "pronunciation_contract": "content/zh/pronunciation.json",
       "pronunciation_contract_sha256": "bc6890df6a1d354f803e75afe9b00cdffddf6d3cfa0087f2f5dede9b15d46005",
-      "icl_repetition_penalty": 1.05,
-      "text": "缺少的背景不实质影响方向、安全或权限时，智能体应当带着讲明的假设继续；对象、事实依据、负责人、权限或后果无法确定时，必须停下来问。",
-      "spoken_text": "缺少的背景不实质影响方向、安全或权限时，智能体应当带着讲明的假设继续；对象、事实依据、负责人、权限或后果无法确定时，必须停下来问。",
-      "index": 6,
-      "fingerprint": "779e2c44732d36c441b35b0a2502452b22c273ebd28b282190ff469c046d5dfc",
-      "path": "build/evidence/editions/zh/ear-first/recordings/15-083f0480ea1c/06-779e2c44732d.wav",
-      "wav_sha256": "e0e372c629b8eb65d4433e90fe9e7f6af340ec79338c5814954c755328003207",
-      "frames": 282240,
-      "sample_rate": 24000,
-      "native_chunks": 1,
+      "reference_treatment": null,
       "post_pitch_transform": false,
       "post_tempo_transform": false,
-      "receipt": "build/evidence/editions/zh/ear-first/recordings/15-083f0480ea1c/06-779e2c44732d.json",
-      "receipt_sha256": "30bf8de9de5558bff2edb356e6c056487538ddfcf469061135632518aeb63d7a",
-      "start_sample": 976081
-     }
-    ],
-    "joins": [
-     {
-      "after_group": 1,
-      "source_sample": 228480,
-      "native_quiet_frames": 14448,
-      "added_quiet_frames": 0,
-      "removed_samples": 0,
-      "listening_accepted": false
-     },
-     {
-      "after_group": 2,
-      "source_sample": 330240,
-      "native_quiet_frames": 11123,
-      "added_quiet_frames": 0,
-      "removed_samples": 0,
-      "listening_accepted": false
-     },
-     {
-      "after_group": 3,
-      "source_sample": 608640,
-      "native_quiet_frames": 13616,
-      "added_quiet_frames": 0,
-      "removed_samples": 0,
-      "listening_accepted": false
-     },
-     {
-      "after_group": 4,
-      "source_sample": 764161,
-      "native_quiet_frames": 13299,
-      "added_quiet_frames": 0,
-      "removed_samples": 0,
-      "listening_accepted": false
-     },
-     {
-      "after_group": 5,
-      "source_sample": 976081,
-      "native_quiet_frames": 16565,
-      "added_quiet_frames": 0,
-      "removed_samples": 0,
-      "listening_accepted": false
-     }
-    ],
-    "listening_accepted": false
-   },
-   "carried_from": [
-    "4d610b27877b0331d8c09c03841fcd7c8e6320aa3f43e395fde966389ede6b56"
-   ]
+      "icl_repetition_penalty": 1.05,
+      "utterance_groups": {
+        "policy": "Source-exact native complete thoughts; preserve all tails; quiet minimum 0.30s",
+        "records": [
+          {
+            "parent_fingerprint": "083f0480ea1c258559dd796d6572fad84cfe3421f36f21f46478cf1052156143",
+            "reference_audio": "assets/audio/zh/narration-reference.wav",
+            "reference_sha256": "289d4486d5f38e3aa4027511fe4ca22a3a82a9b60750bd05d7ed429a7e7669e7",
+            "reference_text": "一份数据做完了，可下一位用它的人，能靠它做判断吗？他们需要知道每个数字是什么意思，对应哪个时间，依据从哪里来，能用在什么地方。",
+            "reference_treatment": null,
+            "seed": 4692,
+            "temperature": 0.46,
+            "max_tokens": 1900,
+            "language": "Chinese",
+            "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16",
+            "revision": "a6eb4f68e4b056f1215157bb696209bc82a6db48",
+            "decoder": "official native chunked_decode",
+            "stream": false,
+            "pronunciation_contract_sha256": "bc6890df6a1d354f803e75afe9b00cdffddf6d3cfa0087f2f5dede9b15d46005",
+            "icl_repetition_penalty": 1.05,
+            "text": "智能体在委托的边界内，扩展人的调查、推理和行动能力；方向、授权、决定和对后果的责任，仍在人这里。",
+            "spoken_text": "智能体在委托的边界内，扩展人的调查、推理和行动能力；方向、授权、决定和对后果的责任，仍在人这里。",
+            "index": 1,
+            "fingerprint": "6d2129cb3b5572d116931bcf927f88a1b5c47ca1f97b0ea4e8852988fbfcf4b2",
+            "path": "build/evidence/editions/zh/ear-first/recordings/15-083f0480ea1c/01-6d2129cb3b55.wav",
+            "wav_sha256": "403f8a6be45397b2d70a7f4afa5b016afb66909f059a6ceb1d14988dc23328de",
+            "frames": 228480,
+            "sample_rate": 24000,
+            "native_chunks": 1,
+            "post_pitch_transform": false,
+            "post_tempo_transform": false,
+            "receipt": "build/evidence/editions/zh/ear-first/recordings/15-083f0480ea1c/01-6d2129cb3b55.json",
+            "receipt_sha256": "1f3b0468e8da5d2eaf7688585626c08beb9935fdcd1a57bc5f3fe298bdfa0666",
+            "start_sample": 0
+          },
+          {
+            "parent_fingerprint": "083f0480ea1c258559dd796d6572fad84cfe3421f36f21f46478cf1052156143",
+            "reference_audio": "assets/audio/zh/narration-reference.wav",
+            "reference_sha256": "289d4486d5f38e3aa4027511fe4ca22a3a82a9b60750bd05d7ed429a7e7669e7",
+            "reference_text": "一份数据做完了，可下一位用它的人，能靠它做判断吗？他们需要知道每个数字是什么意思，对应哪个时间，依据从哪里来，能用在什么地方。",
+            "reference_treatment": null,
+            "seed": 4692,
+            "temperature": 0.46,
+            "max_tokens": 1900,
+            "language": "Chinese",
+            "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16",
+            "revision": "a6eb4f68e4b056f1215157bb696209bc82a6db48",
+            "decoder": "official native chunked_decode",
+            "stream": false,
+            "pronunciation_contract_sha256": "bc6890df6a1d354f803e75afe9b00cdffddf6d3cfa0087f2f5dede9b15d46005",
+            "icl_repetition_penalty": 1.05,
+            "text": "更正之前的快照，来自研究部存档的供应商历次交付。",
+            "spoken_text": "更正之前的快照，来自研究部存档的供应商历次交付。",
+            "index": 2,
+            "fingerprint": "b76a9facb71a0bed0e69a4d4b1ca886abbb0460de35a2db7ef937791a6ec5bb4",
+            "path": "build/evidence/editions/zh/ear-first/recordings/15-083f0480ea1c/02-b76a9facb71a.wav",
+            "wav_sha256": "e4fc15b5bf80eb02744bf9480078900febc8c8b3e0ea6d43a0983548be89fa6f",
+            "frames": 101760,
+            "sample_rate": 24000,
+            "native_chunks": 1,
+            "post_pitch_transform": false,
+            "post_tempo_transform": false,
+            "receipt": "build/evidence/editions/zh/ear-first/recordings/15-083f0480ea1c/02-b76a9facb71a.json",
+            "receipt_sha256": "b146874b00d0740cd4bd70ac102ee83882db8afbbfa94f99549bf646e5f97012",
+            "start_sample": 228480
+          },
+          {
+            "parent_fingerprint": "083f0480ea1c258559dd796d6572fad84cfe3421f36f21f46478cf1052156143",
+            "reference_audio": "assets/audio/zh/narration-reference.wav",
+            "reference_sha256": "289d4486d5f38e3aa4027511fe4ca22a3a82a9b60750bd05d7ed429a7e7669e7",
+            "reference_text": "一份数据做完了，可下一位用它的人，能靠它做判断吗？他们需要知道每个数字是什么意思，对应哪个时间，依据从哪里来，能用在什么地方。",
+            "reference_treatment": null,
+            "seed": 4692,
+            "temperature": 0.46,
+            "max_tokens": 1900,
+            "language": "Chinese",
+            "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16",
+            "revision": "a6eb4f68e4b056f1215157bb696209bc82a6db48",
+            "decoder": "official native chunked_decode",
+            "stream": false,
+            "pronunciation_contract_sha256": "bc6890df6a1d354f803e75afe9b00cdffddf6d3cfa0087f2f5dede9b15d46005",
+            "icl_repetition_penalty": 1.05,
+            "text": "研究员这样委托智能体：按研究截止时点，比对供应商更正前后的价格快照，只读，报告每个数值的来源和观察时间、差异，以及无法核实的部分。",
+            "spoken_text": "研究员这样委托智能体：按研究截止时点，比对供应商更正前后的价格快照，只读，报告每个数值的来源和观察时间、差异，以及无法核实的部分。",
+            "index": 3,
+            "fingerprint": "c4a57e1974df986e5b32e8e74249e72bc2579cacabf6bc28c6e5f42d11ec9c5a",
+            "path": "build/evidence/editions/zh/ear-first/recordings/15-083f0480ea1c/03-c4a57e1974df.wav",
+            "wav_sha256": "d5891c43a245b74804c0ffb8a3f98776a84485ea809796f518db31d879e67b9d",
+            "frames": 278400,
+            "sample_rate": 24000,
+            "native_chunks": 1,
+            "post_pitch_transform": false,
+            "post_tempo_transform": false,
+            "receipt": "build/evidence/editions/zh/ear-first/recordings/15-083f0480ea1c/03-c4a57e1974df.json",
+            "receipt_sha256": "b6536ace649ac8636d0ed29ad9ee3800d788640001fb3c7a426b5f180e5ba6c1",
+            "start_sample": 330240
+          },
+          {
+            "parent_fingerprint": "083f0480ea1c258559dd796d6572fad84cfe3421f36f21f46478cf1052156143",
+            "reference_audio": "assets/audio/zh/narration-reference.wav",
+            "reference_sha256": "289d4486d5f38e3aa4027511fe4ca22a3a82a9b60750bd05d7ed429a7e7669e7",
+            "reference_text": "一份数据做完了，可下一位用它的人，能靠它做判断吗？他们需要知道每个数字是什么意思，对应哪个时间，依据从哪里来，能用在什么地方。",
+            "reference_treatment": null,
+            "seed": 107639,
+            "temperature": 0.46,
+            "max_tokens": 1900,
+            "language": "Chinese",
+            "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16",
+            "revision": "a6eb4f68e4b056f1215157bb696209bc82a6db48",
+            "decoder": "official native chunked_decode",
+            "stream": false,
+            "pronunciation_contract_sha256": "bc6890df6a1d354f803e75afe9b00cdffddf6d3cfa0087f2f5dede9b15d46005",
+            "icl_repetition_penalty": 1.05,
+            "text": "更正前的快照缺失，或者需要写入生产，就停下；不批准这份数据的使用。",
+            "spoken_text": "更正前的快照缺失，或者需要写入生产，就停下；不批准这份数据的使用。",
+            "index": 4,
+            "fingerprint": "eea23a13d33fde0febcdae19709387defcdaff2a2d17a817b0a3ebbf3cacfba3",
+            "path": "build/evidence/editions/zh/ear-first/recordings/15-083f0480ea1c/04-eea23a13d33f.wav",
+            "wav_sha256": "de08823a9f3734df15b0c748441cbf4e44f2c25f48542bad157b3d8430d9f62a",
+            "frames": 155521,
+            "sample_rate": 24000,
+            "native_chunks": 1,
+            "post_pitch_transform": false,
+            "post_tempo_transform": false,
+            "receipt": "build/evidence/editions/zh/ear-first/recordings/15-083f0480ea1c/04-eea23a13d33f.json",
+            "receipt_sha256": "356af7c604417ea0d13f6129abae25a08cf3755fa39bfc00371388972817f33a",
+            "start_sample": 608640
+          },
+          {
+            "parent_fingerprint": "083f0480ea1c258559dd796d6572fad84cfe3421f36f21f46478cf1052156143",
+            "reference_audio": "assets/audio/zh/narration-reference.wav",
+            "reference_sha256": "289d4486d5f38e3aa4027511fe4ca22a3a82a9b60750bd05d7ed429a7e7669e7",
+            "reference_text": "一份数据做完了，可下一位用它的人，能靠它做判断吗？他们需要知道每个数字是什么意思，对应哪个时间，依据从哪里来，能用在什么地方。",
+            "reference_treatment": null,
+            "seed": 99720,
+            "temperature": 0.46,
+            "max_tokens": 1900,
+            "language": "Chinese",
+            "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16",
+            "revision": "a6eb4f68e4b056f1215157bb696209bc82a6db48",
+            "decoder": "official native chunked_decode",
+            "stream": false,
+            "pronunciation_contract_sha256": "bc6890df6a1d354f803e75afe9b00cdffddf6d3cfa0087f2f5dede9b15d46005",
+            "icl_repetition_penalty": 1.05,
+            "text": "标准档和高风险档的委托，写明四个方面：目的和范围，交付物，约束和权限，以及核验和交接。",
+            "spoken_text": "标准档和高风险档的委托，写明四个方面：目的和范围，交付物，约束和权限，以及核验和交接。",
+            "run_on": {
+              "spoken_text": "缺少的背景不实质影响方向、安全或权限时，智能体应当带着讲明的假设继续；对象、事实依据、负责人、权限或后果无法确定时，必须停下来问。",
+              "cut_sample": 211920
+            },
+            "index": 5,
+            "fingerprint": "db6071fd62e5399a9d3bb8388c21e247fb2bde85e11efc1a5588005c52cb17c0",
+            "path": "build/evidence/editions/zh/ear-first/recordings/15-083f0480ea1c/05-db6071fd62e5.wav",
+            "wav_sha256": "3e45d88ce69bd2adf7574b34d8a83725ddcf4d7e731c880f0ee24318644dd7cd",
+            "frames": 211920,
+            "sample_rate": 24000,
+            "native_chunks": 1,
+            "native_frames": 501120,
+            "post_pitch_transform": false,
+            "post_tempo_transform": false,
+            "receipt": "build/evidence/editions/zh/ear-first/recordings/15-083f0480ea1c/05-db6071fd62e5.json",
+            "receipt_sha256": "9d3893e54bdd12d01aa355d85347f81de78431c3e78393c38bf745d43ebe74d1",
+            "start_sample": 764161
+          },
+          {
+            "parent_fingerprint": "083f0480ea1c258559dd796d6572fad84cfe3421f36f21f46478cf1052156143",
+            "reference_audio": "assets/audio/zh/narration-reference.wav",
+            "reference_sha256": "289d4486d5f38e3aa4027511fe4ca22a3a82a9b60750bd05d7ed429a7e7669e7",
+            "reference_text": "一份数据做完了，可下一位用它的人，能靠它做判断吗？他们需要知道每个数字是什么意思，对应哪个时间，依据从哪里来，能用在什么地方。",
+            "reference_treatment": null,
+            "seed": 4692,
+            "temperature": 0.46,
+            "max_tokens": 1900,
+            "language": "Chinese",
+            "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16",
+            "revision": "a6eb4f68e4b056f1215157bb696209bc82a6db48",
+            "decoder": "official native chunked_decode",
+            "stream": false,
+            "pronunciation_contract_sha256": "bc6890df6a1d354f803e75afe9b00cdffddf6d3cfa0087f2f5dede9b15d46005",
+            "icl_repetition_penalty": 1.05,
+            "text": "缺少的背景不实质影响方向、安全或权限时，智能体应当带着讲明的假设继续；对象、事实依据、负责人、权限或后果无法确定时，必须停下来问。",
+            "spoken_text": "缺少的背景不实质影响方向、安全或权限时，智能体应当带着讲明的假设继续；对象、事实依据、负责人、权限或后果无法确定时，必须停下来问。",
+            "index": 6,
+            "fingerprint": "779e2c44732d36c441b35b0a2502452b22c273ebd28b282190ff469c046d5dfc",
+            "path": "build/evidence/editions/zh/ear-first/recordings/15-083f0480ea1c/06-779e2c44732d.wav",
+            "wav_sha256": "e0e372c629b8eb65d4433e90fe9e7f6af340ec79338c5814954c755328003207",
+            "frames": 282240,
+            "sample_rate": 24000,
+            "native_chunks": 1,
+            "post_pitch_transform": false,
+            "post_tempo_transform": false,
+            "receipt": "build/evidence/editions/zh/ear-first/recordings/15-083f0480ea1c/06-779e2c44732d.json",
+            "receipt_sha256": "30bf8de9de5558bff2edb356e6c056487538ddfcf469061135632518aeb63d7a",
+            "start_sample": 976081
+          }
+        ],
+        "joins": [
+          {
+            "after_group": 1,
+            "source_sample": 228480,
+            "native_quiet_frames": 14448,
+            "added_quiet_frames": 0,
+            "removed_samples": 0,
+            "listening_accepted": false
+          },
+          {
+            "after_group": 2,
+            "source_sample": 330240,
+            "native_quiet_frames": 11123,
+            "added_quiet_frames": 0,
+            "removed_samples": 0,
+            "listening_accepted": false
+          },
+          {
+            "after_group": 3,
+            "source_sample": 608640,
+            "native_quiet_frames": 13616,
+            "added_quiet_frames": 0,
+            "removed_samples": 0,
+            "listening_accepted": false
+          },
+          {
+            "after_group": 4,
+            "source_sample": 764161,
+            "native_quiet_frames": 13299,
+            "added_quiet_frames": 0,
+            "removed_samples": 0,
+            "listening_accepted": false
+          },
+          {
+            "after_group": 5,
+            "source_sample": 976081,
+            "native_quiet_frames": 16565,
+            "added_quiet_frames": 0,
+            "removed_samples": 0,
+            "listening_accepted": false
+          }
+        ],
+        "listening_accepted": false
+      },
+      "carried_from": ["4d610b27877b0331d8c09c03841fcd7c8e6320aa3f43e395fde966389ede6b56"]
+    }
   }
- }
 }

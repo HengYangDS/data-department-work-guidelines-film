@@ -59,7 +59,7 @@ const BUILT = new Set(["reasoning-q", "no-one"]);
 
 export function noteTimes(s, notes) {
   const times = [];
-  for (let k = 0; k < notes.length; ) {
+  for (let k = 0; k < notes.length;) {
     const id = notes[k][1],
       group = [];
     while (k < notes.length && notes[k][1] === id) group.push(notes[k++][0]);
@@ -89,7 +89,9 @@ export function contractStage(s, t, q) {
   // rule at its middle, the rule broken either side of them, as 02.1's heading stands on its crossbar.
   const names = ids(s, ["reasoning", "patch", "communication", "ai"]),
     four = at(s, "four-failures"),
-    countAt = en ? Math.max(at(s, "contract"), four - 1.3) : partTimes(s, "four-failures", ["针对"])[0] - 0.25,
+    countAt = en
+      ? Math.max(at(s, "contract"), four - 1.3)
+      : partTimes(s, "four-failures", ["针对"])[0] - 0.25,
     head = q * arrive(t, countAt),
     count = L("四种失败", "Four failures"),
     PIPS = { pitch: 34, n: 4 },
@@ -109,7 +111,11 @@ export function contractStage(s, t, q) {
   );
   // The rule comes 0.4 s before its count, so the thought's two-second instant already has the stage's width (filmkit's
   // thin_lit and off_centre gates, on the derived Chinese timing), and the count names it within 0.6 s.
-  const rule = { color: P.line, width: WEIGHT, alpha: q * arrive(t, Math.max(at(s, "contract"), countAt - 0.4)) };
+  const rule = {
+    color: P.line,
+    width: WEIGHT,
+    alpha: q * arrive(t, Math.max(at(s, "contract"), countAt - 0.4)),
+  };
   line(RULE_ENDS[0], FAILURE_RULE_Y, from - 24, FAILURE_RULE_Y, rule);
   line(AXIS + group / 2 + 24, FAILURE_RULE_Y, RULE_ENDS[1], FAILURE_RULE_Y, rule);
   // Each note is authored in parts that wrap to even lines inside the card; a part arrives on its own words.
@@ -173,8 +179,20 @@ export function contractStage(s, t, q) {
   // Each card's name and note stand centred in its height, by the note of most lines in its row, so the two cards of a
   // row keep their names on one baseline (second pass of 27 November; the Chinese reading of the 0.35.0 preview, item
   // 7: the words filled each card's top half and left the lower half empty). 9 px between the name and its note.
-  const noteLines = failures.map(([, notes]) => growTexts(notes.map(([v]) => v), CARD_W - 36, NOTE).length),
-    pad = (i) => (CARD_H - labelSize(LABEL) - 9 - blockHeight(Math.max(noteLines[i & 2], noteLines[i | 1]), NOTE)) / 2;
+  const noteLines = failures.map(
+      ([, notes]) =>
+        growTexts(
+          notes.map(([v]) => v),
+          CARD_W - 36,
+          NOTE,
+        ).length,
+    ),
+    pad = (i) =>
+      (CARD_H -
+        labelSize(LABEL) -
+        9 -
+        blockHeight(Math.max(noteLines[i & 2], noteLines[i | 1]), NOTE)) /
+      2;
   failures.forEach(([name, notes], i) => {
     const a = q * listArrive(t, names, i),
       [x, y] = FAILURE_PLACES[i],

@@ -19,15 +19,13 @@ import { force, rowBar } from "./forms.js";
  * 「不授予…」 or "Cannot establish…" reads as the opposite of the narration (the chapters 2 and 3 preview, 24 November).
  * Such a phrase is refused here, and the scene that draws it throws. */
 // 别 as "do not", not in 别人 ("others"): 「要求别人做超出自己权限的事」 refuses asking others, and holds no negation.
-const NEGATED =
-  /不|没有|无|未|别(?!人)|勿|\b(no|not|cannot|never|neither|nor|none)\b/iu;
+const NEGATED = /不|没有|无|未|别(?!人)|勿|\b(no|not|cannot|never|neither|nor|none)\b/iu;
 /* The same rule for every cross a scene draws (`cross()`, which records each): no legible label within a name's reach
  * of a cross may hold a negation, or the cross reads as refusing the narration's own refusal (design.md, after §12).
  * Checked on every frame after its scene is drawn; a frame that breaks it throws, naming the scene, cross and words.
  * No scene is excused. */
 const REACH = 60;
-const apartBy = (a, b) =>
-  Math.max(0, a[0] - b[2], b[0] - a[2], a[1] - b[3], b[1] - a[3]);
+const apartBy = (a, b) => Math.max(0, a[0] - b[2], b[0] - a[2], a[1] - b[3], b[1] - a[3]);
 export function refusals(record) {
   const found = [];
   for (const c of record.crosses ?? []) {
@@ -42,14 +40,12 @@ export function refusals(record) {
       )
         found.push({ scene: c.scene, cross: c.box.map(Math.round), words: v.whole });
   }
-  if (found.length)
-    throw Error(`A cross stands beside a negated phrase: ${JSON.stringify(found)}`);
+  if (found.length) throw Error(`A cross stands beside a negated phrase: ${JSON.stringify(found)}`);
   return found;
 }
 export function refusedName(v, x, y, o = {}) {
   const words = (Array.isArray(v) ? v.join(" ") : v).trim();
-  if (NEGATED.test(words))
-    throw Error(`A cross would negate a negative phrase: ${words}`);
+  if (NEGATED.test(words)) throw Error(`A cross would negate a negative phrase: ${words}`);
   const { alpha = 1, size = LABEL } = o,
     block = rejectedName(v, x, y, { ...o, mark: 0 }),
     s = Math.min(26, labelSize(size) * 0.9);
@@ -74,7 +70,14 @@ export function builtNote(
   spans,
   x,
   y,
-  { align = "left", width = Infinity, size = NOTE, centred = false, wholeLines = centred, ...o } = {},
+  {
+    align = "left",
+    width = Infinity,
+    size = NOTE,
+    centred = false,
+    wholeLines = centred,
+    ...o
+  } = {},
 ) {
   const list = typeof spans[0] === "string" ? [spans] : spans,
     parts = [],
@@ -84,19 +87,10 @@ export function builtNote(
     ats.push(...partTimes(s, id, own).map((v) => arriveAt(v) + 0.15));
   }
   const lines = growTexts(parts, width, size),
-    widest = Math.max(
-      ...lines.map((line) => measure(line.map(([, v]) => v).join(""), size)),
-    ),
-    left =
-      centred || align === "center"
-        ? x - widest / 2
-        : align === "right"
-          ? x - widest
-          : x,
+    widest = Math.max(...lines.map((line) => measure(line.map(([, v]) => v).join(""), size))),
+    left = centred || align === "center" ? x - widest / 2 : align === "right" ? x - widest : x,
     joins = [...ats];
-  if (wholeLines)
-    for (const line of lines)
-      for (const [k] of line) joins[k] = ats[line[0][0]];
+  if (wholeLines) for (const line of lines) for (const [k] of line) joins[k] = ats[line[0][0]];
   return {
     ...growName(t, parts, joins, centred ? x : left, y, {
       size,
@@ -144,17 +138,12 @@ export function builtRule(
   const block = builtNote(t, s, spans, x, y, { alpha, align, ...o });
   if (kind === "must" || kind === "should") {
     const step = labelSize(block.size) * LEADING,
-      joined = block.lineJoins
-        .slice(1)
-        .reduce((n, at) => n + ramp(t, at - 0.15, 0.4), 0),
+      joined = block.lineJoins.slice(1).reduce((n, at) => n + ramp(t, at - 0.15, 0.4), 0),
       unjoined = block.lines - 1 - joined,
       reach = block.bottom - step * unjoined,
       [middle, h] =
         bar === "row"
-          ? [
-              (block.top + block.bottom) / 2 - (step * unjoined) / 2,
-              rowBar(block.size, joined),
-            ]
+          ? [(block.top + block.bottom) / 2 - (step * unjoined) / 2, rowBar(block.size, joined)]
           : [(block.top + reach) / 2, reach - block.top];
     force(kind, block.left - 24, middle, h, alpha * ramp(t, block.first, 0.4));
   }

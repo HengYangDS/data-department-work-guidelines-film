@@ -130,25 +130,45 @@ export function growTexts(parts, width = Infinity, size = LABEL) {
     const mark = lead.replace(/\s+/gu, "");
     if (mark) lines[r - 1].push([k, mark]);
   });
-  const painted = lines.map((line) => line.map(([, v]) => v).join("").trim()),
+  const painted = lines.map((line) =>
+      line
+        .map(([, v]) => v)
+        .join("")
+        .trim(),
+    ),
     // Parts authored as lines of an English name meet without a space; set on one line, they are two words.
     units = () =>
       parts.flatMap((v, k) =>
         unitsOf(
-          k + 1 < parts.length && !HAN.test(v) && /[\p{L}\p{N}]$/u.test(v) && /^[\p{L}\p{N}]/u.test(parts[k + 1])
+          k + 1 < parts.length &&
+            !HAN.test(v) &&
+            /[\p{L}\p{N}]$/u.test(v) &&
+            /^[\p{L}\p{N}]/u.test(parts[k + 1])
             ? `${v} `
             : v,
           k,
         ),
       ),
-    lineTexts = (set) => set.map((line) => line.map(([, v]) => v).join("").trim());
+    lineTexts = (set) =>
+      set.map((line) =>
+        line
+          .map(([, v]) => v)
+          .join("")
+          .trim(),
+      );
   let set = lines;
-  if (lines.length > 1 && !keepsRule(painted, size)) set = ruledSetting(units(), width, size) ?? lines;
+  if (lines.length > 1 && !keepsRule(painted, size))
+    set = ruledSetting(units(), width, size) ?? lines;
   else if (lines.length > 1 && dividedPhrases(painted)) {
     // Lines that keep the rule but divide a phrase give way to a setting in as many lines that divides fewer, as a
     // name's balanced break does (names.js wrapName).
     const other = ruledSetting(units(), width, size, lines.length);
-    if (other && other.length === lines.length && dividedPhrases(lineTexts(other)) < dividedPhrases(painted)) set = other;
+    if (
+      other &&
+      other.length === lines.length &&
+      dividedPhrases(lineTexts(other)) < dividedPhrases(painted)
+    )
+      set = other;
   }
   cache.set(key, set);
   return set;

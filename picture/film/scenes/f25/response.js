@@ -10,7 +10,25 @@
  * Every change stands on an anchor of the script. This is the skeleton: ten stages and their cuts, drawn in as each
  * stage is written. */
 
-import { PAGES, PLACE, WEIGHT, arrive, arriveAt, boundaryFrame, builtNote, completes, documentMark, force, gearMark, later, listArrive, personMark, recordMark, sealMark, tile } from "../../case/objects.js";
+import {
+  PAGES,
+  PLACE,
+  WEIGHT,
+  arrive,
+  arriveAt,
+  boundaryFrame,
+  builtNote,
+  completes,
+  documentMark,
+  force,
+  gearMark,
+  later,
+  listArrive,
+  personMark,
+  recordMark,
+  sealMark,
+  tile,
+} from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
 import { box, line, measure, stroke } from "../../drawing/strokes.js";
 import { check, cross } from "../../drawing/symbols.js";
@@ -41,7 +59,12 @@ export function urgencyStage(s, t, q) {
   // D-69: the clock stands at the middle from its first word, its name at its left; the uncertain result hangs from it
   // at the left and its way to reliable runs right; the way to authority leaves the clock to the right, the seal's name
   // under the seal.
-  const [urgency, uncertain, reliable, grants] = ids(s, ["urgency", "uncertain", "reliable", "grants"]),
+  const [urgency, uncertain, reliable, grants] = ids(s, [
+      "urgency",
+      "uncertain",
+      "reliable",
+      "grants",
+    ]),
     lead = q * arrive(t, urgency),
     // In Chinese the stage 20 px further left than before, as the engine refused its last state's mass at +90.9 px.
     dx = L(-20, 0),
@@ -106,18 +129,30 @@ export function recordStage(s, t, q) {
     lead = q * arrive(t, recordingFirst),
     y = REC.line,
     rx = REC.record;
-  nameText(L("先记录会拖慢应对时", "Recording first would delay the response"), 960, REC_TOP, { alpha: lead, color: P.muted, size: NOTE });
+  nameText(L("先记录会拖慢应对时", "Recording first would delay the response"), 960, REC_TOP, {
+    alpha: lead,
+    color: P.muted,
+    size: NOTE,
+  });
   line(520, y, 1400, y, { color: P.line, width: WEIGHT, alpha: lead });
   const c = q * arrive(t, containFirst),
     first = L("必须先控制影响", "Containment");
-  gearMark(REC.gear, y, 26, { alpha: c, turn: clamp((voiceTime(t) - voiceTime(arriveAt(containFirst))) / 3) * (Math.PI / 2) });
+  gearMark(REC.gear, y, 26, {
+    alpha: c,
+    turn: clamp((voiceTime(t) - voiceTime(arriveAt(containFirst))) / 3) * (Math.PI / 2),
+  });
   // 「必须先控制影响」 / "Containment" at the size and with the bar of the statement in its row, 「事后必须写明」 / "The
   // record must then state", so the two must lines read as one even row (the 035l reader: 30 and 26 px side by side).
   force("must", REC.gear - measure(first, NOTE) / 2 - 24, y + REC.row, 32, c);
   nameText(first, REC.gear, y + REC.row, { alpha: c, size: NOTE });
   const w = q * arrive(t, write),
     must = L("事后必须写明", "The record must then state");
-  link(REC.gear + 50, y, rx - 63, y, { width: WEIGHT, alpha: w, draw: { t, at: write }, end: false });
+  link(REC.gear + 50, y, rx - 63, y, {
+    width: WEIGHT,
+    alpha: w,
+    draw: { t, at: write },
+    end: false,
+  });
   // The record stands on the line from the thought's first words, 「先记录」 / "Recording first", which name it, so the
   // stage opens with its own marks now that 25.7's names leave with theirs at the cut (the readings of the 0.35.0
   // preview, Chinese finding 1, English finding 1). It entered with 「事后必须写明」 / "the record must then state".
@@ -146,7 +181,11 @@ export function recordStage(s, t, q) {
     // The list shares the statement's left edge (second pass of 27 November; the English reading of the 0.35.0
     // preview, item 10: the statement, the list and the record's name stood on three left edges).
     lx = whoLeft;
-  nameText(L("记录的其余内容", "What else the record must hold"), lx, top, { align: "left", alpha: rr, size: NOTE });
+  nameText(L("记录的其余内容", "What else the record must hold"), lx, top, {
+    align: "left",
+    alpha: rr,
+    size: NOTE,
+  });
   // English, since the round-1 sheet, names no page aloud: the practice page, as 23.2 points to a page, its name with a
   // small page before it, at the heading's left in its row, short of the list's bar.
   if (en) {
@@ -156,8 +195,18 @@ export function recordStage(s, t, q) {
     nameText(page, pr, top, { align: "right", alpha: rr, size: NOTE });
   }
   let ix = lx;
-  [L("措施的期限", "The measure’s expiry"), L("接手的负责人", "Takeover owner"), L("回滚的条件", "Rollback condition")].forEach((name, i) => {
-    nameText(name, ix, top + head, { align: "left", alpha: q * completes(t, rest, 0.35 * (i + 1)), size: NOTE, color: P.muted, set: "record" });
+  [
+    L("措施的期限", "The measure’s expiry"),
+    L("接手的负责人", "Takeover owner"),
+    L("回滚的条件", "Rollback condition"),
+  ].forEach((name, i) => {
+    nameText(name, ix, top + head, {
+      align: "left",
+      alpha: q * completes(t, rest, 0.35 * (i + 1)),
+      size: NOTE,
+      color: P.muted,
+      set: "record",
+    });
     ix += measure(name, NOTE) + gap;
   });
   line(lx - 24, top + 22, lx - 24, top + head + 14, { color: P.line, width: WEIGHT, alpha: rr });
@@ -173,16 +222,19 @@ const VER = { top: 360, fix: 440, tiles: 520, mech: 680 };
 
 export function verifyStage(s, t, q) {
   if (q <= 0) return;
-  const [controlled, mustVerify, affected, downstream, fix, repeated, mustMech, mechanism] = ids(s, [
-      "controlled",
-      "must-verify",
-      "affected-data",
-      "downstream",
-      "verify-fix",
-      "repeated",
-      "must-mech",
-      "mechanism",
-    ]),
+  const [controlled, mustVerify, affected, downstream, fix, repeated, mustMech, mechanism] = ids(
+      s,
+      [
+        "controlled",
+        "must-verify",
+        "affected-data",
+        "downstream",
+        "verify-fix",
+        "repeated",
+        "must-mech",
+        "mechanism",
+      ],
+    ),
     lead = q * arrive(t, controlled);
   const ctl = L("风险控制住之后", "Once the risk is controlled"),
     cw = 60 + 24 + measure(ctl, LABEL),
@@ -212,8 +264,19 @@ export function verifyStage(s, t, q) {
   const r = q * arrive(t, repeated),
     dx = L(0, -40),
     gx = 1130 + dx;
-  [710, 790, 870].forEach((x, i) => box(x + dx - 14, VER.mech - 14, 28, 28, { fill: P.unknown, alpha: q * later(t, repeated, 0.3 * i), radius: 4 }));
-  nameText(L("同类的紧急例外反复出现", "Repeated emergency exceptions of one kind"), 790 + dx, L(VER.mech + 56, VER.mech + 70), { alpha: r, size: NOTE });
+  [710, 790, 870].forEach((x, i) =>
+    box(x + dx - 14, VER.mech - 14, 28, 28, {
+      fill: P.unknown,
+      alpha: q * later(t, repeated, 0.3 * i),
+      radius: 4,
+    }),
+  );
+  nameText(
+    L("同类的紧急例外反复出现", "Repeated emergency exceptions of one kind"),
+    790 + dx,
+    L(VER.mech + 56, VER.mech + 70),
+    { alpha: r, size: NOTE },
+  );
   // The correction's own two acts, said after its name (the whole check of 9 December: the stage held still 3.7 s while
   // 「核验修正、补全记录、复查原因」 was said, and the name above can lead its clause by no more than 0.3 s): a muted
   // line under 「核验修正」, on its words.
@@ -226,12 +289,21 @@ export function verifyStage(s, t, q) {
   const m = q * arrive(t, mustMech),
     mech = q * arrive(t, mechanism),
     mechName = L("机制问题", "A mechanism problem");
-  link(900 + dx, VER.mech, gx - 44, VER.mech, { width: WEIGHT, alpha: m, draw: { t, at: mustMech }, end: false });
+  link(900 + dx, VER.mech, gx - 44, VER.mech, {
+    width: WEIGHT,
+    alpha: m,
+    draw: { t, at: mustMech },
+    end: false,
+  });
   gearMark(gx, VER.mech, 26, { alpha: mech });
   // In ink, as every must line of the film stands (second pass of 27 November). One left edge for the block, as 25.8's
   // record stands: the must words and the mechanism's name both start after the bar, and the bar stands beside the must
   // words, on their words (the 035h reader, 28 November: 「必须当作」 started 24 px left of 「机制问题」 under it).
-  nameText(L("必须当作", "Must be handled"), gx + 84, VER.mech - 18, { align: "left", alpha: m, size: NOTE });
+  nameText(L("必须当作", "Must be handled"), gx + 84, VER.mech - 18, {
+    align: "left",
+    alpha: m,
+    size: NOTE,
+  });
   force("must", gx + 60, VER.mech - 18, 32, m);
   nameText(mechName, gx + 84, VER.mech + 22, { align: "left", alpha: mech });
 }
@@ -246,7 +318,12 @@ const MGR = { y: L(460, 445), x: L([480, 1440], [530, 1270]) };
 
 export function managersStage(s, t, q) {
   if (q <= 0) return;
-  const [managers, protect, exposers, mustNot] = ids(s, ["managers", "protect", "exposers", "must-not"]),
+  const [managers, protect, exposers, mustNot] = ids(s, [
+      "managers",
+      "protect",
+      "exposers",
+      "must-not",
+    ]),
     items = ids(s, ["punish", "rescue", "fault", "ceremony", "micro"]),
     lead = q * arrive(t, managers),
     [mx, ex] = MGR.x,
@@ -255,14 +332,30 @@ export function managersStage(s, t, q) {
   nameText(L("管理者", "Managers"), mx, y + 50, { alpha: lead, valign: "top" });
   const p = q * arrive(t, protect),
     e = q * arrive(t, exposers);
-  link(mx + 40, y, ex - 40, y, { color: P.authority, width: WEIGHT, alpha: p, draw: { t, at: protect }, end: false });
-  nameText(L("保护", "Protect"), (mx + ex) / 2, y - 56, { alpha: p, size: NOTE, color: P.authority });
+  link(mx + 40, y, ex - 40, y, {
+    color: P.authority,
+    width: WEIGHT,
+    alpha: p,
+    draw: { t, at: protect },
+    end: false,
+  });
+  nameText(L("保护", "Protect"), (mx + ex) / 2, y - 56, {
+    alpha: p,
+    size: NOTE,
+    color: P.authority,
+  });
   personMark(ex, y, { alpha: e, size: 1.33 });
-  nameText(L("如实暴露问题的人", ["People who honestly", "expose problems"]), ex, y + 50, { alpha: e, valign: "top" });
+  nameText(L("如实暴露问题的人", ["People who honestly", "expose problems"]), ex, y + 50, {
+    alpha: e,
+    valign: "top",
+  });
   const n = q * arrive(t, mustNot),
     names = [
       L("惩罚诚实的不确定", "Penalize honest uncertainty"),
-      L("让一个人的反复补救成为部门的常态", ["Make one person’s repeated rescue", "the department’s normal way of working"]),
+      L("让一个人的反复补救成为部门的常态", [
+        "Make one person’s repeated rescue",
+        "the department’s normal way of working",
+      ]),
       L("把指南用来事后挑错", "Use these guidelines for retrospective fault-finding"),
       L("做流于形式的评审", "Ceremonial review"),
       L("事无巨细地管控", "Micromanagement"),
@@ -285,12 +378,20 @@ export function managersStage(s, t, q) {
     // Second pass of 27 November: the third item 14 px under the second, as the second stands under the first, and level
     // with the second column's second item (the English reading of the 0.35.0 preview, item 10: 40 then 57 px, the
     // columns 16 px off).
-    rows = L([y + 120, y + 164, y + 208, y + 120, y + 164], [y + 130, y + 186.5, y + 243, y + 170, y + 243]),
+    rows = L(
+      [y + 120, y + 164, y + 208, y + 120, y + 164],
+      [y + 130, y + 186.5, y + 243, y + 170, y + 243],
+    ),
     last = two ? rows[2] : rows[4];
   force("must", bar, (rows[0] + last) / 2, last - rows[0] + 40, n);
   nameText(head, bar - 16, (rows[0] + last) / 2, { align: "right", alpha: n });
   names.forEach((name, i) =>
-    nameText(name, i < 3 ? colA : colB, rows[i], { align: "left", alpha: q * listArrive(t, items, i), size: NOTE, set: "not" }),
+    nameText(name, i < 3 ? colA : colB, rows[i], {
+      align: "left",
+      alpha: q * listArrive(t, items, i),
+      size: NOTE,
+      set: "not",
+    }),
   );
 }
 
@@ -309,7 +410,10 @@ export function managersStage(s, t, q) {
  * management system should be repaired before a member's capability is blamed", then the five: its stage cuts in on
  * "the management system" (scene 25's cuts), the five tiles' places stand at PLACE from the cut, two over three in the
  * order said, each coming to full ink with its name, and the way is drawn as the first case is named. */
-const CASE = L({ x: [720, 1200, 960], y: [410, 410, 524], w: 290 }, { x: [815, 1105, 670, 960, 1250], y: [410, 410, 524, 524, 524], w: 260 }),
+const CASE = L(
+    { x: [720, 1200, 960], y: [410, 410, 524], w: 290 },
+    { x: [815, 1105, 670, 960, 1250], y: [410, 410, 524, 524, 524], w: 260 },
+  ),
   CASE_H = 84,
   REP = { x: 960, repair: 670 },
   /* Where the way down to the management system leaves the cases: the foot of the middle tile of the last row, whose
@@ -319,15 +423,33 @@ const CASE = L({ x: [720, 1200, 960], y: [410, 410, 524], w: 290 }, { x: [815, 1
 
 export function repairStage(s, t, q) {
   if (q <= 0) return;
-  const [conflict, short, stall, should, repair, blame] = ids(s, ["conflict", "short", "stall", "should", "repair", "blame"]);
+  const [conflict, short, stall, should, repair, blame] = ids(s, [
+    "conflict",
+    "short",
+    "stall",
+    "should",
+    "repair",
+    "blame",
+  ]);
   if (en) {
     const named = [conflict, at(s, "drift"), short, stall, at(s, "mislead")];
-    ["Goals conflict", "Priorities drift", "Resources run short", "Decisions stall", "Interfaces mislead"].forEach((name, i) => {
+    [
+      "Goals conflict",
+      "Priorities drift",
+      "Resources run short",
+      "Decisions stall",
+      "Interfaces mislead",
+    ].forEach((name, i) => {
       const x = CASE.x[i],
         y = CASE.y[i],
         a = q * arrive(t, named[i]);
       // The placeholders stay under the film's place ink: at half ink they were firm marks waiting 4 s for their names.
-      box(x - CASE.w / 2, y - CASE_H / 2, CASE.w, CASE_H, { stroke: P.ink, width: WEIGHT, alpha: q * PLACE * (1 - a), radius: 8 });
+      box(x - CASE.w / 2, y - CASE_H / 2, CASE.w, CASE_H, {
+        stroke: P.ink,
+        width: WEIGHT,
+        alpha: q * PLACE * (1 - a),
+        radius: 8,
+      });
       tile(name, x, y, CASE.w, a, { edge: P.unknown, set: "cases", h: CASE_H });
     });
   } else {
@@ -337,16 +459,32 @@ export function repairStage(s, t, q) {
       [conflict, "目标冲突"],
       [soon(s, short, conflict), "资源不足"],
       [soon(s, stall, short), "决定停滞"],
-    ].forEach(([when, name], i) => tile(name, CASE.x[i], CASE.y[i], CASE.w, q * arrive(t, when), { edge: P.unknown, set: "cases", h: CASE_H }));
+    ].forEach(([when, name], i) =>
+      tile(name, CASE.x[i], CASE.y[i], CASE.w, q * arrive(t, when), {
+        edge: P.unknown,
+        set: "cases",
+        h: CASE_H,
+      }),
+    );
     // The guidelines' other cases, by name (picture words), at the right of the third case. The films session set
     // 「优先级反复变动」 and 「接口让人误判」 (27 November): 「优先级漂移」 was judged a calque that fails 達 by two independent
     // readers (the Chinese reading of the 85ea26e9 preview, and the sheets' reader), and 「接口误导」 read as the interface
     // doing the misleading. 25.11 ends the chapter: both stand within the words of 「原文还列了其他情形」, before the
     // chapter's fade.
     const fx = CASE.x[2] + CASE.w / 2 + 25;
-    nameText("其他情形", fx, CASE.y[2] - 30, { align: "left", alpha: q * arrive(t, further), size: NOTE });
+    nameText("其他情形", fx, CASE.y[2] - 30, {
+      align: "left",
+      alpha: q * arrive(t, further),
+      size: NOTE,
+    });
     ["优先级反复变动", "接口让人误判"].forEach((name, i) =>
-      nameText(name, fx, CASE.y[2] + 12 + i * 38, { align: "left", alpha: q * later(t, further, 0.15 * (i + 1)), size: NOTE, color: P.muted, set: "further" }),
+      nameText(name, fx, CASE.y[2] + 12 + i * 38, {
+        align: "left",
+        alpha: q * later(t, further, 0.15 * (i + 1)),
+        size: NOTE,
+        color: P.muted,
+        set: "further",
+      }),
     );
   }
   // The management system; and, before it is repaired, no blame on a member's capability.
@@ -360,7 +498,11 @@ export function repairStage(s, t, q) {
     rowLeft = Math.min(...row) - CASE.w / 2,
     rowRight = Math.max(...row) + CASE.w / 2;
   line(rowLeft, WAY_TOP, rowRight, WAY_TOP, { color: P.line, width: WEIGHT, alpha: q });
-  link(REP.x, WAY_TOP, REP.x, REP.repair - L(40, 56), { width: WEIGHT, alpha: q * arrive(t, wayAt), draw: { t, at: wayAt } });
+  link(REP.x, WAY_TOP, REP.x, REP.repair - L(40, 56), {
+    width: WEIGHT,
+    alpha: q * arrive(t, wayAt),
+    draw: { t, at: wayAt },
+  });
   if (!en) {
     // Blame at the left, said first; the management system at the way's foot with its should bar, said after it.
     tile("归咎于成员的能力", REP.x - 340, REP.repair, 280, b, { set: "blame" });
@@ -379,12 +521,24 @@ export function repairStage(s, t, q) {
     // 0 and -28.5); the box fits the wider line with 24 px each side and is as high as two lines, centred where the one
     // line stood, and the way down ends 8 px over it. Pass 035t: each part joins on its own words, the lines unchanged
     // (whole on the first line's first words, "should" stood 0.70 s and "be repaired" 0.94 s before them).
-    const parts = ["The management system ", "should ", "be repaired", " before a member’s ", "capability is blamed"],
+    const parts = [
+        "The management system ",
+        "should ",
+        "be repaired",
+        " before a member’s ",
+        "capability is blamed",
+      ],
       first = measure(parts.slice(0, 3).join(""), NOTE),
       wide = Math.max(first, measure(parts.slice(3).join("").trim(), NOTE)) + 2,
       left = REP.x - (wide + 48) / 2;
     force("should", left - 30, REP.repair, 64, sh);
-    box(left, REP.repair - 48, wide + 48, 96, { fill: P.row, stroke: P.ink, width: WEIGHT, alpha: r, radius: 8 });
+    box(left, REP.repair - 48, wide + 48, 96, {
+      fill: P.row,
+      stroke: P.ink,
+      width: WEIGHT,
+      alpha: r,
+      radius: 8,
+    });
     builtNote(
       t,
       s,

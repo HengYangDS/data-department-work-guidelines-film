@@ -35,7 +35,21 @@ scenes["27"] = function (s, t) {
     // 27.14 cuts in on 「只能委托给」, the words that name its gear and its first member; 27.13's picture holds to it.
     cut("delegated-ok"),
   ];
-  const stages = [evidenceStage, kindsStage, leadsStage, shelfStage, tiersStage, dStage, kindStage, withinStage, nextStage, thresholdStage, sameStage, stepStage, delegateStage];
+  const stages = [
+    evidenceStage,
+    kindsStage,
+    leadsStage,
+    shelfStage,
+    tiersStage,
+    dStage,
+    kindStage,
+    withinStage,
+    nextStage,
+    thresholdStage,
+    sameStage,
+    stepStage,
+    delegateStage,
+  ];
   stages.forEach((stage, i) => {
     const q = (i ? stageIn(t, cuts[i - 1]) : 1) * (i < cuts.length ? stageOut(t, cuts[i]) : 1);
     stage(s, t, q);

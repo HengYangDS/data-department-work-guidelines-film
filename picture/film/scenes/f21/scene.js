@@ -5,15 +5,22 @@
  * delivery, the Agent stops there as delegated, validity stays unproved, and the next step runs from the vendor (c.js).
  * Every change stands on an anchor of the script. */
 
-import { at } from '../../timing/anchors.js';
-import { stageIn, stageOut } from '../../timing/stages.js';
-import { scenes } from '../registry.js';
-import { dutyStage, firstStage } from './a.js';
-import { scopeStage } from './b.js';
-import { exploreStage, gapStage, nextStage } from './c.js';
+import { at } from "../../timing/anchors.js";
+import { stageIn, stageOut } from "../../timing/stages.js";
+import { scenes } from "../registry.js";
+import { dutyStage, firstStage } from "./a.js";
+import { scopeStage } from "./b.js";
+import { exploreStage, gapStage, nextStage } from "./c.js";
 
-scenes['21'] = function (s, t) {
-  const [values, scope, other, unknown, limit, explore] = ['values', 'scope', 'other', 'unknown', 'limit', 'explore'].map((v) => at(s, v)),
+scenes["21"] = function (s, t) {
+  const [values, scope, other, unknown, limit, explore] = [
+      "values",
+      "scope",
+      "other",
+      "unknown",
+      "limit",
+      "explore",
+    ].map((v) => at(s, v)),
     last = Math.min(limit, explore);
   firstStage(s, t, stageOut(t, values));
   dutyStage(s, t, stageIn(t, values) * stageOut(t, scope));

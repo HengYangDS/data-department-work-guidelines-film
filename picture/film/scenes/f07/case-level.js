@@ -4,7 +4,16 @@
  * standard level and kept from the high one (an extension); the six boundaries and the four checkpoints. Every change
  * stands on an anchor of the script. */
 
-import { TIER, WEIGHT, arrive, arriveAt, backtestCard, extensionTag, listArrive, saidAt } from "../../case/objects.js";
+import {
+  TIER,
+  WEIGHT,
+  arrive,
+  arriveAt,
+  backtestCard,
+  extensionTag,
+  listArrive,
+  saidAt,
+} from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
 import { box, stroke } from "../../drawing/strokes.js";
 import { cross } from "../../drawing/symbols.js";
@@ -130,15 +139,13 @@ export function caseTierStage(s, t, q) {
   // second comes 0.3 s before its anchor, on 「也」 / "and", where its clause begins, so the card's weight at the left
   // does not hold the stage over 90 px off for 1.5 s (1.6 s on the derived Chinese timing).
   const reasons = [task, uncertainty - 0.3];
-  [
-    L("跨了角色", "Crosses roles"),
-    L("有实质的不确定", "Carries material uncertainty"),
-  ].forEach((name, i) =>
-    nameText(name, TIER_X, 404 + i * 38, {
-      alpha: q * listArrive(t, reasons, i),
-      size: NOTE,
-      set: "reasons",
-    }),
+  [L("跨了角色", "Crosses roles"), L("有实质的不确定", "Carries material uncertainty")].forEach(
+    (name, i) =>
+      nameText(name, TIER_X, 404 + i * 38, {
+        alpha: q * listArrive(t, reasons, i),
+        size: NOTE,
+        set: "reasons",
+      }),
   );
   link(CASE_X + CASE_W + 20, 470, STD.x - TIER.w / 2 - 12, STD.y, {
     route: "hvh",

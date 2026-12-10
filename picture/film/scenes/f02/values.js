@@ -2,7 +2,14 @@
  * four failures, the nine functions it binds and who it binds, the work's six moves, and the map of the eight pages
  * that a reader opens from the question at hand. Every change stands on an anchor of the script. */
 
-import { WEIGHT, arrive, documentMark, listArrive, refusedName, tableMark } from "../../case/objects.js";
+import {
+  WEIGHT,
+  arrive,
+  documentMark,
+  listArrive,
+  refusedName,
+  tableMark,
+} from "../../case/objects.js";
 import { dot, line, measure } from "../../drawing/strokes.js";
 import { nameText } from "../../naming/names.js";
 import { P } from "../../palette.js";
@@ -60,8 +67,7 @@ export function valueStage(s, t, q) {
         width: WEIGHT,
         alpha: a,
       });
-      for (const dx of [-60, 0, 60])
-        dot(x + dx, my, 12, { color: P.ink, alpha: a });
+      for (const dx of [-60, 0, 60]) dot(x + dx, my, 12, { color: P.ink, alpha: a });
     }
     refusedName(name, x, my + side * 72, { alpha: a, set: "not-value" });
   });

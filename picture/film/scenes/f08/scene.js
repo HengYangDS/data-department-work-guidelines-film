@@ -66,13 +66,7 @@ const ROLE = {
 };
 function rolesStage(s, t, q) {
   if (q <= 0) return;
-  const [head, three, result, goes, own] = ids(s, [
-      "head",
-      "three",
-      "result",
-      "goes",
-      "own",
-    ]),
+  const [head, three, result, goes, own] = ids(s, ["head", "three", "result", "goes", "own"]),
     [complete, reviewLead, accept, researcher, taskLead] = ids(s, [
       "complete",
       "review-lead",
@@ -254,11 +248,7 @@ function laterStage(s, t, q) {
  * which may be one person where policy permits, joined under them to that one person; over the persons, the ways that
  * would read one role's authority from another's, each refused with a cross; the rule with its must bar at the foot. */
 const ROLE_X = [560, 960, 1360];
-const ROLE_MARK = [
-  { color: P.ink },
-  { color: P.authority },
-  { color: P.authority, outline: true },
-];
+const ROLE_MARK = [{ color: P.ink }, { color: P.authority }, { color: P.authority, outline: true }];
 function inferStage(s, t, q) {
   if (q <= 0) return;
   const roles = ids(s, ["lead", "owner", "acceptor"]),
@@ -396,12 +386,11 @@ function crossStage(s, t, q) {
     alpha: joint,
     size: NOTE,
   });
-  nameText(
-    L("交付附带哪些证据", "What evidence accompanies delivery"),
-    960,
-    640,
-    { color: P.muted, alpha: joint, size: NOTE },
-  );
+  nameText(L("交付附带哪些证据", "What evidence accompanies delivery"), 960, 640, {
+    color: P.muted,
+    alpha: joint,
+    size: NOTE,
+  });
   // End-to-end responsibility: one way from the row's start to its end.
   const whole = q * arrive(t, ends);
   link(470, 690, 1450, 690, {

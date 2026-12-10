@@ -34,8 +34,7 @@ export function backtestCard(
       radius: 10,
       dash: [10, 8],
     });
-  if (name > 0)
-    nameText(L("回测", "Backtest"), x + w / 2, y + 40, { alpha: alpha * name });
+  if (name > 0) nameText(L("回测", "Backtest"), x + w / 2, y + 40, { alpha: alpha * name });
   const curve = [];
   for (let i = 0; i <= 40; i++) {
     const q = i / 40;
@@ -45,8 +44,7 @@ export function backtestCard(
     ]);
   }
   path(curve, { draw, color: P.ink, alpha: alpha * (1 - on), width: WEIGHT });
-  if (on > 0)
-    path(curve, { color: P.unknown, alpha: alpha * on, width: WEIGHT });
+  if (on > 0) path(curve, { color: P.unknown, alpha: alpha * on, width: WEIGHT });
 }
 
 /* An Agent: the full film's diamond and hub, at the case world's stroke weight. */
@@ -173,35 +171,23 @@ export function recordMark(x, y, w, h, { alpha = 1, rows = 3 } = {}) {
 
 /* The full film's icons, redrawn at the case world's stroke weight so that every line of a case mark is 4 px: a person,
  * a document (a folded page: a text, a file or a report), a table, a gear (an action) and a seal (an authorization). */
-export function personMark(
-  x,
-  y,
-  { color = P.ink, alpha = 1, size = 1, outline = false } = {},
-) {
+export function personMark(x, y, { color = P.ink, alpha = 1, size = 1, outline = false } = {}) {
   const r = 15 * size;
   // An acceptor is drawn in outline (design.md §2, row 3): its head a ring, not a disc.
   if (outline)
-    stroke(
-      () => ctx.ellipse(x, y - r * 1.15, r - WEIGHT / 2, r - WEIGHT / 2, 0, 0, Math.PI * 2),
-      { color, alpha, width: WEIGHT },
-    );
-  else dot(x, y - r * 1.15, r, { color, alpha });
-  stroke(
-    () => ctx.arc(x, y + r * 1.9, r * 1.55, Math.PI * 1.08, Math.PI * 1.92),
-    {
+    stroke(() => ctx.ellipse(x, y - r * 1.15, r - WEIGHT / 2, r - WEIGHT / 2, 0, 0, Math.PI * 2), {
       color,
       alpha,
-      width: Math.max(WEIGHT, 3 * size),
-    },
-  );
+      width: WEIGHT,
+    });
+  else dot(x, y - r * 1.15, r, { color, alpha });
+  stroke(() => ctx.arc(x, y + r * 1.9, r * 1.55, Math.PI * 1.08, Math.PI * 1.92), {
+    color,
+    alpha,
+    width: Math.max(WEIGHT, 3 * size),
+  });
 }
-export function documentMark(
-  x,
-  y,
-  w,
-  h,
-  { alpha = 1, color = P.ink, rows = 3 } = {},
-) {
+export function documentMark(x, y, w, h, { alpha = 1, color = P.ink, rows = 3 } = {}) {
   const c = Math.min(22, w * 0.2),
     outline = () => {
       ctx.moveTo(x, y);
@@ -246,12 +232,7 @@ export function tableMark(x, y, w, h, { alpha = 1, rows = 3, cols = 3 } = {}) {
 }
 /* A gear (an action), or with `xs` several gears in one row drawn as one stroke: steps that move together are one
  * mark, named once, not a set of members each waiting for its own name. */
-export function gearMark(
-  x,
-  y,
-  r,
-  { alpha = 1, color = P.ink, turn = 0, xs = [x] } = {},
-) {
+export function gearMark(x, y, r, { alpha = 1, color = P.ink, turn = 0, xs = [x] } = {}) {
   stroke(
     () => {
       for (const cx of xs) {
@@ -300,7 +281,8 @@ export function stopMark(x, y, r, { alpha = 1 } = {}) {
 /* Several things of one kind seen as one mark: a pile of pages, its outlines offset, drawn as one stroke, so the pile is
  * named once and no page waits for a name of its own (a vendor's past deliveries). */
 export function pileMark(x, y, w, h, n, { alpha = 1, color = P.ink, step = 12 } = {}) {
-  for (let k = n - 1; k >= 0; k--) box(x + k * step, y - k * step, w, h, { fill: P.row, alpha, radius: 4 });
+  for (let k = n - 1; k >= 0; k--)
+    box(x + k * step, y - k * step, w, h, { fill: P.row, alpha, radius: 4 });
   stroke(
     () => {
       for (let k = n - 1; k >= 0; k--) ctx.roundRect(x + k * step, y - k * step, w, h, 4);

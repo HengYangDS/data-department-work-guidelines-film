@@ -45,7 +45,8 @@ const ids = (s, names) => names.map((v) => at(s, v));
 const widest = (v, size = LABEL) => Math.max(...[v].flat().map((x) => measure(x, size)));
 /* The first word of segment s that starts no more than `lead` seconds before `word` (as in f11): a mark keyed to it
  * enters within the owner's allowance of 1.5 s before its words. */
-const within = (s, word, lead = 1.3) => s.words.find((w) => w.start >= word - lead - 1e-6)?.start ?? word;
+const within = (s, word, lead = 1.3) =>
+  s.words.find((w) => w.start >= word - lead - 1e-6)?.start ?? word;
 
 /* Then and in hindsight (12.1): the case's series twice, at one scale on one time scale;
  * the four kinds of work, two by two, between the two views, each on its words, their names naming both views from the
@@ -74,8 +75,17 @@ function thenStage(s, t, q) {
   const work = ids(s, ["research", "events", "validation", "cross-source"]),
     [distinguish, then, hindsight] = ids(s, ["distinguish", "then", "hindsight"]),
     lead = q * arrive(t, work[0]);
-  [L("历史研究", "Historical research"), L("事件分析", "Event analysis"), L("模型验证", "Model validation"), L("跨来源比较", "Cross-source comparison")].forEach(
-    (name, i) => tile(name, WORK_X[i % 2], WORK_Y[Math.floor(i / 2)], WORK.w, q * listArrive(t, work, i), { set: "work", size: NOTE, h: WORK.h }),
+  [
+    L("历史研究", "Historical research"),
+    L("事件分析", "Event analysis"),
+    L("模型验证", "Model validation"),
+    L("跨来源比较", "Cross-source comparison"),
+  ].forEach((name, i) =>
+    tile(name, WORK_X[i % 2], WORK_Y[Math.floor(i / 2)], WORK.w, q * listArrive(t, work, i), {
+      set: "work",
+      size: NOTE,
+      h: WORK.h,
+    }),
   );
   illustrative(lead);
   const x = THEN.decisions[1];
@@ -83,7 +93,9 @@ function thenStage(s, t, q) {
   line(THEN.x0, THEN.axis, THEN.x1, THEN.axis, { color: P.line, width: WEIGHT, alpha: lead });
   line(THEN.x0, THEN.axis, THEN.x0, THEN.axis - 120, { color: P.line, width: WEIGHT, alpha: lead });
   trace(THEN.published(THEN.x0, x), { alpha: lead });
-  nameText(L("当时能够知道的", "What could have been known then"), (THEN.x0 + x) / 2, 252, { alpha: q * arrive(t, then) });
+  nameText(L("当时能够知道的", "What could have been known then"), (THEN.x0 + x) / 2, 252, {
+    alpha: q * arrive(t, then),
+  });
   // What is seen in hindsight: the whole history today, the corrected stretch over it in rust.
   const c = LATER,
     seen = q * arrive(t, hindsight),
@@ -97,12 +109,27 @@ function thenStage(s, t, q) {
   const revised = c.revised(a, b),
     [peakX, peakY] = revised.reduce((m, p) => (p[1] < m[1] ? p : m)),
     nameY = peakY - 36;
-  nameText(L("事后才看得到的", "What is seen in hindsight"), peakX, nameY, { alpha: seen, color: P.unknown });
+  nameText(L("事后才看得到的", "What is seen in hindsight"), peakX, nameY, {
+    alpha: seen,
+    color: P.unknown,
+  });
   // The decision's time splits both views: drawn in the view of then as "distinguish" is said, and in the view of
   // hindsight with its name, starting 36 px under the name's line so the name reads as the stretch's, not the line's.
   const split = q * arrive(t, distinguish);
-  link(x, c.axis + 8, x, nameY + 52, { color: P.authority, width: WEIGHT, alpha: seen, draw: { t, at: hindsight }, end: false });
-  link(x, THEN.axis + 8, x, THEN.axis - 120, { color: P.authority, width: WEIGHT, alpha: split, draw: { t, at: distinguish }, end: false });
+  link(x, c.axis + 8, x, nameY + 52, {
+    color: P.authority,
+    width: WEIGHT,
+    alpha: seen,
+    draw: { t, at: hindsight },
+    end: false,
+  });
+  link(x, THEN.axis + 8, x, THEN.axis - 120, {
+    color: P.authority,
+    width: WEIGHT,
+    alpha: split,
+    draw: { t, at: distinguish },
+    end: false,
+  });
 }
 
 /* Availability time (12.2): one value on a time line; the way it became accessible to the relevant user or system,
@@ -110,26 +137,47 @@ function thenStage(s, t, q) {
 const AXIS_Y = 620;
 function availabilityStage(s, t, q) {
   if (q <= 0) return;
-  const [time, value, relevant, queried] = ids(s, ["availability-time", "value", "relevant", "queried"]),
+  const [time, value, relevant, queried] = ids(s, [
+      "availability-time",
+      "value",
+      "relevant",
+      "queried",
+    ]),
     lead = q * arrive(t, time);
   line(300, AXIS_Y, 1620, AXIS_Y, { color: P.line, width: WEIGHT, alpha: lead });
   // The time it became accessible: a blue tick, named as the thought opens.
   line(1000, AXIS_Y - 18, 1000, AXIS_Y + 18, { color: P.evidence, width: WEIGHT, alpha: lead });
-  nameText(L("可得时间", "Availability time"), 1000, AXIS_Y + 50, { alpha: lead, color: P.evidence });
+  nameText(L("可得时间", "Availability time"), 1000, AXIS_Y + 50, {
+    alpha: lead,
+    color: P.evidence,
+  });
   const v = q * arrive(t, value),
     who = q * arrive(t, relevant);
   factMark(560, 420, { alpha: v });
   nameText(L("一个数值", "A value"), 560, 350, { alpha: v });
-  link(596, 420, 924, 420, { color: P.evidence, width: WEIGHT, alpha: who, draw: { t, at: relevant } });
+  link(596, 420, 924, 420, {
+    color: P.evidence,
+    width: WEIGHT,
+    alpha: who,
+    draw: { t, at: relevant },
+  });
   personMark(974, 430, { alpha: who });
   tableMark(1020, 398, 52, 40, { alpha: who, rows: 2, cols: 2 });
   nameText(L("相关的人或系统", "The relevant user or system"), 1004, 350, { alpha: who });
-  link(1000, 470, 1000, AXIS_Y - 22, { color: P.evidence, width: WEIGHT, alpha: who, draw: { t, at: relevant + 0.4 }, end: false });
+  link(1000, 470, 1000, AXIS_Y - 22, {
+    color: P.evidence,
+    width: WEIGHT,
+    alpha: who,
+    draw: { t, at: relevant + 0.4 },
+    end: false,
+  });
   // Not the time someone later queried it.
   const asked = q * arrive(t, queried);
   line(1440, AXIS_Y - 18, 1440, AXIS_Y + 18, { color: P.muted, width: WEIGHT, alpha: asked });
   cross(1440, AXIS_Y - 52, 26, { alpha: q * later(t, queried, 0.4), width: WEIGHT });
-  nameText(L("后来有人查询它的时间", "When someone later queried it"), 1440, AXIS_Y + 50, { alpha: asked });
+  nameText(L("后来有人查询它的时间", "When someone later queried it"), 1440, AXIS_Y + 50, {
+    alpha: asked,
+  });
 }
 
 /* What must be checked and explained (12.3), in three rows: in the middle, the revisions, backfills and restatements,
@@ -141,14 +189,23 @@ function availabilityStage(s, t, q) {
 // 640 to 1280 its ink stood 43 px left, and the stage 46 px left by lit pixels while 「修订、回填」 waited for 「和重述」
 // (the Chinese reading of 035s; 32 in 035r, the line then set whole); here 29 px (035t).
 const CHECK_CHART = chartOf({ x0: 660, x1: 1300, axis: 524, cy: 428, sy: 0.52 });
-const BIAS = L(["样本选择", "主体变更", "交易日历", "存续状态"], ["Sample selection", "Entity changes", "Trading calendars", "Survival status"]),
+const BIAS = L(
+    ["样本选择", "主体变更", "交易日历", "存续状态"],
+    ["Sample selection", "Entity changes", "Trading calendars", "Survival status"],
+  ),
   BIAS_X = [555, 825, 1095, 1365],
   // 28 px higher than the second pass set them, so the tiles stand about 36 px over the chart's axis, not 8 (the Chinese
   // reading of the 0.35.0 preview, finding 3).
   BIAS_Y = 272;
 function checkStage(s, t, q) {
   if (q <= 0) return;
-  const [check, revisions, four, explain, effects] = ids(s, ["check", "revisions", "four-biases", "explain", "effects"]),
+  const [check, revisions, four, explain, effects] = ids(s, [
+      "check",
+      "revisions",
+      "four-biases",
+      "explain",
+      "effects",
+    ]),
     lead = q * arrive(t, revisions),
     c = CHECK_CHART;
   // A short history with its revised stretch, the thing to check, standing from the stage's first word.
@@ -158,14 +215,27 @@ function checkStage(s, t, q) {
   // Each part in its place on its own words (035s; set whole, 「和重述」 stood 1.0 s before its words). English says the
   // three as one list since the round-1 sheet, "Revisions, backfills, restatements", on one line (439 px): broken after
   // its second comma, it left one of its three words on the last line (the engine's wrapping rule, 9 December).
-  const block = builtNote(t, s, ["revisions", L(["修订、回填", "和重述"], ["Revisions, backfills,", " restatements"])], 960, 562, {
-    alpha: q,
-    width: L(400, 460),
-    size: LABEL,
-    centred: true,
-    wholeLines: false,
-  });
-  force("must", block.left - 24, (block.top + block.bottom) / 2, block.bottom - block.top, q * arrive(t, check));
+  const block = builtNote(
+    t,
+    s,
+    ["revisions", L(["修订、回填", "和重述"], ["Revisions, backfills,", " restatements"])],
+    960,
+    562,
+    {
+      alpha: q,
+      width: L(400, 460),
+      size: LABEL,
+      centred: true,
+      wholeLines: false,
+    },
+  );
+  force(
+    "must",
+    block.left - 24,
+    (block.top + block.bottom) / 2,
+    block.bottom - block.top,
+    q * arrive(t, check),
+  );
   const heading = q * arrive(t, four);
   nameText(L("四种偏差", "Four sources of bias"), 960, BIAS_Y - 60, { alpha: heading });
   // English, since the round-1 sheet, names no page aloud: the data page, as 23.2 and 24.9 point to a page, a small
@@ -176,18 +246,40 @@ function checkStage(s, t, q) {
     nameText(PAGES[2][1], px + 40, BIAS_Y - 60, { align: "left", alpha: heading, size: NOTE });
   }
   BIAS.forEach((name, i) =>
-    tile(name, BIAS_X[i], BIAS_Y, 260, q * later(t, four, 0.35 * (i + 1)), { set: "bias", size: NOTE }),
+    tile(name, BIAS_X[i], BIAS_Y, 260, q * later(t, four, 0.35 * (i + 1)), {
+      set: "bias",
+      size: NOTE,
+    }),
   );
   // Broken after 「冲突」, so its two lines make an even block (the engine's wrapping rule; the Chinese reading of 26
   // November, finding 9).
-  const below = builtNote(t, s, ["effects", L(["缺失、延迟、冲突", "和异常的影响"], ["The effect of missingness,", " delay, conflict and anomalies"])], 960, 690, {
-    alpha: q,
-    width: 400,
-    size: LABEL,
-    centred: true,
-    wholeLines: false,
-  });
-  force("must", below.left - 24, (below.top + below.bottom) / 2, below.bottom - below.top, q * arrive(t, explain));
+  const below = builtNote(
+    t,
+    s,
+    [
+      "effects",
+      L(
+        ["缺失、延迟、冲突", "和异常的影响"],
+        ["The effect of missingness,", " delay, conflict and anomalies"],
+      ),
+    ],
+    960,
+    690,
+    {
+      alpha: q,
+      width: 400,
+      size: LABEL,
+      centred: true,
+      wholeLines: false,
+    },
+  );
+  force(
+    "must",
+    below.left - 24,
+    (below.top + below.bottom) / 2,
+    below.bottom - below.top,
+    q * arrive(t, explain),
+  );
 }
 
 /* A missing fact apart from an established timing defect (12.4), and commitments within the evidence (12.5). Above:
@@ -204,11 +296,18 @@ const TRAY = { top: 400, bottom: 564 },
   // wide (second pass of 27 November), so "Research and business commitments" stands on one line (488 px; no break of
   // it keeps the wrapping rule), and the evidence and the stated list stand 70 px further out to make room, so the two
   // names stand apart by the engine's estimate too (the derived rest check).
-  COMMIT = L({ x: 700, w: 370, from: 500, name: 510, bar: 1126, told: 1156 }, { x: 630, w: 540, from: 430, name: 440, bar: 1196, told: 1226 }),
+  COMMIT = L(
+    { x: 700, w: 370, from: 500, name: 510, bar: 1126, told: 1156 },
+    { x: 630, w: 540, from: 430, name: 440, bar: 1196, told: 1226 },
+  ),
   TOLD_Y = L([616, 658, 700], [600, 642, 698]);
 // English says "must be distinguished" before the defect, so its stage opens on "fact", the missing fact's last word:
 // the missing fact stands alone under 1.5 s before the defect's tray, and its name is never late for its words.
-export const apartOpen = (s) => L(() => at(s, "missing"), () => saidAt(s, "missing", "fact"))();
+export const apartOpen = (s) =>
+  L(
+    () => at(s, "missing"),
+    () => saidAt(s, "missing", "fact"),
+  )();
 function apartStage(s, t, q) {
   if (q <= 0) return;
   const [defect, apart] = ids(s, ["defect", "apart"]),
@@ -223,22 +322,67 @@ function apartStage(s, t, q) {
   const late = q * arrive(t, defect);
   box(1000, TRAY.top, 360, h, { stroke: P.line, width: WEIGHT, alpha: late, radius: 10 });
   line(1080, TRAY.top + 50, 1280, TRAY.top + 50, { color: P.line, width: WEIGHT, alpha: late });
-  line(1130, TRAY.top + 34, 1130, TRAY.top + 66, { color: P.authority, width: WEIGHT, alpha: late });
+  line(1130, TRAY.top + 34, 1130, TRAY.top + 66, {
+    color: P.authority,
+    width: WEIGHT,
+    alpha: late,
+  });
   line(1230, TRAY.top + 34, 1230, TRAY.top + 66, { color: P.unknown, width: WEIGHT, alpha: late });
-  nameText(L("已经确立的时间缺陷", ["An established", "timing defect"]), 1180, TRAY.bottom - L(36, 48), { alpha: late });
+  nameText(
+    L("已经确立的时间缺陷", ["An established", "timing defect"]),
+    1180,
+    TRAY.bottom - L(36, 48),
+    { alpha: late },
+  );
   force("must", 946, TRAY.top - 32, 28, q * arrive(t, apart));
   // Commitments within the evidence.
   const [commitments, evidence, state] = ids(s, ["commitments", "evidence", "state"]),
     told = ids(s, ["confidence", "alternatives", "unsupported"]),
     c = q * arrive(t, commitments),
     e = q * arrive(t, evidence);
-  box(COMMIT.x, 608, COMMIT.w, 96, { fill: P.row, stroke: P.ink, width: WEIGHT, alpha: c, radius: 8 });
-  nameText(L("研究和业务上的承诺", "Research and business commitments"), COMMIT.x + COMMIT.w / 2, 656, { alpha: c });
-  link(COMMIT.from, EVIDENCE_Y, COMMIT.x + COMMIT.w, EVIDENCE_Y, { color: P.evidence, width: WEIGHT, alpha: e, draw: { t, at: evidence }, end: false });
-  nameText(L("证据", "The evidence"), COMMIT.name, EVIDENCE_Y + 36, { align: "left", alpha: e, color: P.evidence });
-  force("must", COMMIT.bar, (TOLD_Y[0] + TOLD_Y[2]) / 2 + L(0, 6), L(110, 140), q * arrive(t, state));
-  [L("把握", "Confidence"), L("其他解释", "Alternative explanations"), L("数据支持不了的结论", ["The conclusions the data", "cannot support"])].forEach(
-    (name, i) => nameText(name, COMMIT.told, TOLD_Y[i], { align: "left", alpha: q * listArrive(t, told, i), size: NOTE, set: "stated" }),
+  box(COMMIT.x, 608, COMMIT.w, 96, {
+    fill: P.row,
+    stroke: P.ink,
+    width: WEIGHT,
+    alpha: c,
+    radius: 8,
+  });
+  nameText(
+    L("研究和业务上的承诺", "Research and business commitments"),
+    COMMIT.x + COMMIT.w / 2,
+    656,
+    { alpha: c },
+  );
+  link(COMMIT.from, EVIDENCE_Y, COMMIT.x + COMMIT.w, EVIDENCE_Y, {
+    color: P.evidence,
+    width: WEIGHT,
+    alpha: e,
+    draw: { t, at: evidence },
+    end: false,
+  });
+  nameText(L("证据", "The evidence"), COMMIT.name, EVIDENCE_Y + 36, {
+    align: "left",
+    alpha: e,
+    color: P.evidence,
+  });
+  force(
+    "must",
+    COMMIT.bar,
+    (TOLD_Y[0] + TOLD_Y[2]) / 2 + L(0, 6),
+    L(110, 140),
+    q * arrive(t, state),
+  );
+  [
+    L("把握", "Confidence"),
+    L("其他解释", "Alternative explanations"),
+    L("数据支持不了的结论", ["The conclusions the data", "cannot support"]),
+  ].forEach((name, i) =>
+    nameText(name, COMMIT.told, TOLD_Y[i], {
+      align: "left",
+      alpha: q * listArrive(t, told, i),
+      size: NOTE,
+      set: "stated",
+    }),
   );
 }
 
@@ -298,30 +442,60 @@ function testStage(s, t, q) {
   [earlier, revised].forEach((when, i) => {
     const c = SNAP[i],
       a = q * arrive(t, when);
-    box(c.x0 - 30, SNAP_TOP, 320, 120, { fill: P.row, stroke: P.line, width: WEIGHT, alpha: a, radius: 8 });
+    box(c.x0 - 30, SNAP_TOP, 320, 120, {
+      fill: P.row,
+      stroke: P.line,
+      width: WEIGHT,
+      alpha: a,
+      radius: 8,
+    });
     line(c.x0, c.axis, c.x1, c.axis, { color: P.line, width: WEIGHT, alpha: a });
     if (i === 0) trace(c.published(c.x0, c.x1), { alpha: a });
     else correction(c, a, { published: 0.62 });
-    nameText([L("更正前", "Earlier"), L("更正后", "Revised")][i], c.x0 + 130, SNAP_TOP + 148, { alpha: a });
+    nameText([L("更正前", "Earlier"), L("更正后", "Revised")][i], c.x0 + 130, SNAP_TOP + 148, {
+      alpha: a,
+    });
   });
   const cmp = q * arrive(t, compare);
-  link(SNAP[0].x1 + 36, SNAP_TOP + 70, SNAP[1].x0 - 36, SNAP_TOP + 70, { width: WEIGHT, alpha: cmp, draw: { t, at: compare }, end: false });
+  link(SNAP[0].x1 + 36, SNAP_TOP + 70, SNAP[1].x0 - 36, SNAP_TOP + 70, {
+    width: WEIGHT,
+    alpha: cmp,
+    draw: { t, at: compare },
+    end: false,
+  });
   nameText(L("比对", "Compare"), 960, SNAP_TOP + 40, { alpha: cmp, size: NOTE });
   // Each value's availability time, and the correction history at the line's end.
   const times = q * arrive(t, each);
   line(TIME.left, TIME.y, TIME.right, TIME.y, { color: P.line, width: WEIGHT, alpha: times });
   for (let i = 0; i < 7; i++) {
     const x = TIME.left + 40 + i * 60;
-    line(x, TIME.y - 16, x, TIME.y + 16, { color: P.evidence, width: WEIGHT, alpha: q * later(t, each, 0.1 * i) });
+    line(x, TIME.y - 16, x, TIME.y + 16, {
+      color: P.evidence,
+      width: WEIGHT,
+      alpha: q * later(t, each, 0.1 * i),
+    });
   }
-  nameText(L("每个数值的可得时间", "Each value's availability time"), (TIME.left + TIME.right) / 2, TIME.y + 44, { alpha: times });
+  nameText(
+    L("每个数值的可得时间", "Each value's availability time"),
+    (TIME.left + TIME.right) / 2,
+    TIME.y + 44,
+    { alpha: times },
+  );
   const kept = q * arrive(t, history);
   recordMark(RECORD_X, TIME.y - 60, 96, 120, { alpha: kept });
-  nameText(L("更正记录", "The correction history"), RECORD_X + 120, TIME.y, { align: "left", alpha: kept });
+  nameText(L("更正记录", "The correction history"), RECORD_X + 120, TIME.y, {
+    align: "left",
+    alpha: kept,
+  });
 }
 
 scenes["12"] = function (s, t) {
-  const [time, revisions, smallest, strong] = ids(s, ["availability-time", "revisions", "smallest", "strong"]),
+  const [time, revisions, smallest, strong] = ids(s, [
+      "availability-time",
+      "revisions",
+      "smallest",
+      "strong",
+    ]),
     missing = apartOpen(s),
     checked = revisions,
     // The stage is cut on the thought's first named thing: the strong result in Chinese, the test in English.

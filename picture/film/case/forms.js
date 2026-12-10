@@ -14,13 +14,7 @@ import { refusedName } from "./text.js";
 
 /* A count shown as pips beside a list's heading: the viewer sees how many items the list holds before they are said,
  * and each pip fills as its item arrives. */
-export function pips(
-  x,
-  y,
-  count,
-  filled,
-  { alpha = 1, color = P.ink, pitch = 34, r = 9 } = {},
-) {
+export function pips(x, y, count, filled, { alpha = 1, color = P.ink, pitch = 34, r = 9 } = {}) {
   const left = x - ((count - 1) * pitch) / 2;
   for (let i = 0; i < count; i++) {
     const q = clamp(filled[i] ?? 0);
@@ -30,8 +24,7 @@ export function pips(
 }
 /* The force of a rule, in the guidelines' three words: a solid bar for must, a hollow one for should, none for may. */
 export function force(kind, x, y, h, alpha) {
-  if (kind === "must")
-    box(x, y - h / 2, 8, h, { fill: P.authority, alpha, radius: 2 });
+  if (kind === "must") box(x, y - h / 2, 8, h, { fill: P.authority, alpha, radius: 2 });
   if (kind === "should")
     box(x, y - h / 2, 10, h, {
       stroke: P.authority,
@@ -66,10 +59,7 @@ export const tileAt = (i, cy) => ({
 });
 /* Each tile holds its page's name, so no tile stands unnamed; `lit` picks out the page a chapter opens, and `inked`
  * raises each tile's outline to ink, one tile after another. */
-export function pageMap(
-  cy,
-  { alpha = 1, lit = -1, lift = 0, inked = [] } = {},
-) {
+export function pageMap(cy, { alpha = 1, lit = -1, lift = 0, inked = [] } = {}) {
   PAGES.forEach(([zh, english], i) => {
     const tile = tileAt(i, cy),
       ink = clamp(inked[i] ?? 0);
@@ -193,7 +183,8 @@ export function ruleRow(v, x, y, alpha, { kind = "must", size = NOTE, align = "c
   const lines = Array.isArray(v) ? v : [v],
     w = Math.max(...lines.map((line) => measure(line, size))),
     left = align === "left" ? x : x - w / 2;
-  if (kind === "must" || kind === "should") force(kind, left - 24, y, rowBar(size, lines.length - 1), alpha);
+  if (kind === "must" || kind === "should")
+    force(kind, left - 24, y, rowBar(size, lines.length - 1), alpha);
   return nameText(v, x, y, { alpha, size, align });
 }
 
@@ -235,7 +226,14 @@ export function tile(
  * The fourth part holds the stop conditions behind a rust strip. Returns each part's top and bottom. */
 export function delegationCard(left, right, top, bottom, alpha, { strip = alpha } = {}) {
   const h = (bottom - top) / 4,
-    parts = openBoard(left, right, top, bottom, alpha, [1, 2, 3].map((k) => top + k * h));
+    parts = openBoard(
+      left,
+      right,
+      top,
+      bottom,
+      alpha,
+      [1, 2, 3].map((k) => top + k * h),
+    );
   const [s0, s1] = parts[3];
   box(left + 18, s0 + 16, 8, s1 - s0 - 32, { fill: P.unknown, alpha: strip, radius: 2 });
   return parts;

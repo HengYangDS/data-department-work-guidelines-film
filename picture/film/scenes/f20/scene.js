@@ -49,7 +49,12 @@ const widest = (v, size = LABEL) => Math.max(...[v].flat().map((x) => measure(x,
 const CARD = chartOf({ x0: 750, x1: 1170, axis: 570, cy: 500, sy: 0.32 });
 function returnsStage(s, t, q) {
   if (q <= 0) return;
-  const [returns, researcher, actual, summary] = ids(s, ["returns", "researcher", "actual", "summary"]),
+  const [returns, researcher, actual, summary] = ids(s, [
+      "returns",
+      "researcher",
+      "actual",
+      "summary",
+    ]),
     lead = q * Math.max(opens(t, s), arrive(t, returns));
   illustrative(lead);
   // The card at the centre, the researcher above it with his way down to it, the Agent's summary below it on its own
@@ -62,7 +67,11 @@ function returnsStage(s, t, q) {
   const r = q * arrive(t, researcher);
   personMark(960, 330, { alpha: r });
   nameText(L("研究员", "The researcher"), 920, 330, { align: "right", alpha: r });
-  link(960, 362, 960, 422, { width: WEIGHT, alpha: q * arrive(t, actual), draw: { t, at: actual } });
+  link(960, 362, 960, 422, {
+    width: WEIGHT,
+    alpha: q * arrive(t, actual),
+    draw: { t, at: actual },
+  });
   const m = q * arrive(t, summary);
   documentMark(880, 670, 70, 88, { alpha: m, rows: 3 });
   agentMark(1050, 714, { alpha: m });
@@ -142,15 +151,27 @@ function threeStage(s, t, q) {
   if (en) {
     const pileX = FRONT[0] - 2 * PAGE.step + (PAGE.w + 2 * PAGE.step) / 2;
     tile(PAGES[5][1], pileX, L(256, 296), 384, lead, { edge: P.authority, h: 72, set: "pages" });
-    link(pileX, L(294, 334), pileX, FRONT[1] - 2 * PAGE.step - 2, { width: WEIGHT, alpha: lead, end: false });
+    link(pileX, L(294, 334), pileX, FRONT[1] - 2 * PAGE.step - 2, {
+      width: WEIGHT,
+      alpha: lead,
+      end: false,
+    });
   }
   // The way leaves the front page alone, down and across to the column's first row; each later row's way down the
   // column is drawn as it is said, so no part of the way waits for a name.
   const g = q * arrive(t, version),
     wayX = FRONT[0] + PAGE.w / 2;
-  link(wayX, FRONT[1] + PAGE.h + 4, SPINE_X, ROW_Y[0], { route: "vhv", mid: BEND_Y, width: WEIGHT, alpha: g, draw: { t, at: version }, end: false });
+  link(wayX, FRONT[1] + PAGE.h + 4, SPINE_X, ROW_Y[0], {
+    route: "vhv",
+    mid: BEND_Y,
+    width: WEIGHT,
+    alpha: g,
+    draw: { t, at: version },
+    end: false,
+  });
   const place = (i) => [SPINE_X, ROW_Y[i]],
-    drop = (i, alpha) => i && line(SPINE_X, ROW_Y[i - 1], SPINE_X, ROW_Y[i], { color: P.line, width: WEIGHT, alpha });
+    drop = (i, alpha) =>
+      i && line(SPINE_X, ROW_Y[i - 1], SPINE_X, ROW_Y[i], { color: P.line, width: WEIGHT, alpha });
   [
     L("核验在当前版本上运行", "Verification ran on the current version"),
     L("说法是否超出证据", "The claim stays inside its evidence"),
@@ -162,14 +183,24 @@ function threeStage(s, t, q) {
     link(x, y, x + 30, y, { width: WEIGHT, alpha: a, end: false });
     // Each tick is drawn on its check's own words; the first check's name arrives before them, with its clause.
     check(x + 56, y, 26, { alpha: a, draw: { t, at: i ? items[i] : said }, width: WEIGHT });
-    nameText(v, x + 90, y, { align: "left", alpha: a * listLevel(t, items, i), set: "checks", size: CHECK_SIZE });
+    nameText(v, x + 90, y, {
+      align: "left",
+      alpha: a * listLevel(t, items, i),
+      set: "checks",
+      size: CHECK_SIZE,
+    });
   });
   const r = q * (en ? completes(t, approval, 0.3) : arrive(t, rest)),
     [rx, ry] = place(3);
   drop(3, Math.min(r, g));
   link(rx, ry, rx + 30, ry, { width: WEIGHT, alpha: r, end: false });
   documentMark(rx + 40, ry - 20, 32, 40, { alpha: r, rows: 2 });
-  nameText(L("细目见原文", "In the guidelines"), rx + 90, ry, { align: "left", alpha: r, color: P.muted, size: CHECK_SIZE });
+  nameText(L("细目见原文", "In the guidelines"), rx + 90, ry, {
+    align: "left",
+    alpha: r,
+    color: P.muted,
+    size: CHECK_SIZE,
+  });
 }
 
 /* Checked output enters the authoritative system with its source and limits before it is a team fact (20.3): the
@@ -182,7 +213,9 @@ function enteredStage(s, t, q) {
     lead = q * arrive(t, output),
     // In Chinese the source and the system come with their clause's first words, 「也要」 and 「来源和限度」, so the
     // checked output does not stand alone for over 1.5 s (the engine's cover gates).
-    [srcAt, sysAt] = en ? [source, entered] : [cue(s, "也要", "its source"), cue(s, "来源和限度", "that work's authoritative system")],
+    [srcAt, sysAt] = en
+      ? [source, entered]
+      : [cue(s, "也要", "its source"), cue(s, "来源和限度", "that work's authoritative system")],
     // The four stand in one column down the centre, top to bottom, each named at its right, so the column stands
     // centred whichever end the edition names first (D-69, design.md §14 rule 3; the engine's gates).
     // The English column 30 px further left since the English audit of 9 December: its finished state stood 50.7 px
@@ -202,17 +235,26 @@ function enteredStage(s, t, q) {
   nameText(L("检查过的输出", "Checked output"), RIGHT, 350 + DY, { align: "left", alpha: lead });
   const src = q * arrive(t, srcAt);
   recordMark(X - 40, 430 + DY, 80, 100, { alpha: src, rows: 3 });
-  nameText(L("来源和限度", "Its source and limits"), LEFT, 480 + DY, { align: "right", alpha: src });
+  nameText(L("来源和限度", "Its source and limits"), LEFT, 480 + DY, {
+    align: "right",
+    alpha: src,
+  });
   const sys = q * arrive(t, sysAt);
   tableMark(X - 50, 570 + DY, 100, 80, { alpha: sys, rows: 3, cols: 3 });
-  nameText(L("这项工作的权威系统", "That work’s authoritative system"), RIGHT, 610 + DY, { align: "left", alpha: sys });
+  nameText(L("这项工作的权威系统", "That work’s authoritative system"), RIGHT, 610 + DY, {
+    align: "left",
+    alpha: sys,
+  });
   // The team's fact on its own words, which in Chinese open with 「长期作为」, before the anchor's 「团队的事实」.
   const factAt = cue(s, "长期作为团队的事实", "a durable team fact"),
     ring = q * arrive(t, factAt),
     solid = later(t, Math.max(source, entered), 0.25);
   neededRing(X, 730 + DY, { alpha: ring * (1 - solid), r: 30 });
   factMark(X, 730 + DY, { alpha: ring * solid });
-  nameText(L("长期作为团队的事实", "A durable team fact"), LEFT, 730 + DY, { align: "right", alpha: ring });
+  nameText(L("长期作为团队的事实", "A durable team fact"), LEFT, 730 + DY, {
+    align: "right",
+    alpha: ring,
+  });
   way(399, 426, output, srcAt);
   way(534, 566, srcAt, sysAt);
   way(654, 696, sysAt, factAt);

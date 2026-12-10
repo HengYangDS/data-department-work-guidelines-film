@@ -95,23 +95,50 @@ function beforeStage(s, t, q) {
   // The comparison's gear and tick stand with the stage, so the chapter opens whole; the name joins on its words.
   gearMark(START_X, TIME_Y - 70, 24, { alpha: lead });
   line(START_X, TIME_Y - 16, START_X, TIME_Y + 16, { color: P.ink, width: WEIGHT, alpha: lead });
-  nameText(L("比对开始", "The comparison starts"), START_X, TIME_Y + 46, { alpha: q * arrive(t, comparison) });
+  nameText(L("比对开始", "The comparison starts"), START_X, TIME_Y + 46, {
+    alpha: q * arrive(t, comparison),
+  });
   const before = q * arrive(t, first),
     // In Chinese the stretch stands from the stage's first word, 0.5 s before 「之前」, the word it shows, so the start
     // does not stand alone at the right (the engine's mass, 26 November: +106 px for 1.5 s when it came on 「之前」).
-    stretch = q * arrive(t, L(() => comparison, () => first)());
+    stretch =
+      q *
+      arrive(
+        t,
+        L(
+          () => comparison,
+          () => first,
+        )(),
+      );
   line(TIME_LEFT, TIME_Y, START_X - 40, TIME_Y, { color: P.ink, width: WEIGHT, alpha: stretch });
-  nameText(L("几件事要先做到", "A few things come first"), (TIME_LEFT + START_X - 40) / 2, TIME_Y + 46, { alpha: before });
+  nameText(
+    L("几件事要先做到", "A few things come first"),
+    (TIME_LEFT + START_X - 40) / 2,
+    TIME_Y + 46,
+    { alpha: before },
+  );
   // What is made visible first, each on its words, standing over the stretch before the start.
-  [L("承诺", "The commitment"), L("负责人", "Owner"), L("完成条件", ["Completion", "condition"])].forEach((name, i) => {
+  [
+    L("承诺", "The commitment"),
+    L("负责人", "Owner"),
+    L("完成条件", ["Completion", "condition"]),
+  ].forEach((name, i) => {
     const a = q * arrive(t, items[i]);
     line(ITEM_X[i], STEM_TOP, ITEM_X[i], TIME_Y - 4, { color: P.line, width: WEIGHT, alpha: a });
-    tile(name, ITEM_X[i], ITEM_Y, 220, a, { edge: P.ink, h: TILE_H, size: L(LABEL, NOTE), set: "visible" });
+    tile(name, ITEM_X[i], ITEM_Y, 220, a, {
+      edge: P.ink,
+      h: TILE_H,
+      size: L(LABEL, NOTE),
+      set: "visible",
+    });
   });
   // Made visible first: the must bar and its words, over the three.
   const vis = q * arrive(t, visible);
   force("must", FIRST_LEFT + 26, MUST_Y, 32, vis);
-  nameText(L("必须先讲明", "Must be made visible"), FIRST_LEFT + 50, MUST_Y, { align: "left", alpha: vis });
+  nameText(L("必须先讲明", "Must be made visible"), FIRST_LEFT + 50, MUST_Y, {
+    align: "left",
+    alpha: vis,
+  });
   // The form, which may shrink with risk: a page that shrinks to three fifths about its foot. Its names stand 14 px
   // lower and the page is 8 px shorter, so the finished stage, whose top they are, stands lower (the 035k readers: still
   // 36 to 44 px high at rest); its gloss keeps 23 px over the must line.
@@ -137,9 +164,20 @@ function beforeStage(s, t, q) {
   nameText(L("信任链", "The chain of trust"), xs[5] + 20, cy + 44, { align: "right", alpha: c });
   // The way that skips the second ring, its name beside the way's top, right of it.
   const sk = q * arrive(t, skip);
-  link(xs[0], cy - 22, xs[2], cy - 22, { route: "vhv", mid: cy - 48, width: WEIGHT, alpha: sk, draw: { t, at: skip }, end: false });
+  link(xs[0], cy - 22, xs[2], cy - 22, {
+    route: "vhv",
+    mid: cy - 48,
+    width: WEIGHT,
+    alpha: sk,
+    draw: { t, at: skip },
+    end: false,
+  });
   cross(xs[1], cy - 48, 26, { alpha: q * later(t, skip, 0.4), width: WEIGHT });
-  nameText(L("跳过任何一环", "Skip a link"), xs[2] + 20, cy - 48, { align: "left", alpha: sk, size: NOTE });
+  nameText(L("跳过任何一环", "Skip a link"), xs[2] + 20, cy - 48, {
+    align: "left",
+    alpha: sk,
+    size: NOTE,
+  });
 }
 
 /* Before a change (14.3): the six things checked, each ticked as it is said, in three centred rows under the
@@ -184,8 +222,17 @@ function checksStage(s, t, q) {
   CHECK_ROWS.forEach((row, r) => {
     let x = 960 - rowW(row) / 2;
     for (const i of row) {
-      check(x + 13, CHECK_Y[r], 26, { alpha: q * arrive(t, items[i]), draw: { t, at: items[i] }, width: WEIGHT });
-      nameText(names[i], x + 40, CHECK_Y[r], { align: "left", alpha: q * arrive(t, items[i]) * listLevel(t, items, i), size: NOTE, set: "checks" });
+      check(x + 13, CHECK_Y[r], 26, {
+        alpha: q * arrive(t, items[i]),
+        draw: { t, at: items[i] },
+        width: WEIGHT,
+      });
+      nameText(names[i], x + 40, CHECK_Y[r], {
+        align: "left",
+        alpha: q * arrive(t, items[i]) * listLevel(t, items, i),
+        size: NOTE,
+        set: "checks",
+      });
       x += itemW[i] + CHECK_GAP;
     }
   });
@@ -203,7 +250,9 @@ function checksStage(s, t, q) {
   );
   box(BLOCK_X - 6, PATH.y - 36, 12, 72, { fill: P.unknown, alpha: b, radius: 3 });
   // Under the blocker's beat (52 px), clear of it by 10 px and more.
-  nameText(L(["关键路径上的阻碍"], ["A critical-path blocker"]), BLOCK_X, PATH.y + 86, { alpha: b });
+  nameText(L(["关键路径上的阻碍"], ["A critical-path blocker"]), BLOCK_X, PATH.y + 86, {
+    alpha: b,
+  });
   const e = q * arrive(t, exposed),
     said = L("必须讲出来", "Must be exposed");
   beats(t, BLOCK_X, PATH.y, 52, [exposed], { alpha: b, color: P.unknown });
@@ -244,15 +293,26 @@ function scopeStage(s, t, q) {
   boundaryFrame(SCOPE.x - hw, SCOPE.y - hh, SCOPE.x + hw, SCOPE.y + hh, { alpha: lead });
   gearMark(SCOPE.x, SCOPE.y, 24, { alpha: lead });
   // Its name is keyed to its own words, said just before the cut, so it stands whole as the stage opens.
-  nameText(L("范围或风险", "Scope or risk"), SCOPE.x, SCOPE.y - 122, { alpha: q * arrive(t, scope) });
-  nameText(L("实质改变", "Materially changes"), SCOPE.x, SCOPE.y + 126, { alpha: lead, color: P.muted });
+  nameText(L("范围或风险", "Scope or risk"), SCOPE.x, SCOPE.y - 122, {
+    alpha: q * arrive(t, scope),
+  });
+  nameText(L("实质改变", "Materially changes"), SCOPE.x, SCOPE.y + 126, {
+    alpha: lead,
+    color: P.muted,
+  });
   // Back to the authorized decision owner.
   const o = q * arrive(t, owner),
     w = q * arrive(t, Math.min(back, owner)),
     ownerName = L("经授权的决策负责人", "The authorized decision owner"),
     nameRight = OWNER.x - 40,
     size = NOTE;
-  link(SCOPE.x + 164, SCOPE.y - 30, OWNER.x, OWNER.y + 34, { route: "hv", color: P.authority, width: WEIGHT, alpha: w, draw: { t, at: Math.min(back, owner) } });
+  link(SCOPE.x + 164, SCOPE.y - 30, OWNER.x, OWNER.y + 34, {
+    route: "hv",
+    color: P.authority,
+    width: WEIGHT,
+    alpha: w,
+    draw: { t, at: Math.min(back, owner) },
+  });
   personMark(OWNER.x, OWNER.y, { color: P.authority, alpha: o });
   force("must", nameRight - widest(ownerName, size) - 24, OWNER.y, 32, o);
   nameText(ownerName, nameRight, OWNER.y, { align: "right", alpha: o, size });
@@ -263,17 +323,34 @@ function scopeStage(s, t, q) {
     decision = L("解决它的决定", "The decision that resolves it"),
     rx = RECORD.left + RECORD.w / 2;
   nameText(decision, nameRight, OWNER.y + 60, { align: "right", alpha: dec, size });
-  nameText(L("改变", "The change"), rx - 14, SCOPE.y - 60, { align: "right", alpha: c, size: NOTE });
-  link(SCOPE.x - 164, SCOPE.y, rx, RECORD.top + RECORD.h + 8, { route: "hv", width: WEIGHT, alpha: rec, draw: { t, at: record } });
-  // The gold way from the decision runs along its row to the record's right side, clear of the names over it.
-  link(nameRight - widest(decision, size) - 12, OWNER.y + 60, RECORD.left + RECORD.w + 8, OWNER.y + 60, {
+  nameText(L("改变", "The change"), rx - 14, SCOPE.y - 60, {
+    align: "right",
+    alpha: c,
+    size: NOTE,
+  });
+  link(SCOPE.x - 164, SCOPE.y, rx, RECORD.top + RECORD.h + 8, {
+    route: "hv",
     width: WEIGHT,
     alpha: rec,
     draw: { t, at: record },
-    color: P.authority,
   });
+  // The gold way from the decision runs along its row to the record's right side, clear of the names over it.
+  link(
+    nameRight - widest(decision, size) - 12,
+    OWNER.y + 60,
+    RECORD.left + RECORD.w + 8,
+    OWNER.y + 60,
+    {
+      width: WEIGHT,
+      alpha: rec,
+      draw: { t, at: record },
+      color: P.authority,
+    },
+  );
   recordMark(RECORD.left, RECORD.top, RECORD.w, RECORD.h, { alpha: rec });
-  nameText(L("现有的工作记录", ["The existing", "work record"]), rx, RECORD.top - L(28, 48), { alpha: rec });
+  nameText(L("现有的工作记录", ["The existing", "work record"]), rx, RECORD.top - L(28, 48), {
+    alpha: rec,
+  });
 }
 
 /* The five questions to answer before acting (14.5), on the delivery page: one list page with as many rows as the
@@ -291,11 +368,19 @@ function questionsStage(s, t, q) {
   documentMark(870, 392, 180, 236, { alpha: lead, rows: 0 });
   for (let k = 0; k < 5; k++) {
     const ry = 392 + 66 + k * 34;
-    line(898, ry, 898 + (k % 2 ? 80 : 112), ry, { color: P.ink, width: WEIGHT, alpha: q * later(t, open, 0.1 + 0.15 * k) });
+    line(898, ry, 898 + (k % 2 ? 80 : 112), ry, {
+      color: P.ink,
+      width: WEIGHT,
+      alpha: q * later(t, open, 0.1 + 0.15 * k),
+    });
   }
   nameText(L("动手前要回答的五个问题", "Five questions before acting"), 960, 664, { alpha: lead });
   const p = q * arrive(t, page);
-  tile(L("执行与交付", "Execution and Delivery"), 960, 300, 384, p, { edge: P.authority, h: 96, set: "pages" });
+  tile(L("执行与交付", "Execution and Delivery"), 960, 300, 384, p, {
+    edge: P.authority,
+    h: 96,
+    set: "pages",
+  });
   link(960, 348, 960, 394, { width: WEIGHT, alpha: p, draw: { t, at: page }, end: false });
 }
 

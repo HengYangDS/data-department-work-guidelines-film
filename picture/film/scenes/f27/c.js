@@ -51,7 +51,18 @@ const NEXT = { y: 380, from: 480, to: 1440 },
   S_X = L(1250, 1220);
 export function nextStage(s, t, q) {
   if (q <= 0) return;
-  const [aAndS, nextGrade, requiresB, forA, sameItem, twoPieces, forS, responsibility, delegated, fullCycle] = ids(s, [
+  const [
+      aAndS,
+      nextGrade,
+      requiresB,
+      forA,
+      sameItem,
+      twoPieces,
+      forS,
+      responsibility,
+      delegated,
+      fullCycle,
+    ] = ids(s, [
       "a-and-s",
       "next-grade",
       "requires-b",
@@ -68,7 +79,11 @@ export function nextStage(s, t, q) {
   line(NEXT.from, OWN_Y, NEXT.to, OWN_Y, { color: P.ink, width: WEIGHT, alpha: lead });
   nameText(L("本职级", "The member’s grade"), 960, OWN_Y + 52, { alpha: lead, size: NOTE });
   const n = q * arrive(t, nextGrade);
-  line(NEXT.from, NEXT.y, NEXT.to, NEXT.y, { color: P.ink, width: WEIGHT, alpha: Math.max(n, lead * 0.62) });
+  line(NEXT.from, NEXT.y, NEXT.to, NEXT.y, {
+    color: P.ink,
+    width: WEIGHT,
+    alpha: Math.max(n, lead * 0.62),
+  });
   nameText(L("上一职级", "The next grade"), 960, NEXT.y - 40, { alpha: n, size: NOTE });
   letterTile("A", A_X, 270, lead);
   letterTile("S", S_X, 270, lead);
@@ -87,36 +102,73 @@ export function nextStage(s, t, q) {
   // A: the same item of capability, in two different pieces of work.
   // What the next grade adds, on its step: an item of capability (an open square) and a responsibility (a gear).
   const item = q * arrive(t, sameItem);
-  box(A_X - 13, NEXT.y - 13, 26, 26, { fill: P.ground, stroke: P.ink, width: WEIGHT, alpha: item, radius: 2 });
-  nameText(L("同一项能力", "The same item of capability"), A_X, NEXT.y + 48, { alpha: item, size: NOTE });
+  box(A_X - 13, NEXT.y - 13, 26, 26, {
+    fill: P.ground,
+    stroke: P.ink,
+    width: WEIGHT,
+    alpha: item,
+    radius: 2,
+  });
+  nameText(L("同一项能力", "The same item of capability"), A_X, NEXT.y + 48, {
+    alpha: item,
+    size: NOTE,
+  });
   const two = q * arrive(t, twoPieces);
   // Two pieces of work side by side, touching, one mark named once; the item shows in each.
-  link(A_X, NEXT.y + 76, A_X, 500, { width: WEIGHT, alpha: Math.min(two, item), draw: { t, at: Math.max(twoPieces, sameItem) }, end: false });
+  link(A_X, NEXT.y + 76, A_X, 500, {
+    width: WEIGHT,
+    alpha: Math.min(two, item),
+    draw: { t, at: Math.max(twoPieces, sameItem) },
+    end: false,
+  });
   [A_X - 26, A_X + 26].forEach((x) => documentMark(x - 26, 504, 52, 64, { alpha: two, rows: 2 }));
-  nameText(L("至少两件不同的工作", ["At least two different", "pieces of work"]), A_X, 604, { alpha: two, size: NOTE, valign: "top" });
+  nameText(L("至少两件不同的工作", ["At least two different", "pieces of work"]), A_X, 604, {
+    alpha: two,
+    size: NOTE,
+    valign: "top",
+  });
   // S: a responsibility of the next grade, delegated and carried for a full cycle.
   const r = q * arrive(t, responsibility),
     d = q * arrive(t, delegated),
     c = q * arrive(t, fullCycle);
   gearMark(S_X, NEXT.y, 18, { alpha: r });
   nameText(L("一项责任", "A responsibility"), S_X, NEXT.y + 48, { alpha: r, size: NOTE });
-  link(S_X, NEXT.y + 76, S_X, 512, { color: P.authority, width: WEIGHT, alpha: Math.min(d, r), draw: { t, at: Math.max(delegated, responsibility) } });
-  nameText(L("委托给本人", "Delegated"), S_X + 26, 470, { align: "left", alpha: d, size: NOTE, color: P.authority });
+  link(S_X, NEXT.y + 76, S_X, 512, {
+    color: P.authority,
+    width: WEIGHT,
+    alpha: Math.min(d, r),
+    draw: { t, at: Math.max(delegated, responsibility) },
+  });
+  nameText(L("委托给本人", "Delegated"), S_X + 26, 470, {
+    align: "left",
+    alpha: d,
+    size: NOTE,
+    color: P.authority,
+  });
   gearMark(S_X, 548, 20, { alpha: d, turn: turning(t, delegated) });
   cycleRing(S_X, 548, 40, { alpha: c });
-  nameText(L("一个完整周期", "Carried it for a full cycle"), S_X, 604, { alpha: c, size: NOTE, valign: "top" });
+  nameText(L("一个完整周期", "Carried it for a full cycle"), S_X, 604, {
+    alpha: c,
+    size: NOTE,
+    valign: "top",
+  });
   // The exception, since the round-1 sheet said in 27.10: leading a team below senior does not count. Muted, on its
   // words. In Chinese, one line of fourteen characters, it stands under the full cycle's name, a line below it, as the
   // exception to what was carried: at the cycle's right it held the finished stage 111.5 px right for 3.4 s (the
   // Chinese stretch's audit on the new narration, 9 December). In English, in two lines broken at the phrase, at the
   // right of the carried responsibility.
-  nameText(L("未到高级时带领团队，不计在内", ["Other than leading", "a team below senior"]), L(S_X, S_X + 70), L(636, 548), {
-    align: L("center", "left"),
-    valign: L("top", "middle"),
-    alpha: q * arrive(t, at(s, "except")),
-    size: NOTE,
-    color: P.muted,
-  });
+  nameText(
+    L("未到高级时带领团队，不计在内", ["Other than leading", "a team below senior"]),
+    L(S_X, S_X + 70),
+    L(636, 548),
+    {
+      align: L("center", "left"),
+      valign: L("top", "middle"),
+      alpha: q * arrive(t, at(s, "except")),
+      size: NOTE,
+      color: P.muted,
+    },
+  );
 }
 
 /* 27.11: what each rests on: A (must) on at least three independent pieces of evidence (three records, touching, one
@@ -132,7 +184,14 @@ export function nextStage(s, t, q) {
 // the stage's first word but enters 0.3 s before its clause).
 // In Chinese A, its evidence and S's records 30 px further left (second pass of 27 November), as the circled record
 // stands 60 px further right: at their places the finished stage held the engine's mass 103 px right for 6 s.
-const TH = { a: L(565, 590), s: L(1290, 1280), top: L(307, 305), tile: L(293, 291), ga: L(860, 855), gs: L(1165, 1185) };
+const TH = {
+  a: L(565, 590),
+  s: L(1290, 1280),
+  top: L(307, 305),
+  tile: L(293, 291),
+  ga: L(860, 855),
+  gs: L(1165, 1185),
+};
 export function thresholdStage(s, t, q) {
   if (q <= 0) return;
   const [aMust, three, twoWorks, sMust, delegationRecord, cycleRecord, value] = ids(s, [
@@ -149,7 +208,11 @@ export function thresholdStage(s, t, q) {
   force("must", TH.a - 48, TH.tile, 44, lead);
   // The member's grade, the step 27.10 drew, as the base of both columns, wide and centred.
   line(440, 835, 1480, 835, { color: P.ink, width: WEIGHT, alpha: lead });
-  nameText(L("本职级", "The member’s grade"), 1480, 810, { align: "right", alpha: lead, size: NOTE });
+  nameText(L("本职级", "The member’s grade"), 1480, 810, {
+    align: "right",
+    alpha: lead,
+    size: NOTE,
+  });
   letterTile("S", TH.s, TH.tile, q * arrive(t, sMust - 0.15));
   // S's tile and its must bar enter 0.3 s before S's clause (arrive() leads its time by 0.15 s), within the sync rules'
   // limit for a name, so the rule S asserts is not on screen before it is said (the Chinese reader of the 0.34.0
@@ -161,39 +224,72 @@ export function thresholdStage(s, t, q) {
   // records arrive with 「独立的证据」, the evidence they are, after 「至少三件」 (below).
   const evidence = en ? three : saidAt(s, "three-evidence", "独立的证据"),
     e = q * arrive(t, evidence);
-  link(TH.a + 36, TH.tile, TH.ga, TH.top + 50, { width: WEIGHT, alpha: e, draw: { t, at: evidence }, route: "hv", end: false });
+  link(TH.a + 36, TH.tile, TH.ga, TH.top + 50, {
+    width: WEIGHT,
+    alpha: e,
+    draw: { t, at: evidence },
+    route: "hv",
+    end: false,
+  });
   // Three records overlapping (40 px apart, 48 wide), as the first pass drew them.
-  [TH.ga - 40, TH.ga, TH.ga + 40].forEach((x) => recordMark(x - 24, TH.top + 56, 48, 60, { alpha: e, rows: 1 }));
+  [TH.ga - 40, TH.ga, TH.ga + 40].forEach((x) =>
+    recordMark(x - 24, TH.top + 56, 48, 60, { alpha: e, rows: 1 }),
+  );
   // In Chinese 「来自至少两件不同的工作」 is a whole caption cue (narrated034), and a name is read with its lines
   // joined: A's evidence and its pieces of work are one name over that cue and its neighbour, each line joining on its
   // own words (`builtNote`), as chapter 9 set such names; English keeps two names.
-  if (en) nameText(["At least three independent", "pieces of evidence"], TH.ga, TH.top + 134, { alpha: e, size: NOTE, valign: "top" });
+  if (en)
+    nameText(["At least three independent", "pieces of evidence"], TH.ga, TH.top + 134, {
+      alpha: e,
+      size: NOTE,
+      valign: "top",
+    });
   else
-    // One name of two lines, each part joining on its own words: 「至少三件」 on the clause's first words, 「独立的证据，」
-    // with the three records it names and their way (above), the second clause on the second line on its words. Until
-    // 035t both halves joined on the clause's first words, so 「独立的证据，」 stood 0.55 s before its words; on its words
-    // under records already standing, the third record waited 0.63 s for its name (the engine's seat check, 813.50 s).
-    // While 「至少三件」 stands alone the stage leans -20 to -27 px (cells), where the records' arrival read -39 to -57.
-    {
-      const [first, own, second] = [at(s, "three-evidence"), evidence, at(s, "two-works")].map((v) => arriveAt(v) + 0.15);
-      // In a place 280 px wide (second pass of 27 November): the first clause on one line, the setting that keeps the
-      // wrapping rule.
-      growName(t, ["至少三件", "独立的证据，", "来自至少两件不同的工作"], [first, own, second], TH.ga, TH.top + 132, {
+  // One name of two lines, each part joining on its own words: 「至少三件」 on the clause's first words, 「独立的证据，」
+  // with the three records it names and their way (above), the second clause on the second line on its words. Until
+  // 035t both halves joined on the clause's first words, so 「独立的证据，」 stood 0.55 s before its words; on its words
+  // under records already standing, the third record waited 0.63 s for its name (the engine's seat check, 813.50 s).
+  // While 「至少三件」 stands alone the stage leans -20 to -27 px (cells), where the records' arrival read -39 to -57.
+  {
+    const [first, own, second] = [at(s, "three-evidence"), evidence, at(s, "two-works")].map(
+      (v) => arriveAt(v) + 0.15,
+    );
+    // In a place 280 px wide (second pass of 27 November): the first clause on one line, the setting that keeps the
+    // wrapping rule.
+    growName(
+      t,
+      ["至少三件", "独立的证据，", "来自至少两件不同的工作"],
+      [first, own, second],
+      TH.ga,
+      TH.top + 132,
+      {
         size: NOTE,
         width: 280,
         build: true,
         align: "center",
-      });
-    }
+      },
+    );
+  }
   // From at least two different pieces of work: two pages, touching, under it; its words under them.
   const w = q * arrive(t, twoWorks);
-  link(TH.ga, TH.top + L(236, 204), TH.ga, TH.top + L(254, 236), { width: WEIGHT, alpha: w, draw: { t, at: twoWorks }, end: false });
+  link(TH.ga, TH.top + L(236, 204), TH.ga, TH.top + L(254, 236), {
+    width: WEIGHT,
+    alpha: w,
+    draw: { t, at: twoWorks },
+    end: false,
+  });
   documentMark(TH.ga - 44, TH.top + L(260, 242), 44, 52, { alpha: w, rows: 2 });
   documentMark(TH.ga, TH.top + L(260, 242), 44, 52, { alpha: w, rows: 2 });
   // In English one line at the pages' left, as a name beside its mark (the 0.35.0 brief, item 23: "From at least / two
   // different / pieces of work" broke "at least two"). No two-line break of it keeps the wrapping rule (0.54 and 0.70
   // of the wider line), and one line under the pages runs into the users' way up to them.
-  if (en) nameText("From at least two different pieces of work", TH.ga + 44, TH.top + 308, { align: "right", alpha: w, size: NOTE, valign: "top" });
+  if (en)
+    nameText("From at least two different pieces of work", TH.ga + 44, TH.top + 308, {
+      align: "right",
+      alpha: w,
+      size: NOTE,
+      valign: "top",
+    });
   // S's two records under S, each named on its words.
   const dr = q * arrive(t, delegationRecord),
     cr = q * arrive(t, cycleRecord);
@@ -209,10 +305,19 @@ export function thresholdStage(s, t, q) {
     dc = L(72, 17),
     sy = TH.top + L(210, 206);
   recordMark(TH.gs - 130 + dd, TH.top + 56, 100, 120, { alpha: dr, rows: 3 });
-  nameText(L("委托记录", ["Delegation", "record"]), TH.gs - 80 + dd, sy, { alpha: dr, size: NOTE, valign: "top" });
+  nameText(L("委托记录", ["Delegation", "record"]), TH.gs - 80 + dd, sy, {
+    alpha: dr,
+    size: NOTE,
+    valign: "top",
+  });
   recordMark(TH.gs + 30 + dc, TH.top + 56, 100, 120, { alpha: cr, rows: 3 });
   cycleRing(TH.gs + 80 + dc, TH.top + 116, 74, { alpha: cr });
-  nameText(L("这项责任一个完整周期的记录", ["Full-cycle record", "of the responsibility"]), TH.gs + L(100, 80) + dc, sy, { alpha: cr, size: NOTE, valign: "top" });
+  nameText(
+    L("这项责任一个完整周期的记录", ["Full-cycle record", "of the responsibility"]),
+    TH.gs + L(100, 80) + dc,
+    sy,
+    { alpha: cr, size: NOTE, valign: "top" },
+  );
   // Both: the users' record of the value, between the two, joined to both.
   const v = q * arrive(t, value),
     VX = L(1015, 1090),
@@ -222,10 +327,32 @@ export function thresholdStage(s, t, q) {
   // The users' way to A's side ends at the pages' right side (it leaves the user to the left and rises to them).
   // In English the way rises from the figure's head to the pages' right side (the third pass: it ran through the figure,
   // between head and body, and ended on the head; the English reader of the 0.34.0 preview, finding 6).
-  if (en) link(VX - 30, VY - 38, TH.ga + 56, TH.top + 280, { width: WEIGHT, alpha: v, draw: { t, at: value }, route: "vh" });
-  else link(VX - 60, VY, TH.ga + 56, TH.top + 282, { width: WEIGHT, alpha: v, draw: { t, at: value }, route: "hv" });
-  link(VX + 68, VY, TH.gs + 80 + dc, TH.top + L(300, 330), { width: WEIGHT, alpha: v, draw: { t, at: value }, route: "hv" });
-  nameText(L("使用者记下的价值", ["The users of the result", "must record its value"]), VX, VY + 50, { alpha: v, size: NOTE, valign: "top" });
+  if (en)
+    link(VX - 30, VY - 38, TH.ga + 56, TH.top + 280, {
+      width: WEIGHT,
+      alpha: v,
+      draw: { t, at: value },
+      route: "vh",
+    });
+  else
+    link(VX - 60, VY, TH.ga + 56, TH.top + 282, {
+      width: WEIGHT,
+      alpha: v,
+      draw: { t, at: value },
+      route: "hv",
+    });
+  link(VX + 68, VY, TH.gs + 80 + dc, TH.top + L(300, 330), {
+    width: WEIGHT,
+    alpha: v,
+    draw: { t, at: value },
+    route: "hv",
+  });
+  nameText(
+    L("使用者记下的价值", ["The users of the result", "must record its value"]),
+    VX,
+    VY + 50,
+    { alpha: v, size: NOTE, valign: "top" },
+  );
 }
 
 /* 27.13: every tier points to a next step. A scale of the five tiers stands across the band and is named 「评定等级」 under
@@ -262,22 +389,49 @@ export function stepStage(s, t, q) {
     line(x, y - 16, x, y + 16, { color: P.ink, width: WEIGHT, alpha: lead });
   }
   nameText(L("评定等级", "Tiers"), 960, STEP.scaleName, { alpha: lead, size: NOTE });
-  nameText(L("每个评定等级，也指向下一步", "Each tier also points to a next step"), 960, STEP.head, {
-    alpha: lead,
-    size: NOTE,
-    color: P.muted,
-  });
+  nameText(
+    L("每个评定等级，也指向下一步", "Each tier also points to a next step"),
+    960,
+    STEP.head,
+    {
+      alpha: lead,
+      size: NOTE,
+      color: P.muted,
+    },
+  );
   const walking = loopPhase(flowingSince(t, nextStep), x1 - x0);
-  if (walking !== null) flowDot(x0 + walking * (x1 - x0), y, 6, walking, { color: P.evidence, alpha: lead });
+  if (walking !== null)
+    flowDot(x0 + walking * (x1 - x0), y, 6, walking, { color: P.evidence, alpha: lead });
   // Each kind of step: its grades, the way, and what the step leads to, each on the clause that names it.
   [
-    { at: fromBas, to: nextAdds, y: STEP.rows[0], say: L("B、A 或 S", "B, A or S"), note: L("上一职级多出的能力和责任", "What the next grade adds") },
-    { at: fromCd, to: goal, y: STEP.rows[1], say: L("C 或 D", "C or D"), note: L("目标、辅导和改进期", "A goal, coaching, an improvement period") },
+    {
+      at: fromBas,
+      to: nextAdds,
+      y: STEP.rows[0],
+      say: L("B、A 或 S", "B, A or S"),
+      note: L("上一职级多出的能力和责任", "What the next grade adds"),
+    },
+    {
+      at: fromCd,
+      to: goal,
+      y: STEP.rows[1],
+      say: L("C 或 D", "C or D"),
+      note: L("目标、辅导和改进期", "A goal, coaching, an improvement period"),
+    },
   ].forEach((row) => {
     const a = q * arrive(t, row.at),
       b = q * arrive(t, row.to);
-    box(STEP.tile - STEP.w / 2, row.y - STEP.h / 2, STEP.w, STEP.h, { fill: P.row, alpha: a, radius: 8 });
-    box(STEP.tile - STEP.w / 2, row.y - STEP.h / 2, STEP.w, STEP.h, { stroke: P.line, width: WEIGHT, alpha: a, radius: 8 });
+    box(STEP.tile - STEP.w / 2, row.y - STEP.h / 2, STEP.w, STEP.h, {
+      fill: P.row,
+      alpha: a,
+      radius: 8,
+    });
+    box(STEP.tile - STEP.w / 2, row.y - STEP.h / 2, STEP.w, STEP.h, {
+      stroke: P.line,
+      width: WEIGHT,
+      alpha: a,
+      radius: 8,
+    });
     nameText(row.say, STEP.tile, row.y, { alpha: a });
     link(STEP.way[0], row.y, STEP.way[1], row.y, {
       width: WEIGHT,
@@ -287,7 +441,11 @@ export function stepStage(s, t, q) {
     });
     // The Chinese note's right end stands at the scale's right end and a long English note is anchored left at x 940, so
     // neither edition pushes its box past the scale: both keep the picture's centre on the content centre.
-    nameText(row.note, en ? 940 : x1, row.y, { align: en ? "left" : "right", alpha: b, size: NOTE });
+    nameText(row.note, en ? 940 : x1, row.y, {
+      align: en ? "left" : "right",
+      alpha: b,
+      size: NOTE,
+    });
   });
 }
 
@@ -309,10 +467,19 @@ const GIVE = {
 };
 export function delegateStage(s, t, q) {
   if (q <= 0) return;
-  const [okDelegated, unable, hangs, noReliance] = ids(s, ["delegated-ok", "unable", "hangs", "no-reliance"]);
+  const [okDelegated, unable, hangs, noReliance] = ids(s, [
+    "delegated-ok",
+    "unable",
+    "hangs",
+    "no-reliance",
+  ]);
   const r = q * arrive(t, okDelegated);
   // The responsibility: the rail, its gear and its name, on the words that name them.
-  line(GIVE.line[0], GIVE.rail, GIVE.line[1], GIVE.rail, { color: P.line, width: WEIGHT, alpha: r });
+  line(GIVE.line[0], GIVE.rail, GIVE.line[1], GIVE.rail, {
+    color: P.line,
+    width: WEIGHT,
+    alpha: r,
+  });
   gearMark(960, GIVE.rail, 26, { alpha: r, turn: turning(t, okDelegated) });
   nameText(L("委托", "Delegation"), 960, GIVE.name, { alpha: r, size: NOTE });
   // The member who can carry it: a gold way down from the rail, its dots running on the clock, its name under it. It
@@ -346,7 +513,11 @@ export function delegateStage(s, t, q) {
     valign: "top",
   });
   dashed(960, GIVE.rail + 8, 960, GIVE.way, { color: P.unknown, width: WEIGHT, alpha: bad });
-  nameText(L("这份责任就会悬空", "it hangs in the air"), 960, GIVE.reason[0], { alpha: q * arrive(t, hangs), size: NOTE, color: P.unknown });
+  nameText(L("这份责任就会悬空", "it hangs in the air"), 960, GIVE.reason[0], {
+    alpha: q * arrive(t, hangs),
+    size: NOTE,
+    color: P.unknown,
+  });
   nameText(L("依靠它的人便无所依靠", "those who rely on it have nothing"), 960, GIVE.reason[1], {
     alpha: q * arrive(t, noReliance),
     size: NOTE,
@@ -364,7 +535,9 @@ export function sameStage(s, t, q) {
     lead = q * arrive(t, same);
   // The heading and the two rows, drawn large (the first marks enlarged, the second pass), from the stage's first
   // words.
-  nameText(L("同样的职级和同样的证据", "The same grade and the same evidence"), 960, 320, { alpha: lead });
+  nameText(L("同样的职级和同样的证据", "The same grade and the same evidence"), 960, 320, {
+    alpha: lead,
+  });
   // The two rows stand apart, 34 px between the records (the third pass: touching, with one way running down through
   // both, they read as one broken mark; the Chinese reader of the 0.34.0 preview, finding 1).
   const ROWS = [410, 534],
@@ -379,9 +552,25 @@ export function sameStage(s, t, q) {
     sc = q * arrive(t, tierAt),
     st = q * arrive(t, sameTier),
     reading = 636 + 2 * ((726 - 636) / 4);
-  link(1020, ROWS[0], SPINE, ROWS[1], { width: WEIGHT, alpha: sc, draw: { t, at: tierAt }, route: "hv", end: false });
-  link(1020, ROWS[1], SPINE, ROWS[1], { width: WEIGHT, alpha: sc, draw: { t, at: tierAt }, end: false });
-  link(SPINE, ROWS[1], 986, reading, { width: WEIGHT, alpha: sc, draw: { t, at: tierAt + 0.2 }, route: "vh" });
+  link(1020, ROWS[0], SPINE, ROWS[1], {
+    width: WEIGHT,
+    alpha: sc,
+    draw: { t, at: tierAt },
+    route: "hv",
+    end: false,
+  });
+  link(1020, ROWS[1], SPINE, ROWS[1], {
+    width: WEIGHT,
+    alpha: sc,
+    draw: { t, at: tierAt },
+    end: false,
+  });
+  link(SPINE, ROWS[1], 986, reading, {
+    width: WEIGHT,
+    alpha: sc,
+    draw: { t, at: tierAt + 0.2 },
+    route: "vh",
+  });
   scaleMark(960, 636, 726, 5, { alpha: sc, lit: 2 });
   const must = L("必须得出同样的评定等级", "Must lead to the same tier");
   force("must", 960 - measure(must, NOTE) / 2 - 24, 766, 30, st);
@@ -389,7 +578,8 @@ export function sameStage(s, t, q) {
   const qa = q * arrive(t, quota),
     fd = q * arrive(t, forced);
   box(560, 500, 240, 36, { stroke: P.ink, width: WEIGHT, alpha: qa, radius: 2 });
-  for (const x of [584, 632, 728, 776]) line(x, 500, x, 536, { color: P.ink, width: WEIGHT, alpha: qa });
+  for (const x of [584, 632, 728, 776])
+    line(x, 500, x, 536, { color: P.ink, width: WEIGHT, alpha: qa });
   refusedName(L("设比例", "Quota"), 680, 582, { alpha: qa, size: NOTE });
   const bell = [];
   for (let k = 0; k <= 40; k++) {

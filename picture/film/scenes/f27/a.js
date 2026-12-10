@@ -49,8 +49,16 @@ export function evidenceStage(s, t, q) {
   const a = q * arrive(t, second);
   personMark(660 + dx, 490, { alpha: a * 0.62 });
   personMark(1260 + dx, 490, { alpha: a });
-  nameText(L("第二位评定人", "A second assessor can open"), 1260 + dx, 560, { alpha: a, size: NOTE, valign: "top" });
-  link(1226 + dx, 476, 1048 + dx, 476, { width: WEIGHT, alpha: q * arrive(t, Math.max(second, record)), draw: { t, at: Math.max(second, record) } });
+  nameText(L("第二位评定人", "A second assessor can open"), 1260 + dx, 560, {
+    alpha: a,
+    size: NOTE,
+    valign: "top",
+  });
+  link(1226 + dx, 476, 1048 + dx, 476, {
+    width: WEIGHT,
+    alpha: q * arrive(t, Math.max(second, record)),
+    draw: { t, at: Math.max(second, record) },
+  });
 }
 
 /* 27.2: the guidelines' nine kinds of such record, a list page of nine rows at the centre (grow.md:173-179); the three
@@ -73,22 +81,55 @@ export function kindsStage(s, t, q) {
   const page = { x: 790, y: L(290, 330), w: 340, h: 410 },
     rowY = (k) => page.y + 42 + k * 41;
   documentMark(page.x, page.y, page.w, page.h, { alpha: lead, rows: 0 });
-  if (en) tile(PAGES[7][1], page.x + page.w / 2, page.y - 130, 384, lead, { edge: P.authority, h: 72, set: "pages" });
+  if (en)
+    tile(PAGES[7][1], page.x + page.w / 2, page.y - 130, 384, lead, {
+      edge: P.authority,
+      h: 72,
+      set: "pages",
+    });
   const [d, st, pr] = kinds.map((v) => q * arrive(t, v)),
     named = { 0: d, 1: st, 3: pr };
   for (let k = 0; k < 9; k++)
-    line(page.x + 26, rowY(k), page.x + page.w - (k % 2 ? 76 : 50), rowY(k), { color: P.ink, width: WEIGHT, alpha: named[k] ?? lead });
-  nameText(L("九类这样的记录", "Nine kinds of such record"), page.x + page.w / 2, page.y + page.h + 40, { alpha: lead });
+    line(page.x + 26, rowY(k), page.x + page.w - (k % 2 ? 76 : 50), rowY(k), {
+      color: P.ink,
+      width: WEIGHT,
+      alpha: named[k] ?? lead,
+    });
+  nameText(
+    L("九类这样的记录", "Nine kinds of such record"),
+    page.x + page.w / 2,
+    page.y + page.h + 40,
+    { alpha: lead },
+  );
   // The first, over the page.
   dot(page.x + page.w - 30, rowY(0), 6, { color: P.evidence, alpha: d });
-  nameText(L("委托和验收记录", "Delegation and acceptance records"), page.x + page.w / 2, page.y - 36, { alpha: d, size: NOTE, set: "kinds" });
+  nameText(
+    L("委托和验收记录", "Delegation and acceptance records"),
+    page.x + page.w / 2,
+    page.y - 36,
+    { alpha: d, size: NOTE, set: "kinds" },
+  );
   // The second at the right, the fourth row's at the left.
   dot(page.x + page.w - 56, rowY(1), 6, { color: P.evidence, alpha: st });
-  line(page.x + page.w + 14, rowY(1), page.x + page.w + 50, rowY(1), { color: P.line, width: WEIGHT, alpha: st });
-  nameText(L("交付状态", "Delivery states"), page.x + page.w + 64, rowY(1), { align: "left", alpha: st, size: NOTE, set: "kinds" });
+  line(page.x + page.w + 14, rowY(1), page.x + page.w + 50, rowY(1), {
+    color: P.line,
+    width: WEIGHT,
+    alpha: st,
+  });
+  nameText(L("交付状态", "Delivery states"), page.x + page.w + 64, rowY(1), {
+    align: "left",
+    alpha: st,
+    size: NOTE,
+    set: "kinds",
+  });
   dot(page.x + page.w - 56, rowY(3), 6, { color: P.evidence, alpha: pr });
   line(page.x - 14, rowY(3), page.x - 50, rowY(3), { color: P.line, width: WEIGHT, alpha: pr });
-  nameText(L(["在结果出来之前", "记下的预测"], ["Predictions recorded", "before the result"]), page.x - 64, rowY(3), { align: "right", alpha: pr, size: NOTE, set: "kinds" });
+  nameText(
+    L(["在结果出来之前", "记下的预测"], ["Predictions recorded", "before the result"]),
+    page.x - 64,
+    rowY(3),
+    { align: "right", alpha: pr, size: NOTE, set: "kinds" },
+  );
 }
 
 /* 27.3: five leads, each a tile on its words (the last holds the narration's two kinds the member did not check),
@@ -107,7 +148,10 @@ export function leadsStage(s, t, q) {
       L("头衔", "Titles"),
       L("演示", "Demonstrations"),
       L("工具清单", "Tool lists"),
-      L(["成员没有核实的事实", "或智能体的输出"], ["Facts or Agent output", "the member did not check"]),
+      L(
+        ["成员没有核实的事实", "或智能体的输出"],
+        ["Facts or Agent output", "the member did not check"],
+      ),
     ],
     w = Math.max(240, Math.max(...tiles.slice(0, 4).map((v) => widest([v], NOTE))) + 56),
     w5 = widest([tiles[4]], NOTE) + 56,
@@ -122,7 +166,11 @@ export function leadsStage(s, t, q) {
     end = 686;
   // The way: the spine and the first row's line from the first lead's words; each later row's line with its first
   // lead.
-  line(spine, rows[0] - h / 2, spine, rows[0] + h / 2 + 10, { color: P.line, width: WEIGHT, alpha: lead });
+  line(spine, rows[0] - h / 2, spine, rows[0] + h / 2 + 10, {
+    color: P.line,
+    width: WEIGHT,
+    alpha: lead,
+  });
   // The spine and the rows' lines are the way, not members of the list: they keep full ink once in (the members
   // step back to their second level as the next is said; the way does not).
   line(spine, rows[0] + h / 2 + 10, spine, end, { color: P.line, width: WEIGHT, alpha: lead });
@@ -135,17 +183,32 @@ export function leadsStage(s, t, q) {
     [rows[0], left + 2 * w + gap, lead],
     [rows[1], xs[3], q * arrive(t, items[2] + 0.3)],
     [rows[2], 940, q * arrive(t, items[4] + 0.3)],
-  ].forEach(([y, right, a]) => line(spine, y + h / 2 + 10, right, y + h / 2 + 10, { color: P.line, width: WEIGHT, alpha: a }));
+  ].forEach(([y, right, a]) =>
+    line(spine, y + h / 2 + 10, right, y + h / 2 + 10, { color: P.line, width: WEIGHT, alpha: a }),
+  );
   tiles.forEach((v, i) => {
     const a = q * listArrive(t, items, i);
-    box(xs[i] - widths[i] / 2, ys[i] - h / 2, widths[i], h, { fill: P.row, stroke: P.line, width: WEIGHT, alpha: a });
+    box(xs[i] - widths[i] / 2, ys[i] - h / 2, widths[i], h, {
+      fill: P.row,
+      stroke: P.line,
+      width: WEIGHT,
+      alpha: a,
+    });
     nameText(v, xs[i], ys[i], { alpha: a, size: NOTE, set: "leads" });
   });
   const l = q * arrive(t, leads);
-  link(spine, end, L(904, 896), end, { width: WEIGHT, alpha: l, draw: { t, at: leads }, end: false });
+  link(spine, end, L(904, 896), end, {
+    width: WEIGHT,
+    alpha: l,
+    draw: { t, at: leads },
+    end: false,
+  });
   nameText(L("线索", "Leads"), 960, end, { alpha: l });
   // The refused word stands over 60 px below 「线索」 / "Leads", which its cross does not refuse.
-  ruleRow(L("证据", "Evidence"), 960, 776, q * arrive(t, notEvidence), { kind: "refused", size: LABEL });
+  ruleRow(L("证据", "Evidence"), 960, 776, q * arrive(t, notEvidence), {
+    kind: "refused",
+    size: LABEL,
+  });
 }
 
 /* 27.4: the records the researcher's work left this period, each a card, drawn as the chapters that made it drew it,
@@ -167,13 +230,22 @@ const SHELF_X = [960, 640, 1280, 960],
   CARD = { w: 150, h: 140 };
 export function shelfStage(s, t, q) {
   if (q <= 0) return;
-  const [leftBy, such, ...cards] = ids(s, ["left-by", "such", "delegation", "decision-record", "hypothesis", "check"]),
+  const [leftBy, such, ...cards] = ids(s, [
+      "left-by",
+      "such",
+      "delegation",
+      "decision-record",
+      "hypothesis",
+      "check",
+    ]),
     lead = q * arrive(t, Math.min(cards[0], leftBy));
   illustrative(lead);
   // The heading and its tag stand between the rows; in English 14 px lower, near the middle of the wider gap between
   // the English rows.
   const headY = L(510, 524);
-  nameText(L("研究员这一时期留下的", "All left by this period’s work"), 900, headY, { alpha: q * arrive(t, leftBy) });
+  nameText(L("研究员这一时期留下的", "All left by this period’s work"), 900, headY, {
+    alpha: q * arrive(t, leftBy),
+  });
   extensionTag(L(1060, 1152), headY, q * arrive(t, leftBy), "left");
   const names = [
     L("委托", "The delegation"),
@@ -211,17 +283,40 @@ export function shelfStage(s, t, q) {
     box(x, y, CARD.w, ch, { fill: P.row, stroke: P.ink, width: WEIGHT, alpha: a, radius: 6 });
     if (i === 0) {
       // The delegation card: four parts, the stop conditions behind a rust strip in the fourth.
-      for (const k of [1, 2, 3]) line(x + 18, y + (ch * k) / 4, x + CARD.w - 18, y + (ch * k) / 4, { color: P.line, width: WEIGHT, alpha: a });
+      for (const k of [1, 2, 3])
+        line(x + 18, y + (ch * k) / 4, x + CARD.w - 18, y + (ch * k) / 4, {
+          color: P.line,
+          width: WEIGHT,
+          alpha: a,
+        });
       box(x + 22, y + (ch * 3) / 4 + 10, 8, ch / 4 - 20, { fill: P.unknown, alpha: a, radius: 2 });
     } else if (i === 1) {
       // The decision record: a gold bracket (a decision) over rows of what was recorded.
-      line(x + 24, y + 34, x + CARD.w - 24, y + 34, { color: P.authority, width: WEIGHT, alpha: a });
+      line(x + 24, y + 34, x + CARD.w - 24, y + 34, {
+        color: P.authority,
+        width: WEIGHT,
+        alpha: a,
+      });
       line(x + 24, y + 34, x + 24, y + 50, { color: P.authority, width: WEIGHT, alpha: a });
-      line(x + CARD.w - 24, y + 34, x + CARD.w - 24, y + 50, { color: P.authority, width: WEIGHT, alpha: a });
-      for (const k of [0, 1, 2]) line(x + 30, y + 72 + k * 26, x + (k % 2 ? 96 : 120), y + 72 + k * 26, { color: P.evidence, width: WEIGHT, alpha: a });
+      line(x + CARD.w - 24, y + 34, x + CARD.w - 24, y + 50, {
+        color: P.authority,
+        width: WEIGHT,
+        alpha: a,
+      });
+      for (const k of [0, 1, 2])
+        line(x + 30, y + 72 + k * 26, x + (k % 2 ? 96 : 120), y + 72 + k * 26, {
+          color: P.evidence,
+          width: WEIGHT,
+          alpha: a,
+        });
     } else if (i === 2) {
       // The hypothesis written in advance: rows of the record, and its time before the comparison's on a short line.
-      for (const k of [0, 1]) line(x + 30, y + 40 + k * 30, x + (k ? 96 : 120), y + 40 + k * 30, { color: P.evidence, width: WEIGHT, alpha: a });
+      for (const k of [0, 1])
+        line(x + 30, y + 40 + k * 30, x + (k ? 96 : 120), y + 40 + k * 30, {
+          color: P.evidence,
+          width: WEIGHT,
+          alpha: a,
+        });
       line(x + 22, y + 116, x + CARD.w - 22, y + 116, { color: P.line, width: WEIGHT, alpha: a });
       line(x + 52, y + 102, x + 52, y + 130, { color: P.evidence, width: WEIGHT, alpha: a });
       line(x + 108, y + 102, x + 108, y + 130, { color: P.ink, width: WEIGHT, alpha: a });

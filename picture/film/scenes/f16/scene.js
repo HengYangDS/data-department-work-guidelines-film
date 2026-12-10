@@ -42,7 +42,8 @@ const ids = (s, names) => names.map((v) => at(s, v));
 const widest = (v, size = LABEL) => Math.max(...[v].flat().map((x) => measure(x, size)));
 /* The first word of segment s that starts no more than `lead` seconds before `word` (as in f11): a mark keyed to it
  * enters within the owner's allowance of 1.5 s before its words, its entrance ramping from 0.15 s before. */
-const within = (s, word, lead = 1.3) => s.words.find((w) => w.start >= word - lead - 1e-6)?.start ?? word;
+const within = (s, word, lead = 1.3) =>
+  s.words.find((w) => w.start >= word - lead - 1e-6)?.start ?? word;
 
 /* What the Agent may do within its delegation (16.1, the case): the Agent in a small frame, its delegation, at the
  * centre; its three acts, gears hanging from one line under it, each on its words and named under its gear; the way from
@@ -67,27 +68,49 @@ function mayStage(s, t, q) {
     lead = q * arrive(t, agent);
   illustrative(lead);
   const cx = (FRAME.left + FRAME.right) / 2;
-  boundaryFrame(FRAME.left, FRAME.top, FRAME.right, FRAME.bottom, { alpha: q * arrive(t, Math.max(agent, within(s, scope))) });
+  boundaryFrame(FRAME.left, FRAME.top, FRAME.right, FRAME.bottom, {
+    alpha: q * arrive(t, Math.max(agent, within(s, scope))),
+  });
   agentMark(cx, 416, { alpha: lead, size: 1.2 });
   nameText(L("智能体", "An Agent"), cx, 482, { alpha: lead });
-  nameText(L("委托范围", "Within its delegation"), cx, FRAME.bottom + 32, { alpha: q * arrive(t, scope) });
+  nameText(L("委托范围", "Within its delegation"), cx, FRAME.bottom + 32, {
+    alpha: q * arrive(t, scope),
+  });
   // The acts hang from one line under the frame's name; the line enters with the frame, as a stage takes its width from
   // its first member (design.md §1), so the stage opens centred and wide enough before the first act is said.
   const ins = acts.map((v) => arrive(t, v)),
     hang = ACT_Y - 30;
   link(cx, FRAME.bottom + 62, cx, hang, { width: WEIGHT, alpha: lead, end: false });
   line(ACT_X[0] - 40, hang, ACT_X[2] + 40, hang, { color: P.line, width: WEIGHT, alpha: lead });
-  [L("查找快照", "Locate snapshots"), L("比对修订", "Compare revisions"), L("做重放检查", "Run replay checks")].forEach((name, i) => {
+  [
+    L("查找快照", "Locate snapshots"),
+    L("比对修订", "Compare revisions"),
+    L("做重放检查", "Run replay checks"),
+  ].forEach((name, i) => {
     const a = q * ins[i];
-    gearMark(ACT_X[i], ACT_Y, 20, { alpha: a, turn: clamp((voiceTime(t) - voiceTime(arriveAt(acts[i]))) / 3) * (Math.PI / 4) });
+    gearMark(ACT_X[i], ACT_Y, 20, {
+      alpha: a,
+      turn: clamp((voiceTime(t) - voiceTime(arriveAt(acts[i]))) / 3) * (Math.PI / 4),
+    });
     nameText(name, ACT_X[i], ACT_Y + 56, { alpha: a * listLevel(t, acts, i), set: "acts" });
   });
   // The use-admission decision over the frame: the way from the frame out to the right, up and back into it, refused.
   const d = q * arrive(t, admission),
     tw = L(340, 460);
-  link(FRAME.right + 4, FRAME.top + 40, cx + tw / 2 + 4, 266, { route: "hvh", mid: WAY_X, width: WEIGHT, alpha: d, draw: { t, at: admission } });
-  cross(WAY_X, (FRAME.top + 40 + 266) / 2, 26, { alpha: q * later(t, admission, 0.45), width: WEIGHT });
-  tile(L("作出用途准入的决定", "Make the use-admission decision"), cx, 266, tw, d, { edge: P.authority });
+  link(FRAME.right + 4, FRAME.top + 40, cx + tw / 2 + 4, 266, {
+    route: "hvh",
+    mid: WAY_X,
+    width: WEIGHT,
+    alpha: d,
+    draw: { t, at: admission },
+  });
+  cross(WAY_X, (FRAME.top + 40 + 266) / 2, 26, {
+    alpha: q * later(t, admission, 0.45),
+    width: WEIGHT,
+  });
+  tile(L("作出用途准入的决定", "Make the use-admission decision"), cx, 266, tw, d, {
+    edge: P.authority,
+  });
 }
 
 /* The person who calls an Agent owns it (16.2): the caller and the Agent in one row, the way between them; the four
@@ -107,13 +130,28 @@ function callerStage(s, t, q) {
     four = ids(s, ["context", "permissions", "verification", "result"]),
     lead = q * arrive(t, caller);
   personMark(CALLER_X, CALL_Y, { alpha: lead });
-  nameText(L("调用智能体的人", "The person who calls an Agent"), CALLER_X, CALL_Y + 66, { alpha: lead });
-  link(CALLER_X + 40, CALL_Y, CALLED_X - 40, CALL_Y, { width: WEIGHT, alpha: lead, draw: { t, at: caller } });
+  nameText(L("调用智能体的人", "The person who calls an Agent"), CALLER_X, CALL_Y + 66, {
+    alpha: lead,
+  });
+  link(CALLER_X + 40, CALL_Y, CALLED_X - 40, CALL_Y, {
+    width: WEIGHT,
+    alpha: lead,
+    draw: { t, at: caller },
+  });
   agentMark(CALLED_X, CALL_Y, { alpha: lead });
   nameText(L("智能体", "Agent"), CALLED_X, CALL_Y + 66, { alpha: lead });
   const gathered = q * arrive(t, four[0]);
-  line(OWN_X[0] - 100, OWN_Y + 64, OWN_X[3] + 40, OWN_Y + 64, { color: P.line, width: WEIGHT, alpha: gathered });
-  [L("背景", "Context"), L("权限", "Permissions"), L("核验", "Verification"), L("结果", "Result")].forEach((name, i) => {
+  line(OWN_X[0] - 100, OWN_Y + 64, OWN_X[3] + 40, OWN_Y + 64, {
+    color: P.line,
+    width: WEIGHT,
+    alpha: gathered,
+  });
+  [
+    L("背景", "Context"),
+    L("权限", "Permissions"),
+    L("核验", "Verification"),
+    L("结果", "Result"),
+  ].forEach((name, i) => {
     const a = q * arrive(t, four[i]);
     link(OWN_X[i], OWN_Y + 32, OWN_X[i], OWN_Y + 64, { width: WEIGHT, alpha: a, end: false });
     tile(name, OWN_X[i], OWN_Y, 200, a * listLevel(t, four, i), { edge: P.ink, set: "owned" });
@@ -121,8 +159,19 @@ function callerStage(s, t, q) {
   // Owned by the caller: a gold way from what it owns back up to the caller.
   const o = q * arrive(t, owns);
   // The way leaves the gathering line's left end, runs left of the caller's name and meets the caller from the left.
-  link(OWN_X[0] - 100, OWN_Y + 64, CALLER_X - 40, CALL_Y, { route: "hvh", mid: CALLER_X - 250, color: P.authority, width: WEIGHT, alpha: o, draw: { t, at: owns } });
-  nameText(L("负责", "Owns"), CALLER_X - 266, CALL_Y + 66, { align: "right", color: P.authority, alpha: o });
+  link(OWN_X[0] - 100, OWN_Y + 64, CALLER_X - 40, CALL_Y, {
+    route: "hvh",
+    mid: CALLER_X - 250,
+    color: P.authority,
+    width: WEIGHT,
+    alpha: o,
+    draw: { t, at: owns },
+  });
+  nameText(L("负责", "Owns"), CALLER_X - 266, CALL_Y + 66, {
+    align: "right",
+    color: P.authority,
+    alpha: o,
+  });
 }
 
 /* Submitting Agent-assisted work (16.3): the work, submitted, the Agent under it; the member, ticked as "understood and
@@ -143,7 +192,12 @@ const MEMBER_X = L(770, 630),
   WAY_Y = 497;
 function dutyStage(s, t, q) {
   if (q <= 0) return;
-  const [submit, member, checked, consequences] = ids(s, ["submit", "member", "checked", "consequences"]),
+  const [submit, member, checked, consequences] = ids(s, [
+      "submit",
+      "member",
+      "checked",
+      "consequences",
+    ]),
     lead = q * arrive(t, submit);
   // The work, submitted, with an Agent's small mark at its corner; its name over it.
   documentMark(WORK_X, 416, 100, 200, { alpha: lead, rows: 3 });
@@ -153,19 +207,33 @@ function dutyStage(s, t, q) {
     foot = 416 + 200 + 70;
   agentMark(WORK_X + 50, foot, { alpha: helper, size: 1.2 });
   nameText(L("智能体", "Agent"), WORK_X + 92, foot, { align: "left", alpha: helper });
-  nameText(L("提交借助智能体完成的工作", "Submitting Agent-assisted work"), WORK_X + L(70, 20), 376, { align: L("right", "left"), alpha: lead });
+  nameText(
+    L("提交借助智能体完成的工作", "Submitting Agent-assisted work"),
+    WORK_X + L(70, 20),
+    376,
+    { align: L("right", "left"), alpha: lead },
+  );
   // In Chinese the member and the checked note enter as their clause 「意味着成员理解并检查过结果」 opens (`early`), the
   // way and the tick drawing on their own words: on 「成员」 and 「理解」 the heading, the work and the Agent stood still
   // 60 px left of centre through 2.2 s (the opening box, 672-1127 px). In English each keeps its words.
   const opens = en ? null : early(s, "member", { start: true });
   const ok = q * arrive(t, en ? checked : opens);
   check(WORK_X + 130, 545, 30, { alpha: ok, draw: { t, at: checked }, width: WEIGHT });
-  nameText(L("理解并检查过结果", "Has understood and checked the result"), WORK_X + 166, 553, { align: "left", alpha: ok, size: NOTE });
+  nameText(L("理解并检查过结果", "Has understood and checked the result"), WORK_X + 166, 553, {
+    align: "left",
+    alpha: ok,
+    size: NOTE,
+  });
   // The member, and the duty that stays.
   const m = q * arrive(t, en ? member : opens);
   personMark(MEMBER_X, 505, { alpha: m });
   nameText(L("成员", "The member"), MEMBER_X, 571, { alpha: m });
-  link(MEMBER_X + 40, WAY_Y, WORK_X - 8, WAY_Y, { width: WEIGHT, alpha: m, draw: { t, at: member }, end: false });
+  link(MEMBER_X + 40, WAY_Y, WORK_X - 8, WAY_Y, {
+    width: WEIGHT,
+    alpha: m,
+    draw: { t, at: member },
+    end: false,
+  });
   const dt = q * arrive(t, consequences);
   // Its left edge on the member's name's (the English reading of chapters 6 to 11, finding 9: they stood 43 px apart).
   const memberLeft = MEMBER_X - widest(L("成员", "The member")) / 2;
@@ -179,7 +247,13 @@ function dutyStage(s, t, q) {
       alpha: q,
       color: P.authority,
     });
-  } else nameText("为后果负责", memberLeft, 628, { align: "left", alpha: dt, color: P.authority, size: NOTE });
+  } else
+    nameText("为后果负责", memberLeft, 628, {
+      align: "left",
+      alpha: dt,
+      color: P.authority,
+      size: NOTE,
+    });
   // The way from the work to the Agent, the refused gold way and 「这份责任」 / "That duty" went with their words
   // (v10.1.3, the owner's D-74).
 }
@@ -207,7 +281,12 @@ const SPINE_X = L(960, 970),
   SPINE = { top: 400, bottom: 684 },
   PLACE_W = L([Infinity, Infinity, Infinity, Infinity], [470, 470, 410, 410]);
 const PAGE_NAMES = L(
-  [["五种角色各自", "能做和保留的事"], ["智能体动手前", "必须确认的事项"], ["什么条件下才可以", "并行使用多个智能体"], ["五类情况"]],
+  [
+    ["五种角色各自", "能做和保留的事"],
+    ["智能体动手前", "必须确认的事项"],
+    ["什么条件下才可以", "并行使用多个智能体"],
+    ["五类情况"],
+  ],
   [
     "What each of five roles may do and retain",
     "What an Agent must confirm before it acts",
@@ -233,8 +312,17 @@ function pageStage(s, t, q) {
   const spine = q * arrive(t, open);
   line(SPINE_X, SPINE.top, SPINE_X, SPINE.bottom, { color: P.line, width: WEIGHT, alpha: spine });
   const p = q * arrive(t, page);
-  tile(L("人与人工智能的协作", "Human–AI Collaboration"), SPINE_X, 328, 384, p, { edge: P.authority, h: 96, set: "pages" });
-  link(SPINE_X, 376, SPINE_X, SPINE.top, { width: WEIGHT, alpha: p, draw: { t, at: page }, end: false });
+  tile(L("人与人工智能的协作", "Human–AI Collaboration"), SPINE_X, 328, 384, p, {
+    edge: P.authority,
+    h: 96,
+    set: "pages",
+  });
+  link(SPINE_X, 376, SPINE_X, SPINE.top, {
+    width: WEIGHT,
+    alpha: p,
+    draw: { t, at: page },
+    end: false,
+  });
   PAGE_NAMES.forEach((name, i) => {
     const a = q * arrive(t, lists[i]),
       right = i % 2 === 1,
@@ -244,7 +332,11 @@ function pageStage(s, t, q) {
       // The source lists five things an Agent must first confirm (human-agent.md:118-119); the parallel conditions
       // have no count, so that page is plain.
       rows = [5, 5, 0, 5][i];
-    line(right ? SPINE_X : SPINE_X - PAGE_GAP, cy, right ? SPINE_X + PAGE_GAP : SPINE_X, cy, { color: P.line, width: WEIGHT, alpha: a });
+    line(right ? SPINE_X : SPINE_X - PAGE_GAP, cy, right ? SPINE_X + PAGE_GAP : SPINE_X, cy, {
+      color: P.line,
+      width: WEIGHT,
+      alpha: a,
+    });
     documentMark(x, y, PAGE_W, PAGE_H, { alpha: a, rows: 0 });
     for (let k = 0; k < rows; k++) {
       const ry = y + 34 + (k * 80) / rows;

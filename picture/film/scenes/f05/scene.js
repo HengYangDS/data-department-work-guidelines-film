@@ -68,10 +68,7 @@ function boundariesStage(s, t, q) {
         ["first-q2", ["也不把不确定说成确定"]],
       ],
       [
-        [
-          "first-q",
-          ["no fabricating, ", "hiding or ", "selectively presenting facts, "],
-        ],
+        ["first-q", ["no fabricating, ", "hiding or ", "selectively presenting facts, "]],
         ["first-q2", ["and no uncertainty ", "dressed as certainty"]],
       ],
     ),
@@ -177,9 +174,24 @@ function boundariesStage(s, t, q) {
     c = q * arrive(t, relyOn);
   personMark(860, RELY_Y, { alpha: c, size: 0.8 });
   personMark(1060, RELY_Y, { alpha: c, size: 0.8 });
-  link(884, RELY_Y, 1036, RELY_Y, { width: WEIGHT, alpha: c, flowing: flowingSince(t, relyOn) + 0.4, end: false });
-  nameText(L("同事", "Colleagues"), 812, RELY_Y, { align: "right", alpha: c, size: NOTE, color: P.muted });
-  nameText(L("同事", "Colleagues"), 1108, RELY_Y, { align: "left", alpha: c, size: NOTE, color: P.muted });
+  link(884, RELY_Y, 1036, RELY_Y, {
+    width: WEIGHT,
+    alpha: c,
+    flowing: flowingSince(t, relyOn) + 0.4,
+    end: false,
+  });
+  nameText(L("同事", "Colleagues"), 812, RELY_Y, {
+    align: "right",
+    alpha: c,
+    size: NOTE,
+    color: P.muted,
+  });
+  nameText(L("同事", "Colleagues"), 1108, RELY_Y, {
+    align: "left",
+    alpha: c,
+    size: NOTE,
+    color: P.muted,
+  });
   // Within these boundaries, the welcome, under the four and between the same rails.
   builtNote(
     t,
@@ -213,7 +225,13 @@ function caseRow(t, s, y, { at: when, name, color, past, rule, alpha }) {
   boundaryFrame(x - 40, y - 30, x + 40, y + 30, { alpha: a });
   dot(past ? x + 58 : x + 40, y, 9, { color, alpha: a });
   nameText(name, x + 84, y, { align: "left", color, alpha: a, set: "cases" });
-  builtRule(t, s, rule, 960, y + 72, { align: "center", centred: true, wholeLines: false, width: 640, alpha });
+  builtRule(t, s, rule, 960, y + 72, {
+    align: "center",
+    centred: true,
+    wholeLines: false,
+    width: 640,
+    alpha,
+  });
 }
 function crossingStage(s, t, q) {
   if (q <= 0) return;
@@ -226,10 +244,7 @@ function crossingStage(s, t, q) {
     past: false,
     rule: [
       "stop-escalate",
-      L(
-        ["停下、", "讲明并上报"],
-        ["stop, ", "make it visible ", "and escalate"],
-      ),
+      L(["停下、", "讲明并上报"], ["stop, ", "make it visible ", "and escalate"]),
     ],
     alpha: q,
   });

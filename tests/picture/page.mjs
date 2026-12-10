@@ -5,9 +5,7 @@ import assert from "node:assert/strict";
 
 import { engineModule } from "../engine.mjs";
 
-const { canvasStandIn } = await import(
-  engineModule("picture/headless-composition.mjs")
-);
+const { canvasStandIn } = await import(engineModule("picture/headless-composition.mjs"));
 const { derivedTimeline } = await import(engineModule("picture/testing.mjs"));
 
 /** A timeline from an edition's script, through the engine's own test entry: every word 0.2 s long, thoughts and scenes

@@ -47,7 +47,8 @@ const ids = (s, names) => names.map((v) => at(s, v));
 const widest = (v, size = LABEL) => Math.max(...[v].flat().map((x) => measure(x, size)));
 /* The first word of segment s that starts no more than `lead` seconds before `word` (as in f11): a mark keyed to it
  * enters within the owner's allowance of 1.5 s before its words, its entrance ramping from 0.15 s before. */
-const within = (s, word, lead = 1.3) => s.words.find((w) => w.start >= word - lead - 1e-6)?.start ?? word;
+const within = (s, word, lead = 1.3) =>
+  s.words.find((w) => w.start >= word - lead - 1e-6)?.start ?? word;
 
 /* An Agent within a delegated boundary extends people's capacity (15.1), in a column: the Agent inside its boundary, a
  * small frame at the top; under it the rail of the person's capacity, three ways up from it into the boundary, each
@@ -66,7 +67,13 @@ const BOUND = { left: 810, right: 1110, top: 330, bottom: 520 },
   KEEP_GAP = L(47, 44);
 function extendStage(s, t, q) {
   if (q <= 0) return;
-  const [agent, boundary, extend, people, retain] = ids(s, ["agent", "boundary", "extends", "people", "retain"]),
+  const [agent, boundary, extend, people, retain] = ids(s, [
+      "agent",
+      "boundary",
+      "extends",
+      "people",
+      "retain",
+    ]),
     capacities = ids(s, ["investigate", "reason", "act"]),
     kept = ids(s, ["direction", "authorization", "decisions", "consequences"]),
     lead = q * arrive(t, agent);
@@ -74,8 +81,14 @@ function extendStage(s, t, q) {
   boundaryFrame(BOUND.left, BOUND.top, BOUND.right, BOUND.bottom, { alpha: framed });
   agentMark(960, 410, { alpha: lead, size: 1.2 });
   nameText(L("智能体", "Agents"), 960, 486, { alpha: lead });
-  nameText(L("委托的边界", "A delegated boundary"), 960, BOUND.top - 38, { alpha: q * arrive(t, boundary) });
-  line(RAIL.left, RAIL.y, RAIL.right, RAIL.y, { color: P.line, width: WEIGHT, alpha: q * arrive(t, Math.max(agent, within(s, people))) });
+  nameText(L("委托的边界", "A delegated boundary"), 960, BOUND.top - 38, {
+    alpha: q * arrive(t, boundary),
+  });
+  line(RAIL.left, RAIL.y, RAIL.right, RAIL.y, {
+    color: P.line,
+    width: WEIGHT,
+    alpha: q * arrive(t, Math.max(agent, within(s, people))),
+  });
   // The three ways up into the boundary: from the rail's ends into its sides, and from its middle into its foot.
   const ways = [
     [RAIL.left, BOUND.left - 6, 425, "vh"],
@@ -87,8 +100,20 @@ function extendStage(s, t, q) {
       [x0, x1, y1, route] = ways[i],
       level = a * listLevel(t, capacities, i);
     link(x0, RAIL.y, x1, y1, { route, width: WEIGHT, alpha: a, draw: { t, at: capacities[i] } });
-    if (i === 1) nameText(name, 974, (RAIL.y + BOUND.bottom) / 2, { align: "left", alpha: level, size: NOTE, set: "capacity" });
-    else nameText(name, i ? RAIL.right + 14 : RAIL.left - 14, 505, { align: i ? "left" : "right", alpha: level, size: NOTE, set: "capacity" });
+    if (i === 1)
+      nameText(name, 974, (RAIL.y + BOUND.bottom) / 2, {
+        align: "left",
+        alpha: level,
+        size: NOTE,
+        set: "capacity",
+      });
+    else
+      nameText(name, i ? RAIL.right + 14 : RAIL.left - 14, 505, {
+        align: i ? "left" : "right",
+        alpha: level,
+        size: NOTE,
+        set: "capacity",
+      });
   });
   // The person, whose capacity it is, joined to the rail as people are named.
   const p = q * arrive(t, Math.min(extend, people));
@@ -96,18 +121,38 @@ function extendStage(s, t, q) {
   nameText(L("人", "People"), 924, PERSON_Y, { align: "right", alpha: p });
   link(960, PERSON_Y - 36, 960, RAIL.y + 4, { width: WEIGHT, alpha: p, end: false });
   // What people retain, in one row under the person, gathered to the person by a gold way.
-  const names = [L("方向", "Direction"), L("授权", "Authorization"), L("决定", "Decisions"), L("对后果的责任", "Responsibility for consequences")],
+  const names = [
+      L("方向", "Direction"),
+      L("授权", "Authorization"),
+      L("决定", "Decisions"),
+      L("对后果的责任", "Responsibility for consequences"),
+    ],
     size = L(LABEL, NOTE),
     widths = names.map((v) => measure(v, size)),
     total = widths.reduce((a, b) => a + b, 0) + KEEP_GAP * (names.length - 1);
   let x = 960 - total / 2;
   names.forEach((name, i) => {
-    nameText(name, x, KEEP_Y, { align: "left", size, alpha: q * arrive(t, kept[i]) * listLevel(t, kept, i), set: "retained" });
+    nameText(name, x, KEEP_Y, {
+      align: "left",
+      size,
+      alpha: q * arrive(t, kept[i]) * listLevel(t, kept, i),
+      set: "retained",
+    });
     x += widths[i] + KEEP_GAP;
   });
   const r = q * arrive(t, retain);
-  line(960 - total / 2, KEEP_Y - 32, 960 + total / 2, KEEP_Y - 32, { color: P.authority, width: WEIGHT, alpha: q * arrive(t, Math.min(retain, kept[0])) });
-  link(960, KEEP_Y - 32, 960, PERSON_Y + 28, { color: P.authority, width: WEIGHT, alpha: r, draw: { t, at: retain }, end: false });
+  line(960 - total / 2, KEEP_Y - 32, 960 + total / 2, KEEP_Y - 32, {
+    color: P.authority,
+    width: WEIGHT,
+    alpha: q * arrive(t, Math.min(retain, kept[0])),
+  });
+  link(960, KEEP_Y - 32, 960, PERSON_Y + 28, {
+    color: P.authority,
+    width: WEIGHT,
+    alpha: r,
+    draw: { t, at: retain },
+    end: false,
+  });
 }
 
 /* The earlier snapshots (15.2, an extension): the earlier snapshot, the published series before the correction, over
@@ -122,26 +167,46 @@ function archiveStage(s, t, q) {
   illustrative(lead);
   const snap = q * arrive(t, earlier),
     c = SNAPSHOT;
-  box(c.x0 - 30, 254, 360, 150, { fill: P.row, stroke: P.line, width: WEIGHT, alpha: snap, radius: 8 });
+  box(c.x0 - 30, 254, 360, 150, {
+    fill: P.row,
+    stroke: P.line,
+    width: WEIGHT,
+    alpha: snap,
+    radius: 8,
+  });
   line(c.x0, c.axis, c.x1, c.axis, { color: P.line, width: WEIGHT, alpha: snap });
   trace(c.published(c.x0, c.x1), { alpha: snap });
   // Centred under its card (the Chinese reading of chapters 6 to 11, 26 November: it stood 40 px left of the card).
-  nameText(L("更正之前的快照", "The earlier snapshots"), c.x0 - 30 + 180, L(436, 452), { alpha: snap });
+  nameText(L("更正之前的快照", "The earlier snapshots"), c.x0 - 30 + 180, L(436, 452), {
+    alpha: snap,
+  });
   const kept = q * arrive(t, archive);
   archiveMark(1080, 550, 160, 130, { alpha: kept });
-  nameText(L("研究部存档", ["The research team", "archived them"]), 1160, L(740, 760), { alpha: kept });
+  nameText(L("研究部存档", ["The research team", "archived them"]), 1160, L(740, 760), {
+    alpha: kept,
+  });
   // The tag 15 px further right in English: the archive's way up, moved 24 px right on 26 November to stand clear of
   // "The earlier snapshots", left one pixel before the tag's dashed border and read as a doubled line (the English
   // reading of the 85ea26e9 preview, finding 2). The gap is 21 px, as this morning's 20.
   extensionTag(L(1270, 1285), 516, kept);
   const d = q * arrive(t, deliveries);
   pileMark(744, 586, 96, 120, 4, { alpha: d });
-  nameText(L("供应商历次交付", ["The vendor’s", "past deliveries"]), 810, L(740, 760), { alpha: d });
-  link(880, 620, 1066, 620, { width: WEIGHT, alpha: q * arrive(t, Math.max(deliveries, archive)), draw: { t, at: Math.max(deliveries, archive) } });
+  nameText(L("供应商历次交付", ["The vendor’s", "past deliveries"]), 810, L(740, 760), {
+    alpha: d,
+  });
+  link(880, 620, 1066, 620, {
+    width: WEIGHT,
+    alpha: q * arrive(t, Math.max(deliveries, archive)),
+    draw: { t, at: Math.max(deliveries, archive) },
+  });
   // In English 24 px further right, so it stands 23 px clear of "The earlier snapshots", one line (the English reading
   // of the 0.35.0 preview, finding 4).
   const up = L(1100, 1124);
-  link(up, 544, up, 410, { width: WEIGHT, alpha: q * arrive(t, Math.max(earlier, archive)), draw: { t, at: Math.max(earlier, archive) } });
+  link(up, 544, up, 410, {
+    width: WEIGHT,
+    alpha: q * arrive(t, Math.max(earlier, archive)),
+    draw: { t, at: Math.max(earlier, archive) },
+  });
 }
 
 /* The delegation (15.3) and its stop conditions (15.4), written into the delegation card (design.md §2, row 6): the
@@ -158,31 +223,46 @@ const CARD = { left: L(660, 690), right: L(1300, 1330), top: 262, bottom: 790 },
   AGENT_X = CARD.right + 90;
 function delegateStage(s, t, q) {
   if (q <= 0) return;
-  const [researcher, delegates, cutoff, compare, readOnly, sourceTime, differences, unverifiable] = ids(s, [
-      "researcher",
-      "delegates",
-      "cutoff",
-      "compare",
-      "read-only",
-      "source-time",
-      "differences",
-      "unverifiable",
-    ]),
+  const [researcher, delegates, cutoff, compare, readOnly, sourceTime, differences, unverifiable] =
+      ids(s, [
+        "researcher",
+        "delegates",
+        "cutoff",
+        "compare",
+        "read-only",
+        "source-time",
+        "differences",
+        "unverifiable",
+      ]),
     [missing, write, stop, approve] = ids(s, ["missing", "production-write", "stop", "approve"]),
     lead = q * arrive(t, researcher),
     card = q * arrive(t, Math.min(delegates, cutoff, compare));
   illustrative(lead);
   personMark(RESEARCHER_X, 500, { alpha: lead });
   nameText(L("研究员", "The researcher"), RESEARCHER_X, 566, { alpha: lead });
-  const parts = delegationCard(CARD.left, CARD.right, CARD.top, CARD.bottom, card, { strip: q * arrive(t, Math.min(missing, stop)) });
-  link(RESEARCHER_X + 40, 500, CARD.left - 8, 500, { width: WEIGHT, alpha: card, draw: { t, at: Math.min(delegates, cutoff, compare) } });
-  link(CARD.right + 8, 500, AGENT_X - 34, 500, { width: WEIGHT, alpha: card, draw: { t, at: Math.min(delegates, cutoff, compare) } });
+  const parts = delegationCard(CARD.left, CARD.right, CARD.top, CARD.bottom, card, {
+    strip: q * arrive(t, Math.min(missing, stop)),
+  });
+  link(RESEARCHER_X + 40, 500, CARD.left - 8, 500, {
+    width: WEIGHT,
+    alpha: card,
+    draw: { t, at: Math.min(delegates, cutoff, compare) },
+  });
+  link(CARD.right + 8, 500, AGENT_X - 34, 500, {
+    width: WEIGHT,
+    alpha: card,
+    draw: { t, at: Math.min(delegates, cutoff, compare) },
+  });
   agentMark(AGENT_X, 500, { alpha: card });
   // The Chinese says whom the researcher delegates to; the English names no Agent here, so its mark stays unnamed.
   nameText(L("智能体", ""), AGENT_X, 566, { alpha: card });
   const mid = (k) => (parts[k][0] + parts[k][1]) / 2;
   // Purpose and scope.
-  nameText(L("按研究截止时点", "For the research cutoff"), TEXT_X, mid(0) - L(28, 40), { align: "left", alpha: q * arrive(t, cutoff), size: NOTE });
+  nameText(L("按研究截止时点", "For the research cutoff"), TEXT_X, mid(0) - L(28, 40), {
+    align: "left",
+    alpha: q * arrive(t, cutoff),
+    size: NOTE,
+  });
   // In English its second line joins on its own words (pass 041e: whole on "compare", "price snapshots" stood 1.7 s
   // before them, over the film's lead of 1.5 s within a clause).
   builtLabel(
@@ -194,13 +274,22 @@ function delegateStage(s, t, q) {
     { align: "left", alpha: q, size: LABEL },
   );
   // Deliverable.
-  nameText(L("每个数值的来源和观察时间", "Each value’s source and observation time"), TEXT_X, mid(1) - 40, {
+  nameText(
+    L("每个数值的来源和观察时间", "Each value’s source and observation time"),
+    TEXT_X,
+    mid(1) - 40,
+    {
+      align: "left",
+      alpha: q * arrive(t, sourceTime),
+      size: NOTE,
+    },
+  );
+  // One row each, so the differences and what cannot be verified are not read as one phrase.
+  nameText(L("差异", "The differences"), TEXT_X, mid(1), {
     align: "left",
-    alpha: q * arrive(t, sourceTime),
+    alpha: q * arrive(t, differences),
     size: NOTE,
   });
-  // One row each, so the differences and what cannot be verified are not read as one phrase.
-  nameText(L("差异", "The differences"), TEXT_X, mid(1), { align: "left", alpha: q * arrive(t, differences), size: NOTE });
   nameText(L("无法核实的部分", "What cannot be verified"), TEXT_X, mid(1) + 40, {
     align: "left",
     alpha: q * arrive(t, unverifiable),
@@ -209,10 +298,21 @@ function delegateStage(s, t, q) {
   // Constraints and permissions: read-only, and approval for use refused, a forbidden action that holds whatever
   // happens (human-agent.md:34-35, 51-52; data.md:168-169), so it stands here, not after the stop conditions.
   // On the researcher's name's row (y 566), so the two read as one row, not a ragged one.
-  nameText(L("只读", "Read-only"), TEXT_X, mid(2) - 26, { align: "left", alpha: q * arrive(t, readOnly) });
+  nameText(L("只读", "Read-only"), TEXT_X, mid(2) - 26, {
+    align: "left",
+    alpha: q * arrive(t, readOnly),
+  });
   // Verification and handoff: the stop conditions behind the rust strip, and the stop sign.
-  nameText(L("更正前的快照缺失", "The earlier snapshot is missing"), TEXT_X, mid(3) - 22, { align: "left", alpha: q * arrive(t, missing), size: NOTE });
-  nameText(L("需要写入生产", "A production write would be needed"), TEXT_X, mid(3) + 22, { align: "left", alpha: q * arrive(t, write), size: NOTE });
+  nameText(L("更正前的快照缺失", "The earlier snapshot is missing"), TEXT_X, mid(3) - 22, {
+    align: "left",
+    alpha: q * arrive(t, missing),
+    size: NOTE,
+  });
+  nameText(L("需要写入生产", "A production write would be needed"), TEXT_X, mid(3) + 22, {
+    align: "left",
+    alpha: q * arrive(t, write),
+    size: NOTE,
+  });
   // The stop sign stands just after the two conditions, within a name's reach of them, in each edition.
   const halted = q * arrive(t, stop),
     sx = TEXT_X + L(240, 490);
@@ -231,28 +331,41 @@ function partsStage(s, t, q) {
   const [standard, four] = ids(s, ["standard-high", "four"]),
     names = ids(s, ["purpose", "deliverable", "constraints", "verification"]),
     lead = q * arrive(t, standard);
-  nameText(L("标准档和高风险档的委托", "A delegation of standard or high-risk work"), 960, 200, { alpha: lead });
+  nameText(L("标准档和高风险档的委托", "A delegation of standard or high-risk work"), 960, 200, {
+    alpha: lead,
+  });
   const parts = delegationCard(CARD.left, CARD.right, CARD.top, CARD.bottom, lead);
   nameText(L("写明四个方面", "States four things"), 960, 238, {
     alpha: q * arrive(t, four),
     color: P.muted,
     size: NOTE,
   });
-  [L("目的和范围", "Purpose and scope"), L("交付物", "The deliverable"), L(["约束和权限"], "Constraints and permissions"), L(["核验和交接"], ["Verification", "and handoff"])].forEach(
-    (name, k) => {
-      const [y0, y1] = parts[k],
-        a = q * arrive(t, names[k]);
-      nameText(name, TEXT_X, (y0 + y1) / 2, { align: "left", alpha: a * listLevel(t, names, k), set: "parts" });
-      // The case's delegation, as rows of its part. In English they start 395 px right of the names' edge, 24 px clear
-      // of "Constraints and permissions", one line (the English reading of the 0.35.0 preview, finding 2).
-      const n = k === 1 ? 3 : 2;
-      for (let r = 0; r < n; r++) {
-        const ry = (y0 + y1) / 2 + (n === 3 ? (r - 1) * 30 : r ? 18 : -18);
-        // Faint (under the 0.35 of a firm mark): they recall the case's words and wait for no name.
-        line(TEXT_X + L(270, 395), ry, TEXT_X + (r ? L(470, 500) : 580), ry, { color: P.ink, width: WEIGHT, alpha: lead * 0.3 });
-      }
-    },
-  );
+  [
+    L("目的和范围", "Purpose and scope"),
+    L("交付物", "The deliverable"),
+    L(["约束和权限"], "Constraints and permissions"),
+    L(["核验和交接"], ["Verification", "and handoff"]),
+  ].forEach((name, k) => {
+    const [y0, y1] = parts[k],
+      a = q * arrive(t, names[k]);
+    nameText(name, TEXT_X, (y0 + y1) / 2, {
+      align: "left",
+      alpha: a * listLevel(t, names, k),
+      set: "parts",
+    });
+    // The case's delegation, as rows of its part. In English they start 395 px right of the names' edge, 24 px clear
+    // of "Constraints and permissions", one line (the English reading of the 0.35.0 preview, finding 2).
+    const n = k === 1 ? 3 : 2;
+    for (let r = 0; r < n; r++) {
+      const ry = (y0 + y1) / 2 + (n === 3 ? (r - 1) * 30 : r ? 18 : -18);
+      // Faint (under the 0.35 of a firm mark): they recall the case's words and wait for no name.
+      line(TEXT_X + L(270, 395), ry, TEXT_X + (r ? L(470, 500) : 580), ry, {
+        color: P.ink,
+        width: WEIGHT,
+        alpha: lead * 0.3,
+      });
+    }
+  });
   // The handoff's own three things, said after the four parts are named (the English audit of 9 December: the card held
   // still 5.3 s while they were said): named in one muted row under the card, each on its words.
   {
@@ -266,10 +379,22 @@ function partsStage(s, t, q) {
     handoff.forEach((v, r) => {
       nameText(v, x3, CARD.bottom + 36, {
         align: "left",
-        alpha: q * arrive(t,
-          en
-            ? [cue(s, "负责人", "the owner"), cue(s, "恢复路径", "the recovery path"), cue(s, "不可逆", "irreversible actions")][r]
-            : [cue(s, "负责人", "the owner"), cue(s, "恢复路径", "the recovery path"), cue(s, "不可逆", "irreversible actions")][r]),
+        alpha:
+          q *
+          arrive(
+            t,
+            en
+              ? [
+                  cue(s, "负责人", "the owner"),
+                  cue(s, "恢复路径", "the recovery path"),
+                  cue(s, "不可逆", "irreversible actions"),
+                ][r]
+              : [
+                  cue(s, "负责人", "the owner"),
+                  cue(s, "恢复路径", "the recovery path"),
+                  cue(s, "不可逆", "irreversible actions"),
+                ][r],
+          ),
         size: NOTE,
         color: P.muted,
       });
@@ -314,34 +439,76 @@ function assumeStage(s, t, q) {
   line(WAY_ON.left, GO_Y, 936, GO_Y, { color: P.line, width: WEIGHT, alpha: lead });
   line(984, GO_Y, WAY_ON.right, GO_Y, { color: P.line, width: WEIGHT, alpha: lead });
   nameText(L("缺少的背景", "Missing context"), 960, GO_Y - L(80, 70), { alpha: lead });
-  nameText(L(["不实质影响方向、安全或权限"], ["Does not materially affect", "direction, safety or authority"]), 960, GO_Y + L(64, 70), {
-    alpha: q * arrive(t, notAffect),
-    size: NOTE,
-    color: P.muted,
-  });
+  nameText(
+    L(
+      ["不实质影响方向、安全或权限"],
+      ["Does not materially affect", "direction, safety or authority"],
+    ),
+    960,
+    GO_Y + L(64, 70),
+    {
+      alpha: q * arrive(t, notAffect),
+      size: NOTE,
+      color: P.muted,
+    },
+  );
   // The Agent, its way to the open place and on to its work, continuing on stated assumptions.
   const a = q * arrive(t, agent);
   agentMark(ASK_AGENT_X, 590, { alpha: a });
   nameText(L("智能体", "The Agent"), ASK_AGENT_X, 650, { alpha: a });
-  link(ASK_AGENT_X, 564, WAY_ON.left, GO_Y, { route: "vh", width: WEIGHT, alpha: a, draw: { t, at: agent }, end: false });
+  link(ASK_AGENT_X, 564, WAY_ON.left, GO_Y, {
+    route: "vh",
+    width: WEIGHT,
+    alpha: a,
+    draw: { t, at: agent },
+    end: false,
+  });
   const g = q * arrive(t, Math.min(should, go));
-  gearMark(1430, GO_Y, 26, { alpha: g, turn: clamp((voiceTime(t) - voiceTime(arriveAt(Math.min(should, go)))) / 3) * (Math.PI / 2) });
+  gearMark(1430, GO_Y, 26, {
+    alpha: g,
+    turn: clamp((voiceTime(t) - voiceTime(arriveAt(Math.min(should, go)))) / 3) * (Math.PI / 2),
+  });
   // Since the round-1 sheet the assumptions are reasonable ones: in English the name stands in two lines broken at the
   // phrase, as on one line (548 px) it reached the note of what the missing context does not affect; its bar is the
   // two lines' height.
   const goName = L("带着讲明的合理假设继续", ["Continue on reasonable", "stated assumptions"]);
-  force("should", 1430 - widest(goName, NOTE) / 2 - 24, GO_Y + 70, rowBar(NOTE, L(0, 1)), q * arrive(t, should));
+  force(
+    "should",
+    1430 - widest(goName, NOTE) / 2 - 24,
+    GO_Y + 70,
+    rowBar(NOTE, L(0, 1)),
+    q * arrive(t, should),
+  );
   nameText(goName, 1430, GO_Y + 70, { alpha: q * arrive(t, go), size: NOTE });
   // What, if it cannot be established, stops it.
-  [L("对象", "The target"), L("事实依据", "Fact source"), L("负责人", "Owner"), L("权限", "Authority"), L("后果", "Consequence")].forEach(
-    (name, i) => {
-      neededRing(OPEN_X[i], STOP_Y, { alpha: q * arrive(t, five[i]) });
-      nameText(name, OPEN_X[i], STOP_Y + 44, { alpha: q * arrive(t, five[i]) * listLevel(t, five, i), size: NOTE, set: "unknowns", valign: "top" });
-    },
-  );
+  [
+    L("对象", "The target"),
+    L("事实依据", "Fact source"),
+    L("负责人", "Owner"),
+    L("权限", "Authority"),
+    L("后果", "Consequence"),
+  ].forEach((name, i) => {
+    neededRing(OPEN_X[i], STOP_Y, { alpha: q * arrive(t, five[i]) });
+    nameText(name, OPEN_X[i], STOP_Y + 44, {
+      alpha: q * arrive(t, five[i]) * listLevel(t, five, i),
+      size: NOTE,
+      set: "unknowns",
+      valign: "top",
+    });
+  });
   const u = q * arrive(t, undetermined);
-  link(ASK_AGENT_X + 26, 590, OPEN_X[0] - 24, STOP_Y, { route: "hvh", mid: L(470, 438), width: WEIGHT, alpha: q * arrive(t, five[0]), draw: { t, at: five[0] }, end: false });
-  nameText(L("无法确定", "Cannot be established"), OPEN_X[4] + 50, STOP_Y, { align: "left", alpha: u });
+  link(ASK_AGENT_X + 26, 590, OPEN_X[0] - 24, STOP_Y, {
+    route: "hvh",
+    mid: L(470, 438),
+    width: WEIGHT,
+    alpha: q * arrive(t, five[0]),
+    draw: { t, at: five[0] },
+    end: false,
+  });
+  nameText(L("无法确定", "Cannot be established"), OPEN_X[4] + 50, STOP_Y, {
+    align: "left",
+    alpha: u,
+  });
   const halt = q * arrive(t, stopAsk),
     ask = L("必须停下来问", "Must stop and ask");
   stopMark(OPEN_X[4] + 130, STOP_Y + 70, 24, { alpha: halt });

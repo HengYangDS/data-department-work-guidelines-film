@@ -82,15 +82,28 @@ const ORDER_Y = 620,
   STATIONS = L([520, 1000, 1480], [560, 1040, 1520]);
 function answerStage(s, t, q) {
   if (q <= 0) return;
-  const [communication, answer, process, purpose] = ids(s, ["communication", "answer", "process", "purpose"]),
+  const [communication, answer, process, purpose] = ids(s, [
+      "communication",
+      "answer",
+      "process",
+      "purpose",
+    ]),
     lead = q * arrive(t, communication);
   nameText(L("沟通", "Communication"), ORDER_LEFT, HEAD_Y, { alpha: lead });
   // The stem and the line as two strokes meeting at the corner: as one routed way their box's centre stood 54 px from
   // 18.2's first stroke (the motion audit's jump).
-  line(ORDER_LEFT, HEAD_Y + 26, ORDER_LEFT, ORDER_Y + WEIGHT / 2, { color: P.line, width: WEIGHT, alpha: lead });
+  line(ORDER_LEFT, HEAD_Y + 26, ORDER_LEFT, ORDER_Y + WEIGHT / 2, {
+    color: P.line,
+    width: WEIGHT,
+    alpha: lead,
+  });
   line(ORDER_LEFT, ORDER_Y, ORDER_RIGHT, ORDER_Y, { color: P.line, width: WEIGHT, alpha: lead });
   const rows = [
-    [L("这次交流的目的", "The exchange’s purpose"), L(cue(s, "这次交流的目的", "purpose"), purpose), "must"],
+    [
+      L("这次交流的目的", "The exchange’s purpose"),
+      L(cue(s, "这次交流的目的", "purpose"), purpose),
+      "must",
+    ],
     [L("回答对方的实际需要", "Answer the reader’s actual need"), communication, "should", answer],
     [L("再讲过程", "Recounting the process"), process, null],
   ];
@@ -114,25 +127,47 @@ const GAP_X = 960,
   BESIDE = 44;
 function gapStage(s, t, q) {
   if (q <= 0) return;
-  const [missing, gap, clarify, ask, beyond] = ids(s, ["missing", "gap", "clarify", "ask", "beyond"]),
+  const [missing, gap, clarify, ask, beyond] = ids(s, [
+      "missing",
+      "gap",
+      "clarify",
+      "ask",
+      "beyond",
+    ]),
     lead = q * arrive(t, missing);
   line(GAP_X, GAP_Y[0] + 30, GAP_X, GAP_Y[3] - 38, { color: P.line, width: WEIGHT, alpha: lead });
   neededRing(GAP_X, GAP_Y[0], { alpha: lead, r: 24 });
-  nameText(L("决定性的事实或权限", "Decisive facts or authority"), GAP_X, GAP_Y[0] - 56, { alpha: lead });
+  nameText(L("决定性的事实或权限", "Decisive facts or authority"), GAP_X, GAP_Y[0] - 56, {
+    alpha: lead,
+  });
   const g = q * arrive(t, gap);
   dotStation(GAP_X, GAP_Y[1], g);
   force("must", GAP_X + BESIDE, GAP_Y[1], labelSize(LABEL) + 8, g);
-  nameText(L("必须先讲明缺口", "The gap must be stated"), GAP_X + BESIDE + 24, GAP_Y[1], { align: "left", alpha: g });
+  nameText(L("必须先讲明缺口", "The gap must be stated"), GAP_X + BESIDE + 24, GAP_Y[1], {
+    align: "left",
+    alpha: g,
+  });
   const c = q * arrive(t, clarify);
   dotStation(GAP_X, GAP_Y[2], c);
-  nameText(L("澄清或上报", "Clarified or escalated"), GAP_X - BESIDE, GAP_Y[2], { align: "right", alpha: c });
+  nameText(L("澄清或上报", "Clarified or escalated"), GAP_X - BESIDE, GAP_Y[2], {
+    align: "right",
+    alpha: c,
+  });
   const a = q * arrive(t, ask);
   personMark(GAP_X, GAP_Y[3], { alpha: a });
   // Not 「再请别人行动」, a whole caption cue.
-  nameText(L("请别人行动", "Anyone is asked to act"), GAP_X + BESIDE + 24, GAP_Y[3] - 6, { align: "left", alpha: a });
-  refusedName(L("要求别人做超出自己权限的事", "Request action beyond their own authority"), 960, 790, {
-    alpha: q * arrive(t, beyond),
+  nameText(L("请别人行动", "Anyone is asked to act"), GAP_X + BESIDE + 24, GAP_Y[3] - 6, {
+    align: "left",
+    alpha: a,
   });
+  refusedName(
+    L("要求别人做超出自己权限的事", "Request action beyond their own authority"),
+    960,
+    790,
+    {
+      alpha: q * arrive(t, beyond),
+    },
+  );
 }
 
 /* An important update in four parts (18.3): one open board under its heading; the first part, the conclusion or
@@ -146,7 +181,14 @@ const UPDATE = { left: 480, right: 1440, top: 300, bottom: 780 },
   BASIS = L("依据、影响和当前的风险或阻碍", ["Its basis, impact and current risks or blockers"]);
 function updateStage(s, t, q) {
   if (q <= 0) return;
-  const [update, lead_, basis, needed, next, given] = ids(s, ["update", "lead", "basis", "decision-needed", "next", "given"]),
+  const [update, lead_, basis, needed, next, given] = ids(s, [
+      "update",
+      "lead",
+      "basis",
+      "decision-needed",
+      "next",
+      "given",
+    ]),
     lead = q * arrive(t, update);
   // The update: a page, and its name.
   const name = L("重要的更新", "An important update"),
@@ -154,27 +196,66 @@ function updateStage(s, t, q) {
   documentMark(left, 230, 36, 46, { alpha: lead, rows: 2 });
   nameText(name, left + 56, 254, { align: "left", alpha: lead });
   const h = (UPDATE.bottom - UPDATE.top) / 4,
-    parts = openBoard(UPDATE.left, UPDATE.right, UPDATE.top, UPDATE.bottom, lead, [1, 2, 3].map((k) => UPDATE.top + k * h));
+    parts = openBoard(
+      UPDATE.left,
+      UPDATE.right,
+      UPDATE.top,
+      UPDATE.bottom,
+      lead,
+      [1, 2, 3].map((k) => UPDATE.top + k * h),
+    );
   const mustBars = q * arrive(t, given),
     // The four names share one left edge, and so their bars one line, the block centred on the board.
-    rowsLeft = 960 - (24 + Math.max(...[
-      L("结论或现状", "The conclusion or present state"),
-      BASIS,
-      L("需要由谁在何时之前作出的决定", "Any decision needed from whom and by when"),
-      L("下一步的负责人、期限和完成条件", "The next action’s owner, due time and completion condition"),
-    ].map((v) => widest(wrapName(v, ROW_W))))) / 2,
+    rowsLeft =
+      960 -
+      (24 +
+        Math.max(
+          ...[
+            L("结论或现状", "The conclusion or present state"),
+            BASIS,
+            L("需要由谁在何时之前作出的决定", "Any decision needed from whom and by when"),
+            L(
+              "下一步的负责人、期限和完成条件",
+              "The next action’s owner, due time and completion condition",
+            ),
+          ].map((v) => widest(wrapName(v, ROW_W))),
+        )) /
+        2,
     rows = [
       [L("结论或现状", "The conclusion or present state"), lead_, "should"],
       [BASIS, basis, "must"],
-      [L("需要由谁在何时之前作出的决定", "Any decision needed from whom and by when"), needed, "must"],
-      [L("下一步的负责人、期限和完成条件", "The next action’s owner, due time and completion condition"), next, "must"],
+      [
+        L("需要由谁在何时之前作出的决定", "Any decision needed from whom and by when"),
+        needed,
+        "must",
+      ],
+      [
+        L(
+          "下一步的负责人、期限和完成条件",
+          "The next action’s owner, due time and completion condition",
+        ),
+        next,
+        "must",
+      ],
     ];
   rows.forEach(([name, word, kind], k) => {
     const a = q * arrive(t, word),
       // The last row's later lines join on their own words (pass 041e: in English "and completion condition", whole on
       // "the next action", stood 1.6 s before them, over the film's lead of 1.5 s within a clause).
-      joins = word === next ? wrapName(name, ROW_W).map((v, j) => (j ? saidAt(s, "next", v) : word)) : [word];
-    leftForced(t, name, rowsLeft, (parts[k][0] + parts[k][1]) / 2, q, joins, kind, kind === "must" ? Math.min(a, mustBars) : a);
+      joins =
+        word === next
+          ? wrapName(name, ROW_W).map((v, j) => (j ? saidAt(s, "next", v) : word))
+          : [word];
+    leftForced(
+      t,
+      name,
+      rowsLeft,
+      (parts[k][0] + parts[k][1]) / 2,
+      q,
+      joins,
+      kind,
+      kind === "must" ? Math.min(a, mustBars) : a,
+    );
   });
 }
 
@@ -197,7 +278,10 @@ const WHAT_X = L(760, 780),
   ROW_Y = [430, 700];
 const unknownCut = (s) => L(at(s, "said"), cue(s, "不知道", "not known"));
 /* The two rules' names share one left edge, so their bars stand on one line, the wider name centred on RULE_X. */
-const RULES = [L("必须说不知道", "Must be said plainly"), L("必须立即修正", "Must be revised at once")],
+const RULES = [
+    L("必须说不知道", "Must be said plainly"),
+    L("必须立即修正", "Must be revised at once"),
+  ],
   rulesLeft = () => RULE_X - Math.max(...RULES.map((v) => widest(v))) / 2 - 24;
 function unknownStage(s, t, q) {
   if (q <= 0) return;
@@ -213,7 +297,11 @@ function unknownStage(s, t, q) {
     [fx, bx] = [WHAT_X - 110, WHAT_X + 110];
   factMark(fx, ROW_Y[1], { alpha: e });
   nameText(L("新证据", "New evidence"), fx, ROW_Y[1] - 62, { alpha: e });
-  link(fx + 36, ROW_Y[1], bx - 50, ROW_Y[1], { width: WEIGHT, alpha: e, draw: { t, at: evidence } });
+  link(fx + 36, ROW_Y[1], bx - 50, ROW_Y[1], {
+    width: WEIGHT,
+    alpha: e,
+    draw: { t, at: evidence },
+  });
   balanceMark(bx, ROW_Y[1] + 6, { alpha: o, tilt: mix(0, 0.38, turned) });
   nameText(L("立场", "A position"), bx, ROW_Y[1] - 62, { alpha: o });
   leftForced(t, RULES[1], rulesLeft(), ROW_Y[1], q, [revised], "must");
@@ -233,19 +321,37 @@ const PAIRS = { mid: 960, top: 350, bottom: 720, head: 410, rows: L(470, 490), p
   ANALYSIS_X = 1360;
 function pointerStage(s, t, q) {
   if (q <= 0) return;
-  const [vague, checkable, page, readiness, pages, required] = ids(s, ["vague", "checkable", "page", "readiness", "pages", "required"]),
+  const [vague, checkable, page, readiness, pages, required] = ids(s, [
+      "vague",
+      "checkable",
+      "page",
+      "readiness",
+      "pages",
+      "required",
+    ]),
     practice = ids(s, ["meetings", "documents", "sending"]),
     lead = q * arrive(t, vague);
   // Vague assurances should give way to statements another person can check: the two columns of the page's pairs, a
   // divider between them.
-  line(PAIRS.mid, PAIRS.top, PAIRS.mid, PAIRS.bottom, { color: P.line, width: WEIGHT, alpha: lead });
-  nameText(L("含糊的保证", "Vague assurances"), VAGUE_X, PAIRS.head, { alpha: lead, color: P.muted });
+  line(PAIRS.mid, PAIRS.top, PAIRS.mid, PAIRS.bottom, {
+    color: P.line,
+    width: WEIGHT,
+    alpha: lead,
+  });
+  nameText(L("含糊的保证", "Vague assurances"), VAGUE_X, PAIRS.head, {
+    alpha: lead,
+    color: P.muted,
+  });
   const c = q * arrive(t, checkable),
     checkName = L("别人能核对的说法", ["Statements another", "person can check"]);
   forcedName(checkName, CHECK_X, PAIRS.head + L(0, 16), c, "should");
   // The communication page pairs six of them: the page's tile above the columns.
   const p = q * arrive(t, page);
-  tile(L("沟通", "Communication"), PAIRS.mid, 300, 300, p, { edge: P.authority, h: 72, set: "pages" });
+  tile(L("沟通", "Communication"), PAIRS.mid, 300, 300, p, {
+    edge: P.authority,
+    h: 72,
+    set: "pages",
+  });
   // Each column's six rows are one stroke, so a column is one mark named by its head, not six waiting for names; each
   // column arrives with its head, so the stage opens with more than a divider and a name (the engine's thin-speech
   // gate).
@@ -267,10 +373,18 @@ function pointerStage(s, t, q) {
   // and 898.50 s).
   const placed = L(0, q * PLACE * arrive(t, pages)),
     enter = L(practice, [ahead(s, "meetings", 1.3), practice[1], ahead(s, "sending", 0.8)]);
-  [L("会议", "Meetings"), L("决定文件", "Decision documents"), L("发出之前的做法", "Review before sending")].forEach((name, i) => {
+  [
+    L("会议", "Meetings"),
+    L("决定文件", "Decision documents"),
+    L("发出之前的做法", "Review before sending"),
+  ].forEach((name, i) => {
     const a = q * arrive(t, enter[i]);
     documentMark(PRACTICE.x - 28, PRACTICE.y[i], 56, 72, { alpha: Math.max(placed, a), rows: 0 });
-    nameText(name, PRACTICE.x, PRACTICE.y[i] + 98, { alpha: a * listLevel(t, practice, i), size: NOTE, set: "practices" });
+    nameText(name, PRACTICE.x, PRACTICE.y[i] + 98, {
+      alpha: a * listLevel(t, practice, i),
+      size: NOTE,
+      set: "practices",
+    });
   });
   // The analysis page: the three states of decision readiness, a page of three rows, each named.
   const r = q * arrive(t, readiness);
@@ -279,15 +393,38 @@ function pointerStage(s, t, q) {
     const a = q * later(t, readiness, 0.35 * (k + 1)),
       y = READY.y + 34 + k * 40;
     line(READY.x + 16, y, READY.x + 56, y, { color: P.ink, width: WEIGHT, alpha: a });
-    nameText(name, READY.x + READY.w + 24, y, { align: "left", alpha: a, size: NOTE, set: "states" });
+    nameText(name, READY.x + READY.w + 24, y, {
+      align: "left",
+      alpha: a,
+      size: NOTE,
+      set: "states",
+    });
   });
   // In English three lines (the owner's labels sheet, row 3), the first where the first of the two stood, so the block
   // keeps its gap under the page and grows down.
-  nameText(L("决定的三种就绪状态", ["Three states", "of readiness", "for a decision"]), READY.x + READY.w / 2, L(582, 608), { alpha: r, size: NOTE });
+  nameText(
+    L("决定的三种就绪状态", ["Three states", "of readiness", "for a decision"]),
+    READY.x + READY.w / 2,
+    L(582, 608),
+    { alpha: r, size: NOTE },
+  );
   // The analysis page's tile as high as the communication page's, its English name on one line. English, since the
   // round-1 sheet, names no page in 18.5: the tile comes with the page's own content, the three states of readiness.
-  tile(L("分析与决定", "Analysis and Decisions"), ANALYSIS_X, 300, L(200, 340), q * arrive(t, en ? readiness : pages), { edge: P.authority, h: 72, set: "pages" });
-  ruleRow(L("其中有必须遵守的", "Parts of each required"), PAIRS.mid, 750, q * arrive(t, required), { kind: "must", size: LABEL });
+  tile(
+    L("分析与决定", "Analysis and Decisions"),
+    ANALYSIS_X,
+    300,
+    L(200, 340),
+    q * arrive(t, en ? readiness : pages),
+    { edge: P.authority, h: 72, set: "pages" },
+  );
+  ruleRow(
+    L("其中有必须遵守的", "Parts of each required"),
+    PAIRS.mid,
+    750,
+    q * arrive(t, required),
+    { kind: "must", size: LABEL },
+  );
 }
 
 scenes["18"] = function (s, t) {

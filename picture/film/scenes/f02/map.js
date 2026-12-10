@@ -2,7 +2,16 @@
  * four failures, the nine functions it binds and who it binds, the work's six moves, and the map of the eight pages
  * that a reader opens from the question at hand. Every change stands on an anchor of the script. */
 
-import { WEIGHT, arrive, arriveAt, filmMark, pageMap, personMark, sealMark, tileAt } from "../../case/objects.js";
+import {
+  WEIGHT,
+  arrive,
+  arriveAt,
+  filmMark,
+  pageMap,
+  personMark,
+  sealMark,
+  tileAt,
+} from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
 import { measure } from "../../drawing/strokes.js";
 import { nameText } from "../../naming/names.js";
@@ -38,9 +47,7 @@ export function mapStage(s, t, q) {
   personMark(960 - width / 2 + 14, 294 + ASK_DY, { alpha: lead });
   nameText(question, 960 - width / 2 + 50, 306 + ASK_DY, { align: "left", alpha: lead });
   const spoken = s.anchors["own-text"],
-    inked = [...Array(8)].map((_, i) =>
-      ramp(t, own + ((spoken.end - own) * i) / 8, 0.3),
-    );
+    inked = [...Array(8)].map((_, i) => ramp(t, own + ((spoken.end - own) * i) / 8, 0.3));
   // The guidelines' pages arrive as their use is named, the question at hand on its own words.
   pageMap(MAP_Y, {
     alpha: pages,

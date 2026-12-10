@@ -70,13 +70,27 @@ function nearStage(s, t, q) {
   link(NOW_X, 506, NOW_X, LINE_Y - 18, { width: WEIGHT, alpha: lead, end: false });
   line(NOW_X, LINE_Y - 16, NOW_X, LINE_Y + 16, { color: P.ink, width: WEIGHT, alpha: lead });
   extensionTag(NOW_X + 90, 420, lead);
-  nameText(L("比对还在进行", "Comparison is still running"), NOW_X, 652, { alpha: q * arrive(t, comparison) });
+  nameText(L("比对还在进行", "Comparison is still running"), NOW_X, 652, {
+    alpha: q * arrive(t, comparison),
+  });
   const w = q * arrive(t, window);
   windowMark(WINDOW, w);
-  nameText(L("报告的发布窗口", "The report’s release window"), (WINDOW[0] + WINDOW[1]) / 2, 652, { alpha: w });
+  nameText(L("报告的发布窗口", "The report’s release window"), (WINDOW[0] + WINDOW[1]) / 2, 652, {
+    alpha: w,
+  });
   const n = q * arrive(t, near);
-  link(NOW_X + 8, LINE_Y, WINDOW[0] - 8, LINE_Y, { color: P.ink, width: WEIGHT, alpha: n, draw: { t, at: near }, end: false });
-  nameText(L("已经临近", "Near"), (NOW_X + WINDOW[0]) / 2, 562, { alpha: n, size: NOTE, color: P.muted });
+  link(NOW_X + 8, LINE_Y, WINDOW[0] - 8, LINE_Y, {
+    color: P.ink,
+    width: WEIGHT,
+    alpha: n,
+    draw: { t, at: near },
+    end: false,
+  });
+  nameText(L("已经临近", "Near"), (NOW_X + WINDOW[0]) / 2, 562, {
+    alpha: n,
+    size: NOTE,
+    color: P.muted,
+  });
 }
 
 /* The escalation as the researcher writes it (17.2 to 17.4): one open board of four parts, each written in as it is
@@ -94,7 +108,19 @@ const BOARD = { left: 360, right: 1560, top: 256, bottom: 800, cuts: [448, 548, 
 const SERIES = chartOf({ x0: 1250, x1: 1530, axis: 432, cy: 374, sy: 0.36 });
 function writeStage(s, t, q) {
   if (q <= 0) return;
-  const [writes, notYet, vendor, knowable, unverified, todayFile, depend, exploratory, recommend, obtain, recheck] = ids(s, [
+  const [
+      writes,
+      notYet,
+      vendor,
+      knowable,
+      unverified,
+      todayFile,
+      depend,
+      exploratory,
+      recommend,
+      obtain,
+      recheck,
+    ] = ids(s, [
       "writes",
       "not-yet",
       "vendor",
@@ -116,7 +142,10 @@ function writeStage(s, t, q) {
   nameText(who, left + 52, 212, { align: "left", alpha: lead });
   const parts = openBoard(BOARD.left, BOARD.right, BOARD.top, BOARD.bottom, lead, BOARD.cuts);
   // Risk: the request, built as it is said, its stop sign on "do not admit".
-  const request = L(["这次历史模拟，", "暂不要准入", "修订后的价格历史"], ["Do not admit ", "the revised price history ", "for this historical simulation yet"]),
+  const request = L(
+      ["这次历史模拟，", "暂不要准入", "修订后的价格历史"],
+      ["Do not admit ", "the revised price history ", "for this historical simulation yet"],
+    ),
     halt = partTimes(s, "not-yet", request)[L(1, 0)];
   stopMark(MARK_X, 290, 16, { alpha: q * arrive(t, halt) });
   builtNote(t, s, ["not-yet", request], TEXT_X, 276, { size: LABEL, width: 620, alpha: q });
@@ -128,10 +157,15 @@ function writeStage(s, t, q) {
   trace(SERIES.published(a, b), { alpha: v * mix(1, 0.62, later(t, vendor, 0.3)) });
   trace(SERIES.published(b, SERIES.x1), { alpha: v });
   trace(SERIES.revised(a, b), { color: P.unknown, alpha: v, draw: { t, at: vendor + 0.3 } });
-  nameText(L(["供应商改动了", "以前的数值"], ["The vendor changed", "earlier values"]), (SERIES.x0 + SERIES.x1) / 2, 278, {
-    alpha: v,
-    size: NOTE,
-  });
+  nameText(
+    L(["供应商改动了", "以前的数值"], ["The vendor changed", "earlier values"]),
+    (SERIES.x0 + SERIES.x1) / 2,
+    278,
+    {
+      alpha: v,
+      size: NOTE,
+    },
+  );
   // When they became knowable: a value needed and not held; unverified, in rust.
   const k = q * arrive(t, knowable),
     knowName = L("从何时起能够知道", "When they became knowable");
@@ -156,11 +190,18 @@ function writeStage(s, t, q) {
   });
   // A beat on the result as "information unavailable" is said; in English the name's second line joins on the same
   // words (pass 041e: whole on "could", it stood 1.7 s before them, over the film's lead of 1.5 s within a clause).
-  const unavailable = saidAt(s, "depend", L("还没有的信息", "unavailable at the simulated decision"));
+  const unavailable = saidAt(
+    s,
+    "depend",
+    L("还没有的信息", "unavailable at the simulated decision"),
+  );
   beats(t, MARK_X, mid(1), 70, [unavailable], { alpha: r });
   builtLabel(
     t,
-    L(["结果可能依赖模拟决策时还没有的信息"], ["Could make the result depend on information", "unavailable at the simulated decision"]),
+    L(
+      ["结果可能依赖模拟决策时还没有的信息"],
+      ["Could make the result depend on information", "unavailable at the simulated decision"],
+    ),
     [depend, unavailable],
     TEXT_X,
     mid(1),
@@ -179,14 +220,29 @@ function writeStage(s, t, q) {
   // 149.0-149.43 s).
   const advise = q * arrive(t, L(clauseStart(recommend), recommend));
   let adviseX = TEXT_X;
-  for (const piece of L(["建议这次发布", "不含这项历史结果"], ["Leave this historical result out of the planned release"])) {
+  for (const piece of L(
+    ["建议这次发布", "不含这项历史结果"],
+    ["Leave this historical result out of the planned release"],
+  )) {
     nameText(piece, adviseX, 668, { align: "left", alpha: advise });
     adviseX += measure(piece, LABEL);
   }
   const o = q * arrive(t, obtain);
-  gearMark(MARK_X, 744, 18, { alpha: o, turn: clamp((voiceTime(t) - voiceTime(arriveAt(obtain))) / 3) * (Math.PI / 2) });
-  nameText(L("取得更正前的快照和更正记录", "The earlier snapshot and correction history"), TEXT_X, 724, { align: "left", alpha: o, size: NOTE });
-  nameText(L("重新核对可得时间", "Availability rechecked"), TEXT_X, 764, { align: "left", alpha: q * arrive(t, recheck), size: NOTE });
+  gearMark(MARK_X, 744, 18, {
+    alpha: o,
+    turn: clamp((voiceTime(t) - voiceTime(arriveAt(obtain))) / 3) * (Math.PI / 2),
+  });
+  nameText(
+    L("取得更正前的快照和更正记录", "The earlier snapshot and correction history"),
+    TEXT_X,
+    724,
+    { align: "left", alpha: o, size: NOTE },
+  );
+  nameText(L("重新核对可得时间", "Availability rechecked"), TEXT_X, 764, {
+    align: "left",
+    alpha: q * arrive(t, recheck),
+    size: NOTE,
+  });
 }
 
 /* The two options (17.5): the release proceeds, a report on the time line; hindsight, the result's rust curve, its way
@@ -195,7 +251,13 @@ function writeStage(s, t, q) {
 const LATER_X = 1420;
 function optionsStage(s, t, q) {
   if (q <= 0) return;
-  const [proceeds, hindsight, reschedule, delays, deadline] = ids(s, ["proceeds", "hindsight", "reschedule", "delays", "deadline"]),
+  const [proceeds, hindsight, reschedule, delays, deadline] = ids(s, [
+      "proceeds",
+      "hindsight",
+      "reschedule",
+      "delays",
+      "deadline",
+    ]),
     lead = q * arrive(t, proceeds);
   illustrative(lead);
   releaseLine(lead);
@@ -205,19 +267,50 @@ function optionsStage(s, t, q) {
   const h = q * arrive(t, hindsight),
     asEvidence = saidAt(s, "hindsight", L("当成当时的证据", "as point-in-time evidence"));
   resultCard(h);
-  nameText(L("事后的信息", "Hindsight"), CARD.x + CARD.w / 2, CARD.y - 30, { alpha: h, color: P.unknown });
+  nameText(L("事后的信息", "Hindsight"), CARD.x + CARD.w / 2, CARD.y - 30, {
+    alpha: h,
+    color: P.unknown,
+  });
   const refused = q * arrive(t, asEvidence),
     crossX = (CARD.x + 140 + PAGE_X - 44) / 2;
-  link(CARD.x + 140, CARD.y + CARD.h + 4, PAGE_X - 44, 515, { route: "vh", width: WEIGHT, alpha: refused, draw: { t, at: asEvidence } });
+  link(CARD.x + 140, CARD.y + CARD.h + 4, PAGE_X - 44, 515, {
+    route: "vh",
+    width: WEIGHT,
+    alpha: refused,
+    draw: { t, at: asEvidence },
+  });
   cross(crossX, 515, 26, { alpha: q * later(t, asEvidence, 0.4), width: WEIGHT });
-  nameText(L("当成当时的证据", "As point-in-time evidence"), crossX, 558, { alpha: refused, size: NOTE });
+  nameText(L("当成当时的证据", "As point-in-time evidence"), crossX, 558, {
+    alpha: refused,
+    size: NOTE,
+  });
   // Or this result rescheduled: its way past the release to a later point.
   const r = q * arrive(t, reschedule);
-  link(CARD.x + CARD.w, CARD.y + 20, LATER_X, LINE_Y - 12, { route: "hv", width: WEIGHT, alpha: r, draw: { t, at: reschedule } });
-  nameText(L("这项结果改期发布", "Reschedule this result"), (CARD.x + CARD.w + LATER_X) / 2, CARD.y - 14, { alpha: r });
+  link(CARD.x + CARD.w, CARD.y + 20, LATER_X, LINE_Y - 12, {
+    route: "hv",
+    width: WEIGHT,
+    alpha: r,
+    draw: { t, at: reschedule },
+  });
+  nameText(
+    L("这项结果改期发布", "Reschedule this result"),
+    (CARD.x + CARD.w + LATER_X) / 2,
+    CARD.y - 14,
+    { alpha: r },
+  );
   const d = q * arrive(t, delays);
-  link(PAGE_X + 8, LINE_Y, LATER_X - 8, LINE_Y, { color: P.ink, width: WEIGHT, alpha: d, draw: { t, at: delays }, end: false });
-  line(LATER_X, LINE_Y - 18, LATER_X, LINE_Y + 18, { color: P.ink, width: WEIGHT, alpha: q * arrive(t, deadline) });
+  link(PAGE_X + 8, LINE_Y, LATER_X - 8, LINE_Y, {
+    color: P.ink,
+    width: WEIGHT,
+    alpha: d,
+    draw: { t, at: delays },
+    end: false,
+  });
+  line(LATER_X, LINE_Y - 18, LATER_X, LINE_Y + 18, {
+    color: P.ink,
+    width: WEIGHT,
+    alpha: q * arrive(t, deadline),
+  });
   // Not "Which delays it and requires a new deadline", a whole English caption cue.
   builtNote(
     t,
@@ -258,15 +351,28 @@ function chooseStage(s, t, q) {
   illustrative(lead);
   releaseLine(lead);
   personMark(OWNER_X, 330, { alpha: lead, color: P.authority });
-  nameText(L("这项用途的决策负责人", "The decision owner for this use"), OWNER_X, 394, { alpha: lead });
+  nameText(L("这项用途的决策负责人", "The decision owner for this use"), OWNER_X, 394, {
+    alpha: lead,
+  });
   const c = q * arrive(t, choose);
-  link(OWNER_X, 432, OWNER_X, LINE_Y - 20, { color: P.authority, width: WEIGHT, alpha: c, draw: { t, at: choose }, end: false });
+  link(OWNER_X, 432, OWNER_X, LINE_Y - 20, {
+    color: P.authority,
+    width: WEIGHT,
+    alpha: c,
+    draw: { t, at: choose },
+    end: false,
+  });
   line(OWNER_X, LINE_Y - 16, OWNER_X, LINE_Y + 16, { color: P.authority, width: WEIGHT, alpha: c });
   windowMark(WINDOW_2, c, { ends: false });
   // Under the stem and the window both, so the window has its name: it starts at the stem and runs over the window, so
   // the gear's name keeps clear of it in both editions (centred under the two, the English would cross it). In English
   // it starts 20 px right of the stem (pass 035s, above).
-  nameText(L("要在发布窗口之前选择", "Must choose before the release window"), L(OWNER_X - 4, OWNER_X + 16), 648, { align: "left", alpha: c });
+  nameText(
+    L("要在发布窗口之前选择", "Must choose before the release window"),
+    L(OWNER_X - 4, OWNER_X + 16),
+    648,
+    { align: "left", alpha: c },
+  );
   // Evidence gathering continues within the existing delegation: the Agent's gear, turning on the voice's clock.
   const g = q * arrive(t, continues);
   agentMark(GEAR_X - 80, 520, { alpha: g });
@@ -276,10 +382,18 @@ function chooseStage(s, t, q) {
   // name's size; in English on its two approved lines, "Evidence gathering continues / within the existing
   // delegation". Its first line stands on the window's name's row in both editions (the English reading of the 0.35.0
   // preview, item 10), the second under it.
-  nameText(L("证据收集在现有委托内继续", ["Evidence gathering continues", "within the existing delegation"]), GEAR_X, 648 - labelSize(LABEL) / 2, {
-    alpha: g,
-    valign: "top",
-  });
+  nameText(
+    L("证据收集在现有委托内继续", [
+      "Evidence gathering continues",
+      "within the existing delegation",
+    ]),
+    GEAR_X,
+    648 - labelSize(LABEL) / 2,
+    {
+      alpha: g,
+      valign: "top",
+    },
+  );
   // The use stays pending: the case's result, held.
   const p = q * arrive(t, pending);
   backtestCard(1360, 420, 160, 90, { alpha: p, name: 0, on: 1, rise: 36 });
@@ -302,7 +416,12 @@ function partsStage(s, t, q) {
       "decides",
     ]),
     lead = q * arrive(t, fourParts);
-  nameText(L("指南给上报定的四个部分", "The four parts the guidelines set for an escalation"), 960, 212, { alpha: lead });
+  nameText(
+    L("指南给上报定的四个部分", "The four parts the guidelines set for an escalation"),
+    960,
+    212,
+    { alpha: lead },
+  );
   const parts = openBoard(BOARD.left, BOARD.right, BOARD.top, BOARD.bottom, lead, BOARD.cuts);
   parts.forEach(([y0, y1], k) => {
     const n = ROWS[k];
@@ -329,7 +448,12 @@ function partsStage(s, t, q) {
 }
 
 scenes["17"] = function (s, t) {
-  const [writes, proceeds, owner, fourParts] = ids(s, ["writes", "proceeds", "owner", "four-parts"]);
+  const [writes, proceeds, owner, fourParts] = ids(s, [
+    "writes",
+    "proceeds",
+    "owner",
+    "four-parts",
+  ]);
   nearStage(s, t, stageOut(t, writes));
   writeStage(s, t, stageIn(t, writes) * stageOut(t, proceeds));
   optionsStage(s, t, stageIn(t, proceeds) * stageOut(t, owner));

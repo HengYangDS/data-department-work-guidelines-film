@@ -1,16 +1,16 @@
 /* 22.3 (deliver.md:95-113): the rerun's result stands on the state ladder, the nine states of a deliverable on one rail, at awaiting verification (the extension tag: that the rerun is awaiting verification here is the case's own beat, derivation-2026-11-23.md:238); verification does not imply publication, nor publication use (the way between those states, refused, twice). The four states the narration says arrive on their words, the five it does not say one every 0.3 s of voice time after the thought's first words. Every change stands on an anchor of the script. Since the round-1 sheet the thought names the state alone, so the refused "almost done" and its way are gone with their words. */
 
-import { WEIGHT, arrive, backtestCard, extensionTag, later } from '../../case/objects.js';
-import { ctx } from '../../canvas.js';
-import { link } from '../../drawing/links.js';
-import { dot, line, stroke } from '../../drawing/strokes.js';
-import { cross } from '../../drawing/symbols.js';
-import { illustrative } from '../../framing/chapters.js';
-import { nameText } from '../../naming/names.js';
-import { NOTE } from '../../naming/terms.js';
-import { P } from '../../palette.js';
-import { L } from '../../timeline.js';
-import { at } from '../../timing/anchors.js';
+import { WEIGHT, arrive, backtestCard, extensionTag, later } from "../../case/objects.js";
+import { ctx } from "../../canvas.js";
+import { link } from "../../drawing/links.js";
+import { dot, line, stroke } from "../../drawing/strokes.js";
+import { cross } from "../../drawing/symbols.js";
+import { illustrative } from "../../framing/chapters.js";
+import { nameText } from "../../naming/names.js";
+import { NOTE } from "../../naming/terms.js";
+import { P } from "../../palette.js";
+import { L } from "../../timeline.js";
+import { at } from "../../timing/anchors.js";
 
 const ids = (s, names) => names.map((v) => at(s, v));
 // The card 90 px left of where it began, so the ladder's last state and its refused ways at the right do not pull the
@@ -40,35 +40,90 @@ const RAIL_Y = 610,
   // 「Unframed」 and 「Effective or in use」 inside the safe area.
   X = (i) => 960 + (i - 4) * L(164, 196);
 const STATES = L(
-  [['未界定'], ['已计划'], ['执行中'], ['受阻'], ['等待核验'], ['已核验'], ['已验收'], ['已发布'], ['已生效或在使用']],
-  [['Unframed'], ['Planned'], ['Executing'], ['Blocked'], ['Awaiting verification'], ['Verified'], ['Accepted'], ['Published'], ['Effective', 'or in use']],
+  [
+    ["未界定"],
+    ["已计划"],
+    ["执行中"],
+    ["受阻"],
+    ["等待核验"],
+    ["已核验"],
+    ["已验收"],
+    ["已发布"],
+    ["已生效或在使用"],
+  ],
+  [
+    ["Unframed"],
+    ["Planned"],
+    ["Executing"],
+    ["Blocked"],
+    ["Awaiting verification"],
+    ["Verified"],
+    ["Accepted"],
+    ["Published"],
+    ["Effective", "or in use"],
+  ],
 );
-const ring = (x, alpha) => stroke(() => ctx.ellipse(x, RAIL_Y, 14, 14, 0, 0, Math.PI * 2), { color: P.ink, width: WEIGHT, alpha });
+const ring = (x, alpha) =>
+  stroke(() => ctx.ellipse(x, RAIL_Y, 14, 14, 0, 0, Math.PI * 2), {
+    color: P.ink,
+    width: WEIGHT,
+    alpha,
+  });
 export function ladderStage(s, t, q) {
   if (q <= 0) return;
-  const [rerun, awaiting, verified, published, used] = ids(s, ['rerun', 'awaiting', 'verified', 'published', 'used']),
+  const [rerun, awaiting, verified, published, used] = ids(s, [
+      "rerun",
+      "awaiting",
+      "verified",
+      "published",
+      "used",
+    ]),
     said = { 4: awaiting, 5: verified, 7: published, 8: used },
     unsaid = [0, 1, 2, 3, 6],
     lead = q * arrive(t, rerun);
   illustrative(lead);
   line(X(0) - 40, RAIL_Y, X(8) + 40, RAIL_Y, { color: P.line, width: WEIGHT, alpha: lead });
   STATES.forEach((name, i) => {
-    const a = q * (i in said ? arrive(t, said[i]) : later(t, rerun, L(0.3 * (unsaid.indexOf(i) + 1), UNSAID_AT[unsaid.indexOf(i)])));
+    const a =
+      q *
+      (i in said
+        ? arrive(t, said[i])
+        : later(t, rerun, L(0.3 * (unsaid.indexOf(i) + 1), UNSAID_AT[unsaid.indexOf(i)])));
     ring(X(i), a);
-    nameText(name, X(i), RAIL_Y + 36, { alpha: a, size: NOTE, set: 'states', valign: 'top' });
+    nameText(name, X(i), RAIL_Y + 36, { alpha: a, size: NOTE, set: "states", valign: "top" });
   });
   // The rerun's result, on its words, standing at awaiting verification.
   const m = q * arrive(t, rerun),
     tied = q * arrive(t, awaiting);
   backtestCard(CARD_X, CARD_Y, 240, 130, { alpha: m, name: 0, rise: 60 });
   extensionTag(CARD_X + 240, CARD_Y - 24, m);
-  nameText(L('重新运行的结果', 'The rerun’s result'), CARD_X + 120, CARD_Y - 92, { alpha: m });
+  nameText(L("重新运行的结果", "The rerun’s result"), CARD_X + 120, CARD_Y - 92, { alpha: m });
   dot(X(4), RAIL_Y, 6, { color: P.ink, alpha: tied });
-  link(CARD_X + 40, CARD_Y + 134, X(4), RAIL_Y - 18, { route: 'vhv', width: WEIGHT, alpha: tied, draw: { t, at: awaiting } });
+  link(CARD_X + 40, CARD_Y + 134, X(4), RAIL_Y - 18, {
+    route: "vhv",
+    width: WEIGHT,
+    alpha: tied,
+    draw: { t, at: awaiting },
+  });
   // Verification does not imply publication, nor publication use: the way between those states, refused. The first
   // cross stands between columns 5 and 6, not over the Accepted ring of column 6 (reading-ch8.md finding 6).
-  link(X(5), RAIL_Y - 18, X(7) - 18, RAIL_Y - 18, { route: 'vhv', mid: RAIL_Y - 70, width: WEIGHT, alpha: q * arrive(t, published), draw: { t, at: published } });
-  cross((X(5) + X(6)) / 2, RAIL_Y - 70, 26, { alpha: q * later(t, published, 0.45), width: WEIGHT });
-  link(X(7) + 18, RAIL_Y - 18, X(8), RAIL_Y - 18, { route: 'vhv', mid: RAIL_Y - 46, width: WEIGHT, alpha: q * arrive(t, used), draw: { t, at: used } });
+  link(X(5), RAIL_Y - 18, X(7) - 18, RAIL_Y - 18, {
+    route: "vhv",
+    mid: RAIL_Y - 70,
+    width: WEIGHT,
+    alpha: q * arrive(t, published),
+    draw: { t, at: published },
+  });
+  cross((X(5) + X(6)) / 2, RAIL_Y - 70, 26, {
+    alpha: q * later(t, published, 0.45),
+    width: WEIGHT,
+  });
+  link(X(7) + 18, RAIL_Y - 18, X(8), RAIL_Y - 18, {
+    route: "vhv",
+    mid: RAIL_Y - 46,
+    width: WEIGHT,
+    alpha: q * arrive(t, used),
+    draw: { t, at: used },
+  });
   cross((X(7) + 18 + X(8)) / 2, RAIL_Y - 46, 26, { alpha: q * later(t, used, 0.1), width: WEIGHT });
 }

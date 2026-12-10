@@ -50,7 +50,13 @@ const NAME_Y = C.top - 48;
  * band under the axis. */
 export function firstStage(s, t, q) {
   if (q <= 0) return;
-  const [some, snapshot, corrected, decisions, avail] = ids(s, ["some", "snapshot", "corrected", "decisions", "later"]),
+  const [some, snapshot, corrected, decisions, avail] = ids(s, [
+      "some",
+      "snapshot",
+      "corrected",
+      "decisions",
+      "later",
+    ]),
     lead = q * arrive(t, some),
     sn = q * arrive(t, snapshot),
     cr = q * arrive(t, corrected),
@@ -67,12 +73,19 @@ export function firstStage(s, t, q) {
   // Right-aligned 30 px before its stretch's end, so it stays apart from the corrected values' name on the narrower chart;
   // in Chinese 46 px, so the two names in their row stand 1.5 em and more apart (pass 041e: 30.3 px, 1.04 em, under
   // 0.41.0's row floor).
-  nameText(L("更正前的快照", "The earlier snapshot"), A - L(46, 30), NAME_Y, { align: "right", alpha: sn });
+  nameText(L("更正前的快照", "The earlier snapshot"), A - L(46, 30), NAME_Y, {
+    align: "right",
+    alpha: sn,
+  });
   const rev = C.revised(A, MID);
   trace(rev, { color: P.unknown, alpha: cr, draw: { t, at: corrected } });
   // In English the two names are two-line blocks; the corrected values' starts 30 px into its stretch, so the two stand
   // 60 px apart and do not read across as one line (the English reading of chapters 6 to 11, finding 10).
-  nameText(L("更正后的数值", "The corrected values"), L((A + MID) / 2, A + 30), NAME_Y, { color: P.unknown, alpha: cr, align: L("center", "left") });
+  nameText(L("更正后的数值", "The corrected values"), L((A + MID) / 2, A + 30), NAME_Y, {
+    color: P.unknown,
+    alpha: cr,
+    align: L("center", "left"),
+  });
   // The simulated decisions on one gold bracket under the axis: one mark, named once.
   stroke(
     () => {
@@ -85,10 +98,23 @@ export function firstStage(s, t, q) {
     },
     { color: P.authority, width: WEIGHT, alpha: d },
   );
-  nameText(L("模拟决策", "Simulated decisions"), d0 - 24, C.axis + 32, { align: "right", color: P.authority, alpha: d });
-  link(d2, C.axis, rep, C.axis, { color: P.evidence, width: WEIGHT, alpha: q * arrive(t, joined), draw: { t, at: joined }, end: false });
+  nameText(L("模拟决策", "Simulated decisions"), d0 - 24, C.axis + 32, {
+    align: "right",
+    color: P.authority,
+    alpha: d,
+  });
+  link(d2, C.axis, rep, C.axis, {
+    color: P.evidence,
+    width: WEIGHT,
+    alpha: q * arrive(t, joined),
+    draw: { t, at: joined },
+    end: false,
+  });
   line(rep, C.axis - 18, rep, C.axis + 18, { color: P.evidence, width: WEIGHT, alpha: av });
-  nameText(L("才可以获得", "Available only after"), rep, C.axis - 54, { color: P.evidence, alpha: av });
+  nameText(L("才可以获得", "Available only after"), rep, C.axis - 54, {
+    color: P.evidence,
+    alpha: av,
+  });
   line(A, C.axis + 72, MID, C.axis + 72, { color: P.unknown, width: WEIGHT, alpha: lead });
   nameText(L("一部分日期", "Some dates"), (A + MID) / 2, C.axis + 112, { alpha: lead });
 }
@@ -115,27 +141,53 @@ export function dutyStage(s, t, q) {
   // The way to the information available then, its open place and its name come with 「不能当作」 / "cannot be used",
   // the words of the refusal, so the values' card does not stand alone 1.5 s at the left; the cross is set as the
   // refused phrase ends, on the information's own words, as before.
-  const [values, said, replace, rerun, admission] = ids(s, ["values", "info", "replace", "rerun", "admission"]),
+  const [values, said, replace, rerun, admission] = ids(s, [
+      "values",
+      "info",
+      "replace",
+      "rerun",
+      "admission",
+    ]),
     info = cue(s, "不能当作", "cannot be used"),
     lead = q * arrive(t, values),
     [wa, wb] = M.window;
-  box(CARD_X - 150, 330 + TOP, 300, 150, { fill: P.row, stroke: P.line, width: WEIGHT, alpha: lead, radius: 8 });
+  box(CARD_X - 150, 330 + TOP, 300, 150, {
+    fill: P.row,
+    stroke: P.line,
+    width: WEIGHT,
+    alpha: lead,
+    radius: 8,
+  });
   line(CARD_X - 130, M.axis, CARD_X + 130, M.axis, { color: P.line, width: WEIGHT, alpha: lead });
   trace(M.revised(wa, wb), { color: P.unknown, alpha: lead });
   nameText(L("这些数值", "Those values"), CARD_X, 296 + TOP, { alpha: lead });
   const i = q * arrive(t, info);
-  link(CARD_X + 158, 405 + TOP, RING_X - 50, 405 + TOP, { width: WEIGHT, alpha: i, draw: { t, at: info } });
-  cross((CARD_X + 158 + RING_X - 50) / 2, 405 + TOP, 26, { alpha: q * later(t, said, 0.45), width: WEIGHT });
+  link(CARD_X + 158, 405 + TOP, RING_X - 50, 405 + TOP, {
+    width: WEIGHT,
+    alpha: i,
+    draw: { t, at: info },
+  });
+  cross((CARD_X + 158 + RING_X - 50) / 2, 405 + TOP, 26, {
+    alpha: q * later(t, said, 0.45),
+    width: WEIGHT,
+  });
   neededRing(RING_X, 405 + TOP, { alpha: i, r: 28 });
   // Named above its open place, 10 px clear of it, so the name keeps clear of use admission's tile and of the rerun's
   // card below, and the stage's box does not reach right of the tile (the English name on two lines).
-  nameText(L("当时可以获得的信息", ["Information", "available then"]), RING_X, TOP + L(348, 328), { alpha: i });
+  nameText(L("当时可以获得的信息", ["Information", "available then"]), RING_X, TOP + L(348, 328), {
+    alpha: i,
+  });
   // The gear, its bar and its name 60 px further right in English since the whole check of 9 December: they joined the
   // card's left mass while the refused phrase was said, and the mass held 116 px left of x 960 for 1.5 s.
   const gearX = L(GEAR_X, GEAR_X + 60),
     g = q * arrive(t, replace),
     gname = L("替换或剔除", "Replaced or excluded");
-  link(gearX, 484 + TOP, gearX, LOW - 36, { width: WEIGHT, alpha: g, draw: { t, at: replace }, end: false });
+  link(gearX, 484 + TOP, gearX, LOW - 36, {
+    width: WEIGHT,
+    alpha: g,
+    draw: { t, at: replace },
+    end: false,
+  });
   gearMark(gearX, LOW, 28, { alpha: g });
   // The gear's name now ends 40 px left of the gear: moved right, it ran into the way from the rerun card.
   force("must", gearX - 40 - widest(gname) - 24, LOW + 70, 32, g);
@@ -143,8 +195,17 @@ export function dutyStage(s, t, q) {
   const r = q * arrive(t, rerun);
   link(gearX + 38, LOW, RERUN.x - 8, LOW, { width: WEIGHT, alpha: r, draw: { t, at: rerun } });
   backtestCard(RERUN.x, LOW - 85, RERUN.w, 150, { alpha: r, name: 0, rise: 70 });
-  nameText(L("重新运行受影响的结果", "The affected results rerun"), RERUN.x + RERUN.w / 2, LOW + 122, { alpha: r });
+  nameText(
+    L("重新运行受影响的结果", "The affected results rerun"),
+    RERUN.x + RERUN.w / 2,
+    LOW + 122,
+    { alpha: r },
+  );
   const a = q * arrive(t, admission);
-  link(RERUN.x + RERUN.w + 8, LOW, RING_X - 138, LOW, { width: WEIGHT, alpha: a, draw: { t, at: admission } });
+  link(RERUN.x + RERUN.w + 8, LOW, RING_X - 138, LOW, {
+    width: WEIGHT,
+    alpha: a,
+    draw: { t, at: admission },
+  });
   tile(L("用途准入", "Use admission"), RING_X, LOW, 260, a, { edge: P.authority });
 }

@@ -68,7 +68,9 @@ const FIRST_NOTE = [["align its subject"], ["and success ", "condition ", "at th
 export function linedNote(t, s, id, lines, x, y, o) {
   const whole = wholeOf(lines.flat()),
     step = blockHeight(2, NOTE) - blockHeight(1, NOTE);
-  lines.forEach((parts, r) => builtNote(t, s, [id, parts], x, y + r * step, { ...o, width: Infinity, whole }));
+  lines.forEach((parts, r) =>
+    builtNote(t, s, [id, parts], x, y + r * step, { ...o, width: Infinity, whole }),
+  );
 }
 
 export function sixStage(s, t, q) {
@@ -79,7 +81,9 @@ export function sixStage(s, t, q) {
     // own words in the first checkpoint, 「对齐对象」 / "align its subject".
     whens = SIX_NAMES.map((_, i) => arriveAt(six) + 0.15 * i),
     points = ids(s, ["align", "recheck", "verify-end", "handoff"]),
-    dx = SIX_AWAY * (glide(t, arriveAt(points[0]), SIX_AWAY) - glide(t, arriveAt(points[3]), SIX_AWAY));
+    dx =
+      SIX_AWAY *
+      (glide(t, arriveAt(points[0]), SIX_AWAY) - glide(t, arriveAt(points[3]), SIX_AWAY));
   whens[0] = saidAt(s, "align", L("对象", "subject"));
   force("should", L(860, 830) + dx, 330, 40, head);
   nameText(L("六条边界", "Six boundaries"), L(890, 860) + dx, 330, {
@@ -121,19 +125,11 @@ export function sixStage(s, t, q) {
       "recheck",
       L(
         ["在重大决定或风险变化时", "重新核对事实、方案和权限"],
-        [
-          "recheck facts, ",
-          "options and authority ",
-          "at material decisions ",
-          "or changed risk",
-        ],
+        ["recheck facts, ", "options and authority ", "at material decisions ", "or changed risk"],
       ),
     ],
     ["verify-end", L(["结束时核验"], ["verify at the end"])],
-    [
-      "handoff",
-      L(["中断时留下交接"], ["leave a handoff ", "when interrupted"]),
-    ],
+    ["handoff", L(["中断时留下交接"], ["leave a handoff ", "when interrupted"])],
   ];
   points.forEach((when, i) => {
     dot(POINT_X[i], 620, 13, { color: P.ink, alpha: q * arrive(t, when) });

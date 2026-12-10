@@ -86,10 +86,7 @@ function primaryStage(s, t, q) {
     lead = q * arrive(t, primary);
   recordMark(915, 345 + P_DY, 90, 110, { alpha: lead, rows: 3 });
   ruleRow(
-    L(
-      "原始记录和可以重复的观察",
-      "Primary records and repeatable observations",
-    ),
+    L("原始记录和可以重复的观察", "Primary records and repeatable observations"),
     960,
     490 + P_DY,
     lead,
@@ -102,18 +99,15 @@ function primaryStage(s, t, q) {
     bracket = lead;
   // The tags' rail stands with the record, so the stage has its width from its first word.
   line(520, 526 + P_DY, 1400, 526 + P_DY, { color: P.line, width: WEIGHT, alpha: bracket });
-  [
-    L("来源", "Source"),
-    L("时间", "Time"),
-    L("对象", "Subject"),
-    L("范围", "Scope"),
-  ].forEach((name, i) => {
-    const a = q * listArrive(t, tags, i),
-      x = 560 + i * 267;
-    // Each tag's stem is 2 px shorter and its name 2 px lower than first composed (its 10 px clearance).
-    link(x, 526 + P_DY, x, 538 + P_DY, { color: P.line, width: WEIGHT, alpha: a });
-    nameText(name, x, 566 + P_DY, { alpha: a, size: NOTE, set: "tags" });
-  });
+  [L("来源", "Source"), L("时间", "Time"), L("对象", "Subject"), L("范围", "Scope")].forEach(
+    (name, i) => {
+      const a = q * listArrive(t, tags, i),
+        x = 560 + i * 267;
+      // Each tag's stem is 2 px shorter and its name 2 px lower than first composed (its 10 px clearance).
+      link(x, 526 + P_DY, x, 538 + P_DY, { color: P.line, width: WEIGHT, alpha: a });
+      nameText(name, x, 566 + P_DY, { alpha: a, size: NOTE, set: "tags" });
+    },
+  );
   const traced = q * arrive(t, analysis);
   documentMark(730, 590 + P_DY, 60, 76, { alpha: traced, rows: 2 });
   nameText(L("分析和正式记录", "Analysis and formal records"), 760, 694 + P_DY, {
@@ -127,16 +121,11 @@ function primaryStage(s, t, q) {
     draw: { t, at: trace },
   });
   force("must", 822, 628 + P_DY, 32, back);
-  nameText(
-    L("追溯到原始依据", "Trace back to their original basis"),
-    842,
-    628 + P_DY,
-    {
-      align: "left",
-      alpha: back,
-      size: NOTE,
-    },
-  );
+  nameText(L("追溯到原始依据", "Trace back to their original basis"), 842, 628 + P_DY, {
+    align: "left",
+    alpha: back,
+    size: NOTE,
+  });
 }
 
 /* Leads, not verified facts: five sources on one rail, gathered as leads, and refused as facts. Fourth pass (rule 3
@@ -172,16 +161,10 @@ function leadsStage(s, t, q) {
     nameText(name, LEAD.x, y(i), { alpha: a, size: NOTE, set: "leads" });
   });
   nameText(L("线索", "Leads"), 960, 686, { alpha: q * arrive(t, lead) });
-  ruleRow(
-    L("核实过的事实", "Verified facts"),
-    960,
-    756,
-    q * arrive(t, notVerified),
-    {
-      kind: "refused",
-      size: 26,
-    },
-  );
+  ruleRow(L("核实过的事实", "Verified facts"), 960, 756, q * arrive(t, notVerified), {
+    kind: "refused",
+    size: 26,
+  });
 }
 
 /* Neither authority stands in for the other: two refused ways between the columns, each named by the act refused, a
@@ -199,15 +182,10 @@ function neitherStage(s, t, q) {
     draw: { t, at: falseTrue },
   });
   cross(960, 570, 26, { alpha: one, width: WEIGHT });
-  nameText(
-    L("让错误的事实变成真的", "Make a false fact true"),
-    960,
-    610,
-    {
-      alpha: one,
-      size: NOTE,
-    },
-  );
+  nameText(L("让错误的事实变成真的", "Make a false fact true"), 960, 610, {
+    alpha: one,
+    size: NOTE,
+  });
   link(1220, 670, 700, 670, {
     color: P.line,
     width: WEIGHT,
@@ -215,15 +193,10 @@ function neitherStage(s, t, q) {
     draw: { t, at: noPermission },
   });
   cross(960, 670, 26, { alpha: two, width: WEIGHT });
-  nameText(
-    L("授予行动的权限", "Grant permission to act"),
-    960,
-    710,
-    {
-      alpha: two,
-      size: NOTE,
-    },
-  );
+  nameText(L("授予行动的权限", "Grant permission to act"), 960, 710, {
+    alpha: two,
+    size: NOTE,
+  });
 }
 
 /* When an authorized request conflicts with verified facts: three rules between two rails, the set the narration
@@ -237,20 +210,21 @@ function neitherStage(s, t, q) {
 const conflictWord = (s) => (en ? at(s, "conflicts") : saidAt(s, "conflicts", "核实过的事实"));
 function conflictStage(s, t, q) {
   if (q <= 0) return;
-  const [report, noAlter, noSilent] = ids(s, [
-      "report",
-      "no-alter",
-      "no-silent",
-    ]),
+  const [report, noAlter, noSilent] = ids(s, ["report", "no-alter", "no-silent"]),
     lead = q * arrive(t, conflictWord(s)),
     rows = [report, noAlter, noSilent];
   const reportName = L("报告冲突和它的影响", "The conflict and its impact must be reported"),
     alterName = L("改动记录", "The record must not be altered"),
-    silent = L("默默地当作一方压过了另一方", ["No one may silently act as if either", "authority had overridden the other"]),
+    silent = L("默默地当作一方压过了另一方", [
+      "No one may silently act as if either",
+      "authority had overridden the other",
+    ]),
     // English: the three must rows start on one guide, the block centred on x 960, so their bars share one x; each row
     // centred on its own, the bars stood at about 650, 738 and 714 px (round 0 of the December edition, EN-16,
     // 8 December). Chinese has one bar: its other two rules are refusals, each row centred.
-    guide = en ? 960 - Math.max(...[reportName, alterName, ...silent].map((v) => measure(v, 26))) / 2 : 960,
+    guide = en
+      ? 960 - Math.max(...[reportName, alterName, ...silent].map((v) => measure(v, 26))) / 2
+      : 960,
     row = { size: 26, align: L("center", "left") };
   rails(480, 1440, 330, 690, lead);
   personMark(780, 382, { color: P.authority, alpha: lead, size: 0.9 });
@@ -259,7 +233,10 @@ function conflictStage(s, t, q) {
   // With its article, as the two rules under it are whole sentences (the echo-cuts sheet, row 3, D-90); its must bar
   // stands 24 px before it.
   ruleRow(reportName, guide, 470, q * listArrive(t, rows, 0), row);
-  ruleRow(alterName, guide, 550, q * listArrive(t, rows, 1), { ...row, kind: L("refused", "must") });
+  ruleRow(alterName, guide, 550, q * listArrive(t, rows, 1), {
+    ...row,
+    kind: L("refused", "must"),
+  });
   // At the label size as the two rules above it (fourth pass: the English reading saw one set in two sizes). The
   // English rule is built by the shared builtRule, each authored line centred on x 960 and joining on its words, its
   // bar growing as the second joins (pass 041a: whole from "No one", its second line stood 1.65 s before its words;
@@ -333,11 +310,16 @@ function knowableStage(s, t, q) {
     // 「可得时间」 is defined only at 12.2, six and a half minutes on: here a light line says what it means, in the
     // definition's own words (round 0 of the December edition, F4; the owner's sheet of 9 December, section 4).
     if (i === 1)
-      nameText(L("从何时起可以获得", "when it became accessible"), x, 766 + labelSize(NOTE) * LEADING, {
-        color: P.muted,
-        alpha: a,
-        size: NOTE,
-      });
+      nameText(
+        L("从何时起可以获得", "when it became accessible"),
+        x,
+        766 + labelSize(NOTE) * LEADING,
+        {
+          color: P.muted,
+          alpha: a,
+          size: NOTE,
+        },
+      );
   });
 }
 

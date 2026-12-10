@@ -13,8 +13,7 @@ export const opens = (t, s) => ramp(t, s.words[0].start - 0.45, 0.4);
  * never held back, so a name is never late for its words. */
 export const arriveAt = (at) => {
   const from = at - 0.15;
-  for (const [end, next] of thoughtJoins)
-    if (from > end && from < next) return next + 0.05;
+  for (const [end, next] of thoughtJoins) if (from > end && from < next) return next + 0.05;
   return from;
 };
 export const arrive = (t, at) => ramp(t, arriveAt(at), 0.4);

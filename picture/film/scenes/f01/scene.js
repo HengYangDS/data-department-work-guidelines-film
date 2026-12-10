@@ -99,7 +99,9 @@ function caseStage(s, t, q) {
   });
   // "The guidelines' illustration": its own figures, the researcher and then the vendor, beat as it is said.
   beats(t, 960, 226 + CASE_DY, 50, [shown], { alpha: whoIn });
-  beats(t, c.x0 + 29, 237 + CASE_DY, 58, [at(s, "illustrative", { end: true })], { alpha: vendorIn });
+  beats(t, c.x0 + 29, 237 + CASE_DY, 58, [at(s, "illustrative", { end: true })], {
+    alpha: vendorIn,
+  });
   link(960, 340 + CASE_DY, left + 90, CARD.y, {
     route: "vhv",
     mid: 382 + CASE_DY,
@@ -115,7 +117,10 @@ function caseStage(s, t, q) {
   // The vendor and its correction: the published stretch steps back and the corrected one stands in rust over it,
   // named above its own highest point.
   documentMark(c.x0, 200 + CASE_DY, 58, 74, { alpha: vendorIn, rows: 2 });
-  nameText(L("数据供应商", "Data vendor"), c.x0 + 100, 237 + CASE_DY, { align: "left", alpha: vendorIn });
+  nameText(L("数据供应商", "Data vendor"), c.x0 + 100, 237 + CASE_DY, {
+    align: "left",
+    alpha: vendorIn,
+  });
   const [a, b] = c.window,
     stretchTop = Math.min(
       ...c.revised(a, b).map(([, y]) => y),
@@ -259,7 +264,10 @@ function workStage(s, t, q) {
   const signal = q;
   const wave = [];
   for (let i = 0; i <= 48; i++)
-    wave.push([900 + i * 2.5, 286 + WORK_DY + 26 * Math.sin(i * 0.5) * Math.sin((i / 48) * Math.PI)]);
+    wave.push([
+      900 + i * 2.5,
+      286 + WORK_DY + 26 * Math.sin(i * 0.5) * Math.sin((i / 48) * Math.PI),
+    ]);
   stroke(() => wave.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))), {
     color: P.evidence,
     width: WEIGHT,
@@ -270,12 +278,21 @@ function workStage(s, t, q) {
   const outs = ids(s, ["judgments", "assets", "actions"]),
     firstOut = Math.min(...outs);
   const rail = q * arrive(t, firstOut);
-  line(OUTPUT_X[0], 408 + WORK_DY, OUTPUT_X[2], 408 + WORK_DY, { color: P.line, width: WEIGHT, alpha: rail });
+  line(OUTPUT_X[0], 408 + WORK_DY, OUTPUT_X[2], 408 + WORK_DY, {
+    color: P.line,
+    width: WEIGHT,
+    alpha: rail,
+  });
   [L("判断", "Judgments"), L("数据资产", "Data assets"), L("行动", "Actions")].forEach(
     (name, i) => {
       const a = q * listArrive(t, outs, i),
         x = OUTPUT_X[i];
-      link(x, 408 + WORK_DY, x, 432 + WORK_DY, { color: P.line, width: WEIGHT, alpha: a, draw: { t, at: outs[i] } });
+      link(x, 408 + WORK_DY, x, 432 + WORK_DY, {
+        color: P.line,
+        width: WEIGHT,
+        alpha: a,
+        draw: { t, at: outs[i] },
+      });
       if (i === 0) balanceMark(x, 476 + WORK_DY, { alpha: a });
       if (i === 1) tableMark(x - 40, 448 + WORK_DY, 80, 56, { alpha: a });
       if (i === 2) gearMark(x, 476 + WORK_DY, 22, { alpha: a });
@@ -309,7 +326,10 @@ function workStage(s, t, q) {
   let left = 960 - measure(whole) / 2;
   parts.forEach((part, k) => {
     text(part, left, 650 + WORK_DY, LABEL, {
-      alpha: q * arrive(t, quality[Math.max(0, k - 1)]) * mix(SECOND, 1, ramp(t, quality[k] - 0.1, 0.35)),
+      alpha:
+        q *
+        arrive(t, quality[Math.max(0, k - 1)]) *
+        mix(SECOND, 1, ramp(t, quality[k] - 0.1, 0.35)),
       whole,
       set: "qualities",
     });
@@ -331,7 +351,9 @@ function fourStage(s, t, q) {
     apart = at(s, "apart");
   documentMark(960 - 34, 360 + FOUR_DY, 68, 86, { alpha: head, rows: 3 });
   // The name stands 12 px under the beat ring that swells round the document (its 10 px clearance).
-  nameText(L("数据部门工作指南", "Data Department Work Guidelines"), 960, 500 + FOUR_DY, { alpha: head });
+  nameText(L("数据部门工作指南", "Data Department Work Guidelines"), 960, 500 + FOUR_DY, {
+    alpha: head,
+  });
   line(FOUR_X[0] - 150, 540 + FOUR_DY, FOUR_X[3] + 150, 540 + FOUR_DY, {
     color: P.line,
     width: WEIGHT,
@@ -349,7 +371,11 @@ function fourStage(s, t, q) {
     const a = q * listArrive(t, things, i),
       x = FOUR_X[i];
     if (i)
-      line(x - 150, 540 + FOUR_DY, x - 150, 710 + FOUR_DY, { color: P.line, width: WEIGHT, alpha: a });
+      line(x - 150, 540 + FOUR_DY, x - 150, 710 + FOUR_DY, {
+        color: P.line,
+        width: WEIGHT,
+        alpha: a,
+      });
     // The marks stand 25 px and the names 50 px higher than first composed, the dividers 50 px shorter, so the whole
     // set's box keeps within 50 px of y 510 once all four stand (fourth pass).
     if (i === 0) factMark(x, 615 + FOUR_DY, { alpha: a });

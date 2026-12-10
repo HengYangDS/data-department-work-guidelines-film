@@ -58,7 +58,13 @@ const CARD = { x: 760, y: 340, w: 400, h: 280 },
   SYSTEM_X = 640;
 function outcomesStage(s, t, q) {
   if (q <= 0) return;
-  const [back, should, resolve, test, system] = ats(s, ["back", "should", "resolve", "test", "system"]),
+  const [back, should, resolve, test, system] = ats(s, [
+      "back",
+      "should",
+      "resolve",
+      "test",
+      "system",
+    ]),
     lead = q * Math.max(opens(t, s), arrive(t, back));
   illustrative(lead);
   acceptedCard(CARD.x, CARD.y, CARD.w, CARD.h, lead);
@@ -80,7 +86,11 @@ function outcomesStage(s, t, q) {
   line(1350, 500, 1390, 500, { color: P.evidence, width: WEIGHT, alpha: j });
   line(1394, 500, 1416, 500, { color: P.unknown, width: WEIGHT, alpha: j });
   line(1420, 500, 1450, 500, { color: P.evidence, width: WEIGHT, alpha: j });
-  nameText(L("检验判断及其限度", "The judgment and its limits"), 1400, 524, { alpha: j, size: NOTE, valign: "top" });
+  nameText(L("检验判断及其限度", "The judgment and its limits"), 1400, 524, {
+    alpha: j,
+    size: NOTE,
+    valign: "top",
+  });
   // The gear and its flag at the left of their name, the name one line beside them (no break keeps the wrapping rule
   // inside no phrase: 「让工作体系下次」/「更能发现或应对」/「同类情况」 ends at 0.571, "Leave the system better able / to
   // recognize or handle / the next occurrence" holds its second line at 0.773). Centred under them it read as a second
@@ -90,11 +100,19 @@ function outcomesStage(s, t, q) {
   gearMark(gx, 760, 20, { alpha: m, turn: turning(t, system) });
   line(gx + 60, 736, gx + 60, 786, { color: P.unknown, width: WEIGHT, alpha: m });
   box(gx + 60, 736, 30, 20, { fill: P.unknown, alpha: m, radius: 2 });
-  nameText(L("让工作体系下次更能发现或应对同类情况", "Leave the system better able to recognize or handle the next occurrence"), gx + 120, 766, {
-    align: "left",
-    alpha: m,
-    size: NOTE,
-  });
+  nameText(
+    L(
+      "让工作体系下次更能发现或应对同类情况",
+      "Leave the system better able to recognize or handle the next occurrence",
+    ),
+    gx + 120,
+    766,
+    {
+      align: "left",
+      alpha: m,
+      size: NOTE,
+    },
+  );
   // 「三种结果」 / "Three distinct outcomes" and the refused 「三份必交的报告」 / "Three required reports" went with
   // their words (v10.1.3, the owner's D-74).
 }
@@ -107,7 +125,16 @@ function outcomesStage(s, t, q) {
  * Every mark arrives with its name. */
 function reasonStage(s, t, q) {
   if (q <= 0) return;
-  const [reason, minimum, revise, old, tools, sunk, outrank, newFacts] = ats(s, ["reason", "minimum", "revise", "old", "tools", "sunk", "outrank", "new-facts"]),
+  const [reason, minimum, revise, old, tools, sunk, outrank, newFacts] = ats(s, [
+      "reason",
+      "minimum",
+      "revise",
+      "old",
+      "tools",
+      "sunk",
+      "outrank",
+      "new-facts",
+    ]),
     lead = q * arrive(t, reason);
   // The first pass's arrangement 65 px lower: the least structure over the heading, the heading over the way from
   // evidence to reasoning, so the heading still names the structure's lower right point (its column); the old ways'
@@ -134,7 +161,10 @@ function reasonStage(s, t, q) {
   line(960, 360, 912, 410, { color: P.ink, width: WEIGHT, alpha: st });
   line(960, 360, 1008, 410, { color: P.ink, width: WEIGHT, alpha: st * kept });
   // In English the shared setter breaks the phrase in its place, 300 px wide (the wrapping rule).
-  const need = L(["作出可靠决定", "所需的最少结构"], "The minimum structure a sound decision needs"),
+  const need = L(
+      ["作出可靠决定", "所需的最少结构"],
+      "The minimum structure a sound decision needs",
+    ),
     needW = L(Infinity, 300),
     nw = Math.max(...wrapName(need, needW, NOTE).map((v) => measure(v, NOTE)));
   force("must", 870 - nw - 22, 386, 52, st);
@@ -144,8 +174,17 @@ function reasonStage(s, t, q) {
   const fx = L(1110, 1100);
   factMark(fx, 360, { alpha: rv });
   line(fx - 34, 372, 1020, 414, { color: P.ink, width: WEIGHT, alpha: rv });
-  nameText(L("证据变了", "When the evidence changes"), fx + 50, 360, { align: "left", alpha: rv, size: NOTE });
-  nameText(L("修正", "Revised"), 1050, 450, { align: "left", alpha: rv, size: NOTE, color: P.muted });
+  nameText(L("证据变了", "When the evidence changes"), fx + 50, 360, {
+    align: "left",
+    alpha: rv,
+    size: NOTE,
+  });
+  nameText(L("修正", "Revised"), 1050, 450, {
+    align: "left",
+    alpha: rv,
+    size: NOTE,
+    color: P.muted,
+  });
   // Old approaches, tools and sunk costs, in a row under the way; their refused way across to a new fact at the
   // row's right.
   [
@@ -154,12 +193,23 @@ function reasonStage(s, t, q) {
     [L("沉没成本", "Sunk costs"), sunk],
     // In English 200 px wide at their 230 px pitch, so they stand 26 px apart, not 6 (the English reading of the 0.35.0
     // preview, item 11).
-  ].forEach(([v, when], i) => tile(v, L(660, 640) + i * L(210, 230), 695, L(190, 200), q * arrive(t, when), { h: 50, size: NOTE, color: P.muted, set: "old" }));
+  ].forEach(([v, when], i) =>
+    tile(v, L(660, 640) + i * L(210, 230), 695, L(190, 200), q * arrive(t, when), {
+      h: 50,
+      size: NOTE,
+      color: P.muted,
+      set: "old",
+    }),
+  );
   // The row stands 40 px right of the evidence's ring, so its first name does not reach the ring (a ring the new
   // fact leaves unnamed would wait for that name: a seat).
   const o = q * arrive(t, outrank),
     f = q * arrive(t, newFacts);
-  link(L(1189, 1204), 695, L(1330, 1350), 695, { width: WEIGHT, alpha: o, draw: { t, at: outrank } });
+  link(L(1189, 1204), 695, L(1330, 1350), 695, {
+    width: WEIGHT,
+    alpha: o,
+    draw: { t, at: outrank },
+  });
   cross(L(1258, 1282), 695, 26, { alpha: q * later(t, outrank, 0.3), width: WEIGHT });
   factMark(L(1370, 1390), 695, { alpha: f });
   nameText(L("压过新的事实", "Outrank new facts"), L(1258, 1282), 755, { alpha: f, size: NOTE });

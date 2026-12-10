@@ -10,7 +10,18 @@
  * Every change stands on an anchor of the script. This is the skeleton: ten stages and their cuts, drawn in as each
  * stage is written. */
 
-import { WEIGHT, arrive, builtLabel, builtNote, documentMark, force, later, personMark, saidAt, tile } from "../../case/objects.js";
+import {
+  WEIGHT,
+  arrive,
+  builtLabel,
+  builtNote,
+  documentMark,
+  force,
+  later,
+  personMark,
+  saidAt,
+  tile,
+} from "../../case/objects.js";
 import { ctx } from "../../canvas.js";
 import { link } from "../../drawing/links.js";
 import { box, labelSize, line, measure, stroke, text } from "../../drawing/strokes.js";
@@ -35,7 +46,8 @@ const ids = (s, names) => names.map((v) => at(s, v));
 /* A step of a two-step duty: a ring holding one point or two, the mark its name 第一步 / 第二步 stands beside. */
 export function stepMark(x, y, n, alpha) {
   box(x - 22, y - 22, 44, 44, { stroke: P.ink, width: WEIGHT, alpha, radius: 22 });
-  for (let k = 0; k < n; k++) box(x - 5 + (n === 2 ? (k ? 8 : -8) : 0), y - 5, 10, 10, { fill: P.ink, alpha, radius: 5 });
+  for (let k = 0; k < n; k++)
+    box(x - 5 + (n === 2 ? (k ? 8 : -8) : 0), y - 5, 10, 10, { fill: P.ink, alpha, radius: 5 });
 }
 
 /* 25.1: the practice page as the map draws it, gold, and under it three list pages with as many rows as the narration
@@ -69,7 +81,14 @@ const GROUP_X = 960,
 
 export function pointerStage(s, t, q) {
   if (q <= 0) return;
-  const [page, four, leave, three, keep, eight] = ids(s, ["page", "four", "leave", "three", "keep", "eight"]),
+  const [page, four, leave, three, keep, eight] = ids(s, [
+      "page",
+      "four",
+      "leave",
+      "three",
+      "keep",
+      "eight",
+    ]),
     heads = [four, three, eight],
     musts = [leave, keep, null],
     // L() reads both editions' values, so the Chinese words are looked up only in Chinese.
@@ -78,13 +97,22 @@ export function pointerStage(s, t, q) {
     lead = q * arrive(t, page),
     // The row's offset while lists are still to come: half a pitch for each, closed on each further list's words.
     dx = building(t, heads, (LIST_X[1] - LIST_X[0]) / 2);
-  tile(L("实践与演进", "Practice and Evolution"), GROUP_X, PAGE_Y, 384, lead, { edge: P.authority, h: 96, set: "pages" });
+  tile(L("实践与演进", "Practice and Evolution"), GROUP_X, PAGE_Y, 384, lead, {
+    edge: P.authority,
+    h: 96,
+    set: "pages",
+  });
   const names = L(
     [["四种情形"], ["三类定期复盘，", "各自的目的都必须保留"], ["八种风险"]],
     [["Four conditions"], "Three periodic reviews", ["Eight hard risks"]],
   );
   const stem = q * arrive(t, bar);
-  link(GROUP_X, PAGE_Y + 48, GROUP_X, BAR_Y, { width: WEIGHT, alpha: stem, draw: { t, at: bar }, end: false });
+  link(GROUP_X, PAGE_Y + 48, GROUP_X, BAR_Y, {
+    width: WEIGHT,
+    alpha: stem,
+    draw: { t, at: bar },
+    end: false,
+  });
   // The bar stands at the whole row's width under the page; the lists hang from it at their places in the building row.
   line(LIST_X[0], BAR_Y, LIST_X[2], BAR_Y, { color: P.line, width: WEIGHT, alpha: stem });
   LIST_X.forEach((place, i) => {
@@ -121,25 +149,49 @@ export function pointerStage(s, t, q) {
     );
     if (musts[i] !== null) {
       const w = Math.max(...nameLines.map((v) => measure(v, NOTE)));
-      force("must", x - w / 2 - 24, ny + (step * (lines - 1)) / 2, labelSize(NOTE) * (1 + 0.3 * (lines - 1)) + 8, q * arrive(t, Math.max(musts[i], ...joins)));
+      force(
+        "must",
+        x - w / 2 - 24,
+        ny + (step * (lines - 1)) / 2,
+        labelSize(NOTE) * (1 + 0.3 * (lines - 1)) + 8,
+        q * arrive(t, Math.max(musts[i], ...joins)),
+      );
     }
   });
   // What cannot offset the eight risks, since the round-0 sheet said in 25.1: fluency, effort and an Agent's efficiency,
   // muted under the third list's name, each joining on its words, refused by a cross as 「抵消」 / "offset" is said, so the
   // picture answers the clause (it stood still 6.3 s in Chinese and 4.4 s in English, the picture checks of 9 December).
   // Each part, and the cross at the right, moves the stage's box, so no still state of the lower box lasts 2 s.
-  const offsets = builtNote(t, s, ["eight", L(["表述再流畅、", "付出再多、", "智能体的效率再高"], ["Fluency, ", "effort ", "or Agent efficiency"])], LIST_X[2] + dx, LIST_Y + 110 + labelSize(NOTE) / 2 + 20, {
-      centred: true,
-      wholeLines: false,
-      width: L(measure("表述再流畅、付出再多、", NOTE) + 2, Infinity),
-      color: P.muted,
-      alpha: q,
-    }),
+  const offsets = builtNote(
+      t,
+      s,
+      [
+        "eight",
+        L(
+          ["表述再流畅、", "付出再多、", "智能体的效率再高"],
+          ["Fluency, ", "effort ", "or Agent efficiency"],
+        ),
+      ],
+      LIST_X[2] + dx,
+      LIST_Y + 110 + labelSize(NOTE) / 2 + 20,
+      {
+        centred: true,
+        wholeLines: false,
+        width: L(measure("表述再流畅、付出再多、", NOTE) + 2, Infinity),
+        color: P.muted,
+        alpha: q,
+      },
+    ),
     size = Math.min(26, labelSize(NOTE) * 0.9);
-  cross(LIST_X[2] + dx + offsets.widest / 2 + 16 + size / 2, (offsets.top + offsets.bottom) / 2, size, {
-    alpha: q * arrive(t, saidAt(s, "eight", L("抵消", "offset"))),
-    width: WEIGHT,
-  });
+  cross(
+    LIST_X[2] + dx + offsets.widest / 2 + 16 + size / 2,
+    (offsets.top + offsets.bottom) / 2,
+    size,
+    {
+      alpha: q * arrive(t, saidAt(s, "eight", L("抵消", "offset"))),
+      width: WEIGHT,
+    },
+  );
   // The four conditions' own condition, since the round-1 sheet said in 25.1: that any of them creates a material
   // risk. Muted under the first list's name, at the height of the offsets under the third, each line on its words; in
   // English in two lines broken at the phrase, so it keeps clear of the second list's name.
@@ -160,7 +212,13 @@ export function pointerStage(s, t, q) {
  * refused. */
 export function signalStage(s, t, q) {
   if (q <= 0) return;
-  const [signal, observed, escalated, calendar, delay] = ids(s, ["signal", "observed", "escalated", "calendar", "delay"]),
+  const [signal, observed, escalated, calendar, delay] = ids(s, [
+      "signal",
+      "observed",
+      "escalated",
+      "calendar",
+      "delay",
+    ]),
     lead = q * arrive(t, signal);
   // D-69: the time line 40 px higher than before, so the opening stands nearer the middle in height.
   line(280, 560, 1640, 560, { color: P.line, width: WEIGHT, alpha: lead });
@@ -173,7 +231,13 @@ export function signalStage(s, t, q) {
   nameText(L("一经发现", "When observed"), SX, 656, { alpha: o, size: NOTE, color: P.evidence });
   const e = q * arrive(t, escalated),
     up = L("必须上报", "Must be escalated");
-  link(SX - 8, 546, 900, 340, { route: "vh", color: P.authority, width: WEIGHT, alpha: e, draw: { t, at: escalated } });
+  link(SX - 8, 546, 900, 340, {
+    route: "vh",
+    color: P.authority,
+    width: WEIGHT,
+    alpha: e,
+    draw: { t, at: escalated },
+  });
   personMark(940, 340, { color: P.authority, alpha: e });
   force("must", 990, 340, 36, e);
   nameText(up, 1014, 340, { align: "left", alpha: e });
@@ -184,9 +248,20 @@ export function signalStage(s, t, q) {
   nameText(L("日程", "A calendar"), 1360, 616, { alpha: c });
   // The way that would wait for the calendar, lifted off the time line, its cross on the way itself (reading-ch9.md
   // finding 7b).
-  link(SX + 20, 546, 1360, 534, { route: "vhv", mid: 480, width: WEIGHT, alpha: d, draw: { t, at: delay }, end: false });
+  link(SX + 20, 546, 1360, 534, {
+    route: "vhv",
+    mid: 480,
+    width: WEIGHT,
+    alpha: d,
+    draw: { t, at: delay },
+    end: false,
+  });
   cross(1140, 480, 26, { alpha: q * later(t, delay, 0.4), width: WEIGHT });
-  nameText(L("耽误控制影响或作出决定", "Delay containment or a decision"), 1140, 434, { alpha: d, size: NOTE, color: P.muted });
+  nameText(L("耽误控制影响或作出决定", "Delay containment or a decision"), 1140, 434, {
+    alpha: d,
+    size: NOTE,
+    color: P.muted,
+  });
 }
 
 /* 25.3: when a data error, a production failure, or a permission or compliance breach threatens data, production,
@@ -204,7 +279,10 @@ export function threatStage(s, t, q) {
     fails = [
       [L("数据错误", "A data error"), L("数据错误", "a data error")],
       [L("生产故障", "A production failure"), L("生产故障", "a production failure")],
-      [L("权限、合规上的违规", "A permission or compliance breach"), L("权限、合规上的违规", "a permission or compliance breach")],
+      [
+        L("权限、合规上的违规", "A permission or compliance breach"),
+        L("权限、合规上的违规", "a permission or compliance breach"),
+      ],
     ],
     widths = fails.map(([name]) => Math.max(200, measure(name, NOTE) + 64)),
     gap = 30;
@@ -213,9 +291,27 @@ export function threatStage(s, t, q) {
   // own words, so the row is not left of the middle for long; the first keeps its entrance. Since the December edition's
   // narration the third enters with the second, on "a production failure": at 0.6 s the first two held the engine's mass
   // at −113 px for 1.75 s (the English picture check of 9 December, 1232.00 s).
-  const centres = fails.map((_, i) => x + widths.slice(0, i).reduce((a, b) => a + b, 0) + i * gap + widths[i] / 2);
+  const centres = fails.map(
+    (_, i) => x + widths.slice(0, i).reduce((a, b) => a + b, 0) + i * gap + widths[i] / 2,
+  );
   fails.forEach(([name, said], i) => {
-    tile(name, centres[i], THREAT.y, widths[i], q * arrive(t, i ? L(saidAt(s, "failures", said), soon(s, saidAt(s, "failures", said), failures, i === 1 ? 0.5 : 1.2)) : saidAt(s, "failures", said)), { edge: P.unknown, set: "failures", h: 80 });
+    tile(
+      name,
+      centres[i],
+      THREAT.y,
+      widths[i],
+      q *
+        arrive(
+          t,
+          i
+            ? L(
+                saidAt(s, "failures", said),
+                soon(s, saidAt(s, "failures", said), failures, i === 1 ? 0.5 : 1.2),
+              )
+            : saidAt(s, "failures", said),
+        ),
+      { edge: P.unknown, set: "failures", h: 80 },
+    );
     x += widths[i] + gap;
   });
   const th = q * arrive(t, threatens);
@@ -235,14 +331,22 @@ export function threatStage(s, t, q) {
     },
     { color: P.line, width: WEIGHT, alpha: th },
   );
-  link(bracketMid, BR, bracketMid, THREAT.line, { width: WEIGHT, alpha: th, draw: { t, at: threatens }, end: false });
+  link(bracketMid, BR, bracketMid, THREAT.line, {
+    width: WEIGHT,
+    alpha: th,
+    draw: { t, at: threatens },
+    end: false,
+  });
   [
     [L("数据", "Data"), L("数据", "data")],
     [L("生产", "Production"), L("生产", "production")],
     [L("下游使用", "Downstream use"), L("下游使用", "downstream use")],
     [L("合规", "Compliance"), L("合规", "compliance")],
   ].forEach(([name, said], i) =>
-    tile(name, 420 + i * 360, THREAT.under, 240, q * arrive(t, saidAt(s, "threatens", said)), { edge: P.ink, set: "threatened" }),
+    tile(name, 420 + i * 360, THREAT.under, 240, q * arrive(t, saidAt(s, "threatens", said)), {
+      edge: P.ink,
+      set: "threatened",
+    }),
   );
   const two = q * arrive(t, twoSteps),
     twoName = L("责任分两步", "Responsibility falls in two steps"),
@@ -250,7 +354,17 @@ export function threatStage(s, t, q) {
     left = 960 - (tw + 24 + 48 + 16 + 48) / 2;
   nameText(twoName, left, THREAT.steps, { align: "left", alpha: two });
   [left + tw + 24 + 24, left + tw + 24 + 48 + 16 + 24].forEach((cx, i) => {
-    box(cx - 24, THREAT.steps - 24, 48, 48, { stroke: P.ink, width: WEIGHT, alpha: two, radius: 24 });
-    for (let k = 0; k <= i; k++) box(cx - 5 + (i ? (k ? 8 : -8) : 0), THREAT.steps - 5, 10, 10, { fill: P.ink, alpha: two, radius: 5 });
+    box(cx - 24, THREAT.steps - 24, 48, 48, {
+      stroke: P.ink,
+      width: WEIGHT,
+      alpha: two,
+      radius: 24,
+    });
+    for (let k = 0; k <= i; k++)
+      box(cx - 5 + (i ? (k ? 8 : -8) : 0), THREAT.steps - 5, 10, 10, {
+        fill: P.ink,
+        alpha: two,
+        radius: 5,
+      });
   });
 }

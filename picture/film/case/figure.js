@@ -6,13 +6,7 @@ import { CORR, CORR_DATE, DEC, X0, X1, corrected, priceAt } from "./prices.js";
 import { WEIGHT } from "./weight.js";
 
 /* The price chart: one history on a time axis, the full film's series re-scaled to the width a stage gives it. */
-export function chartOf({
-  x0 = 300,
-  x1 = 1080,
-  axis = 720,
-  cy = 590,
-  sy = 1.05,
-} = {}) {
+export function chartOf({ x0 = 300, x1 = 1080, axis = 720, cy = 590, sy = 1.05 } = {}) {
   const domain = (x) => X0 + ((x - x0) / (x1 - x0)) * (X1 - X0),
     xOf = (d) => x0 + ((d - X0) / (X1 - X0)) * (x1 - x0),
     yOf = (v) => cy + (v - 552) * sy;
@@ -22,10 +16,7 @@ export function chartOf({
     return out;
   };
   const published = sample(priceAt),
-    top = Math.min(
-      ...published.map(([, y]) => y),
-      ...sample(corrected).map(([, y]) => y),
-    );
+    top = Math.min(...published.map(([, y]) => y), ...sample(corrected).map(([, y]) => y));
   return {
     x0,
     x1,

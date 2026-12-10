@@ -4,7 +4,20 @@
  * standard level and kept from the high one (an extension); the six boundaries and the four checkpoints. Every change
  * stands on an anchor of the script. */
 
-import { WEIGHT, arrive, balanceMark, builtNote, builtRule, documentMark, force, rails, recordMark, refusedName, saidAt, sealMark } from "../../case/objects.js";
+import {
+  WEIGHT,
+  arrive,
+  balanceMark,
+  builtNote,
+  builtRule,
+  documentMark,
+  force,
+  rails,
+  recordMark,
+  refusedName,
+  saidAt,
+  sealMark,
+} from "../../case/objects.js";
 import { box, measure, stroke } from "../../drawing/strokes.js";
 import { check } from "../../drawing/symbols.js";
 import { nameText } from "../../naming/names.js";
@@ -94,15 +107,10 @@ export function reviewStage(s, t, q) {
     alpha: q * arrive(t, actual),
     rows: 2,
   });
-  refusedName(
-    L("作者或智能体自己的说法", "The author’s or Agent’s own account"),
-    960,
-    RULE_Y[1],
-    {
-      alpha: q * arrive(t, own),
-      size: NOTE,
-    },
-  );
+  refusedName(L("作者或智能体自己的说法", "The author’s or Agent’s own account"), 960, RULE_Y[1], {
+    alpha: q * arrive(t, own),
+    size: NOTE,
+  });
   // Who reviews.
   const required = q * arrive(t, policy),
     policyName = L("政策或经授权的决定", "Policy or an authorized decision"),
@@ -152,11 +160,7 @@ export function reviewStage(s, t, q) {
       "replace-not",
       L(
         ["不能取代判断、", "授权和人的验收"],
-        [
-          "replace neither judgment, ",
-          "authorization ",
-          "nor human acceptance",
-        ],
+        ["replace neither judgment, ", "authorization ", "nor human acceptance"],
       ),
     ],
     960,

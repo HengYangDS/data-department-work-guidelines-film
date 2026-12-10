@@ -5,7 +5,15 @@
  * stands on an anchor of the script. */
 
 import { ctx } from "../../canvas.js";
-import { WEIGHT, arrive, documentMark, force, listArrive, rails, saidAt } from "../../case/objects.js";
+import {
+  WEIGHT,
+  arrive,
+  documentMark,
+  force,
+  listArrive,
+  rails,
+  saidAt,
+} from "../../case/objects.js";
 import { stroke } from "../../drawing/strokes.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "../../naming/terms.js";
@@ -80,14 +88,14 @@ export function weightsStage(s, t, q) {
     });
   note("must-q", L("不容偏离", "Allow no departure"), WEIGHT_Y[0]);
   note("default", L("默认做法", "Set the default"), WEIGHT_Y[1] - 18);
-  note(
-    "should-q",
-    L("讲明理由可以偏离", "A stated reason allows departure"),
-    WEIGHT_Y[1] + 18,
-  );
+  note("should-q", L("讲明理由可以偏离", "A stated reason allows departure"), WEIGHT_Y[1] + 18);
   // One line: with the film's own font it measures 487 px against 580 px of room (fourth pass; the headless estimate
   // had broken it).
-  note("may-q", L("把选择留给负责的人", "Leaves the choice to the responsible person"), WEIGHT_Y[2]);
+  note(
+    "may-q",
+    L("把选择留给负责的人", "Leaves the choice to the responsible person"),
+    WEIGHT_Y[2],
+  );
 }
 
 /* Risk sets the form, not whether the duty exists: three forms growing with risk, centred, named on its words, and
@@ -106,14 +114,6 @@ export function formStage(s, t, q) {
   nameText(L("不决定义务是否存在", "not whether the duty exists"), 960, 632, {
     color: P.muted,
     alpha:
-      q *
-      arrive(
-        t,
-        saidAt(
-          s,
-          "not-duty",
-          L("不决定义务是否存在", "not whether the duty exists"),
-        ),
-      ),
+      q * arrive(t, saidAt(s, "not-duty", L("不决定义务是否存在", "not whether the duty exists"))),
   });
 }

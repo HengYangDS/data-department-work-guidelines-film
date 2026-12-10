@@ -13,9 +13,11 @@ export const LINE_Y = 600,
   CARD = { x: 540, y: 380, w: 180, h: 100 };
 
 /* The time line the release stands on. */
-export const releaseLine = (alpha) => line(280, LINE_Y, 1640, LINE_Y, { color: P.line, width: WEIGHT, alpha });
+export const releaseLine = (alpha) =>
+  line(280, LINE_Y, 1640, LINE_Y, { color: P.line, width: WEIGHT, alpha });
 /* The case's result: its card, the curve the hindsight values (rust). */
-export const resultCard = (alpha) => backtestCard(CARD.x, CARD.y, CARD.w, CARD.h, { alpha, name: 0, on: 1, rise: 44 });
+export const resultCard = (alpha) =>
+  backtestCard(CARD.x, CARD.y, CARD.w, CARD.h, { alpha, name: 0, on: 1, rise: 44 });
 /* The report's release: a page on the time line, its stem to its place; gold once it is decided. */
 export function releaseMark(alpha, color = P.ink) {
   documentMark(PAGE_X - 36, 470, 72, 90, { alpha, color, rows: 3 });

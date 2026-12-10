@@ -144,29 +144,17 @@ function orderStage(s, t, q) {
     color: P.authority,
     alpha: q,
   });
-  ruleRow(
-    L("必须遵循的次序", "An order that must be applied"),
-    960,
-    262,
-    lead,
-    { size: 26 },
-  );
+  ruleRow(L("必须遵循的次序", "An order that must be applied"), 960, 262, lead, { size: 26 });
   rails(620, 1300, 300, 740, lead);
   const ranks = ids(s, RANK_IDS);
   [
     L(
       ["法律、法规、安全要求", "和公司的强制政策"],
-      [
-        "Law, regulation, security requirements",
-        "and mandatory company policy",
-      ],
+      ["Law, regulation, security requirements", "and mandatory company policy"],
     ),
     L(
       ["经授权的负责人对", "当前事项的明确决定"],
-      [
-        "The explicit decision of the authorized",
-        "owner for the current matter",
-      ],
+      ["The explicit decision of the authorized", "owner for the current matter"],
     ),
     L(
       ["有效的契约、政策、", "规范和决策记录"],
@@ -187,17 +175,10 @@ function orderStage(s, t, q) {
     });
     // A rank's words are long: its lines join as they are said.
     const lines = Array.isArray(name) ? name : [name];
-    builtLabel(
-      t,
-      lines,
-      spanParts(s, RANK_IDS[i], lines.length),
-      960,
-      y + RUNG.h / 2,
-      {
-        alpha: a / Math.max(arrive(t, ranks[i]), 1e-6),
-        set: "ranks",
-      },
-    );
+    builtLabel(t, lines, spanParts(s, RANK_IDS[i], lines.length), 960, y + RUNG.h / 2, {
+      alpha: a / Math.max(arrive(t, ranks[i]), 1e-6),
+      set: "ranks",
+    });
   });
 }
 
@@ -225,30 +206,43 @@ function mustFrom(v, y, t, rows, i, q, joins = []) {
     level = q * listLevel(t, rows, i),
     joined = joins.reduce((n, when) => n + arrive(t, when), 0),
     step = labelSize(NOTE) * LEADING;
-  force("must", GUTTER[1], y - (step * (lines.length - 1 - joined)) / 2, rowBar(NOTE, joined), level * arrive(t, rows[i]));
-  builtLabel(t, lines, [rows[i], ...joins], textLeft(), y, { alpha: level, size: NOTE, align: "left" });
+  force(
+    "must",
+    GUTTER[1],
+    y - (step * (lines.length - 1 - joined)) / 2,
+    rowBar(NOTE, joined),
+    level * arrive(t, rows[i]),
+  );
+  builtLabel(t, lines, [rows[i], ...joins], textLeft(), y, {
+    alpha: level,
+    size: NOTE,
+    align: "left",
+  });
 }
 function limitsStage(s, t, q) {
   if (q <= 0) return;
-  const [noWaive, establish, first, selfGrant, expertise, grantsNo, word] = ids(
-      s,
-      [
-        "no-waive",
-        "establish",
-        "decide-first",
-        "self-grant",
-        "expertise",
-        "grants-no",
-        "authority-word",
-      ],
-    ),
+  const [noWaive, establish, first, selfGrant, expertise, grantsNo, word] = ids(s, [
+      "no-waive",
+      "establish",
+      "decide-first",
+      "self-grant",
+      "expertise",
+      "grants-no",
+      "authority-word",
+    ]),
     projects = at(s, "projects"),
     lead = q * arrive(t, projects),
     // Fourth pass: in English the must row comes with "waive", 1.2 s before its own words and inside their clause,
     // "Authority to waive an obligation must be established before acting", so the stage does not stand still from
     // "grants no authority" to "established" (the still scan read 4.06 s of speech over it; "Waive an obligation", in
     // the colour of the unknown, is too faint to register). Chinese opens that row's clause at 「必须」.
-    rows = [noWaive, L(establish, Math.max(at(s, "waive"), establish - 1.3)), first, selfGrant, expertise];
+    rows = [
+      noWaive,
+      L(establish, Math.max(at(s, "waive"), establish - 1.3)),
+      first,
+      selfGrant,
+      expertise,
+    ];
   rails(480, 1440, 280, 760, lead);
   // Projects may clarify the order (may: no bar), and clarifying it grants no authority to waive an obligation.
   // It stands centred while it is alone, until the refused name enters, and glides to its place left of the gutter,
@@ -284,7 +278,10 @@ function limitsStage(s, t, q) {
     size: NOTE,
   });
   mustFrom(
-    L(["在行动之前确立这项权限", "并解决所有冲突"], ["Established, and any conflict", "resolved, before acting"]),
+    L(
+      ["在行动之前确立这项权限", "并解决所有冲突"],
+      ["Established, and any conflict", "resolved, before acting"],
+    ),
     ROW_Y[1],
     t,
     rows,
@@ -327,7 +324,10 @@ function limitsStage(s, t, q) {
     size: NOTE,
   });
   mustFrom(
-    L(["讲明冲突和它的影响", "交给有权的人决定"], ["Go, with its impact,", "to an authorized decision"]),
+    L(
+      ["讲明冲突和它的影响", "交给有权的人决定"],
+      ["Go, with its impact,", "to an authorized decision"],
+    ),
     ROW_Y[2],
     t,
     rows,

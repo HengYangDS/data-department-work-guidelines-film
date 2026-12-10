@@ -36,8 +36,7 @@ import { stageIn, stageOut } from "../../timing/stages.js";
 import { scenes } from "../registry.js";
 
 const ids = (s, names) => names.map((v) => at(s, v));
-const widest = (v, size = LABEL) =>
-  Math.max(...[v].flat().map((x) => measure(x, size)));
+const widest = (v, size = LABEL) => Math.max(...[v].flat().map((x) => measure(x, size)));
 
 /* Decision first, then depth (09.1), as its own stage. Second pass (D-69, D-70): the narration names the analysis and
  * the decision it supports, then the analysis's depth, so the stage shows that mechanism: the decision, a wide gold
@@ -166,16 +165,7 @@ function frameStage(s, t, q) {
   const items = [
     null,
     L(
-      [
-        "对象",
-        "受影响的人",
-        "现状",
-        "比较基准",
-        "目标",
-        "成功标准",
-        "不做的事",
-        "约束",
-      ],
+      ["对象", "受影响的人", "现状", "比较基准", "目标", "成功标准", "不做的事", "约束"],
       [
         "Subject",
         "Who is affected",
@@ -187,10 +177,7 @@ function frameStage(s, t, q) {
         "Constraints",
       ],
     ),
-    L(
-      ["哪些事实已知", "哪些未知会影响决定"],
-      ["Which facts are known", "Which unknowns matter"],
-    ),
+    L(["哪些事实已知", "哪些未知会影响决定"], ["Which facts are known", "Which unknowns matter"]),
     // Who owns the work, who has authority to decide, who accepts it (decide.md:36-37): the film's three role names,
     // said in 08.4, as the film's concepts name them (content/concepts.toml:46).
     L(["任务负责人", "决策负责人", "验收人"], ["Task lead", "Decision owner", "Acceptor"]),
@@ -204,7 +191,8 @@ function frameStage(s, t, q) {
       set: "groups",
     });
     // The problem's eight items stand in two columns of four, in their order, so its column stays near x 960.
-    const blocks = items[i] && items[i].length > 4 ? [items[i].slice(0, 4), items[i].slice(4)] : [items[i]];
+    const blocks =
+      items[i] && items[i].length > 4 ? [items[i].slice(0, 4), items[i].slice(4)] : [items[i]];
     // A list stands as its items, each its own name, where the stage keeps to the twelve names a frame may hold (the
     // wrapping rule, 27 November): the two questions of what is known in Chinese. The problem's eight items stay two
     // blocks: as items they would bring the stage to nineteen names. The English roles stood as three names until the
@@ -224,7 +212,12 @@ function frameStage(s, t, q) {
           whole = wholeOf(block);
         let left = bx - (widths.reduce((sum, w) => sum + w, 0) + ROLE_GAP * (block.length - 1)) / 2;
         block.forEach((v, r) => {
-          text(v, left, by + labelSize(NOTE) / 2, NOTE, { align: "left", color: P.muted, alpha: o.alpha, whole });
+          text(v, left, by + labelSize(NOTE) / 2, NOTE, {
+            align: "left",
+            color: P.muted,
+            alpha: o.alpha,
+            whole,
+          });
           left += widths[r] + ROLE_GAP;
         });
       } else if (i === 1 && k === 1) {
@@ -232,7 +225,9 @@ function frameStage(s, t, q) {
         // first word of its clause, 「还必须写明约束」 / "Constraints must also be named", and stands until the
         // constraints' stage cuts in (pass 041a: with its block, it stood 5.3 s and 5.6 s before that clause).
         const em = labelSize(NOTE),
-          ats = block.map((_, r) => (r < block.length - 1 ? said[i] : clauseStart(at(s, "constraints"))));
+          ats = block.map((_, r) =>
+            r < block.length - 1 ? said[i] : clauseStart(at(s, "constraints")),
+          );
         builtLabel(t, block, ats, bx, by + em / 2 + (em * LEADING * (block.length - 1)) / 2, {
           alpha: q,
           size: NOTE,
@@ -250,7 +245,12 @@ function frameStage(s, t, q) {
 const ROW_DX = L(20, 0);
 function constraintsStage(s, t, q) {
   if (q <= 0) return;
-  const [constraints, collecting, notGoal, which] = ids(s, ["constraints", "collecting", "not-goal", "which"]);
+  const [constraints, collecting, notGoal, which] = ids(s, [
+    "constraints",
+    "collecting",
+    "not-goal",
+    "which",
+  ]);
   const c = q * arrive(t, constraints);
   // The two rules stated together, between two rails that stand from the stage's first mark.
   rails(240, 1720, 270, 820, c);
@@ -353,10 +353,15 @@ function caseStage(s, t, q) {
   // internal report", comes on its words, as before. The muted name alone lights no cell of the engine's mass, so the
   // card stood with nothing weighing on the right (the mass read −97 to −131 px for 1.75 to 2.25 s).
   tile("", DECISION.x, DECISION.y, DECISION.w, supports, { h: 96, size: LABEL, edge: P.authority });
-  nameText(L("结果能否写进内部报告", ["Whether the result goes", "into the internal report"]), DECISION.x, DECISION.y, {
-    alpha: decision,
-    size: LABEL,
-  });
+  nameText(
+    L("结果能否写进内部报告", ["Whether the result goes", "into the internal report"]),
+    DECISION.x,
+    DECISION.y,
+    {
+      alpha: decision,
+      size: LABEL,
+    },
+  );
   // Its deadline: the report's release window on a time line under the decision.
   const due = q * arrive(t, deadline),
     open = q * arrive(t, window),

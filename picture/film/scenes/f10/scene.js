@@ -39,8 +39,7 @@ import { stageIn, stageOut } from "../../timing/stages.js";
 import { scenes } from "../registry.js";
 
 const ids = (s, names) => names.map((v) => at(s, v));
-const widest = (v, size = LABEL) =>
-  Math.max(...[v].flat().map((x) => measure(x, size)));
+const widest = (v, size = LABEL) => Math.max(...[v].flat().map((x) => measure(x, size)));
 const KINDS = [
   L("事实", "Fact"),
   L("假设", "Hypothesis"),
@@ -76,16 +75,25 @@ const CELL_X = [580, 1340],
   STEP = labelSize(NOTE) * 1.3;
 const OTHERS = [
   {
-    statement: L(["结果可能依赖模拟决策时还没有的信息"], ["The result could depend on information", "unavailable at the simulated decision"]),
+    statement: L(
+      ["结果可能依赖模拟决策时还没有的信息"],
+      ["The result could depend on information", "unavailable at the simulated decision"],
+    ),
     withIt: L(["推理和其他解释"], ["Reasoning and alternative explanations"]),
   },
   {
-    statement: L(["这项结果当时的有效性仍未证明"], ["The result’s point-in-time", "validity remains unproved"]),
+    statement: L(
+      ["这项结果当时的有效性仍未证明"],
+      ["The result’s point-in-time", "validity remains unproved"],
+    ),
     withIt: L(["标准、把握和限度"], ["Criterion, confidence and limits"]),
   },
   {
     statement: L(["这次发布不含这项结果"], ["The release goes ahead", "without this result"]),
-    withIt: L(["决策负责人、取舍和重新审视的条件"], ["Decision owner, trade-off", "and revisit condition"]),
+    withIt: L(
+      ["决策负责人、取舍和重新审视的条件"],
+      ["Decision owner, trade-off", "and revisit condition"],
+    ),
   },
   {
     // The case's action as 10.6 states it, with its owner, deadline and completion condition.
@@ -101,7 +109,12 @@ function boardStage(s, t, q) {
   const [six, distinct] = ids(s, ["six", "distinct"]),
     kinds = ids(s, ["fact", "hypothesis", "inference", "judgment", "decision", "action"]),
     again = ids(s, ["inference-2", "judgment-2", "decision-2", "action-2"]),
-    [isFact, isHypothesis, shows, vendor] = ids(s, ["is-fact", "is-hypothesis", "shows", "vendor-date"]),
+    [isFact, isHypothesis, shows, vendor] = ids(s, [
+      "is-fact",
+      "is-hypothesis",
+      "shows",
+      "vendor-date",
+    ]),
     lead = q * Math.max(opens(t, s), arrive(t, six));
   // The heading joins on the thought's first word, under 1.5 s before its own (the English says it about 0.9 s in).
   nameText(L("六种说法", "Six kinds of statement"), 960, BOARD.top - 40, {
@@ -136,11 +149,23 @@ function boardStage(s, t, q) {
   ];
   const said = [
     [
-      ["vendor-date", L(["供应商在哪一天重新发布了价格"], ["The date on which the vendor ", "republished its prices"])],
+      [
+        "vendor-date",
+        L(
+          ["供应商在哪一天重新发布了价格"],
+          ["The date on which the vendor ", "republished its prices"],
+        ),
+      ],
       ["fact-with", L(["来源、对象、时间和范围"], ["Source, subject, time and scope"])],
     ],
     [
-      ["hindsight", L(["好结果来自事后才知道的数值"], ["The strong result comes from values ", "known only in hindsight"])],
+      [
+        "hindsight",
+        L(
+          ["好结果来自事后才知道的数值"],
+          ["The strong result comes from values ", "known only in hindsight"],
+        ),
+      ],
       ["refute", L(["什么观察能推翻它"], ["The observation that could refute it"])],
     ],
   ];
@@ -150,7 +175,11 @@ function boardStage(s, t, q) {
   // before its first kind is named, and the board stood still through it for 4.2 s (the English picture check of
   // 9 December, 471.23 s). The step back takes 0.1 s, as the four others' returns do: over 0.4 s the still scan of the
   // packaged English film read it as no change, 471.00 to 475.40 s with 3.71 s of speech (9 December).
-  const level = mix(mix(1, SECOND, ramp(t, arriveAt(thoughtStart(again[0])), 0.1)), 1, ramp(t, arriveAt(shows), 0.4));
+  const level = mix(
+    mix(1, SECOND, ramp(t, arriveAt(thoughtStart(again[0])), 0.1)),
+    1,
+    ramp(t, arriveAt(shows), 0.4),
+  );
   said.forEach(([statement, withIt], i) => {
     const x = CELL_X[i],
       top = ROW_TOP[0];
@@ -160,7 +189,12 @@ function boardStage(s, t, q) {
       set: "kinds",
     });
     // Each part in its place on its own words (035s; the whole line stood 0.7 s before "republished its prices").
-    const body = builtNote(t, s, statement, x, top + BODY_DY, { centred: true, wholeLines: false, width: 640, alpha: q * level });
+    const body = builtNote(t, s, statement, x, top + BODY_DY, {
+      centred: true,
+      wholeLines: false,
+      width: 640,
+      alpha: q * level,
+    });
     // A short rule between the statement and what it is stated with, drawn on as that is said.
     const rule = body.bottom + STEP * 0.45;
     link(x - 80, rule, x + 80, rule, {
@@ -318,7 +352,11 @@ function recordStage(s, t, q) {
   illustrative(who);
   nameText(L("工作记录", "The work record"), REC_X + 80, 560, { alpha: kept });
   line(REC_X + 80, 590, REC_X + 80, LINE_Y - 12, { color: P.evidence, width: WEIGHT, alpha: kept });
-  line(REC_X + 80, LINE_Y - 24, REC_X + 80, LINE_Y + 24, { color: P.evidence, width: WEIGHT, alpha: kept });
+  line(REC_X + 80, LINE_Y - 24, REC_X + 80, LINE_Y + 24, {
+    color: P.evidence,
+    width: WEIGHT,
+    alpha: kept,
+  });
 }
 
 /* A bounded conclusion (10.7, decide.md:107-111): its five parts between two rails, the conclusion's bounds, each on
@@ -327,21 +365,14 @@ function recordStage(s, t, q) {
 const PART_Y = [360, 450, 540, 630, 720];
 function boundedStage(s, t, q) {
   if (q <= 0) return;
-  const parts = ids(s, [
-      "supports",
-      "confidence",
-      "possible",
-      "next",
-      "would-change",
-    ]),
+  const parts = ids(s, ["supports", "confidence", "possible", "next", "would-change"]),
     lead = q * arrive(t, at(s, "bounded"));
   // The rule whole in both editions, the English with its article (the echo-cuts sheet, row 8, D-90).
   const rule = L("结论必须有边界", "A conclusion must be bounded");
   force("must", 960 - widest(rule) / 2 - 24, 250, 36, lead);
   nameText(rule, 960, 250, { alpha: lead });
   rails(520, 1400, 300, 790, lead);
-  for (const y of PART_Y)
-    line(520, y, 534, y, { color: P.line, width: WEIGHT, alpha: lead });
+  for (const y of PART_Y) line(520, y, 534, y, { color: P.line, width: WEIGHT, alpha: lead });
   [
     L("证据支持什么", "What the evidence supports"),
     L("把握和限度", "The confidence and limits"),
@@ -369,12 +400,7 @@ const STEPS = [
 ];
 function modelStage(s, t, q) {
   if (q <= 0) return;
-  const [model, steps, required, errors] = ids(s, [
-      "model",
-      "steps",
-      "required",
-      "errors",
-    ]),
+  const [model, steps, required, errors] = ids(s, ["model", "steps", "required", "errors"]),
     lead = q * arrive(t, model);
   nameText(L("刚好够用的模型", "The smallest sufficient model"), 960, 226, {
     alpha: lead,
@@ -393,7 +419,9 @@ function modelStage(s, t, q) {
     // The line stops this far from each bar: in English the gaps are 33 px, so the line keeps short ends there.
     clear = L(10, 4),
     barW = (kind) => (kind === "must" ? 8 : 10),
-    barX = (i) => (i ? (STEP_X[i - 1] + STEP_X[i]) / 2 : (200 + STEP_X[0] - TW / 2) / 2) - barW(STEPS[i][1]) / 2;
+    barX = (i) =>
+      (i ? (STEP_X[i - 1] + STEP_X[i]) / 2 : (200 + STEP_X[0] - TW / 2) / 2) -
+      barW(STEPS[i][1]) / 2;
   rails(200, 1720, 300, 800, lead);
   // The line runs whole until the bars arrive and opens each gap with its bar: cut open from the start, it stood as
   // stubs with empty gaps for 1.75 s before any bar (the Chinese reading of the 85ea26e9 preview, finding 2). The whole
@@ -434,10 +462,7 @@ function modelStage(s, t, q) {
     size: NOTE,
   });
   const seven = q * arrive(t, errors),
-    name = L("七种应当检查的推理错误", [
-      "Seven reasoning errors",
-      "should be checked",
-    ]);
+    name = L("七种应当检查的推理错误", ["Seven reasoning errors", "should be checked"]);
   documentMark(640, 560, 100, 170, { alpha: seven, rows: 7 });
   force("should", 784, 645, 44, seven);
   nameText(name, 806, 645, { align: "left", alpha: seven });

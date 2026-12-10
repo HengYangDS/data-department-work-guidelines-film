@@ -41,16 +41,12 @@ const LEVEL_TOP = [290, 476, 662],
 /* The width each note is set in: 440 px in Chinese; in English every note takes the room its column has, to the must
  * bar 24 px before MUST_X with 26 px to spare, and 10 px inside the right rail, where the shared setter keeps the
  * wrapping rule (27 November). */
-const noteW = (i, kind) => (en ? { what: MUST_X - 50 - WHAT_X, must: LEVEL_RAILS[1] - 10 - MUST_X }[kind] : NOTE_W);
+const noteW = (i, kind) =>
+  en ? { what: MUST_X - 50 - WHAT_X, must: LEVEL_RAILS[1] - 10 - MUST_X }[kind] : NOTE_W;
 
 export function levelsStage(s, t, q) {
   if (q <= 0) return;
-  const [levels, low, standard, high] = ids(s, [
-      "levels",
-      "low",
-      "standard",
-      "high",
-    ]),
+  const [levels, low, standard, high] = ids(s, ["levels", "low", "standard", "high"]),
     lead = q * arrive(t, levels),
     named = [low, standard, high];
   // 「风险分三档」 / "Risk has three levels": the heading keeps the count; each level is named on its words.
@@ -70,16 +66,13 @@ export function levelsStage(s, t, q) {
     { color: P.line, width: WEIGHT, alpha: lead },
   );
   const mid = (i) => LEVEL_TOP[i] + (i === 2 ? LAST_H : LEVEL_H) / 2;
-  [
-    L("低风险档", "Low risk"),
-    L("标准档", "Standard"),
-    L("高风险档", "High risk"),
-  ].forEach((name, i) =>
-    nameText(name, NAME_X, mid(i), {
-      align: "left",
-      alpha: q * arrive(t, named[i]),
-      set: "levels",
-    }),
+  [L("低风险档", "Low risk"), L("标准档", "Standard"), L("高风险档", "High risk")].forEach(
+    (name, i) =>
+      nameText(name, NAME_X, mid(i), {
+        align: "left",
+        alpha: q * arrive(t, named[i]),
+        set: "levels",
+      }),
   );
   const what = [
     [
@@ -92,17 +85,8 @@ export function levelsStage(s, t, q) {
     [
       "std-what",
       L(
-        [
-          "跨角色或持续较久的工作、",
-          "有相互竞争的方案，",
-          "或者有实质的不确定",
-        ],
-        [
-          "cross-role or ",
-          "extended work, ",
-          "competing options ",
-          "or material uncertainty",
-        ],
+        ["跨角色或持续较久的工作、", "有相互竞争的方案，", "或者有实质的不确定"],
+        ["cross-role or ", "extended work, ", "competing options ", "or material uncertainty"],
       ),
     ],
     [
@@ -134,12 +118,7 @@ export function levelsStage(s, t, q) {
       "low-must",
       L(
         ["在一次清楚的交流里", "讲明结论、", "依据和行动"],
-        [
-          "its conclusion, ",
-          "basis and action ",
-          "must be stated ",
-          "in one clear exchange",
-        ],
+        ["its conclusion, ", "basis and action ", "must be stated ", "in one clear exchange"],
       ),
     ],
     [
@@ -160,12 +139,7 @@ export function levelsStage(s, t, q) {
     [
       "high-must",
       L(
-        [
-          "书面决定和明确授权、",
-          "回滚或降级的办法、",
-          "独立评审，",
-          "以及人的验收",
-        ],
+        ["书面决定和明确授权、", "回滚或降级的办法、", "独立评审，", "以及人的验收"],
         [
           "a written decision ",
           "and explicit ",

@@ -3,7 +3,14 @@
  * that a reader opens from the question at hand. Every change stands on an anchor of the script. */
 
 import { ctx } from "../../canvas.js";
-import { WEIGHT, arrive, backtestCard, balanceMark, force, listArrive } from "../../case/objects.js";
+import {
+  WEIGHT,
+  arrive,
+  backtestCard,
+  balanceMark,
+  force,
+  listArrive,
+} from "../../case/objects.js";
 import { dot, line, measure, stroke } from "../../drawing/strokes.js";
 import { illustrative } from "../../framing/chapters.js";
 import { beats } from "../../naming/lists.js";
@@ -47,15 +54,7 @@ export function loopStage(s, t, q) {
           RING.x + RING.r * Math.cos(angle(i) + gap),
           RING.y + RING.r * Math.sin(angle(i) + gap),
         );
-        ctx.ellipse(
-          RING.x,
-          RING.y,
-          RING.r,
-          RING.r,
-          0,
-          angle(i) + gap,
-          angle(i + 1) - gap,
-        );
+        ctx.ellipse(RING.x, RING.y, RING.r, RING.r, 0, angle(i) + gap, angle(i + 1) - gap);
       }
     },
     { color: P.line, width: WEIGHT, alpha: work },

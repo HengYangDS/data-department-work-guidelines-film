@@ -20,10 +20,19 @@ import { managersStage, recordStage, repairStage, urgencyStage, verifyStage } fr
 
 const ids = (s, names) => names.map((v) => at(s, v));
 
-
-
 scenes["25"] = function (s, t) {
-  const [signal, failures, first, second, person, urgency, recordingFirst, controlled, managers, conflict] = ids(s, [
+  const [
+    signal,
+    failures,
+    first,
+    second,
+    person,
+    urgency,
+    recordingFirst,
+    controlled,
+    managers,
+    conflict,
+  ] = ids(s, [
     "signal",
     "failures",
     "first",

@@ -31,11 +31,7 @@ export function at(s, id, { end = false } = {}) {
     }
     phraseEnd.set(
       a.start,
-      Math.max(
-        phraseEnd.get(a.start) ?? 0,
-        Math.min(said, a.start + 4.5),
-        a.end,
-      ),
+      Math.max(phraseEnd.get(a.start) ?? 0, Math.min(said, a.start + 4.5), a.end),
     );
   }
   return end ? a.end : a.start;
@@ -77,14 +73,8 @@ export function partTimes(s, id, parts) {
   return parts.map((part) => {
     const u = units(part);
     if (!u) return from;
-    const k = text.indexOf(
-      u,
-      cursor ?? Math.max(0, (a.units?.[0] ?? 0) - u.length),
-    );
-    if (k < 0)
-      throw Error(
-        `Segment ${s.id} does not say ${JSON.stringify(part)} at ${id}`,
-      );
+    const k = text.indexOf(u, cursor ?? Math.max(0, (a.units?.[0] ?? 0) - u.length));
+    if (k < 0) throw Error(`Segment ${s.id} does not say ${JSON.stringify(part)} at ${id}`);
     cursor = k + u.length;
     return Math.max(from, starts[k]);
   });

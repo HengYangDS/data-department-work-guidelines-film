@@ -36,7 +36,11 @@ const HAN = /[一-鿿]/u,
   OPENS = new RegExp(`^[${OPENING}]`, "u"),
   OPENS_CLOSED = new RegExp(`^[${CLOSING}]`, "u");
 /* The words of a line, its runs between spaces that hold a letter or a digit, and a word without its punctuation. */
-const wordsOf = (v) => v.trim().split(/\s+/u).filter((w) => /[\p{L}\p{N}]/u.test(w));
+const wordsOf = (v) =>
+  v
+    .trim()
+    .split(/\s+/u)
+    .filter((w) => /[\p{L}\p{N}]/u.test(w));
 const bare = (v) =>
   v
     .toLowerCase()
@@ -49,7 +53,10 @@ const bare = (v) =>
 export const dividedPhrases = (lines) =>
   HAN.test(lines.join(""))
     ? 0
-    : lines.slice(1).filter((v, i) => !/[,;:]$/u.test(lines[i].trim()) && !LEADS.has(bare(wordsOf(v)[0] ?? ""))).length;
+    : lines
+        .slice(1)
+        .filter((v, i) => !/[,;:]$/u.test(lines[i].trim()) && !LEADS.has(bare(wordsOf(v)[0] ?? "")))
+        .length;
 export const phraseBreaks = (lines) =>
   lines.slice(0, -1).every((v) => !LEADS.has(bare(wordsOf(v).at(-1) ?? ""))) &&
   (lines.flatMap(wordsOf).length < 3 || wordsOf(lines.at(-1)).length > 1);
@@ -58,7 +65,12 @@ export const phraseBreaks = (lines) =>
  * the blank half em of a full-width mark at either end of a Chinese line. */
 export const lineSpan = (v, size = LABEL) =>
   measure(v, size) - (HAN.test(v) ? 0.5 * labelSize(size) * (CLOSES.test(v) + OPENS.test(v)) : 0);
-export function evenBlock(lines, size = LABEL, spans = lines.map((v) => lineSpan(v, size)), margin = 0) {
+export function evenBlock(
+  lines,
+  size = LABEL,
+  spans = lines.map((v) => lineSpan(v, size)),
+  margin = 0,
+) {
   const top = Math.max(...spans);
   return (
     spans.slice(0, -1).every((w) => w >= (LINE_SHARE + margin) * top) &&
@@ -95,7 +107,10 @@ export function ruledSetting(units, width, size = LABEL, from = 2) {
     textOf = (a, b) => {
       const key = `${a},${b}`;
       if (!texts.has(key)) {
-        const v = units.slice(a, b).map((u) => u.text).join("");
+        const v = units
+          .slice(a, b)
+          .map((u) => u.text)
+          .join("");
         texts.set(key, { v, trimmed: v.trim(), fits: measure(v.trim(), size) <= width });
       }
       return texts.get(key);
@@ -155,13 +170,21 @@ export function wrapName(v, width, size = LABEL) {
   if (typeof v === "string" && v.includes("\n")) return v.split("\n");
   if (!Number.isFinite(width) || measure(v, size) <= width) return [v];
   const lines = balancedLines(v, width, size),
-    joined = (ruled) => ruled.map((line) => line.map(([, text]) => text).join("").trim());
+    joined = (ruled) =>
+      ruled.map((line) =>
+        line
+          .map(([, text]) => text)
+          .join("")
+          .trim(),
+      );
   if (keepsRule(lines, size)) {
     // A balanced break that divides a phrase gives way to a setting in as many lines that divides fewer.
     if (!dividedPhrases(lines)) return lines;
     const ruled = ruledSetting(unitsOf(v), width, size, lines.length),
       other = ruled && joined(ruled);
-    return other && other.length === lines.length && dividedPhrases(other) < dividedPhrases(lines) ? other : lines;
+    return other && other.length === lines.length && dividedPhrases(other) < dividedPhrases(lines)
+      ? other
+      : lines;
   }
   const ruled = ruledSetting(unitsOf(v), width, size);
   return ruled ? joined(ruled) : lines;
@@ -244,7 +267,10 @@ export const hangOf = (line, align, size = LABEL) =>
 export const wholeOf = (pieces) =>
   /[一-鿿]/u.test(pieces.join(""))
     ? pieces.join("")
-    : pieces.reduce((w, v) => (w && v && !/\s$/u.test(w) && !/^[\s,.;:!?)\]…]/u.test(v) ? `${w} ${v}` : w + v), "");
+    : pieces.reduce(
+        (w, v) => (w && v && !/\s$/u.test(w) && !/^[\s,.;:!?)\]…]/u.test(v) ? `${w} ${v}` : w + v),
+        "",
+      );
 export function nameText(
   v,
   x,

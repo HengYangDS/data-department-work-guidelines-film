@@ -13,15 +13,8 @@ import { mapStage } from "./map.js";
 
 const ids = (s, names) => names.map((v) => at(s, v));
 
-
-
 scenes["02"] = function (s, t) {
-  const [contract, nine, work, map] = ids(s, [
-    "contract",
-    "this-contract",
-    "work",
-    "use",
-  ]);
+  const [contract, nine, work, map] = ids(s, ["contract", "this-contract", "work", "use"]);
   valueStage(s, t, stageOut(t, contract));
   contractStage(s, t, stageIn(t, contract) * stageOut(t, nine));
   nineStage(s, t, stageIn(t, nine) * stageOut(t, work));

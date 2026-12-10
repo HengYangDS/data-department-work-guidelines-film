@@ -10,7 +10,16 @@
  * Every change stands on an anchor of the script. This is the skeleton: ten stages and their cuts, drawn in as each
  * stage is written. */
 
-import { WEIGHT, arrive, arriveAt, boundaryFrame, force, gearMark, personMark, recordMark } from "../../case/objects.js";
+import {
+  WEIGHT,
+  arrive,
+  arriveAt,
+  boundaryFrame,
+  force,
+  gearMark,
+  personMark,
+  recordMark,
+} from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
 import { line } from "../../drawing/strokes.js";
 import { beats } from "../../naming/lists.js";
@@ -41,7 +50,15 @@ const ids = (s, names) => names.map((v) => at(s, v));
  * and name stand over the discoverer. */
 // In English the discoverer stands 65 px further left (second pass of 27 November), so "Whoever discovers it" stands on
 // one line (270 px; no two-line break of it keeps the wrapping rule) 50 px clear of the frame.
-const FIRST = { person: L(840, 755), step: 700, stepY: 360, frame: L([960, 1240], [940, 1220]), top: 420, bottom: 630, owner: 720 };
+const FIRST = {
+  person: L(840, 755),
+  step: 700,
+  stepY: 360,
+  frame: L([960, 1240], [940, 1220]),
+  top: 420,
+  bottom: 630,
+  owner: 720,
+};
 
 export function firstStage(s, t, q) {
   if (q <= 0) return;
@@ -69,18 +86,46 @@ export function firstStage(s, t, q) {
     a = q * arrive(t, aAt);
   boundaryFrame(fl, FIRST.top, fr, FIRST.bottom, { alpha: a });
   // In Chinese the frame arrives before its gear, so its name stands inside it: a frame never stands empty.
-  nameText(L("现有权限内", "Within their existing authority"), fx, L(FIRST.top + 26, FIRST.top - 30), { alpha: a, size: NOTE });
-  link(FIRST.person + 40, py, fl - 8, py, { width: WEIGHT, alpha: p, draw: { t, at: discoverer }, end: false });
+  nameText(
+    L("现有权限内", "Within their existing authority"),
+    fx,
+    L(FIRST.top + 26, FIRST.top - 30),
+    { alpha: a, size: NOTE },
+  );
+  link(FIRST.person + 40, py, fl - 8, py, {
+    width: WEIGHT,
+    alpha: p,
+    draw: { t, at: discoverer },
+    end: false,
+  });
   const c = q * arrive(t, cAt);
-  gearMark(fx, L(py, py - 12), 28, { alpha: c, turn: clamp((voiceTime(t) - voiceTime(arriveAt(cAt))) / 3) * (Math.PI / 2) });
+  gearMark(fx, L(py, py - 12), 28, {
+    alpha: c,
+    turn: clamp((voiceTime(t) - voiceTime(arriveAt(cAt))) / 3) * (Math.PI / 2),
+  });
   nameText(L("先控制影响", "Containment steps"), fx, py + L(66, 52), { alpha: c, size: NOTE });
   const n = q * arrive(t, notify),
     r = q * arrive(t, responsible);
-  link(fx, FIRST.bottom, fx, FIRST.owner - 40, { color: P.authority, width: WEIGHT, alpha: n, draw: { t, at: notify } });
-  nameText(L("通知", "Notifies"), fx + 24, (FIRST.bottom + FIRST.owner - 40) / 2, { align: "left", alpha: n, size: NOTE, color: P.authority });
+  link(fx, FIRST.bottom, fx, FIRST.owner - 40, {
+    color: P.authority,
+    width: WEIGHT,
+    alpha: n,
+    draw: { t, at: notify },
+  });
+  nameText(L("通知", "Notifies"), fx + 24, (FIRST.bottom + FIRST.owner - 40) / 2, {
+    align: "left",
+    alpha: n,
+    size: NOTE,
+    color: P.authority,
+  });
   personMark(fx, FIRST.owner, { color: P.authority, alpha: r });
   // Second pass: the owner's name at the owner's left, so the way of notifying keeps its length under the frame.
-  nameText(L("负责的数据或生产负责人", ["The responsible data", "or production owner"]), fx - 40, FIRST.owner, { align: "right", alpha: r });
+  nameText(
+    L("负责的数据或生产负责人", ["The responsible data", "or production owner"]),
+    fx - 40,
+    FIRST.owner,
+    { align: "right", alpha: r },
+  );
 }
 
 /* 25.5 and 25.6: the second step (evolve.md:238-241): the person responsible for the affected work, usually the task
@@ -110,7 +155,12 @@ const wordsBefore = (s, id, n) => {
 
 export function secondStage(s, t, q) {
   if (q <= 0) return;
-  const [second, affected, lead2, response] = ids(s, ["second", "affected-work", "lead", "response"]),
+  const [second, affected, lead2, response] = ids(s, [
+      "second",
+      "affected-work",
+      "lead",
+      "response",
+    ]),
     lead = q * arrive(t, second),
     [sx, sy] = SECOND.step,
     px = SECOND.x,
@@ -119,38 +169,64 @@ export function secondStage(s, t, q) {
   nameText(L("第二步", "Second"), sx + 40, sy, { align: "left", alpha: lead });
   const p = q * arrive(t, affected);
   personMark(px, py, { alpha: p });
-  nameText(L("受影响工作的负责人", ["The person responsible", "for the affected work"]), px, L(py + 70, py + 86), { alpha: p });
+  nameText(
+    L("受影响工作的负责人", ["The person responsible", "for the affected work"]),
+    px,
+    L(py + 70, py + 86),
+    { alpha: p },
+  );
   // Moved: 「任务负责人」 / "The task lead" enters on the first word of its own clause, 「通常」 / "usually".
   const lAt = wordsBefore(s, "lead", L(4, 1));
-  nameText(L("任务负责人", "The task lead"), px, L(py + 114, py + 142), { alpha: q * arrive(t, lAt), size: NOTE, color: P.muted });
+  nameText(L("任务负责人", "The task lead"), px, L(py + 114, py + 142), {
+    alpha: q * arrive(t, lAt),
+    size: NOTE,
+    color: P.muted,
+  });
   // The response and the follow-through: a turning gear at the person's right, its name over it. Moved, in Chinese: it
   // enters up to 1.3 s ahead of 「应对和后续」, never before 「受影响工作的负责人」, the start of its clause.
   const rAt = L(soon(s, response, affected), response),
     r = q * arrive(t, rAt),
     gx = SECOND.gear;
-  link(px + 40, py - 10, gx - 44, py - 10, { width: WEIGHT, alpha: r, draw: { t, at: rAt }, end: false });
-  gearMark(gx, py - 10, 26, { alpha: r, turn: clamp((voiceTime(t) - voiceTime(arriveAt(rAt))) / 3) * (Math.PI / 2) });
-  nameText(L("应对和后续", "The response and the follow-through"), gx, L(py - 74, py - 74), { alpha: r, size: NOTE });
+  link(px + 40, py - 10, gx - 44, py - 10, {
+    width: WEIGHT,
+    alpha: r,
+    draw: { t, at: rAt },
+    end: false,
+  });
+  gearMark(gx, py - 10, 26, {
+    alpha: r,
+    turn: clamp((voiceTime(t) - voiceTime(arriveAt(rAt))) / 3) * (Math.PI / 2),
+  });
+  nameText(L("应对和后续", "The response and the follow-through"), gx, L(py - 74, py - 74), {
+    alpha: r,
+    size: NOTE,
+  });
 }
 
 export function keepStage(s, t, q) {
   if (q <= 0) return;
-  const [person, preserve, inputs, versions, impact, verifyCorrection, more, escalateUp, owner] = ids(s, [
-      "person",
-      "preserve",
-      "inputs",
-      "versions",
-      "impact",
-      "verify-correction",
-      "more",
-      "escalate-up",
-      "owner",
-    ]),
+  const [person, preserve, inputs, versions, impact, verifyCorrection, more, escalateUp, owner] =
+      ids(s, [
+        "person",
+        "preserve",
+        "inputs",
+        "versions",
+        "impact",
+        "verify-correction",
+        "more",
+        "escalate-up",
+        "owner",
+      ]),
     [px, py] = KEEP.person,
     p = q * arrive(t, person);
   // "That person": the same person, named as before, beating as the narration names it again.
   personMark(px, py, { alpha: p });
-  nameText(L("受影响工作的负责人", ["The person responsible", "for the affected work"]), px, L(py + 70, py + 86), { alpha: p });
+  nameText(
+    L("受影响工作的负责人", ["The person responsible", "for the affected work"]),
+    px,
+    L(py + 70, py + 86),
+    { alpha: p },
+  );
   beats(t, px, py - 6, 42, [person], { alpha: p });
   // What that person must preserve, at the left: the inputs and versions, and under them what they are needed for.
   // Moved: the must bar, its name and the record enter with the stage, on 「这位负责人」 / "That person", the start of
@@ -162,14 +238,27 @@ export function keepStage(s, t, q) {
   recordMark(rx, ry, 110, 140, { alpha: k, rows: 0 });
   [inputs, versions].forEach((when, i) => {
     const a = q * arrive(t, when);
-    line(rx + 18, ry + 48 + i * 46, rx + 92, ry + 48 + i * 46, { color: P.evidence, width: WEIGHT, alpha: a });
-    nameText([L("输入", "The inputs"), L("版本", "Versions")][i], rx + 130, ry + 48 + i * 46, { align: "left", alpha: a, set: "kept" });
+    line(rx + 18, ry + 48 + i * 46, rx + 92, ry + 48 + i * 46, {
+      color: P.evidence,
+      width: WEIGHT,
+      alpha: a,
+    });
+    nameText([L("输入", "The inputs"), L("版本", "Versions")][i], rx + 130, ry + 48 + i * 46, {
+      align: "left",
+      alpha: a,
+      set: "kept",
+    });
   });
   [
     [impact, L("确定影响、", "To establish the impact")],
     [verifyCorrection, L("核验修正所需", "and verify a correction")],
   ].forEach(([when, v], i) =>
-    nameText(v, rx, ry + 180 + i * 34, { align: "left", alpha: q * arrive(t, when), size: NOTE, color: P.muted }),
+    nameText(v, rx, ry + 180 + i * 34, {
+      align: "left",
+      alpha: q * arrive(t, when),
+      size: NOTE,
+      color: P.muted,
+    }),
   );
   // More permission: the gold way up from the person to the decision owner over it, with its must bar; the owner's
   // name and its condition at the owner's left.
@@ -178,12 +267,27 @@ export function keepStage(s, t, q) {
     o = q * arrive(t, owner),
     oy = KEEP.owner,
     wy = (py - 40 + oy + 32) / 2;
-  link(px, py - 40, px, oy + 32, { color: P.authority, width: WEIGHT, alpha: e, draw: { t, at: escalateUp }, end: false });
+  link(px, py - 40, px, oy + 32, {
+    color: P.authority,
+    width: WEIGHT,
+    alpha: e,
+    draw: { t, at: escalateUp },
+    end: false,
+  });
   force("must", KEEP.side, wy, 32, e);
-  nameText(L("必须上报", "Must escalate"), KEEP.side + 24, wy, { align: "left", alpha: e, size: NOTE });
+  nameText(L("必须上报", "Must escalate"), KEEP.side + 24, wy, {
+    align: "left",
+    alpha: e,
+    size: NOTE,
+  });
   personMark(px, oy, { color: P.authority, alpha: o });
   nameText(L("决策负责人", "The decision owner"), px - 40, oy, { align: "right", alpha: o });
   // In English the condition stands under "Must escalate", in two lines, so that it reads as the escalation's condition,
   // not as a word about the decision owner (the English reading of 26 November, finding 5); the Chinese 「…时」 says so.
-  nameText(L("需要更多权限时", "Needs more permission"), L(px - 40, KEEP.side + 24), L(oy + 40, wy + 22), { align: L("right", "left"), valign: L("middle", "top"), alpha: m, size: NOTE, color: P.muted });
+  nameText(
+    L("需要更多权限时", "Needs more permission"),
+    L(px - 40, KEEP.side + 24),
+    L(oy + 40, wy + 22),
+    { align: L("right", "left"), valign: L("middle", "top"), alpha: m, size: NOTE, color: P.muted },
+  );
 }
