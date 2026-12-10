@@ -296,7 +296,7 @@ function seniorStage(s, t, q) {
     });
     // Both records are named by the picture's own words 「另有证据要求」 / "Requires further evidence", not by the
     // narration's. Each arrives with its grade's name and the heading with the first: keyed to 28.8's 「还要有…工作」,
-    // whose anchor is also the cut to the next stage, they stood 0.15 s and read as a flash (round 4 of the December
+    // whose anchor is also the cut to the next stage, they stood 0.30 s and read as a flash (round 4 of the December
     // edition's review, N25); a stagger after that anchor had left the second under a third of its ink (finding 12).
     recordMark(STEP_X[k] - 24, 640 - k * 30 - 160, 48, 60, {
       alpha: named[i],
