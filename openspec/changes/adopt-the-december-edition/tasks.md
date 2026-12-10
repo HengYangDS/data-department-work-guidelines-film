@@ -129,7 +129,7 @@ light build's nodes, geometry and the picture checks with their findings) and
 - 3.1–3.3: both scripts hold 29 segments in 11 chapters; the declaration holds 13 heard
   records (zh 7, en 6), 2 English rate exceptions and 9 wrapping exceptions.
 - 3.5: Python suite 14 passed; the narration golden receipts reproduce both takes.
-- 5.1: narration re-used all 58 segments' takes (none generated); assemblies 1696 s (zh)
+- 5.1: narration reused all 58 segments' takes (none generated); assemblies 1696 s (zh)
   and 1603 s (en), both under 1800 s.
 - 5.2: `mise run check` passes: 22 picture tests, 7 skipped with a stated reason, and
   14 Python tests.
