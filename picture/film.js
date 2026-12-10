@@ -9497,13 +9497,13 @@ function measureStage(s, t, q) {
       alpha: q * arrive(t, cue(s, "研究部现有的数据接入流程", "the research team’s existing ingestion"))
     }
   );
-  [1110, 1190].forEach(
+  [L(1170, 1110), L(1250, 1190)].forEach(
     (x, i) => documentMark(x - 26, FLOW_Y - 34, 52, 68, {
       alpha: q * later(t, ingestion, 0.3 + 0.25 * i),
       rows: 2
     })
   );
-  const k = q * arrive(t, snapshot2), av = q * arrive(t, availability), sx = L(700, 760);
+  const k = q * arrive(t, snapshot2), av = q * arrive(t, availability), sx = L(820, 760);
   link(sx, FLOW_Y + 4, sx, FLOW_Y + 56, {
     width: WEIGHT,
     alpha: k,
@@ -9512,16 +9512,20 @@ function measureStage(s, t, q) {
   });
   recordMark(sx - 48, FLOW_Y + 60, 96, 110, { alpha: k });
   nameText(L("快照", "Snapshot"), sx, FLOW_Y + 212, { alpha: k });
-  line(sx - 80, FLOW_Y + 120, sx - 80, FLOW_Y + 160, {
-    color: P.evidence,
-    width: WEIGHT,
-    alpha: av
-  });
-  nameText(L("可得时间", "Availability time"), sx - 104, FLOW_Y + 140, {
-    align: "right",
-    alpha: av,
-    color: P.evidence
-  });
+  if (L(true, false))
+    nameText(L("可得时间", ""), sx, FLOW_Y + 252, { alpha: av, color: P.evidence });
+  else {
+    line(sx - 80, FLOW_Y + 120, sx - 80, FLOW_Y + 160, {
+      color: P.evidence,
+      width: WEIGHT,
+      alpha: av
+    });
+    nameText(L("", "Availability time"), sx - 104, FLOW_Y + 140, {
+      align: "right",
+      alpha: av,
+      color: P.evidence
+    });
+  }
   const chAt = L(changedValues, soon2(s, changedValues, availability, 1.55)), ch = q * arrive(t, chAt), f = q * arrive(t, en ? Math.min(flag, changedValues - 1.4) : flag), cx = 1240;
   tableMark(cx - 60, FLOW_Y - 154, 120, 84, { alpha: ch });
   line(cx - 48, FLOW_Y - 112, cx + 48, FLOW_Y - 112, {
@@ -10786,15 +10790,15 @@ function verifyStage(s, t, q) {
       "mechanism"
     ]
   ), lead = q * arrive(t, controlled);
-  const ctl = L("风险控制住之后", "Once the risk is controlled"), cw = 60 + 24 + measure(ctl, LABEL), cl = 960 - cw / 2;
+  const ctl = L("风险控制住之后", "Once the risk is controlled"), cw = 60 + 24 + measure(ctl, LABEL), TITLE = L(0, 70), cl = 960 - cw / 2 + TITLE;
   boundaryFrame(cl, VER.top - 24, cl + 60, VER.top + 24, { alpha: lead });
   box(cl + 21, VER.top - 9, 18, 18, { fill: P.unknown, alpha: lead, radius: 4 });
   nameText(ctl, cl + 84, VER.top, { align: "left", alpha: lead });
   const fAt = L(soon7(s, fix, mustVerify), fix), aAt = soon7(s, affected, L(mustVerify, fix), L(1.3, 1.4)), dAt = soon7(s, downstream, aAt), f = q * arrive(t, fAt);
-  nameText(L("核验修正", "The correction"), 960, VER.fix, { alpha: f });
-  force("must", L(600, 510), VER.tiles, 64, q * arrive(t, Math.max(mustVerify, aAt)));
+  nameText(L("核验修正", "The correction"), 960 + TITLE, VER.fix, { alpha: f });
+  force("must", L(600, 600), VER.tiles, 64, q * arrive(t, Math.max(mustVerify, aAt)));
   [
-    [aAt, L("受影响的数据", "Affected data"), L(790, 700)],
+    [aAt, L("受影响的数据", "Affected data"), L(790, 820)],
     [dAt, L("下游使用", "Dependent uses"), L(1130, 1220)]
   ].forEach(([when, name, x]) => {
     const a = q * arrive(t, when);

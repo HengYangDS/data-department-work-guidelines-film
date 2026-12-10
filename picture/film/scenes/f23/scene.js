@@ -506,7 +506,7 @@ function measureStage(s, t, q) {
         q * arrive(t, cue(s, "研究部现有的数据接入流程", "the research team’s existing ingestion")),
     },
   );
-  [1110, 1190].forEach((x, i) =>
+  [L(1170, 1110), L(1250, 1190)].forEach((x, i) =>
     documentMark(x - 26, FLOW_Y - 34, 52, 68, {
       alpha: q * later(t, ingestion, 0.3 + 0.25 * i),
       rows: 2,
@@ -515,7 +515,11 @@ function measureStage(s, t, q) {
   // What it keeps at each delivery: the snapshot and its availability time.
   const k = q * arrive(t, snapshot),
     av = q * arrive(t, availability),
-    sx = L(700, 760);
+    // Chinese: the record 120 px further right, under the way's left segment's end, so the cluster is centred in
+    // its own column (the audit of 11 December: at 700 the snapshot and the availability time held the lit mass
+    // 128 px left of x 960 for 1.75 s, 1180.75 to 1182.50). English stands where it stood; its table enters early
+    // enough to take the weight.
+    sx = L(820, 760);
   link(sx, FLOW_Y + 4, sx, FLOW_Y + 56, {
     width: WEIGHT,
     alpha: k,
@@ -524,16 +528,22 @@ function measureStage(s, t, q) {
   });
   recordMark(sx - 48, FLOW_Y + 60, 96, 110, { alpha: k });
   nameText(L("快照", "Snapshot"), sx, FLOW_Y + 212, { alpha: k });
-  line(sx - 80, FLOW_Y + 120, sx - 80, FLOW_Y + 160, {
-    color: P.evidence,
-    width: WEIGHT,
-    alpha: av,
-  });
-  nameText(L("可得时间", "Availability time"), sx - 104, FLOW_Y + 140, {
-    align: "right",
-    alpha: av,
-    color: P.evidence,
-  });
+  // Chinese: the availability time is the record's own field, its name under the snapshot's; at the record's left
+  // the label was the farthest ink left of x 960. English keeps the tick and the name at the record's left.
+  if (L(true, false))
+    nameText(L("可得时间", ""), sx, FLOW_Y + 252, { alpha: av, color: P.evidence });
+  else {
+    line(sx - 80, FLOW_Y + 120, sx - 80, FLOW_Y + 160, {
+      color: P.evidence,
+      width: WEIGHT,
+      alpha: av,
+    });
+    nameText(L("", "Availability time"), sx - 104, FLOW_Y + 140, {
+      align: "right",
+      alpha: av,
+      color: P.evidence,
+    });
+  }
   // What it flags: a change to historical values, over the way.
   // Moved, in English: the table of historical values and its name enter on the first word at most 1.0 s before their
   // words, in the same clause, so the stage keeps a right-hand mass while the availability time is said.

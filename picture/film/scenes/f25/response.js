@@ -238,22 +238,28 @@ export function verifyStage(s, t, q) {
     lead = q * arrive(t, controlled);
   const ctl = L("风险控制住之后", "Once the risk is controlled"),
     cw = 60 + 24 + measure(ctl, LABEL),
-    cl = 960 - cw / 2;
+    // English: the title block and the correction's name stand 70 px right of centre, and the first tile 120 px
+    // right of where it stood, so the tile's lone stretch is itself within the 90 px band (the audit of
+    // 11 December read 1288.75-1290.25 at −152 px; the mass rule counts six samples at the quarter second).
+    TITLE = L(0, 70),
+    cl = 960 - cw / 2 + TITLE;
   boundaryFrame(cl, VER.top - 24, cl + 60, VER.top + 24, { alpha: lead });
   box(cl + 21, VER.top - 9, 18, 18, { fill: P.unknown, alpha: lead, radius: 4 });
   nameText(ctl, cl + 84, VER.top, { align: "left", alpha: lead });
   // Moved: 「核验修正」 enters up to 1.3 s ahead of its words, never before 「必须」; the two the correction is verified on
   // enter up to 1.3 s ahead of theirs, the first never before 「必须」 / "the correction", the second never before the first.
   const fAt = L(soon(s, fix, mustVerify), fix),
-    // In English the first tile enters on "correction", 1.36 s before "affected data".
+    // In English the first tile enters on "correction", 1.36 s before "affected data" (its own word would leave the
+    // stage bare past the sparse gate's 1.5 s); the stage stands 70 px right of centre instead, so the tile's lone
+    // stretch is balanced (the audit of 11 December read −152 px for 1.5 s, 1288.75 to 1290.25). Chinese keeps 1.3 s.
     aAt = soon(s, affected, L(mustVerify, fix), L(1.3, 1.4)),
     dAt = soon(s, downstream, aAt),
     f = q * arrive(t, fAt);
-  nameText(L("核验修正", "The correction"), 960, VER.fix, { alpha: f });
+  nameText(L("核验修正", "The correction"), 960 + TITLE, VER.fix, { alpha: f });
   // The must bar before the two the correction is verified on, from the first of them.
-  force("must", L(600, 510), VER.tiles, 64, q * arrive(t, Math.max(mustVerify, aAt)));
+  force("must", L(600, 600), VER.tiles, 64, q * arrive(t, Math.max(mustVerify, aAt)));
   [
-    [aAt, L("受影响的数据", "Affected data"), L(790, 700)],
+    [aAt, L("受影响的数据", "Affected data"), L(790, 820)],
     [dAt, L("下游使用", "Dependent uses"), L(1130, 1220)],
   ].forEach(([when, name, x]) => {
     const a = q * arrive(t, when);
