@@ -31,6 +31,7 @@ import { NOTE } from "../../naming/terms.js";
 import { LABEL, P } from "../../palette.js";
 import { L, en } from "../../timeline.js";
 import { at } from "../../timing/anchors.js";
+import { cue } from "../../timing/cues.js";
 import { clamp, mix, ramp } from "../../timing/easing.js";
 import { SECOND, mutedLevel } from "../../drawing/levels.js";
 import { blend } from "../../drawing/colour.js";
@@ -210,6 +211,12 @@ function boardStage(s, t, q) {
       alpha: q * mutedLevel(level),
     });
   });
+  // The four "what to state" lines stand from the words that say the table lists them (「各要带上什么」 / "what to
+  // state"), one line after another, so the board answers that sentence as it is said. Until 11 December they stood
+  // from the kinds' first naming, and the English board held still through the sentence's first clause: the film's
+  // own scan read 472.20-476.60 s with 3.71 s of speech (the step back alone does not survive the delivery's encoding
+  // at 480x270 — one of the scan's two phases saw 6 pixels change there).
+  const listed = cue(s, "各要带上什么", "what to state");
   // The four others: one name a cell, its lines centred on x, each line with its colour and ink.
   OTHERS.forEach(({ statement, withIt }, k) => {
     const i = k + 2,
@@ -240,7 +247,13 @@ function boardStage(s, t, q) {
       end: false,
     });
     y += em + STEP * 0.9 - STEP;
-    withIt.forEach((v) => draw(v, (y += STEP), { size: NOTE, color: P.muted, alpha: shown }));
+    withIt.forEach((v) =>
+      draw(v, (y += STEP), {
+        size: NOTE,
+        color: P.muted,
+        alpha: shown * arrive(t, listed + 0.3 * k),
+      }),
+    );
   });
 }
 

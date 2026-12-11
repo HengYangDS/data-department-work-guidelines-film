@@ -5000,6 +5000,7 @@ function boardStage(s, t, q) {
       alpha: q * mutedLevel(level)
     });
   });
+  const listed = cue(s, "各要带上什么", "what to state");
   OTHERS.forEach(({ statement, withIt }, k) => {
     const i = k + 2, x = CELL_X[i % 2], top = ROW_TOP[Math.floor(i / 2)], shown = q * arrive(t, kinds[i]), whole = [KINDS[i], statement.join(" "), withIt.join(" ")].join(" · "), back = ramp(t, arriveAt(again[k]), 0.1), named = mix(mix(1, SECOND, ramp(t, arriveAt(vendor), 0.4)), 1, back), written = mix(SECOND, 1, back), ruled = arriveAt(shows) + 0.35 * k, em = labelSize(NOTE), draw = (v, y2, o) => text(v, x, y2, o.size, { align: "center", whole, set: "kinds", ...o });
     draw(KINDS[i], top + NAME_DY, { size: LABEL, alpha: q * listArrive(t, kinds, i) * named });
@@ -5013,7 +5014,13 @@ function boardStage(s, t, q) {
       end: false
     });
     y += em + STEP * 0.9 - STEP;
-    withIt.forEach((v) => draw(v, y += STEP, { size: NOTE, color: P.muted, alpha: shown }));
+    withIt.forEach(
+      (v) => draw(v, y += STEP, {
+        size: NOTE,
+        color: P.muted,
+        alpha: shown * arrive(t, listed + 0.3 * k)
+      })
+    );
   });
 }
 var FOUR_X2 = [480, 800, 1120, 1440];
