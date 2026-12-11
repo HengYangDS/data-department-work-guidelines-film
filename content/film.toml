@@ -360,6 +360,26 @@ listener = "Yang HENG"
 date = "2026-12-01 22:14 CST"
 note = "Owner-words D-99, his words verbatim: 「三处都对」 (said between 22:12:25 and 22:14:25). Seed 91813, narrated anew on 0.41.0; heard as the approved 任一 and 本职级 where the recognizer heard 任意 and 本质及; the clip ~/Movies/ddwg-fused-film-zh-27-hearing-2026-12-01/zh-27.6.m4a, made from this take."
 
+[[narration.heard]]
+edition = "zh"
+thought = "03.4"
+take = "6e721c00904b3b38dcd703e68bc3f983d34f6e7b9d55212680cb19036c31d51d"
+lines = ["readings"]
+readings_sha256 = "9267be44bd2da9aef39b1e6735fd11bd6b0708bd74b39fbcf5d8e2ede066e48b"
+listener = "Yang HENG"
+date = "2026-12-11 21:49 CST"
+note = "Owner-words D-166, his words verbatim: 「都对」. Heard as the declared 偏好 (declared hào, at 147.54–147.86 s of the soundtrack) in the clip build/evidence/listening-2026-12-11/zh-03.4-hao.m4a, made from this take in the filmkit worktree; the films session recorded the hearing at 21:49 CST. The take is the selected one; the record names readings alone and settles no line."
+
+[[narration.heard]]
+edition = "zh"
+thought = "13.8"
+take = "6260add26994ae970cb61b0c242beb98d8ae294ba9796b58850a407b3f42d33b"
+lines = ["readings"]
+readings_sha256 = "558e2f2e8e5d627616d9f32254d6bbb57135354163fa5f489c7d14df98745efc"
+listener = "Yang HENG"
+date = "2026-12-11 21:49 CST"
+note = "Owner-words D-166, his words verbatim: 「都对」. Heard as the declared 条目的 (declared de, at 707.17–707.25 s of the soundtrack) in the clip build/evidence/listening-2026-12-11/zh-13.8-de.m4a, made from this take in the filmkit worktree; the films session recorded the hearing at 21:49 CST. The take is the selected one; the record names readings alone and settles no line."
+
 # The film-bound sources, each tracked file whose exact bytes the build of the published films
 # reads, which `filmkit release` records with its SHA-256: the list content/release.json held at
 # 0.29.0, at the places 0.31.0 derives, each pronunciation for the contract it split and no
