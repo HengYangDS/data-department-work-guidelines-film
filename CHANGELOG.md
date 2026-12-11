@@ -2,14 +2,16 @@
 
 All notable changes to the DDWG introduction films and their build are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/), and versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [2.0.0] - 2026-12-11
 
 ### Added
 
 - The English edition is held to 6.90 syllables a second (owner-words D-160). A thought above
   the line is narrated again from a slower copy of the cast's own reference, made once by Rubber
   Band at 0.92 or 0.85 and bound by its digest (D-159, D-161); 26.12, on the line, is narrated
-  again from 0.92 on his 「都重录」. The Chinese edition declares no line.
+  again from 0.92 on his 「都重录」; 12.2 is narrated again from seed 91798 at the same 0.92
+  tempo after he heard its latter half as 「有点破音」 (D-163, D-164), its text and spoken
+  summary unchanged. The Chinese edition declares no line.
 - The repository runs Python 3.14 instead of 3.12 and declares `puppeteer-core` 26.0.0 and
   `@puppeteer/browsers` 3.3.1, as filmkit 0.45.0 asks.
 - The repository builds the December edition: the introduction film and the essentials film fused
