@@ -10,22 +10,26 @@ and reproducible governed delivery.
 
 ### Requirement: Faithful Complete DDWG Film
 
-The production SHALL explain the current canonical charter and all six topics
-as an intelligible department-wide work-quality contract. It SHALL preserve
-source distinctions, naturally explain terms before relying on them, and use
-bounded illustrative examples without implying deployment or adoption.
+The production SHALL explain the current canonical charter and its six topics as one
+intelligible case — a backtest that looks strong — carried through eleven chapters from the
+question the work serves to the records that show what it established. It SHALL cover the
+guidelines' latest tag, the growth page included, preserve source distinctions, explain terms
+before relying on them, and use bounded illustrative examples without implying deployment or
+adoption.
 
 #### Scenario: Viewer understands the relationship among topics
 
-- **WHEN** a viewer follows the opening, six topics and closing
+- **WHEN** a viewer follows the opening, the case's chapters and the coda
 - **THEN** evidence, judgment, authority, delivery and improvement form a coherent argument
 - **AND** no mandatory sequential pipeline or narrow business scope is implied
 
 #### Scenario: Viewer follows the complete narrative
 
 - **WHEN** a viewer watches either delivered language edition
-- **THEN** judgment, data, delivery, human–AI collaboration, communication
-  and practice evolution are intelligible without undefined specialist terms
+- **THEN** the decision the work serves, the two kinds of authority, the boundaries that stop
+  it, the data then knowable, the Agent's boundary, escalation before the facts are in, the
+  duties each finding carries and what the records establish are intelligible without undefined
+  specialist terms
 - **AND** the ending returns naturally to the opening and DDWG's purpose
 
 #### Scenario: Each sentence is faithful, clear on first hearing and idiomatic
@@ -53,13 +57,11 @@ bounded illustrative examples without implying deployment or adoption.
 
 ### Requirement: Exact Native Media And Connected Performance
 
-The production SHALL produce independently understandable Chinese and English
-editions, each exactly 1500 seconds at native progressive 60 fps as a UHD
-master and a 1080p viewing film, each with captions and without them, with the
-selected narrator, 48 kHz
-stereo narration only, no music and purposeful orderly 2D motion. It SHALL
-qualify actual changed media and all transitions before it replaces the viewing
-edition, and each film SHALL carry the release metadata its script declares.
+The production SHALL produce independently understandable Chinese and English editions, each as
+long as its narration and no more than 1800 seconds, at native progressive 60 fps as a UHD master
+and a 1080p viewing film, each with captions and without them, with 48 kHz stereo narration only
+and no music. It SHALL qualify actual changed media and all transitions before it replaces the
+viewing edition, and each film SHALL carry the release metadata its script declares.
 
 #### Scenario: Revised edition preserves the release contract
 
@@ -74,6 +76,7 @@ edition, and each film SHALL carry the release metadata its script declares.
   moving geometry, source bindings and current delivery hashes are verified
 - **AND** small single-line captions, a designed cover, author metadata, a
   transcript, chapters, a usable player and source and license bindings exist
+- **AND** the motion is purposeful and orderly, in 2D, on the film's fixed canvas
 - **AND** each film reads back the release metadata its script declares
 - **AND** model review and unobserved human listening remain separately stated
 
@@ -137,21 +140,24 @@ settings.
 
 ### Requirement: Designed pauses preserve speech and runtime
 
-The assembly SHALL keep every recorded speech sample. It SHALL set distinct
-thought, question, paragraph, chapter, opening and closing pauses from the
-script's declared pause policy, moving only measured quiet within a thought. The
-native quiet beside each inserted designed quiet SHALL fade into and out of it.
-It SHALL allocate the remaining runtime by declared weights within declared
-limits and preserve complete phrase tails. Each soundtrack SHALL be exact
-1500-second, 48 kHz stereo.
+The assembly SHALL keep every recorded speech sample, and SHALL set each pause kind the script's
+policy declares, moving only measured quiet within a thought. The native quiet beside an inserted
+pause SHALL fade into and out of it. It SHALL give each edition the runtime its speech and pauses
+make, rounded up to the next whole second, and lay the rounding's fraction in the gaps within
+their ranges and in the credits. Each soundtrack SHALL be 48 kHz stereo, at most 1800 seconds.
 
 #### Scenario: Pauses fit the exact runtime
 
 - **WHEN** the designed pauses and recorded speech are assembled
-- **THEN** opening, paragraph and chapter gaps absorb the remaining runtime within their limits
+- **THEN** the runtime is the count of speech, designed gaps, closing quiet and credits
+  rounded up to the next whole second
+- **AND** the fraction the rounding adds goes to the gaps within their declared ranges and the
+  rest to the credits
 - **AND** speech is neither accelerated nor padded with long silence
+- **AND** no clip, thought pause or closing quiet changes
 - **AND** no inserted designed quiet begins or ends on a step in the native quiet
-- **AND** an incomplete pause policy or insufficient runtime refuses before output
+- **AND** thought, question, paragraph, chapter, opening and closing pauses are each distinct
+- **AND** an incomplete pause policy refuses before output
 
 ### Requirement: Long pauses inside a thought are capped
 
@@ -290,7 +296,7 @@ qualified from its actual recording rather than inferred from written text.
 #### Scenario: Both language editions are delivered
 
 - **WHEN** the release is qualified and delivered
-- **THEN** Chinese and English each satisfy the full 1500-second release contract
+- **THEN** Chinese and English each satisfy their edition's release contract in full
 - **AND** current recordings, captions, picture, reviews and destination hashes
   are independently bound to each language
 - **AND** source-text review does not substitute for actual audio or motion review
