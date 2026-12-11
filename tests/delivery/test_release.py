@@ -34,4 +34,6 @@ def test_the_release_records_each_source_the_format_policy_keeps_from_formatters
         if increment["format_owner"] == "immutable-carrier"
         for path in increment["paths"]
     }
-    assert carriers == set(reproduction.load().sources)
+    # The record itself is kept from formatters and verified by `film-checks`, but it is no
+    # source of the build: it cannot hold its own digest, so it stands beside the sources.
+    assert carriers - {reproduction.MANIFEST.as_posix()} == set(reproduction.load().sources)

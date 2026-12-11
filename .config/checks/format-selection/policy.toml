@@ -41,7 +41,8 @@ mutation_policy = "forbidden"
 [[ownership]]
 id = "engine-written-readings-and-release"
 paths = [
-  "content/*/readings.json",
+  "content/en/readings.json",
+  "content/zh/readings.json",
   "content/release.json",
 ]
 format_owner = "immutable-carrier"

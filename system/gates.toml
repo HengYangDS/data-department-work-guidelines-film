@@ -52,8 +52,6 @@ kind = "test"
 command = [
   "uv",
   "run",
-  "--python",
-  "3.12",
   "--frozen",
   "--offline",
   "--group",
@@ -86,8 +84,6 @@ kind = "asset"
 command = [
   "uv",
   "run",
-  "--python",
-  "3.12",
   "--frozen",
   "--offline",
   "filmkit",
@@ -113,8 +109,6 @@ kind = "asset"
 command = [
   "uv",
   "run",
-  "--python",
-  "3.12",
   "--frozen",
   "--offline",
   "filmkit",
