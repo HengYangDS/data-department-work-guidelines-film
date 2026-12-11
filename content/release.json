@@ -1,0 +1,163 @@
+{
+  "version": "2.0.0",
+  "editions": {
+    "zh": {
+      "soundtrack_sha256": "ee3e0cf292b0b5947c0e2b7cec0255b7408a30f70bf2d933e32c8d784ee10eee",
+      "stage_sha256": "7b0e47a664a96ed361128667d695132d9e27a648a860cb6257f866dc619c93ed",
+      "uncaptioned_stage_sha256": "e52974a16b5b8690546748dac2471fd5a10669aae1b8bdaaa979361a6f495df1",
+      "picture_floor_db": {},
+      "ffmpeg": {
+        "ddwg-zh-uhd.mp4": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+        "ddwg-zh-1080p-captioned.mp4": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+        "ddwg-zh-uhd-uncaptioned.mp4": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+        "ddwg-zh-1080p-uncaptioned.mp4": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers"
+      },
+      "drawn_sha256": {
+        "captioned": "7072e53b87b8d6a3674412be878c98f7480fd83054f9493d4f1e46497efae13b"
+      }
+    },
+    "en": {
+      "soundtrack_sha256": "c85ce63158d3877f19634249d2448248338ffa6fb00b3eda33c21cbafaf190f3",
+      "stage_sha256": "fa4672e549f70adcc380b900ac30ed8614726bacd8a7c692bf10ce990ddef862",
+      "uncaptioned_stage_sha256": "deaa84f395e93668b098e88dd0dcbdd7f721fa19177e49ed3ac03036d7260c26",
+      "picture_floor_db": {},
+      "ffmpeg": {
+        "ddwg-en-uhd.mp4": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+        "ddwg-en-1080p-captioned.mp4": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+        "ddwg-en-uhd-uncaptioned.mp4": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+        "ddwg-en-1080p-uncaptioned.mp4": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers"
+      },
+      "drawn_sha256": {
+        "captioned": "371a1211224aa716831c36c40ca98c4ab5533370598c951aeb724b83b9377e6b"
+      }
+    }
+  },
+  "sources": {
+    "assets/audio/en/narration-reference.wav": "d0dc2a657d36dc57b86b2ee5aa205d4a795db47ec9e33a5115af721c98754a43",
+    "assets/audio/zh/narration-reference.wav": "289d4486d5f38e3aa4027511fe4ca22a3a82a9b60750bd05d7ed429a7e7669e7",
+    "assets/cover/ddwg-cover-en.png": "d2114d78a08495f453e9bdc7dc6fe3920bc3f2f2879ac147dbd5571a559c4c44",
+    "assets/cover/ddwg-cover-zh.png": "e23d9693e91b7f7387b99ef2d6566979cb742d9ca551a080176e08d41f5e0de5",
+    "assets/fonts/IBMPlexSans-Bold.ttf": "9e6c74a889a700d707613d24548fe4ffa6bc59559a0689d2cf9e133bdcdafb2f",
+    "assets/fonts/IBMPlexSans-Regular.ttf": "975dcda37d80f038dcd143c22e33ca2d97a0cc5a929aace1c749153b0fe1afa5",
+    "assets/fonts/NotoSansCJKsc-Bold.otf": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a",
+    "assets/fonts/NotoSansCJKsc-Regular.otf": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+    "content/en/film-script.json": "639f9e2c887b2e9858b625a6dfc70d91319347f3b4a8f95e859ad940191e5ca3",
+    "content/en/pronunciation.json": "80d5d90379f6d0207ffa60bbdbb9e4bd0bd65cff989496d25b5573a36dd646ce",
+    "content/en/voice-reference.json": "c7de61042fa989bf76a54d7e53046923f506d00956e5f0b2218c4acb15b0d0ab",
+    "content/index.html": "7faf4965c61365b3b161152caabdf0ed8a6295517bf769a1175453e712eafc10",
+    "content/source-manifest.json": "6f27481353036e0c762d1513018c696ec00628368786a93cd19d4ffa2b156a24",
+    "content/zh/film-script.json": "73cd8ae8e067e681437d9767c9917d39c6b17cf899e0f8f95c832744345e55a9",
+    "content/zh/pronunciation.json": "48e091776d80f19c0edb4babcb2ada51961e46170b2286965d12b248498fe322",
+    "content/zh/voice-reference.json": "8eb1e6a5a9a25610a23b21afdb7fbfd3a0561f7177e18d65bdf88576c19781c1",
+    "picture/film.css": "b408b001a62019005dd98ea1d4648a3d65b975928e8de2137124053da122e257",
+    "picture/film.js": "d37e0f60e65db4c7e28052ee8fbf525de8a03fa3f921a9b28b6b64c7a273eeb6",
+    "picture/index.html": "497f9598f5b03e39295ba4f82d4cc00d7ca24cca56ac5f5533e5f16112a6e2ff"
+  },
+  "assets": [
+    {
+      "name": "ddwg-zh-uhd.mp4",
+      "bytes": 209008634,
+      "sha256": "b4b674ff04e6f6084f31f328dfd3d1710f7568e5e03265dd41136f7c29acc6bf"
+    },
+    {
+      "name": "ddwg-zh-1080p-captioned.mp4",
+      "bytes": 127428917,
+      "sha256": "92dfd631ea02d9089d349944033cc71f8452074e003c72ffca3541487a547704"
+    },
+    {
+      "name": "ddwg-zh-uhd-uncaptioned.mp4",
+      "bytes": 179207647,
+      "sha256": "9a855fb27d0dbc2057136651fa6912077e5cec47ebab7bea04fbe19d9dd889fc"
+    },
+    {
+      "name": "ddwg-zh-1080p-uncaptioned.mp4",
+      "bytes": 112960760,
+      "sha256": "506f72e53014480cd06a6bb8c128b86ce44e89aaf1014c5d4d09385c6452d571"
+    },
+    {
+      "name": "ddwg-zh.srt",
+      "bytes": 44856,
+      "sha256": "b9ae90ca197ab958ca8ec4fde22fb78b308f9e381cc196501f77b750db965aee"
+    },
+    {
+      "name": "ddwg-zh.vtt",
+      "bytes": 43036,
+      "sha256": "ce679c7497855e930b6d7a3aaab56418d56537bd95dd42e3763deeb23fdbfc48"
+    },
+    {
+      "name": "ddwg-zh-transcript.md",
+      "bytes": 29468,
+      "sha256": "69e4761ee0e99d44d6bd084b41b6d40f9f3e798f403c579c024c5fe805291fdf"
+    },
+    {
+      "name": "ddwg-zh-cover.png",
+      "bytes": 249581,
+      "sha256": "e23d9693e91b7f7387b99ef2d6566979cb742d9ca551a080176e08d41f5e0de5"
+    },
+    {
+      "name": "ddwg-zh-production-review.json",
+      "bytes": 24728,
+      "sha256": "b7a7c48cc39541a9267e82ab86dc40207015a785a28aa0e3d0e3d25189ff52c7"
+    },
+    {
+      "name": "ddwg-zh-production-review.md",
+      "bytes": 30601,
+      "sha256": "c5c8932dc2dfc74723a379fd0e255a635b5be0639f590bf523cc8991e52748d2"
+    },
+    {
+      "name": "ddwg-en-uhd.mp4",
+      "bytes": 213478050,
+      "sha256": "164a4f4bd49dff107faa72199e9d2244305fba0162551890d5ead6910473494e"
+    },
+    {
+      "name": "ddwg-en-1080p-captioned.mp4",
+      "bytes": 129657200,
+      "sha256": "d9ecc6e335b6df4e33767e3958d45a688b299cb869359840e8a3ccff1beae50c"
+    },
+    {
+      "name": "ddwg-en-uhd-uncaptioned.mp4",
+      "bytes": 188103275,
+      "sha256": "b77612575a839c3b9b7e0cfd76a2159bf4958b548af5e5835e7103fcf24b5018"
+    },
+    {
+      "name": "ddwg-en-1080p-uncaptioned.mp4",
+      "bytes": 117514595,
+      "sha256": "4c5631d5f00b2b6a938b825c689f12d63b5ce54266c56f30bb16330694daf5ca"
+    },
+    {
+      "name": "ddwg-en.srt",
+      "bytes": 55031,
+      "sha256": "6df7a281727f07fa08bffc768d3e5e101a242f8727ee6d72288d3848b85e9675"
+    },
+    {
+      "name": "ddwg-en.vtt",
+      "bytes": 52435,
+      "sha256": "309ccb9e9a1d063d1c9f740ad5687ba553c67d40870adfe73e245c5608a851e4"
+    },
+    {
+      "name": "ddwg-en-transcript.md",
+      "bytes": 33299,
+      "sha256": "40dd306f20f2b42ad54e1f976f088c8d7b053832ca6380dee1d85947af2a7614"
+    },
+    {
+      "name": "ddwg-en-cover.png",
+      "bytes": 259009,
+      "sha256": "d2114d78a08495f453e9bdc7dc6fe3920bc3f2f2879ac147dbd5571a559c4c44"
+    },
+    {
+      "name": "ddwg-en-production-review.json",
+      "bytes": 13265,
+      "sha256": "5d841ea038b3d213992c67b4f183ee28d7f1f6a798f5d2a74e0653e5754a0e3d"
+    },
+    {
+      "name": "ddwg-en-production-review.md",
+      "bytes": 16894,
+      "sha256": "92f349ccd67d23e94cd52a18955a39f795489cc0beaf8a71826f39babe059ac6"
+    },
+    {
+      "name": "SHA256SUMS",
+      "bytes": 1772,
+      "sha256": "d4a173b4b8a51804c5aa92494be2a65df786a9ca9c45ceaee065ba5b6b3e6fcc"
+    }
+  ]
+}
