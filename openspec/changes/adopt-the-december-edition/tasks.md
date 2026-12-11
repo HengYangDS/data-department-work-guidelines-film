@@ -142,7 +142,7 @@ measurement — runs as the child of one host ticket, `ethos host run --wait <se
 - [x] 7.4 Narrate the English edition under one host ticket; each refused thought is narrated from
       its tempo's reference. Done when the run ends 0 and the judgment records every thought at or
       below 6.90, or names why one cannot be.
-- [ ] 7.5 Rebuild both editions and run the technical verify under host tickets; check the four
+- [x] 7.5 Rebuild both editions and run the technical verify under host tickets; check the four
       picture repairs (N24, N25, EN-26, 28.8's flash) on the new media. Done when both builds end 0,
       each edition is at most 1800 seconds, and `verify --technical-only` refuses nothing the
       release writes.
