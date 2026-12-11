@@ -148,7 +148,7 @@ measurement — runs as the child of one host ticket, `ethos host run --wait <se
       release writes.
 - [x] 7.6 Open round 5 with the round-4 dispositions (`round-4-findings.md`). Done when both
       editions' reviews record every dimension at its floor and no material finding.
-- [ ] 7.7 The owner's listening of the changed English thoughts, 27.9's full stop and the whole
+- [x] 7.7 The owner's listening of the changed English thoughts, 27.9's full stop and the whole
       edition. Done when his words are recorded and answered.
 - [ ] 7.8 Release v2.0.0. Done when `filmkit release` writes the record and both forges carry the
       edition.
