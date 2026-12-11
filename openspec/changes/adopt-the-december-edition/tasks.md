@@ -146,7 +146,7 @@ measurement — runs as the child of one host ticket, `ethos host run --wait <se
       picture repairs (N24, N25, EN-26, 28.8's flash) on the new media. Done when both builds end 0,
       each edition is at most 1800 seconds, and `verify --technical-only` refuses nothing the
       release writes.
-- [ ] 7.6 Open round 5 with the round-4 dispositions (`round-4-findings.md`). Done when both
+- [x] 7.6 Open round 5 with the round-4 dispositions (`round-4-findings.md`). Done when both
       editions' reviews record every dimension at its floor and no material finding.
 - [ ] 7.7 The owner's listening of the changed English thoughts, 27.9's full stop and the whole
       edition. Done when his words are recorded and answered.
