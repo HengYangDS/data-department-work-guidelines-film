@@ -150,7 +150,7 @@ measurement — runs as the child of one host ticket, `ethos host run --wait <se
       editions' reviews record every dimension at its floor and no material finding.
 - [x] 7.7 The owner's listening of the changed English thoughts, 27.9's full stop and the whole
       edition. Done when his words are recorded and answered.
-- [ ] 7.8 Release v2.0.0. Done when `filmkit release` writes the record and both forges carry the
+- [x] 7.8 Release v2.0.0. Done when `filmkit release` writes the record and both forges carry the
       edition.
 
 ## Evidence
@@ -183,3 +183,6 @@ light build's nodes, geometry and the picture checks with their findings) and
   refusal; `geometry-check` and `player-check-cover` are behind both editions; render, validate,
   compare, package and scan have no record. `video:zh`, `video:en` are the only picture nodes
   whose records stand.
+- 7.8: `content/release.json` names 2.0.0 with 21 sources and 21 assets; the `v2.0.0` pages of both
+  forges carry the record and both editions' 1080p captioned films (`release-notes-v2.0.0.md`), and
+  the 1.3.1 pages now keep their record only.
