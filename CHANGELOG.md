@@ -4,6 +4,14 @@ All notable changes to the DDWG introduction films and their build are recorded 
 
 ## [Unreleased]
 
+### Changed
+
+- The repository runs on filmkit 0.46.0 instead of 0.45.0, and its own tasks run the Python 3.14
+  that `pyproject.toml` declares. Each edition's script declares its release date, 2026-12-12, and
+  packaging writes that date into the films' `creation_time` and QuickTime CreationDate, where
+  0.45.0 wrote the packager's own clock. Edition 2.0.1 is built, reviewed and released; its films
+  differ from 2.0.0's in those two tags alone.
+
 ## [2.0.0] - 2026-12-11
 
 ### Added
