@@ -20,7 +20,9 @@ No task changes a film source, script, cast, manifest, picture, test, gate or CI
 
 ## 2. Check
 
-- [ ] 2.1 Run the repository's check, `mise run check`, on the lane's head as the child of one host
-      ticket. Done when it passes, and the count of tests is recorded here. The test of the
-      film-bound sources, `test_the_film_bound_sources_hold_the_bytes_the_release_records`, is
-      expected to fail only if a script changed; this Change changes none.
+- [x] 2.1 Run the repository's check, `mise run check`, on the lane's head as the child of one host
+      ticket. Done when it passes, and the count of tests is recorded here. On `06f546d` it passed:
+      `node --test tests/picture/` 22 passed and 7 skipped of 29, `prettier --check` clean, and
+      `pytest -q tests` 16 passed. The test of the film-bound sources,
+      `test_the_film_bound_sources_hold_the_bytes_the_release_records`, is in that 16; it fails only
+      if a script changed, and this Change changes none.
