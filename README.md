@@ -31,17 +31,17 @@ mise run bootstrap
 `filmkit supply` is the only step that reaches the network. It installs the browser build that the locked renderer pins and the three speech models at their pinned revisions below `build/runtime/tool-cache/`, and checks each against its pinned SHA-256. Set `HF_ENDPOINT` to a Hugging Face mirror where the hub is unreachable.
 
 ```bash
-uv run --python 3.12 --frozen --offline filmkit supply
+uv run --frozen --offline filmkit supply
 ```
 
 `filmkit narrate --edition all` then narrates both editions from the seeds in their casts and aligns and transcribes them, and `filmkit build all` assembles the soundtracks and captions, renders each edition's picture with its captions and again without them, compares the two at every frame, packages the films and verifies every film, offline and only under `build/`. On an M5 Max the narration takes about 25 minutes, and each of the four picture renders takes 19 to 29.
 
 ```bash
-uv run --python 3.12 --frozen --offline filmkit narrate --edition all
+uv run --frozen --offline filmkit narrate --edition all
 ```
 
 ```bash
-uv run --python 3.12 --frozen --offline filmkit build all
+uv run --frozen --offline filmkit build all
 ```
 
 The stages also run one at a time, through `filmkit check`, `filmkit narrate`, `filmkit build sound`, `filmkit build picture`, `filmkit build package` and `filmkit verify --technical-only`.
@@ -55,7 +55,7 @@ gh release download v2.0.0 --repo HengYangDS/data-department-work-guidelines-fil
 ```
 
 ```bash
-uv run --python 3.12 --frozen --offline filmkit verify --release build/artifacts/release
+uv run --frozen --offline filmkit verify --release build/artifacts/release
 ```
 
 The comparison refuses a published asset or a film-bound source that differs from the release record, and accepts a published review only when it binds the published films and the current script and composition. It then compares the rebuild layer by layer: each soundtrack and each edition's two staged picture documents, with captions and without them, must hold the recorded bytes, the captions, transcripts and covers the published bytes, and each of the eight films must have the published frame count, decoded audio, streams, chapters and tags, with every decoded frame's PSNR at or above the floor the record holds, 45 dB for each film. The films are not compared byte for byte: packaging stamps each film with the time it was made, and two renders of one stage need not encode the same bytes. Since `v1.3.0` each published picture was drawn in Chrome's software rasterizer, and two such renders of one Chinese picture differed at no frame by the engine's every-frame scan; the pictures of earlier releases were captured on the GPU, and the first rebuild of `v1.0.0` measured 51.5 dB at its lowest frame. The report goes to `build/evidence/reproduction/report.json`.

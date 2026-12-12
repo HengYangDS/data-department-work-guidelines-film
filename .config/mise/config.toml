@@ -15,15 +15,15 @@ NPM_CONFIG_USERCONFIG = "{{ config_root }}/.config/npm/npmrc"
 # The repository's common verbs; the npm scripts and the frozen uv environment they call own the commands.
 [tasks.bootstrap]
 description = "Prepare the frozen Python environment and the locked npm packages"
-run = ["uv sync --python 3.12 --frozen --group dev", "npm ci --include=dev"]
+run = ["uv sync --frozen --group dev", "npm ci --include=dev"]
 depends_post = ["check:dependencies"]
 
 [tasks."check:dependencies"]
 description = "Verify that the lock is current and the installed dependency graphs match the frozen inputs"
 run = [
-  "uv lock --python 3.12 --check --offline",
-  "uv sync --python 3.12 --frozen --check --offline --group dev",
-  "uv run --python 3.12 --frozen --offline --no-sync --group dev uv pip check",
+  "uv lock --check --offline",
+  "uv sync --frozen --check --offline --group dev",
+  "uv run --frozen --offline --no-sync --group dev uv pip check",
   "npm ls --all --include=dev",
 ]
 
@@ -33,7 +33,7 @@ depends = ["check:dependencies"]
 run = [
   "npm test",
   "npm run format:markdown:check",
-  "uv run --python 3.12 --frozen --offline --group dev python -m pytest -q tests",
+  "uv run --frozen --offline --group dev python -m pytest -q tests",
 ]
 
 [tasks.fix]
@@ -41,10 +41,10 @@ description = "Apply the Markdown formatter to the files it owns"
 run = "npm run format:markdown"
 
 # The ETHOS gates resolve these only from this lock, never from PATH: Node for the picture checks,
-# Python and uv for the suite. Python stays on the 3.12 line that production selects.
+# Python and uv for the suite, on the line `requires-python` declares.
 [tools]
 node = "26.14.0"
-python = "3.12.16"
+python = "3.14.11"
 uv = "0.13.13"
 
 # The ETHOS release declaration published with v0.2.0-beta.14: its linux-arm64, linux-x64 and macos-arm64 rows.

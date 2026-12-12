@@ -60,9 +60,9 @@ GitHub Actions runs the same portable proof.
 `filmkit supply` is the only step that reaches the network; `filmkit narrate --edition all` and `filmkit build all` then narrate, assemble, render, package and verify both editions offline, writing only below `build/`:
 
 ```bash
-uv run --python 3.12 --frozen --offline filmkit supply
-uv run --python 3.12 --frozen --offline filmkit narrate --edition all
-uv run --python 3.12 --frozen --offline filmkit build all
+uv run --frozen --offline filmkit supply
+uv run --frozen --offline filmkit narrate --edition all
+uv run --frozen --offline filmkit build all
 ```
 
 With the published release assets in `build/artifacts/release/`, as the README describes, compare the rebuild under the reproduction standard with `filmkit verify --release build/artifacts/release`, then verify the films and their reproduction with the host gates:
