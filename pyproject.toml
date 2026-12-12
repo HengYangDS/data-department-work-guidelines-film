@@ -18,7 +18,7 @@ build-backend = "hatchling.build"
 package = false
 prerelease = "disallow"
 exclude-newer = "24 hours"
-# The engine's runtime packages at the versions filmkit 0.46.0 was released on, as its check asks.
+# The engine's runtime packages at the versions filmkit 0.45.0 was released on, as its check asks.
 constraint-dependencies = [
   "filelock==4.3.3",
   "httpcore2==2.18.0",
@@ -39,7 +39,7 @@ constraint-dependencies = [
 # opens the players' film and cover links in a new tab and joins the keywords as Spotlight
 # imports them.
 [tool.uv.sources]
-filmkit = { git = "https://github.com/HengYangDS/filmkit", tag = "v0.46.0" }
+filmkit = { git = "https://github.com/HengYangDS/filmkit", tag = "v0.45.0" }
 
 # VERSION is the only version source, as ETHOS requires of a repository that tags releases.
 [tool.hatch.version]
