@@ -199,8 +199,23 @@ function caseStage(s, t, q) {
  * has not shown it held can stand for it (data.md:72-74, 155-157). */
 // 25 px right of centre (pass r1-11b): the series' lit weight lies left of its middle, and the engine's mass audit read
 // the stage 101 to 106 px left for 3.3 to 3.8 s before the open places came.
-const WIDE = chartOf({ x0: 365, x1: 1605, axis: 665, cy: 505, sy: 1.2 });
-const RING_Y = WIDE.top - 66;
+/* The stage's frame and its declared gaps (layout-sheet.md): the chart fills the frame, the signal's name sits in from
+ * the chart's right edge, and today's series name one gap after the last open place. Everything else is derived from
+ * the chart. */
+const THEN_LEFT = 365,
+  THEN_RIGHT = 1605,
+  THEN_AXIS = 665,
+  THEN_CY = 505,
+  THEN_SIGNAL_GAP = 155,
+  THEN_TODAY_GAP = 150,
+  WIDE = chartOf({
+    x0: THEN_LEFT,
+    x1: THEN_RIGHT,
+    axis: THEN_AXIS,
+    cy: THEN_CY,
+    sy: 1.2,
+  }),
+  RING_Y = WIDE.top - 66;
 function thenStage(s, t, q) {
   if (q <= 0) return;
   const c = WIDE,
@@ -223,7 +238,7 @@ function thenStage(s, t, q) {
     path(part, { color: P.evidence, alpha: q * pulse, width: WEIGHT + 4 * pulse });
   // "Signals from the world": the published history is named one, on its words, so the chart stays whole and balanced
   // until the department's work cuts in on its first output or quality.
-  const signalX = 1450,
+  const signalX = c.x1 - THEN_SIGNAL_GAP,
     signalY = c.published(signalX, signalX)[0][1];
   nameText(L("信号", "Signals"), signalX, signalY - 44, {
     color: P.evidence,
@@ -282,7 +297,7 @@ function thenStage(s, t, q) {
   const todayIn = q * arrive(t, today),
     thenIn = q * arrive(t, then),
     name = L("今天这份更正后的序列", "Today’s corrected series"),
-    nameLeft = d2 + 150,
+    nameLeft = d2 + THEN_TODAY_GAP,
     foot = c.revised(nameLeft + 60, nameLeft + 60)[0][1];
   nameText(name, nameLeft, RING_Y, { align: "left", alpha: todayIn });
   link(nameLeft + 60, RING_Y + 34, nameLeft + 60, foot - 12, {

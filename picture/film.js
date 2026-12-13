@@ -2152,7 +2152,19 @@ function caseStage(s, t, q) {
   });
   illustrative(q * arrive(t, shown));
 }
-var WIDE = chartOf({ x0: 365, x1: 1605, axis: 665, cy: 505, sy: 1.2 });
+var THEN_LEFT = 365;
+var THEN_RIGHT = 1605;
+var THEN_AXIS = 665;
+var THEN_CY = 505;
+var THEN_SIGNAL_GAP = 155;
+var THEN_TODAY_GAP = 150;
+var WIDE = chartOf({
+  x0: THEN_LEFT,
+  x1: THEN_RIGHT,
+  axis: THEN_AXIS,
+  cy: THEN_CY,
+  sy: 1.2
+});
 var RING_Y = WIDE.top - 66;
 function thenStage(s, t, q) {
   if (q <= 0) return;
@@ -2168,7 +2180,7 @@ function thenStage(s, t, q) {
   const lit = at(s, "department"), pulse = Math.sin(Math.PI * Math.min(1, Math.max(0, (t - lit) / 1.2))), [wa, wb] = c.window;
   for (const part of [c.published(c.x0, wa), c.published(wb, c.x1)])
     path(part, { color: P.evidence, alpha: q * pulse, width: WEIGHT + 4 * pulse });
-  const signalX = 1450, signalY = c.published(signalX, signalX)[0][1];
+  const signalX = c.x1 - THEN_SIGNAL_GAP, signalY = c.published(signalX, signalX)[0][1];
   nameText(L("信号", "Signals"), signalX, signalY - 44, {
     color: P.evidence,
     alpha: q * arrive(t, at(s, "signals"))
@@ -2211,7 +2223,7 @@ function thenStage(s, t, q) {
     color: P.evidence,
     alpha: q * arrive(t, available)
   });
-  const todayIn = q * arrive(t, today), thenIn = q * arrive(t, then), name = L("今天这份更正后的序列", "Today’s corrected series"), nameLeft = d2 + 150, foot = c.revised(nameLeft + 60, nameLeft + 60)[0][1];
+  const todayIn = q * arrive(t, today), thenIn = q * arrive(t, then), name = L("今天这份更正后的序列", "Today’s corrected series"), nameLeft = d2 + THEN_TODAY_GAP, foot = c.revised(nameLeft + 60, nameLeft + 60)[0][1];
   nameText(name, nameLeft, RING_Y, { align: "left", alpha: todayIn });
   link(nameLeft + 60, RING_Y + 34, nameLeft + 60, foot - 12, {
     color: P.line,
