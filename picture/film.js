@@ -2045,55 +2045,91 @@ function place(group, { x = null, y = null, centerX = null, centerY = null } = {
 }
 
 // picture/film/scenes/f01/scene.js
-var CASE_DY = 10;
-var CHART = chartOf({ axis: 720 + CASE_DY, cy: 590 + CASE_DY });
-var CARD = { x: 1240, y: 430 + CASE_DY, w: 360, h: 290 };
+var CASE_LEFT = 300;
+var CASE_RIGHT = 1600;
+var CASE_CARD_W = 360;
+var CASE_CARD_H = 290;
+var CASE_CARD_GAP = 160;
+var CASE_HEADER_TOP = 199;
+var CASE_BODY_TOP = 430;
+var CASE_NAME_GAP = 22;
+var CASE_VENDOR_GAP = 42;
+var CASE_CHART_W = CASE_RIGHT - CASE_LEFT - CASE_CARD_W - CASE_CARD_GAP;
+var CHART = chartOf({
+  x0: CASE_LEFT,
+  x1: CASE_LEFT + CASE_CHART_W,
+  axis: CASE_BODY_TOP + 300,
+  cy: CASE_BODY_TOP + 170
+});
+var CASE_CARD_TOP = CASE_BODY_TOP + 10;
 var ids = (s, names) => names.map((v) => at(s, v));
 var voiceCut = (s) => s.voice_start - STAGE_CUT;
 function caseStage(s, t, q) {
   if (q <= 0) return;
   const c = CHART, [who, prices, run, strong] = ids(s, ["researcher", "prices", "backtest", "strong"]), [vendor, corrected2, republished, used] = ids(s, ["vendor", "corrected", "republished", "used"]), [shown, where, extended] = ids(s, ["illustrative", "where", "extended"]);
-  const whoIn = q * arrive(t, Math.min(who, s.voice_start - 0.1)), vendorIn = q * arrive(t, vendor);
-  personMark(960, 226 + CASE_DY, { alpha: whoIn, size: 1.15 });
-  nameText(L("研究员", "Researcher"), 960, 304 + CASE_DY, { alpha: whoIn });
+  const whoIn = q * arrive(t, Math.min(who, s.voice_start - 0.1)), vendorIn = q * arrive(t, vendor), personName = L("研究员", "Researcher"), person = place(
+    column([box2(53, 70), box2(measure(personName, LABEL), labelSize(LABEL))], {
+      gap: CASE_NAME_GAP,
+      align: "center"
+    }),
+    { centerX: SCREEN.w / 2, y: CASE_HEADER_TOP }
+  ), [personCell, personNameCell] = person.cells, personY = personCell.y + 37;
+  personMark(SCREEN.w / 2, personY, { alpha: whoIn, size: 1.15 });
+  nameText(
+    personName,
+    personNameCell.x + personNameCell.w / 2,
+    personNameCell.y + personNameCell.h / 2,
+    { alpha: whoIn }
+  );
   const strategy = s.words.find((w) => w.text.replace(/\W/g, "") === "strategy"), chartAt = run < prices && strategy ? strategy.start : prices - 0.4, chartIn = q * arrive(t, chartAt), fixed = arrive(t, corrected2);
   axes(c, chartIn);
-  line(c.x1, c.axis, CARD.x + CARD.w, c.axis, { color: P.line, width: WEIGHT, alpha: chartIn });
+  line(c.x1, c.axis, c.x1 + CASE_CARD_GAP + CASE_CARD_W, c.axis, {
+    color: P.line,
+    width: WEIGHT,
+    alpha: chartIn
+  });
   correction(c, chartIn * fixed, { published: 0.62 });
   trace(c.published(), { alpha: chartIn * (1 - fixed) });
-  nameText(L("历史价格", "Historical prices"), c.x0 + 14, c.axis - 322, {
+  nameText(L("历史价格", "Historical prices"), c.x0 + 14, CASE_BODY_TOP - 22, {
     align: "left",
     alpha: chartIn
   });
-  const cardAt = en ? run : run - 0.6, cardIn = q * arrive(t, cardAt), left = CARD.x;
+  const vendorName = L("数据供应商", "Data vendor"), vendorGroup = place(
+    row([box2(58, 74), box2(measure(vendorName, LABEL), labelSize(LABEL))], {
+      gap: CASE_VENDOR_GAP,
+      align: "middle"
+    }),
+    { x: c.x0, y: CASE_HEADER_TOP + 11 }
+  ), [docCell, vendorNameCell] = vendorGroup.cells;
+  documentMark(docCell.x, docCell.y, docCell.w, docCell.h, { alpha: vendorIn, rows: 2 });
+  nameText(vendorName, vendorNameCell.x, vendorNameCell.y + vendorNameCell.h / 2, {
+    align: "left",
+    alpha: vendorIn
+  });
+  const card = { x: c.x1 + CASE_CARD_GAP, y: CASE_CARD_TOP, w: CASE_CARD_W, h: CASE_CARD_H }, cardAt = en ? run : run - 0.6, cardIn = q * arrive(t, cardAt), left = card.x;
   const [first, second] = [Math.min(where, extended), Math.max(where, extended)];
-  backtestCard(left, CARD.y, CARD.w, CARD.h, {
+  backtestCard(left, card.y, card.w, card.h, {
     alpha: cardIn,
     draw: { t, at: cardAt + 0.1 },
     on: ramp(t, used, at(s, "used", { end: true }) - used),
     dashed: ramp(t, first, 0.45)
   });
-  beats(t, 960, 226 + CASE_DY, 50, [shown], { alpha: whoIn });
-  beats(t, c.x0 + 29, 237 + CASE_DY, 58, [at(s, "illustrative", { end: true })], {
+  beats(t, SCREEN.w / 2, personY, 50, [shown], { alpha: whoIn });
+  beats(t, docCell.x + 29, docCell.y + 37, 58, [at(s, "illustrative", { end: true })], {
     alpha: vendorIn
   });
-  link(960, 340 + CASE_DY, left + 90, CARD.y, {
+  link(SCREEN.w / 2, person.y + person.h, left + 90, card.y, {
     route: "vhv",
-    mid: 382 + CASE_DY,
+    mid: (person.y + person.h + card.y) / 2,
     color: P.line,
     width: WEIGHT,
     alpha: cardIn,
     draw: { t, at: cardAt }
   });
-  nameText(L("看上去很好", "Looks strong"), left + CARD.w / 2, CARD.y + CARD.h + 40, {
+  nameText(L("看上去很好", "Looks strong"), left + card.w / 2, card.y + card.h + 40, {
     alpha: q * arrive(t, strong)
   });
-  extensionTag(CARD.x + CARD.w, CARD.y - 40, q * ramp(t, second, 0.4));
-  documentMark(c.x0, 200 + CASE_DY, 58, 74, { alpha: vendorIn, rows: 2 });
-  nameText(L("数据供应商", "Data vendor"), c.x0 + 100, 237 + CASE_DY, {
-    align: "left",
-    alpha: vendorIn
-  });
+  extensionTag(card.x + card.w, card.y - 40, q * ramp(t, second, 0.4));
   const [a, b] = c.window, stretchTop = Math.min(
     ...c.revised(a, b).map(([, y]) => y),
     ...c.published(a, b).map(([, y]) => y)
@@ -2108,7 +2144,7 @@ function caseStage(s, t, q) {
     color: P.unknown,
     alpha: againIn
   });
-  link(c.x1 + 8, CARD.y + CARD.h / 2, left, CARD.y + CARD.h / 2, {
+  link(c.x1 + 8, card.y + card.h / 2, left, card.y + card.h / 2, {
     color: P.unknown,
     width: WEIGHT,
     alpha: q * arrive(t, used),
@@ -6043,7 +6079,7 @@ function apartStage(s, t, q) {
   );
 }
 var TEST_Y = 290;
-var CARD2 = { top: 330, h: 180, w: L(620, 480) };
+var CARD = { top: 330, h: 180, w: L(620, 480) };
 var CARD_GAP = 24;
 var SNAP_TOP = 540;
 var SNAP = [
@@ -6068,10 +6104,10 @@ function testStage(s, t, q) {
   const test = q * arrive(t, smallest), testName = L("最小检验", "The smallest test"), tagW = measure(L("延伸", "Extension"), NOTE) + 32, block = widest5(testName) + 16 + tagW, testLeft = 960 - block / 2;
   nameText(testName, testLeft, TEST_Y, { align: "left", alpha: test });
   extensionTag(testLeft + block - tagW, TEST_Y, test, "left");
-  const r = q * arrive(t, strong), resultName = L("好结果", "The strong result"), row2 = widest5(resultName) + CARD_GAP + CARD2.w, nameRight = 960 - row2 / 2 + widest5(resultName), cardLeft = nameRight + CARD_GAP, cy = CARD2.top + CARD2.h / 2;
-  backtestCard(cardLeft, CARD2.top, CARD2.w, CARD2.h, { alpha: r, name: 0, on: 1, rise: CARD2.h - 70 });
+  const r = q * arrive(t, strong), resultName = L("好结果", "The strong result"), row2 = widest5(resultName) + CARD_GAP + CARD.w, nameRight = 960 - row2 / 2 + widest5(resultName), cardLeft = nameRight + CARD_GAP, cy = CARD.top + CARD.h / 2;
+  backtestCard(cardLeft, CARD.top, CARD.w, CARD.h, { alpha: r, name: 0, on: 1, rise: CARD.h - 70 });
   nameText(resultName, nameRight, cy, { align: "right", alpha: r });
-  beats(t, cardLeft + CARD2.w / 2, cy, CARD2.h / 2 + 14, [hindsight], { alpha: r });
+  beats(t, cardLeft + CARD.w / 2, cy, CARD.h / 2 + 14, [hindsight], { alpha: r });
   [earlier, revised].forEach((when, i) => {
     const c = SNAP[i], a = q * arrive(t, when);
     box(c.x0 - 30, SNAP_TOP, 320, 120, {
@@ -6392,10 +6428,10 @@ function adoptionStage(s, t, q) {
   });
   nameText(L("从部署推断", "Inferred from deployment"), DEPLOY_X, LOWER + 64, { alpha: n });
 }
-var CARD3 = { left: L(610, 580), right: 880, top: 450, bottom: 570 };
+var CARD2 = { left: L(610, 580), right: 880, top: 450, bottom: 570 };
 var FEED_CHART = chartOf({
-  x0: CARD3.left + 25,
-  x1: CARD3.right - 25,
+  x0: CARD2.left + 25,
+  x1: CARD2.right - 25,
   axis: 535,
   cy: 490,
   sy: 0.3
@@ -6423,7 +6459,7 @@ function proposalStage(s, t, q) {
     size: L(LABEL, NOTE)
   });
   const c = FEED_CHART, sv = q * arrive(t, series);
-  box(CARD3.left, CARD3.top, CARD3.right - CARD3.left, CARD3.bottom - CARD3.top, {
+  box(CARD2.left, CARD2.top, CARD2.right - CARD2.left, CARD2.bottom - CARD2.top, {
     fill: P.row,
     stroke: P.line,
     width: WEIGHT,
@@ -6434,12 +6470,12 @@ function proposalStage(s, t, q) {
   correction(c, sv, { published: 0.62 });
   nameText(
     L("更正后的序列", "The corrected series"),
-    (CARD3.left + CARD3.right) / 2,
-    CARD3.bottom + 32,
+    (CARD2.left + CARD2.right) / 2,
+    CARD2.bottom + 32,
     { alpha: sv }
   );
   const f = q * arrive(t, feed);
-  link(CARD3.right + 6, FEED_Y, FEED_X - 144, FEED_Y, {
+  link(CARD2.right + 6, FEED_Y, FEED_X - 144, FEED_Y, {
     width: WEIGHT,
     alpha: f,
     draw: { t, at: feed }
@@ -7039,10 +7075,10 @@ function archiveStage(s, t, q) {
     draw: { t, at: Math.max(earlier, archive) }
   });
 }
-var CARD4 = { left: L(660, 690), right: L(1300, 1330), top: 262, bottom: 790 };
-var TEXT_X = CARD4.left + 40;
-var RESEARCHER_X = CARD4.left - L(90, 130);
-var AGENT_X2 = CARD4.right + 90;
+var CARD3 = { left: L(660, 690), right: L(1300, 1330), top: 262, bottom: 790 };
+var TEXT_X = CARD3.left + 40;
+var RESEARCHER_X = CARD3.left - L(90, 130);
+var AGENT_X2 = CARD3.right + 90;
 function delegateStage(s, t, q) {
   if (q <= 0) return;
   const [researcher, delegates, cutoff, compare, readOnly, sourceTime, differences, unverifiable] = ids25(s, [
@@ -7058,15 +7094,15 @@ function delegateStage(s, t, q) {
   illustrative(lead);
   personMark(RESEARCHER_X, 500, { alpha: lead });
   nameText(L("研究员", "The researcher"), RESEARCHER_X, 566, { alpha: lead });
-  const parts = delegationCard(CARD4.left, CARD4.right, CARD4.top, CARD4.bottom, card, {
+  const parts = delegationCard(CARD3.left, CARD3.right, CARD3.top, CARD3.bottom, card, {
     strip: q * arrive(t, Math.min(missing, stop))
   });
-  link(RESEARCHER_X + 40, 500, CARD4.left - 8, 500, {
+  link(RESEARCHER_X + 40, 500, CARD3.left - 8, 500, {
     width: WEIGHT,
     alpha: card,
     draw: { t, at: Math.min(delegates, cutoff, compare) }
   });
-  link(CARD4.right + 8, 500, AGENT_X2 - 34, 500, {
+  link(CARD3.right + 8, 500, AGENT_X2 - 34, 500, {
     width: WEIGHT,
     alpha: card,
     draw: { t, at: Math.min(delegates, cutoff, compare) }
@@ -7135,7 +7171,7 @@ function partsStage(s, t, q) {
   nameText(L("标准档和高风险档的委托", "A delegation of standard or high-risk work"), 960, 200, {
     alpha: lead
   });
-  const parts = delegationCard(CARD4.left, CARD4.right, CARD4.top, CARD4.bottom, lead);
+  const parts = delegationCard(CARD3.left, CARD3.right, CARD3.top, CARD3.bottom, lead);
   nameText(L("写明四个方面", "States four things"), 960, 238, {
     alpha: q * arrive(t, four),
     color: P.muted,
@@ -7167,7 +7203,7 @@ function partsStage(s, t, q) {
     const handoff = en ? ["The owner", "The recovery path", "Who approves irreversible actions"] : ["负责人", "恢复路径", "不可逆操作的批准人"], wide = handoff.map((v) => measure(v, NOTE)), gap3 = 1.6 * 24.64, left3 = 960 - (wide.reduce((a, b) => a + b, 0) + gap3 * 2) / 2;
     let x3 = left3;
     handoff.forEach((v, r) => {
-      nameText(v, x3, CARD4.bottom + 36, {
+      nameText(v, x3, CARD3.bottom + 36, {
         align: "left",
         alpha: q * arrive(
           t,
@@ -7529,9 +7565,9 @@ scenes["16"] = function(s, t) {
 // picture/film/scenes/f17/case.js
 var LINE_Y3 = 600;
 var PAGE_X = 1120;
-var CARD5 = { x: 540, y: 380, w: 180, h: 100 };
+var CARD4 = { x: 540, y: 380, w: 180, h: 100 };
 var releaseLine = (alpha) => line(280, LINE_Y3, 1640, LINE_Y3, { color: P.line, width: WEIGHT, alpha });
-var resultCard = (alpha) => backtestCard(CARD5.x, CARD5.y, CARD5.w, CARD5.h, { alpha, name: 0, on: 1, rise: 44 });
+var resultCard = (alpha) => backtestCard(CARD4.x, CARD4.y, CARD4.w, CARD4.h, { alpha, name: 0, on: 1, rise: 44 });
 function releaseMark(alpha, color = P.ink) {
   documentMark(PAGE_X - 36, 470, 72, 90, { alpha, color, rows: 3 });
   line(PAGE_X, 560, PAGE_X, LINE_Y3 - 4, { color: P.line, width: WEIGHT, alpha });
@@ -7717,12 +7753,12 @@ function optionsStage(s, t, q) {
   nameText(L("发布照常进行", "The release proceeds"), PAGE_X, 438, { alpha: lead });
   const h = q * arrive(t, hindsight), asEvidence = saidAt(s, "hindsight", L("当成当时的证据", "as point-in-time evidence"));
   resultCard(h);
-  nameText(L("事后的信息", "Hindsight"), CARD5.x + CARD5.w / 2, CARD5.y - 30, {
+  nameText(L("事后的信息", "Hindsight"), CARD4.x + CARD4.w / 2, CARD4.y - 30, {
     alpha: h,
     color: P.unknown
   });
-  const refused = q * arrive(t, asEvidence), crossX = (CARD5.x + 140 + PAGE_X - 44) / 2;
-  link(CARD5.x + 140, CARD5.y + CARD5.h + 4, PAGE_X - 44, 515, {
+  const refused = q * arrive(t, asEvidence), crossX = (CARD4.x + 140 + PAGE_X - 44) / 2;
+  link(CARD4.x + 140, CARD4.y + CARD4.h + 4, PAGE_X - 44, 515, {
     route: "vh",
     width: WEIGHT,
     alpha: refused,
@@ -7734,7 +7770,7 @@ function optionsStage(s, t, q) {
     size: NOTE
   });
   const r = q * arrive(t, reschedule);
-  link(CARD5.x + CARD5.w, CARD5.y + 20, LATER_X, LINE_Y3 - 12, {
+  link(CARD4.x + CARD4.w, CARD4.y + 20, LATER_X, LINE_Y3 - 12, {
     route: "hv",
     width: WEIGHT,
     alpha: r,
@@ -7742,8 +7778,8 @@ function optionsStage(s, t, q) {
   });
   nameText(
     L("这项结果改期发布", "Reschedule this result"),
-    (CARD5.x + CARD5.w + LATER_X) / 2,
-    CARD5.y - 14,
+    (CARD4.x + CARD4.w + LATER_X) / 2,
+    CARD4.y - 14,
     { alpha: r }
   );
   const d = q * arrive(t, delays);
@@ -8195,7 +8231,7 @@ function choiceStage(s, t, q) {
   });
   const r = q * arrive(t, saidAt(s, "decides", L("这项结果", "this result")));
   resultCard(r);
-  nameText(L("这项结果", "This result"), CARD5.x + CARD5.w / 2, CARD5.y + CARD5.h + 36, { alpha: r });
+  nameText(L("这项结果", "This result"), CARD4.x + CARD4.w / 2, CARD4.y + CARD4.h + 36, { alpha: r });
 }
 function optionsStage2(s, t, q) {
   if (q <= 0) return;
@@ -8477,7 +8513,7 @@ scenes["19"] = function(s, t) {
 // picture/film/scenes/f20/scene.js
 var ids30 = (s, names) => names.map((v) => at(s, v));
 var widest13 = (v, size = LABEL) => Math.max(...[v].flat().map((x) => measure(x, size)));
-var CARD6 = chartOf({ x0: 750, x1: 1170, axis: 570, cy: 500, sy: 0.32 });
+var CARD5 = chartOf({ x0: 750, x1: 1170, axis: 570, cy: 500, sy: 0.32 });
 function returnsStage(s, t, q) {
   if (q <= 0) return;
   const [returns, researcher, actual, summary] = ids30(s, [
@@ -8488,8 +8524,8 @@ function returnsStage(s, t, q) {
   ]), lead = q * Math.max(opens(t, s), arrive(t, returns));
   illustrative(lead);
   box(720, 430, 480, 170, { fill: P.row, stroke: P.line, width: WEIGHT, alpha: lead, radius: 8 });
-  line(CARD6.x0, CARD6.axis, CARD6.x1, CARD6.axis, { color: P.line, width: WEIGHT, alpha: lead });
-  correction(CARD6, lead, { published: 0.62 });
+  line(CARD5.x0, CARD5.axis, CARD5.x1, CARD5.axis, { color: P.line, width: WEIGHT, alpha: lead });
+  correction(CARD5, lead, { published: 0.62 });
   extensionTag(1200, 406, lead);
   nameText(L("比对结果", "The comparison"), 960, 632, { alpha: q * arrive(t, returns) });
   const r = q * arrive(t, researcher);
@@ -11791,7 +11827,7 @@ function leadsStage2(s, t, q) {
 }
 var SHELF_X = [960, 640, 1280, 960];
 var SHELF_Y = [L(290, 270), L(290, 270), L(290, 270), L(540, 584)];
-var CARD7 = { w: 150, h: 140 };
+var CARD6 = { w: 150, h: 140 };
 function shelfStage(s, t, q) {
   if (q <= 0) return;
   const [leftBy, such, ...cards] = ids44(s, [
@@ -11818,25 +11854,25 @@ function shelfStage(s, t, q) {
     (when, i) => en ? i === 2 ? early(s, "hypothesis", { start: true }) : when : i < 3 ? early(s, ["delegation", "decision-record", "hypothesis"][i], { start: true }) : when
   );
   cards.forEach((_, i) => {
-    const when = times[i], named = q * arrive(t, when), a = i < 3 ? named : q * Math.max(PLACE * arrive(t, times[L(2, 0)]), arrive(t, when)), x = SHELF_X[i] - CARD7.w / 2, y = SHELF_Y[i], cx = SHELF_X[i];
-    const ch = CARD7.h;
-    box(x, y, CARD7.w, ch, { fill: P.row, stroke: P.ink, width: WEIGHT, alpha: a, radius: 6 });
+    const when = times[i], named = q * arrive(t, when), a = i < 3 ? named : q * Math.max(PLACE * arrive(t, times[L(2, 0)]), arrive(t, when)), x = SHELF_X[i] - CARD6.w / 2, y = SHELF_Y[i], cx = SHELF_X[i];
+    const ch = CARD6.h;
+    box(x, y, CARD6.w, ch, { fill: P.row, stroke: P.ink, width: WEIGHT, alpha: a, radius: 6 });
     if (i === 0) {
       for (const k2 of [1, 2, 3])
-        line(x + 18, y + ch * k2 / 4, x + CARD7.w - 18, y + ch * k2 / 4, {
+        line(x + 18, y + ch * k2 / 4, x + CARD6.w - 18, y + ch * k2 / 4, {
           color: P.line,
           width: WEIGHT,
           alpha: a
         });
       box(x + 22, y + ch * 3 / 4 + 10, 8, ch / 4 - 20, { fill: P.unknown, alpha: a, radius: 2 });
     } else if (i === 1) {
-      line(x + 24, y + 34, x + CARD7.w - 24, y + 34, {
+      line(x + 24, y + 34, x + CARD6.w - 24, y + 34, {
         color: P.authority,
         width: WEIGHT,
         alpha: a
       });
       line(x + 24, y + 34, x + 24, y + 50, { color: P.authority, width: WEIGHT, alpha: a });
-      line(x + CARD7.w - 24, y + 34, x + CARD7.w - 24, y + 50, {
+      line(x + CARD6.w - 24, y + 34, x + CARD6.w - 24, y + 50, {
         color: P.authority,
         width: WEIGHT,
         alpha: a
@@ -11854,7 +11890,7 @@ function shelfStage(s, t, q) {
           width: WEIGHT,
           alpha: a
         });
-      line(x + 22, y + 116, x + CARD7.w - 22, y + 116, { color: P.line, width: WEIGHT, alpha: a });
+      line(x + 22, y + 116, x + CARD6.w - 22, y + 116, { color: P.line, width: WEIGHT, alpha: a });
       line(x + 52, y + 102, x + 52, y + 130, { color: P.evidence, width: WEIGHT, alpha: a });
       line(x + 108, y + 102, x + 108, y + 130, { color: P.ink, width: WEIGHT, alpha: a });
     } else {
@@ -13298,7 +13334,7 @@ function acceptedCard(x, y, w, h, alpha, { band = true } = {}) {
   line(a, by, b, by, { color: P.unknown, width: WEIGHT * 2, alpha });
   line(b + 10, by, x + w, by, { color: P.evidence, width: WEIGHT * 2, alpha });
 }
-var CARD8 = { x: 760, y: 340, w: 400, h: 280 };
+var CARD7 = { x: 760, y: 340, w: 400, h: 280 };
 var SYSTEM_X2 = 640;
 function outcomesStage(s, t, q) {
   if (q <= 0) return;
@@ -13310,8 +13346,8 @@ function outcomesStage(s, t, q) {
     "system"
   ]), lead = q * Math.max(opens(t, s), arrive(t, back));
   illustrative(lead);
-  acceptedCard(CARD8.x, CARD8.y, CARD8.w, CARD8.h, lead);
-  extensionTag(CARD8.x + CARD8.w, CARD8.y - 46, lead);
+  acceptedCard(CARD7.x, CARD7.y, CARD7.w, CARD7.h, lead);
+  extensionTag(CARD7.x + CARD7.w, CARD7.y - 46, lead);
   nameText(L("这份回测", "The backtest"), 960, 690, { alpha: lead });
   const r = q * arrive(t, resolve), j = q * arrive(t, test), m = q * arrive(t, system);
   check(520, 470, 44, { color: P.authority, alpha: r, draw: { t, at: resolve }, width: WEIGHT });

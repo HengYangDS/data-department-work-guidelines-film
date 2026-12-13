@@ -38,12 +38,26 @@ import { mix, ramp } from "../../timing/easing.js";
 import { STAGE_CUT, stageIn, stageOut } from "../../timing/stages.js";
 import { scenes } from "../registry.js";
 
-/* The case stands 10 px lower than first composed (D-70): without the card's glide its first still state (researcher,
- * card and series, before "looks strong" is said) stands long enough to be judged, and 10 px lower it keeps within
- * 50 px of y 510. */
-const CASE_DY = 10;
-const CHART = chartOf({ axis: 720 + CASE_DY, cy: 590 + CASE_DY });
-const CARD = { x: 1240, y: 430 + CASE_DY, w: 360, h: 290 };
+/* The case stage's numbers are its frame and its marks' own sizes (layout-sheet.md): the body band's edges, the
+ * backtest card's size, the header's top and the chart's vertical axis top. The chart's width, the card's place, the
+ * header columns and every label's place are derived from them. */
+const CASE_LEFT = 300,
+  CASE_RIGHT = 1600,
+  CASE_CARD_W = 360,
+  CASE_CARD_H = 290,
+  CASE_CARD_GAP = 160,
+  CASE_HEADER_TOP = 199,
+  CASE_BODY_TOP = 430,
+  CASE_NAME_GAP = 22,
+  CASE_VENDOR_GAP = 42,
+  CASE_CHART_W = CASE_RIGHT - CASE_LEFT - CASE_CARD_W - CASE_CARD_GAP,
+  CHART = chartOf({
+    x0: CASE_LEFT,
+    x1: CASE_LEFT + CASE_CHART_W,
+    axis: CASE_BODY_TOP + 300,
+    cy: CASE_BODY_TOP + 170,
+  }),
+  CASE_CARD_TOP = CASE_BODY_TOP + 10;
 const ids = (s, names) => names.map((v) => at(s, v));
 /* The opening: the case cuts in, and the signature (drawn outside the scene) leaves, as the voice begins, so no word
  * is spoken over the signature alone and the two never stand together; the researcher, the case's first mark, stands
@@ -62,9 +76,24 @@ function caseStage(s, t, q) {
   // The researcher comes with the voice, about 0.1 s before the first word of its clause and 0.2 to 0.4 s before
   // 「研究员」 / "researcher" (it came on that word); at the cut it stands at 0.6 of its ink and is whole 0.15 s later.
   const whoIn = q * arrive(t, Math.min(who, s.voice_start - 0.1)),
-    vendorIn = q * arrive(t, vendor);
-  personMark(960, 226 + CASE_DY, { alpha: whoIn, size: 1.15 });
-  nameText(L("研究员", "Researcher"), 960, 304 + CASE_DY, { alpha: whoIn });
+    vendorIn = q * arrive(t, vendor),
+    personName = L("研究员", "Researcher"),
+    person = place(
+      column([box(53, 70), box(measure(personName, LABEL), labelSize(LABEL))], {
+        gap: CASE_NAME_GAP,
+        align: "center",
+      }),
+      { centerX: SCREEN.w / 2, y: CASE_HEADER_TOP },
+    ),
+    [personCell, personNameCell] = person.cells,
+    personY = personCell.y + 37;
+  personMark(SCREEN.w / 2, personY, { alpha: whoIn, size: 1.15 });
+  nameText(
+    personName,
+    personNameCell.x + personNameCell.w / 2,
+    personNameCell.y + personNameCell.h / 2,
+    { alpha: whoIn },
+  );
   // The series as published, on its axes, named as the chart's title. Where the backtest is said first (English), the
   // series comes in on "strategy", within its clause and under a second before "historical prices", so the card can
   // stand at its own place from its words and no stage glides (D-69, rule 2); otherwise on its own words.
@@ -77,51 +106,65 @@ function caseStage(s, t, q) {
     fixed = arrive(t, corrected);
   axes(c, chartIn);
   // The axis runs on as one ground under the card, so the stage has its full width from the moment the chart arrives.
-  line(c.x1, c.axis, CARD.x + CARD.w, c.axis, { color: P.line, width: WEIGHT, alpha: chartIn });
+  line(c.x1, c.axis, c.x1 + CASE_CARD_GAP + CASE_CARD_W, c.axis, {
+    color: P.line,
+    width: WEIGHT,
+    alpha: chartIn,
+  });
   correction(c, chartIn * fixed, { published: 0.62 });
   trace(c.published(), { alpha: chartIn * (1 - fixed) });
-  nameText(L("历史价格", "Historical prices"), c.x0 + 14, c.axis - 322, {
+  nameText(L("历史价格", "Historical prices"), c.x0 + 14, CASE_BODY_TOP - 22, {
     align: "left",
     alpha: chartIn,
   });
+  // The vendor and its correction: the published stretch steps back and the corrected one stands in rust over it,
+  // named above its own highest point. The vendor stands at the frame's left edge, its name one gap from its document.
+  const vendorName = L("数据供应商", "Data vendor"),
+    vendorGroup = place(
+      row([box(58, 74), box(measure(vendorName, LABEL), labelSize(LABEL))], {
+        gap: CASE_VENDOR_GAP,
+        align: "middle",
+      }),
+      { x: c.x0, y: CASE_HEADER_TOP + 11 },
+    ),
+    [docCell, vendorNameCell] = vendorGroup.cells;
+  documentMark(docCell.x, docCell.y, docCell.w, docCell.h, { alpha: vendorIn, rows: 2 });
+  nameText(vendorName, vendorNameCell.x, vendorNameCell.y + vendorNameCell.h / 2, {
+    align: "left",
+    alpha: vendorIn,
+  });
   // The backtest's result arrives on its own words, at its place beside the series; in Chinese 0.6 s before them, as the
   // chart does, inside the same clause, so the chart does not hold the weight at the left alone for 1.5 s.
-  const cardAt = en ? run : run - 0.6,
+  const card = { x: c.x1 + CASE_CARD_GAP, y: CASE_CARD_TOP, w: CASE_CARD_W, h: CASE_CARD_H },
+    cardAt = en ? run : run - 0.6,
     cardIn = q * arrive(t, cardAt),
-    left = CARD.x;
+    left = card.x;
   // The film's own beats (the strong result, the series it ran on) are drawn dashed as the narration says the film
   // extends the case, and the tag names them: two beats in either edition's order of words.
   const [first, second] = [Math.min(where, extended), Math.max(where, extended)];
-  backtestCard(left, CARD.y, CARD.w, CARD.h, {
+  backtestCard(left, card.y, card.w, card.h, {
     alpha: cardIn,
     draw: { t, at: cardAt + 0.1 },
     on: ramp(t, used, at(s, "used", { end: true }) - used),
     dashed: ramp(t, first, 0.45),
   });
   // "The guidelines' illustration": its own figures, the researcher and then the vendor, beat as it is said.
-  beats(t, 960, 226 + CASE_DY, 50, [shown], { alpha: whoIn });
-  beats(t, c.x0 + 29, 237 + CASE_DY, 58, [at(s, "illustrative", { end: true })], {
+  beats(t, SCREEN.w / 2, personY, 50, [shown], { alpha: whoIn });
+  beats(t, docCell.x + 29, docCell.y + 37, 58, [at(s, "illustrative", { end: true })], {
     alpha: vendorIn,
   });
-  link(960, 340 + CASE_DY, left + 90, CARD.y, {
+  link(SCREEN.w / 2, person.y + person.h, left + 90, card.y, {
     route: "vhv",
-    mid: 382 + CASE_DY,
+    mid: (person.y + person.h + card.y) / 2,
     color: P.line,
     width: WEIGHT,
     alpha: cardIn,
     draw: { t, at: cardAt },
   });
-  nameText(L("看上去很好", "Looks strong"), left + CARD.w / 2, CARD.y + CARD.h + 40, {
+  nameText(L("看上去很好", "Looks strong"), left + card.w / 2, card.y + card.h + 40, {
     alpha: q * arrive(t, strong),
   });
-  extensionTag(CARD.x + CARD.w, CARD.y - 40, q * ramp(t, second, 0.4));
-  // The vendor and its correction: the published stretch steps back and the corrected one stands in rust over it,
-  // named above its own highest point.
-  documentMark(c.x0, 200 + CASE_DY, 58, 74, { alpha: vendorIn, rows: 2 });
-  nameText(L("数据供应商", "Data vendor"), c.x0 + 100, 237 + CASE_DY, {
-    align: "left",
-    alpha: vendorIn,
-  });
+  extensionTag(card.x + card.w, card.y - 40, q * ramp(t, second, 0.4));
   const [a, b] = c.window,
     stretchTop = Math.min(
       ...c.revised(a, b).map(([, y]) => y),
@@ -140,7 +183,7 @@ function caseStage(s, t, q) {
   });
   // The series the backtest ran on: a rust way from the corrected series to the card, which turns the card's curve
   // to rust as its words end.
-  link(c.x1 + 8, CARD.y + CARD.h / 2, left, CARD.y + CARD.h / 2, {
+  link(c.x1 + 8, card.y + card.h / 2, left, card.y + card.h / 2, {
     color: P.unknown,
     width: WEIGHT,
     alpha: q * arrive(t, used),
