@@ -549,7 +549,7 @@ function text(v, x, y, size = LABEL, {
   ctx.fillStyle = color;
   ctx.fillText(v, x, y);
   const m = ctx.measureText(v), tr = ctx.getTransform();
-  const box2 = [
+  const box3 = [
     x - m.actualBoundingBoxLeft,
     y - m.actualBoundingBoxAscent,
     x + m.actualBoundingBoxRight,
@@ -559,7 +559,7 @@ function text(v, x, y, size = LABEL, {
     (tr.a * px + tr.c * py + tr.e) / resolution,
     (tr.b * px + tr.d * py + tr.f) / resolution
   ];
-  const [x0, y0] = toScreen(box2[0], box2[1]), [x1, y1] = toScreen(box2[2], box2[3]);
+  const [x0, y0] = toScreen(box3[0], box3[1]), [x1, y1] = toScreen(box3[2], box3[3]);
   ctx.restore();
   const record = {
     text: v,
@@ -2008,6 +2008,42 @@ function link(x1, y1, x2, y2, {
   }
 }
 
+// picture/film/layout.js
+var SCREEN = Object.freeze({ w: 1920, h: 1080 });
+var box2 = (w, h) => ({ w, h });
+function row(cells, { gap = 0, align = "top" } = {}) {
+  const h = Math.max(0, ...cells.map((c) => c.h));
+  let x = 0;
+  const placed = cells.map((c) => {
+    const y = align === "middle" ? (h - c.h) / 2 : align === "bottom" ? h - c.h : 0;
+    const cell = { ...c, x, y };
+    x += c.w + gap;
+    return cell;
+  });
+  return { w: Math.max(0, x - gap), h, cells: placed };
+}
+function column(cells, { gap = 0, align = "left" } = {}) {
+  const w = Math.max(0, ...cells.map((c) => c.w));
+  let y = 0;
+  const placed = cells.map((c) => {
+    const x = align === "center" ? (w - c.w) / 2 : align === "right" ? w - c.w : 0;
+    const cell = { ...c, x, y };
+    y += c.h + gap;
+    return cell;
+  });
+  return { w, h: Math.max(0, y - gap), cells: placed };
+}
+function place(group, { x = null, y = null, centerX = null, centerY = null } = {}) {
+  const at2 = centerX === null ? x ?? 0 : centerX - group.w / 2;
+  const down = centerY === null ? y ?? 0 : centerY - group.h / 2;
+  return {
+    ...group,
+    x: at2,
+    y: down,
+    cells: group.cells.map((c) => ({ ...c, x: c.x + at2, y: c.y + down }))
+  };
+}
+
 // picture/film/scenes/f01/scene.js
 var CASE_DY = 10;
 var CHART = chartOf({ axis: 720 + CASE_DY, cy: 590 + CASE_DY });
@@ -2150,56 +2186,80 @@ function thenStage(s, t, q) {
   line(d2 + 30, RING_Y, nameLeft - 18, RING_Y, { color: P.line, width: WEIGHT, alpha: thenIn });
   cross((d2 + 30 + nameLeft - 18) / 2, RING_Y, 26, { alpha: thenIn, width: WEIGHT });
 }
-var OUTPUT_X = [620, 960, 1300];
-var WORK_DY = 55;
+var WORK_TOP = 330;
+var WORK_NAME_GAP = 22;
+var WORK_SIGNAL_GAP = 44;
+var WORK_RAIL_GAP = 24;
+var WORK_CELL_GAP = 213;
+var WORK_BRACKET_GAP = 20;
+var WORK_BRACKET_PAD = 150;
+var WORK_MARKS = [box2(92, 58), box2(80, 58), box2(58, 58)];
+var WORK_NAMES = [L("判断", "Judgments"), L("数据资产", "Data assets"), L("行动", "Actions")];
 function workStage(s, t, q) {
   if (q <= 0) return;
-  const signal = q;
-  const wave = [];
+  const signal = q, signalName = L("信号", "Signals"), signalGroup = column([box2(120, 52), box2(measure(signalName, LABEL), labelSize(LABEL))], {
+    gap: WORK_NAME_GAP,
+    align: "center"
+  }), signalAt = place(signalGroup, { centerX: SCREEN.w / 2, y: WORK_TOP }), [waveCell, signalNameCell] = signalAt.cells, cx = waveCell.x + waveCell.w / 2, cy = waveCell.y + waveCell.h / 2, wave = [];
   for (let i = 0; i <= 48; i++)
-    wave.push([
-      900 + i * 2.5,
-      286 + WORK_DY + 26 * Math.sin(i * 0.5) * Math.sin(i / 48 * Math.PI)
-    ]);
+    wave.push([cx - 60 + i * 2.5, cy + 26 * Math.sin(i * 0.5) * Math.sin(i / 48 * Math.PI)]);
   stroke(() => wave.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)), {
     color: P.evidence,
     width: WEIGHT,
     alpha: signal
   });
-  nameText(L("信号", "Signals"), 960, 350 + WORK_DY, { alpha: signal });
-  link(960, 380 + WORK_DY, 960, 408 + WORK_DY, { color: P.line, width: WEIGHT, alpha: signal });
-  const outs = ids(s, ["judgments", "assets", "actions"]), firstOut = Math.min(...outs);
-  const rail = q * arrive(t, firstOut);
-  line(OUTPUT_X[0], 408 + WORK_DY, OUTPUT_X[2], 408 + WORK_DY, {
+  nameText(
+    signalName,
+    signalNameCell.x + signalNameCell.w / 2,
+    signalNameCell.y + signalNameCell.h / 2,
+    { alpha: signal }
+  );
+  const railY = signalAt.y + signalAt.h + WORK_SIGNAL_GAP;
+  link(SCREEN.w / 2, signalAt.y + signalAt.h, SCREEN.w / 2, railY, {
+    color: P.line,
+    width: WEIGHT,
+    alpha: signal
+  });
+  const outs = ids(s, ["judgments", "assets", "actions"]), firstOut = Math.min(...outs), cells = WORK_NAMES.map(
+    (name, i) => column([WORK_MARKS[i], box2(measure(name, LABEL), labelSize(LABEL))], {
+      gap: WORK_NAME_GAP,
+      align: "center"
+    })
+  ), outRow = place(row(cells, { gap: WORK_CELL_GAP }), {
+    centerX: SCREEN.w / 2,
+    y: railY + WORK_RAIL_GAP
+  }), rail = q * arrive(t, firstOut);
+  line(outRow.x, railY, outRow.x + outRow.w, railY, {
     color: P.line,
     width: WEIGHT,
     alpha: rail
   });
-  [L("判断", "Judgments"), L("数据资产", "Data assets"), L("行动", "Actions")].forEach(
-    (name, i) => {
-      const a = q * listArrive(t, outs, i), x = OUTPUT_X[i];
-      link(x, 408 + WORK_DY, x, 432 + WORK_DY, {
-        color: P.line,
-        width: WEIGHT,
-        alpha: a,
-        draw: { t, at: outs[i] }
-      });
-      if (i === 0) balanceMark(x, 476 + WORK_DY, { alpha: a });
-      if (i === 1) tableMark(x - 40, 448 + WORK_DY, 80, 56, { alpha: a });
-      if (i === 2) gearMark(x, 476 + WORK_DY, 22, { alpha: a });
-      nameText(name, x, 546 + WORK_DY, { alpha: a, set: "outputs" });
-    }
-  );
+  outRow.cells.forEach((cell, i) => {
+    const a = q * listArrive(t, outs, i), mark = { ...cell.cells[0], x: cell.x + cell.cells[0].x, y: cell.y + cell.cells[0].y }, nameBox = { ...cell.cells[1], x: cell.x + cell.cells[1].x, y: cell.y + cell.cells[1].y }, x = mark.x + mark.w / 2;
+    link(x, railY, x, mark.y, {
+      color: P.line,
+      width: WEIGHT,
+      alpha: a,
+      draw: { t, at: outs[i] }
+    });
+    if (i === 0) balanceMark(x, mark.y + 2 + 30, { alpha: a });
+    if (i === 1) tableMark(mark.x, mark.y + 1, 80, 56, { alpha: a });
+    if (i === 2) gearMark(x, mark.y + 29, 22, { alpha: a });
+    nameText(WORK_NAMES[i], nameBox.x + nameBox.w / 2, nameBox.y + nameBox.h / 2, {
+      alpha: a,
+      set: "outputs"
+    });
+  });
   const quality = ids(
     s,
     en ? ["explained", "checked", "relied", "limits"] : ["explained", "checked", "limits", "relied"]
-  ), bracket2 = q * arrive(t, Math.max(firstOut, Math.min(...quality)));
+  ), bracket2 = q * arrive(t, Math.max(firstOut, Math.min(...quality))), bracketY = outRow.y + outRow.h + WORK_BRACKET_GAP, left = outRow.x - WORK_BRACKET_PAD, right = outRow.x + outRow.w + WORK_BRACKET_PAD;
   stroke(
     () => {
-      ctx.moveTo(470, 588 + WORK_DY);
-      ctx.lineTo(470, 606 + WORK_DY);
-      ctx.lineTo(1450, 606 + WORK_DY);
-      ctx.lineTo(1450, 588 + WORK_DY);
+      ctx.moveTo(left, bracketY - 18);
+      ctx.lineTo(left, bracketY);
+      ctx.lineTo(right, bracketY);
+      ctx.lineTo(right, bracketY - 18);
     },
     { color: P.line, width: WEIGHT, alpha: bracket2 }
   );
@@ -3136,14 +3196,14 @@ function conflictStage(s, t, q) {
   const reportName = L("报告冲突和它的影响", "The conflict and its impact must be reported"), alterName = L("改动记录", "The record must not be altered"), silent = L("默默地当作一方压过了另一方", [
     "No one may silently act as if either",
     "authority had overridden the other"
-  ]), guide = en ? 960 - Math.max(...[reportName, alterName, ...silent].map((v) => measure(v, 26))) / 2 : 960, row = { size: 26, align: L("center", "left") };
+  ]), guide = en ? 960 - Math.max(...[reportName, alterName, ...silent].map((v) => measure(v, 26))) / 2 : 960, row2 = { size: 26, align: L("center", "left") };
   rails(480, 1440, 330, 690, lead);
   personMark(780, 382, { color: P.authority, alpha: lead, size: 0.9 });
   factMark(1140, 386, { alpha: lead });
   nameText(L("冲突", "Conflicts"), 960, 386, { color: P.unknown, alpha: lead });
-  ruleRow(reportName, guide, 470, q * listArrive(t, rows, 0), row);
+  ruleRow(reportName, guide, 470, q * listArrive(t, rows, 0), row2);
   ruleRow(alterName, guide, 550, q * listArrive(t, rows, 1), {
-    ...row,
+    ...row2,
     kind: L("refused", "must")
   });
   if (en)
@@ -4652,7 +4712,7 @@ var framesAt = (s) => {
 function frameStage(s, t, q) {
   if (q <= 0) return;
   const [record, groups] = ids19(s, ["record", "four-groups"]);
-  const heading = L("四组问题", "Four groups of questions"), recordName = L("现有的记录", "The existing record"), hw = widest2(heading), rw = widest2(recordName, NOTE), row = 24 + hw + 48 + 36 + 14 + rw, x0 = 960 - row / 2, head = q * arrive(t, L(groups, framesAt(s))), kept2 = q * arrive(t, L(record, framesAt(s))), keptName = q * arrive(t, L(record, Math.max(framesAt(s), record - 1.4)));
+  const heading = L("四组问题", "Four groups of questions"), recordName = L("现有的记录", "The existing record"), hw = widest2(heading), rw = widest2(recordName, NOTE), row2 = 24 + hw + 48 + 36 + 14 + rw, x0 = 960 - row2 / 2, head = q * arrive(t, L(groups, framesAt(s))), kept2 = q * arrive(t, L(record, framesAt(s))), keptName = q * arrive(t, L(record, Math.max(framesAt(s), record - 1.4)));
   force("must", x0, 360 + B_DY, 36, head);
   nameText(heading, x0 + 24, 360 + B_DY, { align: "left", alpha: head });
   if (en) tile(PAGES[1][1], 960, 222, 384, head, { edge: P.authority, h: 72, set: "pages" });
@@ -5981,7 +6041,7 @@ function testStage(s, t, q) {
   const test = q * arrive(t, smallest), testName = L("最小检验", "The smallest test"), tagW = measure(L("延伸", "Extension"), NOTE) + 32, block = widest5(testName) + 16 + tagW, testLeft = 960 - block / 2;
   nameText(testName, testLeft, TEST_Y, { align: "left", alpha: test });
   extensionTag(testLeft + block - tagW, TEST_Y, test, "left");
-  const r = q * arrive(t, strong), resultName = L("好结果", "The strong result"), row = widest5(resultName) + CARD_GAP + CARD2.w, nameRight = 960 - row / 2 + widest5(resultName), cardLeft = nameRight + CARD_GAP, cy = CARD2.top + CARD2.h / 2;
+  const r = q * arrive(t, strong), resultName = L("好结果", "The strong result"), row2 = widest5(resultName) + CARD_GAP + CARD2.w, nameRight = 960 - row2 / 2 + widest5(resultName), cardLeft = nameRight + CARD_GAP, cy = CARD2.top + CARD2.h / 2;
   backtestCard(cardLeft, CARD2.top, CARD2.w, CARD2.h, { alpha: r, name: 0, on: 1, rise: CARD2.h - 70 });
   nameText(resultName, nameRight, cy, { align: "right", alpha: r });
   beats(t, cardLeft + CARD2.w / 2, cy, CARD2.h / 2 + 14, [hindsight], { alpha: r });
@@ -6435,12 +6495,12 @@ function approvalStage(s, t, q) {
     "agent",
     "implement",
     "not-approve"
-  ]), acts = ids23(s, ["admission", "permission-changes", "releases", "delete", "irreversible"]), lead = q * arrive(t, highRisk), widths = ACTS.map((v) => measure(v, ACT_SIZE)), rowWidth = (row) => row.reduce((w, i) => w + widths[i], 0) + ACT_GAP * (row.length - 1), total = Math.max(...ACT_ROWS.map(rowWidth));
+  ]), acts = ids23(s, ["admission", "permission-changes", "releases", "delete", "irreversible"]), lead = q * arrive(t, highRisk), widths = ACTS.map((v) => measure(v, ACT_SIZE)), rowWidth = (row2) => row2.reduce((w, i) => w + widths[i], 0) + ACT_GAP * (row2.length - 1), total = Math.max(...ACT_ROWS.map(rowWidth));
   nameText(L("高风险", "High risk"), 960, HEAD_Y, { alpha: lead });
   const entered = [highRisk, ...acts.slice(1)];
-  ACT_ROWS.forEach((row, r) => {
-    let x = 960 + ACT_DX - rowWidth(row) / 2;
-    for (const i of row) {
+  ACT_ROWS.forEach((row2, r) => {
+    let x = 960 + ACT_DX - rowWidth(row2) / 2;
+    for (const i of row2) {
       nameText(ACTS[i], x, ACT_Y[r], {
         align: "left",
         alpha: q * listArrive(t, entered, i),
@@ -6689,10 +6749,10 @@ function checksStage(s, t, q) {
     L("当前状态", "Current state"),
     L("并行的工作", "Concurrent work"),
     L("恢复路径", "Recovery path")
-  ], itemW = names.map((v) => 40 + measure(v, NOTE)), rowW = (row) => row.reduce((w, i) => w + itemW[i], 0) + CHECK_GAP * (row.length - 1);
-  CHECK_ROWS.forEach((row, r) => {
-    let x = 960 - rowW(row) / 2;
-    for (const i of row) {
+  ], itemW = names.map((v) => 40 + measure(v, NOTE)), rowW = (row2) => row2.reduce((w, i) => w + itemW[i], 0) + CHECK_GAP * (row2.length - 1);
+  CHECK_ROWS.forEach((row2, r) => {
+    let x = 960 - rowW(row2) / 2;
+    for (const i of row2) {
       check(x + 13, CHECK_Y[r], 26, {
         alpha: q * arrive(t, items[i]),
         draw: { t, at: items[i] },
@@ -8478,13 +8538,13 @@ function threeStage(s, t, q) {
     draw: { t, at: version },
     end: false
   });
-  const place = (i) => [SPINE_X2, ROW_Y4[i]], drop = (i, alpha) => i && line(SPINE_X2, ROW_Y4[i - 1], SPINE_X2, ROW_Y4[i], { color: P.line, width: WEIGHT, alpha });
+  const place2 = (i) => [SPINE_X2, ROW_Y4[i]], drop = (i, alpha) => i && line(SPINE_X2, ROW_Y4[i - 1], SPINE_X2, ROW_Y4[i], { color: P.line, width: WEIGHT, alpha });
   [
     L("核验在当前版本上运行", "Verification ran on the current version"),
     L("说法是否超出证据", "The claim stays inside its evidence"),
     L("决策负责人的明确批准", "The decision owner's explicit approval")
   ].forEach((v, i) => {
-    const a = q * arrive(t, items[i]), [x, y] = place(i);
+    const a = q * arrive(t, items[i]), [x, y] = place2(i);
     drop(i, Math.min(a, g));
     link(x, y, x + 30, y, { width: WEIGHT, alpha: a, end: false });
     check(x + 56, y, 26, { alpha: a, draw: { t, at: i ? items[i] : said }, width: WEIGHT });
@@ -8495,7 +8555,7 @@ function threeStage(s, t, q) {
       size: CHECK_SIZE
     });
   });
-  const r = q * (en ? completes(t, approval, 0.3) : arrive(t, rest)), [rx, ry] = place(3);
+  const r = q * (en ? completes(t, approval, 0.3) : arrive(t, rest)), [rx, ry] = place2(3);
   drop(3, Math.min(r, g));
   link(rx, ry, rx + 30, ry, { width: WEIGHT, alpha: r, end: false });
   documentMark(rx + 40, ry - 20, 32, 40, { alpha: r, rows: 2 });
@@ -10298,8 +10358,8 @@ function pointerStage2(s, t, q) {
     end: false
   });
   line(LIST_X2[0], BAR_Y2, LIST_X2[2], BAR_Y2, { color: P.line, width: WEIGHT, alpha: stem });
-  LIST_X2.forEach((place, i) => {
-    const x = place + dx, a = q * arrive(t, heads[i]), enter = i ? heads[i] : first, p = q * arrive(t, enter), y = LIST_Y2;
+  LIST_X2.forEach((place2, i) => {
+    const x = place2 + dx, a = q * arrive(t, heads[i]), enter = i ? heads[i] : first, p = q * arrive(t, enter), y = LIST_Y2;
     link(x, BAR_Y2, x, LIST_Y2 - 84, { width: WEIGHT, alpha: p, draw: { t, at: enter }, end: false });
     documentMark(x - 45, y - 75, 90, 150, { alpha: p, rows: 0 });
     for (let k = 0; k < LIST_ROWS[i]; k++) {
@@ -10956,7 +11016,7 @@ function repairStage(s, t, q) {
     );
   }
   const r = q * arrive(t, repair), sh = q * arrive(t, should), b = q * arrive(t, blame), wayAt = L(repair, conflict);
-  const row = CASE.x.slice(2), rowLeft2 = Math.min(...row) - CASE.w / 2, rowRight = Math.max(...row) + CASE.w / 2;
+  const row2 = CASE.x.slice(2), rowLeft2 = Math.min(...row2) - CASE.w / 2, rowRight = Math.max(...row2) + CASE.w / 2;
   line(rowLeft2, WAY_TOP, rowRight, WAY_TOP, { color: P.line, width: WEIGHT, alpha: q });
   link(REP.x, WAY_TOP, REP.x, REP.repair - L(40, 56), {
     width: WEIGHT,
@@ -12456,27 +12516,27 @@ function stepStage(s, t, q) {
       say: L("C 或 D", "C or D"),
       note: L("目标、辅导和改进期", "A goal, coaching, an improvement period")
     }
-  ].forEach((row) => {
-    const a = q * arrive(t, row.at), b = q * arrive(t, row.to);
-    box(STEP2.tile - STEP2.w / 2, row.y - STEP2.h / 2, STEP2.w, STEP2.h, {
+  ].forEach((row2) => {
+    const a = q * arrive(t, row2.at), b = q * arrive(t, row2.to);
+    box(STEP2.tile - STEP2.w / 2, row2.y - STEP2.h / 2, STEP2.w, STEP2.h, {
       fill: P.row,
       alpha: a,
       radius: 8
     });
-    box(STEP2.tile - STEP2.w / 2, row.y - STEP2.h / 2, STEP2.w, STEP2.h, {
+    box(STEP2.tile - STEP2.w / 2, row2.y - STEP2.h / 2, STEP2.w, STEP2.h, {
       stroke: P.line,
       width: WEIGHT,
       alpha: a,
       radius: 8
     });
-    nameText(row.say, STEP2.tile, row.y, { alpha: a });
-    link(STEP2.way[0], row.y, STEP2.way[1], row.y, {
+    nameText(row2.say, STEP2.tile, row2.y, { alpha: a });
+    link(STEP2.way[0], row2.y, STEP2.way[1], row2.y, {
       width: WEIGHT,
       alpha: b,
-      flowing: flowingSince(t, row.to) + 0.4,
+      flowing: flowingSince(t, row2.to) + 0.4,
       end: false
     });
-    nameText(row.note, en ? 940 : x1, row.y, {
+    nameText(row2.note, en ? 940 : x1, row2.y, {
       align: en ? "left" : "right",
       alpha: b,
       size: NOTE
@@ -12924,8 +12984,8 @@ function confirmStage(s, t, q) {
   const o = q * arrive(t, confirms), m = q * arrive(t, at2("told", L("本人", "member")));
   personMark(TELL.owner, TELL.row, { color: P.authority, alpha: o });
   nameText(L("决策负责人", "The decision owner"), TELL.owner, TELL.names, { alpha: o });
-  const place = q * PLACE;
-  personMark(TELL.member, TELL.row, { alpha: Math.max(m, place) });
+  const place2 = q * PLACE;
+  personMark(TELL.member, TELL.row, { alpha: Math.max(m, place2) });
   nameText(L("本人", "The member"), TELL.member, TELL.names, { alpha: m });
   const cards = [
     [L("所依据的记录", "The records it rests on"), at2("told", L("记录", "records"))],

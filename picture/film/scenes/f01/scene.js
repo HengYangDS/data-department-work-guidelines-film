@@ -23,7 +23,8 @@ import {
   trace,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
-import { line, measure, path, stroke, text } from "../../drawing/strokes.js";
+import { line, labelSize, measure, path, stroke, text } from "../../drawing/strokes.js";
+import { SCREEN, box, column, place, row } from "../../layout.js";
 import { SECOND } from "../../drawing/levels.js";
 import { cross } from "../../drawing/symbols.js";
 import { illustrative } from "../../framing/chapters.js";
@@ -251,75 +252,112 @@ function thenStage(s, t, q) {
   cross((d2 + 30 + nameLeft - 18) / 2, RING_Y, 26, { alpha: thenIn, width: WEIGHT });
 }
 
-/* The department's work: signals become judgments, data assets and actions that can be explained, checked and relied
- * on within clear limits. The qualities stand as one line under one bracket over all three outputs, each part on its
- * words: neither the narration nor charter.md:33-34 pairs a quality with one output. */
-const OUTPUT_X = [620, 960, 1300],
-  // The stage stands 55 px lower than first composed, so its opening (the signal over the first output, or over the
-  // line of qualities in Chinese) and its whole keep their boxes within 50 px of y 510 (fourth pass, rule 3 judged
-  // over the whole build-up).
-  WORK_DY = 55;
+/* The department's work: signals become judgments, data assets and actions. The stage is composed from its marks'
+ * boxes and their relations (layout-sheet.md): a signal over a rail, three outputs each a mark with its name, and the
+ * bracket that holds them as one. The outputs' places are derived from their marks' boxes and their names' measured
+ * widths; only the stage's top and its declared gaps are numbers here. Decision 4
+ * (design-scene-01-on-its-own-marks): the qualities' clause 「能够解释、经得起核查、在明确的限度内可以依靠」 is the
+ * narration's own sentence and stays with the caption; the bracket above is the drawn mark, and the three outputs,
+ * their marks and their names are the picture's half. If this stage reads thin, the answer is the outputs'
+ * arrangement, not the words back. */
+const WORK_TOP = 330, // the wave's top
+  WORK_NAME_GAP = 22, // a name's gap under its mark (the film's NAME_GAP)
+  WORK_SIGNAL_GAP = 44, // the signal's name to the rail
+  WORK_RAIL_GAP = 24, // the rail to the outputs' tops
+  WORK_CELL_GAP = 213, // between output cells
+  WORK_BRACKET_GAP = 20, // the bracket under the outputs
+  WORK_BRACKET_PAD = 150, // the bracket's reach beyond the row
+  WORK_MARKS = [box(92, 58), box(80, 58), box(58, 58)],
+  WORK_NAMES = [L("判断", "Judgments"), L("数据资产", "Data assets"), L("行动", "Actions")];
 function workStage(s, t, q) {
   if (q <= 0) return;
   // The signal, named in the chart before the cut, stands whole from it.
-  const signal = q;
-  const wave = [];
+  const signal = q,
+    signalName = L("信号", "Signals"),
+    signalGroup = column([box(120, 52), box(measure(signalName, LABEL), labelSize(LABEL))], {
+      gap: WORK_NAME_GAP,
+      align: "center",
+    }),
+    signalAt = place(signalGroup, { centerX: SCREEN.w / 2, y: WORK_TOP }),
+    [waveCell, signalNameCell] = signalAt.cells,
+    cx = waveCell.x + waveCell.w / 2,
+    cy = waveCell.y + waveCell.h / 2,
+    wave = [];
   for (let i = 0; i <= 48; i++)
-    wave.push([
-      900 + i * 2.5,
-      286 + WORK_DY + 26 * Math.sin(i * 0.5) * Math.sin((i / 48) * Math.PI),
-    ]);
+    wave.push([cx - 60 + i * 2.5, cy + 26 * Math.sin(i * 0.5) * Math.sin((i / 48) * Math.PI)]);
   stroke(() => wave.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))), {
     color: P.evidence,
     width: WEIGHT,
     alpha: signal,
   });
-  nameText(L("信号", "Signals"), 960, 350 + WORK_DY, { alpha: signal });
-  link(960, 380 + WORK_DY, 960, 408 + WORK_DY, { color: P.line, width: WEIGHT, alpha: signal });
+  nameText(
+    signalName,
+    signalNameCell.x + signalNameCell.w / 2,
+    signalNameCell.y + signalNameCell.h / 2,
+    { alpha: signal },
+  );
+  const railY = signalAt.y + signalAt.h + WORK_SIGNAL_GAP;
+  link(SCREEN.w / 2, signalAt.y + signalAt.h, SCREEN.w / 2, railY, {
+    color: P.line,
+    width: WEIGHT,
+    alpha: signal,
+  });
   const outs = ids(s, ["judgments", "assets", "actions"]),
-    firstOut = Math.min(...outs);
-  const rail = q * arrive(t, firstOut);
-  line(OUTPUT_X[0], 408 + WORK_DY, OUTPUT_X[2], 408 + WORK_DY, {
+    firstOut = Math.min(...outs),
+    cells = WORK_NAMES.map((name, i) =>
+      column([WORK_MARKS[i], box(measure(name, LABEL), labelSize(LABEL))], {
+        gap: WORK_NAME_GAP,
+        align: "center",
+      }),
+    ),
+    outRow = place(row(cells, { gap: WORK_CELL_GAP }), {
+      centerX: SCREEN.w / 2,
+      y: railY + WORK_RAIL_GAP,
+    }),
+    rail = q * arrive(t, firstOut);
+  line(outRow.x, railY, outRow.x + outRow.w, railY, {
     color: P.line,
     width: WEIGHT,
     alpha: rail,
   });
-  [L("判断", "Judgments"), L("数据资产", "Data assets"), L("行动", "Actions")].forEach(
-    (name, i) => {
-      const a = q * listArrive(t, outs, i),
-        x = OUTPUT_X[i];
-      link(x, 408 + WORK_DY, x, 432 + WORK_DY, {
-        color: P.line,
-        width: WEIGHT,
-        alpha: a,
-        draw: { t, at: outs[i] },
-      });
-      if (i === 0) balanceMark(x, 476 + WORK_DY, { alpha: a });
-      if (i === 1) tableMark(x - 40, 448 + WORK_DY, 80, 56, { alpha: a });
-      if (i === 2) gearMark(x, 476 + WORK_DY, 22, { alpha: a });
-      nameText(name, x, 546 + WORK_DY, { alpha: a, set: "outputs" });
-    },
-  );
+  outRow.cells.forEach((cell, i) => {
+    const a = q * listArrive(t, outs, i),
+      mark = { ...cell.cells[0], x: cell.x + cell.cells[0].x, y: cell.y + cell.cells[0].y },
+      nameBox = { ...cell.cells[1], x: cell.x + cell.cells[1].x, y: cell.y + cell.cells[1].y },
+      x = mark.x + mark.w / 2;
+    link(x, railY, x, mark.y, {
+      color: P.line,
+      width: WEIGHT,
+      alpha: a,
+      draw: { t, at: outs[i] },
+    });
+    if (i === 0) balanceMark(x, mark.y + 2 + 30, { alpha: a });
+    if (i === 1) tableMark(mark.x, mark.y + 1, 80, 56, { alpha: a });
+    if (i === 2) gearMark(x, mark.y + 29, 22, { alpha: a });
+    nameText(WORK_NAMES[i], nameBox.x + nameBox.w / 2, nameBox.y + nameBox.h / 2, {
+      alpha: a,
+      set: "outputs",
+    });
+  });
   const quality = ids(
       s,
       en
         ? ["explained", "checked", "relied", "limits"]
         : ["explained", "checked", "limits", "relied"],
     ),
-    bracket = q * arrive(t, Math.max(firstOut, Math.min(...quality)));
+    bracket = q * arrive(t, Math.max(firstOut, Math.min(...quality))),
+    bracketY = outRow.y + outRow.h + WORK_BRACKET_GAP,
+    left = outRow.x - WORK_BRACKET_PAD,
+    right = outRow.x + outRow.w + WORK_BRACKET_PAD;
   stroke(
     () => {
-      ctx.moveTo(470, 588 + WORK_DY);
-      ctx.lineTo(470, 606 + WORK_DY);
-      ctx.lineTo(1450, 606 + WORK_DY);
-      ctx.lineTo(1450, 588 + WORK_DY);
+      ctx.moveTo(left, bracketY - 18);
+      ctx.lineTo(left, bracketY);
+      ctx.lineTo(right, bracketY);
+      ctx.lineTo(right, bracketY - 18);
     },
     { color: P.line, width: WEIGHT, alpha: bracket },
   );
-  // Decision 4 (design-scene-01-on-its-own-marks): the clause 「能够解释、经得起核查、在明确的限度内可以依靠」 is the
-  // narration's own sentence and stays with the caption; the bracket above is the drawn mark, and the three outputs,
-  // their marks and their names are the picture's half. If this stage reads thin, the answer is the outputs'
-  // arrangement, not the words back.
 }
 
 /* The four things the guidelines keep apart: four columns that never merge, the dividers drawn as "tell apart" is
