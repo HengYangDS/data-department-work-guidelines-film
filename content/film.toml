@@ -345,7 +345,7 @@ note = "Owner-words D-44, his words verbatim: 「识别器不准。我听起来�
 [[narration.heard]]
 edition = "zh"
 thought = "21.3"
-take = "8a14fdb16483772ce2206bb7662adee3c5c0e82dfc778084c7aff7d3eaeff58"
+take = "8a14fdb164c83772ce2206bb7662adee3c5c0e82dfc778084c7aff7d3eaeff58"
 lines = ["units"]
 listener = "Yang HENG"
 date = "2026-12-14 04:52 CST"
