@@ -79,17 +79,7 @@
       }
     },
     "06": {
-      "groups": {
-        "2": {
-          "seed": 107630,
-          "text_sha256": "18a179640c79801896aa6451ea7faae24b487fce2b42c56b91108597d6918724",
-          "spoken_sha256": "18a179640c79801896aa6451ea7faae24b487fce2b42c56b91108597d6918724",
-          "run_on": {
-            "spoken_text": "Only the affected step stops; other authorized work that does not depend on it may continue.",
-            "cut_sample": 213840
-          }
-        }
-      }
+      "groups": {}
     },
     "07": {
       "groups": {
@@ -103,13 +93,9 @@
           }
         },
         "7": {
-          "seed": 147226,
+          "seed": 99712,
           "text_sha256": "4f1918704de8cb375d0f649a0943e77f311e1f962ecfb13382c1575af9470904",
-          "spoken_sha256": "4f1918704de8cb375d0f649a0943e77f311e1f962ecfb13382c1575af9470904",
-          "run_on": {
-            "spoken_text": "Where policy or an authorized decision requires a separate reviewer, the author cannot fill that role; technical checks support review, but replace neither judgment, authorization nor human acceptance. ",
-            "cut_sample": 171600
-          }
+          "spoken_sha256": "4f1918704de8cb375d0f649a0943e77f311e1f962ecfb13382c1575af9470904"
         }
       }
     },
@@ -197,17 +183,7 @@
       }
     },
     "19": {
-      "groups": {
-        "3": {
-          "seed": 107643,
-          "text_sha256": "2d9aa759d849961453fa06df76ce6e2666fd8d77f59ceafc94f865ca89def601",
-          "spoken_sha256": "2d9aa759d849961453fa06df76ce6e2666fd8d77f59ceafc94f865ca89def601",
-          "run_on": {
-            "spoken_text": "'Agreed in principle' and 'continue progressing' are not decisions. ",
-            "cut_sample": 252240
-          }
-        }
-      }
+      "groups": {}
     },
     "20": {
       "groups": {}
@@ -304,6 +280,11 @@
           "text_sha256": "e827ff72912b1e1c8abf4c5756a77c1571ebab8bb3ed78d1ce9c01d6f5dacc10",
           "spoken_sha256": "e827ff72912b1e1c8abf4c5756a77c1571ebab8bb3ed78d1ce9c01d6f5dacc10",
           "tempo": 0.85
+        },
+        "11": {
+          "seed": 107651,
+          "text_sha256": "28b5bdb7ac47d920f6301b2cf394937468bbfcea2b8e7aacc4023e3e877bea17",
+          "spoken_sha256": "28b5bdb7ac47d920f6301b2cf394937468bbfcea2b8e7aacc4023e3e877bea17"
         }
       }
     },
@@ -383,6 +364,20 @@
           "seed": 99719,
           "text_sha256": "9618fdd9aca6d5db873fa1ebb53ca6b937eea08fb89632bb1d5d95a59dbbe780",
           "spoken_sha256": "9618fdd9aca6d5db873fa1ebb53ca6b937eea08fb89632bb1d5d95a59dbbe780"
+        }
+      }
+    },
+    "09": {
+      "groups": {
+        "1": {
+          "seed": 155147,
+          "text_sha256": "ec0f24d5d079016699bf319705c262e385b9428e96f34ea19c87efe7251d0fe0",
+          "spoken_sha256": "ec0f24d5d079016699bf319705c262e385b9428e96f34ea19c87efe7251d0fe0",
+          "tempo": 0.92,
+          "run_on": {
+            "spoken_text": "Framing must answer four groups of questions in the existing record: who decides what and by when, the problem itself, what is known and unknown, and ownership. ",
+            "cut_sample": 112320
+          }
         }
       }
     }
