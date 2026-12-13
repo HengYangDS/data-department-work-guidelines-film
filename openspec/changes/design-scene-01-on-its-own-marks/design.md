@@ -75,3 +75,13 @@ answer is the three outputs' arrangement, not the words back.
 The brief's §3.3, measured: mark positions across states (0 px except named movement); the legible-strings list
 beside marks and sentences; the caption band whole; both editions' `check-picture` pass; an independent frame judge;
 the owner's eye.
+
+### Render path: the stills join the next version's build
+
+The code pass is complete and the composition tests pass; the stills and checks (3.1–3.3) cannot run in a fresh lane.
+At 2026-12-13 23:5x `filmkit plan` read every node `stale … no record` in this lane **and** in the accepted checkout:
+the 2.0.0 build's records are a captured set (`ddwg-film/build/evidence/records-2.0.0/`), not the records the engine
+reads, so a preview would narrate again (GPU) and assemble again. Copying the editions' takes and the 4.7 GB of
+artifacts into the lane did not change that and was removed. The preview, `check-picture`, the frame audits and the
+owner's still therefore run with ddwg-film's next version's build (D-170), which is where the T-13 record already
+placed scene 01's round.
