@@ -2264,40 +2264,67 @@ function workStage(s, t, q) {
     { color: P.line, width: WEIGHT, alpha: bracket2 }
   );
 }
-var FOUR_X = [510, 810, 1110, 1410];
-var FOUR_DY = 15;
+var FOUR_TOP = 375;
+var FOUR_NAME_GAP = 22;
+var FOUR_LINE_GAP = 26;
+var FOUR_ROW_GAP = 31;
+var FOUR_CELL_GAP = 212;
+var FOUR_RULE_PAD = 150;
+var FOUR_MARKS = [box2(64, 88), box2(58, 88), box2(74, 88), box2(68, 88)];
+var FOUR_NAMES = [
+  [L("事实", "Facts"), P.evidence],
+  [L("责任", "Responsibility"), P.authority],
+  [L("行动", "Action"), P.ink],
+  [L("证据", "Evidence"), P.ink]
+];
 function fourStage(s, t, q) {
   if (q <= 0) return;
-  const head = q * arrive(t, at(s, "guidelines")), apart = at(s, "apart");
-  documentMark(960 - 34, 360 + FOUR_DY, 68, 86, { alpha: head, rows: 3 });
-  nameText(L("数据部门工作指南", "Data Department Work Guidelines"), 960, 500 + FOUR_DY, {
+  const head = q * arrive(t, at(s, "guidelines")), apart = at(s, "apart"), guideName = L("数据部门工作指南", "Data Department Work Guidelines"), guide = place(
+    column([box2(68, 86), box2(measure(guideName, LABEL), labelSize(LABEL))], {
+      gap: FOUR_NAME_GAP,
+      align: "center"
+    }),
+    { centerX: SCREEN.w / 2, y: FOUR_TOP }
+  ), [docCell, guideNameCell] = guide.cells;
+  documentMark(docCell.x, docCell.y, docCell.w, docCell.h, { alpha: head, rows: 3 });
+  nameText(guideName, guideNameCell.x + guideNameCell.w / 2, guideNameCell.y + guideNameCell.h / 2, {
     alpha: head
   });
-  line(FOUR_X[0] - 150, 540 + FOUR_DY, FOUR_X[3] + 150, 540 + FOUR_DY, {
+  const ruleY = guide.y + guide.h + FOUR_LINE_GAP;
+  beats(t, docCell.x + docCell.w / 2, docCell.y + docCell.h / 2, 70, [apart], { alpha: head });
+  const things = ids(s, ["facts", "responsibility", "action", "evidence"]), cells = FOUR_NAMES.map(
+    ([name], i) => column([FOUR_MARKS[i], box2(measure(name, LABEL), labelSize(LABEL))], {
+      gap: FOUR_NAME_GAP,
+      align: "center"
+    })
+  ), cols = place(row(cells, { gap: FOUR_CELL_GAP }), {
+    centerX: SCREEN.w / 2,
+    y: ruleY + FOUR_ROW_GAP
+  });
+  line(cols.x - FOUR_RULE_PAD, ruleY, cols.x + cols.w + FOUR_RULE_PAD, ruleY, {
     color: P.line,
     width: WEIGHT,
     alpha: head
   });
-  beats(t, 960, 403 + FOUR_DY, 70, [apart], { alpha: head });
-  const things = ids(s, ["facts", "responsibility", "action", "evidence"]);
-  [
-    [L("事实", "Facts"), P.evidence],
-    [L("责任", "Responsibility"), P.authority],
-    [L("行动", "Action"), P.ink],
-    [L("证据", "Evidence"), P.ink]
-  ].forEach(([name, color], i) => {
-    const a = q * listArrive(t, things, i), x = FOUR_X[i];
-    if (i)
-      line(x - 150, 540 + FOUR_DY, x - 150, 710 + FOUR_DY, {
+  cols.cells.forEach((cell, i) => {
+    const a = q * listArrive(t, things, i), [name, color] = FOUR_NAMES[i], mark = { ...cell.cells[0], x: cell.x + cell.cells[0].x, y: cell.y + cell.cells[0].y }, nameBox = { ...cell.cells[1], x: cell.x + cell.cells[1].x, y: cell.y + cell.cells[1].y }, x = mark.x + mark.w / 2;
+    if (i) {
+      const divider = cell.x - FOUR_CELL_GAP / 2;
+      line(divider, ruleY, divider, mark.y + mark.h + FOUR_NAME_GAP + labelSize(LABEL), {
         color: P.line,
         width: WEIGHT,
         alpha: a
       });
-    if (i === 0) factMark(x, 615 + FOUR_DY, { alpha: a });
-    if (i === 1) personMark(x, 610 + FOUR_DY, { color, alpha: a, size: 1.25 });
-    if (i === 2) gearMark(x, 615 + FOUR_DY, 28, { alpha: a });
-    if (i === 3) recordMark(x - 34, 571 + FOUR_DY, 68, 88, { alpha: a });
-    nameText(name, x, 690 + FOUR_DY, { color, alpha: a, set: "four" });
+    }
+    if (i === 0) factMark(x, mark.y + 44, { alpha: a });
+    if (i === 1) personMark(x, mark.y + 46, { color, alpha: a, size: 1.25 });
+    if (i === 2) gearMark(x, mark.y + 44, 28, { alpha: a });
+    if (i === 3) recordMark(mark.x, mark.y, 68, 88, { alpha: a });
+    nameText(name, nameBox.x + nameBox.w / 2, nameBox.y + nameBox.h / 2, {
+      color,
+      alpha: a,
+      set: "four"
+    });
   });
 }
 scenes["01"] = function(s, t) {
@@ -5073,7 +5100,7 @@ function boardStage(s, t, q) {
     );
   });
 }
-var FOUR_X2 = [480, 800, 1120, 1440];
+var FOUR_X = [480, 800, 1120, 1440];
 function changeStage(s, t, q) {
   if (q <= 0) return;
   const four = ids20(s, ["subject", "definition", "criterion", "cutoff"]), [discussion, changes, said] = ids20(s, ["discussion", "changes", "said"]), lead = q * arrive(t, Math.min(discussion, four[0]));
@@ -5102,11 +5129,11 @@ function changeStage(s, t, q) {
     // label had given the cutoff a second name). Four characters, as 「比较标准」, in its 320 px cell.
     L("截止时点", "Time cutoff")
   ].forEach((name, i) => {
-    nameText(name, FOUR_X2[i], 470, {
+    nameText(name, FOUR_X[i], 470, {
       alpha: q * listArrive(t, four, i),
       set: "changed"
     });
-    link(FOUR_X2[i] - 100, 520, FOUR_X2[i] + 100, 520, {
+    link(FOUR_X[i] - 100, 520, FOUR_X[i] + 100, 520, {
       color: P.ink,
       width: WEIGHT,
       alpha: moved,

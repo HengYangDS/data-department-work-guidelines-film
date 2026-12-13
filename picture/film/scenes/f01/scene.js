@@ -362,50 +362,80 @@ function workStage(s, t, q) {
 
 /* The four things the guidelines keep apart: four columns that never merge, the dividers drawn as "tell apart" is
  * said. Facts and evidence share the blue of what is observed or recorded and are told apart by their marks: an
- * observed point, and a record that holds such points. */
-const FOUR_X = [510, 810, 1110, 1410],
-  // The group stands 15 px lower than first composed, so its opening state, the guidelines and their rule alone, keeps
-  // its box within 50 px of y 510 (D-70); its dividers end 10 px higher, so 02's opening thought, which this stage
-  // holds into, keeps its whole within the frame audit's 78 px of y 500.
-  FOUR_DY = 15;
-function fourStage(s, t, q) {
-  if (q <= 0) return;
-  const head = q * arrive(t, at(s, "guidelines")),
-    apart = at(s, "apart");
-  documentMark(960 - 34, 360 + FOUR_DY, 68, 86, { alpha: head, rows: 3 });
-  // The name stands 12 px under the beat ring that swells round the document (its 10 px clearance).
-  nameText(L("数据部门工作指南", "Data Department Work Guidelines"), 960, 500 + FOUR_DY, {
-    alpha: head,
-  });
-  line(FOUR_X[0] - 150, 540 + FOUR_DY, FOUR_X[3] + 150, 540 + FOUR_DY, {
-    color: P.line,
-    width: WEIGHT,
-    alpha: head,
-  });
-  // "Tell apart": the guidelines' document beats, and the columns follow, each divider with its column's name.
-  beats(t, 960, 403 + FOUR_DY, 70, [apart], { alpha: head });
-  const things = ids(s, ["facts", "responsibility", "action", "evidence"]);
-  [
+ * observed point, and a record that holds such points. The stage is composed from its marks' boxes and their relations
+ * (layout-sheet.md); only its top and its declared gaps are numbers here. */
+const FOUR_TOP = 375, // the document's top
+  FOUR_NAME_GAP = 22, // a name's gap under its mark
+  FOUR_LINE_GAP = 26, // the header's name to the rule under it
+  FOUR_ROW_GAP = 31, // the rule to the columns' marks
+  FOUR_CELL_GAP = 212, // between column cells
+  FOUR_RULE_PAD = 150, // the rule's reach beyond the row
+  FOUR_MARKS = [box(64, 88), box(58, 88), box(74, 88), box(68, 88)],
+  FOUR_NAMES = [
     [L("事实", "Facts"), P.evidence],
     [L("责任", "Responsibility"), P.authority],
     [L("行动", "Action"), P.ink],
     [L("证据", "Evidence"), P.ink],
-  ].forEach(([name, color], i) => {
+  ];
+function fourStage(s, t, q) {
+  if (q <= 0) return;
+  const head = q * arrive(t, at(s, "guidelines")),
+    apart = at(s, "apart"),
+    guideName = L("数据部门工作指南", "Data Department Work Guidelines"),
+    guide = place(
+      column([box(68, 86), box(measure(guideName, LABEL), labelSize(LABEL))], {
+        gap: FOUR_NAME_GAP,
+        align: "center",
+      }),
+      { centerX: SCREEN.w / 2, y: FOUR_TOP },
+    ),
+    [docCell, guideNameCell] = guide.cells;
+  documentMark(docCell.x, docCell.y, docCell.w, docCell.h, { alpha: head, rows: 3 });
+  nameText(guideName, guideNameCell.x + guideNameCell.w / 2, guideNameCell.y + guideNameCell.h / 2, {
+    alpha: head,
+  });
+  const ruleY = guide.y + guide.h + FOUR_LINE_GAP;
+  // "Tell apart": the guidelines' document beats, and the columns follow, each divider with its column's name.
+  beats(t, docCell.x + docCell.w / 2, docCell.y + docCell.h / 2, 70, [apart], { alpha: head });
+  const things = ids(s, ["facts", "responsibility", "action", "evidence"]),
+    cells = FOUR_NAMES.map(([name], i) =>
+      column([FOUR_MARKS[i], box(measure(name, LABEL), labelSize(LABEL))], {
+        gap: FOUR_NAME_GAP,
+        align: "center",
+      }),
+    ),
+    cols = place(row(cells, { gap: FOUR_CELL_GAP }), {
+      centerX: SCREEN.w / 2,
+      y: ruleY + FOUR_ROW_GAP,
+    });
+  line(cols.x - FOUR_RULE_PAD, ruleY, cols.x + cols.w + FOUR_RULE_PAD, ruleY, {
+    color: P.line,
+    width: WEIGHT,
+    alpha: head,
+  });
+  cols.cells.forEach((cell, i) => {
     const a = q * listArrive(t, things, i),
-      x = FOUR_X[i];
-    if (i)
-      line(x - 150, 540 + FOUR_DY, x - 150, 710 + FOUR_DY, {
+      [name, color] = FOUR_NAMES[i],
+      mark = { ...cell.cells[0], x: cell.x + cell.cells[0].x, y: cell.y + cell.cells[0].y },
+      nameBox = { ...cell.cells[1], x: cell.x + cell.cells[1].x, y: cell.y + cell.cells[1].y },
+      x = mark.x + mark.w / 2;
+    if (i) {
+      const divider = cell.x - FOUR_CELL_GAP / 2;
+      line(divider, ruleY, divider, mark.y + mark.h + FOUR_NAME_GAP + labelSize(LABEL), {
         color: P.line,
         width: WEIGHT,
         alpha: a,
       });
-    // The marks stand 25 px and the names 50 px higher than first composed, the dividers 50 px shorter, so the whole
-    // set's box keeps within 50 px of y 510 once all four stand (fourth pass).
-    if (i === 0) factMark(x, 615 + FOUR_DY, { alpha: a });
-    if (i === 1) personMark(x, 610 + FOUR_DY, { color, alpha: a, size: 1.25 });
-    if (i === 2) gearMark(x, 615 + FOUR_DY, 28, { alpha: a });
-    if (i === 3) recordMark(x - 34, 571 + FOUR_DY, 68, 88, { alpha: a });
-    nameText(name, x, 690 + FOUR_DY, { color, alpha: a, set: "four" });
+    }
+    if (i === 0) factMark(x, mark.y + 44, { alpha: a });
+    if (i === 1) personMark(x, mark.y + 46, { color, alpha: a, size: 1.25 });
+    if (i === 2) gearMark(x, mark.y + 44, 28, { alpha: a });
+    if (i === 3) recordMark(mark.x, mark.y, 68, 88, { alpha: a });
+    nameText(name, nameBox.x + nameBox.w / 2, nameBox.y + nameBox.h / 2, {
+      color,
+      alpha: a,
+      set: "four",
+    });
   });
 }
 
