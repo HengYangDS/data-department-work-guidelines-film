@@ -4,6 +4,15 @@ All notable changes to the DDWG introduction films and their build are recorded 
 
 ## [Unreleased]
 
+### Changed
+
+- The repository runs ETHOS 0.2.0-beta.15 instead of 0.2.0-beta.14, pinned by the release's Linux
+  and macOS rows. From this release on, `ethos land --release` takes no `--tag` and derives the tag
+  name from `VERSION`, so the next release runs it without one. `uv.lock` again excludes Windows,
+  as the owner's removal of Windows on 25 November 2026 holds: the December edition dropped the
+  `environments` key that had carried it. The CI projection moved no pin (OpenSpec Change
+  `rebind-ethos-beta-15`).
+
 ### Fixed
 
 - The repository's tasks run the Python 3.14 that `requires-python` declares, where they asked for
