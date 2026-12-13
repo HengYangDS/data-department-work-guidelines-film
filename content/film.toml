@@ -270,14 +270,6 @@ listener = "Yang HENG"
 date = "2026-12-14 04:52 CST"
 note = "Owner-words D-182, his words verbatim: 「两段都行」. The recognizer hears 'an' at 1.28–1.36 s of the take he heard as 'The decision and analysis supports'; the clip ear-check/en-09.1.wav in the films fork's session folder, made from this take."
 
-[[narration.heard]]
-edition = "en"
-thought = "14.1"
-take = "ac1ed1f5862ef4fad46befca294742120aed76b9e594156ffdde6ef100d3377b"
-lines = ["clarity"]
-listener = "Yang HENG"
-date = "2026-11-24 13:47 CST"
-note = "Owner-words D-47, his words verbatim: 「都清楚」 (with D-46, 13:03: 「1 交给你的耳朵」). One of the seven takes under the clarity line sent at 13:06; the clip trial-fused/ear-check/en-14.1.m4a, made from this take. Recorded by the films session on 26 November 2026 about 04:25 under D-47 and D-50 (「1 单句交给耳朵」, 2026-11-24 15:39)."
 
 [[narration.heard]]
 edition = "en"
