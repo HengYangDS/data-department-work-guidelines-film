@@ -45,6 +45,11 @@ row, a column, a stack, a centred band — and returns each mark's box. The scen
 edges and the declared gaps remain parameters. It is film-local: the engine gains nothing, and if a later engine
 Change offers the same primitive the film adopts it and this module goes.
 
+Surveyed before writing (2026-12-14, `tool-survey "derived layout primitive for picture composition"`): the deployed
+skills that matched address web UI library choice and screenshot review, not frame composition; the market and CLI
+lists offered nothing for a canvas composition inside this film; the engine's picture gate names a "layout primitive"
+but ships none. The module is therefore written here.
+
 ### Decision 3: 01.6's name stays, joined to its series
 
 「今天这份更正后的序列」 names the drawn series it is joined to by a line (`:243-248`); it is a name of a drawn

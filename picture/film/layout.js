@@ -1,0 +1,57 @@
+/* Layout: a group of marks placed from their measured boxes and one declared relation.
+
+ * A mark states its own box — a name its measured width and line height, a card its content's size, a chart its
+ * data's span — and a group says how its marks stand to each other: in a row, in a column, at one gap. `place` puts
+ * the group on the screen by an edge or a centre. No mark's x or y is typed where it is drawn: a scene places groups
+ * and draws each mark at the box the group gave it (T-13, the owner's 「全局性地，禁止手动坐标」, 2026-12-04 14:04:04).
+ */
+
+/** The frame every group is placed on. */
+export const SCREEN = Object.freeze({ w: 1920, h: 1080 });
+
+/** A mark's measured box. */
+export const box = (w, h) => ({ w, h });
+
+/** A row: the cells side by side, one gap between neighbours, aligned by their tops, middles or bottoms. */
+export function row(cells, { gap = 0, align = "top" } = {}) {
+  const h = Math.max(0, ...cells.map((c) => c.h));
+  let x = 0;
+  const placed = cells.map((c) => {
+    const y = align === "middle" ? (h - c.h) / 2 : align === "bottom" ? h - c.h : 0;
+    const cell = { ...c, x, y };
+    x += c.w + gap;
+    return cell;
+  });
+  return { w: Math.max(0, x - gap), h, cells: placed };
+}
+
+/** A column: the cells stacked, one gap between neighbours, aligned by their lefts, centres or rights. */
+export function column(cells, { gap = 0, align = "left" } = {}) {
+  const w = Math.max(0, ...cells.map((c) => c.w));
+  let y = 0;
+  const placed = cells.map((c) => {
+    const x = align === "center" ? (w - c.w) / 2 : align === "right" ? w - c.w : 0;
+    const cell = { ...c, x, y };
+    y += c.h + gap;
+    return cell;
+  });
+  return { w, h: Math.max(0, y - gap), cells: placed };
+}
+
+/** The group on the screen: at an edge, or centred on a line; every cell moves with it. */
+export function place(group, { x = null, y = null, centerX = null, centerY = null } = {}) {
+  const at = centerX === null ? (x ?? 0) : centerX - group.w / 2;
+  const down = centerY === null ? (y ?? 0) : centerY - group.h / 2;
+  return {
+    ...group,
+    x: at,
+    y: down,
+    cells: group.cells.map((c) => ({ ...c, x: c.x + at, y: c.y + down })),
+  };
+}
+
+/** A group's centre, for a mark that hangs from it. */
+export const middleOf = (group) => ({
+  x: group.x + group.w / 2,
+  y: group.y + group.h / 2,
+});
