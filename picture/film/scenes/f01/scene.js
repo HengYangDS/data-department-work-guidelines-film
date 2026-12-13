@@ -233,7 +233,8 @@ function thenStage(s, t, q) {
   });
   // Today's corrected series, the whole series as it stands (ink, with its corrected stretch in rust), is named in ink
   // at the end of the row of open places and joined down to it; the way from it to the open places is refused, the
-  // cross carrying the refusal on a solid way.
+  // cross carrying the refusal on a solid way. Decision 3 (design-scene-01-on-its-own-marks): this name is kept — it
+  // names the drawn series it is joined to, not a statement.
   const todayIn = q * arrive(t, today),
     thenIn = q * arrive(t, then),
     name = L("今天这份更正后的序列", "Today’s corrected series"),
@@ -315,26 +316,10 @@ function workStage(s, t, q) {
     },
     { color: P.line, width: WEIGHT, alpha: bracket },
   );
-  // The line builds one part ahead of the voice, in either edition's order: each part stands at the second level from
-  // the words of the part before it (the first from its own) and steps to full ink on its own words. Pass 041a: whole
-  // at the second level from its first words, the line showed 「在明确的限度内」 and 「可以依靠」 1.74 s and 2.86 s before
-  // their words, and "within clear limits" 1.55 s, over the film's lead of 1.5 s within a clause.
-  const parts = en
-      ? ["Explained, ", "checked ", "and relied on ", "within clear limits"]
-      : ["能够解释、", "经得起核查、", "在明确的限度内", "可以依靠"],
-    whole = parts.join("").trim();
-  let left = 960 - measure(whole) / 2;
-  parts.forEach((part, k) => {
-    text(part, left, 650 + WORK_DY, LABEL, {
-      alpha:
-        q *
-        arrive(t, quality[Math.max(0, k - 1)]) *
-        mix(SECOND, 1, ramp(t, quality[k] - 0.1, 0.35)),
-      whole,
-      set: "qualities",
-    });
-    left += measure(part);
-  });
+  // Decision 4 (design-scene-01-on-its-own-marks): the clause 「能够解释、经得起核查、在明确的限度内可以依靠」 is the
+  // narration's own sentence and stays with the caption; the bracket above is the drawn mark, and the three outputs,
+  // their marks and their names are the picture's half. If this stage reads thin, the answer is the outputs'
+  // arrangement, not the words back.
 }
 
 /* The four things the guidelines keep apart: four columns that never merge, the dividers drawn as "tell apart" is

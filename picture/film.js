@@ -2203,16 +2203,6 @@ function workStage(s, t, q) {
     },
     { color: P.line, width: WEIGHT, alpha: bracket2 }
   );
-  const parts = en ? ["Explained, ", "checked ", "and relied on ", "within clear limits"] : ["能够解释、", "经得起核查、", "在明确的限度内", "可以依靠"], whole = parts.join("").trim();
-  let left = 960 - measure(whole) / 2;
-  parts.forEach((part, k) => {
-    text(part, left, 650 + WORK_DY, LABEL, {
-      alpha: q * arrive(t, quality[Math.max(0, k - 1)]) * mix(SECOND, 1, ramp(t, quality[k] - 0.1, 0.35)),
-      whole,
-      set: "qualities"
-    });
-    left += measure(part);
-  });
 }
 var FOUR_X = [510, 810, 1110, 1410];
 var FOUR_DY = 15;
