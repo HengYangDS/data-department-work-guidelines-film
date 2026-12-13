@@ -1,0 +1,44 @@
+# Proposal: scene 01 on its own marks
+
+## Why
+
+The owner rejected the fused film's picture as 「文字堆砌」, 「文字站在画面该在的位置」, and set
+「全局性地，禁止手动坐标」 (D-101, 2026-12-02; T-13, 2026-12-04 `14:04:04`). Scene 01 opens the film and is the first
+executed draft of its picture.
+
+The two defects recorded against the 6 December round-9 stills were investigated on 2026-12-13
+(`filmkit/build/runtime/work/films-session/fused-picture/scene-01-two-defects-2026-12-13.md`, 189 lines): round 9's
+stills never entered the film, and the two named instances do not stand in the released `picture/film/scenes/f01/scene.js`.
+What does stand is the kind they belong to: two places set a narration clause as free-standing text (01.6's
+「今天这份更正后的序列」 at `scene.js:239-242`; 01.7's qualities clause at `scene.js:322-337`), and every mark is placed
+by a typed coordinate (`CARD` line 45, `OUTPUT_X` line 256, `FOUR_X` line 343, `WORK_DY` line 260, `FOUR_DY` line 347).
+
+## What Changes
+
+- Scene 01 is rebuilt on the released scene as its base — not round 9's direction — through a layout primitive that
+  derives each mark's place from measured content and declared relations; the typed coordinates the scene composes
+  with are replaced.
+- The two text places each carry a decision recorded in the code beside them: 01.6's name is kept as the name of the
+  drawn series it is joined to; 01.7's clause is answered by the drawn bracket that already groups the three outputs,
+  with the clause left to the caption.
+- The pass is measured by the brief's acceptance (`§3.3`): within a stage no mark moves between states unless the
+  narration names the movement; every legible string is listed beside the mark it names and the sentence that says
+  it; the caption stays whole in every frame; both editions' `check-picture` pass with no gated finding; an
+  independent frame judge sees the stills and a motion test before the owner, whose eye decides.
+- Out of scope: the other 28 scenes; the narration (approved 2026-12-06, unchanged); the engine's thresholds and
+  checks; the release (its own lane).
+
+## Capabilities
+
+### New Capabilities
+
+None.
+
+### Modified Capabilities
+
+None.
+
+## Impact
+
+- `picture/film/scenes/f01/scene.js` and the layout module it gains under `picture/film/`.
+- Both editions' picture rebuild and `check-picture` records; no script, soundtrack or narration change.

@@ -1,0 +1,72 @@
+# Design: scene 01 on its own marks
+
+## Context
+
+The released scene 01 (`ddwg-film` `28f7a238`, `picture/film/scenes/f01/scene.js`, 409 lines) draws four canvas
+stages cut on anchors: `caseStage` 54–150, `thenStage` 160–251, `workStage` 261–338, `fourStage` 348–387. Every mark
+sits at a typed number; the two places the brief names set a narration clause as text (`:239-242`, `:322-337`).
+
+The brief (`build/runtime/work/films-session/fused-picture/scene-01-two-defects-2026-12-13.md`) states the base, the
+owner's words that bound the pass, and what a fix must show (§3.2, §3.3). The film's own design language
+(`fused-picture/design-method/design-language.md`) adds the method: one focus, three weights, colour roles, motion as
+argument, and a frame that adds the half the sentence does not say.
+
+The engine's picture gate already holds names to a layout rule (`picture/rules/names.mjs`: every legible name is
+placed by a layout primitive, at one gap from its mark), and the frame audits measure balance, mass, sparse runs and
+sync — so a pass that only moves numbers still has to pass those.
+
+## Goals / Non-Goals
+
+**Goals**
+
+- Scene 01's marks are placed by a primitive that derives position from measured content and declared relations; no
+  mark's x or y is typed into the scene.
+- No narration sentence or clause stands on screen as a statement; text names a drawn mark beside it.
+- The caption is whole in every frame of the captioned edition (D-87).
+- Both editions' `check-picture` pass with no gated finding; an independent frame judge passes the stills and a
+  motion test before the owner sees them.
+
+**Non-Goals**
+
+- The other 28 scenes; the narration; the engine's checks and thresholds; the release.
+
+## Decisions
+
+### Decision 1: the released scene is the base
+
+Round 9's stills never entered the film and their files are gone; the brief's Decision of 2026-12-13 is to build on
+the released scene. Its composition, marks and stage cuts stay; what changes is how their places are derived and
+what the two text places do.
+
+### Decision 2: one layout primitive, inside the film
+
+A small module under `picture/film/` builds a group's marks from their measured boxes and a declared relation — a
+row, a column, a stack, a centred band — and returns each mark's box. The scene composes through it; the canvas
+edges and the declared gaps remain parameters. It is film-local: the engine gains nothing, and if a later engine
+Change offers the same primitive the film adopts it and this module goes.
+
+### Decision 3: 01.6's name stays, joined to its series
+
+「今天这份更正后的序列」 names the drawn series it is joined to by a line (`:243-248`); it is a name of a drawn
+thing, not a statement. Kept, with this reason recorded beside the code.
+
+### Decision 4: 01.7's clause is left to the caption
+
+The bracket over the three outputs is the drawn mark; the three outputs, their marks and their names are the
+picture's half of the sentence. The clause 「能够解释、经得起核查、在明确的限度内可以依靠」 is the narration's own
+sentence and stays with the caption; it is not drawn as a line of text. If the stage reads thin without it, the
+answer is the three outputs' arrangement, not the words back.
+
+## Risks / Trade-offs
+
+- **A second layout system.** The module stays the only way scene 01 places marks; if it grows into a general system
+  without a second consumer, the engine's own primitive is the place for it.
+- **The frame audits can refuse the new arrangement** (off-centre mass, sparse runs, sync). They are the guard, and
+  the pass answers them in the picture, not by moving thresholds.
+- **The owner's eye decides.** A rejected pass is recorded with what was tried and what the next pass changes.
+
+## Acceptance
+
+The brief's §3.3, measured: mark positions across states (0 px except named movement); the legible-strings list
+beside marks and sentences; the caption band whole; both editions' `check-picture` pass; an independent frame judge;
+the owner's eye.
