@@ -2,7 +2,7 @@
 
 ## 1. The layout primitive and the scene
 
-- [ ] 1.1 Add the layout primitive under `picture/film/`: a group of measured boxes and a declared relation (row,
+- [x] 1.1 Add the layout primitive under `picture/film/`: a group of measured boxes and a declared relation (row,
       column, stack, centred band) in, every mark's box out. Unit-tested in the film's test setup. Done when a test
       shows derived positions for given content and no caller passes an x or y.
 - [ ] 1.2 Rebuild `caseStage` on the primitive: card, chart, names, links and tags placed through it, the stage's
