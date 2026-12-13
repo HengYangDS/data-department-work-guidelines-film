@@ -264,11 +264,11 @@ speaking_rate_limit = { en = 6.90 }
 [[narration.heard]]
 edition = "en"
 thought = "09.1"
-take = "76ac6a996a36ee3dab82586024274d1200bcaa04fd084225884f39b35742d441"
+take = "fc218731b042c7b05a6cc71baebf85b98b7c141c5adcc1ce1be9bfe8bec6bbb4"
 lines = ["units"]
 listener = "Yang HENG"
-date = "2026-11-24 12:37 CST"
-note = "Owner-words D-44, his words verbatim: 「识别器不准。我听起来没问题」. Heard as the approved 'The decision an analysis supports' where the recognizer heard 'and'; the clip trial-fused/ear-check/en-09.1.m4a, made from this take."
+date = "2026-12-14 04:52 CST"
+note = "Owner-words D-182, his words verbatim: 「两段都行」. The recognizer hears 'an' at 1.28–1.36 s of the take he heard as 'The decision and analysis supports'; the clip ear-check/en-09.1.wav in the films fork's session folder, made from this take."
 
 [[narration.heard]]
 edition = "en"
@@ -345,11 +345,11 @@ note = "Owner-words D-44, his words verbatim: 「识别器不准。我听起来�
 [[narration.heard]]
 edition = "zh"
 thought = "21.3"
-take = "9f9623272e9ffe238e4d26cffafb2bde8905bce0613afa93a804fa590c82ab9e"
+take = "8a14fdb16483772ce2206bb7662adee3c5c0e82dfc778084c7aff7d3eaeff58"
 lines = ["units"]
 listener = "Yang HENG"
-date = "2026-11-24 12:37 CST"
-note = "Owner-words D-44, his words verbatim: 「识别器不准。我听起来没问题」. Heard as the approved 记入 where the recognizer heard 记录; the clip trial-fused/ear-check/zh-21.3.m4a, made from this take."
+date = "2026-12-14 04:52 CST"
+note = "Owner-words D-182, his words verbatim: 「两段都行」. The recognizer hears 「入」 at 7.84–7.92 s of the take he heard as 「记录」; the clip ear-check/zh-21.3.wav in the films fork's session folder, made from this take."
 
 [[narration.heard]]
 edition = "zh"
