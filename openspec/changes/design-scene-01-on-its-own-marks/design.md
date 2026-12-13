@@ -50,10 +50,14 @@ skills that matched address web UI library choice and screenshot review, not fra
 lists offered nothing for a canvas composition inside this film; the engine's picture gate names a "layout primitive"
 but ships none. The module is therefore written here.
 
-### Decision 3: 01.6's name stays, joined to its series
+### Decision 3: a name is the drawn thing's own, not the spoken clause
 
-「今天这份更正后的序列」 names the drawn series it is joined to by a line (`:243-248`); it is a name of a drawn
-thing, not a statement. Kept, with this reason recorded beside the code.
+A string that repeats a spoken clause verbatim is a second copy of the narration, not a name, however close it sits
+to its mark. Measured on 2026-12-14 through the engine's headless runtime, scene 01 drew three such strings: the
+series' `今天这份更正后的序列`, the bracket's `更正之前作出的决策` and the open places' `可以获得的数值`. Each is now the
+mark's own name — `更正后的序列`, `决策时刻`, `当时可得` — while the spoken words stay with the caption, and each keeps
+the spoken anchor that times its arrival. The series' name stays joined to its series by a line, as before; only the
+words change, and with them the reading that the caption, not the frame, carries the sentence.
 
 ### Decision 4: 01.7's clause is left to the caption
 

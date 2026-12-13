@@ -269,7 +269,9 @@ function thenStage(s, t, q) {
     },
     { color: P.authority, width: WEIGHT, alpha: decIn },
   );
-  nameText(L("更正之前作出的决策", "Decisions made before the correction"), d1, under + 40, {
+  // The name is the bracket's own, not the clause it is spoken under (Decision 3): a string that repeats a spoken
+  // clause is a second copy of the narration, not a name.
+  nameText(L("决策时刻", "Decision moments"), d1, under + 40, {
     color: P.authority,
     alpha: decIn,
   });
@@ -286,17 +288,18 @@ function thenStage(s, t, q) {
     },
     { color: P.evidence, width: WEIGHT, alpha: need, dash: [8, 7] },
   );
-  nameText(L("可以获得的数值", "Values available"), d1, RING_Y - 46, {
+  nameText(L("当时可得", "Available then"), d1, RING_Y - 46, {
     color: P.evidence,
     alpha: q * arrive(t, available),
   });
   // Today's corrected series, the whole series as it stands (ink, with its corrected stretch in rust), is named in ink
   // at the end of the row of open places and joined down to it; the way from it to the open places is refused, the
-  // cross carrying the refusal on a solid way. Decision 3 (design-scene-01-on-its-own-marks): this name is kept — it
-  // names the drawn series it is joined to, not a statement.
+  // cross carrying the refusal on a solid way. Decision 3 (design-scene-01-on-its-own-marks): the name is the drawn
+  // series' own, 「更正后的序列」, not the spoken clause 「今天这份更正后的序列」: a name that repeats the narration's
+  // clause is a second copy of it, and the spoken 今天 belongs to the caption.
   const todayIn = q * arrive(t, today),
     thenIn = q * arrive(t, then),
-    name = L("今天这份更正后的序列", "Today’s corrected series"),
+    name = L("更正后的序列", "The corrected series"),
     nameLeft = d2 + THEN_TODAY_GAP,
     foot = c.revised(nameLeft + 60, nameLeft + 60)[0][1];
   nameText(name, nameLeft, RING_Y, { align: "left", alpha: todayIn });

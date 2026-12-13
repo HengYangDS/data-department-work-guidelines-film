@@ -2203,7 +2203,7 @@ function thenStage(s, t, q) {
     },
     { color: P.authority, width: WEIGHT, alpha: decIn }
   );
-  nameText(L("更正之前作出的决策", "Decisions made before the correction"), d1, under + 40, {
+  nameText(L("决策时刻", "Decision moments"), d1, under + 40, {
     color: P.authority,
     alpha: decIn
   });
@@ -2219,11 +2219,11 @@ function thenStage(s, t, q) {
     },
     { color: P.evidence, width: WEIGHT, alpha: need, dash: [8, 7] }
   );
-  nameText(L("可以获得的数值", "Values available"), d1, RING_Y - 46, {
+  nameText(L("当时可得", "Available then"), d1, RING_Y - 46, {
     color: P.evidence,
     alpha: q * arrive(t, available)
   });
-  const todayIn = q * arrive(t, today), thenIn = q * arrive(t, then), name = L("今天这份更正后的序列", "Today’s corrected series"), nameLeft = d2 + THEN_TODAY_GAP, foot = c.revised(nameLeft + 60, nameLeft + 60)[0][1];
+  const todayIn = q * arrive(t, today), thenIn = q * arrive(t, then), name = L("更正后的序列", "The corrected series"), nameLeft = d2 + THEN_TODAY_GAP, foot = c.revised(nameLeft + 60, nameLeft + 60)[0][1];
   nameText(name, nameLeft, RING_Y, { align: "left", alpha: todayIn });
   link(nameLeft + 60, RING_Y + 34, nameLeft + 60, foot - 12, {
     color: P.line,

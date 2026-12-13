@@ -38,9 +38,9 @@ is cut before the render (T-13, 2026-12-05).
 | chart held whole (axes, published, corrected, republication) | prices (carried) | chart band, the stage's width | fills the stage frame |
 | pulse on the published history | department 数据部门的工作 / The Data Department | the published path | drawn on the chart |
 | 信号 / Signals | signals 信号 / signals | name | attached above the published curve at its right |
-| decisions bracket + 更正之前作出的决策 / Decisions made before the correction | decisions 更正之前作出的决策 / decisions made before the correction | bracket + name | under the time axis, spanning the decisions' times |
-| open places (rings + stems) + 可以获得的数值 / Values available | each-time 每个决策时刻 / each decision time; available 可以获得的数值 / values available | rings at each decision's time | one column per decision time, above both curves |
-| today's series name 今天这份更正后的序列 / Today’s corrected series + link | today 今天这份更正后的序列 / Today's corrected series | name + link | attached right of the last open place, joined down to the series; **kept, Decision 3** |
+| decisions bracket + 决策时刻 / Decision moments | decisions 更正之前作出的决策 / decisions made before the correction | bracket + name | under the time axis, spanning the decisions' times; the name is the bracket's own, not the spoken clause (Decision 3) |
+| open places (rings + stems) + 当时可得 / Available then | each-time 每个决策时刻 / each decision time; available 可以获得的数值 / values available | rings at each decision's time | one column per decision time, above both curves; the name is the marks' own, not the spoken clause (Decision 3) |
+| today's series name 更正后的序列 / The corrected series + link | today 今天这份更正后的序列 / Today's corrected series | name + link | attached right of the last open place, joined down to the series; the spoken 今天 stays with the caption (Decision 3) |
 | refusal line + cross | then 当时能够知道什么 / what was knowable then | line + cross | from the series name to the open places |
 
 ## workStage
