@@ -200,28 +200,29 @@ export function documentMark(x, y, w, h, { alpha = 1, color = P.ink, rows = 3 } 
       ctx.closePath();
     };
   fill(outline, { color: P.row, alpha });
+  // A document at the engine's frame size (120 x 100, `seat-marks.mjs` FRAME) is a frame, and the seat check names a
+  // frame only when it holds a mark inside it: drawn in the outline's path, the scene's one frame held nothing and
+  // waited 1.97 s for its own name to be accepted (2026-12-14). Its written lines are their own shapes. A smaller
+  // document is drawn as one stroke, since a separate line shape there would stand as a mark of its own before its name.
+  const frame = w >= 120 && h >= 100,
+    lines = () => {
+      for (let i = 0; i < rows; i++) {
+        const ry = y + h * (0.32 + (i * 0.5) / Math.max(1, rows));
+        ctx.moveTo(x + w * 0.18, ry);
+        ctx.lineTo(x + w * (i % 2 ? 0.6 : 0.8), ry);
+      }
+    };
   stroke(
     () => {
       outline();
       ctx.moveTo(x + w - c, y);
       ctx.lineTo(x + w - c, y + c);
       ctx.lineTo(x + w, y + c);
+      if (!frame) lines();
     },
     { color, width: WEIGHT, alpha },
   );
-  // The written lines are their own shapes: a document this large is a frame, and the engine's seat check names a frame
-  // only when it holds a mark inside it (2026-12-14: drawn in the outline's path, the frame held nothing and waited
-  // 1.97 s for its own name to be accepted).
-  stroke(
-    () => {
-      for (let i = 0; i < rows; i++) {
-        const ry = y + h * (0.32 + (i * 0.5) / Math.max(1, rows));
-        ctx.moveTo(x + w * 0.18, ry);
-        ctx.lineTo(x + w * (i % 2 ? 0.6 : 0.8), ry);
-      }
-    },
-    { color, width: WEIGHT, alpha },
-  );
+  if (frame) stroke(lines, { color, width: WEIGHT, alpha });
 }
 export function tableMark(x, y, w, h, { alpha = 1, rows = 3, cols = 3 } = {}) {
   box(x, y, w, h, { fill: P.row, alpha, radius: 6 });

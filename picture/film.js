@@ -1409,25 +1409,24 @@ function documentMark(x, y, w, h, { alpha = 1, color = P.ink, rows = 3 } = {}) {
     ctx.closePath();
   };
   fill(outline, { color: P.row, alpha });
+  const frame = w >= 120 && h >= 100, lines = () => {
+    for (let i = 0; i < rows; i++) {
+      const ry = y + h * (0.32 + i * 0.5 / Math.max(1, rows));
+      ctx.moveTo(x + w * 0.18, ry);
+      ctx.lineTo(x + w * (i % 2 ? 0.6 : 0.8), ry);
+    }
+  };
   stroke(
     () => {
       outline();
       ctx.moveTo(x + w - c, y);
       ctx.lineTo(x + w - c, y + c);
       ctx.lineTo(x + w, y + c);
+      if (!frame) lines();
     },
     { color, width: WEIGHT, alpha }
   );
-  stroke(
-    () => {
-      for (let i = 0; i < rows; i++) {
-        const ry = y + h * (0.32 + i * 0.5 / Math.max(1, rows));
-        ctx.moveTo(x + w * 0.18, ry);
-        ctx.lineTo(x + w * (i % 2 ? 0.6 : 0.8), ry);
-      }
-    },
-    { color, width: WEIGHT, alpha }
-  );
+  if (frame) stroke(lines, { color, width: WEIGHT, alpha });
 }
 function tableMark(x, y, w, h, { alpha = 1, rows = 3, cols = 3 } = {}) {
   box(x, y, w, h, { fill: P.row, alpha, radius: 6 });
