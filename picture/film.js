@@ -2269,7 +2269,7 @@ function thenStage(s, t, q) {
   line(from, middle, to, middle, { color: P.line, width: WEIGHT, alpha: thenIn });
   cross((from + to) / 2, middle, 26, { alpha: thenIn, width: WEIGHT });
 }
-var WORK_TOP = 330;
+var WORK_TOP = 375;
 var WORK_SIGNAL_GAP = 44;
 var WORK_RAIL_GAP = 24;
 var WORK_CELL_GAP = 213;
@@ -2277,6 +2277,7 @@ var WORK_BRACKET_GAP = 20;
 var WORK_BRACKET_PAD = 150;
 var WORK_MARKS = [box2(92, 58), box2(80, 58), box2(58, 58)];
 var WORK_NAMES = [L("判断", "Judgments"), L("数据资产", "Data assets"), L("行动", "Actions")];
+var WORK_WORDS = ["judgments", "assets", "actions", "explained", "checked", "relied", "limits"];
 function workStage(s, t, q) {
   if (q <= 0) return;
   const signal = q, signalName = L("信号", "Signals"), signalGroup = column([box2(120, 52), box2(measure(signalName, LABEL), labelSize(LABEL))], {
@@ -2300,7 +2301,8 @@ function workStage(s, t, q) {
   link(SCREEN.w / 2, signalAt.y + signalAt.h + WAY_PAD, SCREEN.w / 2, railY, {
     color: P.line,
     width: WEIGHT,
-    alpha: signal
+    alpha: signal,
+    draw: { t, at: Math.min(...ids(s, WORK_WORDS)) + STAGE_CUT }
   });
   const outs = ids(s, ["judgments", "assets", "actions"]), firstOut = Math.min(...outs), cells = WORK_NAMES.map(
     (name, i) => column([WORK_MARKS[i], box2(measure(name, LABEL), labelSize(LABEL))], {
@@ -2317,16 +2319,16 @@ function workStage(s, t, q) {
     alpha: rail
   });
   outRow.cells.forEach((cell, i) => {
-    const a = q * listArrive(t, outs, i), mark = { ...cell.cells[0], x: cell.x + cell.cells[0].x, y: cell.y + cell.cells[0].y }, nameBox2 = { ...cell.cells[1], x: cell.x + cell.cells[1].x, y: cell.y + cell.cells[1].y }, x = mark.x + mark.w / 2;
+    const a = q * listArrive(t, outs, i), ink = Math.max(q * PLACE, a), mark = { ...cell.cells[0], x: cell.x + cell.cells[0].x, y: cell.y + cell.cells[0].y }, nameBox2 = { ...cell.cells[1], x: cell.x + cell.cells[1].x, y: cell.y + cell.cells[1].y }, x = mark.x + mark.w / 2;
     link(x, railY, x, mark.y, {
       color: P.line,
       width: WEIGHT,
       alpha: a,
       draw: { t, at: outs[i] }
     });
-    if (i === 0) balanceMark(x, mark.y + 2 + 30, { alpha: a });
-    if (i === 1) tableMark(mark.x, mark.y + 1, 80, 56, { alpha: a });
-    if (i === 2) gearMark(x, mark.y + 29, 22, { alpha: a });
+    if (i === 0) balanceMark(x, mark.y + 2 + 30, { alpha: ink });
+    if (i === 1) tableMark(mark.x, mark.y + 1, 80, 56, { alpha: ink });
+    if (i === 2) gearMark(x, mark.y + 29, 22, { alpha: ink });
     nameText(WORK_NAMES[i], nameBox2.x + nameBox2.w / 2, nameBox2.y + nameBox2.h / 2, {
       alpha: a,
       set: "outputs"
@@ -2411,7 +2413,7 @@ function fourStage(s, t, q) {
 }
 scenes["01"] = function(s, t) {
   const first = voiceCut(s);
-  const needs = at(s, "simulates"), work = Math.min(...ids(s, ["judgments", "assets", "actions"])), four = at(s, "guidelines");
+  const needs = at(s, "simulates"), work = Math.min(...ids(s, WORK_WORDS)), four = at(s, "guidelines");
   caseStage(s, t, stageIn(t, first) * stageOut(t, needs));
   thenStage(s, t, stageIn(t, needs) * stageOut(t, work));
   workStage(s, t, stageIn(t, work) * stageOut(t, four));

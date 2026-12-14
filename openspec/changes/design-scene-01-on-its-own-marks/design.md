@@ -77,11 +77,13 @@ picture's half of the sentence. The clause 「能够解释、经得起核查、�
 sentence and stays with the caption; it is not drawn as a line of text. If the stage reads thin without it, the
 answer is the three outputs' arrangement, not the words back.
 
-The Chinese edition met that case: it says the qualities before the outputs, and cut on the qualities the signal
-stood alone for 3.4 s, high and thin (`check-picture:zh`, 2026-12-14). A bracket brought in early to fill the frame
-then waited 3.4 s for the outputs' names, which the engine refuses as a mark waiting for its name. The work stage
-therefore cuts in on its first output in both editions, and in Chinese the qualities are spoken over the chart and its
-lit signal, the stage before.
+The Chinese edition met that case: it says the qualities before the outputs. Cut on the qualities, the signal stood
+alone for 3.4 s, high and thin; a bracket brought in early waited 3.4 s for the outputs' names, which the engine
+refuses as a mark waiting for its name; held over the chart instead, the picture stood still 4.7 s against the
+reviewers' 3.5 s (`check-picture:zh`, 2026-12-14, three runs). The answer is the film's own for words that wait: the
+outputs' places stand at `PLACE` from the cut, under the floor of a firm mark and lit, so the stage holds its extent
+while the qualities are said, and each comes to full ink with its name on its word. The signal's way is drawn down as
+the stage cuts in, and the stage's top line is the four stage's, so both its states stand within 50 px of y 510.
 
 ### Decision 5: one fix outside scene 01, for the fourth goal's gate
 

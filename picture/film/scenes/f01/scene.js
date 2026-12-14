@@ -4,6 +4,7 @@
 
 import { ctx } from "../../canvas.js";
 import {
+  PLACE,
   WEIGHT,
   arrive,
   axes,
@@ -356,14 +357,18 @@ function thenStage(s, t, q) {
  * narration's own sentence and stays with the caption; the bracket above is the drawn mark, and the three outputs,
  * their marks and their names are the picture's half. If this stage reads thin, the answer is the outputs'
  * arrangement, not the words back. */
-const WORK_TOP = 330, // the wave's top
+// The stage's top line is the four stage's (FOUR_TOP), so the cut between them keeps it; there the outputs' places
+// and the whole stage both stand within the reviewers' 50 px of y 510 (at 330 the signal alone stood 104 px high).
+const WORK_TOP = 375, // the wave's top
   WORK_SIGNAL_GAP = 44, // the signal's name to the rail
   WORK_RAIL_GAP = 24, // the rail to the outputs' tops
   WORK_CELL_GAP = 213, // between output cells
   WORK_BRACKET_GAP = 20, // the bracket under the outputs
   WORK_BRACKET_PAD = 150, // the bracket's reach beyond the row
   WORK_MARKS = [box(92, 58), box(80, 58), box(58, 58)],
-  WORK_NAMES = [L("判断", "Judgments"), L("数据资产", "Data assets"), L("行动", "Actions")];
+  WORK_NAMES = [L("判断", "Judgments"), L("数据资产", "Data assets"), L("行动", "Actions")],
+  // The stage cuts in on the first of its outputs or qualities, whichever the edition says first.
+  WORK_WORDS = ["judgments", "assets", "actions", "explained", "checked", "relied", "limits"];
 function workStage(s, t, q) {
   if (q <= 0) return;
   // The signal, named in the chart before the cut, stands whole from it.
@@ -392,10 +397,12 @@ function workStage(s, t, q) {
     { alpha: signal },
   );
   const railY = signalAt.y + signalAt.h + WORK_SIGNAL_GAP;
+  // The signal's way is drawn down from it as the stage cuts in, and the rail it branches into stands with it.
   link(SCREEN.w / 2, signalAt.y + signalAt.h + WAY_PAD, SCREEN.w / 2, railY, {
     color: P.line,
     width: WEIGHT,
     alpha: signal,
+    draw: { t, at: Math.min(...ids(s, WORK_WORDS)) + STAGE_CUT },
   });
   const outs = ids(s, ["judgments", "assets", "actions"]),
     firstOut = Math.min(...outs),
@@ -416,8 +423,13 @@ function workStage(s, t, q) {
     width: WEIGHT,
     alpha: rail,
   });
+  // Each output's place stands at PLACE from the cut, under the floor of a firm mark, so it waits for no name and the
+  // stage holds its extent while Chinese says the qualities first (cut on them, the signal stood alone 3.4 s, high and
+  // thin; a bracket brought in early waited 3.4 s for its outputs' names: check-picture:zh, 2026-12-14). Each comes
+  // to full ink with its name on its word.
   outRow.cells.forEach((cell, i) => {
     const a = q * listArrive(t, outs, i),
+      ink = Math.max(q * PLACE, a),
       mark = { ...cell.cells[0], x: cell.x + cell.cells[0].x, y: cell.y + cell.cells[0].y },
       nameBox = { ...cell.cells[1], x: cell.x + cell.cells[1].x, y: cell.y + cell.cells[1].y },
       x = mark.x + mark.w / 2;
@@ -427,9 +439,9 @@ function workStage(s, t, q) {
       alpha: a,
       draw: { t, at: outs[i] },
     });
-    if (i === 0) balanceMark(x, mark.y + 2 + 30, { alpha: a });
-    if (i === 1) tableMark(mark.x, mark.y + 1, 80, 56, { alpha: a });
-    if (i === 2) gearMark(x, mark.y + 29, 22, { alpha: a });
+    if (i === 0) balanceMark(x, mark.y + 2 + 30, { alpha: ink });
+    if (i === 1) tableMark(mark.x, mark.y + 1, 80, 56, { alpha: ink });
+    if (i === 2) gearMark(x, mark.y + 29, 22, { alpha: ink });
     nameText(WORK_NAMES[i], nameBox.x + nameBox.w / 2, nameBox.y + nameBox.h / 2, {
       alpha: a,
       set: "outputs",
@@ -545,10 +557,9 @@ scenes["01"] = function (s, t) {
   const first = voiceCut(s);
   // What the backtest needed cuts in on its thought's first words, 「回测模拟」 / "The backtest simulates" (EN-11).
   const needs = at(s, "simulates"),
-    // The department's work cuts in on its first output. Chinese says the qualities first, 「能够解释……可以依靠的」, and
-    // they are spoken over the chart and its lit signal: cut on them, the signal stood 3.4 s alone, high and thin, and
-    // a bracket brought in early to fill the frame waited 3.4 s for its outputs' names (check-picture:zh, 2026-12-14).
-    work = Math.min(...ids(s, ["judgments", "assets", "actions"])),
+    // Held over Chinese's qualities, the chart stood still 4.7 s (check-picture:zh, 2026-12-14), so the department's
+    // work cuts in on them, its outputs' places standing from the cut.
+    work = Math.min(...ids(s, WORK_WORDS)),
     four = at(s, "guidelines");
   caseStage(s, t, stageIn(t, first) * stageOut(t, needs));
   thenStage(s, t, stageIn(t, needs) * stageOut(t, work));
