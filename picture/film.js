@@ -2259,24 +2259,24 @@ function thenStage(s, t, q) {
   const rings = c.decisions.map(
     (x) => attach(boxAt(x, c.top), box2(THEN_RING, THEN_RING), { side: "above", gap: THEN_RING_GAP })
   );
-  rings.forEach((r, i) => {
-    const a = q * arrive(t, i === 1 ? Math.min(each, available) : each);
-    if (a <= 0) return;
+  const ringIn = q * arrive(t, Math.min(each, available));
+  if (ringIn > 0)
     stroke(
       () => {
-        const x = r.x + r.w / 2;
-        ctx.moveTo(x, c.axis);
-        ctx.lineTo(x, r.y + r.h);
-        ctx.moveTo(r.x + r.w, r.y + r.h / 2);
-        ctx.ellipse(x, r.y + r.h / 2, r.w / 2, r.h / 2, 0, 0, Math.PI * 2);
+        for (const r of rings) {
+          const x = r.x + r.w / 2;
+          ctx.moveTo(x, c.axis);
+          ctx.lineTo(x, r.y + r.h);
+          ctx.moveTo(r.x + r.w, r.y + r.h / 2);
+          ctx.ellipse(x, r.y + r.h / 2, r.w / 2, r.h / 2, 0, 0, Math.PI * 2);
+        }
       },
-      { color: P.evidence, width: WEIGHT, alpha: a, dash: [8, 7] }
+      { color: P.evidence, width: WEIGHT, alpha: ringIn, dash: [8, 7] }
     );
-  });
   const availableName = L("当时可得", "Available then");
   nameIn(availableName, attach(rings[1], nameBox(availableName), { side: "above", gap: NAME_GAP }), {
     color: P.evidence,
-    alpha: q * arrive(t, available)
+    alpha: ringIn
   });
   const todayIn = q * arrive(t, today), thenIn = q * arrive(t, then), todayName = L("更正后的序列", "The corrected series"), last = rings[rings.length - 1], todayCell = attach(last, nameBox(todayName), { side: "right", gap: THEN_TODAY_GAP }), hang = todayCell.x + todayCell.w / 2, foot = c.revised(hang, hang)[0][1], from = last.x + last.w + WAY_PAD, to = todayCell.x - WAY_PAD;
   nameIn(todayName, todayCell, { align: "left", alpha: todayIn });
@@ -2290,12 +2290,13 @@ function thenStage(s, t, q) {
   line(from, middle, to, middle, { color: P.line, width: WEIGHT, alpha: thenIn });
   cross((from + to) / 2, middle, 26, { alpha: thenIn, width: WEIGHT });
 }
-var WORK_WAVE = box2(330, 150);
+var WORK_WAVE = box2(620, 320);
 var WORK_SIZE = 1.5;
 var WORK_SIGNAL_GAP = 56;
 var WORK_RAIL_GAP = 40;
 var WORK_PITCH = 540;
-var WORK_BRACKET_GAP = 20;
+var WORK_BRANCH = 0.45;
+var WORK_BRACKET_GAP = 170;
 var WORK_BRACKET_PAD = 120;
 var WORK_MARKS = [box2(92, 58), box2(80, 58), box2(58, 58)].map((m) => box2(m.w * WORK_SIZE, m.h * WORK_SIZE));
 var WORK_NAMES = [L("判断", "Judgments"), L("数据资产", "Data assets"), L("行动", "Actions")];
@@ -2324,34 +2325,42 @@ function workStage(s, t, q) {
     alpha: q,
     draw: { t, at: workCut(s) + STAGE_CUT }
   });
-  const early2 = quality.filter((v) => v < firstOut), reach = early2.length ? early2.reduce((sum, v) => sum + arrive(t, v), 0) / early2.length : 1, half = (centres[centres.length - 1] - centres[0]) / 2 * reach;
-  if (reach > 0)
-    line(cx - half, railY, cx + half, railY, { color: P.line, width: WEIGHT, alpha: q });
+  const bracketY = outRow.y + outRow.h + WORK_BRACKET_GAP, left = outRow.x - WORK_BRACKET_PAD, right = outRow.x + outRow.w + WORK_BRACKET_PAD;
+  stroke(
+    () => {
+      ctx.moveTo(left, bracketY - 70);
+      ctx.lineTo(left, bracketY);
+      ctx.lineTo(right, bracketY);
+      ctx.lineTo(right, bracketY - 70);
+    },
+    { color: P.line, width: WEIGHT, alpha: q }
+  );
+  const said = quality.filter((v) => v < firstOut).sort((a, b) => a - b);
   outRow.cells.forEach((cell, i) => {
     const a = q * listArrive(t, outs, i), ink = Math.max(q * PLACE, a), [markCell, nameCell] = cell.cells.map((c) => ({ ...c, x: cell.x + c.x, y: cell.y + c.y })), x = centres[i], k = WORK_SIZE;
-    link(x, railY, x, markCell.y, {
-      color: P.line,
-      width: WEIGHT,
-      alpha: a,
-      draw: { t, at: outs[i] }
-    });
+    const from = (said[i] ?? workCut(s)) + STAGE_CUT, g = Math.min(1, Math.max(0, (t - from) / WORK_BRANCH)), across = Math.min(1, g * g * 2), down = Math.max(0, g * g * 2 - 1);
+    if (g > 0)
+      stroke(
+        () => {
+          if (Math.abs(x - cx) > 1) {
+            ctx.moveTo(cx, railY);
+            ctx.lineTo(cx + (x - cx) * across, railY);
+          }
+          if (down > 0) {
+            const tip = cx + (x - cx) * across;
+            ctx.moveTo(tip, railY);
+            ctx.lineTo(tip, railY + (markCell.y - railY) * down);
+          }
+        },
+        { color: P.line, width: WEIGHT, alpha: Math.max(0.55 * q, a) }
+      );
     if (i === 0) balanceMark(x, markCell.y + 32 * k, { alpha: ink, size: k });
     if (i === 1) tableMark(markCell.x, markCell.y + k, 80 * k, 56 * k, { alpha: ink });
     if (i === 2) gearMark(x, markCell.y + 29 * k, 22 * k, { alpha: ink });
     nameIn(WORK_NAMES[i], nameCell, { alpha: a, set: "outputs" });
   });
-  const bracket2 = q, bracketY = outRow.y + outRow.h + WORK_BRACKET_GAP, left = outRow.x - WORK_BRACKET_PAD, right = outRow.x + outRow.w + WORK_BRACKET_PAD;
-  stroke(
-    () => {
-      ctx.moveTo(left, bracketY - 18);
-      ctx.lineTo(left, bracketY);
-      ctx.lineTo(right, bracketY);
-      ctx.lineTo(right, bracketY - 18);
-    },
-    { color: P.line, width: WEIGHT, alpha: bracket2 }
-  );
 }
-var FOUR_DOC = box2(160, 200);
+var FOUR_DOC = box2(180, 225);
 var FOUR_SIZE = 1.5;
 var FOUR_RING_PAD = 15;
 var FOUR_RING_CLEAR = 13;

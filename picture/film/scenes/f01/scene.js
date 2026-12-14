@@ -313,27 +313,28 @@ function thenStage(s, t, q) {
   const rings = c.decisions.map((x) =>
     attach(boxAt(x, c.top), box(THEN_RING, THEN_RING), { side: "above", gap: THEN_RING_GAP }),
   );
-  // The ring the name stands over arrives with the name, whichever word comes first, so the name never stands over
-  // nothing (the frame judge, 2026-12-14: English says "Available then" at 22.77 s and "each decision time" at 24.37,
-  // and the name stood alone for 1.6 s); the other rings arrive on their own words.
-  rings.forEach((r, i) => {
-    const a = q * arrive(t, i === 1 ? Math.min(each, available) : each);
-    if (a <= 0) return;
+  // The open places stand on the first of their own words, 「每个决策时刻」 / "each decision time", or on the name's,
+  // whichever comes first: drawn as one mark, the set is named by the name standing over it, and drawn apart each
+  // place waited for a name that only the set's own name gives it (the frame judge, 2026-12-14: a seat of 3.5 s).
+  const ringIn = q * arrive(t, Math.min(each, available));
+  if (ringIn > 0)
     stroke(
       () => {
-        const x = r.x + r.w / 2;
-        ctx.moveTo(x, c.axis);
-        ctx.lineTo(x, r.y + r.h);
-        ctx.moveTo(r.x + r.w, r.y + r.h / 2);
-        ctx.ellipse(x, r.y + r.h / 2, r.w / 2, r.h / 2, 0, 0, Math.PI * 2);
+        for (const r of rings) {
+          const x = r.x + r.w / 2;
+          ctx.moveTo(x, c.axis);
+          ctx.lineTo(x, r.y + r.h);
+          ctx.moveTo(r.x + r.w, r.y + r.h / 2);
+          ctx.ellipse(x, r.y + r.h / 2, r.w / 2, r.h / 2, 0, 0, Math.PI * 2);
+        }
       },
-      { color: P.evidence, width: WEIGHT, alpha: a, dash: [8, 7] },
+      { color: P.evidence, width: WEIGHT, alpha: ringIn, dash: [8, 7] },
     );
-  });
   const availableName = L("当时可得", "Available then");
+  // The name arrives with the ring it stands over, whichever of the two words comes first, so neither stands alone.
   nameIn(availableName, attach(rings[1], nameBox(availableName), { side: "above", gap: NAME_GAP }), {
     color: P.evidence,
-    alpha: q * arrive(t, available),
+    alpha: ringIn,
   });
   // Today's corrected series, the whole series as it stands (ink, with its corrected stretch in rust), is named in ink
   // at the end of the row of open places and joined down to it from the name's middle; the way from it to the open
@@ -369,12 +370,13 @@ function thenStage(s, t, q) {
  * frame), the outputs under it at a smaller size, and the outputs stand on one pitch wide enough that the stage reaches
  * the frame's outer quarters; the whole stage is centred on the stage middle (the frame judge, 2026-12-14: the stage
  * held 1.0% ink in 28% of the frame's height, emptier than the frame the owner called 「空空的」 on 2026-12-05). */
-const WORK_WAVE = box(330, 150), // the signal's drawing
+const WORK_WAVE = box(620, 320), // the signal's drawing; the stage's focus, and the opening's weight
   WORK_SIZE = 1.5, // the outputs' marks at this share of their own drawing
   WORK_SIGNAL_GAP = 56, // the signal's name to the rail
   WORK_RAIL_GAP = 40, // the rail to the outputs' tops
   WORK_PITCH = 540, // between the outputs' centres
-  WORK_BRACKET_GAP = 20, // the bracket under the outputs
+  WORK_BRANCH = 0.45, // a branch of the rail grows out and down over this many seconds
+  WORK_BRACKET_GAP = 170, // the outputs' names to the bracket's foot: its legs' tops stand over 60 px clear of the names
   WORK_BRACKET_PAD = 120, // the bracket's reach beyond the row
   WORK_MARKS = [box(92, 58), box(80, 58), box(58, 58)].map((m) => box(m.w * WORK_SIZE, m.h * WORK_SIZE)),
   WORK_NAMES = [L("判断", "Judgments"), L("数据资产", "Data assets"), L("行动", "Actions")],
@@ -423,15 +425,27 @@ function workStage(s, t, q) {
     alpha: q,
     draw: { t, at: workCut(s) + STAGE_CUT },
   });
-  // The rail is the signal's way branching to the outputs' places. Where the qualities are said before the outputs
-  // (Chinese), it reaches out from the way a step on each of them and is whole before the first output; otherwise it
-  // stands whole from the cut. So the stage never stands still while the qualities are spoken (the frame judge,
-  // 2026-12-14: 2.8 s still under them).
-  const early = quality.filter((v) => v < firstOut),
-    reach = early.length ? early.reduce((sum, v) => sum + arrive(t, v), 0) / early.length : 1,
-    half = ((centres[centres.length - 1] - centres[0]) / 2) * reach;
-  if (reach > 0)
-    line(cx - half, railY, cx + half, railY, { color: P.line, width: WEIGHT, alpha: q });
+  const bracketY = outRow.y + outRow.h + WORK_BRACKET_GAP,
+    left = outRow.x - WORK_BRACKET_PAD,
+    right = outRow.x + outRow.w + WORK_BRACKET_PAD;
+  // The bracket is the frame the three outputs stand in. It is whole from the cut, and the name 「信号」 names it at
+  // the cut, so its extent carries the picture's weight through the cut a stage would otherwise open (the frame
+  // judge, 2026-12-14: 1.97 s below 40% of the chart's weight).
+  stroke(
+    () => {
+      ctx.moveTo(left, bracketY - 70);
+      ctx.lineTo(left, bracketY);
+      ctx.lineTo(right, bracketY);
+      ctx.lineTo(right, bracketY - 70);
+    },
+    { color: P.line, width: WEIGHT, alpha: q },
+  );
+  // The rail branches from the way to each output's place, one branch on each quality the narration says before the
+  // first output. A branch grows out of the way and then down to its output, so the stage keeps moving while the
+  // qualities are spoken; a bar that stretched from both sides at once held the same box, and the picture stood still
+  // for 4 s under them (the frame judge, 2026-12-14). A branch whose quality is not said first (English says them
+  // after the outputs) grows from the cut.
+  const said = quality.filter((v) => v < firstOut).sort((a, b) => a - b);
   // Each output's place stands at PLACE from the cut, under the floor of a firm mark, so it waits for no name and the
   // stage holds its extent while Chinese says the qualities first; each comes to full ink with its name on its word.
   outRow.cells.forEach((cell, i) => {
@@ -440,35 +454,34 @@ function workStage(s, t, q) {
       [markCell, nameCell] = cell.cells.map((c) => ({ ...c, x: cell.x + c.x, y: cell.y + c.y })),
       x = centres[i],
       k = WORK_SIZE;
-    link(x, railY, x, markCell.y, {
-      color: P.line,
-      width: WEIGHT,
-      alpha: a,
-      draw: { t, at: outs[i] },
-    });
+    // This output's branch of the rail: out from the way, then down to its place, on its quality's word or, past them,
+    // from the cut. Its foot stands over 90 px above any name, so it waits for none.
+    const from = (said[i] ?? workCut(s)) + STAGE_CUT,
+      g = Math.min(1, Math.max(0, (t - from) / WORK_BRANCH)),
+      // Eased, so the first frames draw a stub under 12 px across: a stroke starting to grow, not a mark arriving
+      // whole (the motion audit read the linear growth's first frame as a pop).
+      across = Math.min(1, g * g * 2),
+      down = Math.max(0, g * g * 2 - 1);
+    if (g > 0)
+      stroke(
+        () => {
+          if (Math.abs(x - cx) > 1) {
+            ctx.moveTo(cx, railY);
+            ctx.lineTo(cx + (x - cx) * across, railY);
+          }
+          if (down > 0) {
+            const tip = cx + (x - cx) * across;
+            ctx.moveTo(tip, railY);
+            ctx.lineTo(tip, railY + (markCell.y - railY) * down);
+          }
+        },
+        { color: P.line, width: WEIGHT, alpha: Math.max(0.55 * q, a) },
+      );
     if (i === 0) balanceMark(x, markCell.y + 32 * k, { alpha: ink, size: k });
     if (i === 1) tableMark(markCell.x, markCell.y + k, 80 * k, 56 * k, { alpha: ink });
     if (i === 2) gearMark(x, markCell.y + 29 * k, 22 * k, { alpha: ink });
     nameIn(WORK_NAMES[i], nameCell, { alpha: a, set: "outputs" });
   });
-  // The bracket, the qualities' drawn mark, holds the outputs: it comes with the first of them, or on the qualities'
-  // first word where that is later (English).
-  // The bracket is the stage's frame for the outputs, whole from the cut: it is never named, so it waits for no word,
-  // and its extent carries the stage's weight through the mine that would otherwise be empty (the frame judge,
-  // 2026-12-14: the picture's weight fell below 40% of the chart's for 1.97 s at the cut into this stage).
-  const bracket = q,
-    bracketY = outRow.y + outRow.h + WORK_BRACKET_GAP,
-    left = outRow.x - WORK_BRACKET_PAD,
-    right = outRow.x + outRow.w + WORK_BRACKET_PAD;
-  stroke(
-    () => {
-      ctx.moveTo(left, bracketY - 18);
-      ctx.lineTo(left, bracketY);
-      ctx.lineTo(right, bracketY);
-      ctx.lineTo(right, bracketY - 18);
-    },
-    { color: P.line, width: WEIGHT, alpha: bracket },
-  );
 }
 
 /* The four things the guidelines keep apart: four columns that never merge, the dividers drawn as "tell apart" is
@@ -477,7 +490,7 @@ function workStage(s, t, q) {
  * (layout-sheet.md); only its declared sizes and gaps are numbers here. Decision 6: the guidelines' document is the
  * stage's one focus (its box over 1.5% of the frame), the columns' marks under it at a smaller size, on one pitch that
  * reaches the frame's outer quarters, and the whole stage centred on the stage middle. */
-const FOUR_DOC = box(160, 200), // the guidelines' document
+const FOUR_DOC = box(180, 225), // the guidelines' document, the stage's focus (2.0% of the frame)
   FOUR_SIZE = 1.5, // the columns' marks at this share of their own drawing
   // The beat that marks "tell apart" rings this far outside the document's corners, and its outer stroke stays this
   // far above the document's name (geometry-check:zh, 2026-12-14: at the columns' name gap the ring crossed the name).
