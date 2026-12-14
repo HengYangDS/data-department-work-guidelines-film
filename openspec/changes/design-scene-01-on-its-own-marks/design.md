@@ -83,6 +83,9 @@ picture's half of the sentence. The clause 「能够解释、经得起核查、�
 sentence and stays with the caption; it is not drawn as a line of text. If the stage reads thin without it, the
 answer is the three outputs' arrangement, not the words back.
 
+**Decision 7 withdraws the bracket** — it enclosed nothing (clause 6) and the stage now holds its extent with the
+figures it draws. What stands here is why the clause stays with the caption.
+
 The Chinese edition met that case: it says the qualities before the outputs. Cut on the qualities, the signal stood
 alone for 3.4 s, high and thin; a bracket brought in early waited 3.4 s for the outputs' names, which the engine
 refuses as a mark waiting for its name; held over the chart instead, the picture stood still 4.7 s against the
@@ -110,11 +113,12 @@ the owner where it is the whole film's.
 - **The work and four stages were empty (blocking).** They held 1.0–1.6% ink in 28–33% of the frame's height, with
   nothing in the frame's outer quarters and no mark large enough to be a focus: emptier than the frame the owner called
   「整个构图空空的」 on 2026-12-05 (2.08% ink in 29%), and what D-101 names, 「视频为何存在大量空白」. Each stage now
-  has one focus large enough to be one (the signal's wave, 620 × 320, 9.6% of the frame; the guidelines' document,
-  180 × 225, 2.0%), its other marks at 1.5 times their drawing, its row on one pitch wide enough to reach both outer
-  quarters (`row`'s `pitch`), and its whole height centred on the stage middle. Measured by the picture standard's own
-  gate (`gate-frame.mjs`) on stills drawn by the film's modules: work 42% high, 76% wide, ink in the quarters
-  13/38/37/12%; four 49% high, 75% wide, 6/37/34/23%.
+  has one focus large enough to be one (the signal's wave, 620 × 320, 9.6% of the frame, which Decision 7 replaced
+  with the beam; the guidelines' document, 180 × 225, 2.0%), its other marks at 1.5 times their drawing, its row on
+  one pitch wide enough to reach both outer quarters (`row`'s `pitch`), and its whole height centred on the stage
+  middle. Measured by the picture standard's own gate (`gate-frame.mjs`) on stills drawn by the film's modules, on that
+  picture: work 42% high, 76% wide, ink in the quarters 13/38/37/12%; four 49% high, 75% wide, 6/37/34/23%. Decision 7
+  draws the work stage afresh; what it measures is recorded there.
 - **The four stage stood off the middle before its columns (found while drawing it).** Once the stage was as tall as
   its row, the document, its name and the rule alone stood about 95 px above y 510 for 2–3 s in each edition (zh
   43.12–45.26, en 37.48–40.75), which the engine's `off_centre_vertical` refuses. Each column's mark now stands at
@@ -131,7 +135,8 @@ the owner where it is the whole film's.
   and then down to that output's place, each on the quality that precedes it (zh 36.57, 37.37, 38.70); a quality the
   narration does not say first takes the cut instead (English says the outputs first, so its branches grow from the
   cut). A bar stretched from both sides at once holds one box, so the motion audit never read it as motion: the stage
-  stood still 4.03 s under the qualities (zh 36.00–40.03) with every weight reading flat at 802.
+  stood still 4.03 s under the qualities (zh 36.00–40.03) with every weight reading flat at 802. **Decision 7 replaces
+  the way and the rail with the beam**, and carries the same still state in English, where the qualities come last.
 - **The cut into the four stage emptied the frame for a third of a second.** The work stage's weight fell from 1122.7
   at its fullest to 440.7 when the four stage cut in (43.13–45.00 s), 39.2% of the peak: the four stage opens with the
   guidelines' document alone, and at 160 × 200 it carried too little of the frame to hold the cut. It now stands at
@@ -160,6 +165,45 @@ the owner where it is the whole film's.
   on "strategy" in English), inside their clause, so that no mark stands alone past the sparse-run gate and no stage
   glides; the sync audit accepts them. The corrected stretch replaces the published one over the film's 0.4 s arrival
   ramp (the judge counted seven frames that show both): the change itself, not a dissolve between scenes.
+
+### Decision 7: round 3's blocking findings answered, the work stage is §六's beam
+
+The third judge read round 3's eight stills and both motion tests on 2026-12-14 and did not pass two blocking findings
+in the work stage. Both are one defect: the stage drew the sentence's three outputs as generic icons — 天平, 表格,
+齿轮 — which `design-language.md` §零.3 names as a cause of the rejected frames (rule 8: 「不画通用图标……观众第一次看
+就该认得出它是什么，而不是靠旁边的字」), and it held the stage's extent with a bracket open at the top that enclosed
+nothing (clause 6: 「画出的每根线都要能说出它承载的那一句断言」). The owner chose the whole answer on 2026-12-14
+(「选最全面彻底的方案」), so the stage was redrawn as §六's seven beats rather than patched.
+
+The stage is now: the field of signals, the line climbing out of it, the beam it becomes, the plumb falling to the
+datum, the end-limits, the beam's own weight at 「可以依靠」, the record band under it, and the act's line leaving its
+tail. 判断 is the word over the beam, 数据资产 the band under it, 行动 the line leaving — each names a figure that says
+what it is, and no icon stands for any of the three.
+
+- **The field spans the frame's action safe (x 104–1816).** Drawn first across the beam's length only, it left the
+  lit box 410–1816 with the act's line out, 153 px right of the frame's centre, which the engine refuses on a settled
+  stage at 50 px and on a build-up at 90. The field's two ends now answer each other — the fog entering at the left
+  margin, the act's line leaving at the right — so the box stays within 20 px of the centre in every state, and both
+  editions' audits read no off-centre finding at all.
+- **Each later beat takes the later of its own word and the drawing's.** English says the four qualities after the
+  three outputs, so a stage driven by its words alone moved for four seconds and then stood until the cut: 3.83 s still
+  at 33.63–37.47, refused. The plumb now falls on 「经得起核查」 where it comes after the beam's run (en 34.56), the
+  limits on 「明确的限度」 (en 35.84), and the beam gains its weight on 「可以依靠」. Chinese says the qualities before
+  the outputs; its beats are the ones Decision 6 set (36.57, 37.37, 38.70, 39.74) and its picture is unchanged.
+- **No bracket, and nothing else that encloses no assertion.** The stage holds its extent with the field's width, the
+  beam's length and the act's line going out (B2).
+- **The four stage's 行动 is a line leaving too.** Its column carried the same gear; the mark is now a line out of the
+  mark's place that passes its own bound, so passing the box is what says it leaves (B1).
+- **证据's name takes the evidence blue**, as its record's rules already did; the four names now stand one role colour
+  each (round-3 m3).
+- **The 更正后的序列 stem lands on the corrected series**, at least 40 px left of the 重新发布 tick, where it fell 6 px
+  above the tick and read as labelling the republication (m1). The middle foot's collinearity with the signal's way
+  (m2) went with the way itself.
+
+Measured on the uncaptioned stage on 2026-12-14: zh 1471 frames and en 1321, both `"verdict": "pass"`, composition
+sha256 `8a87a1f3…`; `node --test tests/picture/` 29 pass, 0 fail, 7 skipped as the December edition leaves them. The
+stills are `build/evidence/design-scene-01/stills-r6/`, and the legible lists beside them were regenerated from the
+assembled timeline on the same commit (round-3 M4, M6).
 
 ## Risks / Trade-offs
 
