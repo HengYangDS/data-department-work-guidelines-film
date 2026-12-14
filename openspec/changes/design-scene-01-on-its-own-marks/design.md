@@ -53,7 +53,13 @@ but ships none. The module is therefore written here.
 The sheet's fifth relation, a mark or name "attached" to a box already on the screen — a point of a curve, a tick, a
 ring — is `attach(anchor, cell, {side, gap})`: the cell one gap from the anchor on one side, centred along it.
 `thenStage` places every name and open place through it at the film's one `NAME_GAP` (`naming/names.js`), and the
-scene's three local copies of that gap are gone.
+scene's three local copies of that gap are gone. `caseStage` places its chart and card as one row, the card's foot on
+the chart's axis, and attaches the chart's title, 更正, 重新发布 and 看上去很好 the same way.
+
+What stays in the draw calls is each glyph's anchor inside the box the layout gave it — a person's head under its
+box's top, a balance's beam, a gear's hub — since the mark modules draw from an anchor, not from a box. No mark is
+placed by a typed coordinate; moving those anchors into the mark modules belongs to the modules, which every scene
+shares, and is outside this Change.
 
 ### Decision 3: a name is the drawn thing's own, not the spoken clause
 

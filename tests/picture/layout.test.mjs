@@ -76,3 +76,13 @@ test("attach stands a cell one gap from a placed box, centred along that side", 
   close(onPoint.y, 285);
   close(onPoint.w, 60);
 });
+
+test("attach aligns a cell to the start or end of the side it stands on", () => {
+  const chart = boxAt(300, 430, 780, 300),
+    title = box(116, 29);
+  const corner = attach(chart, title, { side: "above", gap: 22, align: "start" });
+  close(corner.x, 300);
+  close(corner.y, 430 - 22 - 29);
+  close(attach(chart, title, { side: "above", gap: 22, align: "end" }).x, 300 + 780 - 116);
+  close(attach(chart, title, { side: "right", gap: 10, align: "end" }).y, 430 + 300 - 29);
+});

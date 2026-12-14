@@ -53,19 +53,21 @@ export function place(group, { x = null, y = null, centerX = null, centerY = nul
 /** A box already standing on the screen: a point on a curve, a tick on an axis, a span of a chart. */
 export const boxAt = (x, y, w = 0, h = 0) => ({ x, y, w, h });
 
-/** A cell attached to a placed box: on one side of it at one gap, centred on it along that side (a name to its mark,
- * an open place above a point of a chart). */
-export function attach(anchor, cell, { side = "below", gap = 0 } = {}) {
+/** A cell attached to a placed box: on one side of it at one gap, and along that side at its start, centre or end (a
+ * name to its mark, a chart's title over its top-left corner, an open place above a point of a chart). */
+export function attach(anchor, cell, { side = "below", gap = 0, align = "center" } = {}) {
+  const along = (from, room, size) =>
+    align === "start" ? from : align === "end" ? from + room - size : from + (room - size) / 2;
   if (side === "above" || side === "below")
     return {
       ...cell,
-      x: anchor.x + (anchor.w - cell.w) / 2,
+      x: along(anchor.x, anchor.w, cell.w),
       y: side === "above" ? anchor.y - gap - cell.h : anchor.y + anchor.h + gap,
     };
   return {
     ...cell,
     x: side === "left" ? anchor.x - gap - cell.w : anchor.x + anchor.w + gap,
-    y: anchor.y + (anchor.h - cell.h) / 2,
+    y: along(anchor.y, anchor.h, cell.h),
   };
 }
 

@@ -2045,17 +2045,18 @@ function place(group, { x = null, y = null, centerX = null, centerY = null } = {
   };
 }
 var boxAt = (x, y, w = 0, h = 0) => ({ x, y, w, h });
-function attach(anchor2, cell, { side = "below", gap = 0 } = {}) {
+function attach(anchor2, cell, { side = "below", gap = 0, align = "center" } = {}) {
+  const along2 = (from, room, size) => align === "start" ? from : align === "end" ? from + room - size : from + (room - size) / 2;
   if (side === "above" || side === "below")
     return {
       ...cell,
-      x: anchor2.x + (anchor2.w - cell.w) / 2,
+      x: along2(anchor2.x, anchor2.w, cell.w),
       y: side === "above" ? anchor2.y - gap - cell.h : anchor2.y + anchor2.h + gap
     };
   return {
     ...cell,
     x: side === "left" ? anchor2.x - gap - cell.w : anchor2.x + anchor2.w + gap,
-    y: anchor2.y + (anchor2.h - cell.h) / 2
+    y: along2(anchor2.y, anchor2.h, cell.h)
   };
 }
 
@@ -2067,15 +2068,27 @@ var CASE_CARD_H = 290;
 var CASE_CARD_GAP = 160;
 var CASE_HEADER_TOP = 199;
 var CASE_BODY_TOP = 430;
+var CASE_BAND_H = 300;
+var CASE_SERIES_CY = 170;
 var CASE_VENDOR_GAP = 42;
-var CASE_CHART_W = CASE_RIGHT - CASE_LEFT - CASE_CARD_W - CASE_CARD_GAP;
+var CASE_TAG_GAP = 40;
+var CASE_ROW = place(
+  row(
+    [
+      box2(CASE_RIGHT - CASE_LEFT - CASE_CARD_W - CASE_CARD_GAP, CASE_BAND_H),
+      box2(CASE_CARD_W, CASE_CARD_H)
+    ],
+    { gap: CASE_CARD_GAP, align: "bottom" }
+  ),
+  { x: CASE_LEFT, y: CASE_BODY_TOP }
+);
+var [CASE_BAND, CASE_CARD] = CASE_ROW.cells;
 var CHART = chartOf({
-  x0: CASE_LEFT,
-  x1: CASE_LEFT + CASE_CHART_W,
-  axis: CASE_BODY_TOP + 300,
-  cy: CASE_BODY_TOP + 170
+  x0: CASE_BAND.x,
+  x1: CASE_BAND.x + CASE_BAND.w,
+  axis: CASE_BAND.y + CASE_BAND.h,
+  cy: CASE_BAND.y + CASE_SERIES_CY
 });
-var CASE_CARD_TOP = CASE_BODY_TOP + 10;
 var ids = (s, names) => names.map((v) => at(s, v));
 var nameBox = (v) => box2(measure(v, LABEL), labelSize(LABEL));
 var nameIn = (v, cell, o = {}) => nameText(v, o.align === "left" ? cell.x : cell.x + cell.w / 2, cell.y + cell.h / 2, o);
@@ -2100,30 +2113,29 @@ function caseStage(s, t, q) {
   );
   const strategy = s.words.find((w) => w.text.replace(/\W/g, "") === "strategy"), chartAt = run < prices && strategy ? strategy.start : prices - 0.4, chartIn = q * arrive(t, chartAt), fixed = arrive(t, corrected2);
   axes(c, chartIn);
-  line(c.x1, c.axis, c.x1 + CASE_CARD_GAP + CASE_CARD_W, c.axis, {
+  line(c.x1, c.axis, CASE_CARD.x + CASE_CARD.w, c.axis, {
     color: P.line,
     width: WEIGHT,
     alpha: chartIn
   });
   correction(c, chartIn * fixed, { published: 0.62 });
   trace(c.published(), { alpha: chartIn * (1 - fixed) });
-  nameText(L("历史价格", "Historical prices"), c.x0 + 14, CASE_BODY_TOP - 22, {
-    align: "left",
-    alpha: chartIn
-  });
+  const pricesName = L("历史价格", "Historical prices");
+  nameIn(
+    pricesName,
+    attach(CASE_BAND, nameBox(pricesName), { side: "above", gap: NAME_GAP, align: "start" }),
+    { align: "left", alpha: chartIn }
+  );
   const vendorName = L("数据供应商", "Data vendor"), vendorGroup = place(
     row([box2(58, 74), box2(measure(vendorName, LABEL), labelSize(LABEL))], {
       gap: CASE_VENDOR_GAP,
       align: "middle"
     }),
-    { x: c.x0, y: CASE_HEADER_TOP + 11 }
+    { x: c.x0, y: CASE_HEADER_TOP }
   ), [docCell, vendorNameCell] = vendorGroup.cells;
   documentMark(docCell.x, docCell.y, docCell.w, docCell.h, { alpha: vendorIn, rows: 2 });
-  nameText(vendorName, vendorNameCell.x, vendorNameCell.y + vendorNameCell.h / 2, {
-    align: "left",
-    alpha: vendorIn
-  });
-  const card = { x: c.x1 + CASE_CARD_GAP, y: CASE_CARD_TOP, w: CASE_CARD_W, h: CASE_CARD_H }, cardAt = en ? run : run - 0.6, cardIn = q * arrive(t, cardAt), left = card.x;
+  nameIn(vendorName, vendorNameCell, { align: "left", alpha: vendorIn });
+  const card = CASE_CARD, cardAt = en ? run : run - 0.6, cardIn = q * arrive(t, cardAt), left = card.x;
   const [first, second] = [Math.min(where, extended), Math.max(where, extended)];
   backtestCard(left, card.y, card.w, card.h, {
     alpha: cardIn,
@@ -2132,10 +2144,10 @@ function caseStage(s, t, q) {
     dashed: ramp(t, first, 0.45)
   });
   beats(t, SCREEN.w / 2, personY, 50, [shown], { alpha: whoIn });
-  beats(t, docCell.x + 29, docCell.y + 37, 58, [at(s, "illustrative", { end: true })], {
+  beats(t, docCell.x + docCell.w / 2, docCell.y + docCell.h / 2, 58, [at(s, "illustrative", { end: true })], {
     alpha: vendorIn
   });
-  link(SCREEN.w / 2, person.y + person.h + WAY_PAD, left + 90, card.y, {
+  link(SCREEN.w / 2, person.y + person.h + WAY_PAD, left + card.w / 2, card.y, {
     route: "vhv",
     mid: (person.y + person.h + WAY_PAD + card.y) / 2,
     color: P.line,
@@ -2143,25 +2155,33 @@ function caseStage(s, t, q) {
     alpha: cardIn,
     draw: { t, at: cardAt }
   });
-  nameText(L("看上去很好", "Looks strong"), left + card.w / 2, card.y + card.h + 40, {
+  const strongName = L("看上去很好", "Looks strong");
+  nameIn(strongName, attach(card, nameBox(strongName), { side: "below", gap: NAME_GAP }), {
     alpha: q * arrive(t, strong)
   });
-  extensionTag(card.x + card.w, card.y - 40, q * ramp(t, second, 0.4));
+  extensionTag(card.x + card.w, card.y - CASE_TAG_GAP, q * ramp(t, second, 0.4));
   const [a, b] = c.window, stretchTop = Math.min(
     ...c.revised(a, b).map(([, y]) => y),
     ...c.published(a, b).map(([, y]) => y)
   );
-  nameText(L("更正", "Corrected"), (a + b) / 2, stretchTop - 30, {
-    color: P.unknown,
-    alpha: q * arrive(t, corrected2)
-  });
+  const correctedName = L("更正", "Corrected");
+  nameIn(
+    correctedName,
+    attach(boxAt(a, stretchTop, b - a, 0), nameBox(correctedName), { side: "above", gap: NAME_GAP }),
+    { color: P.unknown, alpha: q * arrive(t, corrected2) }
+  );
   const againIn = q * arrive(t, republished);
   republication(c, againIn);
-  nameText(L("重新发布", "Republished"), c.republished, c.axis + 44, {
-    color: P.unknown,
-    alpha: againIn
-  });
-  link(c.x1 + 8, card.y + card.h / 2, left, card.y + card.h / 2, {
+  const republishedName = L("重新发布", "Republished");
+  nameIn(
+    republishedName,
+    attach(boxAt(c.republished, c.axis - TICK, 0, 2 * TICK), nameBox(republishedName), {
+      side: "below",
+      gap: NAME_GAP
+    }),
+    { color: P.unknown, alpha: againIn }
+  );
+  link(c.x1 + WAY_PAD, card.y + card.h / 2, left, card.y + card.h / 2, {
     color: P.unknown,
     width: WEIGHT,
     alpha: q * arrive(t, used),

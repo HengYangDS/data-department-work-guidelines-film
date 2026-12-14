@@ -42,8 +42,9 @@ import { STAGE_CUT, stageIn, stageOut } from "../../timing/stages.js";
 import { scenes } from "../registry.js";
 
 /* The case stage's numbers are its frame and its marks' own sizes (layout-sheet.md): the body band's edges, the
- * backtest card's size, the header's top and the chart's vertical axis top. The chart's width, the card's place, the
- * header columns and every label's place are derived from them. */
+ * backtest card's size, the header's top, the chart's band and the gaps the sheet declares. The chart and the card are
+ * one row, the card's foot on the chart's axis; the chart's width, the card's place, the header columns and every
+ * label's place are derived from them. */
 const CASE_LEFT = 300,
   CASE_RIGHT = 1600,
   CASE_CARD_W = 360,
@@ -51,15 +52,27 @@ const CASE_LEFT = 300,
   CASE_CARD_GAP = 160,
   CASE_HEADER_TOP = 199,
   CASE_BODY_TOP = 430,
+  CASE_BAND_H = 300, // the chart's band: its axis under the band's top
+  CASE_SERIES_CY = 170, // the series' middle in its band
   CASE_VENDOR_GAP = 42,
-  CASE_CHART_W = CASE_RIGHT - CASE_LEFT - CASE_CARD_W - CASE_CARD_GAP,
+  CASE_TAG_GAP = 40, // the extension tag over the card's top-right corner
+  CASE_ROW = place(
+    row(
+      [
+        box(CASE_RIGHT - CASE_LEFT - CASE_CARD_W - CASE_CARD_GAP, CASE_BAND_H),
+        box(CASE_CARD_W, CASE_CARD_H),
+      ],
+      { gap: CASE_CARD_GAP, align: "bottom" },
+    ),
+    { x: CASE_LEFT, y: CASE_BODY_TOP },
+  ),
+  [CASE_BAND, CASE_CARD] = CASE_ROW.cells,
   CHART = chartOf({
-    x0: CASE_LEFT,
-    x1: CASE_LEFT + CASE_CHART_W,
-    axis: CASE_BODY_TOP + 300,
-    cy: CASE_BODY_TOP + 170,
-  }),
-  CASE_CARD_TOP = CASE_BODY_TOP + 10;
+    x0: CASE_BAND.x,
+    x1: CASE_BAND.x + CASE_BAND.w,
+    axis: CASE_BAND.y + CASE_BAND.h,
+    cy: CASE_BAND.y + CASE_SERIES_CY,
+  });
 const ids = (s, names) => names.map((v) => at(s, v));
 /* A name's measured box, and a name drawn at the cell the layout gave it. */
 const nameBox = (v) => box(measure(v, LABEL), labelSize(LABEL));
@@ -115,36 +128,36 @@ function caseStage(s, t, q) {
     fixed = arrive(t, corrected);
   axes(c, chartIn);
   // The axis runs on as one ground under the card, so the stage has its full width from the moment the chart arrives.
-  line(c.x1, c.axis, c.x1 + CASE_CARD_GAP + CASE_CARD_W, c.axis, {
+  line(c.x1, c.axis, CASE_CARD.x + CASE_CARD.w, c.axis, {
     color: P.line,
     width: WEIGHT,
     alpha: chartIn,
   });
   correction(c, chartIn * fixed, { published: 0.62 });
   trace(c.published(), { alpha: chartIn * (1 - fixed) });
-  nameText(L("历史价格", "Historical prices"), c.x0 + 14, CASE_BODY_TOP - 22, {
-    align: "left",
-    alpha: chartIn,
-  });
+  const pricesName = L("历史价格", "Historical prices");
+  nameIn(
+    pricesName,
+    attach(CASE_BAND, nameBox(pricesName), { side: "above", gap: NAME_GAP, align: "start" }),
+    { align: "left", alpha: chartIn },
+  );
   // The vendor and its correction: the published stretch steps back and the corrected one stands in rust over it,
-  // named above its own highest point. The vendor stands at the frame's left edge, its name one gap from its document.
+  // named above its own highest point. The vendor stands at the frame's left edge on the header's top line, its name
+  // one gap from its document.
   const vendorName = L("数据供应商", "Data vendor"),
     vendorGroup = place(
       row([box(58, 74), box(measure(vendorName, LABEL), labelSize(LABEL))], {
         gap: CASE_VENDOR_GAP,
         align: "middle",
       }),
-      { x: c.x0, y: CASE_HEADER_TOP + 11 },
+      { x: c.x0, y: CASE_HEADER_TOP },
     ),
     [docCell, vendorNameCell] = vendorGroup.cells;
   documentMark(docCell.x, docCell.y, docCell.w, docCell.h, { alpha: vendorIn, rows: 2 });
-  nameText(vendorName, vendorNameCell.x, vendorNameCell.y + vendorNameCell.h / 2, {
-    align: "left",
-    alpha: vendorIn,
-  });
+  nameIn(vendorName, vendorNameCell, { align: "left", alpha: vendorIn });
   // The backtest's result arrives on its own words, at its place beside the series; in Chinese 0.6 s before them, as the
   // chart does, inside the same clause, so the chart does not hold the weight at the left alone for 1.5 s.
-  const card = { x: c.x1 + CASE_CARD_GAP, y: CASE_CARD_TOP, w: CASE_CARD_W, h: CASE_CARD_H },
+  const card = CASE_CARD,
     cardAt = en ? run : run - 0.6,
     cardIn = q * arrive(t, cardAt),
     left = card.x;
@@ -159,10 +172,10 @@ function caseStage(s, t, q) {
   });
   // "The guidelines' illustration": its own figures, the researcher and then the vendor, beat as it is said.
   beats(t, SCREEN.w / 2, personY, 50, [shown], { alpha: whoIn });
-  beats(t, docCell.x + 29, docCell.y + 37, 58, [at(s, "illustrative", { end: true })], {
+  beats(t, docCell.x + docCell.w / 2, docCell.y + docCell.h / 2, 58, [at(s, "illustrative", { end: true })], {
     alpha: vendorIn,
   });
-  link(SCREEN.w / 2, person.y + person.h + WAY_PAD, left + 90, card.y, {
+  link(SCREEN.w / 2, person.y + person.h + WAY_PAD, left + card.w / 2, card.y, {
     route: "vhv",
     mid: (person.y + person.h + WAY_PAD + card.y) / 2,
     color: P.line,
@@ -170,29 +183,37 @@ function caseStage(s, t, q) {
     alpha: cardIn,
     draw: { t, at: cardAt },
   });
-  nameText(L("看上去很好", "Looks strong"), left + card.w / 2, card.y + card.h + 40, {
+  const strongName = L("看上去很好", "Looks strong");
+  nameIn(strongName, attach(card, nameBox(strongName), { side: "below", gap: NAME_GAP }), {
     alpha: q * arrive(t, strong),
   });
-  extensionTag(card.x + card.w, card.y - 40, q * ramp(t, second, 0.4));
+  extensionTag(card.x + card.w, card.y - CASE_TAG_GAP, q * ramp(t, second, 0.4));
   const [a, b] = c.window,
     stretchTop = Math.min(
       ...c.revised(a, b).map(([, y]) => y),
       ...c.published(a, b).map(([, y]) => y),
     );
-  nameText(L("更正", "Corrected"), (a + b) / 2, stretchTop - 30, {
-    color: P.unknown,
-    alpha: q * arrive(t, corrected),
-  });
+  const correctedName = L("更正", "Corrected");
+  nameIn(
+    correctedName,
+    attach(boxAt(a, stretchTop, b - a, 0), nameBox(correctedName), { side: "above", gap: NAME_GAP }),
+    { color: P.unknown, alpha: q * arrive(t, corrected) },
+  );
   // The republication stands on the time axis, after the stretch it changed.
   const againIn = q * arrive(t, republished);
   republication(c, againIn);
-  nameText(L("重新发布", "Republished"), c.republished, c.axis + 44, {
-    color: P.unknown,
-    alpha: againIn,
-  });
+  const republishedName = L("重新发布", "Republished");
+  nameIn(
+    republishedName,
+    attach(boxAt(c.republished, c.axis - TICK, 0, 2 * TICK), nameBox(republishedName), {
+      side: "below",
+      gap: NAME_GAP,
+    }),
+    { color: P.unknown, alpha: againIn },
+  );
   // The series the backtest ran on: a rust way from the corrected series to the card, which turns the card's curve
   // to rust as its words end.
-  link(c.x1 + 8, card.y + card.h / 2, left, card.y + card.h / 2, {
+  link(c.x1 + WAY_PAD, card.y + card.h / 2, left, card.y + card.h / 2, {
     color: P.unknown,
     width: WEIGHT,
     alpha: q * arrive(t, used),

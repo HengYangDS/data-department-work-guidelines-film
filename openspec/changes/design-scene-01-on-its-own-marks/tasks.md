@@ -5,20 +5,20 @@
 - [x] 1.1 Add the layout primitive under `picture/film/`: a group of measured boxes and a declared relation (row,
       column, stack, centred band) in, every mark's box out. Unit-tested in the film's test setup. Done when a test
       shows derived positions for given content and no caller passes an x or y.
-- [ ] 1.2 Rebuild `caseStage` on the primitive: card, chart, names, links and tags placed through it, the stage's
+- [x] 1.2 Rebuild `caseStage` on the primitive: card, chart, names, links and tags placed through it, the stage's
       typed coordinates gone. Done when the stage's marks are all placed by the primitive and the frame audits accept
       its states.
-- [ ] 1.3 Rebuild `thenStage` on the primitive; record Decision 3 beside the 01.6 name. Done as 1.2.
-- [ ] 1.4 Rebuild `workStage` on the primitive; record Decision 4 beside the bracket and remove the qualities line,
+- [x] 1.3 Rebuild `thenStage` on the primitive; record Decision 3 beside the 01.6 name. Done as 1.2.
+- [x] 1.4 Rebuild `workStage` on the primitive; record Decision 4 beside the bracket and remove the qualities line,
       answering a thin stage in the arrangement, not the words. Done as 1.2.
-- [ ] 1.5 Rebuild `fourStage` on the primitive. Done as 1.2.
+- [x] 1.5 Rebuild `fourStage` on the primitive. Done as 1.2.
 
 ## 2. The acceptance the brief states
 
-- [ ] 2.1 Mark positions: within each stage, every mark present in one state and the next stays at the same
+- [x] 2.1 Mark positions: within each stage, every mark present in one state and the next stays at the same
       position (0 px at 1920×1080) unless the narration names the movement. Done when the paint traces of both
       editions show it for every state pair.
-- [ ] 2.2 Legible strings: every string at opacity 0.3 or more, every 0.1 s, in both editions, listed beside the
+- [x] 2.2 Legible strings: every string at opacity 0.3 or more, every 0.1 s, in both editions, listed beside the
       mark it names and the sentence that says it; a string with no mark is cut or its mark is drawn. Done when the
       list is recorded and every string has its mark and sentence.
 - [ ] 2.3 Caption band: every cue whole through scene 01 in the captioned edition. Done when measured over the band
