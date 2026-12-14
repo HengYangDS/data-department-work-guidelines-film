@@ -27,7 +27,9 @@
 ## 3. The checks and the eye
 
 - [x] 3.1 Render both editions' scene 01 stills and a motion test; each edition's `check-picture`
-      reads `verdict: "pass"` with no gated finding. Done when both records are kept.
+      reads `verdict: "pass"` with no gated finding. Done on 2026-12-14 at composition `fa22217f`: zh `pass`
+      over 52 291 frames, en `pass` over 49 261, no gated finding; the previews read `pass` over 1471 and 1321
+      audited frames; eight stills in `build/evidence/design-scene-01/stills-r4/`.
 - [ ] 3.2 An independent frame judge (a fresh reader) sees the stills and the motion test. Done when its findings
       are answered.
 - [ ] 3.3 The owner's eye: one still and one motion test, copied into the session folder with a relative link
