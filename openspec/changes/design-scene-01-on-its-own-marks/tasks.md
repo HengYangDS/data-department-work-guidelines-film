@@ -26,7 +26,7 @@
 
 ## 3. The checks and the eye
 
-- [ ] 3.1 Render both editions' scene 01 stills and a motion test; each edition's `check-picture`
+- [x] 3.1 Render both editions' scene 01 stills and a motion test; each edition's `check-picture`
       reads `verdict: "pass"` with no gated finding. Done when both records are kept.
 - [ ] 3.2 An independent frame judge (a fresh reader) sees the stills and the motion test. Done when its findings
       are answered.
