@@ -2314,6 +2314,7 @@ function workStage(s, t, q) {
 }
 var FOUR_TOP = 375;
 var FOUR_NAME_GAP = 22;
+var FOUR_DOC_NAME_GAP = 40;
 var FOUR_LINE_GAP = 26;
 var FOUR_ROW_GAP = 31;
 var FOUR_CELL_GAP = 212;
@@ -2329,7 +2330,7 @@ function fourStage(s, t, q) {
   if (q <= 0) return;
   const head = q * arrive(t, at(s, "guidelines")), apart = at(s, "apart"), guideName = L("数据部门工作指南", "Data Department Work Guidelines"), guide = place(
     column([box2(68, 86), box2(measure(guideName, LABEL), labelSize(LABEL))], {
-      gap: FOUR_NAME_GAP,
+      gap: FOUR_DOC_NAME_GAP,
       align: "center"
     }),
     { centerX: SCREEN.w / 2, y: FOUR_TOP }

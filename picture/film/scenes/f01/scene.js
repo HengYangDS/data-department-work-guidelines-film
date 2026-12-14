@@ -427,6 +427,11 @@ function workStage(s, t, q) {
  * (layout-sheet.md); only its top and its declared gaps are numbers here. */
 const FOUR_TOP = 375, // the document's top
   FOUR_NAME_GAP = 22, // a name's gap under its mark
+  // The document's own name stands further down: the beat that marks "tell apart" rings 70 px from the document's
+  // centre, 27 px below its box, and a name at the columns' 22 px gap had the ring cross its first line
+  // (geometry-check:zh, 2026-12-14: label_stroke_collision at 45.07 s over 12 frames). 40 px leaves the ring's outer
+  // stroke 13 px above the name.
+  FOUR_DOC_NAME_GAP = 40,
   FOUR_LINE_GAP = 26, // the header's name to the rule under it
   FOUR_ROW_GAP = 31, // the rule to the columns' marks
   FOUR_CELL_GAP = 212, // between column cells
@@ -445,7 +450,7 @@ function fourStage(s, t, q) {
     guideName = L("数据部门工作指南", "Data Department Work Guidelines"),
     guide = place(
       column([box(68, 86), box(measure(guideName, LABEL), labelSize(LABEL))], {
-        gap: FOUR_NAME_GAP,
+        gap: FOUR_DOC_NAME_GAP,
         align: "center",
       }),
       { centerX: SCREEN.w / 2, y: FOUR_TOP },
