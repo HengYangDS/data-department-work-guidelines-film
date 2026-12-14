@@ -9,24 +9,21 @@ import {
   arrive,
   axes,
   backtestCard,
-  balanceMark,
   chartOf,
   correction,
   documentMark,
   extensionTag,
   factMark,
-  gearMark,
   listArrive,
   personMark,
   recordMark,
   republication,
-  tableMark,
   TICK,
   saidAt,
   trace,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
-import { line, labelSize, measure, path, stroke, text } from "../../drawing/strokes.js";
+import { fill, line, labelSize, measure, path, stroke, text } from "../../drawing/strokes.js";
 import { SCREEN, STAGE_MIDDLE, attach, box, boxAt, column, place, row } from "../../layout.js";
 import { SECOND } from "../../drawing/levels.js";
 import { cross } from "../../drawing/symbols.js";
@@ -40,6 +37,7 @@ import { at } from "../../timing/anchors.js";
 import { mix, ramp } from "../../timing/easing.js";
 import { STAGE_CUT, stageIn, stageOut } from "../../timing/stages.js";
 import { scenes } from "../registry.js";
+import { workCut, workStage } from "./work.js";
 
 /* The case stage's numbers are its frame and its marks' own sizes (layout-sheet.md): the body band's edges, the
  * backtest card's size, the header's top, the chart's band and the gaps the sheet declares. The chart and the card are
@@ -346,12 +344,18 @@ function thenStage(s, t, q) {
     todayName = L("更正后的序列", "The corrected series"),
     last = rings[rings.length - 1],
     todayCell = attach(last, nameBox(todayName), { side: "right", gap: THEN_TODAY_GAP }),
-    hang = todayCell.x + todayCell.w / 2,
+    // The stem lands on the corrected stretch, at least 40 px left of the republication tick: at the name's centre it
+    // fell 6 px above the tick, and the name read as labelling the republication rather than the series (round-3 m1).
+    hang = Math.max(
+      last.x + last.w + WAY_PAD,
+      Math.min(todayCell.x + todayCell.w / 2, c.republished - 40),
+    ),
     foot = c.revised(hang, hang)[0][1],
     from = last.x + last.w + WAY_PAD,
     to = todayCell.x - WAY_PAD;
   nameIn(todayName, todayCell, { align: "left", alpha: todayIn });
-  link(hang, todayCell.y + todayCell.h + WAY_PAD, hang, foot - WAY_PAD, {
+  // The stem ends on the series itself: its quiet point is the assertion that this name is this series.
+  link(hang, todayCell.y + todayCell.h + WAY_PAD, hang, foot, {
     color: P.line,
     width: WEIGHT,
     alpha: todayIn,
@@ -360,128 +364,6 @@ function thenStage(s, t, q) {
   const middle = last.y + last.h / 2;
   line(from, middle, to, middle, { color: P.line, width: WEIGHT, alpha: thenIn });
   cross((from + to) / 2, middle, 26, { alpha: thenIn, width: WEIGHT });
-}
-
-/* The department's work: signals become judgments, data assets and actions. The stage is composed from its marks'
- * boxes and their relations (layout-sheet.md): a signal over a rail, three outputs each a mark with its name, and the
- * bracket that holds them as one. Decision 4 (design-scene-01-on-its-own-marks): the qualities' clause
- * 「能够解释、经得起核查、在明确的限度内可以依靠」 is the narration's own sentence and stays with the caption; the bracket
- * is the drawn mark. Decision 6: the signal is the stage's one focus, large enough to be one (its box over 1.5% of the
- * frame), the outputs under it at a smaller size, and the outputs stand on one pitch wide enough that the stage reaches
- * the frame's outer quarters; the whole stage is centred on the stage middle (the frame judge, 2026-12-14: the stage
- * held 1.0% ink in 28% of the frame's height, emptier than the frame the owner called 「空空的」 on 2026-12-05). */
-const WORK_WAVE = box(620, 320), // the signal's drawing; the stage's focus, and the opening's weight
-  WORK_SIZE = 1.5, // the outputs' marks at this share of their own drawing
-  WORK_SIGNAL_GAP = 56, // the signal's name to the rail
-  WORK_RAIL_GAP = 40, // the rail to the outputs' tops
-  WORK_PITCH = 540, // between the outputs' centres
-  WORK_BRANCH = 0.45, // a branch of the rail grows out and down over this many seconds
-  WORK_BRACKET_GAP = 170, // the outputs' names to the bracket's foot: its legs' tops stand over 60 px clear of the names
-  WORK_BRACKET_PAD = 120, // the bracket's reach beyond the row
-  WORK_MARKS = [box(92, 58), box(80, 58), box(58, 58)].map((m) => box(m.w * WORK_SIZE, m.h * WORK_SIZE)),
-  WORK_NAMES = [L("判断", "Judgments"), L("数据资产", "Data assets"), L("行动", "Actions")],
-  WORK_QUALITIES = ["explained", "checked", "relied", "limits"];
-/* The stage cuts in on 「信号」 / "signals", so the signal's name stands on its word (Decision 6: named on the chart
- * before the cut, the series carried two names, the corrected series' and the signal's). */
-const workCut = (s) => at(s, "signals");
-function workStage(s, t, q) {
-  if (q <= 0) return;
-  const signalName = L("信号", "Signals"),
-    signalGroup = column([WORK_WAVE, nameBox(signalName)], { gap: NAME_GAP, align: "center" }),
-    cells = WORK_NAMES.map((name, i) =>
-      column([WORK_MARKS[i], nameBox(name)], { gap: NAME_GAP, align: "center" }),
-    ),
-    outGroup = row(cells, { pitch: WORK_PITCH }),
-    height = signalGroup.h + WORK_SIGNAL_GAP + WORK_RAIL_GAP + outGroup.h + WORK_BRACKET_GAP,
-    top = STAGE_MIDDLE - height / 2,
-    signalAt = place(signalGroup, { centerX: SCREEN.w / 2, y: top }),
-    [waveCell, signalNameCell] = signalAt.cells,
-    cx = waveCell.x + waveCell.w / 2,
-    cy = waveCell.y + waveCell.h / 2,
-    wave = [];
-  for (let i = 0; i <= 48; i++)
-    wave.push([
-      waveCell.x + (i * waveCell.w) / 48,
-      cy + (waveCell.h / 2) * Math.sin(i * 0.5) * Math.sin((i / 48) * Math.PI),
-    ]);
-  // The wave is the stage's focus, so it is drawn at the film's ink: in the evidence blue its luminance (173) was
-  // 74% of its own name's (232), and the eye landed on the words before the data (the frame judge, 2026-12-14).
-  stroke(() => wave.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))), {
-    color: P.ink,
-    width: WEIGHT,
-    alpha: q,
-  });
-  nameIn(signalName, signalNameCell, { alpha: q });
-  const railY = signalAt.y + signalAt.h + WORK_SIGNAL_GAP,
-    outRow = place(outGroup, { centerX: cx, y: railY + WORK_RAIL_GAP }),
-    centres = outRow.cells.map((c) => c.x + c.w / 2),
-    outs = ids(s, ["judgments", "assets", "actions"]),
-    firstOut = Math.min(...outs),
-    quality = ids(s, WORK_QUALITIES);
-  // The signal's way is drawn down from it as the stage cuts in.
-  link(cx, signalAt.y + signalAt.h + WAY_PAD, cx, railY, {
-    color: P.line,
-    width: WEIGHT,
-    alpha: q,
-    draw: { t, at: workCut(s) + STAGE_CUT },
-  });
-  const bracketY = outRow.y + outRow.h + WORK_BRACKET_GAP,
-    left = outRow.x - WORK_BRACKET_PAD,
-    right = outRow.x + outRow.w + WORK_BRACKET_PAD;
-  // The bracket is the frame the three outputs stand in. It is whole from the cut, and the name 「信号」 names it at
-  // the cut, so its extent carries the picture's weight through the cut a stage would otherwise open (the frame
-  // judge, 2026-12-14: 1.97 s below 40% of the chart's weight).
-  stroke(
-    () => {
-      ctx.moveTo(left, bracketY - 70);
-      ctx.lineTo(left, bracketY);
-      ctx.lineTo(right, bracketY);
-      ctx.lineTo(right, bracketY - 70);
-    },
-    { color: P.line, width: WEIGHT, alpha: q },
-  );
-  // The rail branches from the way to each output's place, one branch on each quality the narration says before the
-  // first output. A branch grows out of the way and then down to its output, so the stage keeps moving while the
-  // qualities are spoken; a bar that stretched from both sides at once held the same box, and the picture stood still
-  // for 4 s under them (the frame judge, 2026-12-14). A branch whose quality is not said first (English says them
-  // after the outputs) grows from the cut.
-  const said = quality.filter((v) => v < firstOut).sort((a, b) => a - b);
-  // Each output's place stands at PLACE from the cut, under the floor of a firm mark, so it waits for no name and the
-  // stage holds its extent while Chinese says the qualities first; each comes to full ink with its name on its word.
-  outRow.cells.forEach((cell, i) => {
-    const a = q * listArrive(t, outs, i),
-      ink = Math.max(q * PLACE, a),
-      [markCell, nameCell] = cell.cells.map((c) => ({ ...c, x: cell.x + c.x, y: cell.y + c.y })),
-      x = centres[i],
-      k = WORK_SIZE;
-    // This output's branch of the rail: out from the way, then down to its place, on its quality's word or, past them,
-    // from the cut. Its foot stands over 90 px above any name, so it waits for none.
-    const from = (said[i] ?? workCut(s)) + STAGE_CUT,
-      g = Math.min(1, Math.max(0, (t - from) / WORK_BRANCH)),
-      // Eased, so the first frames draw a stub under 12 px across: a stroke starting to grow, not a mark arriving
-      // whole (the motion audit read the linear growth's first frame as a pop).
-      across = Math.min(1, g * g * 2),
-      down = Math.max(0, g * g * 2 - 1);
-    if (g > 0)
-      stroke(
-        () => {
-          if (Math.abs(x - cx) > 1) {
-            ctx.moveTo(cx, railY);
-            ctx.lineTo(cx + (x - cx) * across, railY);
-          }
-          if (down > 0) {
-            const tip = cx + (x - cx) * across;
-            ctx.moveTo(tip, railY);
-            ctx.lineTo(tip, railY + (markCell.y - railY) * down);
-          }
-        },
-        { color: P.line, width: WEIGHT, alpha: Math.max(0.55 * q, a) },
-      );
-    if (i === 0) balanceMark(x, markCell.y + 32 * k, { alpha: ink, size: k });
-    if (i === 1) tableMark(markCell.x, markCell.y + k, 80 * k, 56 * k, { alpha: ink });
-    if (i === 2) gearMark(x, markCell.y + 29 * k, 22 * k, { alpha: ink });
-    nameIn(WORK_NAMES[i], nameCell, { alpha: a, set: "outputs" });
-  });
 }
 
 /* The four things the guidelines keep apart: four columns that never merge, the dividers drawn as "tell apart" is
@@ -506,7 +388,7 @@ const FOUR_DOC = box(180, 225), // the guidelines' document, the stage's focus (
     [L("事实", "Facts"), P.evidence],
     [L("责任", "Responsibility"), P.authority],
     [L("行动", "Action"), P.ink],
-    [L("证据", "Evidence"), P.ink],
+    [L("证据", "Evidence"), P.evidence],
   ];
 function fourStage(s, t, q) {
   if (q <= 0) return;
@@ -554,7 +436,17 @@ function fourStage(s, t, q) {
     }
     if (i === 0) factMark(x, markCell.y + 44 * k, { alpha: ink, size: k });
     if (i === 1) personMark(x, markCell.y + 46 * k, { color, alpha: ink, size: 1.25 * k });
-    if (i === 2) gearMark(x, markCell.y + 44 * k, 28 * k, { alpha: ink });
+    if (i === 2) {
+      // 「行动」 is a line leaving (design-language §六). The gear the case world draws for an action is the generic icon
+      // the design language refuses (rule 8), so the column draws the act itself: a line out of the mark's place that
+      // runs past its own bound, and passing the box is what makes it leave rather than rule the column.
+      const y = markCell.y + markCell.h / 2;
+      line(markCell.x + 6, y, Math.min(markCell.x + markCell.w + 26, x + FOUR_PITCH / 2 - 40), y, {
+        color,
+        width: 2.5,
+        alpha: ink,
+      });
+    }
     if (i === 3) recordMark(markCell.x, markCell.y, markCell.w, markCell.h, { alpha: ink });
     nameIn(name, nameCell, { color, alpha: a, set: "four" });
   });
