@@ -66,8 +66,9 @@ words change, and with them the reading that the caption, not the frame, carries
 
 A name's text is also a sync fact. The bracket's first name, `决策时刻`, is spoken only in the next clause, 「每个决策
 时刻」, so the sync audit read the name 6 s before its clause (`check-picture:zh`, 2026-12-14). The bracket holds the
-decisions and its own clause says 「决策」, so the name is `决策` / `Decisions`, legible within the clause that speaks
-it.
+decisions and its own clause says 「决策」, so the name is `决策` / `Decisions`; the bracket and its name come
+together on that word, since the Chinese clause ends on it and the name, brought in at the clause's start, stood more
+than the film's 1.5 s lead ahead of it.
 
 ### Decision 4: 01.7's clause is left to the caption
 
@@ -76,18 +77,20 @@ picture's half of the sentence. The clause 「能够解释、经得起核查、�
 sentence and stays with the caption; it is not drawn as a line of text. If the stage reads thin without it, the
 answer is the three outputs' arrangement, not the words back.
 
-The Chinese edition met that case: it says the qualities before the outputs, the bracket waited for the outputs, and
-the signal stood alone for 3.4 s, high and thin (`check-picture:zh`, 2026-12-14). The bracket is the qualities' mark,
-so it comes on their first word in either edition, holding the outputs' places open in Chinese; the rail stands with
-the signal's way.
+The Chinese edition met that case: it says the qualities before the outputs, and cut on the qualities the signal
+stood alone for 3.4 s, high and thin (`check-picture:zh`, 2026-12-14). A bracket brought in early to fill the frame
+then waited 3.4 s for the outputs' names, which the engine refuses as a mark waiting for its name. The work stage
+therefore cuts in on its first output in both editions, and in Chinese the qualities are spoken over the chart and its
+lit signal, the stage before.
 
-### Decision 5: one fix outside scene 01, for the second goal's gate
+### Decision 5: one fix outside scene 01, for the fourth goal's gate
 
 Goal four needs both editions' `check-picture` to pass, and on the December narration the English edition refused one
-finding outside scene 01: the six boundaries' stage (scene 07) cut on "six", 1.76 s into its thought, and was still
-building at the reviewers' two-second instant. It now cuts on the thought's first words, as scene 01's stages do, and
-the five names the narration never says join from the cut. This is the only change outside scene 01, in its own
-commit; the other scenes stay a non-goal.
+finding outside scene 01: the six boundaries' stage (scene 07) cut on "six", 1.76 s into its thought, and had just
+replaced the case at the reviewers' two-second instant, still building. It now cuts on the noun, 「边界」 /
+"boundaries", so that instant shows the case whole, as the Chinese edition's did. A cut on the thought's first words
+was tried and refused: in Chinese the stage stood 2.7 s with nothing lit before 「六条边界」. This is the only change
+outside scene 01, in its own commit; the other scenes stay a non-goal.
 
 ## Risks / Trade-offs
 

@@ -19,9 +19,9 @@ import { glide } from "../../timing/pace.js";
 const ids = (s, names) => names.map((v) => at(s, v));
 
 /* The six boundaries (decide.md:49-58): a pointed list, its should bar and count on "six boundaries", the six names
- * in the guidelines' order, each with its place, from the thought's first words, where the stage cuts in (对象 /
- * "Subject" on its own words in the first checkpoint), since the narration names them only by count; then the four
- * checkpoints on one rail, each built on its words, their must bar at the rail's start. */
+ * in the guidelines' order, each with its place, from the count's words (对象 / "Subject" on its own words in the
+ * first checkpoint), since the narration names them only by count; then the four checkpoints on one rail, each built
+ * on its words, their must bar at the rail's start. */
 /* Two rows of three, so the row stays whole on both sides while 对象 / "Subject" waits for its words. The grid stands
  * centred in both editions. In English, whose first two notes are long, it glides SIX_AWAY px right with its heading as
  * the first checkpoint arrives, so the stage does not lean left while the others wait, and back to the centre as the
@@ -77,9 +77,9 @@ export function sixStage(s, t, q) {
   if (q <= 0) return;
   const six = at(s, "six"),
     head = q * arrive(t, six),
-    // The five names the narration never says join from the stage's cut, one every 0.15 s; 对象 / "Subject" joins on
-    // its own words in the first checkpoint, 「对齐对象」 / "align its subject".
-    whens = SIX_NAMES.map((_, i) => arriveAt(at(s, "l1l2")) + 0.15 * i),
+    // The five names the narration never says join with the count, one every 0.15 s; 对象 / "Subject" joins on its
+    // own words in the first checkpoint, 「对齐对象」 / "align its subject".
+    whens = SIX_NAMES.map((_, i) => arriveAt(six) + 0.15 * i),
     points = ids(s, ["align", "recheck", "verify-end", "handoff"]),
     dx =
       SIX_AWAY *

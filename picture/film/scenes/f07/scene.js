@@ -4,6 +4,8 @@
  * standard level and kept from the high one (an extension); the six boundaries and the four checkpoints. Every change
  * stands on an anchor of the script. */
 
+import { saidAt } from "../../case/objects.js";
+import { L } from "../../timeline.js";
 import { at } from "../../timing/anchors.js";
 import { stageIn, stageOut } from "../../timing/stages.js";
 import { scenes } from "../registry.js";
@@ -16,22 +18,18 @@ import { sixStage } from "./six.js";
 const ids = (s, names) => names.map((v) => at(s, v));
 
 scenes["07"] = function (s, t) {
-  // The six boundaries cut in on their thought's first words, 「标准和高风险工作」 / "Standard and high-risk work":
-  // cut on "six", 1.76 s into the English thought, the stage was still building at the reviewers' two-second instant
-  // (check-picture:en, 2026-12-14: 07.11 two, 4.9% lit and 8%/-12% off centre).
-  const [form, levels, review, task, standard] = ids(s, [
-      "form",
-      "levels",
-      "review",
-      "this-task",
-      "l1l2",
-    ]),
+  const [form, levels, review, task] = ids(s, ["form", "levels", "review", "this-task"]),
+    // The six boundaries cut in on their noun, 「边界」 / "boundaries": cut on "six", 1.76 s into the English thought,
+    // the stage had just replaced the case at the reviewers' two-second instant and was still building
+    // (check-picture:en, 2026-12-14: 07.11 two, 4.9% lit, 8%/-12% off centre); cut on the thought's first words, the
+    // Chinese stage stood 2.7 s with nothing lit before 「六条边界」.
+    six = saidAt(s, "six", L("边界", "boundaries")),
     lowCall = lowCallCut(s);
   weightsStage(s, t, stageOut(t, form));
   formStage(s, t, stageIn(t, form) * stageOut(t, levels));
   levelsStage(s, t, stageIn(t, levels) * stageOut(t, review));
   reviewStage(s, t, stageIn(t, review) * stageOut(t, lowCall));
   lowCallStage(s, t, stageIn(t, lowCall) * stageOut(t, task));
-  caseTierStage(s, t, stageIn(t, task) * stageOut(t, standard));
-  sixStage(s, t, stageIn(t, standard));
+  caseTierStage(s, t, stageIn(t, task) * stageOut(t, six));
+  sixStage(s, t, stageIn(t, six));
 };

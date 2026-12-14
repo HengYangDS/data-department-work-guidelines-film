@@ -21,6 +21,7 @@ import {
   republication,
   tableMark,
   TICK,
+  saidAt,
   trace,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
@@ -228,8 +229,7 @@ const THEN_LEFT = 365,
 function thenStage(s, t, q) {
   if (q <= 0) return;
   const c = WIDE,
-    [simulates, each, available, today, then] = ids(s, [
-      "simulates",
+    [each, available, today, then] = ids(s, [
       "each-time",
       "available",
       "today",
@@ -268,12 +268,11 @@ function thenStage(s, t, q) {
     { color: P.unknown, alpha: q },
   );
   illustrative(q);
-  // The decisions made before the correction, on one gold bracket under the axis, all before the republication. They
-  // arrive with the stage, on the thought's first words, inside the clause that names them and 0.7 to 0.8 s ahead of
-  // 「更正之前作出的决策」 / "decisions made before the correction" (the sync audit allows 1.5 s), so the case gives way
-  // to a new name as the thought begins: on their own words the case's names held 1.16 s (zh) and 1.23 s (en) into
-  // it (round 0 of the December edition, EN-11).
-  const decIn = q * arrive(t, simulates),
+  // The decisions made before the correction, on one gold bracket under the axis, all before the republication. The
+  // bracket and its name come together on 「决策」 / "decisions": with the stage, at the thought's first words, the
+  // name stood more than the film's 1.5 s lead ahead of its word in Chinese, whose clause ends on it (check-picture:zh,
+  // 2026-12-14). The case still gives way as the thought begins, since the stage cuts there (EN-11).
+  const decIn = q * arrive(t, saidAt(s, "decisions", L("决策", "decisions"))),
     [d0, d1, d2] = c.decisions,
     bracket = attach(boxAt(d0, c.axis, d2 - d0, 0), box(d2 - d0, THEN_BRACKET_LEG), {
       side: "below",
@@ -399,6 +398,7 @@ function workStage(s, t, q) {
     alpha: signal,
   });
   const outs = ids(s, ["judgments", "assets", "actions"]),
+    firstOut = Math.min(...outs),
     cells = WORK_NAMES.map((name, i) =>
       column([WORK_MARKS[i], box(measure(name, LABEL), labelSize(LABEL))], {
         gap: NAME_GAP,
@@ -441,10 +441,9 @@ function workStage(s, t, q) {
         ? ["explained", "checked", "relied", "limits"]
         : ["explained", "checked", "limits", "relied"],
     ),
-    // The bracket is the qualities' drawn mark (Decision 4) and comes on their first word: after the outputs in
-    // English, before them in Chinese, where it holds their places open while 「能够解释……可以依靠」 is said (the
-    // signal alone stood 3.4 s high and thin: check-picture:zh, 2026-12-14, 36.77-40.17 s at 1.2% of the band).
-    bracket = q * arrive(t, Math.min(...quality)),
+    // The bracket, the qualities' drawn mark (Decision 4), holds the outputs: it comes with the first of them, or on
+    // the qualities' first word where that is later (English).
+    bracket = q * arrive(t, Math.max(firstOut, Math.min(...quality))),
     bracketY = outRow.y + outRow.h + WORK_BRACKET_GAP,
     left = outRow.x - WORK_BRACKET_PAD,
     right = outRow.x + outRow.w + WORK_BRACKET_PAD;
@@ -546,9 +545,10 @@ scenes["01"] = function (s, t) {
   const first = voiceCut(s);
   // What the backtest needed cuts in on its thought's first words, 「回测模拟」 / "The backtest simulates" (EN-11).
   const needs = at(s, "simulates"),
-    work = Math.min(
-      ...ids(s, ["judgments", "assets", "actions", "explained", "checked", "relied", "limits"]),
-    ),
+    // The department's work cuts in on its first output. Chinese says the qualities first, 「能够解释……可以依靠的」, and
+    // they are spoken over the chart and its lit signal: cut on them, the signal stood 3.4 s alone, high and thin, and
+    // a bracket brought in early to fill the frame waited 3.4 s for its outputs' names (check-picture:zh, 2026-12-14).
+    work = Math.min(...ids(s, ["judgments", "assets", "actions"])),
     four = at(s, "guidelines");
   caseStage(s, t, stageIn(t, first) * stageOut(t, needs));
   thenStage(s, t, stageIn(t, needs) * stageOut(t, work));
