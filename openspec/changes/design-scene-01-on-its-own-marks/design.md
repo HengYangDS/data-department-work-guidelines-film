@@ -136,6 +136,10 @@ the owner where it is the whole film's.
   its scenes (`palette.js`: evidence, authority, unknown); the case stage's eight names are those of the chapter's
   approved word sheet. Applying the three rules to scene 01 alone would set it apart from the film it opens; they are
   the owner's to decide for the whole film, and this Change keeps the film's rules.
+- **The standard's §4, tones in tiers, also fails film-wide.** `gate-frame.mjs` measures the share of lit pixels between
+  the standard's tone tiers: the case stage, unchanged from the released edition, reads 83.2%, the work stage 29.2% and
+  the four stage 62.0% (en the same within 1%). The cause is the film's palette — a panel fill and a line tone between
+  the ground and the ink — not scene 01's layout, so it joins the three film-wide rules above as the owner's.
 - **Kept, with their reasons.** The chart and the card come 0.4 and 0.6 s before their words in Chinese (and the chart
   on "strategy" in English), inside their clause, so that no mark stands alone past the sparse-run gate and no stage
   glides; the sync audit accepts them. The corrected stretch replaces the published one over the film's 0.4 s arrival
