@@ -206,6 +206,14 @@ export function documentMark(x, y, w, h, { alpha = 1, color = P.ink, rows = 3 } 
       ctx.moveTo(x + w - c, y);
       ctx.lineTo(x + w - c, y + c);
       ctx.lineTo(x + w, y + c);
+    },
+    { color, width: WEIGHT, alpha },
+  );
+  // The written lines are their own shapes: a document this large is a frame, and the engine's seat check names a frame
+  // only when it holds a mark inside it (2026-12-14: drawn in the outline's path, the frame held nothing and waited
+  // 1.97 s for its own name to be accepted).
+  stroke(
+    () => {
       for (let i = 0; i < rows; i++) {
         const ry = y + h * (0.32 + (i * 0.5) / Math.max(1, rows));
         ctx.moveTo(x + w * 0.18, ry);

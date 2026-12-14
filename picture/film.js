@@ -1415,6 +1415,11 @@ function documentMark(x, y, w, h, { alpha = 1, color = P.ink, rows = 3 } = {}) {
       ctx.moveTo(x + w - c, y);
       ctx.lineTo(x + w - c, y + c);
       ctx.lineTo(x + w, y + c);
+    },
+    { color, width: WEIGHT, alpha }
+  );
+  stroke(
+    () => {
       for (let i = 0; i < rows; i++) {
         const ry = y + h * (0.32 + i * 0.5 / Math.max(1, rows));
         ctx.moveTo(x + w * 0.18, ry);
