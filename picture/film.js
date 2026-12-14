@@ -4406,7 +4406,7 @@ function linedNote(t, s, id, lines, x, y, o) {
 }
 function sixStage(s, t, q) {
   if (q <= 0) return;
-  const six = at(s, "six"), head = q * arrive(t, six), whens = SIX_NAMES.map((_, i) => arriveAt(six) + 0.15 * i), points = ids16(s, ["align", "recheck", "verify-end", "handoff"]), dx = SIX_AWAY * (glide(t, arriveAt(points[0]), SIX_AWAY) - glide(t, arriveAt(points[3]), SIX_AWAY));
+  const six = at(s, "six"), head = q * arrive(t, six), whens = SIX_NAMES.map((_, i) => arriveAt(at(s, "l1l2")) + 0.15 * i), points = ids16(s, ["align", "recheck", "verify-end", "handoff"]), dx = SIX_AWAY * (glide(t, arriveAt(points[0]), SIX_AWAY) - glide(t, arriveAt(points[3]), SIX_AWAY));
   whens[0] = saidAt(s, "align", L("对象", "subject"));
   force("should", L(860, 830) + dx, 330, 40, head);
   nameText(L("六条边界", "Six boundaries"), L(890, 860) + dx, 330, {
@@ -4463,20 +4463,20 @@ function sixStage(s, t, q) {
 // picture/film/scenes/f07/scene.js
 var ids17 = (s, names) => names.map((v) => at(s, v));
 scenes["07"] = function(s, t) {
-  const [form, levels, review, task, six] = ids17(s, [
+  const [form, levels, review, task, standard] = ids17(s, [
     "form",
     "levels",
     "review",
     "this-task",
-    "six"
+    "l1l2"
   ]), lowCall = lowCallCut(s);
   weightsStage(s, t, stageOut(t, form));
   formStage(s, t, stageIn(t, form) * stageOut(t, levels));
   levelsStage(s, t, stageIn(t, levels) * stageOut(t, review));
   reviewStage(s, t, stageIn(t, review) * stageOut(t, lowCall));
   lowCallStage(s, t, stageIn(t, lowCall) * stageOut(t, task));
-  caseTierStage(s, t, stageIn(t, task) * stageOut(t, six));
-  sixStage(s, t, stageIn(t, six));
+  caseTierStage(s, t, stageIn(t, task) * stageOut(t, standard));
+  sixStage(s, t, stageIn(t, standard));
 };
 
 // picture/film/scenes/f08/scene.js

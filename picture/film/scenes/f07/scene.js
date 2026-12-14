@@ -16,12 +16,15 @@ import { sixStage } from "./six.js";
 const ids = (s, names) => names.map((v) => at(s, v));
 
 scenes["07"] = function (s, t) {
-  const [form, levels, review, task, six] = ids(s, [
+  // The six boundaries cut in on their thought's first words, 「标准和高风险工作」 / "Standard and high-risk work":
+  // cut on "six", 1.76 s into the English thought, the stage was still building at the reviewers' two-second instant
+  // (check-picture:en, 2026-12-14: 07.11 two, 4.9% lit and 8%/-12% off centre).
+  const [form, levels, review, task, standard] = ids(s, [
       "form",
       "levels",
       "review",
       "this-task",
-      "six",
+      "l1l2",
     ]),
     lowCall = lowCallCut(s);
   weightsStage(s, t, stageOut(t, form));
@@ -29,6 +32,6 @@ scenes["07"] = function (s, t) {
   levelsStage(s, t, stageIn(t, levels) * stageOut(t, review));
   reviewStage(s, t, stageIn(t, review) * stageOut(t, lowCall));
   lowCallStage(s, t, stageIn(t, lowCall) * stageOut(t, task));
-  caseTierStage(s, t, stageIn(t, task) * stageOut(t, six));
-  sixStage(s, t, stageIn(t, six));
+  caseTierStage(s, t, stageIn(t, task) * stageOut(t, standard));
+  sixStage(s, t, stageIn(t, standard));
 };
