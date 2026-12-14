@@ -2,7 +2,7 @@
  * block at its anchor. */
 
 import { labelSize, measure, text } from "../drawing/strokes.js";
-import { LABEL } from "../palette.js";
+import { LABEL, P } from "../palette.js";
 
 /* Visual system. A stage shows one structure, and its names stay with their marks while the stage stands, so a
  * structure is seen whole and never loses its words. Every name is placed by the rule of the structure it belongs to
@@ -275,7 +275,7 @@ export function nameText(
   v,
   x,
   y,
-  { width = Infinity, size = LABEL, valign = "middle", align = "center", ...o } = {},
+  { width = Infinity, size = LABEL, valign = "middle", align = "center", color = P.muted, ...o } = {},
 ) {
   const lines = Array.isArray(v) ? v : wrapName(v, width, size),
     em = labelSize(size),

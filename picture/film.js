@@ -207,8 +207,8 @@ var P = {
   line: "#63758B",
   ink: "#ECE8DF",
   muted: "#9BA8B1",
-  evidence: "#7DB7D8",
-  authority: "#E0BF78",
+  evidence: "#79B1D1",
+  authority: "#C2A668",
   unknown: "#C9785C"
 };
 var LABEL = 26;
@@ -1116,7 +1116,7 @@ var wholeOf = (pieces) => /[一-鿿]/u.test(pieces.join("")) ? pieces.join("") :
   (w, v) => w && v && !/\s$/u.test(w) && !/^[\s,.;:!?)\]…]/u.test(v) ? `${w} ${v}` : w + v,
   ""
 );
-function nameText(v, x, y, { width = Infinity, size = LABEL, valign = "middle", align = "center", ...o } = {}) {
+function nameText(v, x, y, { width = Infinity, size = LABEL, valign = "middle", align = "center", color = P.muted, ...o } = {}) {
   const lines = Array.isArray(v) ? v : wrapName(v, width, size), em = labelSize(size), step = em * LEADING;
   const top = valign === "top" ? y + em / 2 : valign === "bottom" ? y - em / 2 - step * (lines.length - 1) : y - step * (lines.length - 1) / 2;
   lines.forEach(
