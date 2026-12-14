@@ -136,6 +136,15 @@ the owner where it is the whole film's.
   its scenes (`palette.js`: evidence, authority, unknown); the case stage's eight names are those of the chapter's
   approved word sheet. Applying the three rules to scene 01 alone would set it apart from the film it opens; they are
   the owner's to decide for the whole film, and this Change keeps the film's rules.
+- **Round 2's verdict and its two blocking findings, answered.** A second, independent judge read round 2 and found the
+  stills and the motion tests not met on one shared root: the work stage's opening. (1) Its picture weight fell below 40%
+  of the chart's peak for 1.97 s at the cut (zh 35.57–37.53, en 30.60–32.57). The bracket, which waits for no word,
+  is now whole from the cut, where it used to arrive with the first output. (2) The wave, that stage's declared focus,
+  was drawn in the evidence blue (relative luminance 173) while its own name was ink (232), 134%: the eye landed on the
+  words first. The wave is drawn at ink now. The same judge found English's 「Available then」 legible 1.6 s before the
+  rings it names (22.77 s against 24.37); the ring the name stands over now arrives with the name, whichever of the two
+  words comes first. The judge's remaining material and minor findings are the film-wide rules above, the case stage's
+  2.53 s hold (the engine accepts it) and three cosmetic points recorded in its report.
 - **The standard's §4, tones in tiers, also fails film-wide.** `gate-frame.mjs` measures the share of lit pixels between
   the standard's tone tiers: the case stage, unchanged from the released edition, reads 83.2%, the work stage 29.2% and
   the four stage 62.0% (en the same within 1%). The cause is the film's palette — a panel fill and a line tone between
