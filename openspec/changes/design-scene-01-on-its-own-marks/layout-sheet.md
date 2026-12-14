@@ -13,7 +13,7 @@ is cut before the render (T-13, 2026-12-05).
 | mark   | the mark module exports its intrinsic box (a person 52×72 at size 1, a document 58×74, a table 80×56, a gear 44×44, a balance 68×60, a fact 64×64, a record 68×88, an extension tag `measure(延伸)+32` × 44) |
 | card   | the backtest card's own content: its name's line plus the curve's rise, at the card's padding                                                                                                                |
 | chart  | its band: the chart's plot takes the band's width and derives `x0`, `x1`, `axis`, `cy` from it                                                                                                               |
-| wave   | the signal's drawn extent (330 × 150), the work stage's focus                                                                                                                                                |
+| wave   | the signal's drawn extent (620 × 320), the work stage's focus                                                                                                                                                |
 
 ## caseStage
 
@@ -62,7 +62,7 @@ The stage is centred on the stage middle by its whole height (Decision 6).
 
 | element                                                                  | anchor                                                        | box                                                                                           | relation                                                                 |
 | ------------------------------------------------------------------------ | ------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| guidelines document + 数据部门工作指南 / Data Department Work Guidelines | guidelines 数据部门工作指南 / Data Department Work Guidelines | document (the focus, 160 × 200) + name, at the gap that clears the beat's ring                | column, centred                                                          |
+| guidelines document + 数据部门工作指南 / Data Department Work Guidelines | guidelines 数据部门工作指南 / Data Department Work Guidelines | document (the focus, 180 × 225) + name, at the gap that clears the beat's ring                | column, centred                                                          |
 | rule + beat                                                              | apart 分清 / tell apart                                       | the rule spans the four columns' slots; the beat rings the document 15 px outside its corners | the name stands 13 px clear of the ring; the rule and the columns follow |
 | 事实 / Facts, fact mark                                                  | facts 事实 / facts                                            | mark (1.5×) + name, one gap                                                                   | first cell of the four-column row, on its pitch                          |
 | 责任 / Responsibility, person mark                                       | responsibility 责任 / responsibility                          | mark (1.5×) + name, one gap                                                                   | second cell                                                              |

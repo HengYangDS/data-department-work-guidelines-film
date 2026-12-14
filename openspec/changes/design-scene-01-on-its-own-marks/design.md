@@ -110,8 +110,8 @@ the owner where it is the whole film's.
 - **The work and four stages were empty (blocking).** They held 1.0–1.6% ink in 28–33% of the frame's height, with
   nothing in the frame's outer quarters and no mark large enough to be a focus: emptier than the frame the owner called
   「整个构图空空的」 on 2026-12-05 (2.08% ink in 29%), and what D-101 names, 「视频为何存在大量空白」. Each stage now
-  has one focus large enough to be one (the signal's wave, 330 × 150, 2.4% of the frame; the guidelines' document,
-  160 × 200, 1.5%), its other marks at 1.5 times their drawing, its row on one pitch wide enough to reach both outer
+  has one focus large enough to be one (the signal's wave, 620 × 320, 9.6% of the frame; the guidelines' document,
+  180 × 225, 2.0%), its other marks at 1.5 times their drawing, its row on one pitch wide enough to reach both outer
   quarters (`row`'s `pitch`), and its whole height centred on the stage middle. Measured by the picture standard's own
   gate (`gate-frame.mjs`) on stills drawn by the film's modules: work 42% high, 76% wide, ink in the quarters
   13/38/37/12%; four 49% high, 75% wide, 6/37/34/23%.
