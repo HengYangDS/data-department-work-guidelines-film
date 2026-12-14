@@ -12,6 +12,12 @@ All notable changes to the DDWG introduction films and their build are recorded 
   as the owner's removal of Windows on 25 November 2026 holds: the December edition dropped the
   `environments` key that had carried it. The CI projection moved no pin (OpenSpec Change
   `rebind-ethos-beta-15`).
+- Node moves to 26.15.0 and uv to 0.13.15 in `.config/mise/config.toml`, and the hosted job installs Mise
+  2026.12.7, each the latest stable release past the 24-hour hold read on 14 December 2026 (owner-words
+  D-183). Three rows are held, with their causes in the Change `move-supply-to-latest-stable`:
+  `jdx/mise-action` v5.6.0 moves only through an ETHOS release, `@puppeteer/browsers` 3.3.2 and
+  `puppeteer-core` 26.1.0 wait for a filmkit release that pins them, and Python stays on the line
+  `pyproject.toml` declares.
 
 ### Fixed
 
