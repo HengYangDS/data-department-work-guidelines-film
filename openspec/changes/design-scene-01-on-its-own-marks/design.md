@@ -200,10 +200,46 @@ what it is, and no icon stands for any of the three.
   above the tick and read as labelling the republication (m1). The middle foot's collinearity with the signal's way
   (m2) went with the way itself.
 
-Measured on the uncaptioned stage on 2026-12-14: zh 1471 frames and en 1321, both `"verdict": "pass"`, composition
-sha256 `8a87a1f3…`; `node --test tests/picture/` 29 pass, 0 fail, 7 skipped as the December edition leaves them. The
-stills are `build/evidence/design-scene-01/stills-r6/`, and the legible lists beside them were regenerated from the
-assembled timeline on the same commit (round-3 M4, M6).
+Measured on the uncaptioned stage on 2026-12-14: zh 1471 frames and en 1321, both `"verdict": "pass"`,
+composition sha256 `32fe0e1d…` (it was `8a87a1f3…` before the split changed the bundle's text; the frames and the
+stills are the same); `node --test tests/picture/` 29 pass, 0 fail, 7 skipped as the December edition leaves them.
+The stills are `build/evidence/design-scene-01/stills-r6/`, and the legible lists beside them were regenerated
+from the assembled timeline on the same commit (round-3 M4, M6).
+
+#### Round 7: the owner rejected the signals field, and it was a gate's shape, not a design
+
+On 2026-12-14 the owner read the r6 still at zh 42.0 and rejected the field as drawn without design or taste, asking
+why it was drawn so. The cause is in the record, not in taste. The field was twenty raw price traces drawn across
+the **whole** action-safe width (x 104–1816) for one reason: the balance gate reads the lit box of a settled frame, and
+a field drawn only over the member's length left that box 153 px right of centre, refused. The field's width was set by
+the gate, so every trace was stretched to 1712 px and the twenty of them stacked into a band — which is why it read as
+a barcode: a shape chosen to satisfy a rule, with no gesture in it.
+
+The redraw gives the field a gesture and lets the frame's other marks hold the balance: twenty readings in a 480 × 500
+block (x 180–660), one per band, each pressed onto a single gather point at x 660 over the block's right half; the line
+climbs from that point and runs right; the member, its plumb, the record band and the act's line spread the lit mass
+across the frame from the cut onwards, so the frame's extent is a consequence of what the stage says and not of the
+field's width. The member is also laid in **plies** — two joints of ground across its 56 px section, the second inset
+`WORK_JOINT` (160) at each end — which 可以依靠 fuses by dimming them into the member's own ink: the section reads as laid
+up, and the member turns one solid body with nothing appearing or vanishing at size.
+
+- **Two identical seams fail the seat check.** The first version put both joints at the full width. The seat check
+  counts repeated shapes of the same kind and size that do not touch as **members**, each needing its own name, and one
+  name can name only one of them: the second seam then waited 1.50 s for a name in English (until 数据资产) and the
+  audit refused. Staggering the second joint makes the two seams differ in width, so the section is one marked part.
+- **A gate on the seams' visibility broke the trace's tone.** Trying to hide the seams until 判断 named the member
+  dimmed the 2.5 px climb below the lit floor in English (`20 + 212 · 0.34 · 2.5/7 ≈ 45.7`, under `LIT_GRAY` 48), and
+  the audit then refused the settled frame as off-centre. The seams now appear with the member and fuse at 可以依靠 in
+  both editions, with no gate of their own; in Chinese 可以依靠 precedes 判断, so a gate on the name would have kept
+  them out of the Chinese frame entirely.
+
+Measured on 2026-12-15 with the redrawn stage: zh 1471 frames and en 1321, both `"verdict": "pass"`, composition
+sha256 `69932548…`; `node --test tests/picture/` 29 pass, 0 fail, 7 skipped. The stills are
+`build/evidence/design-scene-01/stills-r7/`.
+
+Known weaknesses of the r7 frame, for the owner's eye rather than the gates: the stage's opening holds its mass in the
+left third and only a hairline runs right until 解释, and the record band under 数据资产 is eleven even cells, which can
+read as a ruled strip.
 
 ## Risks / Trade-offs
 

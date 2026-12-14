@@ -2072,108 +2072,146 @@ function attach(anchor2, cell, { side = "below", gap = 0, align = "center" } = {
 var ids = (s, names) => names.map((v) => at(s, v));
 var nameBox = (v) => box2(measure(v, LABEL), labelSize(LABEL));
 var nameIn = (v, cell, o = {}) => nameText(v, o.align === "left" ? cell.x : cell.x + cell.w / 2, cell.y + cell.h / 2, o);
-var WORK_SPAN = 1100;
-var WORK_FOG_H = 200;
-var WORK_FOG_LEFT = 104;
-var WORK_FOG_START = [4, 22, 10, 31, 17, 2, 26, 13, 35, 7, 19];
-var WORK_FOG_END = [78, 62, 90, 71, 96, 84, 66, 92, 74, 88, 60];
-var WORK_SIGNAL_GAP = 40;
+var WORK_FIELD_LEFT = 180;
+var WORK_FIELD_W = 480;
+var WORK_FIELD_H = 500;
+var WORK_FIELD_GATHER = 180;
+var WORK_FIELD_N = 20;
+var WORK_FIELD_ALPHA = [
+  0.5,
+  0.34,
+  0.42,
+  0.3,
+  0.46,
+  0.38,
+  0.5,
+  0.32,
+  0.44,
+  0.36,
+  0.48,
+  0.3,
+  0.4,
+  0.34,
+  0.46,
+  0.38,
+  0.5,
+  0.32,
+  0.42,
+  0.36
+];
+var WORK_SPAN = 1e3;
+var WORK_BEAM_H = 56;
+var WORK_TRACE_W = 2.5;
+var WORK_SEAMS = 2;
+var WORK_SEAM_W = 3.5;
+var WORK_JOINT = 160;
 var WORK_JUDGE_GAP = 30;
-var WORK_DROP = 96;
-var WORK_LIMIT = 30;
+var WORK_FIELD_GAP = 28;
 var WORK_PLUMB_AT = 0.62;
-var WORK_THREAD = 0.8;
-var WORK_BEAM_RUN = 0.7;
-var WORK_SOLID = 10;
-var WORK_DATUM_SEED = 70;
-var WORK_BAND_H = 30;
-var WORK_BAND_PITCH = 96;
+var WORK_PLUMB_DROP = 92;
+var WORK_DATUM_SEED = 90;
+var WORK_BAND_GAP = 40;
+var WORK_BAND_INSET = 60;
+var WORK_BAND_H = 34;
+var WORK_BAND_PITCH = 92;
 var WORK_ASSET_GAP = 24;
-var WORK_FIELD_GAP = 96;
+var WORK_PLATE = 10;
+var WORK_PLATE_REACH = 8;
+var WORK_SIGNAL_GAP = 30;
+var WORK_BODY = 0.5;
+var WORK_CLIMB_FALLBACK = 1.05;
 var WORK_BREAK = 34;
-var WORK_OUT = 104;
+var WORK_OUT = 96;
 var WORK_NAMES = [L("判断", "Judgments"), L("数据资产", "Data assets"), L("行动", "Actions")];
 var WORK_QUALITIES = ["explained", "checked", "relied", "limits"];
 var workCut = (s) => at(s, "signals");
+function fieldOf(x0, x1, y0, h, [gx, gy]) {
+  return Array.from({ length: WORK_FIELD_N }, (_, k) => {
+    const a = 300 + k * 47, b = a + 460, read = [];
+    for (let x = x0; x <= x1; x += 3) read.push([x, priceAt(a + (x - x0) / (x1 - x0) * (b - a))]);
+    const lo = Math.min(...read.map(([, v]) => v)), hi = Math.max(...read.map(([, v]) => v)), band = y0 + 0.62 * h * k / (WORK_FIELD_N - 1), span = h * 0.34;
+    return read.map(([x, v]) => {
+      const u = (x - x0) / (x1 - x0), gather = Math.max(0, (u - 0.55) / 0.45) ** 2.4, natural = band + (v - lo) / (hi - lo) * span;
+      return [x, natural + (gy - natural) * gather];
+    });
+  });
+}
 function workStage(s, t, q) {
   if (q <= 0) return;
-  const [judgeName, assetName, actName] = WORK_NAMES, signalName = L("信号", "Signals"), judge = nameBox(judgeName), asset = nameBox(assetName), act = nameBox(actName), signal = nameBox(signalName), height = judge.h + WORK_JUDGE_GAP + WORK_DROP + WORK_BAND_H + WORK_ASSET_GAP + asset.h + WORK_FIELD_GAP + WORK_FOG_H + WORK_SIGNAL_GAP + signal.h, top = STAGE_MIDDLE - height / 2, judgeY = top, beamY = judgeY + judge.h + WORK_JUDGE_GAP, bandY = beamY + WORK_DROP, assetY = bandY + WORK_BAND_H + WORK_ASSET_GAP, fogY = assetY + asset.h + WORK_FIELD_GAP, signalY = fogY + WORK_FOG_H + WORK_SIGNAL_GAP, left = Math.round(SCREEN.w / 2 - WORK_SPAN / 2), right = left + WORK_SPAN, fogX = WORK_FOG_LEFT, fogW = SCREEN.w - WORK_OUT - WORK_FOG_LEFT, plumb = left + WORK_SPAN * WORK_PLUMB_AT, cut = workCut(s) + STAGE_CUT, outs = ids(s, ["judgments", "assets", "actions"]), firstOut = Math.min(...outs), quality = ids(s, WORK_QUALITIES), said = (i) => Number.isFinite(quality[i]) ? quality[i] : -Infinity, explained = said(0), beamAt = Math.max(explained < firstOut ? explained : firstOut, cut + WORK_THREAD * 0.6), dropAt = Math.max(beamAt + WORK_BEAM_RUN, said(1)), limitAt = Math.max(dropAt + 0.2, said(3)), solidAt = Math.max(limitAt, said(2));
-  stroke(
-    () => {
-      WORK_FOG_START.forEach((z0, i) => {
-        const y = fogY + 16 + (WORK_FOG_H - 32) * i / (WORK_FOG_START.length - 1) + 3 * (i * 5 % 3) - 3, x0 = fogX + fogW * WORK_FOG_START[i] / 100, x1 = fogX + fogW * WORK_FOG_END[i] / 100;
-        ctx.moveTo(x0, y);
-        ctx.lineTo(x1, y);
-      });
-    },
-    { color: P.line, width: WEIGHT, alpha: 0.5 * q }
+  const [judgeName, assetName, actName] = WORK_NAMES, signalName = L("信号", "Signals"), judge = nameBox(judgeName), asset = nameBox(assetName), act = nameBox(actName), signal = nameBox(signalName), head = WORK_FIELD_LEFT + WORK_FIELD_W, tailX = head + WORK_SPAN, height = judge.h + WORK_JUDGE_GAP + WORK_BEAM_H + WORK_FIELD_GAP + WORK_FIELD_H + WORK_SIGNAL_GAP + signal.h, top = STAGE_MIDDLE - height / 2, judgeY = top, beamTop = judgeY + judge.h + WORK_JUDGE_GAP, beamBottom = beamTop + WORK_BEAM_H, beamY = beamTop + WORK_BEAM_H / 2, fieldTop = beamBottom + WORK_FIELD_GAP, fieldBottom = fieldTop + WORK_FIELD_H, gatherY = fieldTop + WORK_FIELD_GATHER, signalY = fieldBottom + WORK_SIGNAL_GAP, datumY = beamY + WORK_PLUMB_DROP, bandY = datumY + WORK_BAND_GAP, bandX = head + WORK_BAND_INSET, assetY = bandY + WORK_BAND_H + WORK_ASSET_GAP, plumb = head + WORK_SPAN * WORK_PLUMB_AT, cut = workCut(s) + STAGE_CUT, outs = ids(s, ["judgments", "assets", "actions"]), quality = ids(s, WORK_QUALITIES), said = (i) => Number.isFinite(quality[i]) ? quality[i] : -Infinity, bodyAt = Math.min(Number.isFinite(quality[0]) ? quality[0] : cut + WORK_CLIMB_FALLBACK, outs[0]), fuseAt = said(2), dropAt = Math.max(bodyAt, said(1)), limitAt = Math.max(dropAt + 0.2, said(3));
+  fieldOf(WORK_FIELD_LEFT, head, fieldTop, WORK_FIELD_H, [head, gatherY]).forEach(
+    (points, k) => path(points, { color: P.line, width: WORK_TRACE_W, alpha: q * WORK_FIELD_ALPHA[k] })
   );
-  const threading = ramp(t, cut, WORK_THREAD);
-  if (threading > 0)
-    path(
-      [
-        [left, fogY + WORK_FOG_H],
-        [left, beamY]
-      ],
-      { upto: threading, color: P.ink, width: 2.5, alpha: q }
-    );
-  const beamIn = ramp(t, beamAt, WORK_BEAM_RUN), solid = ramp(t, solidAt, 0.5), beamW = mix(2.5, WORK_SOLID, solid), beamTip = left + WORK_SPAN * beamIn;
-  if (beamIn > 0) line(left, beamY, Math.max(left + 1, beamTip), beamY, { color: P.ink, width: beamW, alpha: q });
+  path(
+    [
+      [head, gatherY],
+      [head, beamY]
+    ],
+    { draw: { t, at: cut }, color: P.ink, width: WORK_TRACE_W, alpha: q }
+  );
+  const body = ramp(t, bodyAt, WORK_BODY), fused = ramp(t, fuseAt, 0.5);
+  line(head, beamY, tailX, beamY, {
+    color: P.ink,
+    width: mix(WORK_TRACE_W, WORK_BEAM_H, body),
+    alpha: q,
+    cap: "butt"
+  });
+  for (let i = 1; i <= WORK_SEAMS; i++) {
+    const y = beamY - WORK_BEAM_H / 2 + i * WORK_BEAM_H / (WORK_SEAMS + 1), inset = (i - 1) * WORK_JOINT;
+    line(head + inset, y, tailX - inset, y, {
+      color: P.ground,
+      width: WORK_SEAM_W * body,
+      alpha: q * body * (1 - fused),
+      cap: "butt"
+    });
+  }
   const dropIn = ramp(t, dropAt, 0.55), datumIn = ramp(t, dropAt + 0.4, 0.5);
   if (dropIn > 0)
-    line(plumb, beamY + beamW / 2, plumb, beamY + WORK_DROP * dropIn, {
-      color: P.evidence,
-      width: 2.5,
-      alpha: q
-    });
+    line(plumb, beamY, plumb, beamY + WORK_PLUMB_DROP * dropIn, { color: P.evidence, width: 2.5, alpha: q });
   if (datumIn > 0)
-    line(plumb - WORK_DATUM_SEED * datumIn, bandY, plumb + WORK_DATUM_SEED * datumIn, bandY, {
+    line(plumb - WORK_DATUM_SEED * datumIn, datumY, plumb + WORK_DATUM_SEED * datumIn, datumY, {
       color: P.line,
       width: WEIGHT,
       alpha: q
     });
-  const limitIn = ramp(t, Math.max(limitAt, beamAt + WORK_BEAM_RUN), 0.5), reach = WORK_LIMIT * limitIn;
+  const limitIn = ramp(t, Math.max(limitAt, bodyAt), 0.5), reach = (WORK_BEAM_H / 2 + WORK_PLATE_REACH) * limitIn;
   if (limitIn > 0)
-    stroke(
-      () => {
-        for (const x of [left, right]) {
-          ctx.moveTo(x, beamY - reach);
-          ctx.lineTo(x, beamY + reach);
-        }
-      },
-      { color: P.evidence, width: 2.5, alpha: q }
-    );
-  const bandIn = ramp(t, outs[1], 0.8), bandW = WORK_SPAN * bandIn;
+    fill(() => ctx.roundRect(tailX, beamY - reach, WORK_PLATE, reach * 2, 0), { color: P.evidence, alpha: q });
+  const bandIn = ramp(t, outs[1], 0.8), bandW = (tailX - bandX) * bandIn;
   if (bandW > 0) {
-    fill(() => ctx.roundRect(left, bandY, bandW, WORK_BAND_H, 0), { color: P.row, alpha: q });
+    fill(() => ctx.roundRect(bandX, bandY, bandW, WORK_BAND_H, 0), { color: P.row, alpha: q });
     stroke(
       () => {
-        ctx.moveTo(left, bandY);
-        ctx.lineTo(left + bandW, bandY);
-        ctx.moveTo(left, bandY + WORK_BAND_H);
-        ctx.lineTo(left + bandW, bandY + WORK_BAND_H);
+        ctx.moveTo(bandX, bandY);
+        ctx.lineTo(bandX + bandW, bandY);
+        ctx.moveTo(bandX, bandY + WORK_BAND_H);
+        ctx.lineTo(bandX + bandW, bandY + WORK_BAND_H);
       },
       { color: P.line, width: WEIGHT, alpha: q }
     );
-    for (let x = left + WORK_BAND_PITCH; x < left + bandW - 6; x += WORK_BAND_PITCH)
+    for (let x = bandX + WORK_BAND_PITCH; x < bandX + bandW - 6; x += WORK_BAND_PITCH)
       line(x, bandY + 5, x, bandY + WORK_BAND_H - 5, {
         color: P.line,
         width: WEIGHT,
-        alpha: q * ramp(t, outs[1] + 0.8 * (x - left) / WORK_SPAN, 0.3)
+        alpha: q * ramp(t, outs[1] + 0.8 * (x - bandX) / (tailX - bandX), 0.3)
       });
   }
-  const actIn = ramp(t, outs[2], 0.5), actFrom = right + WORK_BREAK, actTo = actFrom + (SCREEN.w - WORK_OUT - actFrom) * actIn;
-  if (actIn > 0) line(actFrom, beamY, actTo, beamY, { color: P.ink, width: 2.5, alpha: q });
-  nameIn(judgeName, { x: SCREEN.w / 2 - judge.w / 2, y: judgeY, w: judge.w, h: judge.h }, {
+  const actIn = ramp(t, outs[2], 0.5), actFrom = tailX + WORK_PLATE + WORK_BREAK, actTo = actFrom + (SCREEN.w - WORK_OUT - actFrom) * actIn;
+  if (actIn > 0) line(actFrom, beamY, actTo, beamY, { color: P.line, width: 2.5, alpha: q });
+  nameIn(judgeName, { x: (head + tailX) / 2 - judge.w / 2, y: judgeY, w: judge.w, h: judge.h }, {
     alpha: q * arrive(t, outs[0])
   });
-  nameIn(assetName, { x: SCREEN.w / 2 - asset.w / 2, y: assetY, w: asset.w, h: asset.h }, {
+  nameIn(assetName, { x: (bandX + tailX) / 2 - asset.w / 2, y: assetY, w: asset.w, h: asset.h }, {
     alpha: q * arrive(t, outs[1])
   });
   nameIn(actName, { x: actFrom, y: beamY - NAME_GAP - act.h, w: act.w, h: act.h }, {
     alpha: q * arrive(t, outs[2])
   });
-  nameIn(signalName, { x: SCREEN.w / 2 - signal.w / 2, y: signalY, w: signal.w, h: signal.h }, { alpha: q });
+  nameIn(
+    signalName,
+    { x: (WORK_FIELD_LEFT + head) / 2 - signal.w / 2, y: signalY, w: signal.w, h: signal.h },
+    { alpha: q }
+  );
 }
 
 // picture/film/scenes/f01/scene.js
