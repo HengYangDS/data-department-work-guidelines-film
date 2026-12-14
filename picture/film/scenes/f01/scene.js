@@ -310,22 +310,26 @@ function thenStage(s, t, q) {
   });
   // What each decision needed: a dashed stem from its time to an open place one gap above both curves, drawn as one
   // mark; the open places' name stands one name gap above the middle one.
-  const need = q * arrive(t, each),
-    rings = c.decisions.map((x) =>
-      attach(boxAt(x, c.top), box(THEN_RING, THEN_RING), { side: "above", gap: THEN_RING_GAP }),
-    );
-  stroke(
-    () => {
-      for (const r of rings) {
+  const rings = c.decisions.map((x) =>
+    attach(boxAt(x, c.top), box(THEN_RING, THEN_RING), { side: "above", gap: THEN_RING_GAP }),
+  );
+  // The ring the name stands over arrives with the name, whichever word comes first, so the name never stands over
+  // nothing (the frame judge, 2026-12-14: English says "Available then" at 22.77 s and "each decision time" at 24.37,
+  // and the name stood alone for 1.6 s); the other rings arrive on their own words.
+  rings.forEach((r, i) => {
+    const a = q * arrive(t, i === 1 ? Math.min(each, available) : each);
+    if (a <= 0) return;
+    stroke(
+      () => {
         const x = r.x + r.w / 2;
         ctx.moveTo(x, c.axis);
         ctx.lineTo(x, r.y + r.h);
         ctx.moveTo(r.x + r.w, r.y + r.h / 2);
         ctx.ellipse(x, r.y + r.h / 2, r.w / 2, r.h / 2, 0, 0, Math.PI * 2);
-      }
-    },
-    { color: P.evidence, width: WEIGHT, alpha: need, dash: [8, 7] },
-  );
+      },
+      { color: P.evidence, width: WEIGHT, alpha: a, dash: [8, 7] },
+    );
+  });
   const availableName = L("当时可得", "Available then");
   nameIn(availableName, attach(rings[1], nameBox(availableName), { side: "above", gap: NAME_GAP }), {
     color: P.evidence,
@@ -398,8 +402,10 @@ function workStage(s, t, q) {
       waveCell.x + (i * waveCell.w) / 48,
       cy + (waveCell.h / 2) * Math.sin(i * 0.5) * Math.sin((i / 48) * Math.PI),
     ]);
+  // The wave is the stage's focus, so it is drawn at the film's ink: in the evidence blue its luminance (173) was
+  // 74% of its own name's (232), and the eye landed on the words before the data (the frame judge, 2026-12-14).
   stroke(() => wave.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))), {
-    color: P.evidence,
+    color: P.ink,
     width: WEIGHT,
     alpha: q,
   });
@@ -447,7 +453,10 @@ function workStage(s, t, q) {
   });
   // The bracket, the qualities' drawn mark, holds the outputs: it comes with the first of them, or on the qualities'
   // first word where that is later (English).
-  const bracket = q * arrive(t, Math.max(firstOut, Math.min(...quality))),
+  // The bracket is the stage's frame for the outputs, whole from the cut: it is never named, so it waits for no word,
+  // and its extent carries the stage's weight through the mine that would otherwise be empty (the frame judge,
+  // 2026-12-14: the picture's weight fell below 40% of the chart's for 1.97 s at the cut into this stage).
+  const bracket = q,
     bracketY = outRow.y + outRow.h + WORK_BRACKET_GAP,
     left = outRow.x - WORK_BRACKET_PAD,
     right = outRow.x + outRow.w + WORK_BRACKET_PAD;

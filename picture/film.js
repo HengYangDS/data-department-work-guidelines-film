@@ -2256,21 +2256,23 @@ function thenStage(s, t, q) {
     color: P.authority,
     alpha: decIn
   });
-  const need = q * arrive(t, each), rings = c.decisions.map(
+  const rings = c.decisions.map(
     (x) => attach(boxAt(x, c.top), box2(THEN_RING, THEN_RING), { side: "above", gap: THEN_RING_GAP })
   );
-  stroke(
-    () => {
-      for (const r of rings) {
+  rings.forEach((r, i) => {
+    const a = q * arrive(t, i === 1 ? Math.min(each, available) : each);
+    if (a <= 0) return;
+    stroke(
+      () => {
         const x = r.x + r.w / 2;
         ctx.moveTo(x, c.axis);
         ctx.lineTo(x, r.y + r.h);
         ctx.moveTo(r.x + r.w, r.y + r.h / 2);
         ctx.ellipse(x, r.y + r.h / 2, r.w / 2, r.h / 2, 0, 0, Math.PI * 2);
-      }
-    },
-    { color: P.evidence, width: WEIGHT, alpha: need, dash: [8, 7] }
-  );
+      },
+      { color: P.evidence, width: WEIGHT, alpha: a, dash: [8, 7] }
+    );
+  });
   const availableName = L("当时可得", "Available then");
   nameIn(availableName, attach(rings[1], nameBox(availableName), { side: "above", gap: NAME_GAP }), {
     color: P.evidence,
@@ -2310,7 +2312,7 @@ function workStage(s, t, q) {
       cy + waveCell.h / 2 * Math.sin(i * 0.5) * Math.sin(i / 48 * Math.PI)
     ]);
   stroke(() => wave.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)), {
-    color: P.evidence,
+    color: P.ink,
     width: WEIGHT,
     alpha: q
   });
@@ -2338,7 +2340,7 @@ function workStage(s, t, q) {
     if (i === 2) gearMark(x, markCell.y + 29 * k, 22 * k, { alpha: ink });
     nameIn(WORK_NAMES[i], nameCell, { alpha: a, set: "outputs" });
   });
-  const bracket2 = q * arrive(t, Math.max(firstOut, Math.min(...quality))), bracketY = outRow.y + outRow.h + WORK_BRACKET_GAP, left = outRow.x - WORK_BRACKET_PAD, right = outRow.x + outRow.w + WORK_BRACKET_PAD;
+  const bracket2 = q, bracketY = outRow.y + outRow.h + WORK_BRACKET_GAP, left = outRow.x - WORK_BRACKET_PAD, right = outRow.x + outRow.w + WORK_BRACKET_PAD;
   stroke(
     () => {
       ctx.moveTo(left, bracketY - 18);
