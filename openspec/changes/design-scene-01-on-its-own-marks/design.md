@@ -50,6 +50,11 @@ skills that matched address web UI library choice and screenshot review, not fra
 lists offered nothing for a canvas composition inside this film; the engine's picture gate names a "layout primitive"
 but ships none. The module is therefore written here.
 
+The sheet's fifth relation, a mark or name "attached" to a box already on the screen — a point of a curve, a tick, a
+ring — is `attach(anchor, cell, {side, gap})`: the cell one gap from the anchor on one side, centred along it.
+`thenStage` places every name and open place through it at the film's one `NAME_GAP` (`naming/names.js`), and the
+scene's three local copies of that gap are gone.
+
 ### Decision 3: a name is the drawn thing's own, not the spoken clause
 
 A string that repeats a spoken clause verbatim is a second copy of the narration, not a name, however close it sits
@@ -59,12 +64,30 @@ mark's own name — `更正后的序列`, `决策时刻`, `当时可得` — whi
 the spoken anchor that times its arrival. The series' name stays joined to its series by a line, as before; only the
 words change, and with them the reading that the caption, not the frame, carries the sentence.
 
+A name's text is also a sync fact. The bracket's first name, `决策时刻`, is spoken only in the next clause, 「每个决策
+时刻」, so the sync audit read the name 6 s before its clause (`check-picture:zh`, 2026-12-14). The bracket holds the
+decisions and its own clause says 「决策」, so the name is `决策` / `Decisions`, legible within the clause that speaks
+it.
+
 ### Decision 4: 01.7's clause is left to the caption
 
 The bracket over the three outputs is the drawn mark; the three outputs, their marks and their names are the
 picture's half of the sentence. The clause 「能够解释、经得起核查、在明确的限度内可以依靠」 is the narration's own
 sentence and stays with the caption; it is not drawn as a line of text. If the stage reads thin without it, the
 answer is the three outputs' arrangement, not the words back.
+
+The Chinese edition met that case: it says the qualities before the outputs, the bracket waited for the outputs, and
+the signal stood alone for 3.4 s, high and thin (`check-picture:zh`, 2026-12-14). The bracket is the qualities' mark,
+so it comes on their first word in either edition, holding the outputs' places open in Chinese; the rail stands with
+the signal's way.
+
+### Decision 5: one fix outside scene 01, for the second goal's gate
+
+Goal four needs both editions' `check-picture` to pass, and on the December narration the English edition refused one
+finding outside scene 01: the six boundaries' stage (scene 07) cut on "six", 1.76 s into its thought, and was still
+building at the reviewers' two-second instant. It now cuts on the thought's first words, as scene 01's stages do, and
+the five names the narration never says join from the cut. This is the only change outside scene 01, in its own
+commit; the other scenes stay a non-goal.
 
 ## Risks / Trade-offs
 

@@ -20,17 +20,18 @@ import {
   recordMark,
   republication,
   tableMark,
+  TICK,
   trace,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
 import { line, labelSize, measure, path, stroke, text } from "../../drawing/strokes.js";
-import { SCREEN, box, column, place, row } from "../../layout.js";
+import { SCREEN, attach, box, boxAt, column, place, row } from "../../layout.js";
 import { SECOND } from "../../drawing/levels.js";
 import { cross } from "../../drawing/symbols.js";
 import { illustrative } from "../../framing/chapters.js";
 import { titleSignature } from "../../framing/titles.js";
 import { beats } from "../../naming/lists.js";
-import { nameText } from "../../naming/names.js";
+import { NAME_GAP, nameText } from "../../naming/names.js";
 import { LABEL, P } from "../../palette.js";
 import { L, en } from "../../timeline.js";
 import { at } from "../../timing/anchors.js";
@@ -48,7 +49,6 @@ const CASE_LEFT = 300,
   CASE_CARD_GAP = 160,
   CASE_HEADER_TOP = 199,
   CASE_BODY_TOP = 430,
-  CASE_NAME_GAP = 22,
   CASE_VENDOR_GAP = 42,
   CASE_CHART_W = CASE_RIGHT - CASE_LEFT - CASE_CARD_W - CASE_CARD_GAP,
   CHART = chartOf({
@@ -59,6 +59,13 @@ const CASE_LEFT = 300,
   }),
   CASE_CARD_TOP = CASE_BODY_TOP + 10;
 const ids = (s, names) => names.map((v) => at(s, v));
+/* A name's measured box, and a name drawn at the cell the layout gave it. */
+const nameBox = (v) => box(measure(v, LABEL), labelSize(LABEL));
+const nameIn = (v, cell, o = {}) =>
+  nameText(v, o.align === "left" ? cell.x : cell.x + cell.w / 2, cell.y + cell.h / 2, o);
+/* A way's ends stand this far clear of the marks and names it joins: the frame audit reads a stroke within 3 px of a
+ * name as touching it (geometry, 2026-12-14: the researcher's and the signal's ways began on their names' last line). */
+const WAY_PAD = 12;
 /* The opening: the case cuts in, and the signature (drawn outside the scene) leaves, as the voice begins, so no word
  * is spoken over the signature alone and the two never stand together; the researcher, the case's first mark, stands
  * from that cut (the films session's decision, 26 November 21:26). The cut is declared as the stage cuts are, a word's
@@ -80,7 +87,7 @@ function caseStage(s, t, q) {
     personName = L("研究员", "Researcher"),
     person = place(
       column([box(53, 70), box(measure(personName, LABEL), labelSize(LABEL))], {
-        gap: CASE_NAME_GAP,
+        gap: NAME_GAP,
         align: "center",
       }),
       { centerX: SCREEN.w / 2, y: CASE_HEADER_TOP },
@@ -153,9 +160,9 @@ function caseStage(s, t, q) {
   beats(t, docCell.x + 29, docCell.y + 37, 58, [at(s, "illustrative", { end: true })], {
     alpha: vendorIn,
   });
-  link(SCREEN.w / 2, person.y + person.h, left + 90, card.y, {
+  link(SCREEN.w / 2, person.y + person.h + WAY_PAD, left + 90, card.y, {
     route: "vhv",
-    mid: (person.y + person.h + card.y) / 2,
+    mid: (person.y + person.h + WAY_PAD + card.y) / 2,
     color: P.line,
     width: WEIGHT,
     alpha: cardIn,
@@ -199,23 +206,25 @@ function caseStage(s, t, q) {
  * has not shown it held can stand for it (data.md:72-74, 155-157). */
 // 25 px right of centre (pass r1-11b): the series' lit weight lies left of its middle, and the engine's mass audit read
 // the stage 101 to 106 px left for 3.3 to 3.8 s before the open places came.
-/* The stage's frame and its declared gaps (layout-sheet.md): the chart fills the frame, the signal's name sits in from
- * the chart's right edge, and today's series name one gap after the last open place. Everything else is derived from
- * the chart. */
+/* The stage's frame and its declared gaps (layout-sheet.md): the chart fills the frame; every other mark stands on a
+ * point of the chart, through the layout's `attach`, at the film's name gap or a gap declared here. */
 const THEN_LEFT = 365,
   THEN_RIGHT = 1605,
   THEN_AXIS = 665,
   THEN_CY = 505,
-  THEN_SIGNAL_GAP = 155,
-  THEN_TODAY_GAP = 150,
+  THEN_SIGNAL_GAP = 155, // the signal's name in from the chart's right edge
+  THEN_RING = 36, // an open place's diameter
+  THEN_RING_GAP = 48, // the open places' bottoms above both curves
+  THEN_BRACKET_GAP = 26, // the decisions' bracket under the time axis
+  THEN_BRACKET_LEG = 14,
+  THEN_TODAY_GAP = 132, // today's series name right of the last open place
   WIDE = chartOf({
     x0: THEN_LEFT,
     x1: THEN_RIGHT,
     axis: THEN_AXIS,
     cy: THEN_CY,
     sy: 1.2,
-  }),
-  RING_Y = WIDE.top - 66;
+  });
 function thenStage(s, t, q) {
   if (q <= 0) return;
   const c = WIDE,
@@ -236,19 +245,28 @@ function thenStage(s, t, q) {
     [wa, wb] = c.window;
   for (const part of [c.published(c.x0, wa), c.published(wb, c.x1)])
     path(part, { color: P.evidence, alpha: q * pulse, width: WEIGHT + 4 * pulse });
-  // "Signals from the world": the published history is named one, on its words, so the chart stays whole and balanced
-  // until the department's work cuts in on its first output or quality.
-  const signalX = c.x1 - THEN_SIGNAL_GAP,
-    signalY = c.published(signalX, signalX)[0][1];
-  nameText(L("信号", "Signals"), signalX, signalY - 44, {
+  // "Signals from the world": the published history is named one, on its words, one name gap above the curve where
+  // the name stands, so the chart stays whole and balanced until the department's work cuts in.
+  const signalName = L("信号", "Signals"),
+    signalX = c.x1 - THEN_SIGNAL_GAP,
+    signalBox = nameBox(signalName),
+    crest = Math.min(
+      ...c.published(signalX - signalBox.w / 2, signalX + signalBox.w / 2).map(([, y]) => y),
+    );
+  nameIn(signalName, attach(boxAt(signalX, crest), signalBox, { side: "above", gap: NAME_GAP }), {
     color: P.evidence,
     alpha: q * arrive(t, at(s, "signals")),
   });
   republication(c, q);
-  nameText(L("重新发布", "Republished"), c.republished, c.axis + 44, {
-    color: P.unknown,
-    alpha: q,
-  });
+  const republishedName = L("重新发布", "Republished");
+  nameIn(
+    republishedName,
+    attach(boxAt(c.republished, c.axis - TICK, 0, 2 * TICK), nameBox(republishedName), {
+      side: "below",
+      gap: NAME_GAP,
+    }),
+    { color: P.unknown, alpha: q },
+  );
   illustrative(q);
   // The decisions made before the correction, on one gold bracket under the axis, all before the republication. They
   // arrive with the stage, on the thought's first words, inside the clause that names them and 0.7 to 0.8 s ahead of
@@ -257,60 +275,78 @@ function thenStage(s, t, q) {
   // it (round 0 of the December edition, EN-11).
   const decIn = q * arrive(t, simulates),
     [d0, d1, d2] = c.decisions,
-    under = c.axis + 40;
+    bracket = attach(boxAt(d0, c.axis, d2 - d0, 0), box(d2 - d0, THEN_BRACKET_LEG), {
+      side: "below",
+      gap: THEN_BRACKET_GAP,
+    }),
+    under = bracket.y + bracket.h;
   stroke(
     () => {
-      ctx.moveTo(d0, under - 14);
-      ctx.lineTo(d0, under);
+      for (const x of c.decisions) {
+        ctx.moveTo(x, bracket.y);
+        ctx.lineTo(x, under);
+      }
+      ctx.moveTo(d0, under);
       ctx.lineTo(d2, under);
-      ctx.lineTo(d2, under - 14);
-      ctx.moveTo(d1, under - 14);
-      ctx.lineTo(d1, under);
     },
     { color: P.authority, width: WEIGHT, alpha: decIn },
   );
   // The name is the bracket's own, not the clause it is spoken under (Decision 3): a string that repeats a spoken
-  // clause is a second copy of the narration, not a name.
-  nameText(L("决策时刻", "Decision moments"), d1, under + 40, {
+  // clause is a second copy of the narration, not a name. It hangs from the bracket's middle leg. 「决策时刻」 was
+  // spoken only in the next clause's 「每个决策时刻」, so the bracket's name stood 6 s before its words (check-picture:zh,
+  // 2026-12-14: before-clause at 22.77 s); the bracket holds the decisions, and its clause says 「决策」.
+  const decisionName = L("决策", "Decisions");
+  nameIn(decisionName, attach(boxAt(d1, under), nameBox(decisionName), { side: "below", gap: NAME_GAP }), {
     color: P.authority,
     alpha: decIn,
   });
-  // What each decision needed: a dashed stem from its time to an open place above both curves, drawn as one mark.
-  const need = q * arrive(t, each);
+  // What each decision needed: a dashed stem from its time to an open place one gap above both curves, drawn as one
+  // mark; the open places' name stands one name gap above the middle one.
+  const need = q * arrive(t, each),
+    rings = c.decisions.map((x) =>
+      attach(boxAt(x, c.top), box(THEN_RING, THEN_RING), { side: "above", gap: THEN_RING_GAP }),
+    );
   stroke(
     () => {
-      for (const x of c.decisions) {
+      for (const r of rings) {
+        const x = r.x + r.w / 2;
         ctx.moveTo(x, c.axis);
-        ctx.lineTo(x, RING_Y + 18);
-        ctx.moveTo(x + 18, RING_Y);
-        ctx.ellipse(x, RING_Y, 18, 18, 0, 0, Math.PI * 2);
+        ctx.lineTo(x, r.y + r.h);
+        ctx.moveTo(r.x + r.w, r.y + r.h / 2);
+        ctx.ellipse(x, r.y + r.h / 2, r.w / 2, r.h / 2, 0, 0, Math.PI * 2);
       }
     },
     { color: P.evidence, width: WEIGHT, alpha: need, dash: [8, 7] },
   );
-  nameText(L("当时可得", "Available then"), d1, RING_Y - 46, {
+  const availableName = L("当时可得", "Available then");
+  nameIn(availableName, attach(rings[1], nameBox(availableName), { side: "above", gap: NAME_GAP }), {
     color: P.evidence,
     alpha: q * arrive(t, available),
   });
   // Today's corrected series, the whole series as it stands (ink, with its corrected stretch in rust), is named in ink
-  // at the end of the row of open places and joined down to it; the way from it to the open places is refused, the
-  // cross carrying the refusal on a solid way. Decision 3 (design-scene-01-on-its-own-marks): the name is the drawn
-  // series' own, 「更正后的序列」, not the spoken clause 「今天这份更正后的序列」: a name that repeats the narration's
-  // clause is a second copy of it, and the spoken 今天 belongs to the caption.
+  // at the end of the row of open places and joined down to it from the name's middle; the way from it to the open
+  // places is refused, the cross carrying the refusal on a solid way. Decision 3 (design-scene-01-on-its-own-marks):
+  // the name is the drawn series' own, 「更正后的序列」, not the spoken clause 「今天这份更正后的序列」: a name that
+  // repeats the narration's clause is a second copy of it, and the spoken 今天 belongs to the caption.
   const todayIn = q * arrive(t, today),
     thenIn = q * arrive(t, then),
-    name = L("更正后的序列", "The corrected series"),
-    nameLeft = d2 + THEN_TODAY_GAP,
-    foot = c.revised(nameLeft + 60, nameLeft + 60)[0][1];
-  nameText(name, nameLeft, RING_Y, { align: "left", alpha: todayIn });
-  link(nameLeft + 60, RING_Y + 34, nameLeft + 60, foot - 12, {
+    todayName = L("更正后的序列", "The corrected series"),
+    last = rings[rings.length - 1],
+    todayCell = attach(last, nameBox(todayName), { side: "right", gap: THEN_TODAY_GAP }),
+    hang = todayCell.x + todayCell.w / 2,
+    foot = c.revised(hang, hang)[0][1],
+    from = last.x + last.w + WAY_PAD,
+    to = todayCell.x - WAY_PAD;
+  nameIn(todayName, todayCell, { align: "left", alpha: todayIn });
+  link(hang, todayCell.y + todayCell.h + WAY_PAD, hang, foot - WAY_PAD, {
     color: P.line,
     width: WEIGHT,
     alpha: todayIn,
     draw: { t, at: today },
   });
-  line(d2 + 30, RING_Y, nameLeft - 18, RING_Y, { color: P.line, width: WEIGHT, alpha: thenIn });
-  cross((d2 + 30 + nameLeft - 18) / 2, RING_Y, 26, { alpha: thenIn, width: WEIGHT });
+  const middle = last.y + last.h / 2;
+  line(from, middle, to, middle, { color: P.line, width: WEIGHT, alpha: thenIn });
+  cross((from + to) / 2, middle, 26, { alpha: thenIn, width: WEIGHT });
 }
 
 /* The department's work: signals become judgments, data assets and actions. The stage is composed from its marks'
@@ -322,7 +358,6 @@ function thenStage(s, t, q) {
  * their marks and their names are the picture's half. If this stage reads thin, the answer is the outputs'
  * arrangement, not the words back. */
 const WORK_TOP = 330, // the wave's top
-  WORK_NAME_GAP = 22, // a name's gap under its mark (the film's NAME_GAP)
   WORK_SIGNAL_GAP = 44, // the signal's name to the rail
   WORK_RAIL_GAP = 24, // the rail to the outputs' tops
   WORK_CELL_GAP = 213, // between output cells
@@ -336,7 +371,7 @@ function workStage(s, t, q) {
   const signal = q,
     signalName = L("信号", "Signals"),
     signalGroup = column([box(120, 52), box(measure(signalName, LABEL), labelSize(LABEL))], {
-      gap: WORK_NAME_GAP,
+      gap: NAME_GAP,
       align: "center",
     }),
     signalAt = place(signalGroup, { centerX: SCREEN.w / 2, y: WORK_TOP }),
@@ -358,16 +393,15 @@ function workStage(s, t, q) {
     { alpha: signal },
   );
   const railY = signalAt.y + signalAt.h + WORK_SIGNAL_GAP;
-  link(SCREEN.w / 2, signalAt.y + signalAt.h, SCREEN.w / 2, railY, {
+  link(SCREEN.w / 2, signalAt.y + signalAt.h + WAY_PAD, SCREEN.w / 2, railY, {
     color: P.line,
     width: WEIGHT,
     alpha: signal,
   });
   const outs = ids(s, ["judgments", "assets", "actions"]),
-    firstOut = Math.min(...outs),
     cells = WORK_NAMES.map((name, i) =>
       column([WORK_MARKS[i], box(measure(name, LABEL), labelSize(LABEL))], {
-        gap: WORK_NAME_GAP,
+        gap: NAME_GAP,
         align: "center",
       }),
     ),
@@ -375,7 +409,8 @@ function workStage(s, t, q) {
       centerX: SCREEN.w / 2,
       y: railY + WORK_RAIL_GAP,
     }),
-    rail = q * arrive(t, firstOut);
+    // The rail is the signal's way branching to the outputs' places: it stands with the way.
+    rail = q;
   line(outRow.x, railY, outRow.x + outRow.w, railY, {
     color: P.line,
     width: WEIGHT,
@@ -406,7 +441,10 @@ function workStage(s, t, q) {
         ? ["explained", "checked", "relied", "limits"]
         : ["explained", "checked", "limits", "relied"],
     ),
-    bracket = q * arrive(t, Math.max(firstOut, Math.min(...quality))),
+    // The bracket is the qualities' drawn mark (Decision 4) and comes on their first word: after the outputs in
+    // English, before them in Chinese, where it holds their places open while 「能够解释……可以依靠」 is said (the
+    // signal alone stood 3.4 s high and thin: check-picture:zh, 2026-12-14, 36.77-40.17 s at 1.2% of the band).
+    bracket = q * arrive(t, Math.min(...quality)),
     bracketY = outRow.y + outRow.h + WORK_BRACKET_GAP,
     left = outRow.x - WORK_BRACKET_PAD,
     right = outRow.x + outRow.w + WORK_BRACKET_PAD;
@@ -426,7 +464,6 @@ function workStage(s, t, q) {
  * observed point, and a record that holds such points. The stage is composed from its marks' boxes and their relations
  * (layout-sheet.md); only its top and its declared gaps are numbers here. */
 const FOUR_TOP = 375, // the document's top
-  FOUR_NAME_GAP = 22, // a name's gap under its mark
   // The document's own name stands further down: the beat that marks "tell apart" rings 70 px from the document's
   // centre, 27 px below its box, and a name at the columns' 22 px gap had the ring cross its first line
   // (geometry-check:zh, 2026-12-14: label_stroke_collision at 45.07 s over 12 frames). 40 px leaves the ring's outer
@@ -466,7 +503,7 @@ function fourStage(s, t, q) {
   const things = ids(s, ["facts", "responsibility", "action", "evidence"]),
     cells = FOUR_NAMES.map(([name], i) =>
       column([FOUR_MARKS[i], box(measure(name, LABEL), labelSize(LABEL))], {
-        gap: FOUR_NAME_GAP,
+        gap: NAME_GAP,
         align: "center",
       }),
     ),
@@ -487,7 +524,7 @@ function fourStage(s, t, q) {
       x = mark.x + mark.w / 2;
     if (i) {
       const divider = cell.x - FOUR_CELL_GAP / 2;
-      line(divider, ruleY, divider, mark.y + mark.h + FOUR_NAME_GAP + labelSize(LABEL), {
+      line(divider, ruleY, divider, mark.y + mark.h + NAME_GAP + labelSize(LABEL), {
         color: P.line,
         width: WEIGHT,
         alpha: a,

@@ -962,8 +962,9 @@ function correction(c, alpha, { published = 1 } = {}) {
   trace(c.published(b, c.x1), { alpha });
   trace(c.revised(a, b), { color: P.unknown, alpha });
 }
+var TICK = 16;
 function republication(c, alpha) {
-  line(c.republished, c.axis - 16, c.republished, c.axis + 16, {
+  line(c.republished, c.axis - TICK, c.republished, c.axis + TICK, {
     color: P.unknown,
     width: WEIGHT,
     alpha
@@ -2043,6 +2044,20 @@ function place(group, { x = null, y = null, centerX = null, centerY = null } = {
     cells: group.cells.map((c) => ({ ...c, x: c.x + at2, y: c.y + down }))
   };
 }
+var boxAt = (x, y, w = 0, h = 0) => ({ x, y, w, h });
+function attach(anchor2, cell, { side = "below", gap = 0 } = {}) {
+  if (side === "above" || side === "below")
+    return {
+      ...cell,
+      x: anchor2.x + (anchor2.w - cell.w) / 2,
+      y: side === "above" ? anchor2.y - gap - cell.h : anchor2.y + anchor2.h + gap
+    };
+  return {
+    ...cell,
+    x: side === "left" ? anchor2.x - gap - cell.w : anchor2.x + anchor2.w + gap,
+    y: anchor2.y + (anchor2.h - cell.h) / 2
+  };
+}
 
 // picture/film/scenes/f01/scene.js
 var CASE_LEFT = 300;
@@ -2052,7 +2067,6 @@ var CASE_CARD_H = 290;
 var CASE_CARD_GAP = 160;
 var CASE_HEADER_TOP = 199;
 var CASE_BODY_TOP = 430;
-var CASE_NAME_GAP = 22;
 var CASE_VENDOR_GAP = 42;
 var CASE_CHART_W = CASE_RIGHT - CASE_LEFT - CASE_CARD_W - CASE_CARD_GAP;
 var CHART = chartOf({
@@ -2063,13 +2077,16 @@ var CHART = chartOf({
 });
 var CASE_CARD_TOP = CASE_BODY_TOP + 10;
 var ids = (s, names) => names.map((v) => at(s, v));
+var nameBox = (v) => box2(measure(v, LABEL), labelSize(LABEL));
+var nameIn = (v, cell, o = {}) => nameText(v, o.align === "left" ? cell.x : cell.x + cell.w / 2, cell.y + cell.h / 2, o);
+var WAY_PAD = 12;
 var voiceCut = (s) => s.voice_start - STAGE_CUT;
 function caseStage(s, t, q) {
   if (q <= 0) return;
   const c = CHART, [who, prices, run, strong] = ids(s, ["researcher", "prices", "backtest", "strong"]), [vendor, corrected2, republished, used] = ids(s, ["vendor", "corrected", "republished", "used"]), [shown, where, extended] = ids(s, ["illustrative", "where", "extended"]);
   const whoIn = q * arrive(t, Math.min(who, s.voice_start - 0.1)), vendorIn = q * arrive(t, vendor), personName = L("研究员", "Researcher"), person = place(
     column([box2(53, 70), box2(measure(personName, LABEL), labelSize(LABEL))], {
-      gap: CASE_NAME_GAP,
+      gap: NAME_GAP,
       align: "center"
     }),
     { centerX: SCREEN.w / 2, y: CASE_HEADER_TOP }
@@ -2118,9 +2135,9 @@ function caseStage(s, t, q) {
   beats(t, docCell.x + 29, docCell.y + 37, 58, [at(s, "illustrative", { end: true })], {
     alpha: vendorIn
   });
-  link(SCREEN.w / 2, person.y + person.h, left + 90, card.y, {
+  link(SCREEN.w / 2, person.y + person.h + WAY_PAD, left + 90, card.y, {
     route: "vhv",
-    mid: (person.y + person.h + card.y) / 2,
+    mid: (person.y + person.h + WAY_PAD + card.y) / 2,
     color: P.line,
     width: WEIGHT,
     alpha: cardIn,
@@ -2157,7 +2174,11 @@ var THEN_RIGHT = 1605;
 var THEN_AXIS = 665;
 var THEN_CY = 505;
 var THEN_SIGNAL_GAP = 155;
-var THEN_TODAY_GAP = 150;
+var THEN_RING = 36;
+var THEN_RING_GAP = 48;
+var THEN_BRACKET_GAP = 26;
+var THEN_BRACKET_LEG = 14;
+var THEN_TODAY_GAP = 132;
 var WIDE = chartOf({
   x0: THEN_LEFT,
   x1: THEN_RIGHT,
@@ -2165,7 +2186,6 @@ var WIDE = chartOf({
   cy: THEN_CY,
   sy: 1.2
 });
-var RING_Y = WIDE.top - 66;
 function thenStage(s, t, q) {
   if (q <= 0) return;
   const c = WIDE, [simulates, each, available, today, then] = ids(s, [
@@ -2180,62 +2200,77 @@ function thenStage(s, t, q) {
   const lit = at(s, "department"), pulse = Math.sin(Math.PI * Math.min(1, Math.max(0, (t - lit) / 1.2))), [wa, wb] = c.window;
   for (const part of [c.published(c.x0, wa), c.published(wb, c.x1)])
     path(part, { color: P.evidence, alpha: q * pulse, width: WEIGHT + 4 * pulse });
-  const signalX = c.x1 - THEN_SIGNAL_GAP, signalY = c.published(signalX, signalX)[0][1];
-  nameText(L("信号", "Signals"), signalX, signalY - 44, {
+  const signalName = L("信号", "Signals"), signalX = c.x1 - THEN_SIGNAL_GAP, signalBox = nameBox(signalName), crest = Math.min(
+    ...c.published(signalX - signalBox.w / 2, signalX + signalBox.w / 2).map(([, y]) => y)
+  );
+  nameIn(signalName, attach(boxAt(signalX, crest), signalBox, { side: "above", gap: NAME_GAP }), {
     color: P.evidence,
     alpha: q * arrive(t, at(s, "signals"))
   });
   republication(c, q);
-  nameText(L("重新发布", "Republished"), c.republished, c.axis + 44, {
-    color: P.unknown,
-    alpha: q
-  });
-  illustrative(q);
-  const decIn = q * arrive(t, simulates), [d0, d1, d2] = c.decisions, under = c.axis + 40;
-  stroke(
-    () => {
-      ctx.moveTo(d0, under - 14);
-      ctx.lineTo(d0, under);
-      ctx.lineTo(d2, under);
-      ctx.lineTo(d2, under - 14);
-      ctx.moveTo(d1, under - 14);
-      ctx.lineTo(d1, under);
-    },
-    { color: P.authority, width: WEIGHT, alpha: decIn }
+  const republishedName = L("重新发布", "Republished");
+  nameIn(
+    republishedName,
+    attach(boxAt(c.republished, c.axis - TICK, 0, 2 * TICK), nameBox(republishedName), {
+      side: "below",
+      gap: NAME_GAP
+    }),
+    { color: P.unknown, alpha: q }
   );
-  nameText(L("决策时刻", "Decision moments"), d1, under + 40, {
-    color: P.authority,
-    alpha: decIn
-  });
-  const need = q * arrive(t, each);
+  illustrative(q);
+  const decIn = q * arrive(t, simulates), [d0, d1, d2] = c.decisions, bracket2 = attach(boxAt(d0, c.axis, d2 - d0, 0), box2(d2 - d0, THEN_BRACKET_LEG), {
+    side: "below",
+    gap: THEN_BRACKET_GAP
+  }), under = bracket2.y + bracket2.h;
   stroke(
     () => {
       for (const x of c.decisions) {
+        ctx.moveTo(x, bracket2.y);
+        ctx.lineTo(x, under);
+      }
+      ctx.moveTo(d0, under);
+      ctx.lineTo(d2, under);
+    },
+    { color: P.authority, width: WEIGHT, alpha: decIn }
+  );
+  const decisionName = L("决策", "Decisions");
+  nameIn(decisionName, attach(boxAt(d1, under), nameBox(decisionName), { side: "below", gap: NAME_GAP }), {
+    color: P.authority,
+    alpha: decIn
+  });
+  const need = q * arrive(t, each), rings = c.decisions.map(
+    (x) => attach(boxAt(x, c.top), box2(THEN_RING, THEN_RING), { side: "above", gap: THEN_RING_GAP })
+  );
+  stroke(
+    () => {
+      for (const r of rings) {
+        const x = r.x + r.w / 2;
         ctx.moveTo(x, c.axis);
-        ctx.lineTo(x, RING_Y + 18);
-        ctx.moveTo(x + 18, RING_Y);
-        ctx.ellipse(x, RING_Y, 18, 18, 0, 0, Math.PI * 2);
+        ctx.lineTo(x, r.y + r.h);
+        ctx.moveTo(r.x + r.w, r.y + r.h / 2);
+        ctx.ellipse(x, r.y + r.h / 2, r.w / 2, r.h / 2, 0, 0, Math.PI * 2);
       }
     },
     { color: P.evidence, width: WEIGHT, alpha: need, dash: [8, 7] }
   );
-  nameText(L("当时可得", "Available then"), d1, RING_Y - 46, {
+  const availableName = L("当时可得", "Available then");
+  nameIn(availableName, attach(rings[1], nameBox(availableName), { side: "above", gap: NAME_GAP }), {
     color: P.evidence,
     alpha: q * arrive(t, available)
   });
-  const todayIn = q * arrive(t, today), thenIn = q * arrive(t, then), name = L("更正后的序列", "The corrected series"), nameLeft = d2 + THEN_TODAY_GAP, foot = c.revised(nameLeft + 60, nameLeft + 60)[0][1];
-  nameText(name, nameLeft, RING_Y, { align: "left", alpha: todayIn });
-  link(nameLeft + 60, RING_Y + 34, nameLeft + 60, foot - 12, {
+  const todayIn = q * arrive(t, today), thenIn = q * arrive(t, then), todayName = L("更正后的序列", "The corrected series"), last = rings[rings.length - 1], todayCell = attach(last, nameBox(todayName), { side: "right", gap: THEN_TODAY_GAP }), hang = todayCell.x + todayCell.w / 2, foot = c.revised(hang, hang)[0][1], from = last.x + last.w + WAY_PAD, to = todayCell.x - WAY_PAD;
+  nameIn(todayName, todayCell, { align: "left", alpha: todayIn });
+  link(hang, todayCell.y + todayCell.h + WAY_PAD, hang, foot - WAY_PAD, {
     color: P.line,
     width: WEIGHT,
     alpha: todayIn,
     draw: { t, at: today }
   });
-  line(d2 + 30, RING_Y, nameLeft - 18, RING_Y, { color: P.line, width: WEIGHT, alpha: thenIn });
-  cross((d2 + 30 + nameLeft - 18) / 2, RING_Y, 26, { alpha: thenIn, width: WEIGHT });
+  const middle = last.y + last.h / 2;
+  line(from, middle, to, middle, { color: P.line, width: WEIGHT, alpha: thenIn });
+  cross((from + to) / 2, middle, 26, { alpha: thenIn, width: WEIGHT });
 }
 var WORK_TOP = 330;
-var WORK_NAME_GAP = 22;
 var WORK_SIGNAL_GAP = 44;
 var WORK_RAIL_GAP = 24;
 var WORK_CELL_GAP = 213;
@@ -2246,7 +2281,7 @@ var WORK_NAMES = [L("判断", "Judgments"), L("数据资产", "Data assets"), L(
 function workStage(s, t, q) {
   if (q <= 0) return;
   const signal = q, signalName = L("信号", "Signals"), signalGroup = column([box2(120, 52), box2(measure(signalName, LABEL), labelSize(LABEL))], {
-    gap: WORK_NAME_GAP,
+    gap: NAME_GAP,
     align: "center"
   }), signalAt = place(signalGroup, { centerX: SCREEN.w / 2, y: WORK_TOP }), [waveCell, signalNameCell] = signalAt.cells, cx = waveCell.x + waveCell.w / 2, cy = waveCell.y + waveCell.h / 2, wave = [];
   for (let i = 0; i <= 48; i++)
@@ -2263,27 +2298,27 @@ function workStage(s, t, q) {
     { alpha: signal }
   );
   const railY = signalAt.y + signalAt.h + WORK_SIGNAL_GAP;
-  link(SCREEN.w / 2, signalAt.y + signalAt.h, SCREEN.w / 2, railY, {
+  link(SCREEN.w / 2, signalAt.y + signalAt.h + WAY_PAD, SCREEN.w / 2, railY, {
     color: P.line,
     width: WEIGHT,
     alpha: signal
   });
-  const outs = ids(s, ["judgments", "assets", "actions"]), firstOut = Math.min(...outs), cells = WORK_NAMES.map(
+  const outs = ids(s, ["judgments", "assets", "actions"]), cells = WORK_NAMES.map(
     (name, i) => column([WORK_MARKS[i], box2(measure(name, LABEL), labelSize(LABEL))], {
-      gap: WORK_NAME_GAP,
+      gap: NAME_GAP,
       align: "center"
     })
   ), outRow = place(row(cells, { gap: WORK_CELL_GAP }), {
     centerX: SCREEN.w / 2,
     y: railY + WORK_RAIL_GAP
-  }), rail = q * arrive(t, firstOut);
+  }), rail = q;
   line(outRow.x, railY, outRow.x + outRow.w, railY, {
     color: P.line,
     width: WEIGHT,
     alpha: rail
   });
   outRow.cells.forEach((cell, i) => {
-    const a = q * listArrive(t, outs, i), mark = { ...cell.cells[0], x: cell.x + cell.cells[0].x, y: cell.y + cell.cells[0].y }, nameBox = { ...cell.cells[1], x: cell.x + cell.cells[1].x, y: cell.y + cell.cells[1].y }, x = mark.x + mark.w / 2;
+    const a = q * listArrive(t, outs, i), mark = { ...cell.cells[0], x: cell.x + cell.cells[0].x, y: cell.y + cell.cells[0].y }, nameBox2 = { ...cell.cells[1], x: cell.x + cell.cells[1].x, y: cell.y + cell.cells[1].y }, x = mark.x + mark.w / 2;
     link(x, railY, x, mark.y, {
       color: P.line,
       width: WEIGHT,
@@ -2293,7 +2328,7 @@ function workStage(s, t, q) {
     if (i === 0) balanceMark(x, mark.y + 2 + 30, { alpha: a });
     if (i === 1) tableMark(mark.x, mark.y + 1, 80, 56, { alpha: a });
     if (i === 2) gearMark(x, mark.y + 29, 22, { alpha: a });
-    nameText(WORK_NAMES[i], nameBox.x + nameBox.w / 2, nameBox.y + nameBox.h / 2, {
+    nameText(WORK_NAMES[i], nameBox2.x + nameBox2.w / 2, nameBox2.y + nameBox2.h / 2, {
       alpha: a,
       set: "outputs"
     });
@@ -2301,7 +2336,7 @@ function workStage(s, t, q) {
   const quality = ids(
     s,
     en ? ["explained", "checked", "relied", "limits"] : ["explained", "checked", "limits", "relied"]
-  ), bracket2 = q * arrive(t, Math.max(firstOut, Math.min(...quality))), bracketY = outRow.y + outRow.h + WORK_BRACKET_GAP, left = outRow.x - WORK_BRACKET_PAD, right = outRow.x + outRow.w + WORK_BRACKET_PAD;
+  ), bracket2 = q * arrive(t, Math.min(...quality)), bracketY = outRow.y + outRow.h + WORK_BRACKET_GAP, left = outRow.x - WORK_BRACKET_PAD, right = outRow.x + outRow.w + WORK_BRACKET_PAD;
   stroke(
     () => {
       ctx.moveTo(left, bracketY - 18);
@@ -2313,7 +2348,6 @@ function workStage(s, t, q) {
   );
 }
 var FOUR_TOP = 375;
-var FOUR_NAME_GAP = 22;
 var FOUR_DOC_NAME_GAP = 40;
 var FOUR_LINE_GAP = 26;
 var FOUR_ROW_GAP = 31;
@@ -2343,7 +2377,7 @@ function fourStage(s, t, q) {
   beats(t, docCell.x + docCell.w / 2, docCell.y + docCell.h / 2, 70, [apart], { alpha: head });
   const things = ids(s, ["facts", "responsibility", "action", "evidence"]), cells = FOUR_NAMES.map(
     ([name], i) => column([FOUR_MARKS[i], box2(measure(name, LABEL), labelSize(LABEL))], {
-      gap: FOUR_NAME_GAP,
+      gap: NAME_GAP,
       align: "center"
     })
   ), cols = place(row(cells, { gap: FOUR_CELL_GAP }), {
@@ -2356,10 +2390,10 @@ function fourStage(s, t, q) {
     alpha: head
   });
   cols.cells.forEach((cell, i) => {
-    const a = q * listArrive(t, things, i), [name, color] = FOUR_NAMES[i], mark = { ...cell.cells[0], x: cell.x + cell.cells[0].x, y: cell.y + cell.cells[0].y }, nameBox = { ...cell.cells[1], x: cell.x + cell.cells[1].x, y: cell.y + cell.cells[1].y }, x = mark.x + mark.w / 2;
+    const a = q * listArrive(t, things, i), [name, color] = FOUR_NAMES[i], mark = { ...cell.cells[0], x: cell.x + cell.cells[0].x, y: cell.y + cell.cells[0].y }, nameBox2 = { ...cell.cells[1], x: cell.x + cell.cells[1].x, y: cell.y + cell.cells[1].y }, x = mark.x + mark.w / 2;
     if (i) {
       const divider = cell.x - FOUR_CELL_GAP / 2;
-      line(divider, ruleY, divider, mark.y + mark.h + FOUR_NAME_GAP + labelSize(LABEL), {
+      line(divider, ruleY, divider, mark.y + mark.h + NAME_GAP + labelSize(LABEL), {
         color: P.line,
         width: WEIGHT,
         alpha: a
@@ -2369,7 +2403,7 @@ function fourStage(s, t, q) {
     if (i === 1) personMark(x, mark.y + 46, { color, alpha: a, size: 1.25 });
     if (i === 2) gearMark(x, mark.y + 44, 28, { alpha: a });
     if (i === 3) recordMark(mark.x, mark.y, 68, 88, { alpha: a });
-    nameText(name, nameBox.x + nameBox.w / 2, nameBox.y + nameBox.h / 2, {
+    nameText(name, nameBox2.x + nameBox2.w / 2, nameBox2.y + nameBox2.h / 2, {
       color,
       alpha: a,
       set: "four"
@@ -8875,7 +8909,7 @@ var ids33 = (s, names) => names.map((v) => at(s, v));
 var G = chartOf({ x0: 340, x1: 1580, axis: 500, cy: 380, sy: 0.45 });
 var GAP = [(G.window[0] + G.window[1]) / 2, G.window[1]];
 var MIDX = (GAP[0] + GAP[1]) / 2;
-var RING_Y2 = 390;
+var RING_Y = 390;
 var OVER_Y = 330;
 var XS = [0.2, 0.5, 0.8].map((k) => GAP[0] + (GAP[1] - GAP[0]) * k);
 var TAG_Y = 346;
@@ -8891,9 +8925,9 @@ function snapshot(alpha, rings, whole = 0) {
     () => {
       for (const x of XS) {
         ctx.moveTo(x, G.axis);
-        ctx.lineTo(x, RING_Y2 + 20);
-        ctx.moveTo(x + 20, RING_Y2);
-        ctx.ellipse(x, RING_Y2, 20, 20, 0, 0, Math.PI * 2);
+        ctx.lineTo(x, RING_Y + 20);
+        ctx.moveTo(x + 20, RING_Y);
+        ctx.ellipse(x, RING_Y, 20, 20, 0, 0, Math.PI * 2);
       }
     },
     { color: P.evidence, width: WEIGHT, alpha: rings, dash: [8, 7] }

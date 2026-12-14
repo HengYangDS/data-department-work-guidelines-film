@@ -51,9 +51,10 @@ export function correction(c, alpha, { published = 1 } = {}) {
   trace(c.published(b, c.x1), { alpha });
   trace(c.revised(a, b), { color: P.unknown, alpha });
 }
-/* The republication date on the time axis. */
+/* The republication date on the time axis: a tick reaching TICK above and below it. */
+export const TICK = 16;
 export function republication(c, alpha) {
-  line(c.republished, c.axis - 16, c.republished, c.axis + 16, {
+  line(c.republished, c.axis - TICK, c.republished, c.axis + TICK, {
     color: P.unknown,
     width: WEIGHT,
     alpha,

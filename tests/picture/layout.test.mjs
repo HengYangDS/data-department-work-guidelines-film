@@ -2,7 +2,16 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { SCREEN, box, column, middleOf, place, row } from "../../picture/film/layout.js";
+import {
+  SCREEN,
+  attach,
+  box,
+  boxAt,
+  column,
+  middleOf,
+  place,
+  row,
+} from "../../picture/film/layout.js";
 
 const close = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} != ${b}`);
 
@@ -46,4 +55,24 @@ test("an empty group takes no space and places at its edge", () => {
   const p = place(r, { x: 100, y: 200 });
   close(p.x, 100);
   close(p.y, 200);
+});
+
+test("attach stands a cell one gap from a placed box, centred along that side", () => {
+  const mark = boxAt(100, 200, 40, 20),
+    name = box(60, 10);
+  const above = attach(mark, name, { side: "above", gap: 22 });
+  close(above.x, 90);
+  close(above.y, 200 - 22 - 10);
+  const below = attach(mark, name, { side: "below", gap: 22 });
+  close(below.y, 242);
+  const right = attach(mark, name, { side: "right", gap: 12 });
+  close(right.x, 152);
+  close(right.y, 205);
+  const left = attach(mark, name, { side: "left", gap: 12 });
+  close(left.x, 28);
+  // A point anchors as a box with no size: the cell centres on it.
+  const onPoint = attach(boxAt(500, 300), name, { side: "above", gap: 5 });
+  close(onPoint.x, 470);
+  close(onPoint.y, 285);
+  close(onPoint.w, 60);
 });
