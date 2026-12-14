@@ -46,14 +46,15 @@ is cut before the render (T-13, 2026-12-05).
 
 The stage is centred on the stage middle (`STAGE_MIDDLE`, y 510) by its whole height (Decision 6).
 
-| element                            | anchor                                                                                     | box                                                            | relation                                                                  |
-| ---------------------------------- | ------------------------------------------------------------------------------------------ | -------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| signal wave + 信号 / Signals       | signals 信号 / signals: the stage cuts in on it                                            | wave (the focus) + name, one gap                               | column, centred on the stage's centre line, above the outputs             |
-| way and rail                       | signals (the way draws at the cut); the rail grows on each quality said before the outputs | from the name to the rail; the rail spans the outputs' centres | the way on the centre line; the rail one declared gap under the name      |
-| 判断 / Judgments, balance mark     | judgments 判断 / judgments                                                                 | mark (1.5×) + name, one gap                                    | first cell of the outputs row, on its pitch                               |
-| 数据资产 / Data assets, table mark | assets 数据资产 / data assets                                                              | mark (1.5×) + name, one gap                                    | second cell, its centre under the way                                     |
-| 行动 / Actions, gear mark          | actions 行动 / actions                                                                     | mark (1.5×) + name, one gap                                    | third cell                                                                |
-| bracket over the three             | explained / checked / relied / limits (the clause)                                         | the outputs row's width plus one side pad each end             | under the outputs row; the clause stays with the caption (**Decision 4**) |
+| element                            | anchor                                                                                     | box                                                            | relation                                                                      |
+| ---------------------------------- | ------------------------------------------------------------------------------------------ | -------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| signal wave + 信号 / Signals       | signals 信号 / signals: the stage cuts in on it                                            | wave (the focus) + name, one gap                               | column, centred on the stage's centre line, above the outputs                 |
+| way and rail                       | signals (the way draws at the cut); the rail grows on each quality said before the outputs | from the name to the rail; the rail spans the outputs' centres | the way on the centre line; the rail one declared gap under the name          |
+| 判断 / Judgments, balance mark     | judgments 判断 / judgments                                                                 | mark (1.5×) + name, one gap                                    | first cell of the outputs row, on its pitch                                   |
+| 数据资产 / Data assets, table mark | assets 数据资产 / data assets                                                              | mark (1.5×) + name, one gap                                    | second cell, its centre under the way                                         |
+| 行动 / Actions, gear mark          | actions 行动 / actions                                                                     | mark (1.5×) + name, one gap                                    | third cell                                                                    |
+| bracket over the three             | explained / checked / relied / limits (the clause)                                         | the outputs row's width plus one side pad each end             | under the outputs row; the clause stays with the caption (**Decision 4**)     |
+| the outputs' places                | —                                                                                          | each mark at PLACE (0.3)                                       | stand from the cut, so the stage's box holds before the first output is named |
 
 ## fourStage
 
@@ -68,6 +69,7 @@ The stage is centred on the stage middle by its whole height (Decision 6).
 | 行动 / Action, gear mark                                                 | action 行动 / action                                          | mark (1.5×) + name, one gap                                                                   | third cell                                                               |
 | 证据 / Evidence, record mark                                             | evidence 证据 / evidence                                      | mark (1.5×) + name, one gap                                                                   | fourth cell                                                              |
 | dividers                                                                 | each with its column                                          | from the rule to the names' foot                                                              | midway between neighbouring columns' centres                             |
+| the columns' places                                                      | —                                                             | each mark at PLACE (0.3)                                                                      | stand from the cut, so the stage's box holds while the document is named |
 
 ## What the code conversion does
 

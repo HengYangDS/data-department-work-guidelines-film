@@ -115,6 +115,11 @@ the owner where it is the whole film's.
   quarters (`row`'s `pitch`), and its whole height centred on the stage middle. Measured by the picture standard's own
   gate (`gate-frame.mjs`) on stills drawn by the film's modules: work 42% high, 76% wide, ink in the quarters
   13/38/37/12%; four 49% high, 75% wide, 6/37/34/23%.
+- **The four stage stood off the middle before its columns (found while drawing it).** Once the stage was as tall as
+  its row, the document, its name and the rule alone stood about 95 px above y 510 for 2–3 s in each edition (zh
+  43.12–45.26, en 37.48–40.75), which the engine's `off_centre_vertical` refuses. Each column's mark now stands at
+  PLACE (0.3) from the cut, as the work stage's outputs do, and comes to full ink with its divider and name on its word;
+  the stage's box holds its whole height from the cut.
 - **The outputs' stems nearly met the signal's way at the rail (material).** Equal gaps between cells of unequal width
   put the middle stem 17 px (zh) and 24 px (en) off the way. The outputs now stand on one pitch, so the middle output
   stands under the way.

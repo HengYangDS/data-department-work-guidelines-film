@@ -517,8 +517,12 @@ function fourStage(s, t, q) {
     width: WEIGHT,
     alpha: head,
   });
+  // Each column's mark stands at PLACE from the cut, so the stage's box holds its whole height while the document is
+  // named (the document alone stood about 95 px over the stage middle for 2 to 3 s); each comes to full ink with its
+  // divider and name on its word.
   cols.cells.forEach((cell, i) => {
     const a = q * listArrive(t, things, i),
+      ink = Math.max(q * PLACE, a),
       [name, color] = FOUR_NAMES[i],
       [markCell, nameCell] = cell.cells.map((c) => ({ ...c, x: cell.x + c.x, y: cell.y + c.y })),
       x = centres[i];
@@ -526,10 +530,10 @@ function fourStage(s, t, q) {
       const divider = x - FOUR_PITCH / 2;
       line(divider, ruleY, divider, nameCell.y + nameCell.h, { color: P.line, width: WEIGHT, alpha: a });
     }
-    if (i === 0) factMark(x, markCell.y + 44 * k, { alpha: a, size: k });
-    if (i === 1) personMark(x, markCell.y + 46 * k, { color, alpha: a, size: 1.25 * k });
-    if (i === 2) gearMark(x, markCell.y + 44 * k, 28 * k, { alpha: a });
-    if (i === 3) recordMark(markCell.x, markCell.y, markCell.w, markCell.h, { alpha: a });
+    if (i === 0) factMark(x, markCell.y + 44 * k, { alpha: ink, size: k });
+    if (i === 1) personMark(x, markCell.y + 46 * k, { color, alpha: ink, size: 1.25 * k });
+    if (i === 2) gearMark(x, markCell.y + 44 * k, 28 * k, { alpha: ink });
+    if (i === 3) recordMark(markCell.x, markCell.y, markCell.w, markCell.h, { alpha: ink });
     nameIn(name, nameCell, { color, alpha: a, set: "four" });
   });
 }
