@@ -1122,6 +1122,7 @@ function nameText(v, x, y, { width = Infinity, size = LABEL, valign = "middle", 
   lines.forEach(
     (line2, k) => text(line2, x + hangOf(line2, align, size), top + k * step, size, {
       align,
+      color,
       ...o,
       whole: wholeOf(lines)
     })

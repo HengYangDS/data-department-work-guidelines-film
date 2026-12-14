@@ -289,6 +289,7 @@ export function nameText(
   lines.forEach((line, k) =>
     text(line, x + hangOf(line, align, size), top + k * step, size, {
       align,
+      color,
       ...o,
       whole: wholeOf(lines),
     }),
