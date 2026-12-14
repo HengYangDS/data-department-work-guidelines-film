@@ -126,10 +126,17 @@ the owner where it is the whole film's.
 - **The series carried two names (material, recorded minor).** On the then stage the published history was named
   信号 on its word while the corrected series' name stood on the same curve. The work stage now cuts in on
   「信号」 / "signals", so the signal is named once, on its word, on the wave.
-- **The picture stood still 2.8 s under the qualities in Chinese (material).** Chinese says the qualities before the
-  outputs. The rail, the signal's way branching to the outputs' places, now reaches out a step on each quality said
-  before the outputs and is whole before the first of them; English, which says the outputs first, keeps it whole from
-  the cut.
+- **The picture stood still under the qualities in Chinese (material).** Chinese says the qualities before the
+  outputs. The rail, the signal's way branching to the outputs' places, now grows one branch per output, out of the way
+  and then down to that output's place, each on the quality that precedes it (zh 36.57, 37.37, 38.70); a quality the
+  narration does not say first takes the cut instead (English says the outputs first, so its branches grow from the
+  cut). A bar stretched from both sides at once holds one box, so the motion audit never read it as motion: the stage
+  stood still 4.03 s under the qualities (zh 36.00–40.03) with every weight reading flat at 802.
+- **The cut into the four stage emptied the frame for a third of a second.** The work stage's weight fell from 1122.7
+  at its fullest to 440.7 when the four stage cut in (43.13–45.00 s), 39.2% of the peak: the four stage opens with the
+  guidelines' document alone, and at 160 × 200 it carried too little of the frame to hold the cut. It now stands at
+  180 × 225 (2.0% of the frame), the stage's declared focus. The engine's dip gate reads 0.33 s at floor 0.39 (zh) and
+  0.30 s at 0.39 (en); the dip is reported, not gated, and both are under the 40% line only at the cut itself.
 - **Names as bright as their marks, words per frame, accents per frame (material and minor).** The design language
   asks names at no more than 74% of the focus's brightness, at most four words in a frame and one accent colour in a
   frame. The film draws every name through one `nameText` at the label ink, and declares its role colours once for all
