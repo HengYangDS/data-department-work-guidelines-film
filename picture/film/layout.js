@@ -12,17 +12,21 @@ export const SCREEN = Object.freeze({ w: 1920, h: 1080 });
 /** A mark's measured box. */
 export const box = (w, h) => ({ w, h });
 
-/** A row: the cells side by side, one gap between neighbours, aligned by their tops, middles or bottoms. */
-export function row(cells, { gap = 0, align = "top" } = {}) {
-  const h = Math.max(0, ...cells.map((c) => c.h));
+/** A row: the cells side by side, one gap between neighbours, aligned by their tops, middles or bottoms. With `pitch`
+ * the cells' centres stand that far apart instead, so cells of different widths keep one rhythm and the middle one of
+ * an odd row stands on the row's centre; the row's box then holds the widest cell at either end. */
+export function row(cells, { gap = 0, pitch = null, align = "top" } = {}) {
+  const h = Math.max(0, ...cells.map((c) => c.h)),
+    widest = Math.max(0, ...cells.map((c) => c.w));
   let x = 0;
-  const placed = cells.map((c) => {
+  const placed = cells.map((c, i) => {
     const y = align === "middle" ? (h - c.h) / 2 : align === "bottom" ? h - c.h : 0;
-    const cell = { ...c, x, y };
+    const cell = { ...c, x: pitch === null ? x : widest / 2 + i * pitch - c.w / 2, y };
     x += c.w + gap;
     return cell;
   });
-  return { w: Math.max(0, x - gap), h, cells: placed };
+  const w = pitch === null ? x - gap : widest + (cells.length - 1) * pitch;
+  return { w: Math.max(0, w), h, cells: placed };
 }
 
 /** A column: the cells stacked, one gap between neighbours, aligned by their lefts, centres or rights. */
@@ -49,6 +53,9 @@ export function place(group, { x = null, y = null, centerX = null, centerY = nul
     cells: group.cells.map((c) => ({ ...c, x: c.x + at, y: c.y + down })),
   };
 }
+
+/** The height a stage's box is centred on: the engine's vertical gate reads a still stage within 50 px of it. */
+export const STAGE_MIDDLE = 510;
 
 /** A box already standing on the screen: a point on a curve, a tick on an axis, a span of a chart. */
 export const boxAt = (x, y, w = 0, h = 0) => ({ x, y, w, h });

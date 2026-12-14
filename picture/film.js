@@ -1293,24 +1293,25 @@ function agentMark(x, y, { alpha = 1, size = 1 } = {}) {
   );
   dot(x, y, 5 * size, { color: P.evidence, alpha });
 }
-function balanceMark(x, y, { alpha = 1, color = P.ink, tilt = 0 } = {}) {
+function balanceMark(x, y, { alpha = 1, color = P.ink, tilt = 0, size = 1 } = {}) {
+  const k = (v) => v * size;
   if (tilt) {
-    const dx = 34 * Math.cos(tilt), dy = 34 * Math.sin(tilt), ends = [
-      [x - dx, y - 18 - dy],
-      [x + dx, y - 18 + dy]
+    const dx = k(34) * Math.cos(tilt), dy = k(34) * Math.sin(tilt), ends = [
+      [x - dx, y - k(18) - dy],
+      [x + dx, y - k(18) + dy]
     ];
     stroke(
       () => {
         ctx.moveTo(...ends[0]);
         ctx.lineTo(...ends[1]);
-        ctx.moveTo(x, y - 30);
-        ctx.lineTo(x, y + 24);
-        ctx.moveTo(x - 18, y + 24);
-        ctx.lineTo(x + 18, y + 24);
+        ctx.moveTo(x, y - k(30));
+        ctx.lineTo(x, y + k(24));
+        ctx.moveTo(x - k(18), y + k(24));
+        ctx.lineTo(x + k(18), y + k(24));
         for (const [ex, ey] of ends) {
-          ctx.moveTo(ex - 12, ey + 20);
+          ctx.moveTo(ex - k(12), ey + k(20));
           ctx.lineTo(ex, ey);
-          ctx.lineTo(ex + 12, ey + 20);
+          ctx.lineTo(ex + k(12), ey + k(20));
           ctx.closePath();
         }
       },
@@ -1320,31 +1321,31 @@ function balanceMark(x, y, { alpha = 1, color = P.ink, tilt = 0 } = {}) {
   }
   stroke(
     () => {
-      ctx.moveTo(x - 34, y - 18);
-      ctx.lineTo(x + 34, y - 18);
-      ctx.moveTo(x, y - 30);
-      ctx.lineTo(x, y + 24);
-      ctx.moveTo(x - 18, y + 24);
-      ctx.lineTo(x + 18, y + 24);
-      ctx.moveTo(x - 46, y + 2);
-      ctx.lineTo(x - 34, y - 18);
-      ctx.lineTo(x - 22, y + 2);
+      ctx.moveTo(x - k(34), y - k(18));
+      ctx.lineTo(x + k(34), y - k(18));
+      ctx.moveTo(x, y - k(30));
+      ctx.lineTo(x, y + k(24));
+      ctx.moveTo(x - k(18), y + k(24));
+      ctx.lineTo(x + k(18), y + k(24));
+      ctx.moveTo(x - k(46), y + k(2));
+      ctx.lineTo(x - k(34), y - k(18));
+      ctx.lineTo(x - k(22), y + k(2));
       ctx.closePath();
-      ctx.moveTo(x + 22, y + 2);
-      ctx.lineTo(x + 34, y - 18);
-      ctx.lineTo(x + 46, y + 2);
+      ctx.moveTo(x + k(22), y + k(2));
+      ctx.lineTo(x + k(34), y - k(18));
+      ctx.lineTo(x + k(46), y + k(2));
       ctx.closePath();
     },
     { color, width: WEIGHT, alpha }
   );
 }
-function factMark(x, y, { alpha = 1 } = {}) {
-  stroke(() => ctx.ellipse(x, y, 32, 32, 0, 0, Math.PI * 2), {
+function factMark(x, y, { alpha = 1, size = 1 } = {}) {
+  stroke(() => ctx.ellipse(x, y, 32 * size, 32 * size, 0, 0, Math.PI * 2), {
     color: P.evidence,
     width: WEIGHT,
     alpha
   });
-  dot(x, y, 10, { color: P.evidence, alpha });
+  dot(x, y, 10 * size, { color: P.evidence, alpha });
 }
 var TAG_LIFT = 12;
 function extensionTag(x, y, alpha, align = "right") {
@@ -2012,16 +2013,17 @@ function link(x1, y1, x2, y2, {
 // picture/film/layout.js
 var SCREEN = Object.freeze({ w: 1920, h: 1080 });
 var box2 = (w, h) => ({ w, h });
-function row(cells, { gap = 0, align = "top" } = {}) {
-  const h = Math.max(0, ...cells.map((c) => c.h));
+function row(cells, { gap = 0, pitch = null, align = "top" } = {}) {
+  const h = Math.max(0, ...cells.map((c) => c.h)), widest17 = Math.max(0, ...cells.map((c) => c.w));
   let x = 0;
-  const placed = cells.map((c) => {
+  const placed = cells.map((c, i) => {
     const y = align === "middle" ? (h - c.h) / 2 : align === "bottom" ? h - c.h : 0;
-    const cell = { ...c, x, y };
+    const cell = { ...c, x: pitch === null ? x : widest17 / 2 + i * pitch - c.w / 2, y };
     x += c.w + gap;
     return cell;
   });
-  return { w: Math.max(0, x - gap), h, cells: placed };
+  const w = pitch === null ? x - gap : widest17 + (cells.length - 1) * pitch;
+  return { w: Math.max(0, w), h, cells: placed };
 }
 function column(cells, { gap = 0, align = "left" } = {}) {
   const w = Math.max(0, ...cells.map((c) => c.w));
@@ -2044,6 +2046,7 @@ function place(group, { x = null, y = null, centerX = null, centerY = null } = {
     cells: group.cells.map((c) => ({ ...c, x: c.x + at2, y: c.y + down }))
   };
 }
+var STAGE_MIDDLE = 510;
 var boxAt = (x, y, w = 0, h = 0) => ({ x, y, w, h });
 function attach(anchor2, cell, { side = "below", gap = 0, align = "center" } = {}) {
   const along2 = (from, room, size) => align === "start" ? from : align === "end" ? from + room - size : from + (room - size) / 2;
@@ -2193,7 +2196,6 @@ var THEN_LEFT = 365;
 var THEN_RIGHT = 1605;
 var THEN_AXIS = 665;
 var THEN_CY = 505;
-var THEN_SIGNAL_GAP = 155;
 var THEN_RING = 36;
 var THEN_RING_GAP = 48;
 var THEN_BRACKET_GAP = 26;
@@ -2219,13 +2221,6 @@ function thenStage(s, t, q) {
   const lit = at(s, "department"), pulse = Math.sin(Math.PI * Math.min(1, Math.max(0, (t - lit) / 1.2))), [wa, wb] = c.window;
   for (const part of [c.published(c.x0, wa), c.published(wb, c.x1)])
     path(part, { color: P.evidence, alpha: q * pulse, width: WEIGHT + 4 * pulse });
-  const signalName = L("信号", "Signals"), signalX = c.x1 - THEN_SIGNAL_GAP, signalBox = nameBox(signalName), crest = Math.min(
-    ...c.published(signalX - signalBox.w / 2, signalX + signalBox.w / 2).map(([, y]) => y)
-  );
-  nameIn(signalName, attach(boxAt(signalX, crest), signalBox, { side: "above", gap: NAME_GAP }), {
-    color: P.evidence,
-    alpha: q * arrive(t, at(s, "signals"))
-  });
   republication(c, q);
   const republishedName = L("重新发布", "Republished");
   nameIn(
@@ -2289,75 +2284,57 @@ function thenStage(s, t, q) {
   line(from, middle, to, middle, { color: P.line, width: WEIGHT, alpha: thenIn });
   cross((from + to) / 2, middle, 26, { alpha: thenIn, width: WEIGHT });
 }
-var WORK_TOP = 375;
-var WORK_SIGNAL_GAP = 44;
-var WORK_RAIL_GAP = 24;
-var WORK_CELL_GAP = 213;
+var WORK_WAVE = box2(330, 150);
+var WORK_SIZE = 1.5;
+var WORK_SIGNAL_GAP = 56;
+var WORK_RAIL_GAP = 40;
+var WORK_PITCH = 540;
 var WORK_BRACKET_GAP = 20;
-var WORK_BRACKET_PAD = 150;
-var WORK_MARKS = [box2(92, 58), box2(80, 58), box2(58, 58)];
+var WORK_BRACKET_PAD = 120;
+var WORK_MARKS = [box2(92, 58), box2(80, 58), box2(58, 58)].map((m) => box2(m.w * WORK_SIZE, m.h * WORK_SIZE));
 var WORK_NAMES = [L("判断", "Judgments"), L("数据资产", "Data assets"), L("行动", "Actions")];
-var WORK_WORDS = ["judgments", "assets", "actions", "explained", "checked", "relied", "limits"];
+var WORK_QUALITIES = ["explained", "checked", "relied", "limits"];
+var workCut = (s) => at(s, "signals");
 function workStage(s, t, q) {
   if (q <= 0) return;
-  const signal = q, signalName = L("信号", "Signals"), signalGroup = column([box2(120, 52), box2(measure(signalName, LABEL), labelSize(LABEL))], {
-    gap: NAME_GAP,
-    align: "center"
-  }), signalAt = place(signalGroup, { centerX: SCREEN.w / 2, y: WORK_TOP }), [waveCell, signalNameCell] = signalAt.cells, cx = waveCell.x + waveCell.w / 2, cy = waveCell.y + waveCell.h / 2, wave = [];
+  const signalName = L("信号", "Signals"), signalGroup = column([WORK_WAVE, nameBox(signalName)], { gap: NAME_GAP, align: "center" }), cells = WORK_NAMES.map(
+    (name, i) => column([WORK_MARKS[i], nameBox(name)], { gap: NAME_GAP, align: "center" })
+  ), outGroup = row(cells, { pitch: WORK_PITCH }), height = signalGroup.h + WORK_SIGNAL_GAP + WORK_RAIL_GAP + outGroup.h + WORK_BRACKET_GAP, top = STAGE_MIDDLE - height / 2, signalAt = place(signalGroup, { centerX: SCREEN.w / 2, y: top }), [waveCell, signalNameCell] = signalAt.cells, cx = waveCell.x + waveCell.w / 2, cy = waveCell.y + waveCell.h / 2, wave = [];
   for (let i = 0; i <= 48; i++)
-    wave.push([cx - 60 + i * 2.5, cy + 26 * Math.sin(i * 0.5) * Math.sin(i / 48 * Math.PI)]);
+    wave.push([
+      waveCell.x + i * waveCell.w / 48,
+      cy + waveCell.h / 2 * Math.sin(i * 0.5) * Math.sin(i / 48 * Math.PI)
+    ]);
   stroke(() => wave.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)), {
     color: P.evidence,
     width: WEIGHT,
-    alpha: signal
+    alpha: q
   });
-  nameText(
-    signalName,
-    signalNameCell.x + signalNameCell.w / 2,
-    signalNameCell.y + signalNameCell.h / 2,
-    { alpha: signal }
-  );
-  const railY = signalAt.y + signalAt.h + WORK_SIGNAL_GAP;
-  link(SCREEN.w / 2, signalAt.y + signalAt.h + WAY_PAD, SCREEN.w / 2, railY, {
+  nameIn(signalName, signalNameCell, { alpha: q });
+  const railY = signalAt.y + signalAt.h + WORK_SIGNAL_GAP, outRow = place(outGroup, { centerX: cx, y: railY + WORK_RAIL_GAP }), centres = outRow.cells.map((c) => c.x + c.w / 2), outs = ids(s, ["judgments", "assets", "actions"]), firstOut = Math.min(...outs), quality = ids(s, WORK_QUALITIES);
+  link(cx, signalAt.y + signalAt.h + WAY_PAD, cx, railY, {
     color: P.line,
     width: WEIGHT,
-    alpha: signal,
-    draw: { t, at: Math.min(...ids(s, WORK_WORDS)) + STAGE_CUT }
+    alpha: q,
+    draw: { t, at: workCut(s) + STAGE_CUT }
   });
-  const outs = ids(s, ["judgments", "assets", "actions"]), firstOut = Math.min(...outs), cells = WORK_NAMES.map(
-    (name, i) => column([WORK_MARKS[i], box2(measure(name, LABEL), labelSize(LABEL))], {
-      gap: NAME_GAP,
-      align: "center"
-    })
-  ), outRow = place(row(cells, { gap: WORK_CELL_GAP }), {
-    centerX: SCREEN.w / 2,
-    y: railY + WORK_RAIL_GAP
-  }), rail = q;
-  line(outRow.x, railY, outRow.x + outRow.w, railY, {
-    color: P.line,
-    width: WEIGHT,
-    alpha: rail
-  });
+  const early2 = quality.filter((v) => v < firstOut), reach = early2.length ? early2.reduce((sum, v) => sum + arrive(t, v), 0) / early2.length : 1, half = (centres[centres.length - 1] - centres[0]) / 2 * reach;
+  if (reach > 0)
+    line(cx - half, railY, cx + half, railY, { color: P.line, width: WEIGHT, alpha: q });
   outRow.cells.forEach((cell, i) => {
-    const a = q * listArrive(t, outs, i), ink = Math.max(q * PLACE, a), mark = { ...cell.cells[0], x: cell.x + cell.cells[0].x, y: cell.y + cell.cells[0].y }, nameBox2 = { ...cell.cells[1], x: cell.x + cell.cells[1].x, y: cell.y + cell.cells[1].y }, x = mark.x + mark.w / 2;
-    link(x, railY, x, mark.y, {
+    const a = q * listArrive(t, outs, i), ink = Math.max(q * PLACE, a), [markCell, nameCell] = cell.cells.map((c) => ({ ...c, x: cell.x + c.x, y: cell.y + c.y })), x = centres[i], k = WORK_SIZE;
+    link(x, railY, x, markCell.y, {
       color: P.line,
       width: WEIGHT,
       alpha: a,
       draw: { t, at: outs[i] }
     });
-    if (i === 0) balanceMark(x, mark.y + 2 + 30, { alpha: ink });
-    if (i === 1) tableMark(mark.x, mark.y + 1, 80, 56, { alpha: ink });
-    if (i === 2) gearMark(x, mark.y + 29, 22, { alpha: ink });
-    nameText(WORK_NAMES[i], nameBox2.x + nameBox2.w / 2, nameBox2.y + nameBox2.h / 2, {
-      alpha: a,
-      set: "outputs"
-    });
+    if (i === 0) balanceMark(x, markCell.y + 32 * k, { alpha: ink, size: k });
+    if (i === 1) tableMark(markCell.x, markCell.y + k, 80 * k, 56 * k, { alpha: ink });
+    if (i === 2) gearMark(x, markCell.y + 29 * k, 22 * k, { alpha: ink });
+    nameIn(WORK_NAMES[i], nameCell, { alpha: a, set: "outputs" });
   });
-  const quality = ids(
-    s,
-    en ? ["explained", "checked", "relied", "limits"] : ["explained", "checked", "limits", "relied"]
-  ), bracket2 = q * arrive(t, Math.max(firstOut, Math.min(...quality))), bracketY = outRow.y + outRow.h + WORK_BRACKET_GAP, left = outRow.x - WORK_BRACKET_PAD, right = outRow.x + outRow.w + WORK_BRACKET_PAD;
+  const bracket2 = q * arrive(t, Math.max(firstOut, Math.min(...quality))), bracketY = outRow.y + outRow.h + WORK_BRACKET_GAP, left = outRow.x - WORK_BRACKET_PAD, right = outRow.x + outRow.w + WORK_BRACKET_PAD;
   stroke(
     () => {
       ctx.moveTo(left, bracketY - 18);
@@ -2368,13 +2345,16 @@ function workStage(s, t, q) {
     { color: P.line, width: WEIGHT, alpha: bracket2 }
   );
 }
-var FOUR_TOP = 375;
-var FOUR_DOC_NAME_GAP = 40;
+var FOUR_DOC = box2(160, 200);
+var FOUR_SIZE = 1.5;
+var FOUR_RING_PAD = 15;
+var FOUR_RING_CLEAR = 13;
 var FOUR_LINE_GAP = 26;
 var FOUR_ROW_GAP = 31;
-var FOUR_CELL_GAP = 212;
-var FOUR_RULE_PAD = 150;
-var FOUR_MARKS = [box2(64, 88), box2(58, 88), box2(74, 88), box2(68, 88)];
+var FOUR_PITCH = 360;
+var FOUR_MARKS = [box2(64, 88), box2(58, 88), box2(74, 88), box2(68, 88)].map(
+  (m) => box2(m.w * FOUR_SIZE, m.h * FOUR_SIZE)
+);
 var FOUR_NAMES = [
   [L("事实", "Facts"), P.evidence],
   [L("责任", "Responsibility"), P.authority],
@@ -2383,57 +2363,38 @@ var FOUR_NAMES = [
 ];
 function fourStage(s, t, q) {
   if (q <= 0) return;
-  const head = q * arrive(t, at(s, "guidelines")), apart = at(s, "apart"), guideName = L("数据部门工作指南", "Data Department Work Guidelines"), guide = place(
-    column([box2(68, 86), box2(measure(guideName, LABEL), labelSize(LABEL))], {
-      gap: FOUR_DOC_NAME_GAP,
-      align: "center"
-    }),
-    { centerX: SCREEN.w / 2, y: FOUR_TOP }
-  ), [docCell, guideNameCell] = guide.cells;
+  const head = q * arrive(t, at(s, "guidelines")), apart = at(s, "apart"), ring3 = Math.hypot(FOUR_DOC.w, FOUR_DOC.h) / 2 + FOUR_RING_PAD, guideName = L("数据部门工作指南", "Data Department Work Guidelines"), guideGroup = column([FOUR_DOC, nameBox(guideName)], {
+    gap: ring3 - FOUR_DOC.h / 2 + FOUR_RING_CLEAR,
+    align: "center"
+  }), cells = FOUR_NAMES.map(
+    ([name], i) => column([FOUR_MARKS[i], nameBox(name)], { gap: NAME_GAP, align: "center" })
+  ), colGroup = row(cells, { pitch: FOUR_PITCH }), height = guideGroup.h + FOUR_LINE_GAP + FOUR_ROW_GAP + colGroup.h, guide = place(guideGroup, { centerX: SCREEN.w / 2, y: STAGE_MIDDLE - height / 2 }), [docCell, guideNameCell] = guide.cells;
   documentMark(docCell.x, docCell.y, docCell.w, docCell.h, { alpha: head, rows: 3 });
-  nameText(guideName, guideNameCell.x + guideNameCell.w / 2, guideNameCell.y + guideNameCell.h / 2, {
-    alpha: head
-  });
+  nameIn(guideName, guideNameCell, { alpha: head });
   const ruleY = guide.y + guide.h + FOUR_LINE_GAP;
-  beats(t, docCell.x + docCell.w / 2, docCell.y + docCell.h / 2, 70, [apart], { alpha: head });
-  const things = ids(s, ["facts", "responsibility", "action", "evidence"]), cells = FOUR_NAMES.map(
-    ([name], i) => column([FOUR_MARKS[i], box2(measure(name, LABEL), labelSize(LABEL))], {
-      gap: NAME_GAP,
-      align: "center"
-    })
-  ), cols = place(row(cells, { gap: FOUR_CELL_GAP }), {
-    centerX: SCREEN.w / 2,
-    y: ruleY + FOUR_ROW_GAP
-  });
-  line(cols.x - FOUR_RULE_PAD, ruleY, cols.x + cols.w + FOUR_RULE_PAD, ruleY, {
+  beats(t, docCell.x + docCell.w / 2, docCell.y + docCell.h / 2, ring3, [apart], { alpha: head });
+  const things = ids(s, ["facts", "responsibility", "action", "evidence"]), cols = place(colGroup, { centerX: SCREEN.w / 2, y: ruleY + FOUR_ROW_GAP }), centres = cols.cells.map((c) => c.x + c.w / 2), k = FOUR_SIZE;
+  line(centres[0] - FOUR_PITCH / 2, ruleY, centres[centres.length - 1] + FOUR_PITCH / 2, ruleY, {
     color: P.line,
     width: WEIGHT,
     alpha: head
   });
   cols.cells.forEach((cell, i) => {
-    const a = q * listArrive(t, things, i), [name, color] = FOUR_NAMES[i], mark = { ...cell.cells[0], x: cell.x + cell.cells[0].x, y: cell.y + cell.cells[0].y }, nameBox2 = { ...cell.cells[1], x: cell.x + cell.cells[1].x, y: cell.y + cell.cells[1].y }, x = mark.x + mark.w / 2;
+    const a = q * listArrive(t, things, i), [name, color] = FOUR_NAMES[i], [markCell, nameCell] = cell.cells.map((c) => ({ ...c, x: cell.x + c.x, y: cell.y + c.y })), x = centres[i];
     if (i) {
-      const divider = cell.x - FOUR_CELL_GAP / 2;
-      line(divider, ruleY, divider, mark.y + mark.h + NAME_GAP + labelSize(LABEL), {
-        color: P.line,
-        width: WEIGHT,
-        alpha: a
-      });
+      const divider = x - FOUR_PITCH / 2;
+      line(divider, ruleY, divider, nameCell.y + nameCell.h, { color: P.line, width: WEIGHT, alpha: a });
     }
-    if (i === 0) factMark(x, mark.y + 44, { alpha: a });
-    if (i === 1) personMark(x, mark.y + 46, { color, alpha: a, size: 1.25 });
-    if (i === 2) gearMark(x, mark.y + 44, 28, { alpha: a });
-    if (i === 3) recordMark(mark.x, mark.y, 68, 88, { alpha: a });
-    nameText(name, nameBox2.x + nameBox2.w / 2, nameBox2.y + nameBox2.h / 2, {
-      color,
-      alpha: a,
-      set: "four"
-    });
+    if (i === 0) factMark(x, markCell.y + 44 * k, { alpha: a, size: k });
+    if (i === 1) personMark(x, markCell.y + 46 * k, { color, alpha: a, size: 1.25 * k });
+    if (i === 2) gearMark(x, markCell.y + 44 * k, 28 * k, { alpha: a });
+    if (i === 3) recordMark(markCell.x, markCell.y, markCell.w, markCell.h, { alpha: a });
+    nameIn(name, nameCell, { color, alpha: a, set: "four" });
   });
 }
 scenes["01"] = function(s, t) {
   const first = voiceCut(s);
-  const needs = at(s, "simulates"), work = Math.min(...ids(s, WORK_WORDS)), four = at(s, "guidelines");
+  const needs = at(s, "simulates"), work = workCut(s), four = at(s, "guidelines");
   caseStage(s, t, stageIn(t, first) * stageOut(t, needs));
   thenStage(s, t, stageIn(t, needs) * stageOut(t, work));
   workStage(s, t, stageIn(t, work) * stageOut(t, four));

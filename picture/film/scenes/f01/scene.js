@@ -27,7 +27,7 @@ import {
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
 import { line, labelSize, measure, path, stroke, text } from "../../drawing/strokes.js";
-import { SCREEN, attach, box, boxAt, column, place, row } from "../../layout.js";
+import { SCREEN, STAGE_MIDDLE, attach, box, boxAt, column, place, row } from "../../layout.js";
 import { SECOND } from "../../drawing/levels.js";
 import { cross } from "../../drawing/symbols.js";
 import { illustrative } from "../../framing/chapters.js";
@@ -235,7 +235,6 @@ const THEN_LEFT = 365,
   THEN_RIGHT = 1605,
   THEN_AXIS = 665,
   THEN_CY = 505,
-  THEN_SIGNAL_GAP = 155, // the signal's name in from the chart's right edge
   THEN_RING = 36, // an open place's diameter
   THEN_RING_GAP = 48, // the open places' bottoms above both curves
   THEN_BRACKET_GAP = 26, // the decisions' bracket under the time axis
@@ -267,18 +266,6 @@ function thenStage(s, t, q) {
     [wa, wb] = c.window;
   for (const part of [c.published(c.x0, wa), c.published(wb, c.x1)])
     path(part, { color: P.evidence, alpha: q * pulse, width: WEIGHT + 4 * pulse });
-  // "Signals from the world": the published history is named one, on its words, one name gap above the curve where
-  // the name stands, so the chart stays whole and balanced until the department's work cuts in.
-  const signalName = L("信号", "Signals"),
-    signalX = c.x1 - THEN_SIGNAL_GAP,
-    signalBox = nameBox(signalName),
-    crest = Math.min(
-      ...c.published(signalX - signalBox.w / 2, signalX + signalBox.w / 2).map(([, y]) => y),
-    );
-  nameIn(signalName, attach(boxAt(signalX, crest), signalBox, { side: "above", gap: NAME_GAP }), {
-    color: P.evidence,
-    alpha: q * arrive(t, at(s, "signals")),
-  });
   republication(c, q);
   const republishedName = L("重新发布", "Republished");
   nameIn(
@@ -372,111 +359,95 @@ function thenStage(s, t, q) {
 
 /* The department's work: signals become judgments, data assets and actions. The stage is composed from its marks'
  * boxes and their relations (layout-sheet.md): a signal over a rail, three outputs each a mark with its name, and the
- * bracket that holds them as one. The outputs' places are derived from their marks' boxes and their names' measured
- * widths; only the stage's top and its declared gaps are numbers here. Decision 4
- * (design-scene-01-on-its-own-marks): the qualities' clause 「能够解释、经得起核查、在明确的限度内可以依靠」 is the
- * narration's own sentence and stays with the caption; the bracket above is the drawn mark, and the three outputs,
- * their marks and their names are the picture's half. If this stage reads thin, the answer is the outputs'
- * arrangement, not the words back. */
-// The stage's top line is the four stage's (FOUR_TOP), so the cut between them keeps it; there the outputs' places
-// and the whole stage both stand within the reviewers' 50 px of y 510 (at 330 the signal alone stood 104 px high).
-const WORK_TOP = 375, // the wave's top
-  WORK_SIGNAL_GAP = 44, // the signal's name to the rail
-  WORK_RAIL_GAP = 24, // the rail to the outputs' tops
-  WORK_CELL_GAP = 213, // between output cells
+ * bracket that holds them as one. Decision 4 (design-scene-01-on-its-own-marks): the qualities' clause
+ * 「能够解释、经得起核查、在明确的限度内可以依靠」 is the narration's own sentence and stays with the caption; the bracket
+ * is the drawn mark. Decision 6: the signal is the stage's one focus, large enough to be one (its box over 1.5% of the
+ * frame), the outputs under it at a smaller size, and the outputs stand on one pitch wide enough that the stage reaches
+ * the frame's outer quarters; the whole stage is centred on the stage middle (the frame judge, 2026-12-14: the stage
+ * held 1.0% ink in 28% of the frame's height, emptier than the frame the owner called 「空空的」 on 2026-12-05). */
+const WORK_WAVE = box(330, 150), // the signal's drawing
+  WORK_SIZE = 1.5, // the outputs' marks at this share of their own drawing
+  WORK_SIGNAL_GAP = 56, // the signal's name to the rail
+  WORK_RAIL_GAP = 40, // the rail to the outputs' tops
+  WORK_PITCH = 540, // between the outputs' centres
   WORK_BRACKET_GAP = 20, // the bracket under the outputs
-  WORK_BRACKET_PAD = 150, // the bracket's reach beyond the row
-  WORK_MARKS = [box(92, 58), box(80, 58), box(58, 58)],
+  WORK_BRACKET_PAD = 120, // the bracket's reach beyond the row
+  WORK_MARKS = [box(92, 58), box(80, 58), box(58, 58)].map((m) => box(m.w * WORK_SIZE, m.h * WORK_SIZE)),
   WORK_NAMES = [L("判断", "Judgments"), L("数据资产", "Data assets"), L("行动", "Actions")],
-  // The stage cuts in on the first of its outputs or qualities, whichever the edition says first.
-  WORK_WORDS = ["judgments", "assets", "actions", "explained", "checked", "relied", "limits"];
+  WORK_QUALITIES = ["explained", "checked", "relied", "limits"];
+/* The stage cuts in on 「信号」 / "signals", so the signal's name stands on its word (Decision 6: named on the chart
+ * before the cut, the series carried two names, the corrected series' and the signal's). */
+const workCut = (s) => at(s, "signals");
 function workStage(s, t, q) {
   if (q <= 0) return;
-  // The signal, named in the chart before the cut, stands whole from it.
-  const signal = q,
-    signalName = L("信号", "Signals"),
-    signalGroup = column([box(120, 52), box(measure(signalName, LABEL), labelSize(LABEL))], {
-      gap: NAME_GAP,
-      align: "center",
-    }),
-    signalAt = place(signalGroup, { centerX: SCREEN.w / 2, y: WORK_TOP }),
+  const signalName = L("信号", "Signals"),
+    signalGroup = column([WORK_WAVE, nameBox(signalName)], { gap: NAME_GAP, align: "center" }),
+    cells = WORK_NAMES.map((name, i) =>
+      column([WORK_MARKS[i], nameBox(name)], { gap: NAME_GAP, align: "center" }),
+    ),
+    outGroup = row(cells, { pitch: WORK_PITCH }),
+    height = signalGroup.h + WORK_SIGNAL_GAP + WORK_RAIL_GAP + outGroup.h + WORK_BRACKET_GAP,
+    top = STAGE_MIDDLE - height / 2,
+    signalAt = place(signalGroup, { centerX: SCREEN.w / 2, y: top }),
     [waveCell, signalNameCell] = signalAt.cells,
     cx = waveCell.x + waveCell.w / 2,
     cy = waveCell.y + waveCell.h / 2,
     wave = [];
   for (let i = 0; i <= 48; i++)
-    wave.push([cx - 60 + i * 2.5, cy + 26 * Math.sin(i * 0.5) * Math.sin((i / 48) * Math.PI)]);
+    wave.push([
+      waveCell.x + (i * waveCell.w) / 48,
+      cy + (waveCell.h / 2) * Math.sin(i * 0.5) * Math.sin((i / 48) * Math.PI),
+    ]);
   stroke(() => wave.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))), {
     color: P.evidence,
     width: WEIGHT,
-    alpha: signal,
+    alpha: q,
   });
-  nameText(
-    signalName,
-    signalNameCell.x + signalNameCell.w / 2,
-    signalNameCell.y + signalNameCell.h / 2,
-    { alpha: signal },
-  );
-  const railY = signalAt.y + signalAt.h + WORK_SIGNAL_GAP;
-  // The signal's way is drawn down from it as the stage cuts in, and the rail it branches into stands with it.
-  link(SCREEN.w / 2, signalAt.y + signalAt.h + WAY_PAD, SCREEN.w / 2, railY, {
-    color: P.line,
-    width: WEIGHT,
-    alpha: signal,
-    draw: { t, at: Math.min(...ids(s, WORK_WORDS)) + STAGE_CUT },
-  });
-  const outs = ids(s, ["judgments", "assets", "actions"]),
+  nameIn(signalName, signalNameCell, { alpha: q });
+  const railY = signalAt.y + signalAt.h + WORK_SIGNAL_GAP,
+    outRow = place(outGroup, { centerX: cx, y: railY + WORK_RAIL_GAP }),
+    centres = outRow.cells.map((c) => c.x + c.w / 2),
+    outs = ids(s, ["judgments", "assets", "actions"]),
     firstOut = Math.min(...outs),
-    cells = WORK_NAMES.map((name, i) =>
-      column([WORK_MARKS[i], box(measure(name, LABEL), labelSize(LABEL))], {
-        gap: NAME_GAP,
-        align: "center",
-      }),
-    ),
-    outRow = place(row(cells, { gap: WORK_CELL_GAP }), {
-      centerX: SCREEN.w / 2,
-      y: railY + WORK_RAIL_GAP,
-    }),
-    // The rail is the signal's way branching to the outputs' places: it stands with the way.
-    rail = q;
-  line(outRow.x, railY, outRow.x + outRow.w, railY, {
+    quality = ids(s, WORK_QUALITIES);
+  // The signal's way is drawn down from it as the stage cuts in.
+  link(cx, signalAt.y + signalAt.h + WAY_PAD, cx, railY, {
     color: P.line,
     width: WEIGHT,
-    alpha: rail,
+    alpha: q,
+    draw: { t, at: workCut(s) + STAGE_CUT },
   });
+  // The rail is the signal's way branching to the outputs' places. Where the qualities are said before the outputs
+  // (Chinese), it reaches out from the way a step on each of them and is whole before the first output; otherwise it
+  // stands whole from the cut. So the stage never stands still while the qualities are spoken (the frame judge,
+  // 2026-12-14: 2.8 s still under them).
+  const early = quality.filter((v) => v < firstOut),
+    reach = early.length ? early.reduce((sum, v) => sum + arrive(t, v), 0) / early.length : 1,
+    half = ((centres[centres.length - 1] - centres[0]) / 2) * reach;
+  if (reach > 0)
+    line(cx - half, railY, cx + half, railY, { color: P.line, width: WEIGHT, alpha: q });
   // Each output's place stands at PLACE from the cut, under the floor of a firm mark, so it waits for no name and the
-  // stage holds its extent while Chinese says the qualities first (cut on them, the signal stood alone 3.4 s, high and
-  // thin; a bracket brought in early waited 3.4 s for its outputs' names: check-picture:zh, 2026-12-14). Each comes
-  // to full ink with its name on its word.
+  // stage holds its extent while Chinese says the qualities first; each comes to full ink with its name on its word.
   outRow.cells.forEach((cell, i) => {
     const a = q * listArrive(t, outs, i),
       ink = Math.max(q * PLACE, a),
-      mark = { ...cell.cells[0], x: cell.x + cell.cells[0].x, y: cell.y + cell.cells[0].y },
-      nameBox = { ...cell.cells[1], x: cell.x + cell.cells[1].x, y: cell.y + cell.cells[1].y },
-      x = mark.x + mark.w / 2;
-    link(x, railY, x, mark.y, {
+      [markCell, nameCell] = cell.cells.map((c) => ({ ...c, x: cell.x + c.x, y: cell.y + c.y })),
+      x = centres[i],
+      k = WORK_SIZE;
+    link(x, railY, x, markCell.y, {
       color: P.line,
       width: WEIGHT,
       alpha: a,
       draw: { t, at: outs[i] },
     });
-    if (i === 0) balanceMark(x, mark.y + 2 + 30, { alpha: ink });
-    if (i === 1) tableMark(mark.x, mark.y + 1, 80, 56, { alpha: ink });
-    if (i === 2) gearMark(x, mark.y + 29, 22, { alpha: ink });
-    nameText(WORK_NAMES[i], nameBox.x + nameBox.w / 2, nameBox.y + nameBox.h / 2, {
-      alpha: a,
-      set: "outputs",
-    });
+    if (i === 0) balanceMark(x, markCell.y + 32 * k, { alpha: ink, size: k });
+    if (i === 1) tableMark(markCell.x, markCell.y + k, 80 * k, 56 * k, { alpha: ink });
+    if (i === 2) gearMark(x, markCell.y + 29 * k, 22 * k, { alpha: ink });
+    nameIn(WORK_NAMES[i], nameCell, { alpha: a, set: "outputs" });
   });
-  const quality = ids(
-      s,
-      en
-        ? ["explained", "checked", "relied", "limits"]
-        : ["explained", "checked", "limits", "relied"],
-    ),
-    // The bracket, the qualities' drawn mark (Decision 4), holds the outputs: it comes with the first of them, or on
-    // the qualities' first word where that is later (English).
-    bracket = q * arrive(t, Math.max(firstOut, Math.min(...quality))),
+  // The bracket, the qualities' drawn mark, holds the outputs: it comes with the first of them, or on the qualities'
+  // first word where that is later (English).
+  const bracket = q * arrive(t, Math.max(firstOut, Math.min(...quality))),
     bracketY = outRow.y + outRow.h + WORK_BRACKET_GAP,
     left = outRow.x - WORK_BRACKET_PAD,
     right = outRow.x + outRow.w + WORK_BRACKET_PAD;
@@ -494,18 +465,21 @@ function workStage(s, t, q) {
 /* The four things the guidelines keep apart: four columns that never merge, the dividers drawn as "tell apart" is
  * said. Facts and evidence share the blue of what is observed or recorded and are told apart by their marks: an
  * observed point, and a record that holds such points. The stage is composed from its marks' boxes and their relations
- * (layout-sheet.md); only its top and its declared gaps are numbers here. */
-const FOUR_TOP = 375, // the document's top
-  // The document's own name stands further down: the beat that marks "tell apart" rings 70 px from the document's
-  // centre, 27 px below its box, and a name at the columns' 22 px gap had the ring cross its first line
-  // (geometry-check:zh, 2026-12-14: label_stroke_collision at 45.07 s over 12 frames). 40 px leaves the ring's outer
-  // stroke 13 px above the name.
-  FOUR_DOC_NAME_GAP = 40,
-  FOUR_LINE_GAP = 26, // the header's name to the rule under it
+ * (layout-sheet.md); only its declared sizes and gaps are numbers here. Decision 6: the guidelines' document is the
+ * stage's one focus (its box over 1.5% of the frame), the columns' marks under it at a smaller size, on one pitch that
+ * reaches the frame's outer quarters, and the whole stage centred on the stage middle. */
+const FOUR_DOC = box(160, 200), // the guidelines' document
+  FOUR_SIZE = 1.5, // the columns' marks at this share of their own drawing
+  // The beat that marks "tell apart" rings this far outside the document's corners, and its outer stroke stays this
+  // far above the document's name (geometry-check:zh, 2026-12-14: at the columns' name gap the ring crossed the name).
+  FOUR_RING_PAD = 15,
+  FOUR_RING_CLEAR = 13,
+  FOUR_LINE_GAP = 26, // the document's name to the rule under it
   FOUR_ROW_GAP = 31, // the rule to the columns' marks
-  FOUR_CELL_GAP = 212, // between column cells
-  FOUR_RULE_PAD = 150, // the rule's reach beyond the row
-  FOUR_MARKS = [box(64, 88), box(58, 88), box(74, 88), box(68, 88)],
+  FOUR_PITCH = 360, // between the columns' centres; the rule spans the four columns' slots
+  FOUR_MARKS = [box(64, 88), box(58, 88), box(74, 88), box(68, 88)].map((m) =>
+    box(m.w * FOUR_SIZE, m.h * FOUR_SIZE),
+  ),
   FOUR_NAMES = [
     [L("事实", "Facts"), P.evidence],
     [L("责任", "Responsibility"), P.authority],
@@ -516,34 +490,29 @@ function fourStage(s, t, q) {
   if (q <= 0) return;
   const head = q * arrive(t, at(s, "guidelines")),
     apart = at(s, "apart"),
+    ring = Math.hypot(FOUR_DOC.w, FOUR_DOC.h) / 2 + FOUR_RING_PAD,
     guideName = L("数据部门工作指南", "Data Department Work Guidelines"),
-    guide = place(
-      column([box(68, 86), box(measure(guideName, LABEL), labelSize(LABEL))], {
-        gap: FOUR_DOC_NAME_GAP,
-        align: "center",
-      }),
-      { centerX: SCREEN.w / 2, y: FOUR_TOP },
+    guideGroup = column([FOUR_DOC, nameBox(guideName)], {
+      gap: ring - FOUR_DOC.h / 2 + FOUR_RING_CLEAR,
+      align: "center",
+    }),
+    cells = FOUR_NAMES.map(([name], i) =>
+      column([FOUR_MARKS[i], nameBox(name)], { gap: NAME_GAP, align: "center" }),
     ),
+    colGroup = row(cells, { pitch: FOUR_PITCH }),
+    height = guideGroup.h + FOUR_LINE_GAP + FOUR_ROW_GAP + colGroup.h,
+    guide = place(guideGroup, { centerX: SCREEN.w / 2, y: STAGE_MIDDLE - height / 2 }),
     [docCell, guideNameCell] = guide.cells;
   documentMark(docCell.x, docCell.y, docCell.w, docCell.h, { alpha: head, rows: 3 });
-  nameText(guideName, guideNameCell.x + guideNameCell.w / 2, guideNameCell.y + guideNameCell.h / 2, {
-    alpha: head,
-  });
+  nameIn(guideName, guideNameCell, { alpha: head });
   const ruleY = guide.y + guide.h + FOUR_LINE_GAP;
   // "Tell apart": the guidelines' document beats, and the columns follow, each divider with its column's name.
-  beats(t, docCell.x + docCell.w / 2, docCell.y + docCell.h / 2, 70, [apart], { alpha: head });
+  beats(t, docCell.x + docCell.w / 2, docCell.y + docCell.h / 2, ring, [apart], { alpha: head });
   const things = ids(s, ["facts", "responsibility", "action", "evidence"]),
-    cells = FOUR_NAMES.map(([name], i) =>
-      column([FOUR_MARKS[i], box(measure(name, LABEL), labelSize(LABEL))], {
-        gap: NAME_GAP,
-        align: "center",
-      }),
-    ),
-    cols = place(row(cells, { gap: FOUR_CELL_GAP }), {
-      centerX: SCREEN.w / 2,
-      y: ruleY + FOUR_ROW_GAP,
-    });
-  line(cols.x - FOUR_RULE_PAD, ruleY, cols.x + cols.w + FOUR_RULE_PAD, ruleY, {
+    cols = place(colGroup, { centerX: SCREEN.w / 2, y: ruleY + FOUR_ROW_GAP }),
+    centres = cols.cells.map((c) => c.x + c.w / 2),
+    k = FOUR_SIZE;
+  line(centres[0] - FOUR_PITCH / 2, ruleY, centres[centres.length - 1] + FOUR_PITCH / 2, ruleY, {
     color: P.line,
     width: WEIGHT,
     alpha: head,
@@ -551,26 +520,17 @@ function fourStage(s, t, q) {
   cols.cells.forEach((cell, i) => {
     const a = q * listArrive(t, things, i),
       [name, color] = FOUR_NAMES[i],
-      mark = { ...cell.cells[0], x: cell.x + cell.cells[0].x, y: cell.y + cell.cells[0].y },
-      nameBox = { ...cell.cells[1], x: cell.x + cell.cells[1].x, y: cell.y + cell.cells[1].y },
-      x = mark.x + mark.w / 2;
+      [markCell, nameCell] = cell.cells.map((c) => ({ ...c, x: cell.x + c.x, y: cell.y + c.y })),
+      x = centres[i];
     if (i) {
-      const divider = cell.x - FOUR_CELL_GAP / 2;
-      line(divider, ruleY, divider, mark.y + mark.h + NAME_GAP + labelSize(LABEL), {
-        color: P.line,
-        width: WEIGHT,
-        alpha: a,
-      });
+      const divider = x - FOUR_PITCH / 2;
+      line(divider, ruleY, divider, nameCell.y + nameCell.h, { color: P.line, width: WEIGHT, alpha: a });
     }
-    if (i === 0) factMark(x, mark.y + 44, { alpha: a });
-    if (i === 1) personMark(x, mark.y + 46, { color, alpha: a, size: 1.25 });
-    if (i === 2) gearMark(x, mark.y + 44, 28, { alpha: a });
-    if (i === 3) recordMark(mark.x, mark.y, 68, 88, { alpha: a });
-    nameText(name, nameBox.x + nameBox.w / 2, nameBox.y + nameBox.h / 2, {
-      color,
-      alpha: a,
-      set: "four",
-    });
+    if (i === 0) factMark(x, markCell.y + 44 * k, { alpha: a, size: k });
+    if (i === 1) personMark(x, markCell.y + 46 * k, { color, alpha: a, size: 1.25 * k });
+    if (i === 2) gearMark(x, markCell.y + 44 * k, 28 * k, { alpha: a });
+    if (i === 3) recordMark(markCell.x, markCell.y, markCell.w, markCell.h, { alpha: a });
+    nameIn(name, nameCell, { color, alpha: a, set: "four" });
   });
 }
 
@@ -578,9 +538,8 @@ scenes["01"] = function (s, t) {
   const first = voiceCut(s);
   // What the backtest needed cuts in on its thought's first words, 「回测模拟」 / "The backtest simulates" (EN-11).
   const needs = at(s, "simulates"),
-    // Held over Chinese's qualities, the chart stood still 4.7 s (check-picture:zh, 2026-12-14), so the department's
-    // work cuts in on them, its outputs' places standing from the cut.
-    work = Math.min(...ids(s, WORK_WORDS)),
+    // The department's work cuts in on its signals (Decision 6), its outputs' places standing from the cut.
+    work = workCut(s),
     four = at(s, "guidelines");
   caseStage(s, t, stageIn(t, first) * stageOut(t, needs));
   thenStage(s, t, stageIn(t, needs) * stageOut(t, work));

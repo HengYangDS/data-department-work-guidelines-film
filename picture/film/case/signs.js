@@ -63,27 +63,29 @@ export function agentMark(x, y, { alpha = 1, size = 1 } = {}) {
   dot(x, y, 5 * size, { color: P.evidence, alpha });
 }
 /* A judgment: a balance, its beam over a post on a foot. With `tilt` (radians, positive down on the right) the beam
- * turns about the post's head and the pans hang from its ends: a position that new evidence moves. */
-export function balanceMark(x, y, { alpha = 1, color = P.ink, tilt = 0 } = {}) {
+ * turns about the post's head and the pans hang from its ends: a position that new evidence moves. `size` scales its
+ * drawing about (x, y), never its stroke. */
+export function balanceMark(x, y, { alpha = 1, color = P.ink, tilt = 0, size = 1 } = {}) {
+  const k = (v) => v * size;
   if (tilt) {
-    const dx = 34 * Math.cos(tilt),
-      dy = 34 * Math.sin(tilt),
+    const dx = k(34) * Math.cos(tilt),
+      dy = k(34) * Math.sin(tilt),
       ends = [
-        [x - dx, y - 18 - dy],
-        [x + dx, y - 18 + dy],
+        [x - dx, y - k(18) - dy],
+        [x + dx, y - k(18) + dy],
       ];
     stroke(
       () => {
         ctx.moveTo(...ends[0]);
         ctx.lineTo(...ends[1]);
-        ctx.moveTo(x, y - 30);
-        ctx.lineTo(x, y + 24);
-        ctx.moveTo(x - 18, y + 24);
-        ctx.lineTo(x + 18, y + 24);
+        ctx.moveTo(x, y - k(30));
+        ctx.lineTo(x, y + k(24));
+        ctx.moveTo(x - k(18), y + k(24));
+        ctx.lineTo(x + k(18), y + k(24));
         for (const [ex, ey] of ends) {
-          ctx.moveTo(ex - 12, ey + 20);
+          ctx.moveTo(ex - k(12), ey + k(20));
           ctx.lineTo(ex, ey);
-          ctx.lineTo(ex + 12, ey + 20);
+          ctx.lineTo(ex + k(12), ey + k(20));
           ctx.closePath();
         }
       },
@@ -93,32 +95,32 @@ export function balanceMark(x, y, { alpha = 1, color = P.ink, tilt = 0 } = {}) {
   }
   stroke(
     () => {
-      ctx.moveTo(x - 34, y - 18);
-      ctx.lineTo(x + 34, y - 18);
-      ctx.moveTo(x, y - 30);
-      ctx.lineTo(x, y + 24);
-      ctx.moveTo(x - 18, y + 24);
-      ctx.lineTo(x + 18, y + 24);
-      ctx.moveTo(x - 46, y + 2);
-      ctx.lineTo(x - 34, y - 18);
-      ctx.lineTo(x - 22, y + 2);
+      ctx.moveTo(x - k(34), y - k(18));
+      ctx.lineTo(x + k(34), y - k(18));
+      ctx.moveTo(x, y - k(30));
+      ctx.lineTo(x, y + k(24));
+      ctx.moveTo(x - k(18), y + k(24));
+      ctx.lineTo(x + k(18), y + k(24));
+      ctx.moveTo(x - k(46), y + k(2));
+      ctx.lineTo(x - k(34), y - k(18));
+      ctx.lineTo(x - k(22), y + k(2));
       ctx.closePath();
-      ctx.moveTo(x + 22, y + 2);
-      ctx.lineTo(x + 34, y - 18);
-      ctx.lineTo(x + 46, y + 2);
+      ctx.moveTo(x + k(22), y + k(2));
+      ctx.lineTo(x + k(34), y - k(18));
+      ctx.lineTo(x + k(46), y + k(2));
       ctx.closePath();
     },
     { color, width: WEIGHT, alpha },
   );
 }
-/* An observed fact: a ring with its point. */
-export function factMark(x, y, { alpha = 1 } = {}) {
-  stroke(() => ctx.ellipse(x, y, 32, 32, 0, 0, Math.PI * 2), {
+/* An observed fact: a ring with its point. `size` scales it, never its stroke. */
+export function factMark(x, y, { alpha = 1, size = 1 } = {}) {
+  stroke(() => ctx.ellipse(x, y, 32 * size, 32 * size, 0, 0, Math.PI * 2), {
     color: P.evidence,
     width: WEIGHT,
     alpha,
   });
-  dot(x, y, 10, { color: P.evidence, alpha });
+  dot(x, y, 10 * size, { color: P.evidence, alpha });
 }
 
 /* The mark of a beat the film adds to the guidelines' own case: one small dashed tag, the same word and place on every

@@ -26,6 +26,16 @@ test("a row packs its cells at one gap and reports the width its content needs",
   close(r.cells[1].y, 0);
 });
 
+test("a row on a pitch keeps its cells' centres that far apart and its middle cell on its centre", () => {
+  const r = place(row([box(92, 58), box(80, 58), box(58, 58)], { pitch: 540 }), { centerX: SCREEN.w / 2 });
+  const centres = r.cells.map((c) => c.x + c.w / 2);
+  close(r.w, 92 + 2 * 540);
+  close(centres[1] - centres[0], 540);
+  close(centres[2] - centres[1], 540);
+  close(centres[1], SCREEN.w / 2);
+  close(r.x, centres[0] - 92 / 2);
+});
+
 test("a column stacks its cells and aligns them by their centres", () => {
   const c = column([box(80, 10), box(40, 10), box(120, 10)], { gap: 6, align: "center" });
   close(c.w, 120);

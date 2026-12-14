@@ -100,6 +100,42 @@ replaced the case at the reviewers' two-second instant, still building. It now c
 was tried and refused: in Chinese the stage stood 2.7 s with nothing lit before 「六条边界」. This is the only change
 outside scene 01, in its own commit; the other scenes stay a non-goal.
 
+### Decision 6: the frame judge's findings answered, the two row stages fill the frame
+
+An independent frame judge read the eight stills and both motion tests on 2026-12-14 against the brief's §3.3, the film's
+design language and its picture standard. Every §3.3 item was met; the judge did not pass the stills, on one blocking
+finding and four material ones. Each is answered here, in the picture where it is this scene's, and as a question for
+the owner where it is the whole film's.
+
+- **The work and four stages were empty (blocking).** They held 1.0–1.6% ink in 28–33% of the frame's height, with
+  nothing in the frame's outer quarters and no mark large enough to be a focus: emptier than the frame the owner called
+  「整个构图空空的」 on 2026-12-05 (2.08% ink in 29%), and what D-101 names, 「视频为何存在大量空白」. Each stage now
+  has one focus large enough to be one (the signal's wave, 330 × 150, 2.4% of the frame; the guidelines' document,
+  160 × 200, 1.5%), its other marks at 1.5 times their drawing, its row on one pitch wide enough to reach both outer
+  quarters (`row`'s `pitch`), and its whole height centred on the stage middle. Measured by the picture standard's own
+  gate (`gate-frame.mjs`) on stills drawn by the film's modules: work 42% high, 76% wide, ink in the quarters
+  13/38/37/12%; four 49% high, 75% wide, 6/37/34/23%.
+- **The outputs' stems nearly met the signal's way at the rail (material).** Equal gaps between cells of unequal width
+  put the middle stem 17 px (zh) and 24 px (en) off the way. The outputs now stand on one pitch, so the middle output
+  stands under the way.
+- **The series carried two names (material, recorded minor).** On the then stage the published history was named
+  信号 on its word while the corrected series' name stood on the same curve. The work stage now cuts in on
+  「信号」 / "signals", so the signal is named once, on its word, on the wave.
+- **The picture stood still 2.8 s under the qualities in Chinese (material).** Chinese says the qualities before the
+  outputs. The rail, the signal's way branching to the outputs' places, now reaches out a step on each quality said
+  before the outputs and is whole before the first of them; English, which says the outputs first, keeps it whole from
+  the cut.
+- **Names as bright as their marks, words per frame, accents per frame (material and minor).** The design language
+  asks names at no more than 74% of the focus's brightness, at most four words in a frame and one accent colour in a
+  frame. The film draws every name through one `nameText` at the label ink, and declares its role colours once for all
+  its scenes (`palette.js`: evidence, authority, unknown); the case stage's eight names are those of the chapter's
+  approved word sheet. Applying the three rules to scene 01 alone would set it apart from the film it opens; they are
+  the owner's to decide for the whole film, and this Change keeps the film's rules.
+- **Kept, with their reasons.** The chart and the card come 0.4 and 0.6 s before their words in Chinese (and the chart
+  on "strategy" in English), inside their clause, so that no mark stands alone past the sparse-run gate and no stage
+  glides; the sync audit accepts them. The corrected stretch replaces the published one over the film's 0.4 s arrival
+  ramp (the judge counted seven frames that show both): the change itself, not a dissolve between scenes.
+
 ## Risks / Trade-offs
 
 - **A second layout system.** The module stays the only way scene 01 places marks; if it grows into a general system
