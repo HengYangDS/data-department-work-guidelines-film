@@ -21,7 +21,7 @@
 - [x] 2.2 Legible strings: every string at opacity 0.3 or more, every 0.1 s, in both editions, listed beside the
       mark it names and the sentence that says it; a string with no mark is cut or its mark is drawn. Done when the
       list is recorded and every string has its mark and sentence.
-- [ ] 2.3 Caption band: every cue whole through scene 01 in the captioned edition. Done when measured over the band
+- [x] 2.3 Caption band: every cue whole through scene 01 in the captioned edition. Done when measured over the band
       as passes 035o–035s measured it.
 
 ## 3. The checks and the eye
