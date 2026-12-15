@@ -7,6 +7,7 @@ import { onScreen } from "./framing/screen.js";
 import { caption } from "./framing/captions.js";
 import { chapterCard, opensChapter, runningHead } from "./framing/chapters.js";
 import { credits, titleSignature } from "./framing/titles.js";
+import { SCREEN } from "./layout.js";
 import { P } from "./palette.js";
 import { scenes } from "./scenes/registry.js";
 import { refusals } from "./case/objects.js";
@@ -77,7 +78,7 @@ function drawAt(t) {
   ctx.setTransform(resolution, 0, 0, resolution, 0, 0);
   ctx.globalAlpha = 1;
   ctx.fillStyle = P.ground;
-  ctx.fillRect(0, 0, 1920, 1080);
+  ctx.fillRect(0, 0, SCREEN.w, SCREEN.h);
   const creditStart = film.duration - film.credits_duration;
   if (t >= creditStart) {
     credits(t);
@@ -102,7 +103,7 @@ window.renderCover = () => {
   setDrawing({ layout: { texts: [] } });
   ctx.setTransform(resolution, 0, 0, resolution, 0, 0);
   ctx.fillStyle = P.ground;
-  ctx.fillRect(0, 0, 1920, 1080);
+  ctx.fillRect(0, 0, SCREEN.w, SCREEN.h);
   titleSignature(1);
 };
 window.__filmScenes = scenes;

@@ -63,29 +63,27 @@ export function agentMark(x, y, { alpha = 1, size = 1 } = {}) {
   dot(x, y, 5 * size, { color: P.evidence, alpha });
 }
 /* A judgment: a balance, its beam over a post on a foot. With `tilt` (radians, positive down on the right) the beam
- * turns about the post's head and the pans hang from its ends: a position that new evidence moves. `size` scales its
- * drawing about (x, y), never its stroke. */
-export function balanceMark(x, y, { alpha = 1, color = P.ink, tilt = 0, size = 1 } = {}) {
-  const k = (v) => v * size;
+ * turns about the post's head and the pans hang from its ends: a position that new evidence moves. */
+export function balanceMark(x, y, { alpha = 1, color = P.ink, tilt = 0 } = {}) {
   if (tilt) {
-    const dx = k(34) * Math.cos(tilt),
-      dy = k(34) * Math.sin(tilt),
+    const dx = 34 * Math.cos(tilt),
+      dy = 34 * Math.sin(tilt),
       ends = [
-        [x - dx, y - k(18) - dy],
-        [x + dx, y - k(18) + dy],
+        [x - dx, y - 18 - dy],
+        [x + dx, y - 18 + dy],
       ];
     stroke(
       () => {
         ctx.moveTo(...ends[0]);
         ctx.lineTo(...ends[1]);
-        ctx.moveTo(x, y - k(30));
-        ctx.lineTo(x, y + k(24));
-        ctx.moveTo(x - k(18), y + k(24));
-        ctx.lineTo(x + k(18), y + k(24));
+        ctx.moveTo(x, y - 30);
+        ctx.lineTo(x, y + 24);
+        ctx.moveTo(x - 18, y + 24);
+        ctx.lineTo(x + 18, y + 24);
         for (const [ex, ey] of ends) {
-          ctx.moveTo(ex - k(12), ey + k(20));
+          ctx.moveTo(ex - 12, ey + 20);
           ctx.lineTo(ex, ey);
-          ctx.lineTo(ex + k(12), ey + k(20));
+          ctx.lineTo(ex + 12, ey + 20);
           ctx.closePath();
         }
       },
@@ -95,32 +93,46 @@ export function balanceMark(x, y, { alpha = 1, color = P.ink, tilt = 0, size = 1
   }
   stroke(
     () => {
-      ctx.moveTo(x - k(34), y - k(18));
-      ctx.lineTo(x + k(34), y - k(18));
-      ctx.moveTo(x, y - k(30));
-      ctx.lineTo(x, y + k(24));
-      ctx.moveTo(x - k(18), y + k(24));
-      ctx.lineTo(x + k(18), y + k(24));
-      ctx.moveTo(x - k(46), y + k(2));
-      ctx.lineTo(x - k(34), y - k(18));
-      ctx.lineTo(x - k(22), y + k(2));
+      ctx.moveTo(x - 34, y - 18);
+      ctx.lineTo(x + 34, y - 18);
+      ctx.moveTo(x, y - 30);
+      ctx.lineTo(x, y + 24);
+      ctx.moveTo(x - 18, y + 24);
+      ctx.lineTo(x + 18, y + 24);
+      ctx.moveTo(x - 46, y + 2);
+      ctx.lineTo(x - 34, y - 18);
+      ctx.lineTo(x - 22, y + 2);
       ctx.closePath();
-      ctx.moveTo(x + k(22), y + k(2));
-      ctx.lineTo(x + k(34), y - k(18));
-      ctx.lineTo(x + k(46), y + k(2));
+      ctx.moveTo(x + 22, y + 2);
+      ctx.lineTo(x + 34, y - 18);
+      ctx.lineTo(x + 46, y + 2);
       ctx.closePath();
     },
     { color, width: WEIGHT, alpha },
   );
 }
+/* A mark's intrinsic box: the extent its drawing covers, stroke included, and the point the drawing is anchored at
+ * inside it (`ax`, `ay`), so a layout places the mark by what it draws and the scene draws it at that point of its
+ * cell. Each box is derived from the numbers its drawing uses. */
+const markBox = (w, h, ax, ay) => ({ w, h, ax, ay });
+/* A page outlined at the case world's stroke, anchored at the page's corner: its stroke stands half outside it. */
+const outlinedBox = (w, h) => markBox(w + WEIGHT, h + WEIGHT, WEIGHT / 2, WEIGHT / 2);
+
 /* An observed fact: a ring with its point. `size` scales it, never its stroke. */
+const FACT_R = 32,
+  FACT_POINT = 10;
 export function factMark(x, y, { alpha = 1, size = 1 } = {}) {
-  stroke(() => ctx.ellipse(x, y, 32 * size, 32 * size, 0, 0, Math.PI * 2), {
+  stroke(() => ctx.ellipse(x, y, FACT_R * size, FACT_R * size, 0, 0, Math.PI * 2), {
     color: P.evidence,
     width: WEIGHT,
     alpha,
   });
-  dot(x, y, 10 * size, { color: P.evidence, alpha });
+  dot(x, y, FACT_POINT * size, { color: P.evidence, alpha });
+}
+/* The fact's box: its ring and the ring's stroke, anchored at its centre. */
+export function factBox(size = 1) {
+  const half = FACT_R * size + WEIGHT / 2;
+  return markBox(2 * half, 2 * half, half, half);
 }
 
 /* The mark of a beat the film adds to the guidelines' own case: one small dashed tag, the same word and place on every
@@ -152,7 +164,9 @@ export function extensionTag(x, y, alpha, align = "right") {
   });
 }
 
-/* A record: a ruled page, its outline the work's ink and its rows what it observed. */
+/* A record: a ruled page, its outline the work's ink and its rows what it observed. Its box is the page and its
+ * outline's stroke. */
+export const recordBox = outlinedBox;
 export function recordMark(x, y, w, h, { alpha = 1, rows = 3 } = {}) {
   box(x, y, w, h, {
     fill: P.row,
@@ -172,23 +186,44 @@ export function recordMark(x, y, w, h, { alpha = 1, rows = 3 } = {}) {
 }
 
 /* The full film's icons, redrawn at the case world's stroke weight so that every line of a case mark is 4 px: a person,
- * a document (a folded page: a text, a file or a report), a table, a gear (an action) and a seal (an authorization). */
+ * a document (a folded page: a text, a file or a report), a table, a gear (an action) and a seal (an authorization).
+ *
+ * A person: a head of radius `r` (PERSON.r at size 1), its centre `head` radii above the anchor, over shoulders drawn
+ * as an arc of `arc` radii about a centre `body` radii below the anchor, from `from` to `to` half turns; the
+ * shoulders' stroke is `line` px a unit of size, never under the case world's stroke. */
+const PERSON = { r: 15, head: 1.15, body: 1.9, arc: 1.55, from: 1.08, to: 1.92, line: 3 };
+const shoulders = (size) => Math.max(WEIGHT, PERSON.line * size);
 export function personMark(x, y, { color = P.ink, alpha = 1, size = 1, outline = false } = {}) {
-  const r = 15 * size;
+  const r = PERSON.r * size,
+    head = y - r * PERSON.head,
+    { body, arc, from, to } = PERSON;
   // An acceptor is drawn in outline (design.md §2, row 3): its head a ring, not a disc.
   if (outline)
-    stroke(() => ctx.ellipse(x, y - r * 1.15, r - WEIGHT / 2, r - WEIGHT / 2, 0, 0, Math.PI * 2), {
+    stroke(() => ctx.ellipse(x, head, r - WEIGHT / 2, r - WEIGHT / 2, 0, 0, Math.PI * 2), {
       color,
       alpha,
       width: WEIGHT,
     });
-  else dot(x, y - r * 1.15, r, { color, alpha });
-  stroke(() => ctx.arc(x, y + r * 1.9, r * 1.55, Math.PI * 1.08, Math.PI * 1.92), {
+  else dot(x, head, r, { color, alpha });
+  stroke(() => ctx.arc(x, y + r * body, r * arc, Math.PI * from, Math.PI * to), {
     color,
     alpha,
-    width: Math.max(WEIGHT, 3 * size),
+    width: shoulders(size),
   });
 }
+/* The person's box: from the head's crown to the shoulders' round ends, which are also its widest point; anchored
+ * where personMark is drawn. */
+export function personBox(size = 1) {
+  const r = PERSON.r * size,
+    cap = shoulders(size) / 2,
+    end = Math.PI * PERSON.from,
+    half = -r * PERSON.arc * Math.cos(end) + cap,
+    crown = r * (PERSON.head + 1),
+    foot = r * PERSON.body + r * PERSON.arc * Math.sin(end) + cap;
+  return markBox(2 * half, crown + foot, half, crown);
+}
+/* A document's box: the page and its outline's stroke. */
+export const documentBox = outlinedBox;
 export function documentMark(x, y, w, h, { alpha = 1, color = P.ink, rows = 3 } = {}) {
   const c = Math.min(22, w * 0.2),
     outline = () => {

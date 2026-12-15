@@ -11,11 +11,15 @@ import {
   backtestCard,
   chartOf,
   correction,
+  documentBox,
   documentMark,
   extensionTag,
+  factBox,
   factMark,
   listArrive,
+  personBox,
   personMark,
+  recordBox,
   recordMark,
   republication,
   TICK,
@@ -23,21 +27,20 @@ import {
   trace,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
-import { fill, line, labelSize, measure, path, stroke, text } from "../../drawing/strokes.js";
+import { line, path, stroke } from "../../drawing/strokes.js";
 import { SCREEN, STAGE_MIDDLE, attach, box, boxAt, column, place, row } from "../../layout.js";
-import { SECOND } from "../../drawing/levels.js";
 import { cross } from "../../drawing/symbols.js";
 import { illustrative } from "../../framing/chapters.js";
 import { titleSignature } from "../../framing/titles.js";
 import { beats } from "../../naming/lists.js";
-import { NAME_GAP, nameText } from "../../naming/names.js";
-import { LABEL, P } from "../../palette.js";
+import { NAME_GAP, nameBox, nameIn } from "../../naming/names.js";
+import { P } from "../../palette.js";
 import { L, en } from "../../timeline.js";
-import { at } from "../../timing/anchors.js";
-import { mix, ramp } from "../../timing/easing.js";
+import { at, ats } from "../../timing/anchors.js";
+import { ramp } from "../../timing/easing.js";
 import { STAGE_CUT, stageIn, stageOut } from "../../timing/stages.js";
 import { scenes } from "../registry.js";
-import { workCut, workStage } from "./work.js";
+import { WORK_TRACE_W, workCut, workStage } from "./work.js";
 
 /* The case stage's numbers are its frame and its marks' own sizes (layout-sheet.md): the body band's edges, the
  * backtest card's size, the header's top, the chart's band and the gaps the sheet declares. The chart and the card are
@@ -45,6 +48,8 @@ import { workCut, workStage } from "./work.js";
  * label's place are derived from them. */
 const CASE_LEFT = 300,
   CASE_RIGHT = 1600,
+  CASE_PERSON = 1.15, // the researcher's mark, at this share of its drawing
+  CASE_DOC = box(58, 74), // the vendor's document: its page
   CASE_CARD_W = 360,
   CASE_CARD_H = 290,
   CASE_CARD_GAP = 160,
@@ -71,13 +76,8 @@ const CASE_LEFT = 300,
     axis: CASE_BAND.y + CASE_BAND.h,
     cy: CASE_BAND.y + CASE_SERIES_CY,
   });
-const ids = (s, names) => names.map((v) => at(s, v));
-/* A name's measured box, and a name drawn at the cell the layout gave it. */
-const nameBox = (v) => box(measure(v, LABEL), labelSize(LABEL));
-const nameIn = (v, cell, o = {}) =>
-  nameText(v, o.align === "left" ? cell.x : cell.x + cell.w / 2, cell.y + cell.h / 2, o);
 /* A way's ends stand this far clear of the marks and names it joins: the frame audit reads a stroke within 3 px of a
- * name as touching it (geometry, 2026-12-14: the researcher's and the signal's ways began on their names' last line). */
+ * name as touching it (geometry, 2026-12-14: the researcher's way began on its name's last line). */
 const WAY_PAD = 12;
 /* The opening: the case cuts in, and the signature (drawn outside the scene) leaves, as the voice begins, so no word
  * is spoken over the signature alone and the two never stand together; the researcher, the case's first mark, stands
@@ -89,9 +89,9 @@ const voiceCut = (s) => s.voice_start - STAGE_CUT;
 function caseStage(s, t, q) {
   if (q <= 0) return;
   const c = CHART,
-    [who, prices, run, strong] = ids(s, ["researcher", "prices", "backtest", "strong"]),
-    [vendor, corrected, republished, used] = ids(s, ["vendor", "corrected", "republished", "used"]),
-    [shown, where, extended] = ids(s, ["illustrative", "where", "extended"]);
+    [who, prices, run, strong] = ats(s, ["researcher", "prices", "backtest", "strong"]),
+    [vendor, corrected, republished, used] = ats(s, ["vendor", "corrected", "republished", "used"]),
+    [shown, where, extended] = ats(s, ["illustrative", "where", "extended"]);
   // The researcher stands at the top centre, so the stage opens balanced; the data and the result hang below.
   // The researcher comes with the voice, about 0.1 s before the first word of its clause and 0.2 to 0.4 s before
   // 「研究员」 / "researcher" (it came on that word); at the cut it stands at 0.6 of its ink and is whole 0.15 s later.
@@ -99,21 +99,14 @@ function caseStage(s, t, q) {
     vendorIn = q * arrive(t, vendor),
     personName = L("研究员", "Researcher"),
     person = place(
-      column([box(53, 70), box(measure(personName, LABEL), labelSize(LABEL))], {
-        gap: NAME_GAP,
-        align: "center",
-      }),
+      column([personBox(CASE_PERSON), nameBox(personName)], { gap: NAME_GAP, align: "center" }),
       { centerX: SCREEN.w / 2, y: CASE_HEADER_TOP },
     ),
     [personCell, personNameCell] = person.cells,
-    personY = personCell.y + 37;
-  personMark(SCREEN.w / 2, personY, { alpha: whoIn, size: 1.15 });
-  nameText(
-    personName,
-    personNameCell.x + personNameCell.w / 2,
-    personNameCell.y + personNameCell.h / 2,
-    { alpha: whoIn },
-  );
+    personX = personCell.x + personCell.ax,
+    personY = personCell.y + personCell.ay;
+  personMark(personX, personY, { alpha: whoIn, size: CASE_PERSON });
+  nameIn(personName, personNameCell, { alpha: whoIn });
   // The series as published, on its axes, named as the chart's title. Where the backtest is said first (English), the
   // series comes in on "strategy", within its clause and under a second before "historical prices", so the card can
   // stand at its own place from its words and no stage glides (D-69, rule 2); otherwise on its own words.
@@ -144,14 +137,17 @@ function caseStage(s, t, q) {
   // one gap from its document.
   const vendorName = L("数据供应商", "Data vendor"),
     vendorGroup = place(
-      row([box(58, 74), box(measure(vendorName, LABEL), labelSize(LABEL))], {
+      row([documentBox(CASE_DOC.w, CASE_DOC.h), nameBox(vendorName)], {
         gap: CASE_VENDOR_GAP,
         align: "middle",
       }),
       { x: c.x0, y: CASE_HEADER_TOP },
     ),
     [docCell, vendorNameCell] = vendorGroup.cells;
-  documentMark(docCell.x, docCell.y, docCell.w, docCell.h, { alpha: vendorIn, rows: 2 });
+  documentMark(docCell.x + docCell.ax, docCell.y + docCell.ay, CASE_DOC.w, CASE_DOC.h, {
+    alpha: vendorIn,
+    rows: 2,
+  });
   nameIn(vendorName, vendorNameCell, { align: "left", alpha: vendorIn });
   // The backtest's result arrives on its own words, at its place beside the series; in Chinese 0.6 s before them, as the
   // chart does, inside the same clause, so the chart does not hold the weight at the left alone for 1.5 s.
@@ -169,11 +165,11 @@ function caseStage(s, t, q) {
     dashed: ramp(t, first, 0.45),
   });
   // "The guidelines' illustration": its own figures, the researcher and then the vendor, beat as it is said.
-  beats(t, SCREEN.w / 2, personY, 50, [shown], { alpha: whoIn });
+  beats(t, personX, personY, 50, [shown], { alpha: whoIn });
   beats(t, docCell.x + docCell.w / 2, docCell.y + docCell.h / 2, 58, [at(s, "illustrative", { end: true })], {
     alpha: vendorIn,
   });
-  link(SCREEN.w / 2, person.y + person.h + WAY_PAD, left + card.w / 2, card.y, {
+  link(personX, person.y + person.h + WAY_PAD, left + card.w / 2, card.y, {
     route: "vhv",
     mid: (person.y + person.h + WAY_PAD + card.y) / 2,
     color: P.line,
@@ -248,7 +244,7 @@ const THEN_LEFT = 365,
 function thenStage(s, t, q) {
   if (q <= 0) return;
   const c = WIDE,
-    [each, available, today, then] = ids(s, [
+    [each, available, today, then] = ats(s, [
       "each-time",
       "available",
       "today",
@@ -344,8 +340,9 @@ function thenStage(s, t, q) {
     todayName = L("更正后的序列", "The corrected series"),
     last = rings[rings.length - 1],
     todayCell = attach(last, nameBox(todayName), { side: "right", gap: THEN_TODAY_GAP }),
-    // The stem lands on the corrected stretch, at least 40 px left of the republication tick: at the name's centre it
-    // fell 6 px above the tick, and the name read as labelling the republication rather than the series (round-3 m1).
+    // The stem lands on the corrected series after its rust stretch, at least 40 px left of the republication tick: at
+    // the name's centre it fell 6 px above the tick, and the name read as labelling the republication rather than the
+    // series (round-3 m1).
     hang = Math.max(
       last.x + last.w + WAY_PAD,
       Math.min(todayCell.x + todayCell.w / 2, c.republished - 40),
@@ -372,18 +369,27 @@ function thenStage(s, t, q) {
  * (layout-sheet.md); only its declared sizes and gaps are numbers here. Decision 6: the guidelines' document is the
  * stage's one focus (its box over 1.5% of the frame), the columns' marks under it at a smaller size, on one pitch that
  * reaches the frame's outer quarters, and the whole stage centred on the stage middle. */
-const FOUR_DOC = box(180, 225), // the guidelines' document, the stage's focus (2.0% of the frame)
+const FOUR_DOC = box(180, 225), // the guidelines' document, the stage's focus (2.0% of the frame): its page
   FOUR_SIZE = 1.5, // the columns' marks at this share of their own drawing
-  // The beat that marks "tell apart" rings this far outside the document's corners, and its outer stroke stays this
-  // far above the document's name (geometry-check:zh, 2026-12-14: at the columns' name gap the ring crossed the name).
+  FOUR_PERSON = 1.25 * FOUR_SIZE, // the responsible person, a quarter larger than the other marks' share
+  // The beat that marks "tell apart" rings this far outside the document's corners, and its centreline stays this far
+  // above the document's name, so at the beat's widest (3.5 px) its outer stroke clears the name by about 11 px
+  // (geometry-check:zh, 2026-12-14: at the columns' name gap the ring crossed the name).
   FOUR_RING_PAD = 15,
   FOUR_RING_CLEAR = 13,
   FOUR_LINE_GAP = 26, // the document's name to the rule under it
-  FOUR_ROW_GAP = 31, // the rule to the columns' marks
+  FOUR_ROW_GAP = 31, // the rule to the tallest of the columns' marks
   FOUR_PITCH = 360, // between the columns' centres; the rule spans the four columns' slots
-  FOUR_MARKS = [box(64, 88), box(58, 88), box(74, 88), box(68, 88)].map((m) =>
-    box(m.w * FOUR_SIZE, m.h * FOUR_SIZE),
-  ),
+  FOUR_RECORD = box(68 * FOUR_SIZE, 88 * FOUR_SIZE), // the evidence's record: its page
+  FOUR_ACT = 131, // the act's line: its length
+  // Each column's mark by its own box: what its drawing covers, stroke included. The act's line is a stroke of the
+  // work stage's trace weight with round ends, so its box reaches half that weight past each end and to either side.
+  FOUR_MARKS = [
+    factBox(FOUR_SIZE),
+    personBox(FOUR_PERSON),
+    { ...box(FOUR_ACT + WORK_TRACE_W, WORK_TRACE_W), ax: WORK_TRACE_W / 2, ay: WORK_TRACE_W / 2 },
+    recordBox(FOUR_RECORD.w, FOUR_RECORD.h),
+  ],
   FOUR_NAMES = [
     [L("事实", "Facts"), P.evidence],
     [L("责任", "Responsibility"), P.authority],
@@ -396,26 +402,30 @@ function fourStage(s, t, q) {
     apart = at(s, "apart"),
     ring = Math.hypot(FOUR_DOC.w, FOUR_DOC.h) / 2 + FOUR_RING_PAD,
     guideName = L("数据部门工作指南", "Data Department Work Guidelines"),
-    guideGroup = column([FOUR_DOC, nameBox(guideName)], {
-      gap: ring - FOUR_DOC.h / 2 + FOUR_RING_CLEAR,
+    guideDoc = documentBox(FOUR_DOC.w, FOUR_DOC.h),
+    guideGroup = column([guideDoc, nameBox(guideName)], {
+      gap: ring - guideDoc.h / 2 + FOUR_RING_CLEAR,
       align: "center",
     }),
+    // Each mark one name gap over its own name, and the four names on one line: the columns stand on their feet.
     cells = FOUR_NAMES.map(([name], i) =>
       column([FOUR_MARKS[i], nameBox(name)], { gap: NAME_GAP, align: "center" }),
     ),
-    colGroup = row(cells, { pitch: FOUR_PITCH }),
+    colGroup = row(cells, { pitch: FOUR_PITCH, align: "bottom" }),
     height = guideGroup.h + FOUR_LINE_GAP + FOUR_ROW_GAP + colGroup.h,
     guide = place(guideGroup, { centerX: SCREEN.w / 2, y: STAGE_MIDDLE - height / 2 }),
     [docCell, guideNameCell] = guide.cells;
-  documentMark(docCell.x, docCell.y, docCell.w, docCell.h, { alpha: head, rows: 3 });
+  documentMark(docCell.x + docCell.ax, docCell.y + docCell.ay, FOUR_DOC.w, FOUR_DOC.h, {
+    alpha: head,
+    rows: 3,
+  });
   nameIn(guideName, guideNameCell, { alpha: head });
   const ruleY = guide.y + guide.h + FOUR_LINE_GAP;
   // "Tell apart": the guidelines' document beats, and the columns follow, each divider with its column's name.
   beats(t, docCell.x + docCell.w / 2, docCell.y + docCell.h / 2, ring, [apart], { alpha: head });
-  const things = ids(s, ["facts", "responsibility", "action", "evidence"]),
+  const things = ats(s, ["facts", "responsibility", "action", "evidence"]),
     cols = place(colGroup, { centerX: SCREEN.w / 2, y: ruleY + FOUR_ROW_GAP }),
-    centres = cols.cells.map((c) => c.x + c.w / 2),
-    k = FOUR_SIZE;
+    centres = cols.cells.map((c) => c.x + c.w / 2);
   line(centres[0] - FOUR_PITCH / 2, ruleY, centres[centres.length - 1] + FOUR_PITCH / 2, ruleY, {
     color: P.line,
     width: WEIGHT,
@@ -428,26 +438,19 @@ function fourStage(s, t, q) {
     const a = q * listArrive(t, things, i),
       ink = Math.max(q * PLACE, a),
       [name, color] = FOUR_NAMES[i],
-      [markCell, nameCell] = cell.cells.map((c) => ({ ...c, x: cell.x + c.x, y: cell.y + c.y })),
-      x = centres[i];
+      [markCell, nameCell] = cell.cells,
+      x = markCell.x + markCell.ax,
+      y = markCell.y + markCell.ay;
     if (i) {
-      const divider = x - FOUR_PITCH / 2;
+      const divider = centres[i] - FOUR_PITCH / 2;
       line(divider, ruleY, divider, nameCell.y + nameCell.h, { color: P.line, width: WEIGHT, alpha: a });
     }
-    if (i === 0) factMark(x, markCell.y + 44 * k, { alpha: ink, size: k });
-    if (i === 1) personMark(x, markCell.y + 46 * k, { color, alpha: ink, size: 1.25 * k });
-    if (i === 2) {
-      // 「行动」 is a line leaving (design-language §六). The gear the case world draws for an action is the generic icon
-      // the design language refuses (rule 8), so the column draws the act itself: a line out of the mark's place that
-      // runs past its own bound, and passing the box is what makes it leave rather than rule the column.
-      const y = markCell.y + markCell.h / 2;
-      line(markCell.x + 6, y, Math.min(markCell.x + markCell.w + 26, x + FOUR_PITCH / 2 - 40), y, {
-        color,
-        width: 2.5,
-        alpha: ink,
-      });
-    }
-    if (i === 3) recordMark(markCell.x, markCell.y, markCell.w, markCell.h, { alpha: ink });
+    if (i === 0) factMark(x, y, { alpha: ink, size: FOUR_SIZE });
+    if (i === 1) personMark(x, y, { color, alpha: ink, size: FOUR_PERSON });
+    // 「行动」 is a line leaving (design-language §六). The gear the case world draws for an action is the generic icon
+    // the design language refuses (rule 8), so the column draws the act itself, at the work stage's trace weight.
+    if (i === 2) line(x, y, x + FOUR_ACT, y, { color, width: WORK_TRACE_W, alpha: ink });
+    if (i === 3) recordMark(x, y, FOUR_RECORD.w, FOUR_RECORD.h, { alpha: ink });
     nameIn(name, nameCell, { color, alpha: a, set: "four" });
   });
 }
@@ -456,7 +459,7 @@ scenes["01"] = function (s, t) {
   const first = voiceCut(s);
   // What the backtest needed cuts in on its thought's first words, 「回测模拟」 / "The backtest simulates" (EN-11).
   const needs = at(s, "simulates"),
-    // The department's work cuts in on its signals (Decision 6), its outputs' places standing from the cut.
+    // The department's work cuts in on its signals (Decision 6).
     work = workCut(s),
     four = at(s, "guidelines");
   caseStage(s, t, stageIn(t, first) * stageOut(t, needs));

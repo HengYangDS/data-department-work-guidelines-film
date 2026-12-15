@@ -2,6 +2,7 @@
  * block at its anchor. */
 
 import { labelSize, measure, text } from "../drawing/strokes.js";
+import { box } from "../layout.js";
 import { LABEL, P } from "../palette.js";
 
 /* Visual system. A stage shows one structure, and its names stay with their marks while the stage stands, so a
@@ -296,3 +297,8 @@ export function nameText(
   );
   return { lines, top: top - em / 2, bottom: top + step * (lines.length - 1) + em / 2 };
 }
+/* A one-line name's box at the label size, measured, for a layout to place; and a name drawn in the cell a layout gave
+ * it, centred in it, or from its left edge with `align: "left"`. */
+export const nameBox = (v) => box(measure(v, LABEL), labelSize(LABEL));
+export const nameIn = (v, cell, o = {}) =>
+  nameText(v, o.align === "left" ? cell.x : cell.x + cell.w / 2, cell.y + cell.h / 2, o);

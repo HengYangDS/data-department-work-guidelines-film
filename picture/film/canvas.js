@@ -1,9 +1,11 @@
 /* The canvas the film draws on and the drawing state of the frame being drawn, which the playback sets. */
 
+import { SCREEN } from "./layout.js";
+
 const canvas = document.getElementById("picture");
 /* The drawing context; the search for a scene's first legible label swaps in a measuring context while it surveys the opening. */
 export let ctx = canvas.getContext("2d", { alpha: false });
-export const resolution = Number(document.getElementById("film").dataset.width) / 1920;
+export const resolution = Number(document.getElementById("film").dataset.width) / SCREEN.w;
 export let layout = { texts: [], scene: null };
 export let sceneFade = 1,
   wordFade = 1;
