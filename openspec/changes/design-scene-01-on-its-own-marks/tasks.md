@@ -20,14 +20,17 @@
 - [x] 2.1 Mark positions: within each stage, every mark present in one state and the next stays at the same
       position (0 px at 1920×1080) unless the narration names the movement. Done when the paint traces of both
       editions show it for every state pair. Held at `e5de3683…`: no mark moves within a stage in either edition
-      (`build/evidence/design-scene-01/positions-r9.md`).
+      (`build/evidence/design-scene-01/positions-r9.md`), and again at the final `42cf729c…`, whose dumps are set-equal
+      to those (its addendum).
 - [x] 2.2 Legible strings: every string at opacity 0.3 or more, every 0.1 s, in both editions, listed beside the
       mark it names and the sentence that says it; a string with no mark is cut or its mark is drawn. Done when the
       list is recorded and every string has its mark and sentence. Regenerated at `e5de3683…`: 22 strings in each
-      edition, each with its mark and sentence (`legible-zh.md`, `legible-en.md`).
+      edition, each with its mark and sentence (`legible-zh.md`, `legible-en.md`); regenerated again at `42cf729c…`,
+      byte-identical.
 - [x] 2.3 Caption band: every cue whole through scene 01 in the captioned edition. Done when measured over the band
       as passes 035o–035s measured it. Held on the r9 previews at `e5de3683…`: zh 13 cues and en 17, every cue whole
-      (`build/evidence/design-scene-01/band/r9/`).
+      (`build/evidence/design-scene-01/band/r9/`); and on the r10 previews at `42cf729c…`, whose reports are
+      byte-identical (`band/r10/`).
 
 ## 3. The checks and the eye
 

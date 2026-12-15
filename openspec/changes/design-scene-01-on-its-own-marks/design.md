@@ -325,10 +325,10 @@ findings, with their state at this Change's head:
 | M5 the holds, m5 the double exposure, m7 the 0 px trace, m8 the plumb crosses the member, m9 the opening at §8 by 0.2 points | kept          | unchanged and recorded; m8 is the layout sheet's own reading (from the member's axis to the datum)                                                                                                                                                                                                                                                                                                       |
 | m1 the 行动 dash floats; m3 the legible lists are stale                                                                      | open          | m1 with B4's question; m3 regenerated with the final stills                                                                                                                                                                                                                                                                                                                                              |
 
-Measured on 2026-12-15 with these answers and the nine scenes rebalanced for Decision 8 (`f57670d`): composition
-sha256 `e5de3683…`; scene 01's stretch passes in both editions (zh 1471 frames, en 1321), and both editions'
-full-film `check-picture` pass with no gated finding (zh 52 291 frames, en 49 261); `node --test tests/picture/` 37
-pass, 0 fail, 7 skipped. The four stage's opening still dips 1.97 s in both editions (zh 43.13–45.10 floor 0.09, en
+Measured on 2026-12-15 with these answers, the nine scenes rebalanced for Decision 8 (`f57670d`) and the levels
+derived from the palette (code review r2, `45d0e5e`): composition sha256 `42cf729c…`; scene 01's stretch passes in both
+editions (zh 1471 frames, en 1321), and both editions' full-film `check-picture` pass with no gated finding (zh 52 291
+frames, en 49 261, 14:24); `node --test tests/picture/` 37 pass, 0 fail, 7 skipped. The four stage's opening still dips 1.97 s in both editions (zh 43.13–45.10 floor 0.09, en
 37.50–39.47 floor 0.15), recorded, not gated.
 
 ### Decision 8: names and role colours in tiers, across the film
