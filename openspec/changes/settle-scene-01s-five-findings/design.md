@@ -78,7 +78,7 @@ changes for them until he answers, so the stills he sees differ from the passed 
 Read from the paint dumps of the composition the owner passed (`98723e1d…`, `scene01-{zh,en}-r11.json`, which hold every
 mark's colour and every legible string with its first and last second), at the round-5 stills. A string counts when the
 still falls within its span; the chapter head is drawn outside the dump and is not counted. Accents are the colours
-other than ink, `line` and the two ground tones (`#1E2932`, `#0F1519`).
+other than ink, `line` and the row and ground tones (`#1E2932`, `#0F1519`).
 
 | stage (zh / en second) | words zh | words en | accents                              |
 | ---------------------- | -------- | -------- | ------------------------------------ |
@@ -86,6 +86,12 @@ other than ink, `line` and the two ground tones (`#1E2932`, `#0F1519`).
 | then (30.0 / 25.0)     | 5        | 4        | evidence blue, authority amber, rust |
 | work (42.0 / 37.2)     | 4        | 4        | evidence blue                        |
 | four (48.6 / 43.6)     | 5        | 5        | evidence blue, authority amber       |
+
+**Reconciled with the judge.** The judge's M3 gives one count, nine names, for the case stage at both stills. The zh
+still at 21.0 s holds 8: 延伸 enters at 21.3 s and stays to 22.7 s, so the stage's fuller frames carry 9, and the en
+still at 18.5 s carries 9. The judge's M4 adds "evidence blue" to the case stage; the dumps hold no evidence-blue mark
+before 25.9 s (the then stage), and the still's other second colour is `line` — the dashed backtest frame and the
+researcher's connector draw it — which rule 3 does not count as an accent.
 
 §九 allows four words a frame and rule 3 one accent: the case stage is over by four or five words, the then and four
 stages by one word and by two and one accents. The pixel measures — the fog's lightest trace, the case stage's pixels at
