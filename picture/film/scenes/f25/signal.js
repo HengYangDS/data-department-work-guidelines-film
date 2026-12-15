@@ -11,9 +11,9 @@
  * stage is written. */
 
 import {
+  ENTER,
   WEIGHT,
   arrive,
-  arriveAt,
   builtLabel,
   builtNote,
   documentMark,
@@ -33,7 +33,6 @@ import { NOTE } from "../../naming/terms.js";
 import { LABEL, P } from "../../palette.js";
 import { L, en } from "../../timeline.js";
 import { at } from "../../timing/anchors.js";
-import { ramp } from "../../timing/easing.js";
 
 /* Second pass (brief, 26 November 00:25): an entrance moved to an earlier word of its own thought: the first word of
  * segment s that starts at most `lead` s (1.3 unless given) before `own`, the entrance's own words, and never before
@@ -151,16 +150,16 @@ export function pointerStage(s, t, q) {
     );
     if (musts[i] !== null) {
       const w = Math.max(...nameLines.map((v) => measure(v, NOTE)));
-      // The bars enter over 0.2 s in Chinese: in the role colours at 72% of focus the first bar's 0.4 s entrance on
-      // 「必须留下」 peaked at a fade of 359, under the motion audit's quiet line of 400, and the state stood still 4.73 s
-      // where it stood 2.67 s in the brighter gold; over 0.2 s it peaks at 704.
+      // The bars enter over 0.2 s in Chinese, a quicker entrance the motion audit asked for: in the role colours at 72%
+      // of focus the first bar's entrance over ENTER on 「必须留下」 peaked at a fade of 359, under the audit's quiet line
+      // of 400, and the state stood still 4.73 s where it stood 2.67 s in the brighter gold; over 0.2 s it peaks at 704.
       const due = Math.max(musts[i], ...joins);
       force(
         "must",
         x - w / 2 - 24,
         ny + (step * (lines - 1)) / 2,
         labelSize(NOTE) * (1 + 0.3 * (lines - 1)) + 8,
-        q * ramp(t, arriveAt(due), L(0.2, 0.4)),
+        q * arrive(t, due, L(0.2, ENTER)),
       );
     }
   });

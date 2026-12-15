@@ -165,8 +165,8 @@ const FEED_CHART = chartOf({
   sy: 0.3,
 });
 // The feed, the decision and the high risk level 20 px further left than the second pass set them, so the settled
-// stage, whose series now stands further right, keeps its mass within 90 px; in Chinese 10 px further still, since the
-// names turned muted and the feed's tile, no longer lit through its text alone, leaned the stage 90.2 px right.
+// stage, whose series now stands further right, keeps its mass within 90 px; in Chinese 10 px further still: once the
+// names turned muted, the settled stage leaned 90.2 px right (builder r2, 2026-12-15).
 const FEED_X = L(1140, 1150),
   FEED_Y = 530,
   DECIDE_Y = 670,

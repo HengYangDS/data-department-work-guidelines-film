@@ -1,7 +1,6 @@
 /* Stage split out of scene.js on 10 December 2026, when the declared formatter took that file past the 500-line ceiling. */
 
 import {
-  PLACE,
   WEIGHT,
   arrive,
   extensionTag,
@@ -10,6 +9,7 @@ import {
   listArrive,
   neededRing,
   personMark,
+  placeFor,
   refusedName,
   tile,
 } from "../../case/objects.js";
@@ -60,15 +60,13 @@ export function proposalStage(s, t, q) {
   // Moved: the department rule enters up to 1.3 s ahead of 「部门的规则」 / "a department rule", never before the archiving,
   // nor before its own clause opens (`ahead`): since the round-0 sheet 「并定为部门的规则」 is a clause of its own, and on the
   // archiving's words the rule stood before it (the Chinese picture check of 9 December, 1233.90 s). In Chinese its
-  // tile stands at PLACE from the archiving's words, so the stage's box holds its extent while the name waits for its
+  // tile stands at its place from the archiving's words, so the stage's box holds its extent while the name waits for its
   // clause: with the tile on its clause alone the stage stood thin 2.1 s (the stretch's audit of the same day).
-  // Since the role colours dimmed to 72% of focus, authority at PLACE reads under the lit floor (grey 45.3 of 48) and
-  // the stage stood thin 2.1 s again, this time without its box holding the tile: the placeholder stands at LIT_PLACE,
-  // still under the firm-mark floor of 0.35, so the tile's extent counts while its name waits (grey 48.6).
-  const LIT_PLACE = L(0.34, PLACE),
-    rAt = Math.max(soon(s, rule, every), ahead(s, "dept-rule", 1.3)),
+  // The tile's place is the authority colour's (`placeFor`): since the role colours dimmed, its edge at PLACE read under
+  // the lit floor (grey 45.3 of 48) and the stage stood thin 2.1 s again.
+  const rAt = Math.max(soon(s, rule, every), ahead(s, "dept-rule", 1.3)),
     r = q * arrive(t, rAt),
-    placed = L(Math.max(e * LIT_PLACE, r), r);
+    placed = L(Math.max(e * placeFor(P.authority), r), r);
   link(ax + tw / 2, ty, rx - 178, ty, { width: WEIGHT, alpha: r, draw: { t, at: rAt } });
   // The tile's own marks (forms.js `tile`, dashed), its ground and edge at the tile's place and its name on its words.
   box(rx - 170, ty - 32, 340, 64, { fill: P.row, alpha: placed, radius: 8 });

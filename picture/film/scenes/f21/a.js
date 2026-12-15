@@ -128,7 +128,8 @@ const TOP = 82,
   // admission) at LOW, 26 px higher, than they began, so the opening state and the whole stage each stand within
   // 50 px of y 510; in Chinese the values' card 20 px and the gear 60 px right of where they began, so the gear and
   // its must bar, with the card and the open place, do not pull the lit mass more than 90 px left (rule 3 as this
-  // release's engine applies it); in English the card 30 px right, which carries the gear with it.
+  // release's engine applies it); in English the card 60 px right of where it began (30 px on the whole check of
+  // 9 December, 30 more once the names turned muted: builder r2, 2026-12-15), and the gear further still (below).
   LOW = 614,
   CARD_X = L(680, 720),
   M = chartOf({ x0: CARD_X - 170, x1: CARD_X + 330, axis: 455 + TOP, cy: 400 + TOP, sy: 0.3 }),

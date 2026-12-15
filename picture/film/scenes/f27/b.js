@@ -116,20 +116,17 @@ export function tiersStage(s, t, q) {
 // The three columns built from the centre outward in the order the narration says them (as 27.4's shelf): the first
 // condition in the middle, over D, the second at the left, the third at the right, so every partial state stands
 // balanced (the second pass).
-// Second pass of 27 November: in English the first condition's words take 550 px and the third's 380 px, the settings
-// that keep the wrapping rule (two lines each), the columns 70 px apart at their widest lines, D and the gathered way
-// under the first, at x 990, so the state before the third condition and the finished stage both stand within 50 px of
-// x 960. The second condition's words in a place 460 px wide (two lines that keep the wrapping rule), the three
-// columns 72 and 70 px apart at their widest lines, as near the 97 px the fourth pass of chapters 10 and 11 set as the
-// engine's balance allows (the English reading of the 0.35.0 preview, item 7: 42 px); D 5 px further right and its
-// words under it, so neither the state before the third condition nor the finished stage leans past its limit.
-// Since the names turned muted, the English first column and D 8 px further right, inside the stage's box: the state
-// before the third condition held the engine's mass at −91.6 px for 1.75 s. The second column, the box's left edge,
-// stays: 20 px further right it cleared the mass but put the box's held and finished states 52.0 and 59.3 px off.
+// In English the conditions' words take 550, 460 and 380 px, the settings that keep the wrapping rule (two lines
+// each), and the columns stood 72 and 70 px apart at their widest lines, as near the 97 px that the fourth pass of
+// chapters 10 and 11 set as the engine's balance allowed (the English reading of the 0.35.0 preview, item 7, found them
+// 42 px apart; in this scene's fourth pass they stood 29 px apart, under the row gap of 33 px, and the lines ran across
+// the columns). The first column, with D and the gathered way under it, stands at x 1003, inside the stage's box: at
+// 995 the state before the third condition held the engine's mass at −91.6 px for 1.75 s once the names turned muted
+// (builder r2, 2026-12-15); the move widens its gap to the second column by 8 px and narrows its gap to the third by 8.
+// The second column, the box's left edge, stays: 20 px further right it cleared the mass but put the box's held and
+// finished states 52.0 and 59.3 px off.
 const COND_X = L([1008, 628, 1388], [1003, 486, 1518]),
-  // (English: the three columns stand 70 px apart at their words' widest lines, the fourth pass: they stood 29 px apart,
-  // under the row gap of 33 px, and the lines ran across the columns.)
-  D_TILE = { x: L(1008, 1003), y: 690 };
+  D_TILE = { x: COND_X[0], y: 690 };
 export function dStage(s, t, q) {
   if (q <= 0) return;
   const [any, whatever, isD, requirement, , improvement, unmet, crossed] = ids(s, [

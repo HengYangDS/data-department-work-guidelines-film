@@ -25,11 +25,12 @@ by a typed coordinate (`CARD` line 45, `OUTPUT_X` line 256, `FOUR_X` line 343, `
   narration names the movement; every legible string is listed beside the mark it names and the sentence that says
   it; the caption stays whole in every frame; both editions' `check-picture` pass with no gated finding; an
   independent frame judge sees the stills and a motion test before the owner, whose eye decides.
-- Out of scope: the other 28 scenes' composition; the narration's text (approved 2026-12-06, unchanged); the engine's
-  thresholds and checks; the release (its own lane).
+- Out of scope: the other 28 scenes' composition, beyond what Decision 8 moved in them (Decision 10); the narration's
+  text (approved 2026-12-06, unchanged); the engine's thresholds and checks; the release (its own lane).
 - Also carried, each by a decision recorded in the design: scene 07's cut and the guidelines' document's written lines
   (Decision 5, for the `check-picture` goal); every name's tone and two role colours across the film (Decision 8, the
-  owner's decision of 2026-12-14); and the narration's hearing records, from the December build the owner asked this
+  owner's decision of 2026-12-14); what that moved in the rest of the film, nine scenes' balance and the levels derived
+  from the palette (Decision 10); and the narration's hearing records, from the December build the owner asked this
   lane to run (Decision 9).
 
 ## Capabilities
@@ -47,6 +48,9 @@ None.
 - `picture/film/scenes/f01/scene.js`, `picture/film/scenes/f01/work.js` and the layout module they gain under
   `picture/film/`; the shared mark and name modules (`case/signs.js`, `naming/names.js`, `palette.js`); scene 07's cut.
 - Every scene's names and role colours in both editions (Decision 8).
+- The marks of scenes 02, 07, 13, 21, 22, 24, 25, 27 and 29 in the edition each was refused in, and the levels the
+  film derives from its palette (`drawing/colour.js`, `drawing/levels.js`, `case/arrival.js`): every authority or
+  evidence mark at rest, and scene 26's English seal (Decision 10).
 - `content/film.toml`'s hearing records and `content/en/voice-reference.json`: no script change; the English soundtrack
   differs at 19.3, which is narrated anew (Decision 9).
 - Both editions' picture rebuild and `check-picture` records.

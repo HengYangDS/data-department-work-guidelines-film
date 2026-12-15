@@ -46,8 +46,8 @@ const WORK_FIELD_LEFT = 180,
   // The readings' own alphas, 30% to 50%, in the structure tone (P.line): the brighter ones cross the frame's lit
   // threshold, so the fog holds weight of its own beside the member. Scattered by design — readings do not stand in a
   // gradient. One reading each: the fog is many readings, not a texture. Measured at the round-5 judge (2026-12-15),
-  // the brightest trace reads L 113.0, 48.7% of the member's ink: above §4's 40% field tier, which is the film's tone
-  // ladder and the owner's to settle (design.md, round 5, B2), not this file's.
+  // the brightest trace reads L 113.0, 48.7% of the member's ink: inside the structure tier the owner kept (D-193), above
+  // §4's 40% field tier, which is the owner's to settle (design.md, round 5, B2), not this file's.
   WORK_FIELD_ALPHA = [
     0.5, 0.34, 0.42, 0.3, 0.46, 0.38, 0.5, 0.32, 0.44, 0.36, 0.48, 0.3, 0.4, 0.34, 0.46, 0.38, 0.5, 0.32, 0.42,
     0.36,

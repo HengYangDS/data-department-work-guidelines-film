@@ -21,6 +21,7 @@ import {
   opens,
   personMark,
   pileMark,
+  placeFor,
   recordMark,
   saidAt,
   sealMark,
@@ -344,14 +345,17 @@ function authorityStage(s, t, q) {
     { alpha: c, size: NOTE, valign: "top" },
   );
   // The seal enters early in its clause (`early`), so the stage does not lean on the gear while its words wait. In
-  // English it stands there at PLACE, waiting for no name, and comes to full ink on "when the authorized", each line of
-  // its name on its own words (pass 041f: at full ink early in the clause, "The authorized" stood alone under it 1.4 s
-  // before its words, the English reading of 041e, finding 1; on its words alone, the grade and the gear leaned
-  // 110 px left for 2.0 s, the frame audit's off_centre_builds; pass 041e had set the second line on its words). The
-  // Chinese name, one line of ten characters since the round-1 sheet, stands centred under the seal, so it reaches no
-  // further right than it must.
+  // English it stands there at its place (`placeFor`), waiting for no name, and comes to full ink on "when the
+  // authorized", each line of its name on its own words (pass 041f: at full ink early in the clause, "The authorized"
+  // stood alone under it 1.4 s before its words, the English reading of 041e, finding 1; on its words alone, the grade
+  // and the gear leaned 110 px left for 2.0 s, the frame audit's off_centre_builds; pass 041e had set the second line on
+  // its words). The Chinese name, one line of ten characters since the round-1 sheet, stands centred under the seal, so
+  // it reaches no further right than it must.
   const a =
-      q * (en ? Math.max(PLACE * arrive(t, sealAt), arrive(t, authorized)) : arrive(t, sealAt)),
+      q *
+      (en
+        ? Math.max(placeFor(P.authority) * arrive(t, sealAt), arrive(t, authorized))
+        : arrive(t, sealAt)),
     both = Math.max(authorized, canCarry);
   sealMark(AUTH.seal, AUTH.low, 26, { alpha: a });
   builtLabel(

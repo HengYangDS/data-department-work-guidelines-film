@@ -29,25 +29,18 @@ const ids = (s, names) => names.map((v) => at(s, v));
 // hold the engine's mass 90 px left (it read −91.6 for 2.25 s). Second pass of 27 November: in English the contract,
 // its count and the failures' rule stand on the cards' axis, x 990, and the cards with them, so the block is centred
 // under its heading (the English reading of the 0.35.0 preview, finding 4: the cards stood 48 px right of it); centred
-// on x 960, the first card alone held the engine's mass at −101.6 px for 2.25 s.
-const AXIS = L(972, 990);
-
-const FAILURE_PLACES = L(
-    [
-      [786, 530],
-      [1150, 530],
-      [786, 700],
-      [1150, 700],
-    ],
-    [
-      [792, 530],
-      [1188, 530],
-      [792, 700],
-      [1188, 700],
-    ],
-  ),
-  // The failures' rule reaches 25 px past the cards on both sides, symmetric about the axis.
-  RULE_ENDS = L([560, 1360], [535, 1445]),
+// on x 960, the first card alone held the engine's mass at −101.6 px for 2.25 s. In Chinese the axis stands at x 972:
+// once the contract's name and the cards' names took the annotation tone (Decision 8), the first card alone at the
+// left held the mass at −91.9 px from 62.50 s; 12 px right, −87.4 (builder r2, 2026-12-15).
+const AXIS = L(972, 990),
+  // The cards two by two about the axis, their centres this far either side of it.
+  HALF_PITCH = L(182, 198),
+  FAILURE_PLACES = [530, 700].flatMap((y) => [
+    [AXIS - HALF_PITCH, y],
+    [AXIS + HALF_PITCH, y],
+  ]),
+  // The failures' rule, symmetric about the axis, reaches past the cards on both sides.
+  RULE_ENDS = [AXIS - L(400, 455), AXIS + L(400, 455)],
   // 92 px or more under the bottom cards' last lines, so no card's words come within reach of the rule's two halves or
   // the pips (filmkit's seat check would read them as members waiting for those names), as the base kept them apart.
   FAILURE_RULE_Y = 870;

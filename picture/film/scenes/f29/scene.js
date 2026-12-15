@@ -229,19 +229,26 @@ function readStage(s, t, q) {
   // The guidelines read whole (the eight pages' map, every tile inked), at the left; this film watched, at the right;
   // their ways meet at adoption, under them, refused. The map stands 40 px nearer the centre than the second pass's, so
   // the state with the film's mark is within 90 px by the mass (the third pass); in Chinese 8 px further right still,
-  // since the names turned muted and the map, its ink the same, held the state −90.9 px for six samples.
-  const r = q * arrive(t, reading);
+  // since the names turned muted and the map, its ink the same, held the state −90.9 px for six samples. The map's
+  // name and the way from it to adoption are placed from the map's left edge, so they move with it.
+  const r = q * arrive(t, reading),
+    mapX = L(523, 515);
   for (let i = 0; i < 8; i++) {
-    const x = L(523, 515) + (i % 4) * 62,
+    const x = mapX + (i % 4) * 62,
       y = 520 + Math.floor(i / 4) * 44;
     box(x, y, 52, 34, { fill: P.row, stroke: P.ink, width: WEIGHT, alpha: r, radius: 4 });
   }
-  nameText(L("读过指南", "The guidelines"), L(645, 637), 640, { alpha: r, size: NOTE });
+  nameText(L("读过指南", "The guidelines"), mapX + 122, 640, { alpha: r, size: NOTE });
   const w = q * arrive(t, watching);
   filmMark(1360, 560, { alpha: w });
   nameText(L("看过这部影片", "Watching this film"), 1360, 640, { alpha: w, size: NOTE });
   const p = q * arrive(t, proves);
-  link(740, 560, 940, 700, { width: WEIGHT, alpha: p, draw: { t, at: proves }, route: "hv" });
+  link(mapX + 225, 560, 940, 700, {
+    width: WEIGHT,
+    alpha: p,
+    draw: { t, at: proves },
+    route: "hv",
+  });
   link(1320, 560, 980, 700, { width: WEIGHT, alpha: p, draw: { t, at: proves }, route: "hv" });
   cross(960, 720, 26, { alpha: q * later(t, proves, 0.3), width: WEIGHT });
   nameText(L("证明已经采用", "Adoption"), 960, 770, { alpha: p });

@@ -297,6 +297,20 @@ function contrastOf(color, alpha) {
   const mixed = rgb.map((v, i) => alpha * v + (1 - alpha) * GROUND[i]);
   return (groundLuminance(mixed) + 0.05) / (groundLuminance(GROUND) + 0.05);
 }
+function legibleAt(color, ratio) {
+  let lo = 0, hi = 1;
+  for (let i = 0; i < 40; i++) {
+    const m = (lo + hi) / 2;
+    if (contrastOf(color, m) >= ratio) hi = m;
+    else lo = m;
+  }
+  return Math.ceil(hi * 100 - 1e-9) / 100;
+}
+function luma(color) {
+  const [r, g, b] = rgbOf(color);
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+var toneShare = (color) => (luma(color) - luma(P.ground)) / (luma(P.ink) - luma(P.ground));
 function blend(a, b, q) {
   const rgb = (v) => [1, 3, 5].map((i) => parseInt(v.slice(i, i + 2), 16));
   const [x, y] = [rgb(a), rgb(b)];
@@ -733,10 +747,13 @@ function caption(t) {
 }
 
 // picture/film/drawing/levels.js
-var SECOND = 0.74;
+var LEGIBLE = 4.6;
+var SECOND = legibleAt(P.muted, LEGIBLE);
 var MUTED_SECOND = 0.83;
 var mutedLevel = (a) => a < SECOND ? a * MUTED_SECOND / SECOND : mix(MUTED_SECOND, 1, (a - SECOND) / (1 - SECOND));
-var MARK_LEVEL = { [P.authority]: 0.62, [P.evidence]: 0.69, [P.unknown]: 0.89 };
+var MARK_LEVEL = Object.fromEntries(
+  [P.authority, P.evidence, P.unknown].map((color) => [color, legibleAt(color, LEGIBLE)])
+);
 var restMark = (color, level = 0) => Math.max(level, MARK_LEVEL[color] ?? 0);
 
 // picture/film/drawing/symbols.js
@@ -953,23 +970,33 @@ function beats(t, x, y, r, ats2, { color = P.ink, alpha = 1, lit = 0 } = {}) {
 var building = (t, ats2, step = 48, lead = 0.1) => step * ats2.slice(1).reduce((v, at2) => v + 1 - glide(t, at2 - lead, step), 0);
 
 // picture/film/case/arrival.js
-var opens = (t, s) => ramp(t, s.words[0].start - 0.45, 0.4);
+var ENTER = 0.4;
+var opens = (t, s) => ramp(t, s.words[0].start - 0.45, ENTER);
 var arriveAt = (at2) => {
   const from = at2 - 0.15;
   for (const [end, next] of thoughtJoins) if (from > end && from < next) return next + 0.05;
   return from;
 };
-var arrive = (t, at2) => ramp(t, arriveAt(at2), 0.4);
-var later = (t, at2, delay, d = 0.4, { whole = false } = {}) => {
+var arrive = (t, at2, d = ENTER) => ramp(t, arriveAt(at2), d);
+var later = (t, at2, delay, d = ENTER, { whole = false } = {}) => {
   const start = voiceTime(arriveAt(at2)) + delay, held = whole ? pausedAt.find((v) => start < v && v < start + d) : void 0;
   return ramp(voiceTime(t), held ?? start, d);
 };
-var completes = (t, at2, delay, d = 0.4) => {
+var completes = (t, at2, delay, d = ENTER) => {
   const from = arriveAt(at2);
   return ramp(t, Math.max(from, Math.min(from + delay, thoughtEnd(at2) - d)), d);
 };
 var listArrive = (t, ats2, i, until = Infinity) => arrive(t, ats2[i]) * listLevel(t, ats2, i, until);
 var PLACE = 0.3;
+var LIT_GRAY = 48;
+var FIRM = 0.35;
+var strokeShare = (width) => Math.min(1, width / 7);
+function placeFor(color, width = WEIGHT) {
+  const ground = luma(P.ground), lit = (LIT_GRAY - ground) / ((luma(color) - ground) * strokeShare(width));
+  if (lit >= FIRM)
+    throw new Error(`placeFor: ${color} at ${width} px is lit only above the firm floor`);
+  return PLACE > lit ? PLACE : (lit + FIRM) / 2;
+}
 
 // picture/film/case/prices.js
 var X0 = 300;
@@ -2493,7 +2520,7 @@ var FOUR_ROW_GAP = 31;
 var FOUR_PITCH = 360;
 var FOUR_RECORD = box(68 * FOUR_SIZE, 88 * FOUR_SIZE);
 var FOUR_ACT = 131;
-var FOUR_ACT_INK = 0.71;
+var FOUR_ACT_TONE = toneShare(P.muted);
 var FOUR_MARKS = [
   factBox(FOUR_SIZE),
   personBox(FOUR_PERSON),
@@ -2505,7 +2532,7 @@ var FOUR_NAMES = [
   [L("责任", "Responsibility"), P.authority],
   // 行动's name carries the annotation tone, never the focus's ink: at ink it outshone the document and with the
   // record's ink outline put three elements at the frame's brightest (the round-5 judge's B1: 44.3% of the frame's
-  // ≥ 197 pixels inside the focus box where §4 asks 97%). Its line is drawn apart (FOUR_ACT_INK below).
+  // ≥ 197 pixels inside the focus box where §4 asks 97%). Its line is drawn apart (FOUR_ACT_TONE above).
   [L("行动", "Action"), P.muted],
   [L("证据", "Evidence"), P.evidence]
 ];
@@ -2531,14 +2558,15 @@ function fourStage(s, t, q) {
     alpha: head
   });
   cols.cells.forEach((cell, i) => {
-    const a = q * listArrive(t, things, i), ink = Math.max(q * PLACE, a), [name, color] = FOUR_NAMES[i], [markCell, nameCell] = cell.cells, x = markCell.x + markCell.ax, y = markCell.y + markCell.ay;
+    const [name, color] = FOUR_NAMES[i], a = q * listArrive(t, things, i), ink = Math.max(q * (i === 2 ? PLACE : placeFor(color)), a), [markCell, nameCell] = cell.cells, x = markCell.x + markCell.ax, y = markCell.y + markCell.ay;
     if (i) {
       const divider = centres[i] - FOUR_PITCH / 2;
       line(divider, ruleY, divider, nameCell.y + nameCell.h, { color: P.line, width: WEIGHT, alpha: a });
     }
     if (i === 0) factMark(x, y, { alpha: ink, size: FOUR_SIZE });
     if (i === 1) personMark(x, y, { color, alpha: ink, size: FOUR_PERSON });
-    if (i === 2) line(x, y, x + FOUR_ACT, y, { color: P.ink, width: WORK_TRACE_W, alpha: ink * FOUR_ACT_INK });
+    if (i === 2)
+      line(x, y, x + FOUR_ACT, y, { color: P.ink, width: WORK_TRACE_W, alpha: ink * FOUR_ACT_TONE });
     if (i === 3) recordMark(x, y, FOUR_RECORD.w, FOUR_RECORD.h, { alpha: ink, color: P.evidence });
     nameIn(name, nameCell, { color, alpha: a, set: "four" });
   });
@@ -2600,21 +2628,12 @@ function valueStage(s, t, q) {
 // picture/film/scenes/f02/contract.js
 var ids2 = (s, names) => names.map((v) => at(s, v));
 var AXIS = L(972, 990);
-var FAILURE_PLACES = L(
-  [
-    [786, 530],
-    [1150, 530],
-    [786, 700],
-    [1150, 700]
-  ],
-  [
-    [792, 530],
-    [1188, 530],
-    [792, 700],
-    [1188, 700]
-  ]
-);
-var RULE_ENDS = L([560, 1360], [535, 1445]);
+var HALF_PITCH = L(182, 198);
+var FAILURE_PLACES = [530, 700].flatMap((y) => [
+  [AXIS - HALF_PITCH, y],
+  [AXIS + HALF_PITCH, y]
+]);
+var RULE_ENDS = [AXIS - L(400, 455), AXIS + L(400, 455)];
 var FAILURE_RULE_Y = 870;
 var BUILT = /* @__PURE__ */ new Set(["reasoning-q", "no-one"]);
 function noteTimes(s, notes) {
@@ -9887,7 +9906,7 @@ function proposalStage2(s, t, q) {
   const e = q * arrive(t, every), ax = L(770, 730), rx = 1190;
   link(960, 436, ax, ty - 40, { route: "vh", width: WEIGHT, alpha: e, draw: { t, at: every } });
   tile(L("每次交付都存档", "The archiving of every delivery"), ax, ty, tw, e, { edge: P.ink });
-  const LIT_PLACE = L(0.34, PLACE), rAt = Math.max(soon3(s, rule, every), ahead(s, "dept-rule", 1.3)), r = q * arrive(t, rAt), placed = L(Math.max(e * LIT_PLACE, r), r);
+  const rAt = Math.max(soon3(s, rule, every), ahead(s, "dept-rule", 1.3)), r = q * arrive(t, rAt), placed = L(Math.max(e * placeFor(P.authority), r), r);
   link(ax + tw / 2, ty, rx - 178, ty, { width: WEIGHT, alpha: r, draw: { t, at: rAt } });
   box2(rx - 170, ty - 32, 340, 64, { fill: P.row, alpha: placed, radius: 8 });
   box2(rx - 170, ty - 32, 340, 64, {
@@ -10618,7 +10637,7 @@ function pointerStage2(s, t, q) {
         x - w / 2 - 24,
         ny + step * (lines - 1) / 2,
         labelSize(NOTE) * (1 + 0.3 * (lines - 1)) + 8,
-        q * ramp(t, arriveAt(due), L(0.2, 0.4))
+        q * arrive(t, due, L(0.2, ENTER))
       );
     }
   });
@@ -11725,7 +11744,7 @@ function authorityStage(s, t, q) {
     AUTH.low + 50,
     { alpha: c, size: NOTE, valign: "top" }
   );
-  const a = q * (en ? Math.max(PLACE * arrive(t, sealAt), arrive(t, authorized)) : arrive(t, sealAt)), both = Math.max(authorized, canCarry);
+  const a = q * (en ? Math.max(placeFor(P.authority) * arrive(t, sealAt), arrive(t, authorized)) : arrive(t, sealAt)), both = Math.max(authorized, canCarry);
   sealMark(AUTH.seal, AUTH.low, 26, { alpha: a });
   builtLabel(
     t,
@@ -12149,7 +12168,7 @@ function tiersStage(s, t, q) {
   nameText(L("相比较", "Compared"), 1186, 460, { align: "left", alpha: k, size: NOTE });
 }
 var COND_X2 = L([1008, 628, 1388], [1003, 486, 1518]);
-var D_TILE = { x: L(1008, 1003), y: 690 };
+var D_TILE = { x: COND_X2[0], y: 690 };
 function dStage(s, t, q) {
   if (q <= 0) return;
   const [any, whatever, isD, requirement, , improvement, unmet, crossed] = ids44(s, [
@@ -13635,17 +13654,22 @@ function readStage(s, t, q) {
   link(790, 336, 1150, 336, { width: WEIGHT, alpha: lead, draw: { t, at: rules } });
   balanceMark(1210, 340, { alpha: lead });
   nameText(L("判断", "Judgment"), 1210, 412, { alpha: lead });
-  const r = q * arrive(t, reading);
+  const r = q * arrive(t, reading), mapX = L(523, 515);
   for (let i = 0; i < 8; i++) {
-    const x = L(523, 515) + i % 4 * 62, y = 520 + Math.floor(i / 4) * 44;
+    const x = mapX + i % 4 * 62, y = 520 + Math.floor(i / 4) * 44;
     box2(x, y, 52, 34, { fill: P.row, stroke: P.ink, width: WEIGHT, alpha: r, radius: 4 });
   }
-  nameText(L("读过指南", "The guidelines"), L(645, 637), 640, { alpha: r, size: NOTE });
+  nameText(L("读过指南", "The guidelines"), mapX + 122, 640, { alpha: r, size: NOTE });
   const w = q * arrive(t, watching);
   filmMark(1360, 560, { alpha: w });
   nameText(L("看过这部影片", "Watching this film"), 1360, 640, { alpha: w, size: NOTE });
   const p = q * arrive(t, proves);
-  link(740, 560, 940, 700, { width: WEIGHT, alpha: p, draw: { t, at: proves }, route: "hv" });
+  link(mapX + 225, 560, 940, 700, {
+    width: WEIGHT,
+    alpha: p,
+    draw: { t, at: proves },
+    route: "hv"
+  });
   link(1320, 560, 980, 700, { width: WEIGHT, alpha: p, draw: { t, at: proves }, route: "hv" });
   cross(960, 720, 26, { alpha: q * later(t, proves, 0.3), width: WEIGHT });
   nameText(L("证明已经采用", "Adoption"), 960, 770, { alpha: p });
