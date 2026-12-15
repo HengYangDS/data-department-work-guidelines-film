@@ -331,6 +331,12 @@ editions (zh 1471 frames, en 1321), and both editions' full-film `check-picture`
 frames, en 49 261, 14:24); `node --test tests/picture/` 37 pass, 0 fail, 7 skipped. The four stage's opening still dips 1.97 s in both editions (zh 43.13–45.10 floor 0.09, en
 37.50–39.47 floor 0.15), recorded, not gated.
 
+After the declared formatter laid out four files and the four stage moved to `f01/four.js` (the formatter's output took
+`f01/scene.js` past the 500-line ceiling), the composition is `98723e1d…`. The picture did not change with it:
+`check-picture` passes both editions again with the same counts (zh 52 291, en 49 261, 17:36, `tickets.md`), and the
+paint dumps sampled again on the same assembled timelines are byte-identical to those of `42cf729c…`
+(`scene01-{zh,en}-r11.json` against `scene01-{zh,en}.json`: zh 184 marks and en 186, every box and tone the same).
+
 ### Decision 8: names and role colours in tiers, across the film
 
 The owner decided on 2026-12-14 to derive the names' tone and the role colours from the picture standard's §4 tiers in
