@@ -18,6 +18,7 @@ editions' `check-picture` passing on the settled composition, and an independent
 lane), every other scene's composition, and M3/M4's values, which are the owner's.
 
 ## Decisions
+
 ### Decision 1: five findings, each with its own measure, and what "settled" means for each
 
 The judge's round 5 states each finding with the frame and the number that shows it; this Change settles each by that
@@ -71,6 +72,25 @@ Words per frame (M3) and accents per frame (M4) are film-wide and belong to the 
 Decision 6 left them. This Change counts them exactly, states what each reading would cost in the picture and in the
 narration's timing, and puts the numbers to him once, in the next full report — the same way D-193 was put. No picture
 changes for them until he answers, so the stills he sees differ from the passed ones only for B2, B3 and B4.
+
+### Measured base: M3 and M4 on the passed composition
+
+Read from the paint dumps of the composition the owner passed (`98723e1d…`, `scene01-{zh,en}-r11.json`, which hold every
+mark's colour and every legible string with its first and last second), at the round-5 stills. A string counts when the
+still falls within its span; the chapter head is drawn outside the dump and is not counted. Accents are the colours
+other than ink, `line` and the two ground tones (`#1E2932`, `#0F1519`).
+
+| stage (zh / en second) | words zh | words en | accents                              |
+| ---------------------- | -------- | -------- | ------------------------------------ |
+| case (21.0 / 18.5)     | 8        | 9        | rust                                 |
+| then (30.0 / 25.0)     | 5        | 4        | evidence blue, authority amber, rust |
+| work (42.0 / 37.2)     | 4        | 4        | evidence blue                        |
+| four (48.6 / 43.6)     | 5        | 5        | evidence blue, authority amber       |
+
+§九 allows four words a frame and rule 3 one accent: the case stage is over by four or five words, the then and four
+stages by one word and by two and one accents. The pixel measures — the fog's lightest trace, the case stage's pixels at
+85% of the focus and the four stage's opening — need rendered frames and are read from the whole-film build of this
+lane's composition.
 
 ## Risks / Trade-offs
 
