@@ -21,6 +21,13 @@ All notable changes to the DDWG introduction films and their build are recorded 
 
 ### Fixed
 
+- `film-checks` refuses no lane of a next edition for its own record: the film's release test no longer compares
+  the film-bound sources with the published `content/release.json`, which binds the published edition's bytes, and
+  keeps the relation the engine cannot check for the film, the format policy's carriers equal to the declaration's
+  `[release] sources`. `filmkit verify --release`, through the gate `film-reproduction`, refuses a source that
+  differs from the record before comparing any layer, and `film-reproduction`'s requirement says so (OpenSpec
+  Change `design-scene-01-on-its-own-marks`, Decision 11; the ETHOS film's decision 17 of its December edition).
+  The record, the declaration and the format policy are unchanged.
 - The repository's tasks run the Python 3.14 that `requires-python` declares, where they asked for
   3.12.16 and `mise run check` stopped at `uv sync` with "The requested interpreter resolved to
   Python 3.12.16, which is incompatible with the project's Python requirement". The flag leaves

@@ -45,3 +45,11 @@
       (D-158). Done when they are put to him. The r7 stills were put to him (D-190: 「能过」, 2026-12-15
       07:06:04); the r8 motion tests (`zh-0-49-preview-r8.mp4`, `en-0-44-preview-r8.mp4`) are in the session
       folder and are put to him with the 10:2x report.
+
+## 4. The proof's film-checks gate
+
+- [x] 4.1 Hold the release record's byte comparison to `filmkit verify --release` alone (Decision 11): the film's test
+      keeps the format policy's film-bound carriers equal to the declaration's `[release] sources`, less the record,
+      and `film-reproduction`'s requirement states that division. Done when `pytest -q tests` passes on this Change's
+      head, with every film-bound source the lane changed. Done on 2026-12-15: `pytest -q tests` 15 passed on the
+      head that holds this decision, and `openspec validate --strict` reports the Change valid with its one delta.

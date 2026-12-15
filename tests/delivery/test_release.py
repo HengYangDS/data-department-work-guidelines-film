@@ -1,33 +1,23 @@
-"""This film's release manifest and the film-bound sources it records.
+"""This film's film-bound sources, which the format policy keeps from every formatter.
 
-`filmkit release` writes the manifest after the edition's review. A tree that has not been
-released yet has none, and these tests stand until it is written: the edition's own record is
-written there, and this Change writes none.
+The declaration's `[release] sources` names them once, and the format policy names them again
+for the formatter; this test holds the two equal. The comparison with the release record is
+`filmkit verify --release`'s alone, through the gate `film-reproduction`, which refuses a
+film-bound source that differs from the record before comparing any layer (Decision 11; the
+ETHOS film's design decision 17 of its December edition).
 """
 
 import tomllib
 
-import filmkit.delivery.reproduction as reproduction
+import filmkit.api as api
 import filmkit.repository as repository
-import pytest
 
 # The format policy whose immutable carriers no formatter rewrites.
 FORMAT_POLICY = ".config/checks/format-selection/policy.toml"
 
-UNRELEASED = pytest.mark.skipif(
-    not (repository.ROOT / reproduction.MANIFEST).is_file(),
-    reason=f"{reproduction.MANIFEST} is written by `filmkit release` after the edition's review",
-)
 
-
-@UNRELEASED
-def test_the_film_bound_sources_hold_the_bytes_the_release_records():
-    assert reproduction.changed_sources(reproduction.load()) == []
-
-
-@UNRELEASED
 def test_the_release_records_each_source_the_format_policy_keeps_from_formatters():
-    policy = tomllib.loads((repository.ROOT / FORMAT_POLICY).read_text())
+    policy = tomllib.loads((api.ROOT / FORMAT_POLICY).read_text())
     carriers = {
         path
         for increment in policy["ownership"]
@@ -36,4 +26,4 @@ def test_the_release_records_each_source_the_format_policy_keeps_from_formatters
     }
     # The record itself is kept from formatters and verified by `film-checks`, but it is no
     # source of the build: it cannot hold its own digest, so it stands beside the sources.
-    assert carriers - {reproduction.MANIFEST.as_posix()} == set(reproduction.load().sources)
+    assert carriers - {repository.RELEASE_RECORD} == set(api.film().release.sources)

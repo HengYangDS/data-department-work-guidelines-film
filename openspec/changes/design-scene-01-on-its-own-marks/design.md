@@ -406,6 +406,40 @@ finding, four material, seven minor.
 | m7 scene 01's comments point the wrong way                      | answered | corrected                                                                                                                   |
 | `MARK_LEVEL` and `SECOND`'s figures set for the old colours     | answered | derived from the palette (above)                                                                                            |
 
+### Decision 11: the release record's comparison belongs to the engine's gate, not the film's test
+
+The Change's first full proof (2026-12-15, `5f62713`) blocked twice: `source-format` reported four changed files that
+the declared formatter rewrites, and `film-checks` blocked with it. Formatting the four cleared the first. Behind the
+second stood `tests/delivery/test_release.py`'s `test_the_film_bound_sources_hold_the_bytes_the_release_records`:
+`reproduction.changed_sources` named `content/en/voice-reference.json`, `content/zh/voice-reference.json` and
+`picture/film.js`, because this lane changed those three sources while `content/release.json` still records the bytes
+2.0.0 published (`91850e5`).
+
+The test cannot pass in any lane of a next edition, by construction: the record binds the published edition's bytes,
+and every edition changes at least `picture/film.js`. The repository's history shows the same wall every time — the
+1.3.1 lane changed seven recorded sources and its record was rewritten only at the release (`19cd0ae`); on 7 December
+the December edition removed the 1.3.1 record with the tree it bound (`77749ca`), because `filmkit release` writes the
+edition's own record. Neither way is open here: the 2.0.0 record stays as published (G-4, D-170), and the film's next
+edition has not been released, so no record of its own exists yet.
+
+The comparison is already owned: `filmkit verify --release`, run by the gate `film-reproduction`, refuses a film-bound
+source that differs from the record before comparing any layer. The film's own test repeated that comparison inside
+`film-checks`, and repeated it against a tree that is no longer the published one. Chosen: the film's test keeps the
+one relation the engine cannot check for the film — the format policy's film-bound carriers equal the declaration's
+`[release] sources`, less the record itself, which cannot hold its own digest. The engine's comparison keeps the
+published binding, and the requirement's portable-proof clause now states exactly that division.
+
+This is the ETHOS film's decision 17 of its December edition (2026-11-29, its `d1d055a`), taken there for the same
+reason from the 2.0.1 record; both films now read the same way, and the engine's `filmkit.api` is the surface the test
+uses. Considered and not taken: deleting `content/release.json` as the 7 December land did (it would rewrite a published
+record's place, against G-4); xfail-ing the test in a next-edition lane (a skip that names no condition a machine can
+check, and it would leave the spec's clause false); reading the sources from the `v2.0.0` tag instead of the tree (which
+would check the tag against its own record and never the tree the build reads).
+
+Scope: `tests/delivery/test_release.py` and the `film-reproduction` delta in this Change. The record's bytes, the
+declaration's `[release] sources` and the format policy are untouched. Reversible: restore the deleted test and the
+requirement's former clause.
+
 ## Risks / Trade-offs
 
 - **A second layout system.** The module stays the only way scene 01 places marks; if it grows into a general system

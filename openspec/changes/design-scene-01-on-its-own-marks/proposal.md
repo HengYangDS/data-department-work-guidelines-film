@@ -32,6 +32,10 @@ by a typed coordinate (`CARD` line 45, `OUTPUT_X` line 256, `FOUR_X` line 343, `
   owner's decision of 2026-12-14); what that moved in the rest of the film, nine scenes' balance and the levels derived
   from the palette (Decision 10); and the narration's hearing records, from the December build the owner asked this
   lane to run (Decision 9).
+- The release record's byte comparison leaves the film's tests to `filmkit verify --release`, which owns it through the
+  gate `film-reproduction`; the film's test keeps the format policy's film-bound sources equal to the declaration's
+  (Decision 11). The Change repairs a gate that refuses every lane of a next edition, not the record: `content/release.json`
+  keeps the bytes 2.0.0 published.
 
 ## Capabilities
 
@@ -41,7 +45,8 @@ None.
 
 ### Modified Capabilities
 
-None.
+- `film-reproduction`: the portable proof holds the format policy's film-bound sources to the declaration's, and the
+  comparison alone refuses a source that differs from the release record.
 
 ## Impact
 
