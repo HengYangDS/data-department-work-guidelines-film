@@ -14,8 +14,10 @@ export const P = {
  * fall inside the focus, and nothing outside it may reach 74% (picture-standard.md, §四, 量法). Ink is the focus at
  * 100% (L 232) and stays the only tone that bright; the role colours sit at 72% of it — evidence L 167, authority 167
  * — and the film's annotation grey (muted, L 166) is 71%, so names and role marks recede behind the focus instead of
- * competing with it. `line` (structure, L 115) and `row` (field, L 39) are below every tier's ceiling and unchanged:
- * clause 4's measurement does not reach them. */
+ * competing with it. `line` (L 115) and `row` (L 39) are unchanged by that decision. Measured on scene 01's stills (the
+ * round-5 judge, 2026-12-15), `line` reads 49.4% of the focus's ink where §4's structure tier asks 30%, and the case
+ * stage's marks stand at ink outside its focus: the tone ladder as a whole is the film's open question (design.md,
+ * round 5, B2), and the owner's. */
 /* One label size for both editions: the film's labels read at one size, 29 px after the label scale below. */
 export const LABEL = 26;
 /* Scene labels are drawn this much larger than their layout size so they stay legible on small screens; captions,

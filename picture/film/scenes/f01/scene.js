@@ -382,6 +382,7 @@ const FOUR_DOC = box(180, 225), // the guidelines' document, the stage's focus (
   FOUR_PITCH = 360, // between the columns' centres; the rule spans the four columns' slots
   FOUR_RECORD = box(68 * FOUR_SIZE, 88 * FOUR_SIZE), // the evidence's record: its page
   FOUR_ACT = 131, // the act's line: its length
+  FOUR_ACT_INK = 0.71, // the act's line at the name tone's share of the ink (muted is 71.4% of it, Decision 8)
   // Each column's mark by its own box: what its drawing covers, stroke included. The act's line is a stroke of the
   // work stage's trace weight with round ends, so its box reaches half that weight past each end and to either side.
   FOUR_MARKS = [
@@ -393,7 +394,10 @@ const FOUR_DOC = box(180, 225), // the guidelines' document, the stage's focus (
   FOUR_NAMES = [
     [L("事实", "Facts"), P.evidence],
     [L("责任", "Responsibility"), P.authority],
-    [L("行动", "Action"), P.ink],
+    // 行动's name carries the annotation tone, never the focus's ink: at ink it outshone the document and with the
+    // record's ink outline put three elements at the frame's brightest (the round-5 judge's B1: 44.3% of the frame's
+    // ≥ 197 pixels inside the focus box where §4 asks 97%). Its line is drawn apart (FOUR_ACT_INK below).
+    [L("行动", "Action"), P.muted],
     [L("证据", "Evidence"), P.evidence],
   ];
 function fourStage(s, t, q) {
@@ -449,8 +453,13 @@ function fourStage(s, t, q) {
     if (i === 1) personMark(x, y, { color, alpha: ink, size: FOUR_PERSON });
     // 「行动」 is a line leaving (design-language §六). The gear the case world draws for an action is the generic icon
     // the design language refuses (rule 8), so the column draws the act itself, at the work stage's trace weight.
-    if (i === 2) line(x, y, x + FOUR_ACT, y, { color, width: WORK_TRACE_W, alpha: ink });
-    if (i === 3) recordMark(x, y, FOUR_RECORD.w, FOUR_RECORD.h, { alpha: ink });
+    // Its line takes ink's hue at the name tone's share of it, not the muted colour itself: a structure colour's
+    // alpha is raised by `stroke()` (1 - (1 - a)^2), so at PLACE the muted line drew at 0.51, over the seat check's
+    // floor, and stood 2.90 s as a firm mark waiting for its name (zh audit, 2026-12-15).
+    if (i === 2) line(x, y, x + FOUR_ACT, y, { color: P.ink, width: WORK_TRACE_W, alpha: ink * FOUR_ACT_INK });
+    // The record's outline is the evidence blue, not the focus's ink: 证据 is what is observed and recorded, and it
+    // shares the fact ring's blue (this stage's own rule), one tier under the document (§4; round-5 B1).
+    if (i === 3) recordMark(x, y, FOUR_RECORD.w, FOUR_RECORD.h, { alpha: ink, color: P.evidence });
     nameIn(name, nameCell, { color, alpha: a, set: "four" });
   });
 }

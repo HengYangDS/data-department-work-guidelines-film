@@ -28,11 +28,13 @@
 
 ## 3. The checks and the eye
 
-- [ ] 3.1 Render both editions' scene 01 stills and a motion test; each edition's `check-picture`
+- [x] 3.1 Render both editions' scene 01 stills and a motion test; each edition's `check-picture`
       reads `verdict: "pass"` with no gated finding. Done when it holds on the Change's final composition; the
       passes of 2026-12-14 at `fa22217f` predate the two work-stage redraws and Decision 8 (code review r1, M5).
-- [ ] 3.2 An independent frame judge (a fresh reader) sees the stills and the motion test. Done when its findings
-      are answered.
+      Held at `e5de3683…` on 2026-12-15: zh 52 291 frames, en 49 261, no gated finding (`tickets.md`, 12:28).
+- [x] 3.2 An independent frame judge (a fresh reader) sees the stills and the motion test. Done when its findings
+      are answered. Round 5 (`judge-r5.md`) answered in design.md; B2, B3, B4, M3 and M4 go to the owner as the
+      film's own questions.
 - [x] 3.3 The owner's eye: one still and one motion test, copied into the session folder with a relative link
       (D-158). Done when they are put to him. The r7 stills were put to him (D-190: 「能过」, 2026-12-15
       07:06:04); the r8 motion tests (`zh-0-49-preview-r8.mp4`, `en-0-44-preview-r8.mp4`) are in the session

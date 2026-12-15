@@ -164,13 +164,14 @@ export function extensionTag(x, y, alpha, align = "right") {
   });
 }
 
-/* A record: a ruled page, its outline the work's ink and its rows what it observed. Its box is the page and its
- * outline's stroke. */
+/* A record: a ruled page, its outline the work's ink by default and its rows what it observed. A caller that stands the
+ * record beside a brighter focus passes its own colour, one tier down (§4: nothing outside the focus may reach 0.74 of
+ * its ink). Its box is the page and its outline's stroke. */
 export const recordBox = outlinedBox;
-export function recordMark(x, y, w, h, { alpha = 1, rows = 3 } = {}) {
+export function recordMark(x, y, w, h, { alpha = 1, rows = 3, color = P.ink } = {}) {
   box(x, y, w, h, {
     fill: P.row,
-    stroke: P.ink,
+    stroke: color,
     width: WEIGHT,
     alpha,
     radius: 6,
