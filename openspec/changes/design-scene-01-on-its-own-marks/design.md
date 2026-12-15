@@ -28,7 +28,12 @@ sync — so a pass that only moves numbers still has to pass those.
 
 **Non-Goals**
 
-- The other 28 scenes; the narration; the engine's checks and thresholds; the release.
+- The other 28 scenes' composition; the narration's text; the engine's checks and thresholds; the release.
+
+Four changes outside scene 01 did land in this Change, each recorded with its reason: scene 07's cut (Decision 5);
+the guidelines' document's written lines drawn as their own shapes at the engine's frame size (Decision 5); every
+name's tone and two role colours across the film, by the owner's decision (Decision 8); and the narration's hearing
+records, from the December build this lane ran by the owner's order (Decision 9).
 
 ## Decisions
 
@@ -52,14 +57,16 @@ but ships none. The module is therefore written here.
 
 The sheet's fifth relation, a mark or name "attached" to a box already on the screen — a point of a curve, a tick, a
 ring — is `attach(anchor, cell, {side, gap})`: the cell one gap from the anchor on one side, centred along it.
-`thenStage` places every name and open place through it at the film's one `NAME_GAP` (`naming/names.js`), and the
-scene's three local copies of that gap are gone. `caseStage` places its chart and card as one row, the card's foot on
+`thenStage` places every name through it at the film's one `NAME_GAP` (`naming/names.js`), and the scene's three
+local copies of that gap are gone; the open places stand `THEN_RING_GAP` (48) above both curves, a gap of their own. `caseStage` places its chart and card as one row, the card's foot on
 the chart's axis, and attaches the chart's title, 更正, 重新发布 and 看上去很好 the same way.
 
-What stays in the draw calls is each glyph's anchor inside the box the layout gave it — a person's head under its
-box's top, a balance's beam, a gear's hub — since the mark modules draw from an anchor, not from a box. No mark is
-placed by a typed coordinate; moving those anchors into the mark modules belongs to the modules, which every scene
-shares, and is outside this Change.
+Each mark module exports its intrinsic box with the point its drawing is anchored at (`personBox`, `documentBox`,
+`factBox`, `recordBox` in `case/signs.js`), derived from the numbers its drawing uses, stroke included, so the scene
+composes a mark without knowing its drawing and draws it at its cell plus that anchor (code review r1, M2). Before
+that the scene typed each mark's box, and the four stage's names stood 20 to 87 px from their marks; they now stand
+one `NAME_GAP` under each mark's drawn foot, on one foot line. The whole film's paints were compared every 0.5 s
+before and after: only scene 01 changed (`build/evidence/design-scene-01/builder-r1.md`).
 
 ### Decision 3: a name is the drawn thing's own, not the spoken clause
 
@@ -86,6 +93,10 @@ answer is the three outputs' arrangement, not the words back.
 **Decision 7 withdraws the bracket** — it enclosed nothing (clause 6) and the stage now holds its extent with the
 figures it draws. What stands here is why the clause stays with the caption.
 
+**Superseded by Decision 7.** The paragraph below records the Chinese case that led to it; the outputs' places, the
+signal's way and the shared top line it describes are no longer drawn. The work stage's top is now 判断's name over the
+member (y 159), and the stage holds its extent with the field, the member and the act's line.
+
 The Chinese edition met that case: it says the qualities before the outputs. Cut on the qualities, the signal stood
 alone for 3.4 s, high and thin; a bracket brought in early waited 3.4 s for the outputs' names, which the engine
 refuses as a mark waiting for its name; held over the chart instead, the picture stood still 4.7 s against the
@@ -100,8 +111,15 @@ Goal four needs both editions' `check-picture` to pass, and on the December narr
 finding outside scene 01: the six boundaries' stage (scene 07) cut on "six", 1.76 s into its thought, and had just
 replaced the case at the reviewers' two-second instant, still building. It now cuts on the noun, 「边界」 /
 "boundaries", so that instant shows the case whole, as the Chinese edition's did. A cut on the thought's first words
-was tried and refused: in Chinese the stage stood 2.7 s with nothing lit before 「六条边界」. This is the only change
-outside scene 01, in its own commit; the other scenes stay a non-goal.
+was tried and refused: in Chinese the stage stood 2.7 s with nothing lit before 「六条边界」. This is the only scene
+outside 01 whose composition changes, in its own commit.
+
+The guidelines' document needed a change in the shared mark module for the same goal. The engine's seat check names a
+frame only when it holds a mark, and `documentMark` drew its written lines inside the outline's own path, so the four
+stage's 160 × 200 document held nothing and its name waited 1.97 s to be accepted (zh refused at 43.17 s). The lines
+are now their own shapes (`ed8325c`), but only at the engine's frame size, 120 × 100: split everywhere, scene 27's small
+documents stood a line shape before its name and the English `check-picture` refused twice (1478.63 s, 1494.60 s), so
+`076a7ab` holds the split to frame-sized documents and scene 27 draws as before.
 
 ### Decision 6: the frame judge's findings answered, the two row stages fill the frame
 
@@ -142,16 +160,22 @@ the owner where it is the whole film's.
   guidelines' document alone, and at 160 × 200 it carried too little of the frame to hold the cut. It now stands at
   180 × 225 (2.0% of the frame), the stage's declared focus. The engine's dip gate reads 0.33 s at floor 0.39 (zh) and
   0.30 s at 0.39 (en); the dip is reported, not gated, and both are under the 40% line only at the cut itself.
+  **Corrected 2026-12-15:** the audits of round 4 and of round 7 record no such short dip; they record one dip of
+  1.97 s, at the work stage's opening in round 4 and at the four stage's opening in round 7 (zh 43.13–45.10 at floor
+  0.10, en 37.50–39.47 at 0.15). Reported, not gated; the four stage's opening is round 4's M4, still open.
 - **Names as bright as their marks, words per frame, accents per frame (material and minor).** The design language
   asks names at no more than 74% of the focus's brightness, at most four words in a frame and one accent colour in a
   frame. The film draws every name through one `nameText` at the label ink, and declares its role colours once for all
   its scenes (`palette.js`: evidence, authority, unknown); the case stage's eight names are those of the chapter's
   approved word sheet. Applying the three rules to scene 01 alone would set it apart from the film it opens; they are
-  the owner's to decide for the whole film, and this Change keeps the film's rules.
+  the owner's to decide for the whole film, and this Change keeps the film's rules. **Superseded for the names' tone
+  by Decision 8**, where the owner chose to apply it to the whole film in this edition; words and accents per frame
+  remain the owner's to set.
 - **Round 2's verdict and its two blocking findings, answered.** A second, independent judge read round 2 and found the
   stills and the motion tests not met on one shared root: the work stage's opening. (1) Its picture weight fell below 40%
   of the chart's peak for 1.97 s at the cut (zh 35.57–37.53, en 30.60–32.57). The bracket, which waits for no word,
-  is now whole from the cut, where it used to arrive with the first output. (2) The wave, that stage's declared focus,
+  is now whole from the cut, where it used to arrive with the first output. **Superseded by Decision 7 (no bracket) and
+  Round 7**, whose audits record no dip at the work stage's opening. (2) The wave, that stage's declared focus,
   was drawn in the evidence blue (relative luminance 173) while its own name was ink (232), 134%: the eye landed on the
   words first. The wave is drawn at ink now. The same judge found English's 「Available then」 legible 1.6 s before the
   rings it names (22.77 s against 24.37); the ring the name stands over now arrives with the name, whichever of the two
@@ -180,6 +204,10 @@ datum, the end-limits, the beam's own weight at 「可以依靠」, the record b
 tail. 判断 is the word over the beam, 数据资产 the band under it, 行动 the line leaving — each names a figure that says
 what it is, and no icon stands for any of the three.
 
+**Superseded in part by Round 7:** the field no longer spans the frame (it is one 480 × 500 block that gathers to a
+point), the end-limits are one plate at the tail (the climb is the head's limit), and 「可以依靠」 fuses the member's
+plies rather than thickening a line. The bullets below record the round as it was drawn.
+
 - **The field spans the frame's action safe (x 104–1816).** Drawn first across the beam's length only, it left the
   lit box 410–1816 with the act's line out, 153 px right of the frame's centre, which the engine refuses on a settled
   stage at 50 px and on a build-up at 90. The field's two ends now answer each other — the fog entering at the left
@@ -194,6 +222,8 @@ what it is, and no icon stands for any of the three.
   beam's length and the act's line going out (B2).
 - **The four stage's 行动 is a line leaving too.** Its column carried the same gear; the mark is now a line out of the
   mark's place that passes its own bound, so passing the box is what says it leaves (B1).
+  **Superseded by M2's boxes (code review r1):** the line now has its own box and stands centred over its name, one
+  gap above it, so it no longer passes a bound; whether a line this short reads as leaving is round 4's m2, open.
 - **证据's name takes the evidence blue**, as its record's rules already did; the four names now stand one role colour
   each (round-3 m3).
 - **The 更正后的序列 stem lands on the corrected series**, at least 40 px left of the 重新发布 tick, where it fell 6 px
@@ -237,9 +267,70 @@ Measured on 2026-12-15 with the redrawn stage: zh 1471 frames and en 1321, both 
 sha256 `69932548…`; `node --test tests/picture/` 29 pass, 0 fail, 7 skipped. The stills are
 `build/evidence/design-scene-01/stills-r7/`.
 
-Known weaknesses of the r7 frame, for the owner's eye rather than the gates: the stage's opening holds its mass in the
-left third and only a hairline runs right until 解释, and the record band under 数据资产 is eleven even cells, which can
-read as a ruled strip.
+Measured on the r7 stills (lit above grey 48, the chapter title's band left out): at the opening (zh 35.9, en 30.9)
+the lit box is x 180–1658 by y 244–860, 77% of the frame wide and 57% tall; at the stage's fullest (zh 42.0, en 36.5)
+84–86% wide and 65% tall, 3.6% of the frame at grey 90 or more. The member is 1000 × 56 px, 2.7% of the frame, short
+side 56 px (§5 asks 48 and 1.5%); before it is born it is the 2.5 px trace, for 1.2 s in Chinese (cut to 解释).
+
+After the code review the record band grows at the film's tip pace (its head peaked near 1760 px/s, twice the
+film's 900 px/s limit) and is whole before the voice rests, as every drawn stroke of the film is: in English it sets
+off on "data assets" (32.30 s), in Chinese 0.82 s before 数据资产 (40.04 s), with 判断's name. Each record's rule
+comes in as the head passes it, and the ten records are even.
+
+Two weak places the owner saw in the stills and passed on 2026-12-15: the opening holds its mass in the left third with
+only a hairline running right until the member is born, and the record band under 数据资产 is a ruled strip.
+
+#### Round 4's findings, answered
+
+The fourth judge (2026-12-14, `build/evidence/design-scene-01/judge-r4.md`) found the stills and the motion tests not
+met. Its findings, with their state at this Change's head:
+
+| finding                                                                     | state         | basis                                                                                                                                          |
+| --------------------------------------------------------------------------- | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| B1 the work stage's opening empties the frame                               | answered      | Round 7: no dip at the work stage's opening in either edition; the opening's lit box is 77% × 57%                                              |
+| B2 the focus is a hairline, 0.58% of the frame                              | answered      | Round 7: the member is 1000 × 56 px, 2.7%; a 2.5 px trace for 1.2 s before it is born                                                          |
+| M1 the field never gathers                                                  | answered      | Round 7: twenty readings pressed onto one point, the climb starts there                                                                        |
+| M2 the left end-limit merges with the climb                                 | answered      | Round 7: no plate at the head; the climb is its limit                                                                                          |
+| M3 the datum is the band's top rule                                         | answered      | the datum stands 40 px above the record band, under the plumb                                                                                  |
+| M5 the record contradicts the audits                                        | answered      | Decision 6's dip and bracket passages are marked corrected or superseded above                                                                 |
+| M9 the act's line stops inside the frame                                    | kept          | the engine refuses a shape past x 1824 (action safe); a leaving line that may cross is an engine question, not this scene's                    |
+| M8 the case and then stages' holds (2.53, 3.10, 3.17 s)                     | kept          | the engine accepts them; unchanged from the released scene                                                                                     |
+| m4 seven double-exposed frames at the correction                            | kept          | the change drawn over the film's 0.4 s arrival ramp (Decision 6)                                                                               |
+| B3 tone tiers                                                               | part answered | names and role colours by Decision 8; the structure tone stands at 50% where §4 puts 30%, and the palette has no such tone: the owner's to set |
+| B4 the four stage reads as a legend; m3 数据供应商 a folded page            | open          | the four marks and the vendor's page are the shared mark modules' vocabulary; put to round 5's judge, then to the owner one question at a time |
+| M4 the four stage's opening, m1 行动's name at ink, m2 the 行动 dash floats | open          | the four stage is unchanged since round 4; round 5 reads it again                                                                              |
+| M6 words per frame, M7 accents per frame                                    | open          | film-wide rules, the owner's to set (Decision 6)                                                                                               |
+| m5 the zh caption splits one sentence at 、                                 | open          | whether D-87 admits it is read from D-87's text before round 5 closes                                                                          |
+
+### Decision 8: names and role colours in tiers, across the film
+
+The owner decided on 2026-12-14 to derive the names' tone and the role colours from the picture standard's §4 tiers in
+this edition, rather than defer them to the next (owner's record D-185). Until that decision this Change kept the film's
+rules (Decision 6); the tier palette prepared in `build-notes.md` at 18:20 says "not applied" because it was written
+before the owner chose.
+
+`7b27c46` sets the evidence blue to `#79B1D1` and the authority amber to `#C2A668`, both at 72% of the focus's
+brightness, and makes every name default to the muted tone (71.4% of the ink); `4ca9b69` passes a name's colour on to
+its lines, without which the change never reached the screen. `naming/names.js` serves every name of the film (643
+calls in 61 files), so the change reaches every scene of both editions. The full-film `check-picture` of both editions
+on this Change's final composition is the evidence it owes (task 3.1).
+
+### Decision 9: the narration's hearing records, from the build this lane ran
+
+The owner asked on 2026-12-14 for ddwg-film's next build to run in this lane (owner's record D-181), so that scene 01's
+stills and `check-picture` run on a real build. The narration's text is unchanged; what changed is which takes the build
+selects. Its selection refuses a hearing record that names a take it no longer holds, so the build could not finish
+without these commits:
+
+- `b5bb570`, `cf2f500`: the owner's hearing of 2026-12-14 of the Chinese 21.3 and English 09.1 takes, recorded against
+  each take's full digest.
+- `89d0859`, `5b20cd7`: six hearings retired that named November takes the December narration no longer selects; what
+  the owner heard and said is kept verbatim in `build/evidence/design-scene-01/build-notes.md`.
+- `97c317b`: English 19.3's take released for a retake, after `check-sound` refused a swallowed phrase tail at its
+  internal comma. The English soundtrack therefore differs at 19.3 from the take of the released edition.
+
+`b4a6a60` corrects the README's account of what the release pages publish and of the engine the lock pins; it is a
+statement of fact read on both forges that day, unrelated to the picture.
 
 ## Risks / Trade-offs
 
