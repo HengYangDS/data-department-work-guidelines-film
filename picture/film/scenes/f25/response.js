@@ -66,8 +66,9 @@ export function urgencyStage(s, t, q) {
       "grants",
     ]),
     lead = q * arrive(t, urgency),
-    // In Chinese the stage 20 px further left than before, as the engine refused its last state's mass at +90.9 px.
-    dx = L(-20, 0),
+    // In Chinese the stage 20 px further left than before and in English 10, as the engine refused the mass of their
+    // last states at +90.9 px and +98.5 px.
+    dx = L(-20, -10),
     cx = 1000 + dx,
     cy = 340,
     ux = 740 + dx,

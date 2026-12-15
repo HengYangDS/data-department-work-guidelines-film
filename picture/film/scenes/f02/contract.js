@@ -30,7 +30,7 @@ const ids = (s, names) => names.map((v) => at(s, v));
 // its count and the failures' rule stand on the cards' axis, x 990, and the cards with them, so the block is centred
 // under its heading (the English reading of the 0.35.0 preview, finding 4: the cards stood 48 px right of it); centred
 // on x 960, the first card alone held the engine's mass at −101.6 px for 2.25 s.
-const AXIS = L(960, 990);
+const AXIS = L(972, 990);
 
 const FAILURE_PLACES = L(
     [

@@ -62,9 +62,13 @@ export function proposalStage(s, t, q) {
   // archiving's words the rule stood before it (the Chinese picture check of 9 December, 1233.90 s). In Chinese its
   // tile stands at PLACE from the archiving's words, so the stage's box holds its extent while the name waits for its
   // clause: with the tile on its clause alone the stage stood thin 2.1 s (the stretch's audit of the same day).
-  const rAt = Math.max(soon(s, rule, every), ahead(s, "dept-rule", 1.3)),
+  // Since the role colours dimmed to 72% of focus, authority at PLACE reads under the lit floor (grey 45.3 of 48) and
+  // the stage stood thin 2.1 s again, this time without its box holding the tile: the placeholder stands at LIT_PLACE,
+  // still under the firm-mark floor of 0.35, so the tile's extent counts while its name waits (grey 48.6).
+  const LIT_PLACE = L(0.34, PLACE),
+    rAt = Math.max(soon(s, rule, every), ahead(s, "dept-rule", 1.3)),
     r = q * arrive(t, rAt),
-    placed = L(Math.max(e * PLACE, r), r);
+    placed = L(Math.max(e * LIT_PLACE, r), r);
   link(ax + tw / 2, ty, rx - 178, ty, { width: WEIGHT, alpha: r, draw: { t, at: rAt } });
   // The tile's own marks (forms.js `tile`, dashed), its ground and edge at the tile's place and its name on its words.
   box(rx - 170, ty - 32, 340, 64, { fill: P.row, alpha: placed, radius: 8 });

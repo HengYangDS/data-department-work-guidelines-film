@@ -165,8 +165,9 @@ const FEED_CHART = chartOf({
   sy: 0.3,
 });
 // The feed, the decision and the high risk level 20 px further left than the second pass set them, so the settled
-// stage, whose series now stands further right, keeps its mass within 90 px.
-const FEED_X = 1150,
+// stage, whose series now stands further right, keeps its mass within 90 px; in Chinese 10 px further still, since the
+// names turned muted and the feed's tile, no longer lit through its text alone, leaned the stage 90.2 px right.
+const FEED_X = L(1140, 1150),
   FEED_Y = 530,
   DECIDE_Y = 670,
   // 16 px higher than the second pass set it, so its name keeps 10 px and more over the extension tag.

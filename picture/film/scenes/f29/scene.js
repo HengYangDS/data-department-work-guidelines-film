@@ -228,14 +228,15 @@ function readStage(s, t, q) {
   nameText(L("判断", "Judgment"), 1210, 412, { alpha: lead });
   // The guidelines read whole (the eight pages' map, every tile inked), at the left; this film watched, at the right;
   // their ways meet at adoption, under them, refused. The map stands 40 px nearer the centre than the second pass's, so
-  // the state with the film's mark is within 90 px by the mass (the third pass).
+  // the state with the film's mark is within 90 px by the mass (the third pass); in Chinese 8 px further right still,
+  // since the names turned muted and the map, its ink the same, held the state −90.9 px for six samples.
   const r = q * arrive(t, reading);
   for (let i = 0; i < 8; i++) {
-    const x = 515 + (i % 4) * 62,
+    const x = L(523, 515) + (i % 4) * 62,
       y = 520 + Math.floor(i / 4) * 44;
     box(x, y, 52, 34, { fill: P.row, stroke: P.ink, width: WEIGHT, alpha: r, radius: 4 });
   }
-  nameText(L("读过指南", "The guidelines"), 637, 640, { alpha: r, size: NOTE });
+  nameText(L("读过指南", "The guidelines"), L(645, 637), 640, { alpha: r, size: NOTE });
   const w = q * arrive(t, watching);
   filmMark(1360, 560, { alpha: w });
   nameText(L("看过这部影片", "Watching this film"), 1360, 640, { alpha: w, size: NOTE });

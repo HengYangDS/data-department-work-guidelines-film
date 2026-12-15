@@ -19,8 +19,10 @@ const ids = (s, names) => names.map((v) => at(s, v));
 // audit on the new narration, 9 December). Its name 12 px higher, so the extension tag at the card's upper right
 // stands 10 px or more clear of it (tools/tagclear.mjs).
 const RAIL_Y = 610,
-  // English card 40 px further left since the audit of 9 December, its finished ladder leaning right.
-  CARD_X = L(850, 770),
+  // English card 40 px further left since the audit of 9 December, its finished ladder leaning right; in Chinese 30 px
+  // further left since the names turned muted, which took the left states' weight and leaned the finished ladder
+  // 90.1 px right for six samples (the engine's 90).
+  CARD_X = L(820, 770),
   // The card 40 px lower since the English audit of 9 December: with the rail it stood 68 px above the content centre
   // while the states to come were still unnamed (the reviewers' 50 px).
   CARD_Y = L(380, 420),

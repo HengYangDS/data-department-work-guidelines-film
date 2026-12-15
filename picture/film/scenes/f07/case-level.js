@@ -44,9 +44,13 @@ const ids = (s, names) => names.map((v) => at(s, v));
 // why not high stand on one left edge 30 px right of the way down, as the Chinese do: "Decides only what an internal
 // report contains" on one line (499 px; no break of it keeps the wrapping rule) and "Touches none of the other /
 // situations listed for high risk" in the setting that keeps it, and the finished stage within 50 px of x 960.
+// Since the names turned muted, the English levels and their reasons why standard stand 40 px further right: the card
+// with those reasons held the engine's mass at −99.0 px for 1.75 s. The card, the ways' turn and the reasons why not
+// high stay, as the card and "Decides only what an internal report contains" are the finished stage's two edges; moved
+// 20 px right with the card, they put that stage's box 59.9 px off x 960.
 const CASE_X = L(600, 625),
   CASE_W = L(300, 200),
-  TIER_X = L(1150, 1100),
+  TIER_X = L(1150, 1140),
   WAY_MID = L(960, 847),
   // Why not high: the reasons stand on one edge by the way to the high level, clear of the way down to it.
   NOT_HIGH = L({ x: 976, align: "left" }, { x: 877, align: "left" });
