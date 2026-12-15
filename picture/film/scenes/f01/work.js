@@ -49,8 +49,8 @@ const WORK_FIELD_LEFT = 180,
   // the brightest trace reads L 113.0, 48.7% of the member's ink: inside the structure tier the owner kept (D-193), above
   // §4's 40% field tier, which is the owner's to settle (design.md, round 5, B2), not this file's.
   WORK_FIELD_ALPHA = [
-    0.5, 0.34, 0.42, 0.3, 0.46, 0.38, 0.5, 0.32, 0.44, 0.36, 0.48, 0.3, 0.4, 0.34, 0.46, 0.38, 0.5, 0.32, 0.42,
-    0.36,
+    0.5, 0.34, 0.42, 0.3, 0.46, 0.38, 0.5, 0.32, 0.44, 0.36, 0.48, 0.3, 0.4, 0.34, 0.46, 0.38, 0.5,
+    0.32, 0.42, 0.36,
   ],
   WORK_SPAN = 1000, // the member, head to tail
   WORK_BEAM_H = 56, // its section (§5: short side 48 px, area 1.5%)
@@ -135,7 +135,12 @@ export function workStage(s, t, q) {
     beamY = member.y + member.h / 2,
     gatherY = fog.y + WORK_FIELD_GATHER,
     datumY = beamY + WORK_PLUMB_DROP,
-    band = boxAt(head + WORK_BAND_INSET, datumY + WORK_BAND_GAP, tailX - head - WORK_BAND_INSET, WORK_BAND_H),
+    band = boxAt(
+      head + WORK_BAND_INSET,
+      datumY + WORK_BAND_GAP,
+      tailX - head - WORK_BAND_INSET,
+      WORK_BAND_H,
+    ),
     plumb = head + WORK_SPAN * WORK_PLUMB_AT,
     cut = workCut(s) + STAGE_CUT,
     [judgedAt, assetsAt, actsAt] = ats(s, ["judgments", "assets", "actions"]),
@@ -215,7 +220,10 @@ export function workStage(s, t, q) {
   const limitIn = ramp(t, limitAt, 0.5),
     reach = (WORK_BEAM_H / 2 + WORK_PLATE_REACH) * limitIn;
   if (limitIn > 0)
-    fill(() => ctx.roundRect(tailX, beamY - reach, WORK_PLATE, reach * 2, 0), { color: P.evidence, alpha: q });
+    fill(() => ctx.roundRect(tailX, beamY - reach, WORK_PLATE, reach * 2, 0), {
+      color: P.evidence,
+      alpha: q,
+    });
   // What stands under the member: the record band grows from its head to its tail on 数据资产's own word, drawn on at
   // the film's tip pace, which publishes its pace to the checks. A band of records, drawn; not an icon of one. Its
   // records are even. Each record's rule comes in from the band's head as the head runs past it, eased over the way the
@@ -226,7 +234,8 @@ export function workStage(s, t, q) {
   const records = Math.round(band.w / WORK_BAND_PITCH),
     pitch = band.w / records,
     grown = drawnShare({ t, at: assetsAt }, band.w) * band.w,
-    ruleIn = (x) => ease((band.x + grown - x) / Math.min(DRAW_PACE * WORK_RULE_IN, band.x + band.w - x));
+    ruleIn = (x) =>
+      ease((band.x + grown - x) / Math.min(DRAW_PACE * WORK_RULE_IN, band.x + band.w - x));
   if (grown > 0) {
     fill(() => ctx.roundRect(band.x, band.y, grown, band.h, 0), { color: P.row, alpha: q });
     stroke(
@@ -253,7 +262,8 @@ export function workStage(s, t, q) {
   const actIn = ramp(t, actsAt, 0.5),
     actFrom = tailX + WORK_PLATE + WORK_BREAK,
     actTo = actFrom + (SCREEN.w - WORK_OUT - actFrom) * actIn;
-  if (actIn > 0) line(actFrom, beamY, actTo, beamY, { color: P.line, width: WORK_TRACE_W, alpha: q });
+  if (actIn > 0)
+    line(actFrom, beamY, actTo, beamY, { color: P.line, width: WORK_TRACE_W, alpha: q });
   // The three outputs, each named on its own word and at the name tone (P.muted, 71% of the member), so the member and
   // its climb keep the frame's only 100% (§4). 「判断」 is the word §六 puts over the member; 数据资产 names its own
   // band; 行动 its line, from the line's start.

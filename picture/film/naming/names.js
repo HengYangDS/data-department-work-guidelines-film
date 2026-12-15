@@ -276,7 +276,14 @@ export function nameText(
   v,
   x,
   y,
-  { width = Infinity, size = LABEL, valign = "middle", align = "center", color = P.muted, ...o } = {},
+  {
+    width = Infinity,
+    size = LABEL,
+    valign = "middle",
+    align = "center",
+    color = P.muted,
+    ...o
+  } = {},
 ) {
   const lines = Array.isArray(v) ? v : wrapName(v, width, size),
     em = labelSize(size),

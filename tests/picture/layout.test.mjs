@@ -18,7 +18,9 @@ test("a row packs its cells at one gap and reports the width its content needs",
 });
 
 test("a row on a pitch keeps its cells' centres that far apart and its middle cell on its centre", () => {
-  const r = place(row([box(92, 58), box(80, 58), box(58, 58)], { pitch: 540 }), { centerX: SCREEN.w / 2 });
+  const r = place(row([box(92, 58), box(80, 58), box(58, 58)], { pitch: 540 }), {
+    centerX: SCREEN.w / 2,
+  });
   const centres = r.cells.map((c) => c.x + c.w / 2);
   close(r.w, 92 + 2 * 540);
   close(centres[1] - centres[0], 540);

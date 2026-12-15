@@ -1210,7 +1210,14 @@ var wholeOf = (pieces) => /[一-鿿]/u.test(pieces.join("")) ? pieces.join("") :
   (w, v) => w && v && !/\s$/u.test(w) && !/^[\s,.;:!?)\]…]/u.test(v) ? `${w} ${v}` : w + v,
   ""
 );
-function nameText(v, x, y, { width = Infinity, size = LABEL, valign = "middle", align = "center", color = P.muted, ...o } = {}) {
+function nameText(v, x, y, {
+  width = Infinity,
+  size = LABEL,
+  valign = "middle",
+  align = "center",
+  color = P.muted,
+  ...o
+} = {}) {
   const lines = Array.isArray(v) ? v : wrapName(v, width, size), em = labelSize(size), step = em * LEADING;
   const top = valign === "top" ? y + em / 2 : valign === "bottom" ? y - em / 2 - step * (lines.length - 1) : y - step * (lines.length - 1) / 2;
   lines.forEach(
@@ -2206,7 +2213,12 @@ function workStage(s, t, q) {
       gap: [WORK_JUDGE_GAP, WORK_FIELD_GAP, WORK_SIGNAL_GAP]
     }),
     { x: WORK_FIELD_LEFT, centerY: STAGE_MIDDLE }
-  ), [, beamCell, fog] = stack.cells, member = boxAt(fog.x + fog.w, beamCell.y, beamCell.w, beamCell.h), head = member.x, tailX = member.x + member.w, beamY = member.y + member.h / 2, gatherY = fog.y + WORK_FIELD_GATHER, datumY = beamY + WORK_PLUMB_DROP, band = boxAt(head + WORK_BAND_INSET, datumY + WORK_BAND_GAP, tailX - head - WORK_BAND_INSET, WORK_BAND_H), plumb = head + WORK_SPAN * WORK_PLUMB_AT, cut = workCut(s) + STAGE_CUT, [judgedAt, assetsAt, actsAt] = ats(s, ["judgments", "assets", "actions"]), [explained, checked, relied, limits] = ats(s, WORK_QUALITIES), bodyAt = Math.max(Math.min(explained, judgedAt), cut + drawTime(gatherY - beamY)), fuseAt = relied, dropAt = Math.max(bodyAt, checked), limitAt = Math.max(dropAt + 0.2, limits, bodyAt + WORK_BODY);
+  ), [, beamCell, fog] = stack.cells, member = boxAt(fog.x + fog.w, beamCell.y, beamCell.w, beamCell.h), head = member.x, tailX = member.x + member.w, beamY = member.y + member.h / 2, gatherY = fog.y + WORK_FIELD_GATHER, datumY = beamY + WORK_PLUMB_DROP, band = boxAt(
+    head + WORK_BAND_INSET,
+    datumY + WORK_BAND_GAP,
+    tailX - head - WORK_BAND_INSET,
+    WORK_BAND_H
+  ), plumb = head + WORK_SPAN * WORK_PLUMB_AT, cut = workCut(s) + STAGE_CUT, [judgedAt, assetsAt, actsAt] = ats(s, ["judgments", "assets", "actions"]), [explained, checked, relied, limits] = ats(s, WORK_QUALITIES), bodyAt = Math.max(Math.min(explained, judgedAt), cut + drawTime(gatherY - beamY)), fuseAt = relied, dropAt = Math.max(bodyAt, checked), limitAt = Math.max(dropAt + 0.2, limits, bodyAt + WORK_BODY);
   fieldOf(fog, gatherY).forEach(
     (points, k) => path(points, { color: P.line, width: WORK_TRACE_W, alpha: q * WORK_FIELD_ALPHA[k] })
   );
@@ -2248,7 +2260,10 @@ function workStage(s, t, q) {
     });
   const limitIn = ramp(t, limitAt, 0.5), reach = (WORK_BEAM_H / 2 + WORK_PLATE_REACH) * limitIn;
   if (limitIn > 0)
-    fill(() => ctx.roundRect(tailX, beamY - reach, WORK_PLATE, reach * 2, 0), { color: P.evidence, alpha: q });
+    fill(() => ctx.roundRect(tailX, beamY - reach, WORK_PLATE, reach * 2, 0), {
+      color: P.evidence,
+      alpha: q
+    });
   const records = Math.round(band.w / WORK_BAND_PITCH), pitch = band.w / records, grown = drawnShare({ t, at: assetsAt }, band.w) * band.w, ruleIn = (x) => ease((band.x + grown - x) / Math.min(DRAW_PACE * WORK_RULE_IN, band.x + band.w - x));
   if (grown > 0) {
     fill(() => ctx.roundRect(band.x, band.y, grown, band.h, 0), { color: P.row, alpha: q });
@@ -2271,7 +2286,8 @@ function workStage(s, t, q) {
     }
   }
   const actIn = ramp(t, actsAt, 0.5), actFrom = tailX + WORK_PLATE + WORK_BREAK, actTo = actFrom + (SCREEN.w - WORK_OUT - actFrom) * actIn;
-  if (actIn > 0) line(actFrom, beamY, actTo, beamY, { color: P.line, width: WORK_TRACE_W, alpha: q });
+  if (actIn > 0)
+    line(actFrom, beamY, actTo, beamY, { color: P.line, width: WORK_TRACE_W, alpha: q });
   nameIn(judgeName, attach(member, judge, { side: "above", gap: WORK_JUDGE_GAP }), {
     alpha: q * arrive(t, judgedAt)
   });
@@ -2288,6 +2304,77 @@ function workStage(s, t, q) {
     { alpha: q * arrive(t, actsAt) }
   );
   nameIn(signalName, attach(fog, signal, { side: "below", gap: WORK_SIGNAL_GAP }), { alpha: q });
+}
+
+// picture/film/scenes/f01/four.js
+var FOUR_DOC = box(180, 225);
+var FOUR_SIZE = 1.5;
+var FOUR_PERSON = 1.25 * FOUR_SIZE;
+var FOUR_RING_PAD = 15;
+var FOUR_RING_CLEAR = 13;
+var FOUR_LINE_GAP = 26;
+var FOUR_ROW_GAP = 31;
+var FOUR_PITCH = 360;
+var FOUR_RECORD = box(68 * FOUR_SIZE, 88 * FOUR_SIZE);
+var FOUR_ACT = 131;
+var FOUR_ACT_TONE = toneShare(P.muted);
+var FOUR_MARKS = [
+  factBox(FOUR_SIZE),
+  personBox(FOUR_PERSON),
+  { ...box(FOUR_ACT + WORK_TRACE_W, WORK_TRACE_W), ax: WORK_TRACE_W / 2, ay: WORK_TRACE_W / 2 },
+  recordBox(FOUR_RECORD.w, FOUR_RECORD.h)
+];
+var FOUR_NAMES = [
+  [L("事实", "Facts"), P.evidence],
+  [L("责任", "Responsibility"), P.authority],
+  // 行动's name carries the annotation tone, never the focus's ink: at ink it outshone the document and with the
+  // record's ink outline put three elements at the frame's brightest (the round-5 judge's B1: 44.3% of the frame's
+  // ≥ 197 pixels inside the focus box where §4 asks 97%). Its line is drawn apart (FOUR_ACT_TONE above).
+  [L("行动", "Action"), P.muted],
+  [L("证据", "Evidence"), P.evidence]
+];
+function fourStage(s, t, q) {
+  if (q <= 0) return;
+  const head = q * arrive(t, at(s, "guidelines")), apart = at(s, "apart"), ring3 = Math.hypot(FOUR_DOC.w, FOUR_DOC.h) / 2 + FOUR_RING_PAD, guideName = L("数据部门工作指南", "Data Department Work Guidelines"), guideDoc = documentBox(FOUR_DOC.w, FOUR_DOC.h), guideGroup = column([guideDoc, nameBox(guideName)], {
+    gap: ring3 - guideDoc.h / 2 + FOUR_RING_CLEAR,
+    align: "center"
+  }), cells = FOUR_NAMES.map(
+    ([name], i) => column([FOUR_MARKS[i], nameBox(name)], { gap: NAME_GAP, align: "center" })
+  ), colGroup = row(cells, { pitch: FOUR_PITCH, align: "bottom" }), height = guideGroup.h + FOUR_LINE_GAP + FOUR_ROW_GAP + colGroup.h, guide = place(guideGroup, { centerX: SCREEN.w / 2, y: STAGE_MIDDLE - height / 2 }), [docCell, guideNameCell] = guide.cells;
+  documentMark(docCell.x + docCell.ax, docCell.y + docCell.ay, FOUR_DOC.w, FOUR_DOC.h, {
+    alpha: head,
+    rows: 3
+  });
+  nameIn(guideName, guideNameCell, { alpha: head });
+  const ruleY = guide.y + guide.h + FOUR_LINE_GAP;
+  beats(t, docCell.x + docCell.w / 2, docCell.y + docCell.h / 2, ring3, [apart], { alpha: head });
+  const things = ats(s, ["facts", "responsibility", "action", "evidence"]), cols = place(colGroup, { centerX: SCREEN.w / 2, y: ruleY + FOUR_ROW_GAP }), centres = cols.cells.map((c) => c.x + c.w / 2);
+  line(centres[0] - FOUR_PITCH / 2, ruleY, centres[centres.length - 1] + FOUR_PITCH / 2, ruleY, {
+    color: P.line,
+    width: WEIGHT,
+    alpha: head
+  });
+  cols.cells.forEach((cell, i) => {
+    const [name, color] = FOUR_NAMES[i], a = q * listArrive(t, things, i), ink = Math.max(q * (i === 2 ? PLACE : placeFor(color)), a), [markCell, nameCell] = cell.cells, x = markCell.x + markCell.ax, y = markCell.y + markCell.ay;
+    if (i) {
+      const divider = centres[i] - FOUR_PITCH / 2;
+      line(divider, ruleY, divider, nameCell.y + nameCell.h, {
+        color: P.line,
+        width: WEIGHT,
+        alpha: a
+      });
+    }
+    if (i === 0) factMark(x, y, { alpha: ink, size: FOUR_SIZE });
+    if (i === 1) personMark(x, y, { color, alpha: ink, size: FOUR_PERSON });
+    if (i === 2)
+      line(x, y, x + FOUR_ACT, y, {
+        color: P.ink,
+        width: WORK_TRACE_W,
+        alpha: ink * FOUR_ACT_TONE
+      });
+    if (i === 3) recordMark(x, y, FOUR_RECORD.w, FOUR_RECORD.h, { alpha: ink, color: P.evidence });
+    nameIn(name, nameCell, { color, alpha: a, set: "four" });
+  });
 }
 
 // picture/film/scenes/f01/scene.js
@@ -2368,9 +2455,16 @@ function caseStage(s, t, q) {
     dashed: ramp(t, first, 0.45)
   });
   beats(t, personX, personY, 50, [shown], { alpha: whoIn });
-  beats(t, docCell.x + docCell.w / 2, docCell.y + docCell.h / 2, 58, [at(s, "illustrative", { end: true })], {
-    alpha: vendorIn
-  });
+  beats(
+    t,
+    docCell.x + docCell.w / 2,
+    docCell.y + docCell.h / 2,
+    58,
+    [at(s, "illustrative", { end: true })],
+    {
+      alpha: vendorIn
+    }
+  );
   link(personX, person.y + person.h + WAY_PAD, left + card.w / 2, card.y, {
     route: "vhv",
     mid: (person.y + person.h + WAY_PAD + card.y) / 2,
@@ -2391,7 +2485,10 @@ function caseStage(s, t, q) {
   const correctedName = L("更正", "Corrected");
   nameIn(
     correctedName,
-    attach(boxAt(a, stretchTop, b - a, 0), nameBox(correctedName), { side: "above", gap: NAME_GAP }),
+    attach(boxAt(a, stretchTop, b - a, 0), nameBox(correctedName), {
+      side: "above",
+      gap: NAME_GAP
+    }),
     { color: P.unknown, alpha: q * arrive(t, corrected2) }
   );
   const againIn = q * arrive(t, republished);
@@ -2431,12 +2528,7 @@ var WIDE = chartOf({
 });
 function thenStage(s, t, q) {
   if (q <= 0) return;
-  const c = WIDE, [each, available, today, then] = ats(s, [
-    "each-time",
-    "available",
-    "today",
-    "then"
-  ]);
+  const c = WIDE, [each, available, today, then] = ats(s, ["each-time", "available", "today", "then"]);
   axes(c, q);
   correction(c, q, { published: 0.62 });
   const lit = at(s, "department"), pulse = Math.sin(Math.PI * Math.min(1, Math.max(0, (t - lit) / 1.2))), [wa, wb] = c.window;
@@ -2469,10 +2561,14 @@ function thenStage(s, t, q) {
     { color: P.authority, width: WEIGHT, alpha: decIn }
   );
   const decisionName = L("决策", "Decisions");
-  nameIn(decisionName, attach(boxAt(d1, under), nameBox(decisionName), { side: "below", gap: NAME_GAP }), {
-    color: P.authority,
-    alpha: decIn
-  });
+  nameIn(
+    decisionName,
+    attach(boxAt(d1, under), nameBox(decisionName), { side: "below", gap: NAME_GAP }),
+    {
+      color: P.authority,
+      alpha: decIn
+    }
+  );
   const rings = c.decisions.map(
     (x) => attach(boxAt(x, c.top), box(THEN_RING, THEN_RING), { side: "above", gap: THEN_RING_GAP })
   );
@@ -2491,10 +2587,14 @@ function thenStage(s, t, q) {
       { color: P.evidence, width: WEIGHT, alpha: ringIn, dash: [8, 7] }
     );
   const availableName = L("当时可得", "Available then");
-  nameIn(availableName, attach(rings[1], nameBox(availableName), { side: "above", gap: NAME_GAP }), {
-    color: P.evidence,
-    alpha: ringIn
-  });
+  nameIn(
+    availableName,
+    attach(rings[1], nameBox(availableName), { side: "above", gap: NAME_GAP }),
+    {
+      color: P.evidence,
+      alpha: ringIn
+    }
+  );
   const todayIn = q * arrive(t, today), thenIn = q * arrive(t, then), todayName = L("更正后的序列", "The corrected series"), last = rings[rings.length - 1], todayCell = attach(last, nameBox(todayName), { side: "right", gap: THEN_TODAY_GAP }), hang = Math.max(
     last.x + last.w + WAY_PAD,
     Math.min(todayCell.x + todayCell.w / 2, c.republished - 40)
@@ -2509,67 +2609,6 @@ function thenStage(s, t, q) {
   const middle = last.y + last.h / 2;
   line(from, middle, to, middle, { color: P.line, width: WEIGHT, alpha: thenIn });
   cross((from + to) / 2, middle, 26, { alpha: thenIn, width: WEIGHT });
-}
-var FOUR_DOC = box(180, 225);
-var FOUR_SIZE = 1.5;
-var FOUR_PERSON = 1.25 * FOUR_SIZE;
-var FOUR_RING_PAD = 15;
-var FOUR_RING_CLEAR = 13;
-var FOUR_LINE_GAP = 26;
-var FOUR_ROW_GAP = 31;
-var FOUR_PITCH = 360;
-var FOUR_RECORD = box(68 * FOUR_SIZE, 88 * FOUR_SIZE);
-var FOUR_ACT = 131;
-var FOUR_ACT_TONE = toneShare(P.muted);
-var FOUR_MARKS = [
-  factBox(FOUR_SIZE),
-  personBox(FOUR_PERSON),
-  { ...box(FOUR_ACT + WORK_TRACE_W, WORK_TRACE_W), ax: WORK_TRACE_W / 2, ay: WORK_TRACE_W / 2 },
-  recordBox(FOUR_RECORD.w, FOUR_RECORD.h)
-];
-var FOUR_NAMES = [
-  [L("事实", "Facts"), P.evidence],
-  [L("责任", "Responsibility"), P.authority],
-  // 行动's name carries the annotation tone, never the focus's ink: at ink it outshone the document and with the
-  // record's ink outline put three elements at the frame's brightest (the round-5 judge's B1: 44.3% of the frame's
-  // ≥ 197 pixels inside the focus box where §4 asks 97%). Its line is drawn apart (FOUR_ACT_TONE above).
-  [L("行动", "Action"), P.muted],
-  [L("证据", "Evidence"), P.evidence]
-];
-function fourStage(s, t, q) {
-  if (q <= 0) return;
-  const head = q * arrive(t, at(s, "guidelines")), apart = at(s, "apart"), ring3 = Math.hypot(FOUR_DOC.w, FOUR_DOC.h) / 2 + FOUR_RING_PAD, guideName = L("数据部门工作指南", "Data Department Work Guidelines"), guideDoc = documentBox(FOUR_DOC.w, FOUR_DOC.h), guideGroup = column([guideDoc, nameBox(guideName)], {
-    gap: ring3 - guideDoc.h / 2 + FOUR_RING_CLEAR,
-    align: "center"
-  }), cells = FOUR_NAMES.map(
-    ([name], i) => column([FOUR_MARKS[i], nameBox(name)], { gap: NAME_GAP, align: "center" })
-  ), colGroup = row(cells, { pitch: FOUR_PITCH, align: "bottom" }), height = guideGroup.h + FOUR_LINE_GAP + FOUR_ROW_GAP + colGroup.h, guide = place(guideGroup, { centerX: SCREEN.w / 2, y: STAGE_MIDDLE - height / 2 }), [docCell, guideNameCell] = guide.cells;
-  documentMark(docCell.x + docCell.ax, docCell.y + docCell.ay, FOUR_DOC.w, FOUR_DOC.h, {
-    alpha: head,
-    rows: 3
-  });
-  nameIn(guideName, guideNameCell, { alpha: head });
-  const ruleY = guide.y + guide.h + FOUR_LINE_GAP;
-  beats(t, docCell.x + docCell.w / 2, docCell.y + docCell.h / 2, ring3, [apart], { alpha: head });
-  const things = ats(s, ["facts", "responsibility", "action", "evidence"]), cols = place(colGroup, { centerX: SCREEN.w / 2, y: ruleY + FOUR_ROW_GAP }), centres = cols.cells.map((c) => c.x + c.w / 2);
-  line(centres[0] - FOUR_PITCH / 2, ruleY, centres[centres.length - 1] + FOUR_PITCH / 2, ruleY, {
-    color: P.line,
-    width: WEIGHT,
-    alpha: head
-  });
-  cols.cells.forEach((cell, i) => {
-    const [name, color] = FOUR_NAMES[i], a = q * listArrive(t, things, i), ink = Math.max(q * (i === 2 ? PLACE : placeFor(color)), a), [markCell, nameCell] = cell.cells, x = markCell.x + markCell.ax, y = markCell.y + markCell.ay;
-    if (i) {
-      const divider = centres[i] - FOUR_PITCH / 2;
-      line(divider, ruleY, divider, nameCell.y + nameCell.h, { color: P.line, width: WEIGHT, alpha: a });
-    }
-    if (i === 0) factMark(x, y, { alpha: ink, size: FOUR_SIZE });
-    if (i === 1) personMark(x, y, { color, alpha: ink, size: FOUR_PERSON });
-    if (i === 2)
-      line(x, y, x + FOUR_ACT, y, { color: P.ink, width: WORK_TRACE_W, alpha: ink * FOUR_ACT_TONE });
-    if (i === 3) recordMark(x, y, FOUR_RECORD.w, FOUR_RECORD.h, { alpha: ink, color: P.evidence });
-    nameIn(name, nameCell, { color, alpha: a, set: "four" });
-  });
 }
 scenes["01"] = function(s, t) {
   const first = voiceCut(s);
