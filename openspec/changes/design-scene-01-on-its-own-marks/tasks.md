@@ -25,8 +25,9 @@
       mark it names and the sentence that says it; a string with no mark is cut or its mark is drawn. Done when the
       list is recorded and every string has its mark and sentence. Regenerated at `e5de3683…`: 22 strings in each
       edition, each with its mark and sentence (`legible-zh.md`, `legible-en.md`).
-- [ ] 2.3 Caption band: every cue whole through scene 01 in the captioned edition. Done when measured over the band
-      as passes 035o–035s measured it.
+- [x] 2.3 Caption band: every cue whole through scene 01 in the captioned edition. Done when measured over the band
+      as passes 035o–035s measured it. Held on the r9 previews at `e5de3683…`: zh 13 cues and en 17, every cue whole
+      (`build/evidence/design-scene-01/band/r9/`).
 
 ## 3. The checks and the eye
 
