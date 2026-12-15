@@ -356,6 +356,10 @@ without these commits:
   the owner heard and said is kept verbatim in `build/evidence/design-scene-01/build-notes.md`.
 - `97c317b`: English 19.3's take released for a retake, after `check-sound` refused a swallowed phrase tail at its
   internal comma. The English soundtrack therefore differs at 19.3 from the take of the released edition.
+- `content/zh/voice-reference.json`, committed with this paragraph: the Chinese narration's converged voices from the
+  lane's `narrate-r4` (2026-12-14), which the current zh narrate, select and assemble records name and every picture
+  check of this Change ran on. It was held back while the narration settled and was then mistaken for another
+  session's file; committed so that the Change's head reproduces its build.
 
 `b4a6a60` corrects the README's account of what the release pages publish and of the engine the lock pins; it is a
 statement of fact read on both forges that day, unrelated to the picture.

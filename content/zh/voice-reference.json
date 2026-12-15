@@ -125,6 +125,11 @@
           "seed": 91789,
           "text_sha256": "6583c4a3fc07a4df9d49dbaa704695827f34d4c04f4e6c236bf559d99c0ebc0f",
           "spoken_sha256": "6583c4a3fc07a4df9d49dbaa704695827f34d4c04f4e6c236bf559d99c0ebc0f"
+        },
+        "5": {
+          "seed": 91789,
+          "text_sha256": "d8f43f8d97008ab6691982c18e1aab7bc08ca58c238a22f76f8dc27735f8d39d",
+          "spoken_sha256": "d8f43f8d97008ab6691982c18e1aab7bc08ca58c238a22f76f8dc27735f8d39d"
         }
       }
     },
@@ -184,15 +189,6 @@
           "run_on": {
             "spoken_text": "回测能否算作完成，由研究部的模型复核负责人验收；研究员是任务负责人。",
             "cut_sample": 150960
-          }
-        },
-        "2": {
-          "seed": 99713,
-          "text_sha256": "3d1abb3fc2d94aa188162e45bc2f941f601787f26998796ee689f2370c2ed266",
-          "spoken_sha256": "3d1abb3fc2d94aa188162e45bc2f941f601787f26998796ee689f2370c2ed266",
-          "run_on": {
-            "spoken_text": "把结果用于投资决策，是以后另一项用途决定：它涉及资金，属于高风险档，不在这项任务之内。",
-            "cut_sample": 149520
           }
         }
       }
@@ -288,6 +284,11 @@
             "spoken_text": "动手之前，必须先讲明承诺、负责人和完成条件；形式可以随风险缩小，信任链不能跳过任何一环。",
             "cut_sample": 73680
           }
+        },
+        "4": {
+          "seed": 226423,
+          "text_sha256": "28ee46ff85b59cc1793c6b0779909ca683610b4cd64436a6242f32516f7df719",
+          "spoken_sha256": "28ee46ff85b59cc1793c6b0779909ca683610b4cd64436a6242f32516f7df719"
         }
       }
     },
@@ -307,23 +308,10 @@
     },
     "16": {
       "groups": {
-        "1": {
+        "2": {
           "seed": 99721,
-          "text_sha256": "a601c042dd8e306d2bbceca37d4f5e8f18c758948687d63496e86ba22c2976b4",
-          "spoken_sha256": "a601c042dd8e306d2bbceca37d4f5e8f18c758948687d63496e86ba22c2976b4",
-          "run_on": {
-            "spoken_text": "调用智能体的人，对它的背景、权限、核验和结果负责。",
-            "cut_sample": 171600
-          }
-        },
-        "5": {
-          "seed": 107640,
-          "text_sha256": "c55a6ed30c6a635806d58fba2cbc100746cf71a5024e5e5f4934b4620d334b76",
-          "spoken_sha256": "c55a6ed30c6a635806d58fba2cbc100746cf71a5024e5e5f4934b4620d334b76",
-          "run_on": {
-            "spoken_text": "比对还在进行，报告的发布窗口已经临近。",
-            "cut_sample": 146640
-          }
+          "text_sha256": "dabea343348805cc18aa31118c931dddb72206297e377e33b366105767b7b8e3",
+          "spoken_sha256": "dabea343348805cc18aa31118c931dddb72206297e377e33b366105767b7b8e3"
         }
       }
     },
@@ -476,6 +464,33 @@
     },
     "29": {
       "groups": {}
+    },
+    "19": {
+      "groups": {
+        "2": {
+          "seed": 99724,
+          "text_sha256": "dffcdbe39c2919c97dd488a60ca02b05c7102e3bafaaff67091da479665306bf",
+          "spoken_sha256": "dffcdbe39c2919c97dd488a60ca02b05c7102e3bafaaff67091da479665306bf"
+        }
+      }
+    },
+    "21": {
+      "groups": {
+        "2": {
+          "seed": 99726,
+          "text_sha256": "ec8c175ade212519221b4497eecd5ad66844b93008c9e2e529319777437ef295",
+          "spoken_sha256": "ec8c175ade212519221b4497eecd5ad66844b93008c9e2e529319777437ef295"
+        },
+        "3": {
+          "seed": 321458,
+          "text_sha256": "80e1f0df8bba1e5219476fde6420ea3842179c66f914ff48781c3a6b206ff001",
+          "spoken_sha256": "80e1f0df8bba1e5219476fde6420ea3842179c66f914ff48781c3a6b206ff001",
+          "run_on": {
+            "spoken_text": "另一部分日期，研究部没有存下当时的交付；智能体按委托在那里停下，其余的比对照常完成。",
+            "cut_sample": 208080
+          }
+        }
+      }
     }
   }
 }
