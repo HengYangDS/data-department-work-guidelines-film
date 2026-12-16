@@ -6,6 +6,13 @@ All notable changes to the DDWG introduction films and their build are recorded 
 
 ### Changed
 
+- **ETHOS is selected through its GitHub pin** (OpenSpec Change `pin-ethos-through-github`). The
+  `http:ethos` table copied from the release packet leaves `.config/mise/config.toml`, and
+  `"github:HengYangDS/ethos" = "0.2.0-beta.15"` with `locked_verify_provenance = true` takes its
+  place. The version does not move; `mise lock` wrote each platform's entry with `provenance =
+"github-attestations"` and the digests the table held, and a forced install with no token
+  verified the release's GitHub artifact attestation. Adoption no longer reads the selection as a
+  conflict. No film, script, picture or gate changes.
 - The repository runs ETHOS 0.2.0-beta.15 instead of 0.2.0-beta.14, pinned by the release's Linux
   and macOS rows. From this release on, `ethos land --release` takes no `--tag` and derives the tag
   name from `VERSION`, so the next release runs it without one. `uv.lock` again excludes Windows,
