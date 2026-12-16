@@ -29,7 +29,10 @@
       conflict, and what the install verified. Done when `npm run format:markdown:check` passes.
       The entry is under `Changed`; the check's Prettier reported "All matched files use Prettier
       code style!" on `CHANGELOG.md` and `openspec/changes/*/*.md`.
-- [ ] 2.2 Run the repository's check on the lane head. Done when `mise run check` passes.
+- [x] 2.2 Run the repository's check on the lane head. Done when `mise run check` passes.
+      `mise run check` on `46852a5` under host ticket `pin-ethos-through-github-check` exited 0 at
+      22:11 (+08:00): dependency check clean, `npm test` 44 tests (37 pass, 7 skip), the Markdown
+      check clean, pytest 15 passed. Log `build/evidence/pin-ethos-through-github/log-check-1.txt`.
 
 ## Workflow follow-up
 
