@@ -2,14 +2,14 @@
 
 On 16 December 2026 the repository owner decided that the engine and the three films keep GitHub
 alone, as filmkit's Change `keep-github-alone` records, and on 19 December 2026 the owner confirmed
-for this repository that its GitLab publication peer is deleted. This replaces, for this
-repository, the decision of 4 November 2026 that the films are also published on GitLab, which the
-owner restated for this film on 14 November 2026. Read on 19 December 2026, the film's GitLab
-project no longer exists: GitLab answers 404 for it by path and by its project id, and the checkout
-has only the `github` remote. `.ethos/release.toml` still declares a `gitlab` publication peer, the
-CI declaration still projects a GitLab pipeline, and the runner prerequisites still name a GitLab
-runner. ETHOS reads every declared peer as a place to publish, so `ethos publish` refuses unless it
-is told to skip that peer, and the tree carries a CI file that no forge runs.
+for this repository that its GitLab publication peer is deleted. This replaces the owner's
+decision of 14 November 2026 that this film is also published on GitLab. Read on 19 December 2026,
+the film's GitLab project no longer exists: GitLab answers 404 for it by path and by its project
+id, and the checkout has only the `github` remote. `.ethos/release.toml` still declares a `gitlab`
+publication peer, the CI declaration still projects a GitLab pipeline, and the runner prerequisites
+still name a GitLab runner. ETHOS reads every declared peer as a place to publish, so
+`ethos publish` refuses unless it is told to skip that peer, and the tree carries a CI file that no
+forge runs.
 
 ## What Changes
 
