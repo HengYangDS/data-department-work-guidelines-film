@@ -2,7 +2,7 @@
 
 ## 1. Measured base (read-only)
 
-- [ ] 1.1 On the published composition (`98723e1d…`, 2.0.0's scene 01), measure and record: the fog's brightest trace
+- [x] 1.1 On the published composition (`98723e1d…`, 2.0.0's scene 01), measure and record: the fog's brightest trace
       as a share of the focus; the case stage's marks against clause 4's two measures; the four stage's opening span
       with no drawn statement; the film's words per frame and accents per frame. Done when each number sits beside its
       finding in `design.md`, read from the paint dumps and the check, not from a still by eye.

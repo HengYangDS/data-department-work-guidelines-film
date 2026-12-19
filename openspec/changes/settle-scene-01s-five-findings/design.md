@@ -94,9 +94,37 @@ before 25.9 s (the then stage), and the still's other second colour is `line` �
 researcher's connector draw it — which rule 3 does not count as an accent.
 
 §九 allows four words a frame and rule 3 one accent: the case stage is over by four or five words, the then and four
-stages by one word and by two and one accents. The pixel measures — the fog's lightest trace, the case stage's pixels at
-85% of the focus and the four stage's opening — need rendered frames and are read from the whole-film build of this
-lane's composition.
+stages by one word and by two and one accents.
+
+### Measured on the rendered build of `98723e1d…`
+
+The pixel measures are read on the lane's whole-film builds of the passed composition (zh
+`build/artifacts/film/zh/render-picture/06d852f79f67a068/ddwg-final-picture.mp4`, en
+`build/artifacts/film/en/render-picture/23ca8d3812d4a277/ddwg-final-picture.mp4`; 3840×2160, 60 fps, both recorded
+under composition `98723e1d…`), each at the round-5 still's second. The film-wide counts are read on the check's own
+records of that composition (`build/runtime/work/picture-gates/check-picture/2338ed583e3e82c2/zh` and
+`…/bd50d424a83b6f10/en`). The luma is the judge's (0.2126R + 0.7152G + 0.0722B) and the focus is ink `#ECE8DF` at
+L 232.2; a threshold is a share of that 232.2, not of the frame's own peak, because the MP4's 4:2:0 encoding lifts the
+brightest pixel a few points (to 246 at 1080p and 239 at 4K). Each frame is read twice: downscaled to 1920×1080, the
+still size the judge measured, and at native 3840×2160. Accents are the marks painted in a role colour (`#79B1D1`,
+`#C2A668`, `#C9785C`) above alpha 0.35, counted on the composition's paint stream at every 1/30 s frame of the
+assembled timelines.
+
+| finding                                        | measure                                                                                      | zh                                                                                                                           | en                                                                                                                |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| B2, field: the fog (work stage, 42.0 / 36.5 s) | brightest pixel in the fog, share of the focus                                               | L 115.7 = 49.8% at 1080p; L 116.9 = 50.3% at 4K                                                                              | L 115.5 = 49.8% at 1080p; L 116.9 = 50.3% at 4K                                                                   |
+| B2, case stage (21.0 / 18.5 s)                 | pixels at ≥ 85% of the focus (L 197.4) inside the chart-and-card row box, 300–1600 × 430–730 | 1 953 of 4 410 = 44.3% at 1080p; 8 756 of 19 078 = 45.9% at 4K                                                               | 1 953 of 4 410 = 44.3% at 1080p; 8 755 of 19 077 = 45.9% at 4K                                                    |
+|                                                | brightest pixel outside the row box                                                          | L 244.2 at 1080p; L 239.1 at 4K                                                                                              | L 244.2 at 1080p; L 238.4 at 4K                                                                                   |
+|                                                | pixels at or above 74% of the focus (L 171.8), at 1080p                                      | 5 861                                                                                                                        | 5 965                                                                                                             |
+| B3, four stage opening (cut 43.13 / 37.50 s)   | span with no drawn statement: cut to the first name                                          | 2.04 s, to 事实 at 45.17 s (check trace; 2.17 s to 45.3 s in the dump); the check's dip 43.13–45.10 s = 1.97 s at floor 0.10 | 3.13 s, to Facts at 40.63 s (check trace; 3.30 s to 40.8 s in the dump); dip 37.50–39.47 s = 1.97 s at floor 0.16 |
+| M3, words per frame (film-wide)                | drawn legible strings at a frame, the caption line left out                                  | max 32 at 263.07 s (scene 05); 37 878 of 52 291 frames (72.4%) over four; scene 01's max 10                                  | max 41 at 337.53 s (scene 07); 36 680 of 49 261 frames (74.5%) over four; scene 01's max 10                       |
+| M4, accents per frame (film-wide)              | distinct role colours painted at a frame                                                     | max 3, first at 25.9 s; frames at 0 / 1 / 2 / 3 accents: 10 458 / 22 861 / 13 602 / 5 370; 18 972 (36.3%) over one           | max 3, first at 22.7 s; 0 / 1 / 2 / 3: 9 530 / 21 220 / 13 633 / 4 878; 18 511 (37.6%) over one                   |
+
+M3 counts the check's `label`, `marker`, `chapter` and `title` rows of `texts.tsv`; its `caption` row is the narration
+line and is left out, as the judge's count leaves it out. M4 counts a role colour when any mark paints it above alpha
+0.35. Both M3 and M4 read the film, not only scene 01: the fog's 49.8–50.3% and the case stage's 44.3–45.9% inside
+its focus against clause 4's 97%, and the case stage's brightest pixel outside it at L 239–244 against the 74% ceiling,
+are the findings this Change settles.
 
 ## Risks / Trade-offs
 
