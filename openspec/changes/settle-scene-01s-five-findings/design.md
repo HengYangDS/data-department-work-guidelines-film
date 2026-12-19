@@ -53,6 +53,16 @@ the focus's frame or take the role tone at 72% where the family already puts the
 reaches 74%. Which of the two each mark takes is the stage's own reading of its sentence; the measure decides whether
 the choice holds.
 
+**Applied.** The researcher's person mark and the vendor's page both stood at ink outside the focus, and the beats
+their words set off repeated that ink. The researcher takes the authority amber `#C2A668`, the tone the family gives
+a person (`authorityColumns`, the four stage's 责任); the vendor's page takes the evidence blue `#79B1D1`, the tone
+`recordMark` carries beside a brighter focus and the observed series carries in 01.6; both beats take their mark's
+colour. Neither mark moves. On the stills of the settled modules (zh 21.0 s, en 18.5 s, drawn on Skia), the focus is
+the price wave: inside the row box 300–1600 × 430–730 lie 2 019 of 2 081 pixels at 85% of ink (97.0%), and the 62
+outside are the wave's own stroke at its left edge and lowest point. With the focus box declared to include that
+stroke (298–1082 × 430–738), 2 081 of 2 081 lie inside (100%) and the brightest pixel outside reads L 167.5 =
+72.1% of ink, the authority amber of the researcher's head; both editions measure the same.
+
 ### Decision 4: the four stage is drawn as its sentence — no legend, no folded page, no dash for 「行动」
 
 The four stage states a sentence with four parts; a legend sets four rows beside four marks, a folded page draws a

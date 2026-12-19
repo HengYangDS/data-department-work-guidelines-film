@@ -100,7 +100,9 @@ function caseStage(s, t, q) {
     [personCell, personNameCell] = person.cells,
     personX = personCell.x + personCell.ax,
     personY = personCell.y + personCell.ay;
-  personMark(personX, personY, { alpha: whoIn, size: CASE_PERSON });
+  // Outside the focus, the marks that name the case take the family's role tones: the researcher in the authority
+  // amber (`authorityColumns`, the four stage's 责任), the vendor's page as the evidence it holds, in blue.
+  personMark(personX, personY, { color: P.authority, alpha: whoIn, size: CASE_PERSON });
   nameIn(personName, personNameCell, { alpha: whoIn });
   // The series as published, on its axes, named as the chart's title. Where the backtest is said first (English), the
   // series comes in on "strategy", within its clause and under a second before "historical prices", so the card can
@@ -140,6 +142,7 @@ function caseStage(s, t, q) {
     ),
     [docCell, vendorNameCell] = vendorGroup.cells;
   documentMark(docCell.x + docCell.ax, docCell.y + docCell.ay, CASE_DOC.w, CASE_DOC.h, {
+    color: P.evidence,
     alpha: vendorIn,
     rows: 2,
   });
@@ -160,7 +163,7 @@ function caseStage(s, t, q) {
     dashed: ramp(t, first, 0.45),
   });
   // "The guidelines' illustration": its own figures, the researcher and then the vendor, beat as it is said.
-  beats(t, personX, personY, 50, [shown], { alpha: whoIn });
+  beats(t, personX, personY, 50, [shown], { color: P.authority, alpha: whoIn });
   beats(
     t,
     docCell.x + docCell.w / 2,
@@ -168,6 +171,7 @@ function caseStage(s, t, q) {
     58,
     [at(s, "illustrative", { end: true })],
     {
+      color: P.evidence,
       alpha: vendorIn,
     },
   );

@@ -2401,7 +2401,7 @@ function caseStage(s, t, q) {
     column([personBox(CASE_PERSON), nameBox(personName)], { gap: NAME_GAP, align: "center" }),
     { centerX: SCREEN.w / 2, y: CASE_HEADER_TOP }
   ), [personCell, personNameCell] = person.cells, personX = personCell.x + personCell.ax, personY = personCell.y + personCell.ay;
-  personMark(personX, personY, { alpha: whoIn, size: CASE_PERSON });
+  personMark(personX, personY, { color: P.authority, alpha: whoIn, size: CASE_PERSON });
   nameIn(personName, personNameCell, { alpha: whoIn });
   const strategy = s.words.find((w) => w.text.replace(/\W/g, "") === "strategy"), chartAt = run < prices && strategy ? strategy.start : prices - 0.4, chartIn = q * arrive(t, chartAt), fixed = arrive(t, corrected2);
   axes(c, chartIn);
@@ -2426,6 +2426,7 @@ function caseStage(s, t, q) {
     { x: c.x0, y: CASE_HEADER_TOP }
   ), [docCell, vendorNameCell] = vendorGroup.cells;
   documentMark(docCell.x + docCell.ax, docCell.y + docCell.ay, CASE_DOC.w, CASE_DOC.h, {
+    color: P.evidence,
     alpha: vendorIn,
     rows: 2
   });
@@ -2438,7 +2439,7 @@ function caseStage(s, t, q) {
     on: ramp(t, used, at(s, "used", { end: true }) - used),
     dashed: ramp(t, first, 0.45)
   });
-  beats(t, personX, personY, 50, [shown], { alpha: whoIn });
+  beats(t, personX, personY, 50, [shown], { color: P.authority, alpha: whoIn });
   beats(
     t,
     docCell.x + docCell.w / 2,
@@ -2446,6 +2447,7 @@ function caseStage(s, t, q) {
     58,
     [at(s, "illustrative", { end: true })],
     {
+      color: P.evidence,
       alpha: vendorIn
     }
   );
