@@ -26,7 +26,7 @@
 
 ## 4. M3 and M4: the owner's decisions
 
-- [ ] 4.1 Count words per frame and accents per frame exactly, with the cost of each way out in the picture and in the
+- [x] 4.1 Count words per frame and accents per frame exactly, with the cost of each way out in the picture and in the
       narration's timing. Done when the numbers and the options are one question in the next full report, and no picture
       has changed for them.
 

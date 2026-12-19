@@ -167,6 +167,28 @@ line and is left out, as the judge's count leaves it out. M4 counts a role colou
 its focus against clause 4's 97%, and the case stage's brightest pixel outside it at L 239–244 against the 74% ceiling,
 are the findings this Change settles.
 
+### M3 and M4 on the settled composition, and the ways out put to the owner
+
+On the settled composition (`492aa57b…`, HEAD `cd9e84f`) M3 is unchanged from the passed composition: zh max 32 words
+at 263.07 s (scene 05), 37 878 of 52 291 frames (72.4%) over four; en max 41 at 337.53 s (scene 07), 36 680 of
+49 261 (74.5%) over four; all 29 scenes in both editions hold frames over four; scene 01 max 10 (zh 21.1 s, en
+17.9 s), 914 of 1 465 zh frames (62%) and 840 of 1 312 en frames (64%) over four. The excess over four, summed as
+words − 4 over frames, is 194 022 word-frames (≈ 6 467 s) zh and 211 492 (≈ 7 050 s) en; scene 01's share is 2 637
+(≈ 88 s) zh and 2 250 (≈ 75 s) en. M4 moves slightly in scene 01, where the case stage's person and page now carry
+their role tones (task 2.2): zh frames at 0 / 1 / 2 / 3 accents 10 247 / 22 624 / 13 640 / 5 780, so 19 420 (37.1%,
+≈ 647 s) over one, the first three-accent frame at 9.07 s; en 9 336 / 21 048 / 13 661 / 5 216, 18 877 (38.3%,
+≈ 629 s) over one, the first at 8.30 s; scene 01 holds 860 zh and 743 en frames over one, at most 3.
+
+The ways out put to the owner, each with its cost in the picture and in the narration's timing (no picture changes
+for them):
+
+| way out                                                                   | picture                                                                                                                                                                                                                                                                                | narration timing                                                                       |
+| ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| keep the film as drawn; record the deviation                              | none; the film stays over §九 and rule 3 film-wide                                                                                                                                                                                                                                     | none                                                                                   |
+| set the two rules to the film's practice, as D-193 set the structure tier | none; §九's four words and rule 3's one accent become the film's own: a name per thing named, on its word and kept while the stage lasts; the three role colours                                                                                                                       | none                                                                                   |
+| redraw to the rules, next edition                                         | names beyond four leave early or are not drawn (≈ 6 467 s zh / ≈ 7 050 s en of label-time removed; the four stage's last frames, six words, come to four); accents: ≈ 647 s zh / ≈ 629 s en of frames lose a role colour, one accent colour film-wide or the other roles' marks at ink | none                                                                                   |
+| rewrite the narration, next edition                                       | names still have to retire: the four stage's sentence alone names five                                                                                                                                                                                                                 | re-recorded; the edition lasts as long as its narration (today zh 1 743 s, en 1 642 s) |
+
 ### The settled composition and its check
 
 The settled composition is `picture/film.js` sha256
