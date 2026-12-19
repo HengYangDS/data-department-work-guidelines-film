@@ -170,10 +170,13 @@ are the findings this Change settles.
 ### The settled composition and its check
 
 The settled composition is `picture/film.js` sha256
-`ee57beae97a54dc71bb139542d7a349d7c479b175b97e17cb0c0c0998af5a054` (HEAD `5da0a2d`). On it `check-picture` passes
-both editions with no gated finding: zh pass, 52291 frames (`build/runtime/work/picture-gates/check-picture/8bd14d29b0505ec8/zh/`);
-en pass, 49261 frames (`build/runtime/work/picture-gates/check-picture/f3256238cc0e4ce3/en/`); host ticket
-`check-picture-r4`, exit 0 (`tickets.md`).
+`492aa57b79e7bbc2dc814d6d9976eaeee7e6fba7ea453ef7f11eac30522b3efd` (HEAD `5dd7161`, with the act stroke starting at
+the leader's end, Decision 4). On it `check-picture` passes both editions with no gated finding: zh pass, 52291 frames
+(`build/runtime/work/picture-gates/check-picture/53cdc0cf43ed5218/zh/`); en pass, 49261 frames
+(`build/runtime/work/picture-gates/check-picture/76c05b45b91dec15/en/`); host ticket `check-picture-r5`, exit 0
+(`tickets.md`). The motion preview at the same composition passes both editions with no gated finding: zh pass, 1471
+frames (ticket `preview-zh-r2`), en pass, 1321 frames (ticket `preview-en-r2`). Each records one emptying dip, the
+work opening (zh 35.57–37.53 s, en 30.60–32.57 s, floor 0.12), Decision 2's measured cost; none at the four stage.
 
 ## Risks / Trade-offs
 
