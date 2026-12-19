@@ -28,11 +28,11 @@ All notable changes to the DDWG introduction films and their build are recorded 
 
 ### Removed
 
-- **GitLab is no longer a forge of the film** (OpenSpec Change `keep-github-alone`). The release
-  record declares GitHub as its one publication peer, the CI declaration projects GitHub's job
-  alone, and `.gitlab-ci.yml` and the GitLab runner's prerequisites are gone, by the repository
-  owner's decision of 19 December 2026. GitHub's CI file does not change, and no film, script,
-  picture or gate changes.
+- **GitLab is no longer a forge of the film** (OpenSpec Change `keep-github-alone`). By the
+  repository owner's decisions of 16 and 19 December 2026, `.ethos/release.toml` declares GitHub as
+  the one publication peer, the CI declaration projects GitHub's job alone, and `.gitlab-ci.yml`
+  and the GitLab runner's prerequisites are gone. GitHub's CI file does not change, and no film,
+  script, picture or gate changes.
 
 ### Fixed
 
