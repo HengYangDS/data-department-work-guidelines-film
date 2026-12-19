@@ -45,6 +45,16 @@ stills show them. The measure is clause 4's, on both editions' stills of the sam
 Rests on: `scene01-{zh,en}-r11.json` (the paint dumps of the passed composition `98723e1d…`) for the fog's present
 value; `picture/film/scenes/f01/` for where the fog is drawn.
 
+**Measured cost: the motion audit's emptying dip at the work opening.** The motion audit weighs a frame as
+Σ min(600, max(4, √area)) × level / 255 over its marks. As twenty strokes the fog was twenty marks (side 284–379 px,
+level 58–86) weighing 1 595 at the opening; as one stroke it is one mark (480 × 480, level 86) weighing 161, and the
+opening frame weighs 193 (the fog, the climb and the trace at 3 each, 信号 at 25) against the then stage's 1 306–1 556
+in the two seconds before the cut. The audit therefore records one emptying dip, the scene's only one: zh
+35.57–37.53 s, en 30.60–32.57 s (1.97 s, floor 0.12); round 5 recorded none there because the fog's twenty strokes
+carried that weight. It is a recorded notice, not a gate: `check-picture` and `preview` pass with no gated finding,
+and task 2.1's Done-when is met on the stills. The dip is put to the owner with M3 and M4; it is not fixed by raising
+the fog past the field tier.
+
 ### Decision 3: the case stage's marks come inside its focus
 
 The case stage draws its marks at ink while its focus is the price wave, so the marks sit outside the focus at 100%
