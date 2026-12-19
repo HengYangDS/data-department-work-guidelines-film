@@ -2342,7 +2342,7 @@ function fourStage(s, t, q) {
         ctx.lineTo(x1 + FOUR_LEAD, y);
       }
     },
-    { color: P.line, width: WEIGHT, alpha: lead }
+    { color: P.line, width: WEIGHT, alpha: lead, cap: "butt" }
   );
   const aFacts = q * listArrive(t, things, 0), fact = factBox(FOUR_SIZE);
   factMark(leftX, top, { alpha: aFacts, size: FOUR_SIZE });
@@ -2358,11 +2358,12 @@ function fourStage(s, t, q) {
     alpha: aResp,
     set: "four"
   });
-  const aAct = q * listArrive(t, things, 2), grow = ramp(t, things[2] - 0.15, 0.5);
-  line(x1, top, x1 + FOUR_ACT * grow, top, {
+  const aAct = q * listArrive(t, things, 2), grow = ramp(t, things[2] - 0.15, 0.5), actX = x1 + FOUR_LEAD;
+  line(actX, top, actX + (FOUR_ACT - FOUR_LEAD) * grow, top, {
     color: P.ink,
     width: WORK_TRACE_W,
-    alpha: aAct * FOUR_ACT_TONE
+    alpha: aAct * FOUR_ACT_TONE,
+    cap: "butt"
   });
   nameIn(
     FOUR_NAMES[2][0],

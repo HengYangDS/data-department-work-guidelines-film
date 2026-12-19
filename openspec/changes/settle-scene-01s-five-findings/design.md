@@ -86,6 +86,14 @@ speech (`frame-audit.mjs` `thin_during_speech`: scene paints above 25% alpha; re
 37.50–39.43 s). The rules are now two strokes, rows 0–1 and rows 2–6, so the opening stands at three firm paints and
 the row every later item name can reach stays inside the mark the guide name names.
 
+**Revised a third time, after the judge's round 6 (19 December 2026) found the act doubled over the leader.** The act
+stroke started at the block's edge (x 1560) on top of the top-right leader, and ink at alpha 0.6875 over the line
+composited to L 195.4 (84.1% of ink) for 271 px outside the focus, over clause 4's 74% ceiling (L 171.8). The
+top-right leader is now the act's first 90 px in the structure line, and the act's ink starts at the leader's square
+end (x 1650) with a square end of its own, so the stroke is painted once: on the stills the leader reads L 114.8 and
+the act L 164.9 (71.0% of ink), and no pixel outside the focus reaches 74%. The name stays centred at x 1692 under the
+stroke.
+
 Open until stills: which of the four parts takes the focus and which relations the structure carries. The stills and
 an independent judge's verdict come before the owner (Decision 1's last measure).
 

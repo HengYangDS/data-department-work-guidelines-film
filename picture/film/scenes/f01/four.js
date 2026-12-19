@@ -28,8 +28,10 @@ import { WORK_TRACE_W } from "./work.js";
  * responsible person) on the left, read down; 行动 and 证据 on the right, read down. 「行动」 is the guidelines' own
  * row continuing out of the block as a stroke that runs on to the frame's action safe (x 1824), the furthest any
  * stroke may go (the work stage's leaving line ends there too), so it is bound to the text it leaves and never floats.
- * The rows and the leaders are each drawn in one stroke call, so the block is one mark with one name, never a set of
- * unnamed rules (the seat check, 19 December). Facts and evidence take the evidence blue, the
+ * Its first 90 px are the top-right leader; its ink starts where the leader's square end stops (x 1650), so the
+ * stroke is never painted twice: ink over the leader read 84% of ink outside the focus (judge round 6, F1).
+ * The rows are two strokes and the leaders one, so no rule stands as an unnamed mark (the seat check, 19 December).
+ * Facts and evidence take the evidence blue, the
  * responsible person the authority amber, and the act its name's muted tone: no mark outside the focus rises above
  * 74% of its ink (§4). The stage is composed from its marks' boxes and their relations; only its declared sizes are
  * numbers here. */
@@ -43,7 +45,7 @@ const FOUR_TEXT = box(1200, 456), // the guidelines' text: the stage's focus (26
   FOUR_SIZE = 1.5, // the marks at this share of their own drawing
   FOUR_PERSON = 1.25 * FOUR_SIZE, // the responsible person, a quarter larger than the other marks' share
   FOUR_RECORD = box(68 * FOUR_SIZE, 88 * FOUR_SIZE), // the evidence's record: its page
-  FOUR_ACT = 264, // the act's stroke: from the block's edge (x 1560) to the action safe (x 1824)
+  FOUR_ACT = 264, // the act's stroke, from the block's edge (x 1560) to the action safe (x 1824); its ink starts at x1 + FOUR_LEAD
   FOUR_ACT_TONE = toneShare(P.muted), // the act's stroke: ink at its name's tone
   FOUR_ITEM_X = 220, // the left items' centre; the right items' centre mirrors it about the frame's middle
   FOUR_NAMES = [
@@ -95,7 +97,8 @@ export function fourStage(s, t, q) {
   stroke(rules(2, FOUR_ROWS), { color: P.ink, width: FOUR_ROW_W, alpha: q });
   nameIn(guideName, guideNameCell, { alpha: q });
   // "Tell apart": the two rows that reach the block's edges reach on, standing before the four places. One stroke,
-  // so the four leaders are no repeated set waiting each for a name of its own.
+  // so the four leaders are no repeated set waiting each for a name of its own. Square ends: the top-right leader
+  // meets the act's ink at x 1650 without overlapping it.
   const lead = q * ramp(t, apart - 0.15, 0.4);
   stroke(
     () => {
@@ -106,7 +109,7 @@ export function fourStage(s, t, q) {
         ctx.lineTo(x1 + FOUR_LEAD, y);
       }
     },
-    { color: P.line, width: WEIGHT, alpha: lead },
+    { color: P.line, width: WEIGHT, alpha: lead, cap: "butt" },
   );
   // 事实: the observed point, at the top-left stub's end.
   const aFacts = q * listArrive(t, things, 0),
@@ -126,13 +129,16 @@ export function fourStage(s, t, q) {
     alpha: aResp,
     set: "four",
   });
-  // 行动: the guidelines' row leaves, drawn on to the frame's action safe and no further.
+  // 行动: the guidelines' row leaves, drawn on to the frame's action safe and no further. The top-right leader is
+  // its first 90 px; the ink starts at the leader's square end, so the two never overlap (judge round 6, F1).
   const aAct = q * listArrive(t, things, 2),
-    grow = ramp(t, things[2] - 0.15, 0.5);
-  line(x1, top, x1 + FOUR_ACT * grow, top, {
+    grow = ramp(t, things[2] - 0.15, 0.5),
+    actX = x1 + FOUR_LEAD;
+  line(actX, top, actX + (FOUR_ACT - FOUR_LEAD) * grow, top, {
     color: P.ink,
     width: WORK_TRACE_W,
     alpha: aAct * FOUR_ACT_TONE,
+    cap: "butt",
   });
   nameIn(
     FOUR_NAMES[2][0],
