@@ -29,5 +29,7 @@ its own host ticket.
 
 - [x] 3.1 Run `git grep -il gitlab` on the lane head. Done when it lists exactly `CHANGELOG.md`,
       the archived Changes and this Change's own files. It lists exactly those at `4aae29b`.
-- [ ] 3.2 Run the repository's check `mise run check` on the lane head under a host ticket. Done
-      when it passes.
+- [x] 3.2 Run the repository's check `mise run check` on the lane head under a host ticket. Done
+      when it passes. It passed at `246b00f` on 19 December 2026 under host ticket
+      `01797664702739396000-53707-1e85cd2c2453e147` (exit 0): 44 Node tests (37 passed, 7 skipped,
+      0 failed), the Markdown format check passed, and 15 pytest tests passed.
