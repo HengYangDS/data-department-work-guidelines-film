@@ -30,5 +30,7 @@ Every command here is light. No task changes a film source, build, test, gate or
 
 ## 3. Check
 
-- [ ] 3.1 Run the repository's check `mise run check` on the lane head. Done when it passes and the
-      Markdown format check is clean.
+- [x] 3.1 Run the repository's check `mise run check` on the lane head. Done when it passes and the
+      Markdown format check is clean. Passed on `6df83db` under a host ticket at 11:57 (+08:00):
+      dependency check clean, `npm test` 44 tests (37 pass, 7 skip), the Markdown check clean,
+      pytest 15 passed. Log `build/evidence/state-the-version-once/log-check-2.txt`.
