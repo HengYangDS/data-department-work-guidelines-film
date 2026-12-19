@@ -43,15 +43,14 @@ const WORK_FIELD_LEFT = 180,
   WORK_FIELD_H = 500, // tall enough to hold the stage's opening on its own (§8: 40% of the frame's height)
   WORK_FIELD_GATHER = 180, // the gather point's drop below the fog's top
   WORK_FIELD_STEP = 3, // a reading's sample step along the fog's width
-  // The readings' own alphas, 30% to 50%, in the structure tone (P.line): the brighter ones cross the frame's lit
-  // threshold, so the fog holds weight of its own beside the member. Scattered by design — readings do not stand in a
-  // gradient. One reading each: the fog is many readings, not a texture. Measured at the round-5 judge (2026-12-15),
-  // the brightest trace reads L 113.0, 48.7% of the member's ink: inside the structure tier the owner kept (D-193), above
-  // §4's 40% field tier, which is the owner's to settle (design.md, round 5, B2), not this file's.
-  WORK_FIELD_ALPHA = [
-    0.5, 0.34, 0.42, 0.3, 0.46, 0.38, 0.5, 0.32, 0.44, 0.36, 0.48, 0.3, 0.4, 0.34, 0.46, 0.38, 0.5,
-    0.32, 0.42, 0.36,
-  ],
+  WORK_FIELD_READINGS = 20, // the readings the fog holds: one per band of the block, each its own stretch of the closes
+  // The readings' one tone, in the structure colour P.line: the field tier (§4: the field comes to or under 40% of the
+  // focus, one tone per tier). The structure compensation in stroke() (1 - (1 - a)^2) puts one reading at 0.75, L 90.8,
+  // 39.1% of ink 232.2. All twenty readings are stroked in one call so that a crossing and the gather point, where every
+  // reading meets, are painted once: as twenty separate strokes the overlapping readings built up to the line's own tone
+  // (L 115.7 at 1080p, 49.8% of the focus, the round-5 judge's B2). A lower alpha for the shallower readings was the
+  // alternative and cannot hold: any two tones that cross sum past 40%.
+  WORK_FIELD_TONE = 0.5,
   WORK_SPAN = 1000, // the member, head to tail
   WORK_BEAM_H = 56, // its section (§5: short side 48 px, area 1.5%)
   WORK_SEAMS = 2, // the plies it is laid in, drawn as seams of ground across its section until 可以依靠 fuses them
@@ -90,11 +89,11 @@ function fieldOf({ x: x0, y: y0, w, h }, gy) {
   const key = [x0, y0, w, h, gy].join();
   if (fields.has(key)) return fields.get(key);
   const x1 = x0 + w,
-    n = WORK_FIELD_ALPHA.length,
+    n = WORK_FIELD_READINGS,
     xs = [];
   for (let x = x0; x < x1; x += WORK_FIELD_STEP) xs.push(x);
   xs.push(x1);
-  const field = WORK_FIELD_ALPHA.map((_, k) => {
+  const field = Array.from({ length: n }, (_, k) => {
     const a = 300 + k * 47,
       b = a + 460,
       read = xs.map((x) => [x, priceAt(a + ((x - x0) / (x1 - x0)) * (b - a))]);
@@ -158,8 +157,14 @@ export function workStage(s, t, q) {
   // the gather point, so the fog is one gesture: readings entering, and becoming the judgment. Every one crosses the
   // others on the way, as readings do; none runs the frame's width, as no reading does. The cut brings them whole: a fade
   // of their own leaves 0.13 s of too little ink on a frame in speech, which the frame audit reads as a thin frame.
-  fieldOf(fog, gatherY).forEach((points, k) =>
-    path(points, { color: P.line, width: WORK_TRACE_W, alpha: q * WORK_FIELD_ALPHA[k] }),
+  // The twenty readings are one path of one stroke: a crossing and the gather point, where they all meet, take the
+  // stroke once, so the fog's lightest point is one reading's tone (WORK_FIELD_TONE).
+  stroke(
+    () => {
+      for (const points of fieldOf(fog, gatherY))
+        points.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+    },
+    { color: P.line, width: WORK_TRACE_W, alpha: q * WORK_FIELD_TONE },
   );
   // The line the fog gathers into climbs to where the member will run (「细线由收拢点向上爬起」). It draws on at its tip's
   // pace, so it neither sets off nor halts at speed.

@@ -2140,28 +2140,8 @@ var WORK_FIELD_W = 480;
 var WORK_FIELD_H = 500;
 var WORK_FIELD_GATHER = 180;
 var WORK_FIELD_STEP = 3;
-var WORK_FIELD_ALPHA = [
-  0.5,
-  0.34,
-  0.42,
-  0.3,
-  0.46,
-  0.38,
-  0.5,
-  0.32,
-  0.44,
-  0.36,
-  0.48,
-  0.3,
-  0.4,
-  0.34,
-  0.46,
-  0.38,
-  0.5,
-  0.32,
-  0.42,
-  0.36
-];
+var WORK_FIELD_READINGS = 20;
+var WORK_FIELD_TONE = 0.5;
 var WORK_SPAN = 1e3;
 var WORK_BEAM_H = 56;
 var WORK_SEAMS = 2;
@@ -2191,10 +2171,10 @@ var fields = /* @__PURE__ */ new Map();
 function fieldOf({ x: x0, y: y0, w, h }, gy) {
   const key = [x0, y0, w, h, gy].join();
   if (fields.has(key)) return fields.get(key);
-  const x1 = x0 + w, n = WORK_FIELD_ALPHA.length, xs = [];
+  const x1 = x0 + w, n = WORK_FIELD_READINGS, xs = [];
   for (let x = x0; x < x1; x += WORK_FIELD_STEP) xs.push(x);
   xs.push(x1);
-  const field2 = WORK_FIELD_ALPHA.map((_, k) => {
+  const field2 = Array.from({ length: n }, (_, k) => {
     const a = 300 + k * 47, b = a + 460, read = xs.map((x) => [x, priceAt(a + (x - x0) / (x1 - x0) * (b - a))]);
     const lo = Math.min(...read.map(([, v]) => v)), hi = Math.max(...read.map(([, v]) => v)), band = y0 + 0.62 * h * k / (n - 1), span = h * 0.34;
     return read.map(([x, v], i) => {
@@ -2219,8 +2199,12 @@ function workStage(s, t, q) {
     tailX - head - WORK_BAND_INSET,
     WORK_BAND_H
   ), plumb = head + WORK_SPAN * WORK_PLUMB_AT, cut = workCut(s) + STAGE_CUT, [judgedAt, assetsAt, actsAt] = ats(s, ["judgments", "assets", "actions"]), [explained, checked, relied, limits] = ats(s, WORK_QUALITIES), bodyAt = Math.max(Math.min(explained, judgedAt), cut + drawTime(gatherY - beamY)), fuseAt = relied, dropAt = Math.max(bodyAt, checked), limitAt = Math.max(dropAt + 0.2, limits, bodyAt + WORK_BODY);
-  fieldOf(fog, gatherY).forEach(
-    (points, k) => path(points, { color: P.line, width: WORK_TRACE_W, alpha: q * WORK_FIELD_ALPHA[k] })
+  stroke(
+    () => {
+      for (const points of fieldOf(fog, gatherY))
+        points.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+    },
+    { color: P.line, width: WORK_TRACE_W, alpha: q * WORK_FIELD_TONE }
   );
   path(
     [

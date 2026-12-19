@@ -9,7 +9,7 @@
 
 ## 2. B2: the two tone findings
 
-- [ ] 2.1 The fog's brightest trace at or under 40% of the focus in both editions, its silhouette, place and motion
+- [x] 2.1 The fog's brightest trace at or under 40% of the focus in both editions, its silhouette, place and motion
       unchanged, `line` and the structure tier as D-193 left them. Done when clause 4's field measure passes on both
       editions' stills of the stage, and the before/after paint dumps name every changed pixel as fog.
 - [ ] 2.2 The case stage's marks inside its focus or at the role tone the family already uses, with nothing outside
