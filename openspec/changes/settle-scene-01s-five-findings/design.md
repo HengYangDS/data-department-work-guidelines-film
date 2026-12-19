@@ -80,6 +80,12 @@ already ends at the same edge (`WORK_OUT`, `work.js`). So 「行动」 now runs 
 the name is centred under the stroke; the guidelines' block, its leaders and the act are drawn so the seat check reads
 one named mark. The stills in `build/evidence/settle-scene-01s-five-findings/3-four/after/` are the revised picture.
 
+**Revised again 19 December 2026, after the second check refused the opening's paint count.** The first revision drew
+the seven rules in one stroke; with the one guide name that is two firm paints, and the frame audit wants three in
+speech (`frame-audit.mjs` `thin_during_speech`: scene paints above 25% alpha; refused zh 43.13–44.90 s, en
+37.50–39.43 s). The rules are now two strokes, rows 0–1 and rows 2–6, so the opening stands at three firm paints and
+the row every later item name can reach stays inside the mark the guide name names.
+
 Open until stills: which of the four parts takes the focus and which relations the structure carries. The stills and
 an independent judge's verdict come before the owner (Decision 1's last measure).
 
@@ -142,6 +148,14 @@ line and is left out, as the judge's count leaves it out. M4 counts a role colou
 0.35. Both M3 and M4 read the film, not only scene 01: the fog's 49.8–50.3% and the case stage's 44.3–45.9% inside
 its focus against clause 4's 97%, and the case stage's brightest pixel outside it at L 239–244 against the 74% ceiling,
 are the findings this Change settles.
+
+### The settled composition and its check
+
+The settled composition is `picture/film.js` sha256
+`ee57beae97a54dc71bb139542d7a349d7c479b175b97e17cb0c0c0998af5a054` (HEAD `5da0a2d`). On it `check-picture` passes
+both editions with no gated finding: zh pass, 52291 frames (`build/runtime/work/picture-gates/check-picture/8bd14d29b0505ec8/zh/`);
+en pass, 49261 frames (`build/runtime/work/picture-gates/check-picture/f3256238cc0e4ce3/en/`); host ticket
+`check-picture-r4`, exit 0 (`tickets.md`).
 
 ## Risks / Trade-offs
 

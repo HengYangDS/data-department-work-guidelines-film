@@ -32,7 +32,7 @@
 
 ## 5. The gate and the owner's eye
 
-- [ ] 5.1 Both editions' `check-picture` pass with no gated finding on the settled composition. Done when the counts
+- [x] 5.1 Both editions' `check-picture` pass with no gated finding on the settled composition. Done when the counts
       and verdicts are recorded beside the Change's composition hash.
 - [ ] 5.2 The stills of the settled stages go to the owner with the judge's round and the before/after pairs. Done when
       his answer is in the owner's record.
