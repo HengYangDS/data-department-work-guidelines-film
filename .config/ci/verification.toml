@@ -8,21 +8,8 @@ mise_version = "2026.12.7"
 
 [supply.checks]
 github = ["mise run bootstrap"]
-gitlab = ["mise run bootstrap"]
 
+# CI runs only on Apple-silicon macOS, on GitHub's hosted `macos-latest` (the owner's decision of
+# 2026-11-25); GitHub is the one forge since the owner's decision of 2026-12-19.
 [github]
 runners = ["macos-latest"]
-
-[gitlab.variables]
-MISE_CONFIG_DIR = "$CI_PROJECT_DIR/build/runtime/work/mise-config"
-MISE_CEILING_PATHS = "$CI_PROJECT_DIR/.."
-MISE_TRUSTED_CONFIG_PATHS = "$CI_PROJECT_DIR/.config/mise/config.toml"
-MISE_YES = "1"
-
-# CI runs only on Apple-silicon macOS, and both forges select it by one label: GitHub's hosted
-# `macos-latest`, and on GitLab the macOS guest's runners, which carry the same label beside
-# `review` or `protected` (the owner's decision of 2026-11-25).
-[gitlab.runners.macos]
-system = "macos"
-review_tags = ["macos-latest", "review"]
-protected_tags = ["macos-latest", "protected"]
