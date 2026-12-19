@@ -17,7 +17,7 @@
 
 ## 3. B3 and B4: the four stage
 
-- [ ] 3.1 The four stage's opening carries its sentence from its first frame; no span without a drawn statement.
+- [x] 3.1 The four stage's opening carries its sentence from its first frame; no span without a drawn statement.
       Done when the stage's first 2 s hold the sentence's first mark from the word that names it, shown by stills at
       0.0, 1.0 and 2.0 s in both editions.
 - [ ] 3.2 The four stage drawn as its sentence: no legend rows, no folded-page table, and 「行动」 leaving as the
