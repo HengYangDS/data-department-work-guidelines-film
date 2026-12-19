@@ -8,9 +8,9 @@ Author: Yang HENG.
 
 ## The films
 
-All four films of each edition are built from the tagged source, and a release page publishes its record: the captions, transcripts, covers, independent review records and `SHA256SUMS`. By the repository owner's decision of 16 November 2026, the page of the current edition also carries one film to watch per edition, the 1080p film with its captions drawn in; the UHD masters and the films without captions are not published, and `content/release.json` and `SHA256SUMS` record the size and SHA-256 of all eight films. The release record `content/release.json`, which `filmkit release` writes when an edition is released, records each asset's name, size and SHA-256, the digests of the soundtrack and of the two staged pictures, with captions and without them, that each edition was made from, and those of the film-bound sources: the scripts, casts, pronunciations and readings, reference recordings, source manifest, covers, fonts, composition and entry page whose exact bytes the build reads. The independent review of the December edition scored the Chinese edition 96.9 and the English edition 98.5 out of 100, with every one of the Chinese edition's twelve dimensions at 95 or above and no material finding in either edition; the English edition's narration performance stands at 94 on one thought's rate, left open and carried by the engine's narration Change. The published review records list its notes. That review scores the audio from automated evidence; human listening is a separate acceptance.
+All four films of each edition are built from the tagged source, and a release page publishes its record: the captions, transcripts, covers, independent review records and `SHA256SUMS`. By the repository owner's decision of 16 November 2026, the page of the current edition also carries one film to watch per edition, the 1080p film with its captions drawn in; the UHD masters and the films without captions are not published, and `content/release.json` and `SHA256SUMS` record the size and SHA-256 of all eight films. The release record `content/release.json`, which `filmkit release` writes when an edition is released, records each asset's name, size and SHA-256, the digests of the soundtrack and of the two staged pictures, with captions and without them, that each edition was made from, and those of the film-bound sources: the scripts, casts, pronunciations and readings, reference recordings, source manifest, covers, fonts, composition and entry page whose exact bytes the build reads. The independent review of the December edition scored the Chinese edition 96.3 and the English edition 98.7 out of 100, with every one of the Chinese edition's twelve dimensions at 95 or above and no material finding in either edition. The published review records list its notes. That review scores the audio from automated evidence; human listening is a separate acceptance.
 
-The films of `v2.0.0` are the current editions, and its page carries the 1080p captioned film of each; the pages of `v1.3.1`, `v1.3.0`, `v1.2.0` and `v1.0.0` keep their records only. A release that changes only how the films are built publishes no films of its own, and its tag names the source that rebuilds them.
+The current films are those of the latest release that publishes films, and its page carries the 1080p captioned film of each; the pages of `v1.3.1`, `v1.3.0`, `v1.2.0` and `v1.0.0` keep their records only. A release that changes only how the films are built publishes no films of its own, and its tag names the source that rebuilds them.
 
 ## Rebuilding the films
 
@@ -51,7 +51,7 @@ The stages also run one at a time, through `filmkit check`, `filmkit narrate`, `
 Download the release assets into `build/artifacts/release/` and compare:
 
 ```bash
-gh release download v2.0.0 --repo HengYangDS/data-department-work-guidelines-film --dir build/artifacts/release
+gh release download "v$(cat VERSION)" --repo HengYangDS/data-department-work-guidelines-film --dir build/artifacts/release
 ```
 
 ```bash
