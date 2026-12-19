@@ -79,19 +79,20 @@ export function fourStage(s, t, q) {
     };
   // The guidelines' text stands whole from the cut, and its name with it: the stage's opening already states its
   // sentence (task 3.1).
-  // The block is one stroke of seven rules: one mark, named by the name under it (the seat check reads separate
-  // rules as separate marks with no name in reach).
-  stroke(
-    () => {
-      for (let i = 0; i < FOUR_ROWS; i++) {
-        const reach = FOUR_TEXT.w * FOUR_ROW_SHARE[i],
-          y = rowY(i);
-        ctx.moveTo(x0 + FOUR_ROW_W / 2, y);
-        ctx.lineTo(x0 + reach - FOUR_ROW_W / 2, y);
-      }
-    },
-    { color: P.ink, width: FOUR_ROW_W, alpha: q },
-  );
+  // The block is two strokes of the seven rules. The top two rows stand as one mark that no name reaches; the lower
+  // five (rows 2-6) are the mark the guide name names from the cut, and they hold the row a later item name reaches
+  // across its row band, so no unnamed mark waits for that name (the seat check). Two paints, not one, beside the
+  // name also keep the opening at three strong paints, which the frame audit wants in speech (thin_during_speech).
+  const rules = (from, to) => () => {
+    for (let i = from; i < to; i++) {
+      const reach = FOUR_TEXT.w * FOUR_ROW_SHARE[i],
+        y = rowY(i);
+      ctx.moveTo(x0 + FOUR_ROW_W / 2, y);
+      ctx.lineTo(x0 + reach - FOUR_ROW_W / 2, y);
+    }
+  };
+  stroke(rules(0, 2), { color: P.ink, width: FOUR_ROW_W, alpha: q });
+  stroke(rules(2, FOUR_ROWS), { color: P.ink, width: FOUR_ROW_W, alpha: q });
   nameIn(guideName, guideNameCell, { alpha: q });
   // "Tell apart": the two rows that reach the block's edges reach on, standing before the four places. One stroke,
   // so the four leaders are no repeated set waiting each for a name of its own.

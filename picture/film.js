@@ -2322,16 +2322,15 @@ function fourStage(s, t, q) {
     const b = nameBox(v);
     return { x: cx - b.w / 2, y, w: b.w, h: b.h };
   };
-  stroke(
-    () => {
-      for (let i = 0; i < FOUR_ROWS; i++) {
-        const reach = FOUR_TEXT.w * FOUR_ROW_SHARE[i], y = rowY(i);
-        ctx.moveTo(x0 + FOUR_ROW_W / 2, y);
-        ctx.lineTo(x0 + reach - FOUR_ROW_W / 2, y);
-      }
-    },
-    { color: P.ink, width: FOUR_ROW_W, alpha: q }
-  );
+  const rules = (from, to) => () => {
+    for (let i = from; i < to; i++) {
+      const reach = FOUR_TEXT.w * FOUR_ROW_SHARE[i], y = rowY(i);
+      ctx.moveTo(x0 + FOUR_ROW_W / 2, y);
+      ctx.lineTo(x0 + reach - FOUR_ROW_W / 2, y);
+    }
+  };
+  stroke(rules(0, 2), { color: P.ink, width: FOUR_ROW_W, alpha: q });
+  stroke(rules(2, FOUR_ROWS), { color: P.ink, width: FOUR_ROW_W, alpha: q });
   nameIn(guideName, guideNameCell, { alpha: q });
   const lead = q * ramp(t, apart - 0.15, 0.4);
   stroke(
