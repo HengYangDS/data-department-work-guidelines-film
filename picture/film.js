@@ -2300,8 +2300,7 @@ var FOUR_LEAD = 90;
 var FOUR_SIZE = 1.5;
 var FOUR_PERSON = 1.25 * FOUR_SIZE;
 var FOUR_RECORD = box(68 * FOUR_SIZE, 88 * FOUR_SIZE);
-var FOUR_ACT = 400;
-var FOUR_ACT_NAME = 200;
+var FOUR_ACT = 264;
 var FOUR_ACT_TONE = toneShare(P.muted);
 var FOUR_ITEM_X = 220;
 var FOUR_NAMES = [
@@ -2323,20 +2322,29 @@ function fourStage(s, t, q) {
     const b = nameBox(v);
     return { x: cx - b.w / 2, y, w: b.w, h: b.h };
   };
-  for (let i = 0; i < FOUR_ROWS; i++) {
-    const reach = FOUR_TEXT.w * FOUR_ROW_SHARE[i];
-    line(x0 + FOUR_ROW_W / 2, rowY(i), x0 + reach - FOUR_ROW_W / 2, rowY(i), {
-      color: P.ink,
-      width: FOUR_ROW_W,
-      alpha: q
-    });
-  }
+  stroke(
+    () => {
+      for (let i = 0; i < FOUR_ROWS; i++) {
+        const reach = FOUR_TEXT.w * FOUR_ROW_SHARE[i], y = rowY(i);
+        ctx.moveTo(x0 + FOUR_ROW_W / 2, y);
+        ctx.lineTo(x0 + reach - FOUR_ROW_W / 2, y);
+      }
+    },
+    { color: P.ink, width: FOUR_ROW_W, alpha: q }
+  );
   nameIn(guideName, guideNameCell, { alpha: q });
   const lead = q * ramp(t, apart - 0.15, 0.4);
-  for (const y of [top, bottom]) {
-    line(x0 - FOUR_LEAD, y, x0, y, { color: P.line, width: WEIGHT, alpha: lead });
-    line(x1, y, x1 + FOUR_LEAD, y, { color: P.line, width: WEIGHT, alpha: lead });
-  }
+  stroke(
+    () => {
+      for (const y of [top, bottom]) {
+        ctx.moveTo(x0 - FOUR_LEAD, y);
+        ctx.lineTo(x0, y);
+        ctx.moveTo(x1, y);
+        ctx.lineTo(x1 + FOUR_LEAD, y);
+      }
+    },
+    { color: P.line, width: WEIGHT, alpha: lead }
+  );
   const aFacts = q * listArrive(t, things, 0), fact = factBox(FOUR_SIZE);
   factMark(leftX, top, { alpha: aFacts, size: FOUR_SIZE });
   nameIn(FOUR_NAMES[0][0], nameAt(FOUR_NAMES[0][0], leftX, top + fact.h / 2 + NAME_GAP), {
@@ -2359,7 +2367,7 @@ function fourStage(s, t, q) {
   });
   nameIn(
     FOUR_NAMES[2][0],
-    nameAt(FOUR_NAMES[2][0], x1 + FOUR_ACT_NAME, top + WORK_TRACE_W / 2 + NAME_GAP),
+    nameAt(FOUR_NAMES[2][0], x1 + FOUR_ACT / 2, top + WORK_TRACE_W / 2 + NAME_GAP),
     { color: FOUR_NAMES[2][1], alpha: aAct, set: "four" }
   );
   const aEv = q * listArrive(t, things, 3), rec = FOUR_RECORD;

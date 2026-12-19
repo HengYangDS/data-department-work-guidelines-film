@@ -1,6 +1,7 @@
 /* Scene 01's four things, split out of scene.js on 15 December 2026, when the declared formatter took that file past
  * the 500-line ceiling. */
 
+import { ctx } from "../../canvas.js";
 import {
   WEIGHT,
   factBox,
@@ -11,7 +12,7 @@ import {
   recordMark,
 } from "../../case/objects.js";
 import { toneShare } from "../../drawing/colour.js";
-import { line } from "../../drawing/strokes.js";
+import { line, stroke } from "../../drawing/strokes.js";
 import { SCREEN, STAGE_MIDDLE, box, column, place } from "../../layout.js";
 import { NAME_GAP, nameBox, nameIn } from "../../naming/names.js";
 import { P } from "../../palette.js";
@@ -25,8 +26,10 @@ import { WORK_TRACE_W } from "./work.js";
  * icon (judge round 5, B4). When "tell apart" is said, the two rows that reach the block's edges reach on as four
  * stubs, and each thing arrives at a stub's end on the word that names it: 事实 (the observed point) and 责任 (the
  * responsible person) on the left, read down; 行动 and 证据 on the right, read down. 「行动」 is the guidelines' own
- * row continuing out of the block as a stroke that leaves the frame to the right (design-language §六, the sentence's
- * direction), so it is bound to the text it leaves and never floats. Facts and evidence take the evidence blue, the
+ * row continuing out of the block as a stroke that runs on to the frame's action safe (x 1824), the furthest any
+ * stroke may go (the work stage's leaving line ends there too), so it is bound to the text it leaves and never floats.
+ * The rows and the leaders are each drawn in one stroke call, so the block is one mark with one name, never a set of
+ * unnamed rules (the seat check, 19 December). Facts and evidence take the evidence blue, the
  * responsible person the authority amber, and the act its name's muted tone: no mark outside the focus rises above
  * 74% of its ink (§4). The stage is composed from its marks' boxes and their relations; only its declared sizes are
  * numbers here. */
@@ -40,8 +43,7 @@ const FOUR_TEXT = box(1200, 456), // the guidelines' text: the stage's focus (26
   FOUR_SIZE = 1.5, // the marks at this share of their own drawing
   FOUR_PERSON = 1.25 * FOUR_SIZE, // the responsible person, a quarter larger than the other marks' share
   FOUR_RECORD = box(68 * FOUR_SIZE, 88 * FOUR_SIZE), // the evidence's record: its page
-  FOUR_ACT = 400, // the act's stroke: from the block's edge, past the frame's right edge
-  FOUR_ACT_NAME = 200, // the act's name, centred this far from the stroke's start under it
+  FOUR_ACT = 264, // the act's stroke: from the block's edge (x 1560) to the action safe (x 1824)
   FOUR_ACT_TONE = toneShare(P.muted), // the act's stroke: ink at its name's tone
   FOUR_ITEM_X = 220, // the left items' centre; the right items' centre mirrors it about the frame's middle
   FOUR_NAMES = [
@@ -77,21 +79,34 @@ export function fourStage(s, t, q) {
     };
   // The guidelines' text stands whole from the cut, and its name with it: the stage's opening already states its
   // sentence (task 3.1).
-  for (let i = 0; i < FOUR_ROWS; i++) {
-    const reach = FOUR_TEXT.w * FOUR_ROW_SHARE[i];
-    line(x0 + FOUR_ROW_W / 2, rowY(i), x0 + reach - FOUR_ROW_W / 2, rowY(i), {
-      color: P.ink,
-      width: FOUR_ROW_W,
-      alpha: q,
-    });
-  }
+  // The block is one stroke of seven rules: one mark, named by the name under it (the seat check reads separate
+  // rules as separate marks with no name in reach).
+  stroke(
+    () => {
+      for (let i = 0; i < FOUR_ROWS; i++) {
+        const reach = FOUR_TEXT.w * FOUR_ROW_SHARE[i],
+          y = rowY(i);
+        ctx.moveTo(x0 + FOUR_ROW_W / 2, y);
+        ctx.lineTo(x0 + reach - FOUR_ROW_W / 2, y);
+      }
+    },
+    { color: P.ink, width: FOUR_ROW_W, alpha: q },
+  );
   nameIn(guideName, guideNameCell, { alpha: q });
-  // "Tell apart": the two rows that reach the block's edges reach on, standing before the four places.
+  // "Tell apart": the two rows that reach the block's edges reach on, standing before the four places. One stroke,
+  // so the four leaders are no repeated set waiting each for a name of its own.
   const lead = q * ramp(t, apart - 0.15, 0.4);
-  for (const y of [top, bottom]) {
-    line(x0 - FOUR_LEAD, y, x0, y, { color: P.line, width: WEIGHT, alpha: lead });
-    line(x1, y, x1 + FOUR_LEAD, y, { color: P.line, width: WEIGHT, alpha: lead });
-  }
+  stroke(
+    () => {
+      for (const y of [top, bottom]) {
+        ctx.moveTo(x0 - FOUR_LEAD, y);
+        ctx.lineTo(x0, y);
+        ctx.moveTo(x1, y);
+        ctx.lineTo(x1 + FOUR_LEAD, y);
+      }
+    },
+    { color: P.line, width: WEIGHT, alpha: lead },
+  );
   // 事实: the observed point, at the top-left stub's end.
   const aFacts = q * listArrive(t, things, 0),
     fact = factBox(FOUR_SIZE);
@@ -110,7 +125,7 @@ export function fourStage(s, t, q) {
     alpha: aResp,
     set: "four",
   });
-  // 行动: the guidelines' row leaves, drawn on to the right past the frame's edge.
+  // 行动: the guidelines' row leaves, drawn on to the frame's action safe and no further.
   const aAct = q * listArrive(t, things, 2),
     grow = ramp(t, things[2] - 0.15, 0.5);
   line(x1, top, x1 + FOUR_ACT * grow, top, {
@@ -120,7 +135,7 @@ export function fourStage(s, t, q) {
   });
   nameIn(
     FOUR_NAMES[2][0],
-    nameAt(FOUR_NAMES[2][0], x1 + FOUR_ACT_NAME, top + WORK_TRACE_W / 2 + NAME_GAP),
+    nameAt(FOUR_NAMES[2][0], x1 + FOUR_ACT / 2, top + WORK_TRACE_W / 2 + NAME_GAP),
     { color: FOUR_NAMES[2][1], alpha: aAct, set: "four" },
   );
   // 证据: the record, at the bottom-right stub's end.

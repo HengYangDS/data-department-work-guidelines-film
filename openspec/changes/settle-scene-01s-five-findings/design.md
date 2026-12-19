@@ -69,9 +69,16 @@ The four stage states a sentence with four parts; a legend sets four rows beside
 document as a table, and a dash draws a direction as punctuation. Each is a form borrowed from a document rather than
 from the sentence. What replaces them: the stage's focus is the thing the sentence is about, the structure says the
 relation (parallel, containing, derived or bounded) by place and tone within 50% of the focus, and 「行动」 leaves as a
-stroke that follows the sentence's direction and may cross the frame's edge, as the standard's §六 already allows for
-an output that leaves the frame. The opening (B3) is decided by the same method: the first mark is on the word that
-names it.
+stroke that follows the sentence's direction to the frame's action safe, the furthest a stroke may go. The opening (B3)
+is decided by the same method: the first mark is on the word that names it.
+
+**Revised 19 December 2026, after the first check refused the crossing.** This design first let 「行动」 cross the
+frame's edge, as picture-standard §七 allows. The engine's frame gate refuses any shape point past the action safe
+(`ACTION_SAFE` x 1824, `rules/frame.mjs`: `shapes_outside_action_safe`), and that run also carried the composition's
+centre 105.6 px off (zh 47.00–48.83). The engine is pinned and not ours to change, and the work stage's leaving line
+already ends at the same edge (`WORK_OUT`, `work.js`). So 「行动」 now runs from the block's edge (x 1560) to x 1824 and
+the name is centred under the stroke; the guidelines' block, its leaders and the act are drawn so the seat check reads
+one named mark. The stills in `build/evidence/settle-scene-01s-five-findings/3-four/after/` are the revised picture.
 
 Open until stills: which of the four parts takes the focus and which relations the structure carries. The stills and
 an independent judge's verdict come before the owner (Decision 1's last measure).
