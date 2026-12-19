@@ -26,6 +26,14 @@ All notable changes to the DDWG introduction films and their build are recorded 
   `puppeteer-core` 26.1.0 wait for a filmkit release that pins them, and Python stays on the line
   `pyproject.toml` declares.
 
+### Removed
+
+- **GitLab is no longer a forge of the film** (OpenSpec Change `keep-github-alone`). The release
+  record declares GitHub as its one publication peer, the CI declaration projects GitHub's job
+  alone, and `.gitlab-ci.yml` and the GitLab runner's prerequisites are gone, by the repository
+  owner's decision of 19 December 2026. GitHub's CI file does not change, and no film, script,
+  picture or gate changes.
+
 ### Fixed
 
 - `film-checks` refuses no lane of a next edition for its own record: the film's release test no longer compares
