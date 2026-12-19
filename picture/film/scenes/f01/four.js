@@ -2,137 +2,137 @@
  * the 500-line ceiling. */
 
 import {
-  PLACE,
   WEIGHT,
-  arrive,
-  documentBox,
-  documentMark,
   factBox,
   factMark,
   listArrive,
   personBox,
   personMark,
-  placeFor,
-  recordBox,
   recordMark,
 } from "../../case/objects.js";
 import { toneShare } from "../../drawing/colour.js";
 import { line } from "../../drawing/strokes.js";
-import { SCREEN, STAGE_MIDDLE, box, column, place, row } from "../../layout.js";
-import { beats } from "../../naming/lists.js";
+import { SCREEN, STAGE_MIDDLE, box, column, place } from "../../layout.js";
 import { NAME_GAP, nameBox, nameIn } from "../../naming/names.js";
 import { P } from "../../palette.js";
 import { L } from "../../timeline.js";
 import { at, ats } from "../../timing/anchors.js";
+import { ramp } from "../../timing/easing.js";
 import { WORK_TRACE_W } from "./work.js";
 
-/* The four things the guidelines keep apart: four columns that never merge, the dividers drawn as "tell apart" is
- * said. Facts and evidence share the blue of what is observed or recorded and are told apart by their marks: an
- * observed point, and a record that holds such points. The stage is composed from its marks' boxes and their relations
- * (layout-sheet.md); only its declared sizes and gaps are numbers here. Decision 6: the guidelines' document is the
- * stage's one focus (its box over 1.5% of the frame), the columns' marks under it at a smaller size, on one pitch that
- * reaches the frame's outer quarters, and the whole stage centred on the stage middle. */
-const FOUR_DOC = box(180, 225), // the guidelines' document, the stage's focus (2.0% of the frame): its page
-  FOUR_SIZE = 1.5, // the columns' marks at this share of their own drawing
+/* The four things the guidelines keep apart. The sentence's subject is the guidelines' own text: a block of rows of
+ * ink at the stage's centre, standing whole from the cut and named under it — the stage's one focus, never a page
+ * icon (judge round 5, B4). When "tell apart" is said, the two rows that reach the block's edges reach on as four
+ * stubs, and each thing arrives at a stub's end on the word that names it: 事实 (the observed point) and 责任 (the
+ * responsible person) on the left, read down; 行动 and 证据 on the right, read down. 「行动」 is the guidelines' own
+ * row continuing out of the block as a stroke that leaves the frame to the right (design-language §六, the sentence's
+ * direction), so it is bound to the text it leaves and never floats. Facts and evidence take the evidence blue, the
+ * responsible person the authority amber, and the act its name's muted tone: no mark outside the focus rises above
+ * 74% of its ink (§4). The stage is composed from its marks' boxes and their relations; only its declared sizes are
+ * numbers here. */
+const FOUR_TEXT = box(1200, 456), // the guidelines' text: the stage's focus (26.4% of the frame's area)
+  FOUR_ROWS = 7, // rows of text in the block
+  FOUR_ROW_W = 24, // a row's weight
+  FOUR_ROW_STEP = 72, // row centre to row centre
+  FOUR_ROW_SHARE = [1, 1, 0.92, 0.74, 0.88, 1, 0.62], // each row's reach; the leader rows reach the block's edges
+  FOUR_LEAD_ROWS = [1, 5], // the rows that reach on to the four places as "tell apart" is said
+  FOUR_LEAD = 90, // how far each leader row reaches past the block, to its mark's box
+  FOUR_SIZE = 1.5, // the marks at this share of their own drawing
   FOUR_PERSON = 1.25 * FOUR_SIZE, // the responsible person, a quarter larger than the other marks' share
-  // The beat that marks "tell apart" rings this far outside the document's corners, and its centreline stays this far
-  // above the document's name, so at the beat's widest (3.5 px) its outer stroke clears the name by about 11 px
-  // (geometry-check:zh, 2026-12-14: at the columns' name gap the ring crossed the name).
-  FOUR_RING_PAD = 15,
-  FOUR_RING_CLEAR = 13,
-  FOUR_LINE_GAP = 26, // the document's name to the rule under it
-  FOUR_ROW_GAP = 31, // the rule to the tallest of the columns' marks
-  FOUR_PITCH = 360, // between the columns' centres; the rule spans the four columns' slots
   FOUR_RECORD = box(68 * FOUR_SIZE, 88 * FOUR_SIZE), // the evidence's record: its page
-  FOUR_ACT = 131, // the act's line: its length
-  FOUR_ACT_TONE = toneShare(P.muted), // the act's line: ink at its name's tone
-  // Each column's mark by its own box: what its drawing covers, stroke included. The act's line is a stroke of the
-  // work stage's trace weight with round ends, so its box reaches half that weight past each end and to either side.
-  FOUR_MARKS = [
-    factBox(FOUR_SIZE),
-    personBox(FOUR_PERSON),
-    { ...box(FOUR_ACT + WORK_TRACE_W, WORK_TRACE_W), ax: WORK_TRACE_W / 2, ay: WORK_TRACE_W / 2 },
-    recordBox(FOUR_RECORD.w, FOUR_RECORD.h),
-  ],
+  FOUR_ACT = 400, // the act's stroke: from the block's edge, past the frame's right edge
+  FOUR_ACT_NAME = 200, // the act's name, centred this far from the stroke's start under it
+  FOUR_ACT_TONE = toneShare(P.muted), // the act's stroke: ink at its name's tone
+  FOUR_ITEM_X = 220, // the left items' centre; the right items' centre mirrors it about the frame's middle
   FOUR_NAMES = [
     [L("事实", "Facts"), P.evidence],
     [L("责任", "Responsibility"), P.authority],
-    // 行动's name carries the annotation tone, never the focus's ink: at ink it outshone the document and with the
-    // record's ink outline put three elements at the frame's brightest (the round-5 judge's B1: 44.3% of the frame's
-    // ≥ 197 pixels inside the focus box where §4 asks 97%). Its line is drawn apart (FOUR_ACT_TONE above).
+    // 行动's name carries the annotation tone, never the focus's ink (§4: nothing outside the focus reaches 74%).
     [L("行动", "Action"), P.muted],
     [L("证据", "Evidence"), P.evidence],
   ];
 export function fourStage(s, t, q) {
   if (q <= 0) return;
-  const head = q * arrive(t, at(s, "guidelines")),
-    apart = at(s, "apart"),
-    ring = Math.hypot(FOUR_DOC.w, FOUR_DOC.h) / 2 + FOUR_RING_PAD,
+  const apart = at(s, "apart"),
+    things = ats(s, ["facts", "responsibility", "action", "evidence"]),
     guideName = L("数据部门工作指南", "Data Department Work Guidelines"),
-    guideDoc = documentBox(FOUR_DOC.w, FOUR_DOC.h),
-    guideGroup = column([guideDoc, nameBox(guideName)], {
-      gap: ring - guideDoc.h / 2 + FOUR_RING_CLEAR,
-      align: "center",
-    }),
-    // Each mark one name gap over its own name, and the four names on one line: the columns stand on their feet.
-    cells = FOUR_NAMES.map(([name], i) =>
-      column([FOUR_MARKS[i], nameBox(name)], { gap: NAME_GAP, align: "center" }),
+    guide = place(
+      column([box(FOUR_TEXT.w, FOUR_TEXT.h), nameBox(guideName)], {
+        gap: NAME_GAP,
+        align: "center",
+      }),
+      { centerX: SCREEN.w / 2, centerY: STAGE_MIDDLE },
     ),
-    colGroup = row(cells, { pitch: FOUR_PITCH, align: "bottom" }),
-    height = guideGroup.h + FOUR_LINE_GAP + FOUR_ROW_GAP + colGroup.h,
-    guide = place(guideGroup, { centerX: SCREEN.w / 2, y: STAGE_MIDDLE - height / 2 }),
-    [docCell, guideNameCell] = guide.cells;
-  documentMark(docCell.x + docCell.ax, docCell.y + docCell.ay, FOUR_DOC.w, FOUR_DOC.h, {
-    alpha: head,
-    rows: 3,
+    [block, guideNameCell] = guide.cells,
+    x0 = block.x,
+    x1 = block.x + block.w,
+    rowY = (i) => block.y + FOUR_ROW_W / 2 + i * FOUR_ROW_STEP,
+    top = rowY(FOUR_LEAD_ROWS[0]),
+    bottom = rowY(FOUR_LEAD_ROWS[1]),
+    leftX = FOUR_ITEM_X,
+    rightX = SCREEN.w - FOUR_ITEM_X,
+    nameAt = (v, cx, y) => {
+      const b = nameBox(v);
+      return { x: cx - b.w / 2, y, w: b.w, h: b.h };
+    };
+  // The guidelines' text stands whole from the cut, and its name with it: the stage's opening already states its
+  // sentence (task 3.1).
+  for (let i = 0; i < FOUR_ROWS; i++) {
+    const reach = FOUR_TEXT.w * FOUR_ROW_SHARE[i];
+    line(x0 + FOUR_ROW_W / 2, rowY(i), x0 + reach - FOUR_ROW_W / 2, rowY(i), {
+      color: P.ink,
+      width: FOUR_ROW_W,
+      alpha: q,
+    });
+  }
+  nameIn(guideName, guideNameCell, { alpha: q });
+  // "Tell apart": the two rows that reach the block's edges reach on, standing before the four places.
+  const lead = q * ramp(t, apart - 0.15, 0.4);
+  for (const y of [top, bottom]) {
+    line(x0 - FOUR_LEAD, y, x0, y, { color: P.line, width: WEIGHT, alpha: lead });
+    line(x1, y, x1 + FOUR_LEAD, y, { color: P.line, width: WEIGHT, alpha: lead });
+  }
+  // 事实: the observed point, at the top-left stub's end.
+  const aFacts = q * listArrive(t, things, 0),
+    fact = factBox(FOUR_SIZE);
+  factMark(leftX, top, { alpha: aFacts, size: FOUR_SIZE });
+  nameIn(FOUR_NAMES[0][0], nameAt(FOUR_NAMES[0][0], leftX, top + fact.h / 2 + NAME_GAP), {
+    color: FOUR_NAMES[0][1],
+    alpha: aFacts,
+    set: "four",
   });
-  nameIn(guideName, guideNameCell, { alpha: head });
-  const ruleY = guide.y + guide.h + FOUR_LINE_GAP;
-  // "Tell apart": the guidelines' document beats, and the columns follow, each divider with its column's name.
-  beats(t, docCell.x + docCell.w / 2, docCell.y + docCell.h / 2, ring, [apart], { alpha: head });
-  const things = ats(s, ["facts", "responsibility", "action", "evidence"]),
-    cols = place(colGroup, { centerX: SCREEN.w / 2, y: ruleY + FOUR_ROW_GAP }),
-    centres = cols.cells.map((c) => c.x + c.w / 2);
-  line(centres[0] - FOUR_PITCH / 2, ruleY, centres[centres.length - 1] + FOUR_PITCH / 2, ruleY, {
-    color: P.line,
-    width: WEIGHT,
-    alpha: head,
+  // 责任: the responsible person, at the bottom-left stub's end.
+  const aResp = q * listArrive(t, things, 1),
+    person = personBox(FOUR_PERSON);
+  personMark(leftX, bottom, { color: P.authority, alpha: aResp, size: FOUR_PERSON });
+  nameIn(FOUR_NAMES[1][0], nameAt(FOUR_NAMES[1][0], leftX, bottom + person.h - person.ay + NAME_GAP), {
+    color: FOUR_NAMES[1][1],
+    alpha: aResp,
+    set: "four",
   });
-  // Each column's mark stands at its place from the cut, lit and under the firm floor (`placeFor`), so the stage's box
-  // holds its whole height while the document is named (the document alone stood about 95 px over the stage middle for
-  // 2 to 3 s); each comes to full ink with its divider and name on its word. The act's line, 2.5 px, is lit only above
-  // the floor, so it waits at PLACE, faint, and the other three hold the row.
-  cols.cells.forEach((cell, i) => {
-    const [name, color] = FOUR_NAMES[i],
-      a = q * listArrive(t, things, i),
-      ink = Math.max(q * (i === 2 ? PLACE : placeFor(color)), a),
-      [markCell, nameCell] = cell.cells,
-      x = markCell.x + markCell.ax,
-      y = markCell.y + markCell.ay;
-    if (i) {
-      const divider = centres[i] - FOUR_PITCH / 2;
-      line(divider, ruleY, divider, nameCell.y + nameCell.h, {
-        color: P.line,
-        width: WEIGHT,
-        alpha: a,
-      });
-    }
-    if (i === 0) factMark(x, y, { alpha: ink, size: FOUR_SIZE });
-    if (i === 1) personMark(x, y, { color, alpha: ink, size: FOUR_PERSON });
-    // 「行动」 is a line leaving (design-language §六). The gear the case world draws for an action is the generic icon
-    // the design language refuses (rule 8), so the column draws the act itself, at the work stage's trace weight.
-    // Its line is ink drawn at its name's tone, not the muted colour itself: a structure colour's alpha is raised by
-    // `stroke()` (1 - (1 - a)^2), so at PLACE the muted line drew at 0.51, over the seat check's floor, and stood 2.90 s
-    // as a firm mark waiting for its name (zh audit, 2026-12-15).
-    if (i === 2)
-      line(x, y, x + FOUR_ACT, y, {
-        color: P.ink,
-        width: WORK_TRACE_W,
-        alpha: ink * FOUR_ACT_TONE,
-      });
-    // The record's outline is the evidence blue, not the focus's ink: 证据 is what is observed and recorded, and it
-    // shares the fact ring's blue (this stage's own rule), one tier under the document (§4; round-5 B1).
-    if (i === 3) recordMark(x, y, FOUR_RECORD.w, FOUR_RECORD.h, { alpha: ink, color: P.evidence });
-    nameIn(name, nameCell, { color, alpha: a, set: "four" });
+  // 行动: the guidelines' row leaves, drawn on to the right past the frame's edge.
+  const aAct = q * listArrive(t, things, 2),
+    grow = ramp(t, things[2] - 0.15, 0.5);
+  line(x1, top, x1 + FOUR_ACT * grow, top, {
+    color: P.ink,
+    width: WORK_TRACE_W,
+    alpha: aAct * FOUR_ACT_TONE,
   });
+  nameIn(
+    FOUR_NAMES[2][0],
+    nameAt(FOUR_NAMES[2][0], x1 + FOUR_ACT_NAME, top + WORK_TRACE_W / 2 + NAME_GAP),
+    { color: FOUR_NAMES[2][1], alpha: aAct, set: "four" },
+  );
+  // 证据: the record, at the bottom-right stub's end.
+  const aEv = q * listArrive(t, things, 3),
+    rec = FOUR_RECORD;
+  recordMark(rightX - rec.w / 2, bottom - rec.h / 2, rec.w, rec.h, {
+    alpha: aEv,
+    color: P.evidence,
+  });
+  nameIn(
+    FOUR_NAMES[3][0],
+    nameAt(FOUR_NAMES[3][0], rightX, bottom + rec.h / 2 + WEIGHT / 2 + NAME_GAP),
+    { color: FOUR_NAMES[3][1], alpha: aEv, set: "four" },
+  );
 }
