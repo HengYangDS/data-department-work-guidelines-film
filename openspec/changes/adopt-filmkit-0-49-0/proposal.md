@@ -61,6 +61,7 @@ None: the film's narration, picture, delivery and gates keep their specification
   `picture/bundle.mjs` (removed).
 - `.config/checks/format-selection/policy.toml`, `.config/checks/eslint/policy.toml`,
   `tests/picture/**`.
+- `.config/mise/config.toml`, `.config/mise/mise.lock` (Vale 3.31.0), `.gitattributes`.
 - Both editions' rebuild and the comparison report; no film is released by this Change.
 
 Out of scope: the lane `work/20261220-redraw-the-picture-to-the-two-rules`, any change to the

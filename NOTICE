@@ -42,7 +42,7 @@ their own licenses, which the licenses above do not cover:
 - esbuild 0.28.2, from npm, under the MIT License, which composes the composition's
   modules under picture/film/ with the engine's drawing library;
 - Prettier 3.10.2, from npm, under the MIT License, for the Markdown format check;
-- Chrome Headless Shell 158.0.8127.88, which the supply step installs, under the
+- Chrome Headless Shell 158.0.8127.107, which the supply step installs, under the
   licenses of Chromium and its components;
 - mlx-audio 0.6.8 and MLX 0.32.5 under the MIT License, with the other Python packages
   that uv.lock pins, each under its own license;

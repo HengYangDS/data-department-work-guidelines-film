@@ -45,7 +45,8 @@ v0.49.0 was tagged at `07107585`, before `resolve-the-staged-member-source` land
 `dev`; its stage check reads the composed script at `build/runtime/work/composition/film.js`,
 which `compose-the-picture` no longer writes, so every built edition is refused by `filmkit build
 check-picture`. v0.49.1, tagged at `5a987a5d` on 2026-12-20, carries the fix and changes nothing
-else (the release diff is that Change, its CHANGELOG entry, `VERSION` and `docs/install.md`).
+else (the release diff is that Change, its source, tests, specs and archive files, the release
+Change, `CHANGELOG.md`, `VERSION` and `docs/install.md`).
 The pin therefore moves from v0.49.0 to v0.49.1 with `uv lock`; the npm packages are the same in
 both releases (`src/filmkit/released.json` is unchanged), so `package.json` and `package-lock.json`
 stay as task 1.1 left them.

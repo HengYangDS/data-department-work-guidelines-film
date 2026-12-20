@@ -144,7 +144,7 @@ for (const [code, law, owner, decision] of [
 
 test.skip("English keeps the two refusals of 17 on one table until missing evidence is named", async () => {
   const film = await authoredTimeline("en"),
-    composition = openComposition(code, film),
+    composition = openComposition("en", film),
     segment = film.segments.find((v) => v.id === "17");
   const at = (word) => segment.words.find((v) => v.text === word).start;
   const reached = ["A passing test", "An Agent reports completion"];
@@ -159,7 +159,7 @@ test.skip("English keeps the two refusals of 17 on one table until missing evide
 
 test.skip("English grows the table of 17's refusals about the content centre", async () => {
   const film = await authoredTimeline("en"),
-    composition = openComposition(code, film),
+    composition = openComposition("en", film),
     segment = film.segments.find((v) => v.id === "17");
   const at = (word) => segment.words.find((v) => v.text === word).start;
   const reached = ["A passing test", "An Agent reports completion"];

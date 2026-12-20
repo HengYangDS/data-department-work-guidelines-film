@@ -20,8 +20,10 @@ All notable changes to the DDWG introduction films and their build are recorded 
   `@puppeteer/browsers` 3.3.1 and Prettier 3.10.2 come with the engine. `.config/mise/config.toml`
   and `mise.lock` pin Vale 3.31.0 (`mise use github:vale-cli/vale@3.31.0`), the version the
   engine's record states and its register check runs; the film pinned no Vale before. On the
-  engine's headless runtime the composed picture paints every frame of both editions as the
-  composition before this Change did. The pin is v0.49.1, the first release that carries the
+  engine's headless runtime, the engine measured 13,538 sampled frames of both editions (every
+  0.5 s and 0.5 s + 0.25 s) against the composition before this Change and found none different,
+  this lane's previews of the opening stretch (zh 0–49 s, en 0–44 s) draw the same bytes as at the
+  base, and `filmkit build compare-pictures` passes both editions with no finding. The pin is v0.49.1, the first release that carries the
   engine fix `resolve-the-staged-member-source`: a built edition's `filmkit build check-picture`
   reads the composed script where the place rule resolves it, where v0.49.0 refused it with
   "Staged member differs from its record or source: film.js".
