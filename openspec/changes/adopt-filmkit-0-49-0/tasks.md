@@ -76,8 +76,12 @@
 
 ## 7. Acceptance
 
-- [ ] 7.1 `filmkit check --read-only` at 0.49.1 reports no finding; `npm test`, `pytest` and the format checks
+- [x] 7.1 `filmkit check --read-only` at 0.49.1 reports no finding; `npm test`, `pytest` and the format checks
       pass at the lane's head. Done when each command's exit is zero.
+      At `e01a118`: `filmkit check --read-only` exit 0 (`build/evidence/adopt-filmkit-0-49-0/check-readonly-r1.out`);
+      under host ticket `01797805717302525000-93294-4e991d857e22c57d.json`, `mise run check` exit 0 — dependencies
+      check ok, `npm test` 42 tests 35 pass 0 fail, Prettier check pass, `pytest -q tests` 15 passed
+      (`check-r1.log`).
 - [ ] 7.2 One independent review of the whole change, by a reviewer that has not seen it; its findings answered in
       code or in `design.md`. Done when the review's answers are recorded in the evidence.
 - [ ] 7.3 The full proof (`ethos prove --full`) passes at the lane's head under a host ticket. Done when the
