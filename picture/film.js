@@ -2353,11 +2353,15 @@ function fourStage(s, t, q) {
   });
   const aResp = q * listArrive(t, things, 1), person = personBox(FOUR_PERSON);
   personMark(leftX, bottom, { color: P.authority, alpha: aResp, size: FOUR_PERSON });
-  nameIn(FOUR_NAMES[1][0], nameAt(FOUR_NAMES[1][0], leftX, bottom + person.h - person.ay + NAME_GAP), {
-    color: FOUR_NAMES[1][1],
-    alpha: aResp,
-    set: "four"
-  });
+  nameIn(
+    FOUR_NAMES[1][0],
+    nameAt(FOUR_NAMES[1][0], leftX, bottom + person.h - person.ay + NAME_GAP),
+    {
+      color: FOUR_NAMES[1][1],
+      alpha: aResp,
+      set: "four"
+    }
+  );
   const aAct = q * listArrive(t, things, 2), grow = ramp(t, things[2] - 0.15, 0.5), actX = x1 + FOUR_LEAD;
   line(actX, top, actX + (FOUR_ACT - FOUR_LEAD) * grow, top, {
     color: P.ink,
