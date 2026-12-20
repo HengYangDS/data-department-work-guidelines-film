@@ -87,5 +87,9 @@
       A fresh reviewer session (opus, read-only) of `8de833a..e870e79`: verdict block, 6 findings, all confirmed
       and fixed in `c4a698b`. Report and answers:
       `/Users/yheng/projects/ddwg-film/build/evidence/adopt-filmkit-0-49-0/review-r1.md`, `answers-r1.md`.
-- [ ] 7.3 The full proof (`ethos prove --full`) passes at the lane's head under a host ticket. Done when the
+- [x] 7.3 The full proof (`ethos prove --full`) passes at the lane's head under a host ticket. Done when the
       proof's verdict is pass.
+      At `fc689da`, under host ticket `01797810505082692000-18564-588d42bd551a9f82.json` alone: verdict pass, state
+      proven, required_gaps [], `native-behavior` pass in 10.05 s (`proof-full-r2.out`, `proof-full-r2.err`). The
+      first proof at `2c275f4` gapped at `native-behavior` because `picture/film/naming/terms.js`, unused after
+      filmkit 0.49.1, was in the coverage subjects; removed in `fc689da`.
