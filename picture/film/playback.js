@@ -2,16 +2,16 @@
  * the frame it draws at each time, from the scene on screen then (framing/screen.js: its cuts and fades). */
 
 import { ctx, layout, resolution, setDrawing } from "./canvas.js";
-import { push } from "./framing/camera.js";
+import { push } from "filmkit/framing/camera.js";
 import { onScreen } from "./framing/screen.js";
 import { caption } from "./framing/captions.js";
 import { chapterCard, opensChapter, runningHead } from "./framing/chapters.js";
 import { credits, titleSignature } from "./framing/titles.js";
 import { SCREEN } from "./layout.js";
 import { P } from "./palette.js";
-import { scenes } from "./scenes/registry.js";
+import { scenes } from "filmkit/scenes/registry.js";
 import { refusals } from "./case/objects.js";
-import { film } from "./timeline.js";
+import { film } from "filmkit/timeline.js";
 import "./scenes/f01/scene.js";
 import "./scenes/f02/scene.js";
 import "./scenes/f03/scene.js";

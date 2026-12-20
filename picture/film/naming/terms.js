@@ -1,7 +1,8 @@
 /* Term rows: a key term and its qualifier read as one name, on one line or stacked. */
 
 import { mutedLevel } from "../drawing/levels.js";
-import { labelSize, measure } from "../drawing/strokes.js";
+import { labelSize, measure } from "filmkit/drawing/strokes.js";
+import { NOTE, TERM_STACK } from "filmkit/naming/names.js";
 import { LABEL, P } from "../palette.js";
 import { wholeOf } from "./names.js";
 import { blockHeight, growLines, growName } from "./parts.js";
@@ -10,11 +11,7 @@ import { blockHeight, growLines, growName } from "./parts.js";
  * on the same centre line, or on the next line when the row would be wider than `width`. The term stands whole from its
  * words and the qualifier joins it whole on its own, so a long condition reads as a few key words rather than a
  * sentence; a qualifier that lists what is said over several seconds may `build`, each part on its own words. */
-export const NOTE = 22,
-  TERM_GAP = 16;
-/* A qualifier set under its term stands this far below the term's line, so at least 12 px of ground stays clear
- * between their inks. */
-export const TERM_STACK = 10;
+export const TERM_GAP = 16;
 /* Whether a term row keeps its qualifier on the term's line, and the row's height. A list sets every row's qualifier
  * the same way: `inline` true or false decides it for the row, and null lets the row's own width decide. */
 export function termRowLayout(term, qual, width = Infinity, inline = null) {

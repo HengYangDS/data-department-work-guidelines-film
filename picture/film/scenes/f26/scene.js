@@ -29,16 +29,16 @@ import {
 import { link } from "../../drawing/links.js";
 import { flowDot, loopPhase } from "../../drawing/flows.js";
 import { ctx } from "../../canvas.js";
-import { dot, line, measure, stroke } from "../../drawing/strokes.js";
+import { dot, line, measure, stroke } from "filmkit/drawing/strokes.js";
 import { check, cross } from "../../drawing/symbols.js";
 import { illustrative } from "../../framing/chapters.js";
 import { nameText } from "../../naming/names.js";
-import { NOTE } from "../../naming/terms.js";
+import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L, en } from "../../timeline.js";
+import { L, en } from "filmkit/timeline.js";
 import { at } from "../../timing/anchors.js";
-import { stageIn, stageOut } from "../../timing/stages.js";
-import { scenes } from "../registry.js";
+import { stageIn, stageOut } from "filmkit/timing/stages.js";
+import { scenes } from "filmkit/scenes/registry.js";
 import { ids } from "./stage.js";
 import {
   ahead,

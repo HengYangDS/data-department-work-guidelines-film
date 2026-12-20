@@ -27,18 +27,18 @@ import {
   sealMark,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
-import { box, labelSize, line, measure, stroke } from "../../drawing/strokes.js";
+import { box, labelSize, line, measure, stroke } from "filmkit/drawing/strokes.js";
 import { cross } from "../../drawing/symbols.js";
 import { illustrative } from "../../framing/chapters.js";
 import { beats, listLevel } from "../../naming/lists.js";
 import { LEADING, nameText } from "../../naming/names.js";
-import { NOTE } from "../../naming/terms.js";
+import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L, en } from "../../timeline.js";
+import { L, en } from "filmkit/timeline.js";
 import { at, spanParts } from "../../timing/anchors.js";
 import { glide, glideTime } from "../../timing/pace.js";
-import { stageIn, stageOut } from "../../timing/stages.js";
-import { scenes } from "../registry.js";
+import { stageIn, stageOut } from "filmkit/timing/stages.js";
+import { scenes } from "filmkit/scenes/registry.js";
 
 const ids = (s, names) => names.map((v) => at(s, v));
 

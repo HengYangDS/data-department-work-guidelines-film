@@ -10,10 +10,10 @@ import {
   refusedName,
   tableMark,
 } from "../../case/objects.js";
-import { dot, line, measure } from "../../drawing/strokes.js";
+import { dot, line, measure } from "filmkit/drawing/strokes.js";
 import { nameText } from "../../naming/names.js";
 import { P } from "../../palette.js";
-import { L } from "../../timeline.js";
+import { L } from "filmkit/timeline.js";
 import { at } from "../../timing/anchors.js";
 
 const ids = (s, names) => names.map((v) => at(s, v));

@@ -17,15 +17,15 @@ import {
   saidAt,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
-import { dot, line, measure } from "../../drawing/strokes.js";
+import { dot, line, measure } from "filmkit/drawing/strokes.js";
 import { nameText } from "../../naming/names.js";
-import { NOTE } from "../../naming/terms.js";
+import { NOTE } from "filmkit/naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L } from "../../timeline.js";
+import { L } from "filmkit/timeline.js";
 import { at } from "../../timing/anchors.js";
-import { stageIn, stageOut } from "../../timing/stages.js";
+import { stageIn, stageOut } from "filmkit/timing/stages.js";
 import { flowingSince } from "../f26/marks.js";
-import { scenes } from "../registry.js";
+import { scenes } from "filmkit/scenes/registry.js";
 
 const ids = (s, names) => names.map((v) => at(s, v));
 

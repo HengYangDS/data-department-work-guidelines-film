@@ -12,8 +12,8 @@ import {
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
 import { nameText } from "../../naming/names.js";
-import { NOTE } from "../../naming/terms.js";
-import { L, en } from "../../timeline.js";
+import { NOTE } from "filmkit/naming/names.js";
+import { L, en } from "filmkit/timeline.js";
 import { glide, glideTime } from "../../timing/pace.js";
 import { ids } from "./stage.js";
 

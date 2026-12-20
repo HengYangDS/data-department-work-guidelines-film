@@ -12,11 +12,11 @@ import {
   tile,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
-import { stroke } from "../../drawing/strokes.js";
+import { stroke } from "filmkit/drawing/strokes.js";
 import { cross } from "../../drawing/symbols.js";
 import { nameText } from "../../naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L } from "../../timeline.js";
+import { L } from "filmkit/timeline.js";
 import { ids, widest } from "./stage.js";
 
 export function conflictStage(s, t, q) {

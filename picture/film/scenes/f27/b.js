@@ -15,13 +15,14 @@ import {
   saidAt,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
-import { box, dot, labelSize, line, measure, path } from "../../drawing/strokes.js";
+import { box, dot, labelSize, line, measure } from "filmkit/drawing/strokes.js";
+import { path } from "../../drawing/strokes.js";
 import { check, cross } from "../../drawing/symbols.js";
 import { LEADING, nameText } from "../../naming/names.js";
 import { growName } from "../../naming/parts.js";
-import { NOTE } from "../../naming/terms.js";
+import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L, en } from "../../timeline.js";
+import { L, en } from "filmkit/timeline.js";
 import { at, partTimes } from "../../timing/anchors.js";
 import { ahead, early, questionBox, tierRails } from "../f26/marks.js";
 

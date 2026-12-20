@@ -13,13 +13,13 @@ import {
   tileAt,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
-import { measure } from "../../drawing/strokes.js";
+import { measure } from "filmkit/drawing/strokes.js";
 import { nameText } from "../../naming/names.js";
-import { NOTE } from "../../naming/terms.js";
+import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L } from "../../timeline.js";
+import { L } from "filmkit/timeline.js";
 import { at } from "../../timing/anchors.js";
-import { ramp } from "../../timing/easing.js";
+import { ramp } from "filmkit/timing/easing.js";
 
 const ids = (s, names) => names.map((v) => at(s, v));
 

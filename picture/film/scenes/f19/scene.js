@@ -25,19 +25,19 @@ import {
   tile,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
-import { dot, line, measure, text } from "../../drawing/strokes.js";
+import { dot, line, measure, text } from "filmkit/drawing/strokes.js";
 import { cross } from "../../drawing/symbols.js";
 import { illustrative } from "../../framing/chapters.js";
 import { listLevel } from "../../naming/lists.js";
 import { nameText } from "../../naming/names.js";
-import { NOTE } from "../../naming/terms.js";
+import { NOTE } from "filmkit/naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L } from "../../timeline.js";
+import { L } from "filmkit/timeline.js";
 import { at, partTimes } from "../../timing/anchors.js";
-import { clamp, ramp } from "../../timing/easing.js";
+import { clamp, ramp } from "filmkit/timing/easing.js";
 import { glide } from "../../timing/pace.js";
-import { stageIn, stageOut } from "../../timing/stages.js";
-import { scenes } from "../registry.js";
+import { stageIn, stageOut } from "filmkit/timing/stages.js";
+import { scenes } from "filmkit/scenes/registry.js";
 import { CARD, PAGE_X, releaseLine, releaseMark, resultCard } from "../f17/case.js";
 
 const ids = (s, names) => names.map((v) => at(s, v));

@@ -27,20 +27,20 @@ import {
   tile,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
-import { box, line, measure } from "../../drawing/strokes.js";
+import { box, line, measure } from "filmkit/drawing/strokes.js";
 import { check } from "../../drawing/symbols.js";
 import { illustrative } from "../../framing/chapters.js";
 import { listLevel } from "../../naming/lists.js";
 import { nameText } from "../../naming/names.js";
-import { NOTE } from "../../naming/terms.js";
+import { NOTE } from "filmkit/naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L } from "../../timeline.js";
+import { L } from "filmkit/timeline.js";
 import { cue } from "../../timing/cues.js";
-import { clamp, mix, ramp } from "../../timing/easing.js";
-import { voiceTime } from "../../timing/pauses.js";
+import { clamp, mix, ramp } from "filmkit/timing/easing.js";
+import { voiceTime } from "filmkit/timing/pauses.js";
 import { glide } from "../../timing/pace.js";
-import { stageIn, stageOut } from "../../timing/stages.js";
-import { scenes } from "../registry.js";
+import { stageIn, stageOut } from "filmkit/timing/stages.js";
+import { scenes } from "filmkit/scenes/registry.js";
 import { ids } from "./stage.js";
 
 /* Second pass (brief, 26 November 00:25): an entrance moved to an earlier word of its own thought: the first word of

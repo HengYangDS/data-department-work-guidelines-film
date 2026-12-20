@@ -14,12 +14,12 @@ import {
   tile,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
-import { box, line, measure } from "../../drawing/strokes.js";
+import { box, line, measure } from "filmkit/drawing/strokes.js";
 import { illustrative } from "../../framing/chapters.js";
 import { nameText } from "../../naming/names.js";
-import { NOTE } from "../../naming/terms.js";
+import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L } from "../../timeline.js";
+import { L } from "filmkit/timeline.js";
 import { ahead } from "../f26/marks.js";
 import { ids } from "./stage.js";
 

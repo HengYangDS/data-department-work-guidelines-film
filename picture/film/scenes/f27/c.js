@@ -16,17 +16,18 @@ import {
   saidAt,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
-import { box, dashed, line, measure, path } from "../../drawing/strokes.js";
+import { box, dashed, line, measure } from "filmkit/drawing/strokes.js";
+import { path } from "../../drawing/strokes.js";
 import { check } from "../../drawing/symbols.js";
 import { beats } from "../../naming/lists.js";
 import { nameText } from "../../naming/names.js";
 import { growName } from "../../naming/parts.js";
-import { NOTE } from "../../naming/terms.js";
+import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L, en } from "../../timeline.js";
+import { L, en } from "filmkit/timeline.js";
 import { at } from "../../timing/anchors.js";
 import { cue } from "../../timing/cues.js";
-import { ramp } from "../../timing/easing.js";
+import { ramp } from "filmkit/timing/easing.js";
 import { flowDot, loopPhase } from "../../drawing/flows.js";
 import { cycleRing, flowingSince, scaleMark, turning } from "../f26/marks.js";
 

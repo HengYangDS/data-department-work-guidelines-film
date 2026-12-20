@@ -4,10 +4,10 @@
  * quota. Thirteen stages in three modules; every change stands on an anchor of the script; no stage has a frame (D-69). */
 
 import { saidAt } from "../../case/objects.js";
-import { en } from "../../timeline.js";
+import { en } from "filmkit/timeline.js";
 import { at } from "../../timing/anchors.js";
-import { stageIn, stageOut } from "../../timing/stages.js";
-import { scenes } from "../registry.js";
+import { stageIn, stageOut } from "filmkit/timing/stages.js";
+import { scenes } from "filmkit/scenes/registry.js";
 import { evidenceStage, kindsCut, kindsStage, leadsStage, shelfStage } from "./a.js";
 import { dStage, kindStage, tiersStage, withinStage } from "./b.js";
 import { delegateStage, nextStage, sameStage, stepStage, thresholdStage } from "./c.js";

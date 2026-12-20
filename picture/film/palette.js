@@ -1,4 +1,5 @@
-/* The film's colours and its label size, with the scale its scene labels are drawn at. */
+/* The film's colours and its label size, with the scale its scene labels are drawn at, and the values the engine
+ * library reads from the film's palette. */
 
 export const P = {
   ground: "#0F1519",
@@ -22,3 +23,19 @@ export const LABEL = 26;
 /* Scene labels are drawn this much larger than their layout size so they stay legible on small screens; captions,
  * chapter cards and title cards keep their own sizes. */
 export const TYPE = 1.12;
+/* The frame the library lays its drawing out on: the width of the film's screen layout. */
+export const FRAME_WIDTH = 1920;
+/* The film's faces, as a canvas font string names them. */
+export const FACES = {
+  latin: "DDWGLatin",
+  latinBold: "DDWGLatinBold",
+  cjk: "DDWG",
+  cjkBold: "DDWGBold",
+};
+/* The camera: no segment of the film has a slow move (design.md §14, D-69, the owner, 25 November 2026 19:41:
+ * 「照建议改」), so every stage is composed on the fixed canvas and nothing moves it after its cut. */
+export const CAMERA = { push: [], reveal: [], drift: [] };
+/* The running head's ink as a share of the muted colour. */
+export const HEAD_INK = 0.8;
+/* The font the measuring context sets when it finds a scene's first legible label. */
+export const MEASURING_FONT = "30px DDWG";

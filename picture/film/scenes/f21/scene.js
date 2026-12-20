@@ -6,8 +6,8 @@
  * Every change stands on an anchor of the script. */
 
 import { at } from "../../timing/anchors.js";
-import { stageIn, stageOut } from "../../timing/stages.js";
-import { scenes } from "../registry.js";
+import { stageIn, stageOut } from "filmkit/timing/stages.js";
+import { scenes } from "filmkit/scenes/registry.js";
 import { dutyStage, firstStage } from "./a.js";
 import { scopeStage } from "./b.js";
 import { exploreStage, gapStage, nextStage } from "./c.js";

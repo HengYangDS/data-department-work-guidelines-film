@@ -3,10 +3,11 @@
 
 import { ctx } from "../canvas.js";
 import { P } from "../palette.js";
-import { clamp } from "../timing/easing.js";
+import { rounded } from "filmkit/drawing/links.js";
+import { along, dot, lengthOf, stroke } from "filmkit/drawing/strokes.js";
+import { clamp } from "filmkit/timing/easing.js";
 import { drawnShare, landedShare } from "../timing/pace.js";
 import { flowDot, loopPhase } from "./flows.js";
-import { along, dot, lengthOf, stroke } from "./strokes.js";
 
 /* A drawn relation follows the grid: a straight run when its ends share a row or a column, otherwise an orthogonal
  * route whose corners are quarter turns of radius `r` (never a diagonal). It draws on from its source along its length
@@ -14,29 +15,6 @@ import { along, dot, lengthOf, stroke } from "./strokes.js";
  * at the film's one flow pace to show the way the relation runs, so they rest in the quiet between thoughts, and `flow`,
  * a share of the way, carries one dot once along it. Routes: "vhv" leaves vertically, crosses at `mid` and arrives vertically; "hvh" the reverse;
  * "vh" and "hv" turn once. */
-export function rounded(corners, r) {
-  const out = [corners[0]];
-  for (let i = 1; i < corners.length - 1; i++) {
-    const [ax, ay] = corners[i - 1],
-      [bx, by] = corners[i],
-      [cx2, cy2] = corners[i + 1];
-    const d1 = Math.hypot(bx - ax, by - ay),
-      d2 = Math.hypot(cx2 - bx, cy2 - by);
-    if (d1 < 1e-6 || d2 < 1e-6) continue;
-    const k = Math.min(r, d1 / 2, d2 / 2),
-      p = [bx - ((bx - ax) / d1) * k, by - ((by - ay) / d1) * k],
-      q = [bx + ((cx2 - bx) / d2) * k, by + ((cy2 - by) / d2) * k];
-    for (let n = 0; n <= 6; n++) {
-      const u = n / 6;
-      out.push([
-        (1 - u) ** 2 * p[0] + 2 * (1 - u) * u * bx + u * u * q[0],
-        (1 - u) ** 2 * p[1] + 2 * (1 - u) * u * by + u * u * q[1],
-      ]);
-    }
-  }
-  out.push(corners.at(-1));
-  return out;
-}
 export function link(
   x1,
   y1,

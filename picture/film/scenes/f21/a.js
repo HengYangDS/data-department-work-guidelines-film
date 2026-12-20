@@ -18,15 +18,15 @@ import {
 } from "../../case/objects.js";
 import { ctx } from "../../canvas.js";
 import { link } from "../../drawing/links.js";
-import { box, line, measure, stroke } from "../../drawing/strokes.js";
+import { box, line, measure, stroke } from "filmkit/drawing/strokes.js";
 import { cross } from "../../drawing/symbols.js";
 import { illustrative } from "../../framing/chapters.js";
 import { nameText } from "../../naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L } from "../../timeline.js";
+import { L } from "filmkit/timeline.js";
 import { at } from "../../timing/anchors.js";
 import { cue } from "../../timing/cues.js";
-import { mix } from "../../timing/easing.js";
+import { mix } from "filmkit/timing/easing.js";
 
 const ids = (s, names) => names.map((v) => at(s, v));
 const widest = (v, size = LABEL) => Math.max(...[v].flat().map((x) => measure(x, size)));

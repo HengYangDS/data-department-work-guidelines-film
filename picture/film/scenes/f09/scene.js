@@ -22,18 +22,18 @@ import {
   tile,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
-import { box, labelSize, line, measure, stroke, text } from "../../drawing/strokes.js";
+import { box, labelSize, line, measure, stroke, text } from "filmkit/drawing/strokes.js";
 import { ctx } from "../../canvas.js";
 import { illustrative } from "../../framing/chapters.js";
 import { LEADING, nameText, wholeOf } from "../../naming/names.js";
-import { NOTE } from "../../naming/terms.js";
+import { NOTE } from "filmkit/naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L, en } from "../../timeline.js";
+import { L, en } from "filmkit/timeline.js";
 import { at } from "../../timing/anchors.js";
 import { clauseStart } from "../../timing/cues.js";
 import { thoughtStart } from "../../timing/pauses.js";
-import { stageIn, stageOut } from "../../timing/stages.js";
-import { scenes } from "../registry.js";
+import { stageIn, stageOut } from "filmkit/timing/stages.js";
+import { scenes } from "filmkit/scenes/registry.js";
 
 const ids = (s, names) => names.map((v) => at(s, v));
 const widest = (v, size = LABEL) => Math.max(...[v].flat().map((x) => measure(x, size)));

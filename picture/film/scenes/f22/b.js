@@ -3,13 +3,13 @@
 import { WEIGHT, arrive, backtestCard, extensionTag, later } from "../../case/objects.js";
 import { ctx } from "../../canvas.js";
 import { link } from "../../drawing/links.js";
-import { dot, line, stroke } from "../../drawing/strokes.js";
+import { dot, line, stroke } from "filmkit/drawing/strokes.js";
 import { cross } from "../../drawing/symbols.js";
 import { illustrative } from "../../framing/chapters.js";
 import { nameText } from "../../naming/names.js";
-import { NOTE } from "../../naming/terms.js";
+import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L } from "../../timeline.js";
+import { L } from "filmkit/timeline.js";
 import { at } from "../../timing/anchors.js";
 
 const ids = (s, names) => names.map((v) => at(s, v));

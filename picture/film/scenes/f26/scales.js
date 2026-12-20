@@ -1,12 +1,12 @@
 /* Scene stage split out of scene.js on 10 December 2026, when the declared formatter took that file past the 500-line ceiling. */
 
 import { WEIGHT, arrive, balanceMark, documentMark, personMark } from "../../case/objects.js";
-import { line, measure } from "../../drawing/strokes.js";
+import { line, measure } from "filmkit/drawing/strokes.js";
 import { nameText } from "../../naming/names.js";
 import { growName } from "../../naming/parts.js";
-import { NOTE } from "../../naming/terms.js";
+import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L, en } from "../../timeline.js";
+import { L, en } from "filmkit/timeline.js";
 import { partTimes } from "../../timing/anchors.js";
 import { ahead, periodTicks, scaleMark } from "./marks.js";
 import { ids } from "./stage.js";

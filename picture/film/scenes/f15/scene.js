@@ -29,19 +29,19 @@ import {
   trace,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
-import { box, line, measure } from "../../drawing/strokes.js";
+import { box, line, measure } from "filmkit/drawing/strokes.js";
 import { illustrative } from "../../framing/chapters.js";
 import { listLevel } from "../../naming/lists.js";
 import { nameText } from "../../naming/names.js";
-import { NOTE } from "../../naming/terms.js";
+import { NOTE } from "filmkit/naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L, en } from "../../timeline.js";
+import { L, en } from "filmkit/timeline.js";
 import { at } from "../../timing/anchors.js";
 import { cue } from "../../timing/cues.js";
-import { clamp } from "../../timing/easing.js";
-import { voiceTime } from "../../timing/pauses.js";
-import { stageIn, stageOut } from "../../timing/stages.js";
-import { scenes } from "../registry.js";
+import { clamp } from "filmkit/timing/easing.js";
+import { voiceTime } from "filmkit/timing/pauses.js";
+import { stageIn, stageOut } from "filmkit/timing/stages.js";
+import { scenes } from "filmkit/scenes/registry.js";
 
 const ids = (s, names) => names.map((v) => at(s, v));
 const widest = (v, size = LABEL) => Math.max(...[v].flat().map((x) => measure(x, size)));

@@ -2,12 +2,12 @@
  * that names what it holds. */
 
 import { ctx, layout } from "../canvas.js";
-import { box, dot, labelSize, line, measure, stroke } from "../drawing/strokes.js";
-import { LEADING, NAME_GAP, nameText } from "../naming/names.js";
-import { NOTE } from "../naming/terms.js";
+import { box, dot, labelSize, line, measure, stroke } from "filmkit/drawing/strokes.js";
+import { NAME_GAP, NOTE } from "filmkit/naming/names.js";
+import { LEADING, nameText } from "../naming/names.js";
 import { LABEL, P } from "../palette.js";
-import { L } from "../timeline.js";
-import { clamp } from "../timing/easing.js";
+import { L } from "filmkit/timeline.js";
+import { clamp } from "filmkit/timing/easing.js";
 import { WEIGHT } from "./weight.js";
 import { factMark, personMark } from "./signs.js";
 import { refusedName } from "./text.js";

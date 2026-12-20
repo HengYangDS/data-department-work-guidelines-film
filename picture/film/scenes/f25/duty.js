@@ -21,15 +21,15 @@ import {
   recordMark,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
-import { line } from "../../drawing/strokes.js";
+import { line } from "filmkit/drawing/strokes.js";
 import { beats } from "../../naming/lists.js";
 import { nameText } from "../../naming/names.js";
-import { NOTE } from "../../naming/terms.js";
+import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L } from "../../timeline.js";
+import { L } from "filmkit/timeline.js";
 import { at } from "../../timing/anchors.js";
-import { clamp } from "../../timing/easing.js";
-import { voiceTime } from "../../timing/pauses.js";
+import { clamp } from "filmkit/timing/easing.js";
+import { voiceTime } from "filmkit/timing/pauses.js";
 import { stepMark } from "./signal.js";
 
 /* Second pass (brief, 26 November 00:25): an entrance moved to an earlier word of its own thought: the first word of

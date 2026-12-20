@@ -11,9 +11,9 @@
  * stage is written. */
 
 import { at } from "../../timing/anchors.js";
-import { en } from "../../timeline.js";
-import { stageIn, stageOut } from "../../timing/stages.js";
-import { scenes } from "../registry.js";
+import { en } from "filmkit/timeline.js";
+import { stageIn, stageOut } from "filmkit/timing/stages.js";
+import { scenes } from "filmkit/scenes/registry.js";
 import { pointerStage, signalStage, threatStage } from "./signal.js";
 import { firstStage, keepStage, secondStage } from "./duty.js";
 import { managersStage, recordStage, repairStage, urgencyStage, verifyStage } from "./response.js";

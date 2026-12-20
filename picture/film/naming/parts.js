@@ -1,15 +1,15 @@
 /* Names of authored parts: their lines, set whole from the words that begin them or built part by part. */
 
 import { ctx } from "../canvas.js";
-import { labelSize, measure, text } from "../drawing/strokes.js";
+import { labelSize, measure, text } from "filmkit/drawing/strokes.js";
 import { LABEL } from "../palette.js";
 const HAN = /[一-鿿]/u;
-import { ramp } from "../timing/easing.js";
+import { ramp } from "filmkit/timing/easing.js";
+import { hangOf } from "filmkit/naming/names.js";
 import {
   LEADING,
   dividedPhrases,
   evenBlock,
-  hangOf,
   keepsRule,
   phraseBreaks,
   ruledSetting,

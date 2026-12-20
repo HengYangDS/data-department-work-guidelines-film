@@ -1,6 +1,6 @@
 /* Rejected names: a phrase the guidelines refuse, set legibly with its cross beside it. */
 
-import { labelSize, measure } from "../drawing/strokes.js";
+import { labelSize, measure } from "filmkit/drawing/strokes.js";
 import { cross } from "../drawing/symbols.js";
 import { LABEL, P } from "../palette.js";
 import { nameText } from "./names.js";

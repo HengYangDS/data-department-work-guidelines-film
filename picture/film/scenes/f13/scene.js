@@ -30,19 +30,19 @@ import {
 } from "../../case/objects.js";
 import { SECOND } from "../../drawing/levels.js";
 import { link } from "../../drawing/links.js";
-import { box, labelSize, line, measure, text } from "../../drawing/strokes.js";
+import { box, labelSize, line, measure, text } from "filmkit/drawing/strokes.js";
 import { check, cross } from "../../drawing/symbols.js";
 import { illustrative } from "../../framing/chapters.js";
 import { nameText, wrapName } from "../../naming/names.js";
-import { NOTE } from "../../naming/terms.js";
+import { NOTE } from "filmkit/naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L, en } from "../../timeline.js";
+import { L, en } from "filmkit/timeline.js";
 import { partTimes } from "../../timing/anchors.js";
-import { mix } from "../../timing/easing.js";
+import { mix } from "filmkit/timing/easing.js";
 import { glide, glideTime } from "../../timing/pace.js";
-import { thoughtEnd } from "../../timing/pauses.js";
-import { stageIn, stageOut } from "../../timing/stages.js";
-import { scenes } from "../registry.js";
+import { thoughtEnd } from "filmkit/timing/pauses.js";
+import { stageIn, stageOut } from "filmkit/timing/stages.js";
+import { scenes } from "filmkit/scenes/registry.js";
 import { conditionsStage } from "./conditions.js";
 import { ids, widest } from "./stage.js";
 

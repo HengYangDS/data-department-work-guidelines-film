@@ -1,9 +1,9 @@
 /* Looping flows: the dots that run along a way at one calm pace, entering and leaving by their size, and the clock
  * they run on. */
 
-import { clamp } from "../timing/easing.js";
-import { voiceTime } from "../timing/pauses.js";
-import { dot } from "./strokes.js";
+import { clamp } from "filmkit/timing/easing.js";
+import { voiceTime } from "filmkit/timing/pauses.js";
+import { dot } from "filmkit/drawing/strokes.js";
 
 /* A looping flow (dots along a path, a widening pulse): each pass enters at its start and leaves at its end, so a
  * wrap never pops a mark back to its beginning. `q` is the pass phase in [0, 1). */

@@ -2,13 +2,13 @@
 
 import { WEIGHT, arrive, arriveAt, documentMark, later, tile } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
-import { labelSize, line, text } from "../../drawing/strokes.js";
+import { labelSize, line, text } from "filmkit/drawing/strokes.js";
 import { check, cross } from "../../drawing/symbols.js";
 import { beats } from "../../naming/lists.js";
 import { nameText, wrapName } from "../../naming/names.js";
-import { NOTE } from "../../naming/terms.js";
+import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L } from "../../timeline.js";
+import { L } from "filmkit/timeline.js";
 import { at } from "../../timing/anchors.js";
 
 const ids = (s, names) => names.map((v) => at(s, v));

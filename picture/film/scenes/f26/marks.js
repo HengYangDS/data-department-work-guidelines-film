@@ -9,12 +9,12 @@
  * None of them moves after its stage's cut; each scene passes its inks. */
 
 import { WEIGHT, arriveAt } from "../../case/objects.js";
-import { fill, line, stroke } from "../../drawing/strokes.js";
+import { fill, line, stroke } from "filmkit/drawing/strokes.js";
 import { ctx } from "../../canvas.js";
 import { nameText } from "../../naming/names.js";
 import { P } from "../../palette.js";
-import { clamp } from "../../timing/easing.js";
-import { voiceTime } from "../../timing/pauses.js";
+import { clamp } from "filmkit/timing/easing.js";
+import { voiceTime } from "filmkit/timing/pauses.js";
 import { at } from "../../timing/anchors.js";
 import { units } from "../../timing/cues.js";
 

@@ -3,7 +3,7 @@
  * report's release and its window. */
 
 import { WEIGHT, backtestCard, documentMark } from "../../case/objects.js";
-import { line } from "../../drawing/strokes.js";
+import { line } from "filmkit/drawing/strokes.js";
 import { P } from "../../palette.js";
 
 // Placed for D-69's rule 3 (design.md §14): the card nearer the centre and lower, the release right of centre, so

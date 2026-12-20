@@ -6,14 +6,14 @@
 
 import { ctx } from "../../canvas.js";
 import { WEIGHT, arrive, arriveAt, builtNote, force, saidAt } from "../../case/objects.js";
-import { box, dot, stroke } from "../../drawing/strokes.js";
+import { box, dot, stroke } from "filmkit/drawing/strokes.js";
 import { nameText, wholeOf } from "../../naming/names.js";
 import { blockHeight } from "../../naming/parts.js";
-import { NOTE } from "../../naming/terms.js";
+import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L } from "../../timeline.js";
+import { L } from "filmkit/timeline.js";
 import { at } from "../../timing/anchors.js";
-import { ramp } from "../../timing/easing.js";
+import { ramp } from "filmkit/timing/easing.js";
 import { glide } from "../../timing/pace.js";
 
 const ids = (s, names) => names.map((v) => at(s, v));

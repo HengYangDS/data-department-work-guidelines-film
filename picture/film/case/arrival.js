@@ -4,8 +4,9 @@
 import { luma } from "../drawing/colour.js";
 import { listLevel } from "../naming/lists.js";
 import { P } from "../palette.js";
-import { ramp } from "../timing/easing.js";
-import { pausedAt, thoughtEnd, thoughtJoins, voiceTime } from "../timing/pauses.js";
+import { ramp } from "filmkit/timing/easing.js";
+import { thoughtEnd, thoughtJoins, voiceTime } from "filmkit/timing/pauses.js";
+import { pausedAt } from "../timing/pauses.js";
 import { WEIGHT } from "./weight.js";
 
 /* An entrance's length, in seconds. */

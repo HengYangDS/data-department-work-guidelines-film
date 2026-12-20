@@ -21,19 +21,21 @@ import {
   trace,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
-import { line, path, stroke } from "../../drawing/strokes.js";
+import { line, stroke } from "filmkit/drawing/strokes.js";
+import { path } from "../../drawing/strokes.js";
 import { SCREEN, attach, box, boxAt, column, place, row } from "../../layout.js";
 import { cross } from "../../drawing/symbols.js";
 import { illustrative } from "../../framing/chapters.js";
 import { titleSignature } from "../../framing/titles.js";
 import { beats } from "../../naming/lists.js";
-import { NAME_GAP, nameBox, nameIn } from "../../naming/names.js";
+import { NAME_GAP } from "filmkit/naming/names.js";
+import { nameBox, nameIn } from "../../naming/names.js";
 import { P } from "../../palette.js";
-import { L, en } from "../../timeline.js";
+import { L, en } from "filmkit/timeline.js";
 import { at, ats } from "../../timing/anchors.js";
-import { ramp } from "../../timing/easing.js";
-import { STAGE_CUT, stageIn, stageOut } from "../../timing/stages.js";
-import { scenes } from "../registry.js";
+import { ramp } from "filmkit/timing/easing.js";
+import { STAGE_CUT, stageIn, stageOut } from "filmkit/timing/stages.js";
+import { scenes } from "filmkit/scenes/registry.js";
 import { fourStage } from "./four.js";
 import { workCut, workStage } from "./work.js";
 

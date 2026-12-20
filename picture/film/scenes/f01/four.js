@@ -12,13 +12,14 @@ import {
   recordMark,
 } from "../../case/objects.js";
 import { toneShare } from "../../drawing/colour.js";
-import { line, stroke } from "../../drawing/strokes.js";
+import { line, stroke } from "filmkit/drawing/strokes.js";
 import { SCREEN, STAGE_MIDDLE, box, column, place } from "../../layout.js";
-import { NAME_GAP, nameBox, nameIn } from "../../naming/names.js";
+import { NAME_GAP } from "filmkit/naming/names.js";
+import { nameBox, nameIn } from "../../naming/names.js";
 import { P } from "../../palette.js";
-import { L } from "../../timeline.js";
+import { L } from "filmkit/timeline.js";
 import { at, ats } from "../../timing/anchors.js";
-import { ramp } from "../../timing/easing.js";
+import { ramp } from "filmkit/timing/easing.js";
 import { WORK_TRACE_W } from "./work.js";
 
 /* The four things the guidelines keep apart. The sentence's subject is the guidelines' own text: a block of rows of

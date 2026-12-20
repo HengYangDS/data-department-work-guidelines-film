@@ -11,13 +11,13 @@ import {
   force,
   listArrive,
 } from "../../case/objects.js";
-import { dot, measure, stroke } from "../../drawing/strokes.js";
+import { dot, measure, stroke } from "filmkit/drawing/strokes.js";
 import { illustrative } from "../../framing/chapters.js";
 import { beats } from "../../naming/lists.js";
 import { nameText } from "../../naming/names.js";
-import { NOTE } from "../../naming/terms.js";
+import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L } from "../../timeline.js";
+import { L } from "filmkit/timeline.js";
 import { at } from "../../timing/anchors.js";
 
 const ids = (s, names) => names.map((v) => at(s, v));

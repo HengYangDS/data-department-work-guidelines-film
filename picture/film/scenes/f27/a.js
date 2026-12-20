@@ -18,12 +18,12 @@ import {
   tile,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
-import { box, dot, line, measure } from "../../drawing/strokes.js";
+import { box, dot, line, measure } from "filmkit/drawing/strokes.js";
 import { illustrative } from "../../framing/chapters.js";
 import { nameText } from "../../naming/names.js";
-import { NOTE } from "../../naming/terms.js";
+import { NOTE } from "filmkit/naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L, en } from "../../timeline.js";
+import { L, en } from "filmkit/timeline.js";
 import { at } from "../../timing/anchors.js";
 import { thoughtStart } from "../../timing/pauses.js";
 import { early } from "../f26/marks.js";

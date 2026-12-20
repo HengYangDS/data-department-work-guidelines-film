@@ -11,15 +11,15 @@ import {
   tile,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
-import { box, line, measure } from "../../drawing/strokes.js";
+import { box, line, measure } from "filmkit/drawing/strokes.js";
 import { cross } from "../../drawing/symbols.js";
 import { nameText } from "../../naming/names.js";
-import { NOTE } from "../../naming/terms.js";
+import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L } from "../../timeline.js";
+import { L } from "filmkit/timeline.js";
 import { cue } from "../../timing/cues.js";
-import { clamp } from "../../timing/easing.js";
-import { voiceTime } from "../../timing/pauses.js";
+import { clamp } from "filmkit/timing/easing.js";
+import { voiceTime } from "filmkit/timing/pauses.js";
 import { ids } from "./stage.js";
 
 export function safeguardStage(s, t, q) {

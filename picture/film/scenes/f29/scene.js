@@ -21,18 +21,18 @@ import {
   tile,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
-import { box, dot, line, measure } from "../../drawing/strokes.js";
+import { box, dot, line, measure } from "filmkit/drawing/strokes.js";
 import { check, cross } from "../../drawing/symbols.js";
 import { illustrative } from "../../framing/chapters.js";
 import { beats } from "../../naming/lists.js";
 import { nameText, wrapName } from "../../naming/names.js";
-import { NOTE } from "../../naming/terms.js";
+import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L } from "../../timeline.js";
+import { L } from "filmkit/timeline.js";
 import { ats } from "../../timing/anchors.js";
-import { stageIn, stageOut } from "../../timing/stages.js";
+import { stageIn, stageOut } from "filmkit/timing/stages.js";
 import { turning } from "../f26/marks.js";
-import { scenes } from "../registry.js";
+import { scenes } from "filmkit/scenes/registry.js";
 
 /* The backtest as chapter 9 left it (24.6): its card dashed (the film's own), accepted (a gold tick), and its dates as a
  * band, covered in blue either side of the unproved ones in rust, placed by chapter 8's rule (the second half of the

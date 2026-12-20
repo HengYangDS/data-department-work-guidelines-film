@@ -6,10 +6,10 @@
 
 import { ctx } from "../../canvas.js";
 import { WEIGHT, arrive, builtNote, builtRule, rails } from "../../case/objects.js";
-import { stroke } from "../../drawing/strokes.js";
+import { stroke } from "filmkit/drawing/strokes.js";
 import { nameText } from "../../naming/names.js";
 import { P } from "../../palette.js";
-import { L, en } from "../../timeline.js";
+import { L, en } from "filmkit/timeline.js";
 import { at } from "../../timing/anchors.js";
 
 const ids = (s, names) => names.map((v) => at(s, v));

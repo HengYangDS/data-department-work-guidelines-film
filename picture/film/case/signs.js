@@ -2,11 +2,12 @@
  * and judgment, the icons, the pile and the film itself — at the case world's stroke weight. */
 
 import { ctx } from "../canvas.js";
-import { box, dot, fill, line, measure, path, stroke, text } from "../drawing/strokes.js";
+import { box, dot, fill, line, measure, stroke, text } from "filmkit/drawing/strokes.js";
+import { path } from "../drawing/strokes.js";
 import { nameText } from "../naming/names.js";
-import { NOTE } from "../naming/terms.js";
+import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../palette.js";
-import { L } from "../timeline.js";
+import { L } from "filmkit/timeline.js";
 import { WEIGHT } from "./weight.js";
 
 /* The backtest: a card that holds a rising result curve, so a result that looks strong is seen before it is questioned;

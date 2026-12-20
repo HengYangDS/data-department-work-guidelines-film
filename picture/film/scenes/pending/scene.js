@@ -2,11 +2,11 @@
  * engine's checks can read chapter 1 on the whole timeline. They read no anchor and are not a design. A
  * segment a scene module already registers keeps that scene: this fills gaps only, judged on the registry. */
 
-import { line } from "../../drawing/strokes.js";
+import { line } from "filmkit/drawing/strokes.js";
 import { nameText } from "../../naming/names.js";
 import { P } from "../../palette.js";
-import { film } from "../../timeline.js";
-import { scenes } from "../registry.js";
+import { film } from "filmkit/timeline.js";
+import { scenes } from "filmkit/scenes/registry.js";
 
 for (const s of film.segments)
   if (!scenes[s.id])

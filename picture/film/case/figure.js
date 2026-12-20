@@ -1,6 +1,7 @@
 /* The case's figure: the price series and its correction as a chart, and the small chart a stage's corner holds. */
 
-import { line, path } from "../drawing/strokes.js";
+import { line } from "filmkit/drawing/strokes.js";
+import { path } from "../drawing/strokes.js";
 import { P } from "../palette.js";
 import { CORR, CORR_DATE, DEC, X0, X1, corrected, priceAt } from "./prices.js";
 import { WEIGHT } from "./weight.js";

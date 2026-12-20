@@ -23,15 +23,17 @@
 import { ctx } from "../../canvas.js";
 import { WEIGHT, arrive } from "../../case/objects.js";
 import { priceAt } from "../../case/prices.js";
-import { fill, line, path, stroke } from "../../drawing/strokes.js";
+import { fill, line, stroke } from "filmkit/drawing/strokes.js";
+import { path } from "../../drawing/strokes.js";
 import { SCREEN, STAGE_MIDDLE, attach, box, boxAt, column, place } from "../../layout.js";
-import { NAME_GAP, nameBox, nameIn } from "../../naming/names.js";
+import { NAME_GAP } from "filmkit/naming/names.js";
+import { nameBox, nameIn } from "../../naming/names.js";
 import { P } from "../../palette.js";
-import { L } from "../../timeline.js";
+import { L } from "filmkit/timeline.js";
 import { at, ats } from "../../timing/anchors.js";
-import { ease, mix, ramp } from "../../timing/easing.js";
+import { ease, mix, ramp } from "filmkit/timing/easing.js";
 import { DRAW_PACE, drawTime, drawnShare } from "../../timing/pace.js";
-import { STAGE_CUT } from "../../timing/stages.js";
+import { STAGE_CUT } from "filmkit/timing/stages.js";
 
 /* The line before it is a member, and every thin line of the figure: one stroke's weight, not a hairline. */
 export const WORK_TRACE_W = 2.5;

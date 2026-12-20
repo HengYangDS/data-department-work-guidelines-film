@@ -17,14 +17,14 @@ import {
 } from "../../case/objects.js";
 import { ctx } from "../../canvas.js";
 import { link } from "../../drawing/links.js";
-import { line, measure, stroke } from "../../drawing/strokes.js";
+import { line, measure, stroke } from "filmkit/drawing/strokes.js";
 import { illustrative } from "../../framing/chapters.js";
 import { nameText } from "../../naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L } from "../../timeline.js";
+import { L } from "filmkit/timeline.js";
 import { at } from "../../timing/anchors.js";
-import { clamp } from "../../timing/easing.js";
-import { voiceTime } from "../../timing/pauses.js";
+import { clamp } from "filmkit/timing/easing.js";
+import { voiceTime } from "filmkit/timing/pauses.js";
 
 const ids = (s, names) => names.map((v) => at(s, v));
 

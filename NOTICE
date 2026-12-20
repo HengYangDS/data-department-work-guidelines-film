@@ -34,14 +34,14 @@ THIRD-PARTY SOFTWARE AND MODELS
 The repository includes no third-party code. The build installs the following under
 their own licenses, which the licenses above do not cover:
 
-- filmkit 0.44.1, the film engine, from https://github.com/HengYangDS/filmkit, under the
+- filmkit 0.49.1, the film engine, from https://github.com/HengYangDS/filmkit, under the
   MIT License;
-- puppeteer-core 25.19.0 and @puppeteer/browsers 3.3.0, from npm, under the Apache
+- puppeteer-core 26.0.0 and @puppeteer/browsers 3.3.1, from npm, under the Apache
   License 2.0, and @napi-rs/canvas 1.2.1, from npm, under the MIT License, which runs
   the composition's modules on the engine's headless runtime;
-- esbuild 0.28.2, from npm, under the MIT License, which bundles the composition's
-  modules under picture/film/ into picture/film.js;
-- Prettier 3.10.1, from npm, under the MIT License, for the Markdown format check;
+- esbuild 0.28.2, from npm, under the MIT License, which composes the composition's
+  modules under picture/film/ with the engine's drawing library;
+- Prettier 3.10.2, from npm, under the MIT License, for the Markdown format check;
 - Chrome Headless Shell 158.0.8127.88, which the supply step installs, under the
   licenses of Chromium and its components;
 - mlx-audio 0.6.8 and MLX 0.32.5 under the MIT License, with the other Python packages

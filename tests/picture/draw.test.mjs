@@ -7,6 +7,8 @@ import assert from "node:assert/strict";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
+import { registerFilmHooks } from "./page.mjs";
+
 const word = (text, start, end) => ({ text, start, end });
 // "zero." then a quiet; "one two three four five, six." (its last clause one word); a quiet of one second; "seven."
 const words = [
@@ -47,8 +49,10 @@ globalThis.document = {
     id === "picture" ? { getContext: () => ctx } : { dataset: { width: "1920" } },
 };
 const at = (file) => pathToFileURL(resolve(process.cwd(), "picture/film", file)).href;
+const hooks = registerFilmHooks();
 const { DRAW_PACE, drawTime, drawnShare } = await import(at("timing/pace.js"));
-const { HOLD } = await import(at("timing/pauses.js"));
+const { HOLD } = await import("filmkit/timing/pauses.js");
+hooks.deregister();
 
 // The quiet after the second thought, from the voice clock's rest to its resuming.
 const QUIET = [4.9 + HOLD, 5.9 - HOLD];

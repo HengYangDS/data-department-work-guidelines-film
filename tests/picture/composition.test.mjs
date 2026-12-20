@@ -1,36 +1,29 @@
-/** Exercise this film's composition, picture/film.js, on the installed engine's headless runtime: film.js as staging
- * inlines it, the tracked bundle of the modules under picture/film/. Every authored scene against both scripts, speech
- * over a picture, each paint traced to its scene, the camera, the label breaks and the pinned timeline engine. The
- * engine's own tools are tested in filmkit. */
+/** Exercise this film's composition on the installed engine's headless runtime: the engine composes the modules under
+ * picture/film/ over its library, and the film's modules render on it. Every authored scene against both scripts,
+ * speech over a picture, the camera and the label breaks. The engine's own tools are tested in filmkit. */
 import test from "node:test";
 import assert from "node:assert/strict";
-import vm from "node:vm";
-import { readFile } from "node:fs/promises";
-import { fileURLToPath } from "node:url";
 
-import { bundle } from "../../picture/bundle.mjs";
 import { engineModule } from "../engine.mjs";
-import { authoredTimeline, emptySpeech, scenesThatPaint } from "./page.mjs";
+import {
+  authoredTimeline,
+  emptySpeech,
+  openComposition,
+  registerFilmHooks,
+  scenesThatPaint,
+} from "./page.mjs";
 
-const { canvasStandIn, openComposition } = await import(
-  engineModule("picture/headless-composition.mjs")
-);
+const { canvasStandIn } = await import(engineModule("picture/headless-composition.mjs"));
 
 // Five test sites below quote the 1.3.1 edition's sentences and its picture's labels, seven expectations once the
 // per-edition loops expand. The December edition replaced those words; its picture work re-derives them (the Change
 // adopt-the-december-edition leaves the picture's findings and their tests to the Change that follows it). The sites
 // are skipped, never dropped, so each is re-derived from the edition's own text rather than forgotten.
-// Scripts run in a context keep their file name, so coverage attributes them to their sources.
-const COMPOSITION = fileURLToPath(new URL("../../picture/film.js", import.meta.url));
-
-test("picture/film.js is exactly the bundle of the modules under picture/film/", async () => {
-  assert.equal(await readFile(COMPOSITION, "utf8"), await bundle());
-});
 
 for (const code of ["zh", "en"]) {
   test(`${code} composition paints every authored scene from its own spoken cues`, async () => {
     const film = await authoredTimeline(code);
-    const composition = openComposition(film);
+    const composition = openComposition(code, film);
     assert.equal(scenesThatPaint(composition, film).size, film.segments.length);
     assert.ok(composition.render(film.duration - 1).texts.some((v) => v.text === "Yang HENG"));
   });
@@ -39,64 +32,43 @@ for (const code of ["zh", "en"]) {
 for (const code of ["zh", "en"]) {
   test(`${code} speech never plays over an empty picture`, async () => {
     const film = await authoredTimeline(code);
-    assert.deepEqual(emptySpeech(openComposition(film), film), []);
+    assert.deepEqual(emptySpeech(openComposition(code, film), film), []);
   });
 }
 
-test("every paint of a scene is traced to its line of film.js, however deep its helpers", async () => {
-  const film = await authoredTimeline("en"),
-    origins = [];
-  const composition = openComposition(film);
-  // Scene 04 grows its names through helpers nested more deeply than V8's default ten frames.
-  const scene = film.segments.find((v) => v.id === "04");
-  for (const q of [0.5, 0.9])
-    composition.render(scene.voice_start + q * (scene.voice_end - scene.voice_start), (paint) =>
-      origins.push([paint.scene, composition.origin()]),
-    );
-  const lines = (await readFile(COMPOSITION, "utf8")).split("\n");
-  const traced = origins.filter(([scene]) => scene).map(([, origin]) => origin);
-  assert.ok(traced.length > 0 && traced.every(Boolean));
-  // A scene's own code is its body or a module the bundle places below picture/film/scenes/; since
-  // filmkit 0.12.0 a paint no scene drew takes the innermost line of film.js that drew it.
-  const sceneCode = (origin) => {
-    const line = Number(/^film\.js:(\d+)$/.exec(origin)[1]),
-      above = lines.slice(0, line);
-    const opened = above.findLastIndex((v) => /^scenes\["\d+"\] = function/.test(v));
-    const inBody = opened >= 0 && opened > above.slice(0, -1).lastIndexOf("};");
-    return inBody || /(^|\/)scenes\/[^/]+\//.test(composition.module(origin) ?? "");
-  };
-  for (const origin of traced.filter(Boolean)) assert.ok(sceneCode(origin), origin);
-  // The caption and the running head are painted outside every scene.
-  const outside = origins.filter(([scene]) => !scene).map(([, origin]) => origin);
-  assert.ok(outside.every((origin) => origin === null || !sceneCode(origin)));
-});
+/* The film's modules stand in the render page: its timeline on the window, its canvas and film element in the
+ * document, and the resolve hooks the engine's `openModules` registers. */
+async function withFilmModules(film, load) {
+  const ctx = canvasStandIn(() => {});
+  const elements = { picture: { getContext: () => ctx }, film: { dataset: { width: "1920" } } };
+  globalThis.window = { FILM: film };
+  globalThis.document = { getElementById: (id) => elements[id] };
+  const hooks = registerFilmHooks();
+  try {
+    return await load();
+  } finally {
+    hooks.deregister();
+  }
+}
 
-test("the film's own camera frames each scene", async () => {
-  const film = await authoredTimeline("zh"),
-    composition = openComposition(film);
+test("every scene stands still under the film's camera, and the ground is a colour", async () => {
+  const film = await authoredTimeline("zh");
+  const { cameraOf, P } = await withFilmModules(film, async () => ({
+    ...(await import("filmkit/framing/camera.js")),
+    ...(await import("film/palette.js")),
+  }));
   for (const segment of film.segments) {
-    const camera = composition.camera(segment, (segment.start + segment.end) / 2);
-    assert.ok(camera.k >= 1 && camera.k < 1.1, segment.id);
+    const camera = cameraOf(segment, (segment.start + segment.end) / 2);
+    assert.equal(camera.k, 1, segment.id);
     assert.ok([camera.ox, camera.oy, camera.ax, camera.ay].every(Number.isFinite), segment.id);
   }
-  assert.match(composition.palette.ground, /^#[0-9A-F]{6}$/i);
+  assert.match(P.ground, /^#[0-9A-F]{6}$/i);
 });
 
-async function wrapInComposition(film) {
-  const window = { FILM: film },
-    ctx = canvasStandIn(() => {}),
-    elements = { picture: { getContext: () => ctx }, film: { dataset: { width: "1920" } } };
-  const context = vm.createContext({
-    window,
-    document: { getElementById: (id) => elements[id] },
-  });
-  vm.runInContext(await readFile(COMPOSITION, "utf8"), context, { filename: COMPOSITION });
-  return (v, width, size) =>
-    vm.runInContext(`wrapName(${JSON.stringify(v)}, ${width}, ${size})`, context);
-}
-
 test("a Chinese name breaks only after a list or clause mark, and keeps every character", async () => {
-  const wrapName = await wrapInComposition(await authoredTimeline("zh"));
+  const { wrapName } = await withFilmModules(await authoredTimeline("zh"), () =>
+    import("film/naming/names.js"),
+  );
   const joint = /[、，。；：,]$/u;
   for (const [v, width] of [
     ["生产环境、共享资产，或者风控、监管报送这类关键管理链条", 480],
@@ -113,15 +85,15 @@ test("a Chinese name breaks only after a list or clause mark, and keeps every ch
   // the break moves to the next list mark and the name keeps three lines. The two widths below straddle that edge:
   // the narrow one is cut by the rule, the wide one fits in two lines, so the pair shows the rule decides the cut.
   const vault = "生产环境、共享资产，或者风控、监管报送这类关键管理链条";
-  // The lines come from the composition's own realm, so they are copied before they are compared.
-  assert.deepEqual(
-    [...wrapName(vault, 400, 26)],
-    ["生产环境、共享资产，", "或者风控、", "监管报送这类关键管理链条"],
-  );
-  assert.deepEqual(
-    [...wrapName(vault, 440, 26)],
-    ["生产环境、共享资产，或者风控、", "监管报送这类关键管理链条"],
-  );
+  assert.deepEqual(wrapName(vault, 400, 26), [
+    "生产环境、共享资产，",
+    "或者风控、",
+    "监管报送这类关键管理链条",
+  ]);
+  assert.deepEqual(wrapName(vault, 440, 26), [
+    "生产环境、共享资产，或者风控、",
+    "监管报送这类关键管理链条",
+  ]);
   // A name with no mark breaks between characters, so a label whose break would split a word is authored as its lines.
   const plain = wrapName("证据要对得上当前的版本", 230, 26);
   assert.equal(plain.join(""), "证据要对得上当前的版本");
@@ -134,7 +106,7 @@ test("a Chinese name breaks only after a list or clause mark, and keeps every ch
 test.skip("a label whose words hold no joint stands whole or is authored as its lines", async () => {
   const film = await authoredTimeline("zh"),
     texts = new Set(),
-    composition = openComposition(film);
+    composition = openComposition("zh", film);
   // Each label is named late in its stage, so the whole segment is read rather than a sample of it.
   for (const segment of film.segments.filter((v) => ["09", "21"].includes(v.id)))
     for (let t = segment.voice_start; t < segment.voice_end; t += 0.5)
@@ -152,7 +124,7 @@ for (const [code, law, owner, decision] of [
 ]) {
   test.skip(`${code} order of authority to act ranks the owner's decision, never the owner`, async () => {
     const film = await authoredTimeline(code),
-      composition = openComposition(film),
+      composition = openComposition(code, film),
       segment = film.segments.find((v) => v.id === "03");
     let ranked = 0;
     for (let t = segment.voice_start; t < segment.end; t += 0.25) {
@@ -172,7 +144,7 @@ for (const [code, law, owner, decision] of [
 
 test.skip("English keeps the two refusals of 17 on one table until missing evidence is named", async () => {
   const film = await authoredTimeline("en"),
-    composition = openComposition(film),
+    composition = openComposition(code, film),
     segment = film.segments.find((v) => v.id === "17");
   const at = (word) => segment.words.find((v) => v.text === word).start;
   const reached = ["A passing test", "An Agent reports completion"];
@@ -187,7 +159,7 @@ test.skip("English keeps the two refusals of 17 on one table until missing evide
 
 test.skip("English grows the table of 17's refusals about the content centre", async () => {
   const film = await authoredTimeline("en"),
-    composition = openComposition(film),
+    composition = openComposition(code, film),
     segment = film.segments.find((v) => v.id === "17");
   const at = (word) => segment.words.find((v) => v.text === word).start;
   const reached = ["A passing test", "An Agent reports completion"];
@@ -210,7 +182,7 @@ test.skip("English grows the table of 17's refusals about the content centre", a
 for (const code of ["zh", "en"]) {
   test.skip(`${code} keeps 06's case standing below the grid until the inference begins`, async () => {
     const film = await authoredTimeline(code),
-      composition = openComposition(film),
+      composition = openComposition(code, film),
       segment = film.segments.find((v) => v.id === "06");
     // The start of a phrase's first word at or after `from`: a run of Han characters in Chinese, a word in English.
     const at = (phrase, from = 0) => {

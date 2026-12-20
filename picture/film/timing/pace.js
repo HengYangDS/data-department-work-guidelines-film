@@ -3,9 +3,10 @@
 
 import { layout } from "../canvas.js";
 import { clauseStart } from "./cues.js";
-import { clamp, ease } from "./easing.js";
-import { HOLD, thoughtEnd, thoughtStart, voiceTime } from "./pauses.js";
-import { stageCuts } from "./stages.js";
+import { clamp, ease } from "filmkit/timing/easing.js";
+import { HOLD, thoughtEnd, voiceTime } from "filmkit/timing/pauses.js";
+import { thoughtStart } from "./pauses.js";
+import { stageCuts } from "filmkit/timing/stages.js";
 
 /* A structural glide (a stage re-centring as it grows, a list closing up, a mark carried to its place) moves `d` px from
  * `start` on the smootherstep curve, 6x⁵ - 15x⁴ + 10x³, whose pace rises from rest and falls back to it with no jerk, so

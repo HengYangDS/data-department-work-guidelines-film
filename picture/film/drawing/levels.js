@@ -1,7 +1,7 @@
 /* Ink levels: how far a list's names and the marks in accent colours step back at rest and stay legible. */
 
 import { P } from "../palette.js";
-import { clamp, mix } from "../timing/easing.js";
+import { clamp, mix } from "filmkit/timing/easing.js";
 import { legibleAt } from "./colour.js";
 
 /* A name or a mark at rest is legible at this contrast against the ground; a level derived from it is rounded up to the

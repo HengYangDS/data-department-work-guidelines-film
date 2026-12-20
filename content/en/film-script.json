@@ -2,6 +2,7 @@
   "title": "DDWG · Data Department Work Guidelines",
   "release": {
     "year": 2026,
+    "date": "2026-12-20",
     "collection": "DDWG · Data Department Work Guidelines",
     "genre": "Education",
     "description": "An English introduction to the Data Department Work Guidelines: a 2D film with narration only.",
@@ -20,53 +21,41 @@
       "narration": "English narration"
     }
   },
-  "source": "evidence/source-manifest.json",
-  "chapters": [
-    {
-      "id": "purpose",
+  "chapters": {
+    "purpose": {
       "title": "A backtest that looks strong"
     },
-    {
-      "id": "authority",
+    "authority": {
       "title": "Two kinds of authority"
     },
-    {
-      "id": "boundaries",
+    "boundaries": {
       "title": "Four boundaries, and when to stop"
     },
-    {
-      "id": "decide",
+    "decide": {
       "title": "The decision the work serves"
     },
-    {
-      "id": "data",
+    "data": {
       "title": "What could be known then"
     },
-    {
-      "id": "delegate",
+    "delegate": {
       "title": "A boundary for the Agent"
     },
-    {
-      "id": "escalate",
+    "escalate": {
       "title": "Escalating before the facts are in"
     },
-    {
-      "id": "findings",
+    "findings": {
       "title": "Two findings, two duties"
     },
-    {
-      "id": "evolve",
+    "evolve": {
       "title": "So the next one is found sooner"
     },
-    {
-      "id": "grow",
+    "grow": {
       "title": "What the records show"
     },
-    {
-      "id": "coda",
+    "coda": {
       "title": "Back to the backtest"
     }
-  ],
+  },
   "editorial_intent": {
     "purpose": "Explain the department-wide work guidelines to a first-time listener in natively authored spoken English: complete thoughts, one running example, source conditions and actors preserved, illustrative cases marked as illustrative."
   },
@@ -118,20 +107,9 @@
     "short_cue_lead_seconds": 0.1,
     "hold_mode": "full-interval"
   },
-  "timing_state": "Unrecorded ear-first successor; timing is derived after narration.",
-  "segments": [
-    {
-      "id": "01",
-      "chapter": "purpose",
+  "segments": {
+    "01": {
       "title": "A backtest that looks strong",
-      "source_sections": [
-        "data:Worked decision: revised market history",
-        "README:Data Department Work Guidelines"
-      ],
-      "concepts": [
-        "availability-time",
-        "backtest"
-      ],
       "utterance_groups": [
         "A researcher backtests a trading strategy on a set of historical prices, and the result looks strong. ",
         "A data vendor recently corrected those prices and republished them. ",
@@ -154,22 +132,8 @@
         "The {guidelines}Data Department Work Guidelines{/guidelines} help the department {apart}tell apart{/apart} four things: {facts}facts{/facts}, {responsibility}responsibility{/responsibility}, {action}action{/action} and {evidence}evidence{/evidence}."
       ]
     },
-    {
-      "id": "02",
-      "chapter": "purpose",
+    "02": {
       "title": "What the guidelines guard against, and how they are used",
-      "source_sections": [
-        "charter:Purpose",
-        "data:Ownership and Change Boundaries",
-        "deliver:The Working Loop",
-        "README:Data Department Work Guidelines"
-      ],
-      "concepts": [
-        "agent",
-        "verification",
-        "contract",
-        "risk-level"
-      ],
       "utterance_groups": [
         "The value of data work is not a file acquired, a table produced, a report written or a process started. ",
         "The guidelines are a work-quality contract against four failures. ",
@@ -227,21 +191,8 @@
         "with all its items and conditions, governs every rule."
       ]
     },
-    {
-      "id": "03",
-      "chapter": "authority",
+    "03": {
       "title": "Who may decide what to do",
-      "source_sections": [
-        "charter:Two Kinds of Authority",
-        "charter:Four Non-Negotiable Boundaries"
-      ],
-      "concepts": [
-        "authority-to-act",
-        "held-scope",
-        "authorization",
-        "agent",
-        "contract"
-      ],
       "utterance_groups": [
         "Before the strong result is used, two questions come first: who may decide, and what can establish a fact. ",
         "Authority to act answers who may decide what to do. ",
@@ -264,27 +215,8 @@
         "{expertise}Professional judgment{/expertise} belongs with {competent}people who have the competence and access to the facts{/competent}; expertise {grants-no}does not itself grant {authority-word}authority{/authority-word} to decide or act{/grants-no}."
       ]
     },
-    {
-      "id": "04",
-      "chapter": "authority",
+    "04": {
       "title": "What can establish a fact",
-      "source_sections": [
-        "charter:Two Kinds of Authority",
-        "data:Worked decision: revised market history"
-      ],
-      "concepts": [
-        "authority-to-act",
-        "authority-about-facts",
-        "held-scope",
-        "authorization",
-        "agent",
-        "lead",
-        "verification",
-        "cache",
-        "generated-view",
-        "availability-time",
-        "snapshot"
-      ],
       "utterance_groups": [
         "Authority about facts answers what can establish what is true. ",
         "Primary records and repeatable observations with a source, time, subject and scope should be preferred. ",
@@ -305,18 +237,8 @@
         "{however}However strong the result{/however}, it {cannot-establish}cannot establish what was knowable then{/cannot-establish}; that {needs}needs{/needs} {snapshot}the earlier snapshot{/snapshot}, {avail-time}its availability time{/avail-time} and {history}the correction history{/history}."
       ]
     },
-    {
-      "id": "05",
-      "chapter": "boundaries",
+    "05": {
       "title": "Four boundaries",
-      "source_sections": [
-        "charter:Four Non-Negotiable Boundaries"
-      ],
-      "concepts": [
-        "held-scope",
-        "non-negotiable-boundary",
-        "risk-level"
-      ],
       "utterance_groups": [
         "Four boundaries are non-negotiable; they are the conditions under which colleagues can rely on one another. First, tell the truth: no fabricating, hiding or selectively presenting facts, and no uncertainty dressed as certainty. ",
         "Second, stay in bounds: no crossing the limits of subject, time, professional competence, permission, data, security, compliance or action. ",
@@ -335,20 +257,8 @@
         "{crossing}When a boundary would be crossed{/crossing}, the work must {stop-escalate}stop, make it visible and escalate{/stop-escalate}; {breached}after a breach{/breached}, {breach-duties}the affected action must stop, and the breach must be disclosed, corrected within authority and escalated according to risk{/breach-duties}."
       ]
     },
-    {
-      "id": "06",
-      "chapter": "boundaries",
+    "06": {
       "title": "When it is unclear, stop",
-      "source_sections": [
-        "charter:Purpose",
-        "deliver:Name the State, Not the Effort"
-      ],
-      "concepts": [
-        "held-scope",
-        "authorization",
-        "decision-owner",
-        "agent"
-      ],
       "utterance_groups": [
         "When the subject or target, the authority or decision owner, the critical facts or the consequences are unclear, members and their Agents must stop the affected action, and either ask an authorized person to decide or escalate. ",
         "The researcher cannot yet say who decides whether the result may be used, so it is held back from the department's internal research report while the researcher asks the head of research. ",
@@ -361,24 +271,8 @@
         "Only {affected}the affected step{/affected} stops; {others}other authorized work{/others} that does not depend on it {continue}may continue{/continue}."
       ]
     },
-    {
-      "id": "07",
-      "chapter": "boundaries",
+    "07": {
       "title": "Risk sets the form",
-      "source_sections": [
-        "charter:Form Follows Risk",
-        "decide:Frame the Right Problem",
-        "evolve:Cadence and Responsibilities"
-      ],
-      "concepts": [
-        "held-scope",
-        "authorization",
-        "agent",
-        "verification",
-        "risk-level",
-        "independent-review",
-        "acceptor"
-      ],
       "utterance_groups": [
         "The guidelines' words carry three weights: must and must not allow no departure; should and should not set the default, from which a stated reason allows departure; may leaves the choice to the responsible person. ",
         "Risk determines the form, not whether the duty exists. ",
@@ -407,23 +301,8 @@
         "{l1l2}Standard and high-risk work{/l1l2} should also make {six}six boundaries{/six} explicit, and must {align}align its subject and success condition at the start{/align}, {recheck}recheck facts, options and authority at material decisions or changed risk{/recheck}, {verify-end}verify at the end{/verify-end}, and {handoff}leave a handoff when interrupted{/handoff}."
       ]
     },
-    {
-      "id": "08",
-      "chapter": "decide",
+    "08": {
       "title": "Three roles",
-      "source_sections": [
-        "charter:Guideline Stewardship",
-        "charter:Form Follows Risk",
-        "data:Worked decision: revised market history"
-      ],
-      "concepts": [
-        "held-scope",
-        "decision-owner",
-        "risk-level",
-        "task-lead",
-        "acceptor",
-        "backtest"
-      ],
       "utterance_groups": [
         "The head of research names three roles. Whether the result goes into the internal report is the head of research's own decision. ",
         "Whether the backtest is complete is for the research team's model review lead to accept, and the researcher leads the task. ",
@@ -440,17 +319,8 @@
         "{cross}Cross-domain work{/cross} must name its {accountable}accountable owner{/accountable} and {interfaces}the professional interfaces{/interfaces}; {end-to-end}end-to-end responsibility{/end-to-end} must not {dissolve}dissolve into everyone{/dissolve}."
       ]
     },
-    {
-      "id": "09",
-      "chapter": "decide",
+    "09": {
       "title": "Framing the problem",
-      "source_sections": [
-        "decide:Analysis and Decisions",
-        "decide:Frame the Right Problem"
-      ],
-      "concepts": [
-        "backtest"
-      ],
       "utterance_groups": [
         "The decision an analysis supports should be identified before its depth is chosen. ",
         "Framing must answer four groups of questions in the existing record: who decides what and by when, the problem itself, what is known and unknown, and ownership. ",
@@ -465,19 +335,8 @@
         "In {this-backtest}this backtest{/this-backtest}, {to-support}the decision to support{/to-support} is {goes-into}whether the result goes into the internal report{/goes-into}, and {deadline}its deadline{/deadline} is {window}the report's release window{/window}."
       ]
     },
-    {
-      "id": "10",
-      "chapter": "decide",
+    "10": {
       "title": "Six kinds of statement",
-      "source_sections": [
-        "decide:Keep Six Meanings Distinct",
-        "decide:Use the Smallest Sufficient Model",
-        "decide:Check the Reasoning",
-        "communicate:Write for Fidelity, Clarity, and Elegance"
-      ],
-      "concepts": [
-        "verification"
-      ],
       "utterance_groups": [
         "The guidelines distinguish six kinds of statement: fact, hypothesis, inference, judgment, decision and action, and writing for others should keep them distinct. ",
         "The date on which the vendor republished its prices is a fact, stated with its source, subject, time and scope. ",
@@ -500,24 +359,8 @@
         "{model}The smallest sufficient model{/model} {steps}has four steps{/steps}, {required}some of them required{/required}, and {errors}seven reasoning errors should be checked{/errors}."
       ]
     },
-    {
-      "id": "11",
-      "chapter": "data",
+    "11": {
       "title": "Shown fit for a specific use",
-      "source_sections": [
-        "data:Data Quality and Adoption",
-        "data:Answer Six Questions First"
-      ],
-      "concepts": [
-        "held-scope",
-        "authorization",
-        "agent",
-        "source-of-truth",
-        "qualified-for-use",
-        "cache",
-        "exploratory",
-        "projection"
-      ],
       "utterance_groups": [
         "Data must be shown fit for a specific use before it is treated as trusted. ",
         "A readable file, an attractive chart or a promising model signal does not by itself establish its meaning, quality, permission or reproducibility. ",
@@ -538,19 +381,8 @@
         "{reports}Reports{/reports}, {catalogs}catalogs{/catalogs}, {caches}caches{/caches} and {summaries}Agent summaries{/summaries} are {projections}projections{/projections}, and none may become {source-of-truth}the source of truth{/source-of-truth} without {designation}an explicit, authorized designation{/designation}; {history}the history of revisions, backfills and derivations{/history} {preserved}should be preserved{/preserved}."
       ]
     },
-    {
-      "id": "12",
-      "chapter": "data",
+    "12": {
       "title": "Then and in hindsight",
-      "source_sections": [
-        "data:Preserve the Historical Point of View",
-        "data:Worked decision: revised market history",
-        "decide:Use the Smallest Sufficient Model"
-      ],
-      "concepts": [
-        "availability-time",
-        "snapshot"
-      ],
       "utterance_groups": [
         "Historical research, event analysis, model validation and cross-source comparison must distinguish what could have been known then from what is seen in hindsight. ",
         "Availability time is when a value became accessible to the relevant user or system, not when someone later queried it. ",
@@ -569,29 +401,8 @@
         "{smallest}The smallest test{/smallest} that can tell whether {strong}the strong result{/strong} rests on {hindsight-values}hindsight{/hindsight-values} is to {compare}compare{/compare} the {earlier}earlier{/earlier} and {revised}revised snapshots{/revised}, with {each-time}each value's availability time{/each-time} and {history}the correction history{/history}."
       ]
     },
-    {
-      "id": "13",
-      "chapter": "data",
+    "13": {
       "title": "From a signal to controlled use",
-      "source_sections": [
-        "data:Admit a Durable Data Asset",
-        "data:Move from a Signal to Controlled Use",
-        "data:Worked decision: revised market history",
-        "data:Change Shared or Production Data",
-        "data:Assign Modeling and Lifecycle Decisions",
-        "data:Ownership and Change Boundaries"
-      ],
-      "concepts": [
-        "held-scope",
-        "authorization",
-        "decision-owner",
-        "agent",
-        "verification",
-        "use-admission",
-        "exploratory",
-        "risk-level",
-        "domain-owner"
-      ],
       "utterance_groups": [
         "Before data enters a lasting work system, all eight conditions must hold. ",
         "If any is unmet, the data must be labeled exploratory, temporary, limited-use or awaiting verification; a limited use needs its own evidence and permission. ",
@@ -614,19 +425,8 @@
         "{page}The data page{/page} holds {five}five more lists with required items{/five}, from {six-first}the six questions to answer first{/six-first} to {seven}the seven requirements of a production change{/seven}; {each}the picture shows each{/each}."
       ]
     },
-    {
-      "id": "14",
-      "chapter": "delegate",
+    "14": {
       "title": "Before acting",
-      "source_sections": [
-        "deliver:Execution and Delivery",
-        "deliver:Before Acting"
-      ],
-      "concepts": [
-        "authorization",
-        "decision-owner",
-        "risk-level"
-      ],
       "utterance_groups": [
         "Before the comparison starts, a few things come first. ",
         "Before acting, the commitment, owner and completion condition must be made visible; the form may shrink with risk, but the chain of trust must not skip a link. ",
@@ -643,24 +443,8 @@
         "{five}Five questions are answered before acting{/five}."
       ]
     },
-    {
-      "id": "15",
-      "chapter": "delegate",
+    "15": {
       "title": "The boundary given to the Agent",
-      "source_sections": [
-        "human-agent:Human–AI Collaboration",
-        "human-agent:Delegate a Boundary, Not a Pile of Context",
-        "data:Worked decision: revised market history"
-      ],
-      "concepts": [
-        "authority-about-facts",
-        "held-scope",
-        "authorization",
-        "agent",
-        "verification",
-        "risk-level",
-        "snapshot"
-      ],
       "utterance_groups": [
         "Agents extend people's capacity to investigate, reason and act within a delegated boundary; people retain direction, authorization, decisions and responsibility for consequences. ",
         "The earlier snapshots are the vendor's past deliveries, as the research team archived them. ",
@@ -679,23 +463,8 @@
         "If {missing-context}missing context{/missing-context} {not-affect}does not materially affect direction, safety or authority{/not-affect}, {agent-2}the Agent{/agent-2} {should}should{/should} {continue}continue on reasonable stated assumptions{/continue}; if {target}the target{/target}, {fact-source}fact source{/fact-source}, {person}responsible person{/person}, {authority}authority{/authority} or {consequence}consequence{/consequence} {undetermined}cannot be established{/undetermined}, it {stop-ask}must stop and ask{/stop-ask}."
       ]
     },
-    {
-      "id": "16",
-      "chapter": "delegate",
+    "16": {
       "title": "Delegation does not transfer responsibility",
-      "source_sections": [
-        "human-agent:Delegate a Boundary, Not a Pile of Context",
-        "human-agent:Agent Execution",
-        "human-agent:Parallel Work",
-        "human-agent:Stop and Handoff",
-        "data:Worked decision: revised market history"
-      ],
-      "concepts": [
-        "held-scope",
-        "agent",
-        "verification",
-        "snapshot"
-      ],
       "utterance_groups": [
         "An Agent may locate snapshots, compare revisions and run replay checks within its delegation; it cannot make the use-admission decision. ",
         "The person who calls an Agent owns its context, permissions, verification and result. ",
@@ -712,20 +481,8 @@
         "In {five-kinds}five kinds of situation{/five-kinds}, an Agent {stop-escalate}must stop the affected action and escalate{/stop-escalate}."
       ]
     },
-    {
-      "id": "17",
-      "chapter": "escalate",
+    "17": {
       "title": "The escalation",
-      "source_sections": [
-        "communicate:Escalate Risk in Four Parts"
-      ],
-      "concepts": [
-        "decision-owner",
-        "verification",
-        "exploratory",
-        "risk-level",
-        "snapshot"
-      ],
       "utterance_groups": [
         "The comparison is still running, and the report's release window is near. ",
         "The researcher writes: do not admit the revised price history for this historical simulation yet. The vendor changed earlier values, and when they became knowable has not been verified. ",
@@ -746,21 +503,8 @@
         "These are {four-parts}the four parts the guidelines set for an escalation{/four-parts}: {risk}the risk must be stated{/risk}; {impact}the impact{/impact}, {containment}the containment attempted{/containment}, {options}the options and the recommendation{/options} {should}should be{/should}; and {decides}who must decide, by when, must be named{/decides}."
       ]
     },
-    {
-      "id": "18",
-      "chapter": "escalate",
+    "18": {
       "title": "Answer first",
-      "source_sections": [
-        "communicate:Communication",
-        "communicate:Structure an Important Update",
-        "communicate:Replace Vague Assurances with Checkable Statements",
-        "communicate:Make Meetings Produce Decisions, Not Transcripts",
-        "communicate:Structure a Decision Document",
-        "communicate:Review Before Sending"
-      ],
-      "concepts": [
-        "held-scope"
-      ],
       "utterance_groups": [
         "Communication should answer the reader's actual need before recounting the process, and must state the exchange's purpose first. ",
         "When decisive facts or authority are missing, the gap must be stated, and clarified or escalated, before anyone is asked to act; no one may request action beyond their own authority. ",
@@ -777,21 +521,8 @@
         "{vague}Vague assurances{/vague} should give way to {checkable}statements another person can check{/checkable}, and {page}the communication page pairs six such assurances{/page} with what to say instead. {pages}There are also practices for {meetings}meetings{/pages}{/meetings}, {documents}decision documents{/documents}, {readiness}the three states of decision readiness{/readiness} and {sending}review before sending{/sending}, and {required}parts of each are required{/required}."
       ]
     },
-    {
-      "id": "19",
-      "chapter": "escalate",
+    "19": {
       "title": "The decision, and fidelity, clarity, elegance",
-      "source_sections": [
-        "decide:Make the Choice Comparable and Actionable",
-        "decide:Record the Choice and Next Action",
-        "decide:Decision Readiness",
-        "communicate:Write for Fidelity, Clarity, and Elegance",
-        "README:Data Department Work Guidelines"
-      ],
-      "concepts": [
-        "authorization",
-        "decision-owner"
-      ],
       "utterance_groups": [
         "The head of research, as decision owner of the report's content, decides that the release goes ahead without this result. ",
         "Options should include the status quo; the authorized person decides, and a long analysis cannot stand in for authorization. ",
@@ -808,20 +539,8 @@
         "{writing}Writing for a person{/writing} {must-have}must have fidelity, clarity and elegance{/must-have}. {root}Fidelity is the root{/root}; {before}clarity comes before elegance{/before}. {xin}Fidelity{/xin}: {xin-body}meaning, facts, conditions and limits, who does the work and who is responsible, and what is uncertain all stay intact{/xin-body}. {da}Clarity{/da}: {da-body}the reader understands the text and can judge and act on it{/da-body}. {ya}Elegance{/ya}: {ya-body}on top of fidelity and clarity, the writing is fitting and beautiful{/ya-body}. {order}When they conflict{/order}, {prevails}fidelity prevails over clarity and clarity over elegance{/prevails}."
       ]
     },
-    {
-      "id": "20",
-      "chapter": "findings",
+    "20": {
       "title": "Checking the actual comparison",
-      "source_sections": [
-        "human-agent:Check Agent Output",
-        "human-agent:Execute and Verify"
-      ],
-      "concepts": [
-        "decision-owner",
-        "agent",
-        "verification",
-        "risk-level"
-      ],
       "utterance_groups": [
         "The comparison returns. The researcher checks the actual work, not the Agent's summary alone, against three groups of required checks. ",
         "Among them are whether verification ran on the current version, whether the claim stays inside its evidence, and whether any high-risk action had the decision owner's explicit approval. ",
@@ -834,24 +553,8 @@
         "Even {output}checked output{/output} becomes {fact}a durable team fact{/fact} only once {source}its source and limits{/source} are recorded in {entered}that work's authoritative system{/entered}."
       ]
     },
-    {
-      "id": "21",
-      "chapter": "findings",
+    "21": {
       "title": "Two findings",
-      "source_sections": [
-        "data:Preserve the Historical Point of View",
-        "data:Worked decision: revised market history",
-        "deliver:The Working Loop",
-        "deliver:Before Acting"
-      ],
-      "concepts": [
-        "authorization",
-        "agent",
-        "availability-time",
-        "use-admission",
-        "exploratory",
-        "snapshot"
-      ],
       "utterance_groups": [
         "For some dates, the earlier snapshot shows that the corrected values became available only after the simulated decisions. ",
         "Those values cannot be used as information available then; they must be replaced or excluded and the affected results rerun before use admission is requested. ",
@@ -868,20 +571,8 @@
         "Where {unknown}availability is unknown{/unknown}, {validity}point-in-time validity{/validity} remains unproved; the next step is to obtain {snap}the earlier snapshot{/snap} and {history}correction history{/history} from {vendor}the vendor{/vendor} and {recheck}recheck availability{/recheck} before requesting {admission-2}use admission{/admission-2}. {explore}Authorized exploratory analysis{/explore} may continue {limit}within that limit{/limit}."
       ]
     },
-    {
-      "id": "22",
-      "chapter": "findings",
+    "22": {
       "title": "How far the claim reaches",
-      "source_sections": [
-        "deliver:Evidence Sets the Limit of the Claim",
-        "deliver:Name the State, Not the Effort",
-        "data:Own Implementation and Verification",
-        "human-agent:Report and Preserve a Handoff"
-      ],
-      "concepts": [
-        "verification",
-        "acceptor"
-      ],
       "utterance_groups": [
         "Every completion claim must answer: what is claimed, about which subject and version, verified when, by whom and by what method, covering what, and leaving what unproved. ",
         "When evidence is missing, the claim must be narrowed, not the wording inflated. ",
@@ -898,20 +589,8 @@
         "{grants}Passing checks{/grants} cannot grant {decisions}acceptance, admission or release{/decisions}."
       ]
     },
-    {
-      "id": "23",
-      "chapter": "evolve",
+    "23": {
       "title": "Why it was not caught in time",
-      "source_sections": [
-        "decide:Diagnose a Failure and Its Prevention Gap",
-        "evolve:Improve the Existing Mechanism"
-      ],
-      "concepts": [
-        "verification",
-        "availability-time",
-        "risk-level",
-        "snapshot"
-      ],
       "utterance_groups": [
         "The rerun is still awaiting verification. The researcher now asks why the deliveries of that period were not archived, and why the vendor's revision was not detected in time. ",
         "For an incident, anomaly, delay, quality problem or recurring dispute, both the direct cause and why the existing system did not prevent or detect it in time must be explained. ",
@@ -957,27 +636,8 @@
         "The measure has an owner and a review date."
       ]
     },
-    {
-      "id": "24",
-      "chapter": "evolve",
+    "24": {
       "title": "When work may be called complete",
-      "source_sections": [
-        "deliver:Close the Work",
-        "evolve:Practice and Evolution",
-        "evolve:Admit Practices and Prevent Recurrence",
-        "evolve:Detect Drift Before Failure",
-        "charter:Form Follows Risk"
-      ],
-      "concepts": [
-        "authorization",
-        "agent",
-        "source-of-truth",
-        "verification",
-        "risk-level",
-        "acceptor",
-        "backtest",
-        "snapshot"
-      ],
       "utterance_groups": [
         "Before standard or high-risk work, or repeated work, is called complete, the necessary test, monitor, rule or recovery path must be left in the existing system of responsibility. ",
         "The rerun then passes the agreed checks, with its subject, version, environment and covered dates recorded. ",
@@ -1006,25 +666,8 @@
         "{old-rule}A rule{/old-rule} that {lost}has lost its subject{/lost}, {no-user}has no user{/no-user}, {duplicates}duplicates a source of truth{/duplicates} or {costs}costs more than it returns{/costs} {retire}should be retired{/retire}."
       ]
     },
-    {
-      "id": "25",
-      "chapter": "evolve",
+    "25": {
       "title": "Signals, emergencies and management",
-      "source_sections": [
-        "evolve:Detect Drift Before Failure",
-        "evolve:Cadence and Responsibilities",
-        "evolve:Review Critical Risks",
-        "evolve:Emergencies and Exceptions",
-        "evolve:Management Responsibilities"
-      ],
-      "concepts": [
-        "held-scope",
-        "decision-owner",
-        "verification",
-        "risk-level",
-        "independent-review",
-        "task-lead"
-      ],
       "utterance_groups": [
         "The practice page lists four conditions that, once any of them creates a material risk, require reusable prevention before a failure, three periodic reviews whose purposes must all be kept, and eight hard risks that fluency, effort or Agent efficiency cannot offset. ",
         "High-risk signals must be escalated when observed, and a calendar must not delay containment or a decision. ",
@@ -1053,24 +696,8 @@
         "In five situations, {repair}the management system{/repair} {should}should be repaired{/should} before {blame}a member's capability is blamed{/blame}: when {conflict}goals conflict{/conflict}, {drift}priorities drift{/drift}, {short}resources run short{/short}, {stall}decisions stall{/stall} or {mislead}interfaces mislead{/mislead}."
       ]
     },
-    {
-      "id": "26",
-      "chapter": "grow",
+    "26": {
       "title": "Three judgments",
-      "source_sections": [
-        "grow:Grades, Tiers, and Growth",
-        "grow:Three Scales, One Line of Evidence",
-        "grow:The Professional Sequence"
-      ],
-      "concepts": [
-        "held-scope",
-        "authorization",
-        "agent",
-        "risk-level",
-        "grade",
-        "tier",
-        "work-score"
-      ],
       "utterance_groups": [
         "At the end of the period, the researcher's work is assessed. ",
         "Grades and tiers exist to help each member grow. ",
@@ -1105,25 +732,8 @@
         "{with-agents}Work done with Agents{/with-agents} {counts}counts as the member's{/counts} when the member {boundary}set its boundary{/boundary}, {checked}checked what came back{/checked}, and {answers}answers for it{/answers}."
       ]
     },
-    {
-      "id": "27",
-      "chapter": "grow",
+    "27": {
       "title": "Evidence is a record",
-      "source_sections": [
-        "grow:Evidence for a Tier",
-        "grow:Tiers: Performance at One's Own Grade",
-        "grow:Assess Fairly",
-        "grow:The Next Step"
-      ],
-      "concepts": [
-        "agent",
-        "lead",
-        "acceptor",
-        "grade",
-        "tier",
-        "assessor",
-        "non-negotiable-boundary"
-      ],
       "utterance_groups": [
         "Evidence is a record a second assessor can open. ",
         "There are nine kinds of such record, among them delegation and acceptance records, delivery states and predictions recorded before the result. ",
@@ -1158,25 +768,8 @@
         "A responsibility the next grade adds {delegated-ok}may be delegated only to a member who has shown both willingness and ability to carry it{/delegated-ok}. {unable}Given to a member who cannot carry it{/unable}, {hangs}it hangs in the air{/hangs}, and {no-reliance}those who rely on it have nothing to rely on{/no-reliance}."
       ]
     },
-    {
-      "id": "28",
-      "chapter": "grow",
+    "28": {
       "title": "Assessing fairly",
-      "source_sections": [
-        "grow:Assess Fairly",
-        "grow:Promotion",
-        "grow:Hiring",
-        "evolve:Grow Capability Through Real Work",
-        "evolve:Use Scores with Care",
-        "evolve:Observe the System Without Worshipping Numbers"
-      ],
-      "concepts": [
-        "decision-owner",
-        "agent",
-        "grade",
-        "tier",
-        "assessor"
-      ],
       "utterance_groups": [
         "Before a period starts, its length, each grade's requirements, the tier definitions, the evidence rules and the procedure must be published. ",
         "The decision owner chooses two assessors who know the work, neither of them the member. ",
@@ -1201,18 +794,8 @@
         "{in-guidelines}The grades page sets out{/in-guidelines} {steps}the steps of assessment{/steps}, {grade-reqs}each grade's requirements{/grade-reqs}, {five-tiers}the five tiers{/five-tiers} and {hiring}the hiring bar{/hiring}."
       ]
     },
-    {
-      "id": "29",
-      "chapter": "coda",
+    "29": {
       "title": "Back to the backtest",
-      "source_sections": [
-        "charter:Purpose",
-        "charter:From Principle to Action",
-        "evolve:Emergencies and Exceptions"
-      ],
-      "concepts": [
-        "backtest"
-      ],
       "utterance_groups": [
         "The film returns to the backtest. ",
         "A task should resolve the problem, test the judgment and its limits, and leave the system better able to recognize or handle the next occurrence. ",
@@ -1227,5 +810,5 @@
         "{rules}Rules serve judgment{/rules}. {reading}Reading the guidelines{/reading}, or {watching}watching this film{/watching}, {proves}proves no adoption{/proves}; {adoption}adoption{/adoption} is shown only through {real-work}real work{/real-work}."
       ]
     }
-  ]
+  }
 }

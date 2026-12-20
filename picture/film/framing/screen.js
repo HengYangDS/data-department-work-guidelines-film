@@ -2,12 +2,12 @@
  * captions read it, so the caption band yields only to what is on screen. */
 
 import { layout, measuring, sceneFade, setDrawing, wordFade, ctx } from "../canvas.js";
-import { contrastOf } from "../drawing/colour.js";
-import { scenes } from "../scenes/registry.js";
-import { film } from "../timeline.js";
-import { ramp } from "../timing/easing.js";
-import { push } from "./camera.js";
-import { measuringContext } from "./measuring.js";
+import { contrastOf } from "filmkit/drawing/colour.js";
+import { scenes } from "filmkit/scenes/registry.js";
+import { film } from "filmkit/timeline.js";
+import { ramp } from "filmkit/timing/easing.js";
+import { push } from "filmkit/framing/camera.js";
+import { measuringContext } from "filmkit/framing/measuring.js";
 
 /* Within a chapter the picture changes as the next voice begins, in the same cut as a stage within a scene: the
  * outgoing scene holds and the incoming one replaces it in one frame, so the change reads as one cut rather than a

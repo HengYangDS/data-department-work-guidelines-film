@@ -13,12 +13,12 @@ import {
   tile,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
-import { line, measure } from "../../drawing/strokes.js";
-import { hangOf, nameText } from "../../naming/names.js";
+import { line, measure } from "filmkit/drawing/strokes.js";
+import { hangOf, NOTE } from "filmkit/naming/names.js";
+import { nameText } from "../../naming/names.js";
 import { growTexts } from "../../naming/parts.js";
-import { NOTE } from "../../naming/terms.js";
 import { P } from "../../palette.js";
-import { L } from "../../timeline.js";
+import { L } from "filmkit/timeline.js";
 import { ids, widest } from "./stage.js";
 
 /* Projections and the source of truth (11.7): the four projections in two rows of two, gathered by a line over them,

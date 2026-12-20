@@ -1,47 +1,46 @@
-/** A stand-in for the render page and the film's authored timelines, for the composition's tests. The modules run as
- * themselves, one edition per process, because each reads the timeline of the page it loads in, and film.js runs on
- * the engine's headless runtime. */
+/** The film's picture tests through the engine's test entry: the authored timelines, the composed composition, the
+ * film's modules opened as the render page opens them, and the resolve hooks a test registers to import a film module
+ * directly. */
 import assert from "node:assert/strict";
+import { registerHooks } from "node:module";
+import { join } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { engineModule } from "../engine.mjs";
 
-const { canvasStandIn } = await import(engineModule("picture/headless-composition.mjs"));
-const { derivedTimeline } = await import(engineModule("picture/testing.mjs"));
+const TESTING = engineModule("picture/testing.mjs");
+const { derivedTimeline, openComposition, openModules } = await import(TESTING);
+
+/** Where the engine's drawing library stands, which a film module imports as `filmkit/<path>`. */
+const LIBRARY = fileURLToPath(new URL("./library/", TESTING));
+
+/** The entry of the film's modules: the playback. */
+export const PLAYBACK = "picture/film/playback.js";
 
 /** A timeline from an edition's script, through the engine's own test entry: every word 0.2 s long, thoughts and scenes
  * joined by short gaps, with the anchors its marks place, so each cue a scene asks for resolves and each of its stages
  * is reached. The tests therefore read no build output and so run before a build. */
-export async function authoredTimeline(code) {
-  return derivedTimeline(code);
-}
+export const authoredTimeline = derivedTimeline;
 
-/** Load the composition's modules on `film` as the render page would: its timeline on the window, its canvas and film
- * element in the document. Returns `render(t, onPaint)`, as the engine's headless runtime offers it. */
-export async function openModules(film) {
-  let onPaint = null;
-  const context = canvasStandIn((paint) => {
-    if (!onPaint) return;
-    paint.scene = globalThis.window.__sceneId ?? null;
-    onPaint(paint);
-  });
-  const elements = {
-    picture: { getContext: () => context },
-    film: { dataset: { width: "1920" } },
-  };
-  globalThis.window = { FILM: film };
-  globalThis.document = { getElementById: (id) => elements[id] };
-  await import("../../picture/film/playback.js");
-  return {
-    render(t, paints = () => {}) {
-      onPaint = paints;
-      try {
-        globalThis.window.renderFrame(t);
-      } finally {
-        onPaint = null;
-      }
-      return globalThis.window.__filmLayout;
+/** The engine's `openComposition(code, timeline)` and `openModules(code, timeline, entry)`. */
+export { openComposition, openModules };
+
+/** The resolve hooks the engine's `openModules` registers: `filmkit/<path>` is the engine's library and `film/<path>`
+ * the film's picture/film/. A test that imports a film module directly registers them before its import and calls
+ * `deregister()` after it. */
+export function registerFilmHooks() {
+  const root = process.cwd();
+  return registerHooks({
+    resolve(specifier, context, nextResolve) {
+      const library = /^filmkit\/(.+)$/.exec(specifier);
+      if (library)
+        return { url: pathToFileURL(join(LIBRARY, library[1])).href, shortCircuit: true };
+      const film = /^film\/(.+)$/.exec(specifier);
+      if (film)
+        return { url: pathToFileURL(join(root, "picture/film", film[1])).href, shortCircuit: true };
+      return nextResolve(specifier, context);
     },
-  };
+  });
 }
 
 /** The scenes that paint a word while their voice runs, sampled through each segment; every word painted there has a

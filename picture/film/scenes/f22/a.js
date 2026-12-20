@@ -11,13 +11,13 @@ import {
   trace,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
-import { line, measure } from "../../drawing/strokes.js";
+import { line, measure } from "filmkit/drawing/strokes.js";
 import { illustrative } from "../../framing/chapters.js";
 import { listLevel } from "../../naming/lists.js";
 import { nameText } from "../../naming/names.js";
-import { NOTE } from "../../naming/terms.js";
+import { NOTE } from "filmkit/naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L } from "../../timeline.js";
+import { L } from "filmkit/timeline.js";
 import { at } from "../../timing/anchors.js";
 import { cue } from "../../timing/cues.js";
 

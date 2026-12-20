@@ -1,9 +1,9 @@
 /* Captions: the cue shown at each time, held across the short gaps of one speech. */
 
-import { text } from "../drawing/strokes.js";
+import { text } from "filmkit/drawing/strokes.js";
 import { P } from "../palette.js";
-import { film } from "../timeline.js";
-import { ramp } from "../timing/easing.js";
+import { film } from "filmkit/timeline.js";
+import { ramp } from "filmkit/timing/easing.js";
 
 /* Cues less than this apart are lines of one speech: the earlier holds through the gap and the next replaces it in
  * place, so the caption band does not fade to ground and back between them; a cue fades only beside a pause of this or

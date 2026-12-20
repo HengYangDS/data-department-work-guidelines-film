@@ -1,7 +1,7 @@
 /* Spoken cues: the times of the words that name each mark, and the clauses they are said in, from the aligned words
  * of each edition. */
 
-import { L, film } from "../timeline.js";
+import { L, film } from "filmkit/timeline.js";
 
 export const units = (v) => v.replace(/[^\p{L}\p{N}]/gu, "").toLowerCase();
 export const phraseEnd = new Map();

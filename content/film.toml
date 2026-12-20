@@ -18,14 +18,162 @@ concepts = "content/concepts.toml"
 # The closing credits' length in whole seconds, the same in both editions.
 credits_duration = 3
 
+# The film's chapters and segments, once for both editions, in its order. Each edition's script
+# holds its chapters' titles and its segments' words by these ids.
+[[chapters]]
+id = "purpose"
+[[chapters.segments]]
+id = "01"
+source_sections = ["data:Worked decision: revised market history", "README:Data Department Work Guidelines"]
+concepts = ["availability-time", "backtest"]
+[[chapters.segments]]
+id = "02"
+source_sections = ["charter:Purpose", "data:Ownership and Change Boundaries", "deliver:The Working Loop", "README:Data Department Work Guidelines"]
+concepts = ["agent", "verification", "contract", "risk-level"]
+[[chapters]]
+id = "authority"
+[[chapters.segments]]
+id = "03"
+source_sections = ["charter:Two Kinds of Authority", "charter:Four Non-Negotiable Boundaries"]
+concepts = ["authority-to-act", "held-scope", "authorization", "agent", "contract"]
+[[chapters.segments]]
+id = "04"
+source_sections = ["charter:Two Kinds of Authority", "data:Worked decision: revised market history"]
+concepts = ["authority-to-act", "authority-about-facts", "held-scope", "authorization", "agent", "lead", "verification", "cache", "generated-view", "availability-time", "snapshot"]
+[[chapters]]
+id = "boundaries"
+[[chapters.segments]]
+id = "05"
+source_sections = ["charter:Four Non-Negotiable Boundaries"]
+concepts = ["held-scope", "non-negotiable-boundary", "risk-level"]
+[[chapters.segments]]
+id = "06"
+source_sections = ["charter:Purpose", "deliver:Name the State, Not the Effort"]
+concepts = ["held-scope", "authorization", "decision-owner", "agent"]
+[[chapters.segments]]
+id = "07"
+source_sections = ["charter:Form Follows Risk", "decide:Frame the Right Problem", "evolve:Cadence and Responsibilities"]
+concepts = ["held-scope", "authorization", "agent", "verification", "risk-level", "independent-review", "acceptor"]
+[[chapters]]
+id = "decide"
+[[chapters.segments]]
+id = "08"
+source_sections = ["charter:Guideline Stewardship", "charter:Form Follows Risk", "data:Worked decision: revised market history"]
+concepts = ["held-scope", "decision-owner", "risk-level", "task-lead", "acceptor", "backtest"]
+[[chapters.segments]]
+id = "09"
+source_sections = ["decide:Analysis and Decisions", "decide:Frame the Right Problem"]
+concepts = ["backtest"]
+[[chapters.segments]]
+id = "10"
+source_sections = ["decide:Keep Six Meanings Distinct", "decide:Use the Smallest Sufficient Model", "decide:Check the Reasoning", "communicate:Write for Fidelity, Clarity, and Elegance"]
+concepts = ["verification"]
+[[chapters]]
+id = "data"
+[[chapters.segments]]
+id = "11"
+source_sections = ["data:Data Quality and Adoption", "data:Answer Six Questions First"]
+concepts = ["held-scope", "authorization", "agent", "source-of-truth", "qualified-for-use", "cache", "exploratory", "projection"]
+[[chapters.segments]]
+id = "12"
+source_sections = ["data:Preserve the Historical Point of View", "data:Worked decision: revised market history", "decide:Use the Smallest Sufficient Model"]
+concepts = ["availability-time", "snapshot"]
+[[chapters.segments]]
+id = "13"
+source_sections = ["data:Admit a Durable Data Asset", "data:Move from a Signal to Controlled Use", "data:Worked decision: revised market history", "data:Change Shared or Production Data", "data:Assign Modeling and Lifecycle Decisions", "data:Ownership and Change Boundaries"]
+concepts = ["held-scope", "authorization", "decision-owner", "agent", "verification", "use-admission", "exploratory", "risk-level", "domain-owner"]
+[[chapters]]
+id = "delegate"
+[[chapters.segments]]
+id = "14"
+source_sections = ["deliver:Execution and Delivery", "deliver:Before Acting"]
+concepts = ["authorization", "decision-owner", "risk-level"]
+[[chapters.segments]]
+id = "15"
+source_sections = ["human-agent:Human–AI Collaboration", "human-agent:Delegate a Boundary, Not a Pile of Context", "data:Worked decision: revised market history"]
+concepts = ["authority-about-facts", "held-scope", "authorization", "agent", "verification", "risk-level", "snapshot"]
+[[chapters.segments]]
+id = "16"
+source_sections = ["human-agent:Delegate a Boundary, Not a Pile of Context", "human-agent:Agent Execution", "human-agent:Parallel Work", "human-agent:Stop and Handoff", "data:Worked decision: revised market history"]
+concepts = ["held-scope", "agent", "verification", "snapshot"]
+[[chapters]]
+id = "escalate"
+[[chapters.segments]]
+id = "17"
+source_sections = ["communicate:Escalate Risk in Four Parts"]
+concepts = ["decision-owner", "verification", "exploratory", "risk-level", "snapshot"]
+[[chapters.segments]]
+id = "18"
+source_sections = ["communicate:Communication", "communicate:Structure an Important Update", "communicate:Replace Vague Assurances with Checkable Statements", "communicate:Make Meetings Produce Decisions, Not Transcripts", "communicate:Structure a Decision Document", "communicate:Review Before Sending"]
+concepts = ["held-scope"]
+[[chapters.segments]]
+id = "19"
+source_sections = ["decide:Make the Choice Comparable and Actionable", "decide:Record the Choice and Next Action", "decide:Decision Readiness", "communicate:Write for Fidelity, Clarity, and Elegance", "README:Data Department Work Guidelines"]
+concepts = ["authorization", "decision-owner"]
+[[chapters]]
+id = "findings"
+[[chapters.segments]]
+id = "20"
+source_sections = ["human-agent:Check Agent Output", "human-agent:Execute and Verify"]
+concepts = ["decision-owner", "agent", "verification", "risk-level"]
+[[chapters.segments]]
+id = "21"
+source_sections = ["data:Preserve the Historical Point of View", "data:Worked decision: revised market history", "deliver:The Working Loop", "deliver:Before Acting"]
+concepts = ["authorization", "agent", "availability-time", "use-admission", "exploratory", "snapshot"]
+[[chapters.segments]]
+id = "22"
+source_sections = ["deliver:Evidence Sets the Limit of the Claim", "deliver:Name the State, Not the Effort", "data:Own Implementation and Verification", "human-agent:Report and Preserve a Handoff"]
+concepts = ["verification", "acceptor"]
+[[chapters]]
+id = "evolve"
+[[chapters.segments]]
+id = "23"
+source_sections = ["decide:Diagnose a Failure and Its Prevention Gap", "evolve:Improve the Existing Mechanism"]
+concepts = ["verification", "availability-time", "risk-level", "snapshot"]
+[[chapters.segments]]
+id = "24"
+source_sections = ["deliver:Close the Work", "evolve:Practice and Evolution", "evolve:Admit Practices and Prevent Recurrence", "evolve:Detect Drift Before Failure", "charter:Form Follows Risk"]
+concepts = ["authorization", "agent", "source-of-truth", "verification", "risk-level", "acceptor", "backtest", "snapshot"]
+[[chapters.segments]]
+id = "25"
+source_sections = ["evolve:Detect Drift Before Failure", "evolve:Cadence and Responsibilities", "evolve:Review Critical Risks", "evolve:Emergencies and Exceptions", "evolve:Management Responsibilities"]
+concepts = ["held-scope", "decision-owner", "verification", "risk-level", "independent-review", "task-lead"]
+[[chapters]]
+id = "grow"
+[[chapters.segments]]
+id = "26"
+source_sections = ["grow:Grades, Tiers, and Growth", "grow:Three Scales, One Line of Evidence", "grow:The Professional Sequence"]
+concepts = ["held-scope", "authorization", "agent", "risk-level", "grade", "tier", "work-score"]
+[[chapters.segments]]
+id = "27"
+source_sections = ["grow:Evidence for a Tier", "grow:Tiers: Performance at One's Own Grade", "grow:Assess Fairly", "grow:The Next Step"]
+concepts = ["agent", "lead", "acceptor", "grade", "tier", "assessor", "non-negotiable-boundary"]
+[[chapters.segments]]
+id = "28"
+source_sections = ["grow:Assess Fairly", "grow:Promotion", "grow:Hiring", "evolve:Grow Capability Through Real Work", "evolve:Use Scores with Care", "evolve:Observe the System Without Worshipping Numbers"]
+concepts = ["decision-owner", "agent", "grade", "tier", "assessor"]
+[[chapters]]
+id = "coda"
+[[chapters.segments]]
+id = "29"
+source_sections = ["charter:Purpose", "charter:From Principle to Action", "evolve:Emergencies and Exceptions"]
+concepts = ["backtest"]
+
 # Each edition's summary, which its player shows under the film. Its script, cast, pronunciation
 # and analyst readings stand in content/<code>/ and its 16:9 cover at
 # assets/cover/ddwg-cover-<code>.png.
 [editions.zh]
 summary = "影片从一份看上去很好的回测出发，依次讲到依据与底线、这项工作要支持的决定、当时能够知道什么、交给智能体的边界、上报、改进和成长，最后回到这份回测。片中的例子都是示意，不代表指南已经部署或被采用。"
+# The voice's clarity floor, which the review measurement checks on every segment.
+clarity_minimum_db = 18.0
 
 [editions.en]
 summary = "The film moves from a backtest that looks strong through authority and boundaries, the decision the work serves, what could be known then, a boundary for the Agent, escalation, improvement and growth, and returns to the backtest. Its examples are illustrative, and the film does not claim the guidelines are deployed or adopted."
+# The voice's clarity floor, which the review measurement checks on every segment.
+clarity_minimum_db = 18.0
+# The fastest a thought may be spoken, in syllables a second over its aligned words: the English line
+# the owner set at 6.90 (owner-words D-160). No Chinese line.
+speaking_rate_limit = 6.90
 # A term that reads as one name stays on one caption line, as do a verb and the object it
 # takes, and a modifier and the noun it qualifies.
 caption_terms = [
@@ -49,7 +197,6 @@ caption_terms = [
 # software rasterizer, since its GPU rasterizer drew random one-frame faults into the glyphs of
 # the Chinese pictures (design § 16).
 [picture]
-capture = "software"
 fonts = [
   "assets/fonts/NotoSansCJKsc-Regular.otf",
   "assets/fonts/NotoSansCJKsc-Bold.otf",
@@ -156,8 +303,6 @@ prompt = "content/review/prompt.md"
 # The verifier's floor: the overall score and every dimension at least this.
 overall_minimum = 95
 dimension_minimum = 95
-# The voice's clarity floor per edition, which the review measurement checks on every segment.
-clarity_minimum_db = { zh = 18.0, en = 18.0 }
 # A single thought is not judged against the floor: its value follows the sounds of its words more
 # than the voice (owner's decision of 27 November 2026, D-79); the floor holds for the soundtrack
 # and each segment, and each thought's clarity is recorded.
@@ -254,11 +399,6 @@ dimensions = [
   "visual_aesthetics_and_color",
 ]
 
-# The fastest a thought of an edition may be spoken, in syllables a second over its aligned
-# words: the English line the owner set at 6.90 (owner-words D-160). No Chinese line.
-[narration.flow]
-speaking_rate_limit = { en = 6.90 }
-
 # The owner's hearings of takes whose words the recognizer misheard (owner-words D-44, D-56, D-62),
 # each bound to its take's audio SHA-256: it settles the lines it names for that take alone.
 [[narration.heard]]
@@ -351,7 +491,111 @@ sources = [
   "content/zh/readings.json",
   "content/zh/voice-reference.json",
   "picture/film.css",
-  "picture/film.js",
+  "picture/film/case/arrival.js",
+  "picture/film/case/figure.js",
+  "picture/film/case/forms.js",
+  "picture/film/case/objects.js",
+  "picture/film/case/prices.js",
+  "picture/film/case/signs.js",
+  "picture/film/case/text.js",
+  "picture/film/case/weight.js",
+  "picture/film/drawing/colour.js",
+  "picture/film/drawing/flows.js",
+  "picture/film/drawing/levels.js",
+  "picture/film/drawing/links.js",
+  "picture/film/drawing/strokes.js",
+  "picture/film/drawing/symbols.js",
+  "picture/film/framing/camera.js",
+  "picture/film/framing/captions.js",
+  "picture/film/framing/chapters.js",
+  "picture/film/framing/measuring.js",
+  "picture/film/framing/screen.js",
+  "picture/film/framing/titles.js",
+  "picture/film/naming/lists.js",
+  "picture/film/naming/names.js",
+  "picture/film/naming/parts.js",
+  "picture/film/naming/rejected.js",
+  "picture/film/naming/terms.js",
+  "picture/film/scenes/f01/four.js",
+  "picture/film/scenes/f01/scene.js",
+  "picture/film/scenes/f01/work.js",
+  "picture/film/scenes/f02/contract.js",
+  "picture/film/scenes/f02/loop.js",
+  "picture/film/scenes/f02/map.js",
+  "picture/film/scenes/f02/nine.js",
+  "picture/film/scenes/f02/scene.js",
+  "picture/film/scenes/f02/values.js",
+  "picture/film/scenes/f03/scene.js",
+  "picture/film/scenes/f04/scene.js",
+  "picture/film/scenes/f05/scene.js",
+  "picture/film/scenes/f06/scene.js",
+  "picture/film/scenes/f07/case-level.js",
+  "picture/film/scenes/f07/levels.js",
+  "picture/film/scenes/f07/review.js",
+  "picture/film/scenes/f07/scene.js",
+  "picture/film/scenes/f07/six.js",
+  "picture/film/scenes/f07/weights.js",
+  "picture/film/scenes/f08/scene.js",
+  "picture/film/scenes/f09/scene.js",
+  "picture/film/scenes/f10/scene.js",
+  "picture/film/scenes/f11/projection.js",
+  "picture/film/scenes/f11/scene.js",
+  "picture/film/scenes/f11/stage.js",
+  "picture/film/scenes/f12/scene.js",
+  "picture/film/scenes/f13/conditions.js",
+  "picture/film/scenes/f13/conflict.js",
+  "picture/film/scenes/f13/scene.js",
+  "picture/film/scenes/f13/stage.js",
+  "picture/film/scenes/f14/scene.js",
+  "picture/film/scenes/f15/scene.js",
+  "picture/film/scenes/f16/scene.js",
+  "picture/film/scenes/f17/case.js",
+  "picture/film/scenes/f17/scene.js",
+  "picture/film/scenes/f18/scene.js",
+  "picture/film/scenes/f19/scene.js",
+  "picture/film/scenes/f20/scene.js",
+  "picture/film/scenes/f21/a.js",
+  "picture/film/scenes/f21/b.js",
+  "picture/film/scenes/f21/c.js",
+  "picture/film/scenes/f21/scene.js",
+  "picture/film/scenes/f22/a.js",
+  "picture/film/scenes/f22/b.js",
+  "picture/film/scenes/f22/c.js",
+  "picture/film/scenes/f22/scene.js",
+  "picture/film/scenes/f23/scene.js",
+  "picture/film/scenes/f24/admission.js",
+  "picture/film/scenes/f24/proposal.js",
+  "picture/film/scenes/f24/safeguard.js",
+  "picture/film/scenes/f24/scene.js",
+  "picture/film/scenes/f24/stage.js",
+  "picture/film/scenes/f25/duty.js",
+  "picture/film/scenes/f25/response.js",
+  "picture/film/scenes/f25/scene.js",
+  "picture/film/scenes/f25/signal.js",
+  "picture/film/scenes/f26/ask.js",
+  "picture/film/scenes/f26/marks.js",
+  "picture/film/scenes/f26/reach.js",
+  "picture/film/scenes/f26/scales.js",
+  "picture/film/scenes/f26/scene.js",
+  "picture/film/scenes/f26/stage.js",
+  "picture/film/scenes/f27/a.js",
+  "picture/film/scenes/f27/b.js",
+  "picture/film/scenes/f27/c.js",
+  "picture/film/scenes/f27/scene.js",
+  "picture/film/scenes/f28/judge.js",
+  "picture/film/scenes/f28/private.js",
+  "picture/film/scenes/f28/promote.js",
+  "picture/film/scenes/f28/scene.js",
+  "picture/film/scenes/f28/stage.js",
+  "picture/film/scenes/f29/scene.js",
+  "picture/film/scenes/pending/scene.js",
+  "picture/film/scenes/registry.js",
+  "picture/film/timing/anchors.js",
+  "picture/film/timing/cues.js",
+  "picture/film/timing/easing.js",
+  "picture/film/timing/pace.js",
+  "picture/film/timing/pauses.js",
+  "picture/film/timing/stages.js",
   "picture/index.html",
 ]
 

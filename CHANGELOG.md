@@ -6,6 +6,25 @@ All notable changes to the DDWG introduction films and their build are recorded 
 
 ### Changed
 
+- **The film runs on filmkit 0.49.1, and its picture modules import the engine's drawing library**
+  (OpenSpec Change `adopt-filmkit-0-49-0`). The film's picture modules whose functions the engine
+  library holds import them as `filmkit/<path>`; `picture/film/palette.js` declares the values the
+  library reads: `FRAME_WIDTH`, `FACES`, `CAMERA` (every scene still), `HEAD_INK` and
+  `MEASURING_FONT`. The bundle `picture/film.js`, `picture/bundle.mjs` and the `compose` script
+  leave, `[release] sources` and the format and eslint policies list the tracked modules by path,
+  and the picture tests open the composition through the engine's test entry
+  (`picture/testing.mjs`). `content/film.toml` declares `[[chapters]]` with each segment's source
+  sections and concepts from the Chinese script, moves the clarity floors and the English speaking
+  rate into `[editions.*]`, and drops `[picture] capture` and `[narration.flow]`; each script records
+  its release date and its segments hold only their own keys. `puppeteer-core` 26.0.0,
+  `@puppeteer/browsers` 3.3.1 and Prettier 3.10.2 come with the engine. `.config/mise/config.toml`
+  and `mise.lock` pin Vale 3.31.0 (`mise use github:vale-cli/vale@3.31.0`), the version the
+  engine's record states and its register check runs; the film pinned no Vale before. On the
+  engine's headless runtime the composed picture paints every frame of both editions as the
+  composition before this Change did. The pin is v0.49.1, the first release that carries the
+  engine fix `resolve-the-staged-member-source`: a built edition's `filmkit build check-picture`
+  reads the composed script where the place rule resolves it, where v0.49.0 refused it with
+  "Staged member differs from its record or source: film.js".
 - **ETHOS is selected through its GitHub pin** (OpenSpec Change `pin-ethos-through-github`). The
   `http:ethos` table copied from the release packet leaves `.config/mise/config.toml`, and
   `"github:HengYangDS/ethos" = "0.2.0-beta.15"` with `locked_verify_provenance = true` takes its

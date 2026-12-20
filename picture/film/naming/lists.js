@@ -1,18 +1,16 @@
-/* Spoken lists: each item arrives on its words, the set builds whole, steps back to its second level while it is
- * said and leaves whole. */
+/* Spoken lists: the film's list levels, the beats of items said over one mark, and the building of a list said member
+ * by member. A name's entrance and the item being spoken are the library's (`filmkit/naming/lists.js`). */
 
 import { layout } from "../canvas.js";
 import { SECOND, restMark } from "../drawing/levels.js";
 import { ring } from "../drawing/symbols.js";
 import { P } from "../palette.js";
 import { phraseEnd } from "../timing/cues.js";
-import { clamp, mix, ramp, soon } from "../timing/easing.js";
+import { clamp, mix, ramp, soon } from "filmkit/timing/easing.js";
 import { glide } from "../timing/pace.js";
-import { pauseHold, thoughtEnd } from "../timing/pauses.js";
-import { stageCuts } from "../timing/stages.js";
+import { pauseHold, thoughtEnd } from "filmkit/timing/pauses.js";
+import { stageCuts } from "filmkit/timing/stages.js";
 
-/* A name arrives on its words and stays while its mark stands; it leaves with its stage or its mark. */
-export const named = (t, at) => ramp(t, at - 0.15, 0.4);
 export const listLevel = (t, ats, i, until = Infinity) => {
   // The set has been said once the last item's clause has ended. It is whole again within that item's own thought, so
   // the return never waits through the pause for a next thought that may already show another stage: when the clause
@@ -37,19 +35,6 @@ export const listLevel = (t, ats, i, until = Infinity) => {
         )
       : 1;
   return level * (1 - ramp(t, pauseHold(until, 0.4), 0.4));
-};
-/* An item's ink: its entrance on its own words times its level in the list. A name whose parts arrive on their own
- * words takes the level alone, since each part brings its own entrance. */
-export const listIn = (t, ats, i, until = Infinity) =>
-  ramp(t, ats[i] - 0.15, 0.4) * listLevel(t, ats, i, until);
-/* The item being spoken, from its words until the next item's (the last until its clause has been said): its own mark
- * lights for that time, while every name keeps one ink. */
-export const speaking = (t, ats, i) => {
-  const until =
-    i + 1 < ats.length
-      ? ats[i + 1] - 0.15
-      : pauseHold(Math.max(ats[i] + 1.5, (phraseEnd.get(ats[i]) ?? ats[i]) + 0.3), 0.3);
-  return ramp(t, ats[i] - 0.15, 0.3) * (1 - ramp(t, until, 0.3));
 };
 /* How much of a list has been said: each part adds its share on its own words, so a mark drawn to this share grows
  * one step per part as the parts are named. */

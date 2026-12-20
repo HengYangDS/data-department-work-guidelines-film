@@ -5,10 +5,10 @@
  * stands on an anchor of the script. */
 
 import { saidAt } from "../../case/objects.js";
-import { L } from "../../timeline.js";
+import { L } from "filmkit/timeline.js";
 import { at } from "../../timing/anchors.js";
-import { stageIn, stageOut } from "../../timing/stages.js";
-import { scenes } from "../registry.js";
+import { stageIn, stageOut } from "filmkit/timing/stages.js";
+import { scenes } from "filmkit/scenes/registry.js";
 import { formStage, weightsStage } from "./weights.js";
 import { levelsStage } from "./levels.js";
 import { lowCallCut, lowCallStage, reviewStage } from "./review.js";

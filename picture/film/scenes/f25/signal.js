@@ -25,13 +25,13 @@ import {
 } from "../../case/objects.js";
 import { ctx } from "../../canvas.js";
 import { link } from "../../drawing/links.js";
-import { box, labelSize, line, measure, stroke, text } from "../../drawing/strokes.js";
+import { box, labelSize, line, measure, stroke, text } from "filmkit/drawing/strokes.js";
 import { cross } from "../../drawing/symbols.js";
 import { building } from "../../naming/lists.js";
 import { nameText, wrapName } from "../../naming/names.js";
-import { NOTE } from "../../naming/terms.js";
+import { NOTE } from "filmkit/naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L, en } from "../../timeline.js";
+import { L, en } from "filmkit/timeline.js";
 import { at } from "../../timing/anchors.js";
 
 /* Second pass (brief, 26 November 00:25): an entrance moved to an earlier word of its own thought: the first word of

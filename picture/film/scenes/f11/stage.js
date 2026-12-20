@@ -4,7 +4,7 @@
 
 import { LABEL } from "../../palette.js";
 import { at } from "../../timing/anchors.js";
-import { measure } from "../../drawing/strokes.js";
+import { measure } from "filmkit/drawing/strokes.js";
 
 export const ids = (s, names) => names.map((v) => at(s, v));
 /* The first word of segment s that starts no more than `lead` seconds before `word`: where a mark may enter ahead of

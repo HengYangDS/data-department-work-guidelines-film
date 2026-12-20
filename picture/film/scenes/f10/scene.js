@@ -24,20 +24,20 @@ import {
 } from "../../case/objects.js";
 import { ctx } from "../../canvas.js";
 import { link } from "../../drawing/links.js";
-import { labelSize, line, measure, stroke, text } from "../../drawing/strokes.js";
+import { labelSize, line, measure, stroke, text } from "filmkit/drawing/strokes.js";
 import { illustrative } from "../../framing/chapters.js";
 import { nameText } from "../../naming/names.js";
-import { NOTE } from "../../naming/terms.js";
+import { NOTE } from "filmkit/naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L, en } from "../../timeline.js";
+import { L, en } from "filmkit/timeline.js";
 import { at } from "../../timing/anchors.js";
 import { cue } from "../../timing/cues.js";
-import { clamp, mix, ramp } from "../../timing/easing.js";
+import { clamp, mix, ramp } from "filmkit/timing/easing.js";
 import { SECOND, mutedLevel } from "../../drawing/levels.js";
-import { blend } from "../../drawing/colour.js";
+import { blend } from "filmkit/drawing/colour.js";
 import { thoughtStart } from "../../timing/pauses.js";
-import { stageIn, stageOut } from "../../timing/stages.js";
-import { scenes } from "../registry.js";
+import { stageIn, stageOut } from "filmkit/timing/stages.js";
+import { scenes } from "filmkit/scenes/registry.js";
 
 const ids = (s, names) => names.map((v) => at(s, v));
 const widest = (v, size = LABEL) => Math.max(...[v].flat().map((x) => measure(x, size)));

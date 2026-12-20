@@ -1,7 +1,8 @@
-/* Names: the gap and leading every name keeps, how a name is broken into balanced lines, and a name set as one
- * block at its anchor. */
+/* Names: the leading every name keeps, how a name is broken into balanced lines, and a name set as one block at its
+ * anchor. */
 
-import { labelSize, measure, text } from "../drawing/strokes.js";
+import { labelSize, measure, text } from "filmkit/drawing/strokes.js";
+import { hangOf } from "filmkit/naming/names.js";
 import { box } from "../layout.js";
 import { LABEL, P } from "../palette.js";
 
@@ -10,8 +11,7 @@ import { LABEL, P } from "../palette.js";
  * (a rail, a ring, a column), at one gap from its mark and on one shared baseline or edge, so no scene sets words by
  * hand. Relations are carried by position, alignment and containment; where a relation must be drawn, it follows the
  * grid in straight runs and quarter turns, draws on from its source and ends in a quiet point, not an arrowhead. */
-export const NAME_GAP = 22,
-  LEADING = 1.3;
+export const LEADING = 1.3;
 /* The rule a wrapped name keeps at rest, the one filmkit's picture gate holds every wrapped label to (its frame audit's
  * typography/breaks.mjs, with the film's [picture.wrapping], which keeps the engine's shares), stated once here for
  * every name the film sets. Within a block of lines, a line other than the last spans at least four fifths of the
@@ -255,13 +255,6 @@ function balancedLines(v, width, size) {
 }
 /* A name of one or more lines anchored at (x, y): `valign` top hangs it below the point, bottom stands it above, and
  * middle centres it. Its lines share one edge, so a wrapped name stays one block, and it counts as one name. */
-/* The ink of a final 、，。；：！？ fills only the left of its em, so a right-aligned line hangs it half an em past the
- * edge and a centred line moves 0.3 em right, and its ink keeps the edge or centre of the other lines. Every name sets
- * its lines by this rule. */
-export const hangOf = (line, align, size = LABEL) =>
-  /[、，。；：！？]$/u.test(line)
-    ? (align === "right" ? 0.5 : align === "center" ? 0.3 : 0) * labelSize(size)
-    : 0;
 /* A name's whole text from its pieces (its lines, or its authored parts), as its edition reads it: English pieces meet
  * with a space where neither brings one and the next does not open on a closing mark; Chinese pieces meet without one.
  * Every record of the name carries it: the caption's match, the cross's negation and the checks read the name by it. */

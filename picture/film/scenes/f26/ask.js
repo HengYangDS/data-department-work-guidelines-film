@@ -3,9 +3,9 @@
 import { WEIGHT, arrive, personMark, pileMark } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
 import { nameText } from "../../naming/names.js";
-import { NOTE } from "../../naming/terms.js";
+import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L, en } from "../../timeline.js";
+import { L, en } from "filmkit/timeline.js";
 import { flowingSince } from "./marks.js";
 import { ids } from "./stage.js";
 

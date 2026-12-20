@@ -6,6 +6,8 @@ import assert from "node:assert/strict";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
+import { registerFilmHooks } from "./page.mjs";
+
 const words = [{ text: "one", start: 1, end: 1.2 }];
 globalThis.window = {
   FILM: {
@@ -25,9 +27,11 @@ globalThis.document = {
   getElementById: (id) =>
     id === "picture" ? { getContext: () => ctx } : { dataset: { width: "1920" } },
 };
+const hooks = registerFilmHooks();
 const { GLIDE_PEAK, glide, glideTime, glideYield, ride } = await import(
   pathToFileURL(resolve(process.cwd(), "picture/film/timing/pace.js")).href
 );
+hooks.deregister();
 
 const DT = 1 / 600;
 /* The fastest pace of x(t) over [a, b], in px/s. */

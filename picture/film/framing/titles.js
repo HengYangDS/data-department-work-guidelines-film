@@ -1,9 +1,9 @@
 /* Title cards: the film's signature, on the cover and the opening, and its credits. */
 
-import { line, text } from "../drawing/strokes.js";
+import { line, text } from "filmkit/drawing/strokes.js";
 import { P } from "../palette.js";
-import { L, en, film } from "../timeline.js";
-import { ramp } from "../timing/easing.js";
+import { L, en, film } from "filmkit/timeline.js";
+import { ramp } from "filmkit/timing/easing.js";
 
 /* The title card's place, one for the opening and the cover: 107 px above the signature's drawn place, so its rule and
  * its words keep within 50 px of y 510 (the engine's vertical gate). The cover is the title card, so it is painted at the

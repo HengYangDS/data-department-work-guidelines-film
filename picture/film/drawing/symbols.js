@@ -2,10 +2,11 @@
 
 import { ctx, layout, resolution, sceneFade } from "../canvas.js";
 import { LABEL, P, TYPE } from "../palette.js";
-import { clamp, ease } from "../timing/easing.js";
+import { clamp, ease } from "filmkit/timing/easing.js";
 import { drawnShare } from "../timing/pace.js";
 import { secondStroke } from "./levels.js";
-import { box, diamond, dot, fill, line, measure, path, stroke, text } from "./strokes.js";
+import { box, dot, fill, line, measure, stroke, text } from "filmkit/drawing/strokes.js";
+import { diamond, path } from "./strokes.js";
 
 /* Icons: people decide, Agents act inside boundaries, documents carry claims. */
 /* A work item moving through a process. */

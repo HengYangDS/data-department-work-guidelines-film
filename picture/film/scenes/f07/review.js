@@ -18,12 +18,12 @@ import {
   saidAt,
   sealMark,
 } from "../../case/objects.js";
-import { box, measure } from "../../drawing/strokes.js";
+import { box, measure } from "filmkit/drawing/strokes.js";
 import { check } from "../../drawing/symbols.js";
 import { nameText } from "../../naming/names.js";
-import { NOTE } from "../../naming/terms.js";
+import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L, en } from "../../timeline.js";
+import { L, en } from "filmkit/timeline.js";
 import { at } from "../../timing/anchors.js";
 import { ahead } from "../f26/marks.js";
 

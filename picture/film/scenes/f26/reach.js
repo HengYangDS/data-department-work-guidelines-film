@@ -2,11 +2,12 @@
 
 import { PLACE, WEIGHT, arrive } from "../../case/objects.js";
 import { flowDot, loopPhase } from "../../drawing/flows.js";
-import { along, dot, lengthOf, path } from "../../drawing/strokes.js";
+import { along, dot, lengthOf } from "filmkit/drawing/strokes.js";
+import { path } from "../../drawing/strokes.js";
 import { nameText } from "../../naming/names.js";
-import { NOTE } from "../../naming/terms.js";
+import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L, en } from "../../timeline.js";
+import { L, en } from "filmkit/timeline.js";
 import { at } from "../../timing/anchors.js";
 import { flowingSince } from "./marks.js";
 import { ids } from "./stage.js";

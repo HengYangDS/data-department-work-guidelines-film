@@ -3,10 +3,16 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { authoredTimeline, emptySpeech, openModules, scenesThatPaint } from "./page.mjs";
+import {
+  PLAYBACK,
+  authoredTimeline,
+  emptySpeech,
+  openModules,
+  scenesThatPaint,
+} from "./page.mjs";
 
 const film = await authoredTimeline("en");
-const composition = await openModules(film);
+const composition = await openModules("en", film, PLAYBACK);
 
 test("en modules paint every authored scene from its own spoken cues", () => {
   assert.equal(scenesThatPaint(composition, film).size, film.segments.length);

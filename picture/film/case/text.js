@@ -1,14 +1,14 @@
 /* The case's words: refused names and the rule that a cross never stands beside a negation, and long phrases built
  * in parts on their own words. */
 
-import { box, labelSize, measure, text } from "../drawing/strokes.js";
+import { box, labelSize, measure, text } from "filmkit/drawing/strokes.js";
 import { cross } from "../drawing/symbols.js";
 import { growName, growTexts } from "../naming/parts.js";
 import { rejectedName } from "../naming/rejected.js";
 import { LEADING, wholeOf } from "../naming/names.js";
-import { NOTE } from "../naming/terms.js";
+import { NOTE } from "filmkit/naming/names.js";
 import { LABEL, P } from "../palette.js";
-import { ramp } from "../timing/easing.js";
+import { ramp } from "filmkit/timing/easing.js";
 import { partTimes } from "../timing/anchors.js";
 import { WEIGHT } from "./weight.js";
 import { arrive, arriveAt } from "./arrival.js";
