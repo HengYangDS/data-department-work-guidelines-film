@@ -34,5 +34,5 @@
 
 - [x] 5.1 Both editions' `check-picture` pass with no gated finding on the settled composition. Done when the counts
       and verdicts are recorded beside the Change's composition hash.
-- [ ] 5.2 The stills of the settled stages go to the owner with the judge's round and the before/after pairs. Done when
-      his answer is in the owner's record.
+- [x] 5.2 The stills of the settled stages go to the owner with the judge's round and the before/after pairs. Done when
+      his answer is in the owner's record (2026-12-20: the third way out, redraw to the rules next edition).

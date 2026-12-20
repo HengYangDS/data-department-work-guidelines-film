@@ -113,6 +113,7 @@ Words per frame (M3) and accents per frame (M4) are film-wide and belong to the 
 Decision 6 left them. This Change counts them exactly, states what each reading would cost in the picture and in the
 narration's timing, and puts the numbers to him once, in the next full report — the same way D-193 was put. No picture
 changes for them until he answers, so the stills he sees differ from the passed ones only for B2, B3 and B4.
+He answered on 2026-12-20: the film is redrawn to the rules in the next edition; this Change changes no picture for them.
 
 ### Measured base: M3 and M4 on the passed composition
 
@@ -188,6 +189,11 @@ for them):
 | set the two rules to the film's practice, as D-193 set the structure tier | none; §九's four words and rule 3's one accent become the film's own: a name per thing named, on its word and kept while the stage lasts; the three role colours                                                                                                                       | none                                                                                   |
 | redraw to the rules, next edition                                         | names beyond four leave early or are not drawn (≈ 6 467 s zh / ≈ 7 050 s en of label-time removed; the four stage's last frames, six words, come to four); accents: ≈ 647 s zh / ≈ 629 s en of frames lose a role colour, one accent colour film-wide or the other roles' marks at ink | none                                                                                   |
 | rewrite the narration, next edition                                       | names still have to retire: the four stage's sentence alone names five                                                                                                                                                                                                                 | re-recorded; the edition lasts as long as its narration (today zh 1 743 s, en 1 642 s) |
+
+**The owner's answer (2026-12-20).** The owner answered `「选最彻底和干净的」`; asked which way out that named, he
+said `「你自己的判断是什么」`. The judgment recorded here: redraw the picture to the rules in the next edition (the
+third way out). The two rules, the narration and this Change's picture stay as they are; the redraw belongs to the
+next edition's own Change.
 
 ### The settled composition and its check
 
