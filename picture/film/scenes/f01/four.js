@@ -124,11 +124,15 @@ export function fourStage(s, t, q) {
   const aResp = q * listArrive(t, things, 1),
     person = personBox(FOUR_PERSON);
   personMark(leftX, bottom, { color: P.authority, alpha: aResp, size: FOUR_PERSON });
-  nameIn(FOUR_NAMES[1][0], nameAt(FOUR_NAMES[1][0], leftX, bottom + person.h - person.ay + NAME_GAP), {
-    color: FOUR_NAMES[1][1],
-    alpha: aResp,
-    set: "four",
-  });
+  nameIn(
+    FOUR_NAMES[1][0],
+    nameAt(FOUR_NAMES[1][0], leftX, bottom + person.h - person.ay + NAME_GAP),
+    {
+      color: FOUR_NAMES[1][1],
+      alpha: aResp,
+      set: "four",
+    },
+  );
   // 行动: the guidelines' row leaves, drawn on to the frame's action safe and no further. The top-right leader is
   // its first 90 px; the ink starts at the leader's square end, so the two never overlap (judge round 6, F1).
   const aAct = q * listArrive(t, things, 2),
