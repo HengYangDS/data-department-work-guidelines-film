@@ -94,7 +94,7 @@ its terms). `illustrative` arrives from the library as `illustrative(alpha, pill
 wrapper `picture/film/framing/chapters.js` binds the film's `pill` and keeps the call sites, as
 the engine's own migration did (`compose-evidence/tools/migrate.py`, `WRAPPED`). `picture/film.js`,
 `picture/bundle.mjs` and the `compose` script leave; `[release] sources` lists the tracked
-`picture/film/**/*.js` modules by path; the eslint and format-selection policies name the same
+`picture/film/**/*.js` modules by path; the ESLint and format-selection policies name the same
 set.
 
 ### Decision 6: the picture tests use the engine's testing entry

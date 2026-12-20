@@ -36,7 +36,7 @@
       composition at `8de833a`.
 - [x] 3.2 Delete `picture/film.js` and `picture/bundle.mjs`; remove the `compose` script and update
       `test:coverage`; list the tracked `picture/film/**/*.js` modules in `[release] sources` and in the
-      format-selection and eslint policies. Done when `npm test` runs without the bundle and
+      format-selection and ESLint policies. Done when `npm test` runs without the bundle and
       `filmkit check --read-only` reports no `declaration` finding about `[release] sources`.
 
 ## 4. Tests, policies and documents

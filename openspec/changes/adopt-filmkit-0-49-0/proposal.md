@@ -37,7 +37,7 @@ states for packages the lock and manifest hold.
 - The functions the engine library holds leave `picture/film/`; the film's modules import them as
   `filmkit/<path>` and pass the film's law from `picture/film/palette.js` where the library asks
   for it. `picture/film.js`, `picture/bundle.mjs` and the `compose` script leave.
-- `[release] sources`, the format and eslint policies, `CONTRIBUTING.md` and the picture tests
+- `[release] sources`, the format and ESLint policies, `CONTRIBUTING.md` and the picture tests
   follow the modules.
 - Both editions are rebuilt and compared with the published 2.0.0 as a report.
 

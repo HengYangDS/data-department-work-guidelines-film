@@ -11,7 +11,7 @@ All notable changes to the DDWG introduction films and their build are recorded 
   library holds import them as `filmkit/<path>`; `picture/film/palette.js` declares the values the
   library reads: `FRAME_WIDTH`, `FACES`, `CAMERA` (every scene still), `HEAD_INK` and
   `MEASURING_FONT`. The bundle `picture/film.js`, `picture/bundle.mjs` and the `compose` script
-  leave, `[release] sources` and the format and eslint policies list the tracked modules by path,
+  leave, `[release] sources` and the format and ESLint policies list the tracked modules by path,
   and the picture tests open the composition through the engine's test entry
   (`picture/testing.mjs`). `content/film.toml` declares `[[chapters]]` with each segment's source
   sections and concepts from the Chinese script, moves the clarity floors and the English speaking
