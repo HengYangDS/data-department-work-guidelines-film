@@ -170,7 +170,8 @@ are the findings this Change settles.
 
 ### M3 and M4 on the settled composition, and the ways out put to the owner
 
-On the settled composition (`492aa57b…`, HEAD `cd9e84f`) M3 is unchanged from the passed composition: zh max 32 words
+On the settled composition (`492aa57b…`, HEAD `cd9e84f`; the bundle that replaces it, `e9ad5963…` recorded below,
+differs only in whitespace) M3 is unchanged from the passed composition: zh max 32 words
 at 263.07 s (scene 05), 37 878 of 52 291 frames (72.4%) over four; en max 41 at 337.53 s (scene 07), 36 680 of
 49 261 (74.5%) over four; all 29 scenes in both editions hold frames over four; scene 01 max 10 (zh 21.1 s, en
 17.9 s), 914 of 1 465 zh frames (62%) and 840 of 1 312 en frames (64%) over four. The excess over four, summed as
@@ -198,13 +199,18 @@ next edition's own Change.
 ### The settled composition and its check
 
 The settled composition is `picture/film.js` sha256
-`492aa57b79e7bbc2dc814d6d9976eaeee7e6fba7ea453ef7f11eac30522b3efd` (HEAD `5dd7161`, with the act stroke starting at
-the leader's end, Decision 4). On it `check-picture` passes both editions with no gated finding: zh pass, 52291 frames
-(`build/runtime/work/picture-gates/check-picture/53cdc0cf43ed5218/zh/`); en pass, 49261 frames
-(`build/runtime/work/picture-gates/check-picture/76c05b45b91dec15/en/`); host ticket `check-picture-r5`, exit 0
+`e9ad596318fa7c36731fbf5be365542389d1777e9212314077405dfcef1c9217` (HEAD `283b1b5`). It differs from the first
+settled bundle `492aa57b…` (HEAD `5dd7161`, with the act stroke starting at the leader's end, Decision 4) only in
+whitespace: `ethos lane format` rewrapped `picture/film/scenes/f01/four.js` (commit `88ab0cf`) and the bundle was
+regenerated with `npm run compose` (commit `283b1b5`); with all whitespace removed the two bundles are equal (374 147
+characters). On it `check-picture` passes both editions with no gated finding: zh pass, 52291 frames
+(`build/runtime/work/picture-gates/check-picture/6fbcc3e68909c41f/zh/`); en pass, 49261 frames
+(`build/runtime/work/picture-gates/check-picture/59d7fec99a7bdab2/en/`); host ticket `check-picture-r6`, exit 0
 (`tickets.md`). The motion preview at the same composition passes both editions with no gated finding: zh pass, 1471
-frames (ticket `preview-zh-r2`), en pass, 1321 frames (ticket `preview-en-r2`). Each records one emptying dip, the
+frames (ticket `preview-zh-r3`), en pass, 1321 frames (ticket `preview-en-r3`). Each records one emptying dip, the
 work opening (zh 35.57–37.53 s, en 30.60–32.57 s, floor 0.12), Decision 2's measured cost; none at the four stage.
+The earlier records on `492aa57b…` (`check-picture-r5`, records `53cdc0cf43ed5218/zh` and `76c05b45b91dec15/en`;
+`preview-zh-r2`, `preview-en-r2`) and the judge's rounds on it are the same picture.
 
 ## Risks / Trade-offs
 
