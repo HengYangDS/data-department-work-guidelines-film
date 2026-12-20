@@ -515,7 +515,6 @@ sources = [
   "picture/film/naming/names.js",
   "picture/film/naming/parts.js",
   "picture/film/naming/rejected.js",
-  "picture/film/naming/terms.js",
   "picture/film/palette.js",
   "picture/film/playback.js",
   "picture/film/scenes/f01/four.js",
