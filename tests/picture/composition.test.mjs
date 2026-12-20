@@ -13,9 +13,7 @@ import {
   scenesThatPaint,
 } from "./page.mjs";
 
-const { canvasStandIn } = await import(
-  engineModule("picture/headless-composition.mjs")
-);
+const { canvasStandIn } = await import(engineModule("picture/headless-composition.mjs"));
 
 // Five test sites below quote the 1.3.1 edition's sentences and its picture's labels, seven expectations once the
 // per-edition loops expand. The December edition replaced those words; its picture work re-derives them (the Change
@@ -27,11 +25,7 @@ for (const code of ["zh", "en"]) {
     const film = await authoredTimeline(code);
     const composition = openComposition(code, film);
     assert.equal(scenesThatPaint(composition, film).size, film.segments.length);
-    assert.ok(
-      composition
-        .render(film.duration - 1)
-        .texts.some((v) => v.text === "Yang HENG"),
-    );
+    assert.ok(composition.render(film.duration - 1).texts.some((v) => v.text === "Yang HENG"));
   });
 }
 
@@ -69,10 +63,7 @@ test("every scene stands still under the film's camera, and the ground is a colo
   for (const segment of film.segments) {
     const camera = cameraOf(segment, (segment.start + segment.end) / 2);
     assert.equal(camera.k, 1, segment.id);
-    assert.ok(
-      [camera.ox, camera.oy, camera.ax, camera.ay].every(Number.isFinite),
-      segment.id,
-    );
+    assert.ok([camera.ox, camera.oy, camera.ax, camera.ay].every(Number.isFinite), segment.id);
   }
   assert.match(P.ground, /^#[0-9A-F]{6}$/i);
 });
@@ -90,8 +81,7 @@ test("a Chinese name breaks only after a list or clause mark, and keeps every ch
     const lines = wrapName(v, width, 26);
     assert.equal(lines.join(""), v, lines.join("|"));
     assert.ok(lines.length > 1, v);
-    for (const line of lines.slice(0, -1))
-      assert.match(line, joint, `${v} broke after ${line}`);
+    for (const line of lines.slice(0, -1)) assert.match(line, joint, `${v} broke after ${line}`);
   }
   // Where its lines fit and keep the wrapping rule (names.js), a clause mark ends a line before a list mark does;
   // where they break it, the setting at the marks that keeps it stands: at 400 px the clause mark's first line would
@@ -122,17 +112,14 @@ test.skip("a label whose words hold no joint stands whole or is authored as its 
     texts = new Set(),
     composition = openComposition("zh", film);
   // Each label is named late in its stage, so the whole segment is read rather than a sample of it.
-  for (const segment of film.segments.filter((v) =>
-    ["09", "21"].includes(v.id),
-  ))
+  for (const segment of film.segments.filter((v) => ["09", "21"].includes(v.id)))
     for (let t = segment.voice_start; t < segment.voice_end; t += 0.5)
       for (const v of composition.render(t).texts) texts.add(v.text);
   // 09's model signal stands whole on one line, so its modifier never leaves its noun; 21's check is authored as its
   // lines.
   for (const line of ["看起来有效的模型信号", "跑完对得上说法的核验"])
     assert.ok(texts.has(line), `missing line ${line}`);
-  for (const v of texts)
-    assert.ok(!/^的/u.test(v), `a line begins with 的: ${v}`);
+  for (const v of texts) assert.ok(!/^的/u.test(v), `a line begins with 的: ${v}`);
 });
 
 for (const [code, law, owner, decision] of [
@@ -145,9 +132,7 @@ for (const [code, law, owner, decision] of [
       segment = film.segments.find((v) => v.id === "03");
     let ranked = 0;
     for (let t = segment.voice_start; t < segment.end; t += 0.25) {
-      const texts = composition
-        .render(t)
-        .texts.filter((v) => v.scene && v.alpha > 0.35);
+      const texts = composition.render(t).texts.filter((v) => v.scene && v.alpha > 0.35);
       const name = texts.find((v) => v.text === law);
       if (!name) continue;
       // A rank's name stands at the size of the first rank's, so the owner alone is never set at that size.
@@ -155,8 +140,7 @@ for (const [code, law, owner, decision] of [
         !texts.some((v) => v.size === name.size && v.text === owner),
         `${owner} stands as a rank at ${t.toFixed(2)}`,
       );
-      if (texts.some((v) => v.size === name.size && v.text.includes(decision)))
-        ranked++;
+      if (texts.some((v) => v.size === name.size && v.text.includes(decision))) ranked++;
     }
     assert.ok(ranked > 0, "the decision never stands as a rank");
   });
@@ -170,15 +154,10 @@ test.skip("English keeps the two refusals of 17 on one table until missing evide
   const reached = ["A passing test", "An Agent reports completion"];
   const standing = (t, alpha) =>
     reached.filter((name) =>
-      composition
-        .render(t)
-        .texts.some((v) => v.scene && v.text === name && v.alpha > alpha),
+      composition.render(t).texts.some((v) => v.scene && v.text === name && v.alpha > alpha),
     );
   // The first refusal still stands while the Agent's report is said, and both as the claim begins to narrow.
-  assert.deepEqual(
-    standing(at("Agent") + 0.5, 0.2).slice(0, 1),
-    reached.slice(0, 1),
-  );
+  assert.deepEqual(standing(at("Agent") + 0.5, 0.2).slice(0, 1), reached.slice(0, 1));
   assert.deepEqual(standing(at("When") - 0.3, 0.5), reached);
 });
 
@@ -215,35 +194,22 @@ for (const code of ["zh", "en"]) {
       const index = segment.words.findIndex(
         (w, i) =>
           w.start >= from &&
-          units.every(
-            (unit, k) =>
-              segment.words[i + k]?.text.replace(/[^\p{L}]/gu, "") === unit,
-          ),
+          units.every((unit, k) => segment.words[i + k]?.text.replace(/[^\p{L}]/gu, "") === unit),
       );
       return segment.words[index].start;
     };
-    const hypothesis = at(
-        code === "zh" ? "供应商发布晚了" : "Late publication",
-      ),
+    const hypothesis = at(code === "zh" ? "供应商发布晚了" : "Late publication"),
       onTime = at(code === "zh" ? "准时" : "on time", hypothesis),
-      startedLate = at(
-        code === "zh" ? "启动得晚" : "job started late",
-        hypothesis,
-      ),
+      startedLate = at(code === "zh" ? "启动得晚" : "job started late", hypothesis),
       inference = at(code === "zh" ? "问题就可能" : "scheduling", hypothesis);
     // What 06 paints at t that is lit: its texts and its strokes and fills off the ground, within the content band.
     const lit = (t) => {
       const points = [];
       const layout = composition.render(t, (paint) => {
-        if (paint.scene !== "06" || paint.kind === "text" || paint.alpha <= 0.2)
-          return;
-        if (
-          paint.color.toLowerCase() === composition.palette.ground.toLowerCase()
-        )
-          return;
+        if (paint.scene !== "06" || paint.kind === "text" || paint.alpha <= 0.2) return;
+        if (paint.color.toLowerCase() === composition.palette.ground.toLowerCase()) return;
         for (const sub of paint.subs)
-          for (const [x, y] of sub)
-            if (y >= 120 && y <= 900) points.push([x, y]);
+          for (const [x, y] of sub) if (y >= 120 && y <= 900) points.push([x, y]);
       });
       const texts = layout.texts.filter(
         (v) =>
@@ -253,8 +219,7 @@ for (const code of ["zh", "en"]) {
           v.bounds[1] >= 110 &&
           v.bounds[3] <= 905,
       );
-      for (const v of texts)
-        points.push([v.bounds[0], v.bounds[1]], [v.bounds[2], v.bounds[3]]);
+      for (const v of texts) points.push([v.bounds[0], v.bounds[1]], [v.bounds[2], v.bounds[3]]);
       return { points, texts };
     };
     // While the hypothesis, the premise and the inference are said, and across the cut that clears the case, the lit
