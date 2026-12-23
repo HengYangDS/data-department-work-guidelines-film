@@ -6,7 +6,7 @@ All notable changes to the DDWG introduction films and their build are recorded 
 
 ### Changed
 
-- **The ETHOS pin is 0.2.0-beta.18** (OpenSpec Change `ethos-beta18`). `.config/mise/config.toml`
+- **The ETHOS pin is 0.2.0** (OpenSpec Change `ethos-0-2-0`). `.config/mise/config.toml`
   and `.config/mise/mise.lock` select the release through its GitHub pin with attestation provenance.
 - **The film runs on filmkit 0.49.1, and its picture modules import the engine's drawing library**
   (OpenSpec Change `adopt-filmkit-0-49-0`). The film's picture modules whose functions the engine
