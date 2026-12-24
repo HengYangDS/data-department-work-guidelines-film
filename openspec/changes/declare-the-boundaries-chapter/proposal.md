@@ -25,6 +25,16 @@ lines a thought needs, by the film's picture gates passing unaided, and by the f
 - Not changed: the scripts, voices, narration, captions, the other scenes, `system/gates.toml`, `content/film.toml`,
   the review floors and every gate.
 
+## Capabilities
+
+### New Capabilities
+
+None.
+
+### Modified Capabilities
+
+None; the Change declares `skip_specs`.
+
 ## Impact
 
 - The picture of scenes 05, 06 and 07 only; the other scenes and every audio byte stay as they are.
