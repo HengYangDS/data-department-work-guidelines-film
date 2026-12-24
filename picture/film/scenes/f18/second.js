@@ -1,0 +1,208 @@
+/* Scene 18, sentences 4 and 5: "I don't know" said plainly, and a position overturned by new evidence revised at
+ * once; then the pointer to the communication page's six pairs of vague assurances and checkable statements, the
+ * practices for meetings, decision documents and review before sending, the three states of decision readiness, and
+ * the parts that are required. Each sentence is one shot; sub-shots cut on a word of the sentence, and names stay in a
+ * window of three rows with one role colour. */
+
+import {
+  PLACE,
+  WEIGHT,
+  arrive,
+  balanceMark,
+  builtLabel,
+  documentMark,
+  force,
+  later,
+  rowBar,
+  ruleRow,
+  tile,
+} from "../../case/objects.js";
+import { ctx } from "../../canvas.js";
+import { link } from "../../drawing/links.js";
+import { line, stroke } from "filmkit/drawing/strokes.js";
+import { nameText, wrapName } from "../../naming/names.js";
+import { NOTE } from "filmkit/naming/names.js";
+import { LABEL, P } from "../../palette.js";
+import { L, en } from "filmkit/timeline.js";
+import { at } from "../../timing/anchors.js";
+import { cue } from "../../timing/cues.js";
+import { mix } from "filmkit/timing/easing.js";
+import { shot } from "../../timing/shots.js";
+import { ahead } from "../f26/marks.js";
+import { ats, forcedName, inkFact, ring, widest } from "./parts.js";
+
+const WHAT_X = L(760, 780),
+  RULE_X = L(1190, 1225),
+  ROW_Y = [430, 700],
+  ROW_W = L(Infinity, 600),
+  RULES = [L("必须说不知道", "Must be said plainly"), L("必须立即修正", "Must be revised at once")],
+  rulesLeft = () => RULE_X - Math.max(...RULES.map((v) => widest(v))) / 2 - 24,
+  PAIRS = { mid: 960, top: 350, bottom: 720, head: 410, rows: L(470, 490), pitch: 40 },
+  VAGUE_X = L(862, 800),
+  CHECK_X = L(1110, 1150),
+  PRACTICE = { x: 580, y: [370, 510, 650] },
+  READY = { x: 1320, y: 400, w: 80, h: 144 },
+  ANALYSIS_X = 1360;
+
+function leftForced(t, name, left, y, q, joins, kind, bar = q * arrive(t, joins[0])) {
+  const lines = wrapName(name, ROW_W);
+  force(kind, left, y, rowBar(LABEL, lines.length - 1), bar);
+  builtLabel(t, lines, joins, left + 24, y, { align: "left", alpha: q, size: LABEL });
+}
+
+export function secondShots(s, t, edge) {
+  // S3 — "I don't know" must be said plainly; new evidence overturning a position must be revised at once.
+  {
+    const [unknown, said, overturned, revised] = ats(s, ["unknown", "said", "overturned", "revised"]),
+      unknownCut = L(at(s, "said"), cue(s, "不知道", "not known")),
+      evidence = L(overturned, cue(s, "新证据", "new evidence")),
+      [fx, bx] = [WHAT_X - 110, WHAT_X + 110],
+      draw = (g, keys) => {
+        const has = (k) => keys.includes(k),
+          lead = g * arrive(t, unknown),
+          o = g * arrive(t, overturned),
+          e = g * arrive(t, evidence),
+          turned = later(t, overturned, 0.4, 1.2);
+        if (has("unknown")) {
+          ring(WHAT_X, ROW_Y[0], { alpha: lead, r: 50 });
+          nameText(L("不知道", "Something is not known"), WHAT_X, ROW_Y[0] - 84, { alpha: lead });
+        }
+        if (has("rule1")) leftForced(t, RULES[0], rulesLeft(), ROW_Y[0], g, [said], "must", g * arrive(t, unknownCut));
+        if (has("evidence")) {
+          inkFact(fx, ROW_Y[1], { alpha: e });
+          nameText(L("新证据", "New evidence"), fx, ROW_Y[1] - 62, { alpha: e });
+          link(fx + 36, ROW_Y[1], bx - 50, ROW_Y[1], { width: WEIGHT, alpha: e, draw: { t, at: evidence } });
+        }
+        if (has("pos")) {
+          balanceMark(bx, ROW_Y[1] + 6, { alpha: o, tilt: mix(0, 0.38, turned) });
+          nameText(L("立场", "A position"), bx, ROW_Y[1] - 62, { alpha: o });
+        }
+        if (has("rule2")) leftForced(t, RULES[1], rulesLeft(), ROW_Y[1], g, [revised], "must");
+      },
+      shots = [
+        [edge(3), said, ["unknown"]],
+        [said, overturned, ["unknown", "rule1"]],
+        [overturned, revised, ["rule1", "pos", "evidence"]],
+        [revised, edge(4), ["pos", "evidence", "rule2"]],
+      ];
+    shots.forEach(([from, to, keys]) => {
+      const g = shot(t, from, to);
+      if (g > 0) draw(g, keys);
+    });
+  }
+
+  // S4 — the pointer: the communication page's pairs, the practices, the states of decision readiness, the analysis
+  // page, and the parts that are required.
+  {
+    const [vague, checkable, page, readiness, pages, required] = ats(s, [
+        "vague",
+        "checkable",
+        "page",
+        "readiness",
+        "pages",
+        "required",
+      ]),
+      [meetings, documents, sending] = ats(s, ["meetings", "documents", "sending"]),
+      practice = [meetings, documents, sending],
+      enter = L(practice, [ahead(s, "meetings", 1.3), practice[1], ahead(s, "sending", 0.8)]),
+      pKeys = ["meet", "doc", "send"],
+      pNames = [L("会议", "Meetings"), L("决定文件", "Decision documents"), L("发出之前的做法", "Review before sending")],
+      states = [L("就绪", "Ready"), L("受阻", "Blocked"), L("暂缓", "Deferred")],
+      rowsOf = (a, b) => () => {
+        for (let k = 0; k < 6; k++) {
+          const y = PAIRS.rows + k * PAIRS.pitch;
+          ctx.moveTo(a, y);
+          ctx.lineTo(b, y);
+        }
+      },
+      draw = (g, keys) => {
+        const has = (k) => keys.includes(k),
+          lead = g * arrive(t, vague),
+          c = g * arrive(t, checkable);
+        line(PAIRS.mid, PAIRS.top, PAIRS.mid, PAIRS.bottom, { color: P.line, width: WEIGHT, alpha: lead });
+        stroke(rowsOf(L(800, 740), PAIRS.mid - 30), { color: P.muted, width: WEIGHT, alpha: lead });
+        stroke(rowsOf(PAIRS.mid + 30, 1200), { color: P.ink, width: WEIGHT, alpha: c });
+        if (has("vague"))
+          nameText(L("含糊的保证", "Vague assurances"), VAGUE_X, PAIRS.head, { alpha: lead, color: P.muted });
+        if (has("check"))
+          forcedName(
+            L("别人能核对的说法", ["Statements another", "person can check"]),
+            CHECK_X,
+            PAIRS.head + L(0, 16),
+            c,
+            "should",
+          );
+        if (has("tile"))
+          tile(L("沟通", "Communication"), PAIRS.mid, 300, 300, g * arrive(t, page), {
+            edge: P.authority,
+            h: 72,
+            set: "pages",
+          });
+        pNames.forEach((name, i) => {
+          if (!has(pKeys[i])) return;
+          const a = g * arrive(t, enter[i]);
+          documentMark(PRACTICE.x - 28, PRACTICE.y[i], 56, 72, { alpha: a, rows: 0 });
+          nameText(name, PRACTICE.x, PRACTICE.y[i] + 98, { alpha: a, size: NOTE, set: "practices" });
+        });
+        documentMark(READY.x, READY.y, READY.w, READY.h, { alpha: g * arrive(t, readiness), rows: 0 });
+        if (has("three"))
+          nameText(
+            L("决定的三种就绪状态", ["Three states", "of readiness", "for a decision"]),
+            READY.x + READY.w / 2,
+            L(582, 608),
+            { alpha: g * arrive(t, readiness), size: NOTE },
+          );
+        states.forEach((name, k) => {
+          if (!has("s" + k)) return;
+          const a = g * later(t, readiness, 0.35 * (k + 1)),
+            y = READY.y + 34 + k * 40;
+          line(READY.x + 16, y, READY.x + 56, y, { color: P.ink, width: WEIGHT, alpha: a });
+          nameText(name, READY.x + READY.w + 24, y, { align: "left", alpha: a, size: NOTE, set: "states" });
+        });
+        if (has("analysis"))
+          tile(L("分析与决定", "Analysis and Decisions"), ANALYSIS_X, 300, L(200, 340), g * arrive(t, en ? readiness : pages), {
+            edge: P.authority,
+            h: 72,
+            set: "pages",
+          });
+        if (has("required"))
+          ruleRow(L("其中有必须遵守的", "Parts of each required"), PAIRS.mid, 750, g * arrive(t, required), {
+            kind: "must",
+            size: LABEL,
+          });
+      },
+      s0 = readiness + 0.35,
+      s1 = readiness + 0.7,
+      s2 = readiness + 1.05,
+      shots = en
+        ? [
+            [edge(4), checkable, ["vague"]],
+            [checkable, page, ["vague", "check"]],
+            [page, enter[0], ["check", "tile"]],
+            [enter[0], documents, ["tile", "meet"]],
+            [documents, readiness, ["meet", "doc"]],
+            [readiness, s1, ["three"]],
+            [s1, s2, ["s0", "s1"]],
+            [s2, required, ["s0", "s1", "s2"]],
+            [required, null, ["analysis", "send", "required"]],
+          ]
+        : [
+            [edge(4), checkable, ["vague"]],
+            [checkable, page, ["vague", "check"]],
+            [page, meetings, ["vague", "check", "tile"]],
+            [meetings, documents, ["check", "tile", "meet"]],
+            [documents, readiness, ["tile", "meet", "doc"]],
+            [readiness, s0, ["meet", "doc", "three"]],
+            [s0, s1, ["doc", "three", "s0"]],
+            [s1, s2, ["three", "s0", "s1"]],
+            [s2, sending, ["s0", "s1", "s2"]],
+            [sending, pages, ["s1", "s2", "send"]],
+            [pages, required, ["s2", "send", "analysis"]],
+            [required, null, ["send", "analysis", "required"]],
+          ];
+    shots.forEach(([from, to, keys]) => {
+      const g = shot(t, from, to);
+      if (g > 0) draw(g, keys);
+    });
+  }
+}
