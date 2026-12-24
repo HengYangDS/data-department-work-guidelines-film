@@ -2,9 +2,16 @@
  * that names what it holds. */
 
 import { ctx, layout } from "../canvas.js";
-import { box, dot, labelSize, line, measure, stroke } from "filmkit/drawing/strokes.js";
+import {
+  box,
+  dot,
+  labelSize,
+  line,
+  measure,
+  stroke,
+} from "filmkit/drawing/strokes.js";
 import { NAME_GAP, NOTE } from "filmkit/naming/names.js";
-import { LEADING, nameText } from "../naming/names.js";
+import { LEADING, nameText, wrapName } from "../naming/names.js";
 import { LABEL, P } from "../palette.js";
 import { L } from "filmkit/timeline.js";
 import { clamp } from "filmkit/timing/easing.js";
@@ -14,7 +21,13 @@ import { refusedName } from "./text.js";
 
 /* A count shown as pips beside a list's heading: the viewer sees how many items the list holds before they are said,
  * and each pip fills as its item arrives. */
-export function pips(x, y, count, filled, { alpha = 1, color = P.ink, pitch = 34, r = 9 } = {}) {
+export function pips(
+  x,
+  y,
+  count,
+  filled,
+  { alpha = 1, color = P.ink, pitch = 34, r = 9 } = {},
+) {
   const left = x - ((count - 1) * pitch) / 2;
   for (let i = 0; i < count; i++) {
     const q = clamp(filled[i] ?? 0);
@@ -24,7 +37,8 @@ export function pips(x, y, count, filled, { alpha = 1, color = P.ink, pitch = 34
 }
 /* The force of a rule, in the guidelines' three words: a solid bar for must, a hollow one for should, none for may. */
 export function force(kind, x, y, h, alpha) {
-  if (kind === "must") box(x, y - h / 2, 8, h, { fill: P.authority, alpha, radius: 2 });
+  if (kind === "must")
+    box(x, y - h / 2, 8, h, { fill: P.authority, alpha, radius: 2 });
   if (kind === "should")
     box(x, y - h / 2, 10, h, {
       stroke: P.authority,
@@ -36,7 +50,8 @@ export function force(kind, x, y, h, alpha) {
 /* The height of a force bar beside a rule set as one row of a list: an em, 0.3 em more for each line after the first
  * (`further`, which grows by fractions while a built rule's lines join) and 8 px, so the rules of one list share one
  * bar form whatever their lines. `ruleRow`, 03's rules and `builtRule` with `bar: "row"` read it. */
-export const rowBar = (size, further) => labelSize(size) * (1 + 0.3 * further) + 8;
+export const rowBar = (size, further) =>
+  labelSize(size) * (1 + 0.3 * further) + 8;
 /* The map of the eight pages, in the guidelines' order. The English names are the pages' own titles; the Chinese names
  * of the charter, data and growth pages are the film's proposal (picture-words-ch1.md): the approved narration does
  * not name them. */
@@ -59,7 +74,10 @@ export const tileAt = (i, cy) => ({
 });
 /* Each tile holds its page's name, so no tile stands unnamed; `lit` picks out the page a chapter opens, and `inked`
  * raises each tile's outline to ink, one tile after another. */
-export function pageMap(cy, { alpha = 1, lit = -1, lift = 0, inked = [] } = {}) {
+export function pageMap(
+  cy,
+  { alpha = 1, lit = -1, lift = 0, inked = [] } = {},
+) {
   PAGES.forEach(([zh, english], i) => {
     const tile = tileAt(i, cy),
       ink = clamp(inked[i] ?? 0);
@@ -95,7 +113,15 @@ export function pageMap(cy, { alpha = 1, lit = -1, lift = 0, inked = [] } = {}) 
  * lines } (each line's two end points in canvas coordinates, before the camera, which holds still for the fused film),
  * so a balance measure takes the box without it and the mass with it. No scene passes the role yet (rule 2 retires
  * the stage frames when the chapters are recomposed); the engine's readers of draws read only entries with a share. */
-export function rails(left, right, top, bottom, alpha, inner = [], { role = null } = {}) {
+export function rails(
+  left,
+  right,
+  top,
+  bottom,
+  alpha,
+  inner = [],
+  { role = null } = {},
+) {
   const xs = [left, ...inner, right];
   stroke(
     () => {
@@ -158,9 +184,14 @@ export function authorityColumns(cy, o) {
     alpha: o.facts ?? 0,
   });
   // 「什么能够确立事实。」 is a whole Chinese caption cue, so the label keeps the question without its first word.
-  const what = nameText(L("能够确立事实", "What can establish a fact"), facts, asked, {
-    alpha: o.what ?? 0,
-  });
+  const what = nameText(
+    L("能够确立事实", "What can establish a fact"),
+    facts,
+    asked,
+    {
+      alpha: o.what ?? 0,
+    },
+  );
   const person = { x: act, y: who.bottom + NAME_GAP + PERSON_RISE },
     factY = what.bottom + NAME_GAP + FACT_R;
   personMark(person.x, person.y, {
@@ -169,23 +200,41 @@ export function authorityColumns(cy, o) {
     size: PERSON,
   });
   factMark(facts, factY, { alpha: o.what ?? 0 });
-  line(960, o.dividerTop ?? cy - 80, 960, Math.max(person.y + PERSON_DROP, factY + FACT_R), {
-    color: P.line,
-    width: WEIGHT,
-    alpha: o.divider ?? 0,
-  });
+  line(
+    960,
+    o.dividerTop ?? cy - 80,
+    960,
+    Math.max(person.y + PERSON_DROP, factY + FACT_R),
+    {
+      color: P.line,
+      width: WEIGHT,
+      alpha: o.divider ?? 0,
+    },
+  );
   return person;
 }
 /* One row of a rule set: its force bar or its refusal, and its words, centred on x, or starting on it (`align` left),
- * so the rows of one set can share one guide for their bars. */
-export function ruleRow(v, x, y, alpha, { kind = "must", size = NOTE, align = "center" } = {}) {
+ * so the rows of one set can share one guide for their bars. `width` wraps a phrase that is not set in authored
+ * lines, so the bar stands at the block's left edge. */
+export function ruleRow(
+  v,
+  x,
+  y,
+  alpha,
+  { kind = "must", size = NOTE, align = "center", width = Infinity } = {},
+) {
   if (kind === "refused") return refusedName(v, x, y, { alpha, size });
-  const lines = Array.isArray(v) ? v : [v],
+  const lines =
+      Array.isArray(v) || width === Infinity
+        ? Array.isArray(v)
+          ? v
+          : [v]
+        : wrapName(v, width, size),
     w = Math.max(...lines.map((line) => measure(line, size))),
     left = align === "left" ? x : x - w / 2;
   if (kind === "must" || kind === "should")
     force(kind, left - 24, y, rowBar(size, lines.length - 1), alpha);
-  return nameText(v, x, y, { alpha, size, align });
+  return nameText(lines, x, y, { alpha, size, align });
 }
 
 /* A named tile: a small card (under 60,000 px², so it is not read as a form to fill) holding one name at its centre,
@@ -197,7 +246,14 @@ export function tile(
   cy,
   w,
   alpha,
-  { edge = P.line, h = 64, size = NOTE, dashed = 0, color = P.ink, set = null } = {},
+  {
+    edge = P.line,
+    h = 64,
+    size = NOTE,
+    dashed = 0,
+    color = P.ink,
+    set = null,
+  } = {},
 ) {
   if (alpha <= 0) return;
   const x = cx - w / 2,
@@ -224,7 +280,14 @@ export function tile(
  * open board: two rails and the three dividers between its parts, one stroke, so it is not read as a form to fill
  * while its parts are written in (design-ch5: a closed frame this size is a container the frame audit wants filled).
  * The fourth part holds the stop conditions behind a rust strip. Returns each part's top and bottom. */
-export function delegationCard(left, right, top, bottom, alpha, { strip = alpha } = {}) {
+export function delegationCard(
+  left,
+  right,
+  top,
+  bottom,
+  alpha,
+  { strip = alpha } = {},
+) {
   const h = (bottom - top) / 4,
     parts = openBoard(
       left,
@@ -235,7 +298,11 @@ export function delegationCard(left, right, top, bottom, alpha, { strip = alpha 
       [1, 2, 3].map((k) => top + k * h),
     );
   const [s0, s1] = parts[3];
-  box(left + 18, s0 + 16, 8, s1 - s0 - 32, { fill: P.unknown, alpha: strip, radius: 2 });
+  box(left + 18, s0 + 16, 8, s1 - s0 - 32, {
+    fill: P.unknown,
+    alpha: strip,
+    radius: 2,
+  });
   return parts;
 }
 /* A text whose parts the guidelines state together, as one open board: two rails and the dividers between its parts

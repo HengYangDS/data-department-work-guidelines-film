@@ -7,15 +7,14 @@ import {
   WEIGHT,
   arrive,
   boundaryFrame,
-  force,
   personMark,
   rails,
-  rowBar,
+  ruleRow,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
 import { dot, measure } from "filmkit/drawing/strokes.js";
 import { NOTE } from "filmkit/naming/names.js";
-import { nameText, wrapName } from "../../naming/names.js";
+import { nameText } from "../../naming/names.js";
 import { LABEL, P } from "../../palette.js";
 import { L } from "filmkit/timeline.js";
 import { at } from "../../timing/anchors.js";
@@ -24,14 +23,6 @@ import { sentenceShots, shot } from "../../timing/shots.js";
 import { flowingSince } from "../f26/marks.js";
 
 const ids = (s, names) => names.map((v) => at(s, v));
-
-/* A rule of force with a solid bar, its lines wrapped to `width` so the bar sits at the block's left edge. */
-function mustRule(v, y, alpha, width = Infinity) {
-  const lines = Array.isArray(v) ? v : wrapName(v, width, LABEL),
-    w = Math.max(...lines.map((line) => measure(line, LABEL)));
-  force("must", 960 - w / 2 - 24, y, rowBar(LABEL, lines.length - 1), alpha);
-  nameText(lines, 960, y, { alpha, size: LABEL });
-}
 
 /* A heading and its text, centred: the four boundaries' names and what each forbids. */
 function titleShot(t, heading, block, from, leave, anchors) {
@@ -221,23 +212,25 @@ scenes["05"] = function (s, t) {
       false,
       crossing,
     );
-    mustRule(
+    ruleRow(
       L("停下、讲明并上报", "stop, make it visible and escalate"),
+      960,
       480,
       arrive(t, stopEsc),
-      800,
+      { kind: "must", size: LABEL, width: 800 },
     );
   }
   if (shot(t, breached, duties))
     caseShot(t, L("已经越过", "After a breach"), P.unknown, true, breached);
   if (shot(t, duties, edge(6)))
-    mustRule(
+    ruleRow(
       L(
         "停止受影响的行动、如实披露、在权限内纠正，并按风险上报",
         "the affected action must stop, and the breach must be disclosed, corrected within authority and escalated according to risk",
       ),
+      960,
       470,
       arrive(t, duties),
-      800,
+      { kind: "must", size: LABEL, width: 800 },
     );
 };
