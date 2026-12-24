@@ -68,7 +68,6 @@ export function secondShots(s, t, edge) {
             tile(name, x + widths[i] / 2, ROW.y, widths[i], g * arrive(t, when), {
               edge: P.line,
               h: ROW.h,
-              set: "confirm",
             });
           return x + widths[i] + ROW.gap;
         }, ROW.mid - total / 2);
@@ -107,7 +106,7 @@ export function secondShots(s, t, edge) {
       rightRefusal = L(1250, 1300),
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
-          lead = g * arrive(t, onlySee),
+          lead = g,
           n = g * arrive(t, withName),
           f = g * arrive(t, agentFile),
           g2 = g * arrive(t, auto),
@@ -169,7 +168,7 @@ export function secondShots(s, t, edge) {
           if (!has("t" + i)) return;
           const a = g * arrive(t, tags[i]);
           line(990, 553 + i * 30, 1022, 553 + i * 30, { color: P.line, width: WEIGHT, alpha: a });
-          nameText(v, 1036, 553 + i * 30, { align: "left", alpha: a, size: NOTE, set: "tags" });
+          nameText(v, 1036, 553 + i * 30, { align: "left", alpha: a, size: NOTE });
         });
       },
       shots = [
@@ -227,8 +226,8 @@ export function secondShots(s, t, edge) {
           turn: turning(t, gAt, { from: Math.PI / 8, by: Math.PI / 4 }),
         });
         link(page + 30, iy, gear - 41, iy, { width: WEIGHT, alpha: gg, draw: { t, at: gAt } });
-        if (en && has("cases")) nameText("Cases", page, iy + 60, { alpha: c, size: NOTE, set: "investigation" });
-        if (en && has("mechs")) nameText("Mechanisms", gear, iy + 60, { alpha: gg, size: NOTE, set: "investigation" });
+        if (en && has("cases")) nameText("Cases", page, iy + 60, { alpha: c, size: NOTE });
+        if (en && has("mechs")) nameText("Mechanisms", gear, iy + 60, { alpha: gg, size: NOTE });
         link(AX, Y + 8, AX, Y + 100, { width: WEIGHT, alpha: e, draw: { t, at: equated } });
         if (has("refused"))
           refusedInk(L("直接等同于个人表现", "Equated directly with individual performance"), AX, Y + 130, {

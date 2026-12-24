@@ -93,7 +93,6 @@ export function secondShots(s, t, edge) {
             tx = 1600;
           tile(L("系统性的修复", "Systemic fix"), tx, (BANDS.y[0] + BANDS.y[1] + BANDS.h) / 2 - 23, 300, a, {
             edge: P.ink,
-            set: "fix",
           });
           link(1212, (BANDS.y[0] + BANDS.y[1]) / 2 + BANDS.h / 2, tx - 150, (BANDS.y[0] + BANDS.y[1]) / 2 + BANDS.h / 2, {
             width: WEIGHT,
@@ -129,13 +128,13 @@ export function secondShots(s, t, edge) {
             );
           } else {
             force("must", 522, ry, 48, e);
-            tile("先改进或链接现有的资产", 760, ry, 360, e, { edge: P.ink, set: "asset" });
+            tile("先改进或链接现有的资产", 760, ry, 360, e, { edge: P.ink });
           }
         }
         if (has("next") && !en) {
           const n = g * arrive(t, next);
           link(940, ry, 1070, ry, { width: WEIGHT, alpha: n, draw: { t, at: next }, end: false });
-          tile("再考虑新建", 1190, ry, 240, n, { edge: P.ink, set: "new" });
+          tile("再考虑新建", 1190, ry, 240, n, { edge: P.ink });
         }
       },
       shots = [

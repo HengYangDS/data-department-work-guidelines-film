@@ -74,7 +74,6 @@ export function secondShots(s, t, edge) {
       align: p.right ? "left" : "right",
       alpha: g,
       size: NOTE,
-      set: "lists",
     });
   };
   const spine = (g) => line(SPINE_X, SPINE.top, SPINE_X, SPINE.bottom, { color: P.line, width: WEIGHT, alpha: g * arrive(t, spineAt) });
@@ -86,7 +85,7 @@ export function secondShots(s, t, edge) {
       spine(g);
       if (has("title")) {
         const p = g * arrive(t, page);
-        tile(TITLE, SPINE_X, 328, 384, p, { edge: P.authority, h: 96, set: "pages" });
+        tile(TITLE, SPINE_X, 328, 384, p, { edge: P.authority, h: 96 });
         link(SPINE_X, 376, SPINE_X, SPINE.top, { width: WEIGHT, alpha: p, draw: { t, at: page }, end: false });
       }
       [0, 1, 2].forEach((i) => {
@@ -123,7 +122,7 @@ export function secondShots(s, t, edge) {
       line(SPINE_X, SPINE.top, SPINE_X, SPINE.bottom, { color: P.line, width: WEIGHT, alpha: g });
       if (has("title")) {
         const p = g * arrive(t, page);
-        tile(TITLE, SPINE_X, 328, 384, p, { edge: P.authority, h: 96, set: "pages" });
+        tile(TITLE, SPINE_X, 328, 384, p, { edge: P.authority, h: 96 });
         link(SPINE_X, 376, SPINE_X, SPINE.top, { width: WEIGHT, alpha: p, draw: { t, at: page }, end: false });
       }
       if (has("P3")) {

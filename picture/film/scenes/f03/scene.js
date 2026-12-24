@@ -19,6 +19,7 @@ import {
   sealMark,
   tile,
 } from "../../case/objects.js";
+import { opens } from "../../case/arrival.js";
 import { box, line, measure } from "filmkit/drawing/strokes.js";
 import { cross } from "../../drawing/symbols.js";
 import { NOTE } from "filmkit/naming/names.js";
@@ -100,7 +101,7 @@ scenes["03"] = function (s, t) {
 
   /* S0 a · 看上去很好的结果: the strong result as the case's card, its curve rising. */
   if (shot(t, null, two)) {
-    const a = arrive(t, shots[0].from);
+    const a = Math.max(opens(t, s), arrive(t, shots[0].from));
     backtestCard(1100, 360, 260, 170, { alpha: a, name: 0, on: 1, dashed: 1 });
     nameText(L("看上去很好的结果", "The strong result"), 1230, 560, {
       alpha: arrive(t, result),

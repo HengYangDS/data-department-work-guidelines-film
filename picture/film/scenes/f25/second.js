@@ -143,9 +143,9 @@ export function secondShots(s, t, edge) {
           );
         }
         if (has("in"))
-          nameText(L("输入", "The inputs"), rx + 130, ry + 48, { align: "left", alpha: g * arrive(t, inputs), set: "kept" });
+          nameText(L("输入", "The inputs"), rx + 130, ry + 48, { align: "left", alpha: g * arrive(t, inputs) });
         if (has("ver"))
-          nameText(L("版本", "Versions"), rx + 130, ry + 94, { align: "left", alpha: g * arrive(t, versions), set: "kept" });
+          nameText(L("版本", "Versions"), rx + 130, ry + 94, { align: "left", alpha: g * arrive(t, versions) });
         if (has("imp"))
           nameText(L("确定影响、", "To establish the impact"), rx, ry + 180, {
             align: "left",

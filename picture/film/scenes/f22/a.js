@@ -106,7 +106,6 @@ export function claimStage(s, t, q) {
     link(x, y, x, y + 10, { width: WEIGHT, alpha: a, end: false });
     nameText(name, x, y + 40, {
       alpha: a * listLevel(t, asked, k),
-      set: "questions",
       color: k === 6 ? P.unknown : P.ink,
       size: L(LABEL, NOTE),
     });

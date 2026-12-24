@@ -149,7 +149,6 @@ export function secondShots(s, t, edge) {
             nameText(terms[i], TERM_X, ITEM_Y[i], {
               align: "right",
               alpha: g * arrive(t, word),
-              set: "terms",
             });
         });
         if (has("xb"))

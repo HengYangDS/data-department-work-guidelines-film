@@ -59,7 +59,6 @@ export function pagesStage(s, t, q) {
   tile(L("执行与交付", "Execution and Delivery"), 960, 300, 384, p, {
     edge: P.authority,
     h: 72,
-    set: "pages",
   });
   link(TRUNK.x, 338, TRUNK.x, TRUNK.bar, {
     width: WEIGHT,
@@ -96,7 +95,6 @@ export function pagesStage(s, t, q) {
         align: "center",
         alpha: a,
         whole,
-        set: "lists",
       }),
     );
   });

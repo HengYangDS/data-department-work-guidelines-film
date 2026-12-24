@@ -59,7 +59,7 @@ export function fourthShots(s, t) {
               alpha: g * PLACE * (1 - a),
               radius: 8,
             });
-            tile(name, x, y, CASE.w, a, { edge: P.ink, set: "cases", h: CASE_H });
+            tile(name, x, y, CASE.w, a, { edge: P.ink, h: CASE_H });
           } else if (has("ph"))
             box(x - CASE.w / 2, y - CASE_H / 2, CASE.w, CASE_H, {
               stroke: P.ink,
@@ -79,7 +79,6 @@ export function fourthShots(s, t) {
           if (!has("c" + i)) return;
           tile(name, CASE.x[i], CASE.y[i], CASE.w, g * arrive(t, when), {
             edge: P.ink,
-            set: "cases",
             h: CASE_H,
           });
         });
@@ -95,7 +94,6 @@ export function fourthShots(s, t) {
             alpha: g * later(t, further, 0.15),
             size: NOTE,
             color: P.muted,
-            set: "further",
           });
         if (has("f1"))
           nameText("接口让人误判", fx, CASE.y[2] + 50, {
@@ -103,7 +101,6 @@ export function fourthShots(s, t) {
             alpha: g * later(t, further, 0.3),
             size: NOTE,
             color: P.muted,
-            set: "further",
           });
       }
       if (has("should")) {
@@ -116,7 +113,7 @@ export function fourthShots(s, t) {
         force("should", en ? enShouldLeft() : REP.x - 130 - 30, REP.repair, 64, sh);
       }
       if (!en && has("blame"))
-        tile("归咎于成员的能力", REP.x - 340, REP.repair, 280, g * arrive(t, blame), { set: "blame" });
+        tile("归咎于成员的能力", REP.x - 340, REP.repair, 280, g * arrive(t, blame), { });
       if (!en && has("repair")) tile("先修复管理体系", REP.x, REP.repair, 260, r, { edge: P.ink });
       if (en && (has("rule1") || has("rule2") || has("should"))) {
         const line1 = "The management system should be repaired",

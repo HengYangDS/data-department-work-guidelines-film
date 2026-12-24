@@ -107,7 +107,7 @@ export function secondShots(s, t, edge) {
           if (!has("s" + i)) return;
           const a = g * arrive(t, word);
           ring(X(i), a);
-          nameText(name, X(i), RAIL_Y + 36, { alpha: a, size: NOTE, set: "states", valign: "top" });
+          nameText(name, X(i), RAIL_Y + 36, { alpha: a, size: NOTE, valign: "top" });
         });
         if (has("s7")) {
           link(X(5), RAIL_Y - 18, X(7) - 18, RAIL_Y - 18, {
@@ -160,7 +160,6 @@ export function secondShots(s, t, edge) {
           tile(L("执行与交付", "Execution and Delivery"), 960, 300, 384, p, {
             edge: P.authority,
             h: 72,
-            set: "pages",
           });
         link(TRUNK.x, 338, TRUNK.x, TRUNK.bar, { width: WEIGHT, alpha: p, draw: { t, at: page }, end: false });
         line(COL_X[0], TRUNK.bar, COL_X[1], TRUNK.bar, { color: P.line, width: WEIGHT, alpha: p });
@@ -186,7 +185,7 @@ export function secondShots(s, t, edge) {
             whole = lines.join(L("", " ")),
             step = labelSize(NOTE) * 1.3;
           lines.forEach((v, k) =>
-            text(v, cx, y + PAGE.h + 36 + k * step, NOTE, { align: "center", alpha: a, whole, set: "lists" }),
+            text(v, cx, y + PAGE.h + 36 + k * step, NOTE, { align: "center", alpha: a, whole }),
           );
           if (i >= 2)
             beats(t, at4(i)[0], at4(i)[1] + PAGE.h / 2, 70, [Math.max(guidelines, arriveAt(lists[i]) + 0.4)], {

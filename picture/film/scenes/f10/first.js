@@ -128,7 +128,7 @@ export function firstShots(s, t, edge) {
       return [x, top + 100];
     };
     kinds2.forEach((when, k) => {
-      const g = shot(t, when, k < 3 ? kinds2[k + 1] : B);
+      const g = shot(t, k === 0 ? edge(3) : when, k < 3 ? kinds2[k + 1] : B);
       if (g <= 0) return;
       const [x, y] = cell(k, g, alpha(t, when));
       nameText(OTHERS[k].statement, x, y, {

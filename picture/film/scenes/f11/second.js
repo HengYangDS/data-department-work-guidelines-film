@@ -266,7 +266,7 @@ export function secondShots(s, t, edge) {
             draw: { t, at: when },
             end: false,
           });
-          tile(pathNames[i], PATH_X[i], PATH_Y, 260, a, { set: "paths" });
+          tile(pathNames[i], PATH_X[i], PATH_Y, 260, a, { });
         });
       };
     run.forEach(([when], i) => {
@@ -323,7 +323,6 @@ export function secondShots(s, t, edge) {
         kinds.forEach((when, i) => {
           if (!has("p" + i)) return;
           tile(kindNames[i], GRID_X[i % 2] + dx, GRID_Y[Math.floor(i / 2)], GRID_TILE.w, g * alpha(t, when), {
-            set: "projections",
             h: GRID_TILE.h,
           });
         });

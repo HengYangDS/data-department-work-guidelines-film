@@ -225,7 +225,7 @@ export function secondShots(s, t, edge) {
         scales.forEach(([n, v], i) => {
           if (!has("s" + i)) return;
           scaleMark(REST_X[i], 320, 382, n, { alpha: lead });
-          nameText(v, REST_X[i], 456, { alpha: lead, size: NOTE, set: "three" });
+          nameText(v, REST_X[i], 456, { alpha: lead, size: NOTE });
         });
         if (has("did")) {
           const d = g * arrive(t, did);

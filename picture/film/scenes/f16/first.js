@@ -78,7 +78,7 @@ export function firstShots(s, t, edge) {
             alpha: a,
             turn: clamp((voiceTime(t) - voiceTime(arriveAt(acts[i]))) / 3) * (Math.PI / 4),
           });
-          if (has("C" + i)) nameText(name, ACT_X[i], ACT_Y + 56, { alpha: a, set: "acts" });
+          if (has("C" + i)) nameText(name, ACT_X[i], ACT_Y + 56, { alpha: a });
         });
         const d = g * arrive(t, admission);
         link(FRAME.right + 4, FRAME.top + 40, cx + tw / 2 + 4, 266, {
@@ -153,7 +153,7 @@ export function firstShots(s, t, edge) {
           if (!has("O" + i)) return;
           const a = g * arrive(t, four[i]);
           link(OWN_X[i], OWN_Y + 32, OWN_X[i], OWN_Y + 64, { color: P.ink, width: WEIGHT, alpha: a, end: false });
-          tile(name, OWN_X[i], OWN_Y, 200, a, { edge: P.ink, set: "owned" });
+          tile(name, OWN_X[i], OWN_Y, 200, a, { edge: P.ink });
         });
         const o = g * arrive(t, owns);
         link(OWN_X[0] - 100, OWN_Y + 64, CALLER_X - 40, CALL_Y, {

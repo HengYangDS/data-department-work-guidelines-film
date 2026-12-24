@@ -43,7 +43,7 @@ const PERIODS = [630, 810, 990, 1170],
     record: [962, 520, 116, 150],
     none: [1202, 300, 116, 220],
     name: 702,
-    absent: 266,
+    absent: L(240, 266),
   },
   KEEP_DX = en ? 0 : -100,
   COL_X = [770, 1150],
@@ -77,8 +77,8 @@ export function thirdShots(s, t, edge) {
           dx = L(40, 0);
         ctx.save();
         ctx.translate(0, L(-14, -30));
-        line(PERIODS[0] - 20, 500, 1310, 500, { color: P.line, width: WEIGHT, alpha: c0 });
-        for (const x of PERIODS) line(x, 484, x, 516, { color: P.ink, width: WEIGHT, alpha: c0 });
+        line(PERIODS[0] - 20, 500, 1310, 500, { color: P.line, width: WEIGHT, alpha: g });
+        for (const x of PERIODS) line(x, 484, x, 516, { color: P.ink, width: WEIGHT, alpha: g });
         line(PERIODS[1] + 10, 540, PERIODS[3] - 10, 540, { color: P.ink, width: WEIGHT, alpha: c });
         if (has("line"))
           nameText(L("连续至少两个时期", "In at least two consecutive periods"), mid, 574, {
@@ -99,7 +99,7 @@ export function thirdShots(s, t, edge) {
               alpha: L(tier, sa),
               radius: 8,
             });
-            nameText(L("S 或 A", "S or A"), x, 443, { alpha: tier, set: "periods" });
+            nameText(L("S 或 A", "S or A"), x, 443, { alpha: tier });
           }
         line(800 + dx, 742, 1000 + dx, 742, { color: P.ink, width: WEIGHT, alpha: r });
         gearMark(900 + dx, 702, 22, { alpha: r, turn: turning(t, carrying) });
@@ -196,7 +196,6 @@ export function thirdShots(s, t, edge) {
           if (has("g" + i))
             nameText(L(["高级", "专家"][i], ["Senior", "Expert"][i]), STEP_X[k], 680, {
               alpha: named[i],
-              set: "steps",
             });
           inkRecord(STEP_X[k] - 24, 640 - k * 30 - 160, 48, 60, { alpha: named[i], rows: 2 });
         });
@@ -222,14 +221,13 @@ export function thirdShots(s, t, edge) {
             alpha: m,
             size: NOTE,
             valign: "top",
-            set: "held",
           });
         if (has("ex2"))
           nameText(
             L("本人不在时仍然有效的标准", ["A standard that holds", "without the member there"]),
             right,
             HELD.names,
-            { alpha: h, size: NOTE, valign: "top", set: "held" },
+            { alpha: h, size: NOTE, valign: "top" },
           );
         personMark(KEEP.person[0], KEEP.person[1], { alpha: ka });
         const [rx, ry, rw, rh] = KEEP.record;
@@ -286,7 +284,6 @@ export function thirdShots(s, t, edge) {
           tile(L("职级、评定等级与成长", "Grades, Tiers, and Growth"), 960, 300, 384, p, {
             edge: P.authority,
             h: 72,
-            set: "pages",
           });
         link(TRUNK.x, 338, TRUNK.x, TRUNK.bar, { width: WEIGHT, alpha: p, draw: { t, at: open }, end: false });
         line(COL_X[0], TRUNK.bar, COL_X[1], TRUNK.bar, { color: P.line, width: WEIGHT, alpha: p });
@@ -314,7 +311,6 @@ export function thirdShots(s, t, edge) {
                 align: "center",
                 alpha: a,
                 whole,
-                set: "lists",
               }),
             );
           }

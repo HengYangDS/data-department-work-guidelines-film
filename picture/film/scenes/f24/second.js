@@ -206,7 +206,7 @@ export function secondShots(s, t, edge) {
           tile([], AIM_X[i], LY + 470, AIM_W, a, { edge: P.ink });
           let x = AIM_X[i] - measure(pieces[i].join(""), NOTE) / 2;
           pieces[i].forEach((piece) => {
-            nameText(piece, x, LY + 470, { align: "left", alpha: a, size: NOTE, set: "aims" });
+            nameText(piece, x, LY + 470, { align: "left", alpha: a, size: NOTE });
             x += measure(piece, NOTE);
           });
         });
@@ -298,7 +298,7 @@ export function secondShots(s, t, edge) {
           const x = 1020 + (i - 1) * pitch,
             w = g * arrive(t, looks[i]);
           ring(x, ry, { alpha: w });
-          nameText(lookNames[i], x, ry + 48, { alpha: w, size: NOTE, set: "looks" });
+          nameText(lookNames[i], x, ry + 48, { alpha: w, size: NOTE });
         });
         if (has("remedy")) {
           const r = g * arrive(t, remedy);

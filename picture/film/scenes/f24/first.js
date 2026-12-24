@@ -68,7 +68,7 @@ export function firstShots(s, t, edge) {
         [standard, high, repeated].forEach((when, i) => {
           if (!has("k" + i)) return;
           const a = g * arrive(t, when);
-          tile(kindNames[i], KIND.x[i], KIND.y[i], KIND.w, a, { set: "kinds", h: KIND.h });
+          tile(kindNames[i], KIND.x[i], KIND.y[i], KIND.w, a, { h: KIND.h });
           line(KIND.x[i], KIND.y[i] + KIND.h / 2, KIND.x[i], gy, { color: P.line, width: WEIGHT, alpha: a });
         });
         if (has("flow")) {
@@ -80,7 +80,7 @@ export function firstShots(s, t, edge) {
         if (has("i0")) {
           const a = g * arrive(t, test);
           check(ITEM_X[0], ITEM_Y, 30, { alpha: a, draw: { t, at: test }, width: WEIGHT });
-          nameText(itemNames[0], ITEM_X[0], ITEM_Y + 60, { alpha: a, size: NOTE, set: "left" });
+          nameText(itemNames[0], ITEM_X[0], ITEM_Y + 60, { alpha: a, size: NOTE });
         }
         if (has("i1")) {
           const a = g * arrive(t, monitor);
@@ -88,12 +88,12 @@ export function firstShots(s, t, edge) {
             alpha: a,
             turn: clamp((voiceTime(t) - voiceTime(arriveAt(monitor))) / 3) * (Math.PI / 2),
           });
-          nameText(itemNames[1], ITEM_X[1], ITEM_Y + 60, { alpha: a, size: NOTE, set: "left" });
+          nameText(itemNames[1], ITEM_X[1], ITEM_Y + 60, { alpha: a, size: NOTE });
         }
         if (has("i2")) {
           const a = g * arrive(t, ruleAsset);
           documentMark(ITEM_X[2] - 22, ITEM_Y - 28, 44, 56, { alpha: a, rows: 2 });
-          nameText(itemNames[2], ITEM_X[2], ITEM_Y + 60, { alpha: a, size: NOTE, set: "left" });
+          nameText(itemNames[2], ITEM_X[2], ITEM_Y + 60, { alpha: a, size: NOTE });
         }
         if (has("i3")) {
           const a = g * arrive(t, recovery);
@@ -103,7 +103,7 @@ export function firstShots(s, t, edge) {
             alpha: a,
             draw: { t, at: recovery },
           });
-          nameText(itemNames[3], ITEM_X[3], ITEM_Y + 60, { alpha: a, size: NOTE, set: "left" });
+          nameText(itemNames[3], ITEM_X[3], ITEM_Y + 60, { alpha: a, size: NOTE });
         }
         if (has("c0")) {
           const a = g * arrive(t, beforeComplete);
@@ -194,7 +194,7 @@ export function firstShots(s, t, edge) {
           if (!has(k)) return;
           const a = g * arrive(t, fields[i]);
           line(1130, FIELD_Y[i], 1210, FIELD_Y[i], { color: P.evidence, width: WEIGHT, alpha: a });
-          nameText(fieldNames[i], 1086, FIELD_Y[i], { align: "right", alpha: a, set: "fields" });
+          nameText(fieldNames[i], 1086, FIELD_Y[i], { align: "right", alpha: a });
         });
         if (has("recorded"))
           nameText(L("都有记录", "Recorded"), 1170, 802, { alpha: g * arrive(t, recorded), color: P.evidence });
@@ -249,7 +249,6 @@ export function firstShots(s, t, edge) {
             nameText(names[i], x0 + 70, COND_Y[i], {
               align: "left",
               alpha: g * arrive(t, conds[i]),
-              set: "conditions",
               size: NOTE,
             });
         });
@@ -287,12 +286,11 @@ export function firstShots(s, t, edge) {
         line(x0, 304, x0, 740, { color: P.line, width: WEIGHT, alpha: lead });
         line(x0, 304, x0 + w, 304, { color: P.line, width: WEIGHT, alpha: lead });
         if (has("c4"))
-          nameText(c4, x0 + 70, COND_Y[3], { align: "left", alpha: g * arrive(t, p[0]), set: "conditions", size: NOTE });
+          nameText(c4, x0 + 70, COND_Y[3], { align: "left", alpha: g * arrive(t, p[0]), size: NOTE });
         if (has("c5"))
           nameText(L("达到了约定的生命周期状态", "The agreed lifecycle state is reached"), x0 + 70, COND_Y[4], {
             align: "left",
             alpha: g * arrive(t, lifecycle),
-            set: "conditions",
             size: NOTE,
           });
         if (has("c6q"))
@@ -306,7 +304,6 @@ export function firstShots(s, t, edge) {
           nameText(L("经授权的人已经验收", "An authorized person has accepted the result"), x0 + 70, COND_Y[5], {
             align: "left",
             alpha: g * arrive(t, humanAccepted),
-            set: "conditions",
             size: NOTE,
           });
         [3, 4, 5].forEach((i) => {

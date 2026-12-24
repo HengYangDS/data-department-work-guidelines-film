@@ -121,7 +121,6 @@ scenes["09"] = function (s, t) {
         tile(PAGES[1][1], 960, 222, 384, head, {
           edge: P.line,
           h: 72,
-          set: "pages",
         });
       const rx0 = x0 + 24 + hw + 48;
       box(rx0, 282, 36, 48, {
@@ -159,7 +158,7 @@ scenes["09"] = function (s, t) {
       );
     }
     const P0 = problem;
-    const wave = (from, to, lines, x = 600, y = 500) => {
+    const wave = (from, to, lines, x = 600, y = 470) => {
       const gg = shot(t, from, to);
       if (gg <= 0) return;
       grid(t, gg);

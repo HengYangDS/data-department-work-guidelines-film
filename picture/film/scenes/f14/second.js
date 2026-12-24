@@ -156,7 +156,6 @@ export function secondShots(s, t, edge) {
           tile(L("执行与交付", "Execution and Delivery"), 960, 300, 384, p, {
             edge: P.authority,
             h: 96,
-            set: "pages",
           });
           link(960, 348, 960, 394, { width: WEIGHT, alpha: p, draw: { t, at: tileAt }, end: false });
         }

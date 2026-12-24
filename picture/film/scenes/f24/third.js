@@ -88,7 +88,6 @@ export function thirdShots(s, t, edge) {
             nameText(groundNames[i], list, GROUND_Y[i], {
               align: "left",
               alpha: g * arrive(t, grounds[i]),
-              set: "grounds",
             });
         });
         if (has("n0") || has("n1") || has("n2"))
@@ -102,7 +101,6 @@ export function thirdShots(s, t, edge) {
             nameText(needNames[i], list, NEED_Y[i], {
               align: "left",
               alpha: g * arrive(t, needs[i]),
-              set: "needs",
             });
         });
         if (has("g1"))
@@ -294,7 +292,6 @@ export function thirdShots(s, t, edge) {
         names.forEach((name, i) => {
           if (!has("r" + i)) return;
           tile(name, RETIRE_X[i % 2], RETIRE_Y[i >> 1], RETIRE_W, g * arrive(t, four[i]), {
-            set: "retire",
             h: L(64, 96),
           });
         });

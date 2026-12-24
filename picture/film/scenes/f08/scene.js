@@ -21,6 +21,7 @@ import {
   saidAt,
   tile,
 } from "../../case/objects.js";
+import { opens } from "../../case/arrival.js";
 import { link } from "../../drawing/links.js";
 import { box, dot, line, measure, stroke } from "filmkit/drawing/strokes.js";
 import { cross } from "../../drawing/symbols.js";
@@ -78,11 +79,11 @@ scenes["08"] = function (s, t) {
     let g = shot(t, null, result);
     if (g > 0) {
       nameText(L("三个角色", "Three roles"), 960, ROLE.top, {
-        alpha: g * arrive(t, headingAt),
+        alpha: g * Math.max(opens(t, s), arrive(t, headingAt)),
       });
       personMark(ROLE.head, ROLE.top + 140, {
         color: P.authority,
-        alpha: g * arrive(t, head),
+        alpha: g * Math.max(opens(t, s), arrive(t, head)),
       });
       nameText(
         L("研究负责人", "The head of research"),

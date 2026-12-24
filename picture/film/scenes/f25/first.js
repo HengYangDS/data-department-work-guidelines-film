@@ -74,7 +74,6 @@ export function firstShots(s, t, edge) {
         tile(L("实践与演进", "Practice and Evolution"), GROUP_X, PAGE_Y, 384, lead, {
           edge: P.authority,
           h: 96,
-          set: "pages",
         });
         if (has("bar")) {
           const stem = g * arrive(t, bar);
@@ -100,7 +99,6 @@ export function firstShots(s, t, edge) {
               nameText(v, x, ny + j * step, {
                 alpha: g * arrive(t, join[Math.min(j, join.length - 1)]),
                 size: NOTE,
-                set: "lists",
               }),
             );
             if (musts[i] !== null && has("m" + i)) {
@@ -283,7 +281,6 @@ export function firstShots(s, t, edge) {
           if (!has("f" + i)) return;
           tile(fails[i][0], centres[i], THREAT.y, widths[i], g * arrive(t, fAt[i]), {
             edge: P.unknown,
-            set: "failures",
             h: 80,
           });
         });
@@ -298,7 +295,6 @@ export function firstShots(s, t, edge) {
           if (!has("t" + i)) return;
           tile(threats[i][0], 420 + i * 360, THREAT.under, 240, g * arrive(t, tAt[i]), {
             edge: P.ink,
-            set: "threatened",
           });
         });
         if (has("two")) {

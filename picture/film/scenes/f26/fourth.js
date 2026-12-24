@@ -152,13 +152,12 @@ export function fourthShots(s, t, edge) {
         bands.forEach((at, i) => {
           if (!has("b" + i)) return;
           const a = g * arrive(t, at);
-          nameText(BANDS[i], BAND.left + w * (i + 0.5), 384, { alpha: a, set: "bands" });
+          nameText(BANDS[i], BAND.left + w * (i + 0.5), 384, { alpha: a });
           [0, 1].forEach((j) => {
             const k = i * 2 + j;
             nameText(GRADES[k], GRADE_X[k] + (en && k === 3 ? -12 : 0), 664, {
               alpha: a,
               size: NOTE,
-              set: "grades",
             });
           });
         });

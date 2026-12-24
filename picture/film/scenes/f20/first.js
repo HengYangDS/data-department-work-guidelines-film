@@ -119,7 +119,7 @@ export function firstShots(s, t, edge) {
           nameText(THREE_NAME, NAME_RIGHT, PILE_Y, { align: "right", alpha: lead });
           if (en) {
             const pileX = FRONT[0] - 2 * PAGE.step + (PAGE.w + 2 * PAGE.step) / 2;
-            tile(PAGES[5][1], pileX, L(256, 296), 384, lead, { edge: P.authority, h: 72, set: "pages" });
+            tile(PAGES[5][1], pileX, L(256, 296), 384, lead, { edge: P.authority, h: 72 });
             link(pileX, L(294, 334), pileX, FRONT[1] - 2 * PAGE.step - 2, {
               width: WEIGHT,
               alpha: lead,
@@ -129,7 +129,7 @@ export function firstShots(s, t, edge) {
         }
       },
       shots = [
-        [edge(0), researcher, ["card"]],
+        [null, researcher, ["card"]],
         [researcher, summary, ["card", "researcher"]],
         [summary, three, ["card", "researcher", "summary"]],
         [three, edge(1), ["three"]],
@@ -184,7 +184,7 @@ export function firstShots(s, t, edge) {
             width: WEIGHT,
             color: P.ink,
           });
-          nameText(v, x + 90, y, { align: "left", alpha: a, set: "checks", size: CHECK_SIZE });
+          nameText(v, x + 90, y, { align: "left", alpha: a, size: CHECK_SIZE });
         });
         if (has("rest")) {
           const r = g * (en ? completes(t, approval, 0.3) : arrive(t, rest)),

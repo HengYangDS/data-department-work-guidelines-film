@@ -13,6 +13,7 @@ import {
   pileMark,
   saidAt,
 } from "../../case/objects.js";
+import { opens } from "../../case/arrival.js";
 import { link } from "../../drawing/links.js";
 import { flowDot, loopPhase } from "../../drawing/flows.js";
 import { path } from "../../drawing/strokes.js";
@@ -43,7 +44,7 @@ export function firstShots(s, t, edge) {
     const [period, researcher, assessed] = ats(s, ["period", "researcher", "assessed"]),
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
-          lead = g * arrive(t, period);
+          lead = g * Math.max(opens(t, s), arrive(t, period));
         illustrative(lead);
         if (has("period")) {
           line(420, PERIOD.y, 1500, PERIOD.y, { color: P.line, width: WEIGHT, alpha: lead });
@@ -72,7 +73,7 @@ export function firstShots(s, t, edge) {
         }
       },
       shots = [
-        [edge(0), researcher, ["period"]],
+        [null, researcher, ["period"]],
         [researcher, assessed, ["period", "work"]],
         [assessed, edge(1), ["work", "assessed"]],
       ];
@@ -109,7 +110,7 @@ export function firstShots(s, t, edge) {
   // S2 — growth is the reach of what others can rely on: three arcs widening from one point.
   {
     const [reach] = ats(s, ["reach"]),
-      lead = shot(t, edge(2), edge(3)) * arrive(t, reach);
+      lead = shot(t, edge(2), edge(3));
     if (lead > 0) {
       path([...reachRun(0, 1).reverse(), ...reachRun(0, -1).slice(1)], {
         color: P.ink,

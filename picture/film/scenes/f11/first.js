@@ -16,6 +16,7 @@ import {
   tableMark,
   tile,
 } from "../../case/objects.js";
+import { opens } from "../../case/arrival.js";
 import { ctx } from "../../canvas.js";
 import { link } from "../../drawing/links.js";
 import { box, line, stroke } from "filmkit/drawing/strokes.js";
@@ -38,7 +39,7 @@ export function firstShots(s, t, edge) {
       [data, use, fit, trusted] = ats(s, ["data", "use", "fit", "trusted"]),
       fitName = L("证明适合", "Shown fit"),
       stage = (g, withFit, withTrust) => {
-        const d = g * alpha(t, data);
+        const d = g * Math.max(opens(t, s), alpha(t, data));
         tableMark(DATA_X, CLAIM_Y - 62, 116, 124, { alpha: d });
         nameText(L("数据", "Data"), DATA_X + 58, CLAIM_Y + 94, { alpha: d });
         line(DATA_X + 128, CLAIM_Y, USE_X - 152, CLAIM_Y, {
@@ -232,10 +233,10 @@ export function firstShots(s, t, edge) {
         [insufficient, L("权限不够", "Permission is insufficient")],
       ],
       reName = L("重新核对", "Rechecked");
-    const phase1 = (g, vis) => {
+    const phase1 = (g, vis, floor = 0) => {
       const has = (k) => vis.includes(k);
       if (has("result"))
-        tile(L("一项结果", "A result"), RESULT.x, RESULT.y, RESULT.w, g * alpha(t, result), {
+        tile(L("一项结果", "A result"), RESULT.x, RESULT.y, RESULT.w, g * Math.max(alpha(t, result), floor), {
           edge: P.ink,
         });
       if (has("recheck")) {
@@ -295,8 +296,8 @@ export function firstShots(s, t, edge) {
       [items[2], "i2"],
     ].sort((a, b) => a[0] - b[0]);
     run1.forEach(([when], i) => {
-      const g = shot(t, when, i < 4 ? run1[i + 1][0] : unverified);
-      if (g > 0) phase1(g, run1.slice(Math.max(0, i - 2), i + 1).map((v) => v[1]));
+      const g = shot(t, i === 0 ? edge(3) : when, i < 4 ? run1[i + 1][0] : unverified);
+      if (g > 0) phase1(g, run1.slice(Math.max(0, i - 2), i + 1).map((v) => v[1]), i === 0 ? 1 : 0);
     });
     const mid = Math.min(stop, controlled);
     let g = shot(t, unverified, insufficient);

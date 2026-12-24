@@ -55,8 +55,8 @@ export const THREE = [
   L("运营交付", "Operations and delivery"),
 ];
 export const GRID = {
-    left: L(240, 60),
-    right: L(1680, 1860),
+    left: L(240, 100),
+    right: L(1680, 1820),
     top: 360,
     names: 414,
     base: 470,
@@ -110,7 +110,6 @@ export function bands(alpha, wide, named, t, three) {
       nameText(name, 960, y + GRID.band / 2, {
         alpha: a,
         size: NOTE,
-        set: "three",
       });
   });
 }
@@ -169,7 +168,6 @@ export function moveName(i, alpha) {
       size: NOTE,
       align: side,
       valign: side === "center" ? (y < RING.y ? "top" : "bottom") : "middle",
-      set: "moves",
     },
   );
 }
@@ -208,7 +206,6 @@ export function tiles(boxA, nameA, lit, litAt) {
       nameText(L(zh, english), tile.x + tile.w / 2, tile.y + tile.h / 2, {
         alpha: a,
         size: NOTE,
-        set: "pages",
       });
   });
 }

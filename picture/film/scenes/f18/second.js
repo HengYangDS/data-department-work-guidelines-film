@@ -136,13 +136,12 @@ export function secondShots(s, t, edge) {
           tile(L("沟通", "Communication"), PAIRS.mid, 300, 300, g * arrive(t, page), {
             edge: P.authority,
             h: 72,
-            set: "pages",
           });
         pNames.forEach((name, i) => {
           if (!has(pKeys[i])) return;
           const a = g * arrive(t, enter[i]);
           documentMark(PRACTICE.x - 28, PRACTICE.y[i], 56, 72, { alpha: a, rows: 0 });
-          nameText(name, PRACTICE.x, PRACTICE.y[i] + 98, { alpha: a, size: NOTE, set: "practices" });
+          nameText(name, PRACTICE.x, PRACTICE.y[i] + 98, { alpha: a, size: NOTE });
         });
         documentMark(READY.x, READY.y, READY.w, READY.h, { alpha: g * arrive(t, readiness), rows: 0 });
         if (has("three"))
@@ -157,13 +156,12 @@ export function secondShots(s, t, edge) {
           const a = g * later(t, readiness, 0.35 * (k + 1)),
             y = READY.y + 34 + k * 40;
           line(READY.x + 16, y, READY.x + 56, y, { color: P.ink, width: WEIGHT, alpha: a });
-          nameText(name, READY.x + READY.w + 24, y, { align: "left", alpha: a, size: NOTE, set: "states" });
+          nameText(name, READY.x + READY.w + 24, y, { align: "left", alpha: a, size: NOTE });
         });
         if (has("analysis"))
           tile(L("分析与决定", "Analysis and Decisions"), ANALYSIS_X, 300, L(200, 340), g * arrive(t, en ? readiness : pages), {
             edge: P.authority,
             h: 72,
-            set: "pages",
           });
         if (has("required"))
           ruleRow(L("其中有必须遵守的", "Parts of each required"), PAIRS.mid, 750, g * arrive(t, required), {

@@ -65,7 +65,6 @@ export function firstShots(s, t, edge) {
           });
           tile(L("等待核验", "Awaiting verification"), ASK.x, ASK.card + ASK.h + 116, 360, state, {
             edge: P.unknown,
-            set: "state",
           });
         }
         if (has("researcher")) {
@@ -86,7 +85,6 @@ export function firstShots(s, t, edge) {
           nameText(L("那段时间的交付", "The deliveries of that period"), ASK.x - 244, y - 18, {
             align: "right",
             alpha: a,
-            set: "asked",
           });
           extensionTag(L(1400, 1580), ASK.person - 76, a);
         }
@@ -110,7 +108,6 @@ export function firstShots(s, t, edge) {
           nameText(L("供应商的修订", "The vendor’s revision"), ASK.x + 244, y - 18, {
             align: "left",
             alpha: a,
-            set: "asked",
           });
         }
         if (has("notdet"))
@@ -122,7 +119,7 @@ export function firstShots(s, t, edge) {
           });
       },
       shots = [
-        [edge(0), awaiting, ["card"]],
+        [null, awaiting, ["card"]],
         [awaiting, researcher, ["card", "await"]],
         [researcher, deliveries, ["card", "await", "researcher"]],
         [deliveries, notArchived, ["await", "researcher", "deliv"]],
@@ -196,7 +193,7 @@ export function firstShots(s, t, edge) {
             draw: { t, at: directCause },
             end: false,
           });
-          nameText(L("直接原因", "The direct cause"), WHY.left, WHY.bar + 56, { alpha: a, set: "lanes" });
+          nameText(L("直接原因", "The direct cause"), WHY.left, WHY.bar + 56, { alpha: a });
         }
         if (has("sys1") || has("sys2")) {
           const b = g * arrive(t, systemGap),
@@ -209,7 +206,6 @@ export function firstShots(s, t, edge) {
           });
           nameText(L("现有体系", "The existing system"), WHY.right, WHY.bar + 56, {
             alpha: b,
-            set: "lanes",
           });
           builtLabel(
             t,
@@ -230,7 +226,7 @@ export function firstShots(s, t, edge) {
             pr = fl - 30,
             guide = L("见原文", "Analysis and Decisions");
           nameText(
-            L("保留症状、复现和复查的要求", "What to preserve, reproduce and recheck"),
+            L("保留症状、复现和复查的要求", ["What to preserve, reproduce", "and recheck"]),
             pr,
             WHY.fy - 6,
             { align: "right", valign: "bottom", alpha: pv, size: NOTE, color: P.muted },
@@ -279,7 +275,7 @@ export function firstShots(s, t, edge) {
         line(WHY.left, WHY.bar, WHY.right, WHY.bar, { color: P.line, width: WEIGHT, alpha: 1 });
         if (has("direct")) {
           link(WHY.left, WHY.bar, WHY.left, WHY.bar + 26, { width: WEIGHT, alpha: 1, end: false });
-          nameText(L("直接原因", "The direct cause"), WHY.left, WHY.bar + 56, { alpha: 1, set: "lanes" });
+          nameText(L("直接原因", "The direct cause"), WHY.left, WHY.bar + 56, { alpha: 1 });
         }
         if (has("changed")) {
           const c = g * arrive(t, changed);
@@ -313,7 +309,6 @@ export function firstShots(s, t, edge) {
           });
           nameText(L("现有体系", "The existing system"), WHY.right, WHY.bar + 56, {
             alpha: sys,
-            set: "lanes",
           });
           builtLabel(
             t,

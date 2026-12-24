@@ -112,7 +112,6 @@ export function thirdShots(s, t, edge) {
             alpha: g * completes(t, rest, 0.35 * (i + 1)),
             size: NOTE,
             color: P.muted,
-            set: "record",
           });
         });
       },
@@ -188,7 +187,7 @@ export function thirdShots(s, t, edge) {
           if (!has(k)) return;
           const [when, name, x] = tiles[i],
             a = g * arrive(t, when);
-          tile(name, x, VER.tiles, 300, a, { edge: P.ink, set: "verified" });
+          tile(name, x, VER.tiles, 300, a, { edge: P.ink });
           check(x, VER.tiles + 64, 30, { alpha: a, draw: { t, at: when }, width: WEIGHT, color: P.ink });
         });
         if (has("cmpl"))
@@ -303,7 +302,6 @@ export function thirdShots(s, t, edge) {
             align: "left",
             alpha: g * arrive(t, items[i]),
             size: NOTE,
-            set: "not",
           });
         });
       },

@@ -215,8 +215,10 @@ export function firstShots(s, t, edge) {
         L(
           ["在现有的工作记录里写下问题、方案、", "执行路径和验收"],
           [
-            "the problem, options, execution path and acceptance",
-            "must be recorded in the existing work record",
+            "the problem, options,",
+            "execution path and acceptance",
+            "must be recorded in the",
+            "existing work record",
           ],
         ),
         stdMust,
@@ -274,12 +276,12 @@ export function firstShots(s, t, edge) {
       ],
     ];
     for (const [k, [from, to]] of [
-      [0, [highMust, mid5]],
+      [0, [edge(5), mid5]],
       [1, [mid5, edge(6)]],
     ]) {
       const g = shot(t, from, to);
       if (g <= 0) continue;
-      const a = g * alpha(t, highMust);
+      const a = g * (k === 0 ? 1 : alpha(t, highMust));
       force("must", 660, 500, 100, a);
       items[k].forEach((text, j) =>
         nameText(text, 700, 468 + j * 56, {

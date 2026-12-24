@@ -343,7 +343,6 @@ function knowableShot(s, t, from, to) {
         color: P.evidence,
         alpha: a,
         size: NOTE,
-        set: "needs",
       });
     }
     if (gloss)

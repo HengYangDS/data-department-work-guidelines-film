@@ -92,7 +92,7 @@ export function ladderStage(s, t, q) {
         ? arrive(t, said[i])
         : later(t, rerun, L(0.3 * (unsaid.indexOf(i) + 1), UNSAID_AT[unsaid.indexOf(i)])));
     ring(X(i), a);
-    nameText(name, X(i), RAIL_Y + 36, { alpha: a, size: NOTE, set: "states", valign: "top" });
+    nameText(name, X(i), RAIL_Y + 36, { alpha: a, size: NOTE, valign: "top" });
   });
   // The rerun's result, on its words, standing at awaiting verification.
   const m = q * arrive(t, rerun),

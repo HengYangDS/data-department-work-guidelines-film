@@ -79,7 +79,6 @@ export function secondShots(s, t, edge) {
             h: 50,
             size: NOTE,
             color: P.muted,
-            set: "old",
           });
         });
         link(L(1189, 1204), 695, L(1330, 1350), 695, {

@@ -49,7 +49,6 @@ export function secondShots(s, t, edge) {
     personMark(PERSON.x, PERSON.y, { alpha: lead });
     nameText(L("有人提议", "Someone proposes"), PERSON.x, PERSON.y + 58, {
       alpha: lead,
-      size: L(36, NOTE),
     });
     const sv = g * alpha(t, series);
     box(CARD.left, CARD.top, CARD.right - CARD.left, CARD.bottom - CARD.top, {
@@ -205,7 +204,6 @@ export function secondShots(s, t, edge) {
                 nameText(ACTS[i], x, ACT_Y[r], {
                   align: "left",
                   alpha: g * alpha(t, [highRisk, permissionChanges, releases, deleteAct, irreversible][i] ?? admission),
-                  set: "acts",
                   size: ACT_SIZE,
                 });
               x += widths[i] + ACT_GAP;
@@ -435,7 +433,6 @@ export function secondShots(s, t, edge) {
           tile(L("数据质量与采用", "Data Quality and Adoption"), 960, y0 - 160, 384, g * alpha(t, page), {
             edge: P.authority,
             h: 96,
-            set: "pages",
           });
         if (has("head")) {
           const h = g * alpha(t, headAt);
@@ -465,7 +462,6 @@ export function secondShots(s, t, edge) {
               align: "center",
               alpha: a,
               whole,
-              set: "lists",
             }),
           );
         });

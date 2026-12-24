@@ -92,14 +92,12 @@ export function firstShots(s, t, edge) {
               align: "left",
               alpha: a,
               size: NOTE,
-              set: "capacity",
             });
           else
             nameText(name, i ? RAIL.right + 14 : RAIL.left - 14, 505, {
               align: i ? "left" : "right",
               alpha: a,
               size: NOTE,
-              set: "capacity",
             });
         });
         const p = g * arrive(t, people);
@@ -113,7 +111,6 @@ export function firstShots(s, t, edge) {
               align: "left",
               size,
               alpha: g * arrive(t, kept[i]),
-              set: "retained",
             });
           x += widths[i] + KEEP_GAP;
         });

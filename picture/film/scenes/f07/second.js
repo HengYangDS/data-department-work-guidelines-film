@@ -230,14 +230,13 @@ export function secondShots(s, t, edge) {
       });
       nameText(L("跨了角色", "Crosses roles"), STD.x, 404, {
         size: NOTE,
-        set: "reasons",
         alpha: g * alpha(t, crosses),
       });
       nameText(
         L("有实质的不确定", "Carries material uncertainty"),
         STD.x,
         442,
-        { size: NOTE, set: "reasons", alpha: g * alpha(t, uncertainty) },
+        { size: NOTE, alpha: g * alpha(t, uncertainty) },
       );
     }
     g = shot(t, standard, none);
@@ -265,13 +264,11 @@ export function secondShots(s, t, edge) {
         500,
         {
           size: NOTE,
-          set: "reasons",
           alpha: g * alpha(t, only),
         },
       );
       nameText(L("不动用资金", "Moves no funds"), STD.x, 538, {
         size: NOTE,
-        set: "reasons",
         alpha: g * alpha(t, funds),
       });
     }
@@ -367,6 +364,7 @@ export function secondShots(s, t, edge) {
           {
             alpha: gg * alpha(t, align),
             size: NOTE,
+            valign: "top",
           },
         );
       }
@@ -390,6 +388,7 @@ export function secondShots(s, t, edge) {
             alpha: gg * alpha(t, recheck),
             size: NOTE,
             color: P.muted,
+            valign: "top",
           },
         );
       }
@@ -403,6 +402,7 @@ export function secondShots(s, t, edge) {
           alpha: gg * alpha(t, verifyEnd),
           size: NOTE,
           color: P.muted,
+          valign: "top",
         });
       }
     }
@@ -411,13 +411,14 @@ export function secondShots(s, t, edge) {
       if (gg > 0) {
         railPoints(t, gg, 4);
         nameText(
-          L("中断时留下交接", "leave a handoff when interrupted"),
+          L("中断时留下交接", ["leave a handoff", "when interrupted"]),
           POINT_X[3],
           660,
           {
             alpha: gg * alpha(t, handoff),
             size: NOTE,
             color: P.muted,
+            valign: "top",
           },
         );
       }

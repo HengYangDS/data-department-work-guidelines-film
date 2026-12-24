@@ -111,7 +111,6 @@ export function firstShots(s, t, edge) {
           link(x, y, x, y + 10, { width: WEIGHT, alpha: a, end: false });
           nameText(name, x, y + 40, {
             alpha: a,
-            set: "questions",
             color: k === 6 ? P.unknown : P.ink,
             size: L(LABEL, NOTE),
           });

@@ -206,7 +206,7 @@ export function firstShots(s, t, edge) {
       ],
       field = (name, x, y, alpha) => {
         line(x, y, x + 24, y, { color: P.ink, width: WEIGHT, alpha });
-        nameText(name, x + 44, y, { align: "left", alpha, set: "fields" });
+        nameText(name, x + 44, y, { align: "left", alpha });
       },
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),

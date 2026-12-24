@@ -130,7 +130,7 @@ scenes["02"] = function (s, t) {
           for (const dx of [-60, 0, 60])
             dot(x + dx, my, 12, { color: P.ink, alpha: a });
         }
-        refusedName(name, x, my + side * 72, { alpha: a, set: "not-value" });
+        refusedName(name, x, my + side * 72, { alpha: a });
       });
     }
   }
@@ -140,7 +140,7 @@ scenes["02"] = function (s, t) {
     const g = shot(t, edge(1), edge(2));
     if (g > 0) {
       const contract = at(s, "contract"),
-        lead = g * arrive(t, contract);
+        lead = g;
       documentMark(AXIS - 55, 199, 110, 140, { alpha: lead, rows: 5 });
       nameText(L("工作质量契约", "Work-quality contract"), AXIS, 396, {
         alpha: lead,
@@ -259,7 +259,6 @@ scenes["02"] = function (s, t) {
         nameText(name, GRID.left + (k + 0.5) * PITCH, GRID.names, {
           alpha: g * ramp(t, colAt(k, six), 0.4),
           size: SIX_SIZE,
-          set: "six",
         }),
       );
     }
@@ -271,7 +270,6 @@ scenes["02"] = function (s, t) {
         nameText(name, GRID.left + (k + 0.5) * PITCH, GRID.names, {
           alpha: g * ramp(t, colAt(k, six), 0.4),
           size: SIX_SIZE,
-          set: "six",
         });
       });
     }

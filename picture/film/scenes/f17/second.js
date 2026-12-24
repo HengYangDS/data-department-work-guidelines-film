@@ -184,7 +184,7 @@ export function secondShots(s, t, edge) {
       cuts = [first, (first + last) / 2, last],
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
-          lead = g * arrive(t, fourParts),
+          lead = g,
           parts = openBoard(BOARD.left, BOARD.right, BOARD.top, BOARD.bottom, lead, cuts),
           mid = (i) => (parts[i][0] + parts[i][1]) / 2,
           shouldBar = g * arrive(t, should),
@@ -213,7 +213,7 @@ export function secondShots(s, t, edge) {
           if (!has(key)) continue;
           const a = g * arrive(t, word);
           force(kind, BOARD.left + 96, y, 30, kind === "must" ? a : Math.min(a, shouldBar));
-          nameText(name, BOARD.left + 120, y, { align: "left", alpha: a, set: "parts" });
+          nameText(name, BOARD.left + 120, y, { align: "left", alpha: a });
         }
       },
       shots = [

@@ -27,7 +27,7 @@ import { ats } from "./parts.js";
 
 const OWN = { left: 530, right: 710, rows: [360, 430, 500, 570, 640], step: 700 },
   OTHER = { left: 1310, right: 1490, rows: [280, 350, 420, 490, 560], step: 620 },
-  KIND = { left: L(741, 700), right: L(921, 880), rows: [330, 400, 470, 540, 610] },
+  KIND = { left: L(741, 700), right: L(921, 880), rows: [330, 400, 470, 540, 610], step: 650 },
   COND_X = L([1008, 628, 1388], [1003, 486, 1518]),
   D_TILE = { x: COND_X[0], y: 690 },
   SLOT_X = L([800, 966, 1132, 1298], [775, 965, 1155, 1345]),
@@ -50,7 +50,7 @@ function rails(set, alpha) {
 }
 function letter(set, i, alpha, setKey) {
   if (alpha <= 0) return;
-  nameText(LETTERS[i], (set.left + set.right) / 2, set.rows[i], { alpha, set: setKey });
+  nameText(LETTERS[i], (set.left + set.right) / 2, set.rows[i], { alpha });
 }
 
 export function secondShots(s, t, edge) {
@@ -68,7 +68,7 @@ export function secondShots(s, t, edge) {
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
           lead = g * arrive(t, readAt);
-        rails(OWN, lead);
+        rails(OWN, g);
         LETTERS.forEach((_, i) => has("l" + i) && letter(OWN, i, lead, "tiers"));
         if (has("other")) rails(OTHER, g * arrive(t, different));
         if (has("grade"))
@@ -211,7 +211,7 @@ export function secondShots(s, t, edge) {
           if (!has("c" + (i + 1))) return;
           const a = g * arrive(t, when);
           line(COND_X[i], L(516, 520), COND_X[i], 600, { color: P.ink, width: WEIGHT, alpha: Math.min(a, w) });
-          nameText(lines, COND_X[i], colY, { alpha: a, size: NOTE, valign: "top", set: "conditions" });
+          nameText(lines, COND_X[i], colY, { alpha: a, size: NOTE, valign: "top" });
         });
         if (has("c1") || has("c2") || has("c3") || has("D")) {
           line(Math.min(...COND_X), 600, Math.max(...COND_X), 600, { color: P.line, width: WEIGHT, alpha: w });

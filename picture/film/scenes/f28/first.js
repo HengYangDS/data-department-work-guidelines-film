@@ -76,7 +76,6 @@ export function firstShots(s, t, edge) {
             align: "left",
             alpha: g * arrive(t, when),
             size: NOTE,
-            set: "published",
           });
         });
       },

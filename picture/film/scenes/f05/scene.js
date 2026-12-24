@@ -11,6 +11,7 @@ import {
   rails,
   ruleRow,
 } from "../../case/objects.js";
+import { opens } from "../../case/arrival.js";
 import { link } from "../../drawing/links.js";
 import { dot, measure } from "filmkit/drawing/strokes.js";
 import { NOTE } from "filmkit/naming/names.js";
@@ -89,7 +90,7 @@ scenes["05"] = function (s, t) {
   /* S0 a · 有四条底线，不能越过：the heading and its qualifier. */
   if (shot(t, null, relyOn)) {
     nameText(L("四条底线", "Four boundaries"), 960, 320, {
-      alpha: arrive(t, shots[0].from),
+      alpha: Math.max(opens(t, s), arrive(t, shots[0].from)),
       size: LABEL,
     });
     nameText(L("不能越过", "Non-negotiable"), 960, 376, {

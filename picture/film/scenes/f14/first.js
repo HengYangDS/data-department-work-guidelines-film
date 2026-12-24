@@ -102,7 +102,6 @@ export function firstShots(s, t, edge) {
             edge: P.ink,
             h: TILE_H,
             size: L(LABEL, NOTE),
-            set: "visible",
           });
         });
         if (has("Fm")) {
@@ -237,7 +236,7 @@ export function firstShots(s, t, edge) {
                 draw: { t, at: items[i] },
                 width: WEIGHT,
               });
-              nameText(names[i], x + 40, CHECK_Y[r], { align: "left", alpha: a, size: NOTE, set: "checks" });
+              nameText(names[i], x + 40, CHECK_Y[r], { align: "left", alpha: a, size: NOTE });
             }
             x += itemW[i] + CHECK_GAP;
           }

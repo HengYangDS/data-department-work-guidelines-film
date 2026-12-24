@@ -56,7 +56,6 @@ function board(t, alpha, names) {
     nameText(names[i][0], x, y, {
       alpha: names[i][1](),
       size: NOTE,
-      set: "four",
     });
   });
 }
@@ -316,7 +315,7 @@ scenes["06"] = function (s, t) {
           "others",
           "continue",
         ]),
-        lead = g * arrive(t, affected),
+        lead = g,
         named = g * arrive(t, others),
         going = g * arrive(t, carry);
       stroke(

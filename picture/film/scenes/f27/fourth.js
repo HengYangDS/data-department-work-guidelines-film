@@ -220,7 +220,7 @@ export function fourthShots(s, t, edge) {
         const has = (k) => keys.includes(k),
           r = g * arrive(t, okDelegated),
           bad = g * later(t, unable, 0.35);
-        line(GIVE.line[0], GIVE.rail, GIVE.line[1], GIVE.rail, { color: P.line, width: WEIGHT, alpha: r });
+        line(GIVE.line[0], GIVE.rail, GIVE.line[1], GIVE.rail, { color: P.line, width: WEIGHT, alpha: g });
         gearMark(960, GIVE.rail, 26, { alpha: r, turn: turning(t, okDelegated) });
         if (has("deleg")) nameText(L("委托", "Delegation"), 960, GIVE.name, { alpha: r, size: NOTE });
         if (has("ok")) {

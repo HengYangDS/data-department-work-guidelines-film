@@ -107,7 +107,6 @@ export function firstShots(s, t, edge) {
       work.slice(Math.max(0, i - 2), i + 1).forEach((w, k) => {
         const j = Math.max(0, i - 2) + k;
         tile(workNames[j], WORK_X[j % 2], WORK_Y[Math.floor(j / 2)], WORK.w, g * alpha(t, w), {
-          set: "work",
           size: NOTE,
           h: WORK.h,
         });
@@ -233,7 +232,7 @@ export function firstShots(s, t, edge) {
         }
         BIAS.forEach((name, k) => {
           if (!keys.includes("B" + k)) return;
-          tile(name, BIAS_X[k], BIAS_Y, 260, g * alpha(t, biasAt[k]), { set: "bias", size: NOTE });
+          tile(name, BIAS_X[k], BIAS_Y, 260, g * alpha(t, biasAt[k]), { size: NOTE });
         });
         if (keys.includes("E")) {
           const l = g * alpha(t, effects),

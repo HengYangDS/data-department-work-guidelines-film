@@ -76,7 +76,6 @@ export function firstShots(s, t, edge) {
           keys.forEach((k) => {
             if (typeof k !== "number") return;
             tile(CONDITIONS[k], COND_X[k % 4], COND_Y[Math.floor(k / 4)], 330, h, {
-              set: "conditions",
               size: NOTE,
               h: COND_H,
             });
@@ -150,7 +149,6 @@ export function firstShots(s, t, edge) {
               align: "left",
               alpha: keys.includes(i) ? g * alpha(t, words[i]) : 0,
               whole: v,
-              set: "labels",
             });
           });
         }

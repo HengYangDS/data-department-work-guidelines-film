@@ -79,7 +79,6 @@ export function firstShots(s, t, edge) {
           tile(PAGES[7][1], page.x + page.w / 2, page.y - 130, 384, lead, {
             edge: P.authority,
             h: 72,
-            set: "pages",
           });
         for (let k = 0; k < 9; k++)
           line(page.x + 26, rowY(k), page.x + page.w - (k % 2 ? 76 : 50), rowY(k), {
@@ -96,7 +95,6 @@ export function firstShots(s, t, edge) {
           nameText(L("委托和验收记录", "Delegation and acceptance records"), page.x + page.w / 2, page.y - 36, {
             alpha: d,
             size: NOTE,
-            set: "kinds",
           });
         }
         if (has("d1")) {
@@ -110,7 +108,6 @@ export function firstShots(s, t, edge) {
             align: "left",
             alpha: st,
             size: NOTE,
-            set: "kinds",
           });
         }
         if (has("d3")) {
@@ -120,7 +117,7 @@ export function firstShots(s, t, edge) {
             L(["在结果出来之前", "记下的预测"], ["Predictions recorded", "before the result"]),
             page.x - 64,
             rowY(3),
-            { align: "right", alpha: pr, size: NOTE, set: "kinds" },
+            { align: "right", alpha: pr, size: NOTE },
           );
         }
       },
@@ -188,7 +185,7 @@ export function firstShots(s, t, edge) {
             width: WEIGHT,
             alpha: a,
           });
-          if (has("q" + i)) nameText(v, xs[i], ys[i], { alpha: a, size: NOTE, set: "leads" });
+          if (has("q" + i)) nameText(v, xs[i], ys[i], { alpha: a, size: NOTE });
         });
         if (has("leads")) {
           const l = g * arrive(t, leads);

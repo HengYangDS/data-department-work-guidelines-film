@@ -104,7 +104,7 @@ export function tierTile(name, c, a, gold, ink) {
         alpha: a * Math.max(0, share),
         radius: 8,
       });
-  nameText(name, c.x, c.y, { alpha: a, size: NOTE, set: "tiers" });
+  nameText(name, c.x, c.y, { alpha: a, size: NOTE });
 }
 export function caseCard(t, g) {
   backtestCard(CASE_X, 440, CASE_W, 140, {
@@ -144,7 +144,6 @@ export function sixGrid(t, g, names = {}) {
       nameText(name, x, y, {
         alpha: g * alpha(t, names[i]),
         size: NOTE,
-        set: "six",
       });
   });
 }

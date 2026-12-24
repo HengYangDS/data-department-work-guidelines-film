@@ -251,7 +251,7 @@ export function firstShots(s, t, edge) {
       h0 = Math.max(change, recorded),
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
-          lead = g * arrive(t, scope),
+          lead = g,
           grow = mix(0, 44, ramp(t, arriveAt(scope), 0.8)),
           r = g * arrive(t, researcher),
           h = g * arrive(t, head),

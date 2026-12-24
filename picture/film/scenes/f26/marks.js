@@ -92,7 +92,6 @@ export function tierRails(
       nameText(v, (left + right) / 2, rows[i], {
         alpha: alpha * shown[i],
         color: colors[i] ?? P.ink,
-        set: "tiers",
       });
   });
 }

@@ -10,6 +10,7 @@ import {
   force,
   gearMark,
 } from "../../case/objects.js";
+import { opens } from "../../case/arrival.js";
 import { box, line, measure } from "filmkit/drawing/strokes.js";
 import { check } from "../../drawing/symbols.js";
 import { illustrative } from "../../framing/chapters.js";
@@ -27,8 +28,8 @@ export function firstShots(s, t, edge) {
   // S0 — back to the backtest as it now stands, accepted.
   {
     const [back] = ats(s, ["back"]),
-      g = shot(t, edge(0), edge(1)),
-      lead = g * arrive(t, back);
+      g = shot(t, null, edge(1)),
+      lead = g * Math.max(opens(t, s), arrive(t, back));
     if (g > 0) {
       illustrative(lead);
       acceptedInk(CARD.x, CARD.y, CARD.w, CARD.h, lead);
@@ -74,7 +75,7 @@ export function firstShots(s, t, edge) {
           nameText(
             L(
               "让工作体系下次更能发现或应对同类情况",
-              "Leave the system better able to recognize or handle the next occurrence",
+              ["Leave the system better able to recognize", "or handle the next occurrence"],
             ),
             SYS,
             L(528, 584),

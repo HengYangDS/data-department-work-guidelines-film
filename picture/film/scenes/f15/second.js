@@ -115,7 +115,6 @@ export function secondShots(s, t, edge) {
           nameText(name, TEXT_X, (y0 + y1) / 2, {
             align: "left",
             alpha: g * arrive(t, partAts[i]),
-            set: "parts",
           });
           const n = i === 1 ? 3 : 2;
           for (let r = 0; r < n; r++) {
@@ -235,7 +234,6 @@ export function secondShots(s, t, edge) {
             nameText(fiveNames[i], OPEN_X[i], STOP_Y + 44, {
               alpha: r,
               size: NOTE,
-              set: "unknowns",
               valign: "top",
             });
         });

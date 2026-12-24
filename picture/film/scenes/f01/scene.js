@@ -43,6 +43,15 @@ const PRICES = chartOf({ x0: 480, x1: 1080, axis: 620, cy: 480, sy: 0.8 }),
   USED = chartOf({ x0: 380, x1: 1000, axis: 620, cy: 470, sy: 0.8 }),
   WIDE = chartOf({ x0: 365, x1: 1605, axis: 665, cy: 505, sy: 1.2 });
 
+/* The highest point the window's series reach: a label above it clears every stroke drawn on. */
+const stretchTop = (c) => {
+  const [a, b] = c.window;
+  return Math.min(
+    ...c.published(a, b).map(([, y]) => y),
+    ...c.revised(a, b).map(([, y]) => y),
+  );
+};
+
 /* The department's work: the readings that gather into a point, the member that runs from it to its tail, the open
  * places above the decisions, and what hangs from the member: its plumb and datum, its end plate, the record band
  * under it and the line that leaves it. Each part appears on the word that names or says it. */
@@ -217,7 +226,7 @@ scenes["01"] = function (s, t) {
     nameText(L("研究员", "Researcher"), 300, 592, { alpha: a });
     axes(PRICES, chartIn);
     trace(PRICES.published(), { alpha: chartIn });
-    nameText(L("历史价格", "Historical prices"), PRICES.x0, 380, {
+    nameText(L("历史价格", "Historical prices"), PRICES.x0 + 14, PRICES.top - 30, {
       align: "left",
       alpha: arrive(t, prices),
     });
@@ -226,7 +235,7 @@ scenes["01"] = function (s, t) {
     const chartIn = arrive(t, prices - 0.4);
     axes(PRICES, chartIn);
     trace(PRICES.published(), { alpha: chartIn });
-    nameText(L("历史价格", "Historical prices"), PRICES.x0, 380, {
+    nameText(L("历史价格", "Historical prices"), PRICES.x0 + 14, PRICES.top - 30, {
       align: "left",
       alpha: arrive(t, prices),
     });
@@ -253,7 +262,7 @@ scenes["01"] = function (s, t) {
     axes(WIDE, a);
     correction(WIDE, a, { published: 0.62 });
     republication(WIDE, arrive(t, republished));
-    nameText(L("更正", "Corrected"), (wa + wb) / 2, 380, {
+    nameText(L("更正", "Corrected"), (wa + wb) / 2, stretchTop(WIDE) - 24, {
       color: P.unknown,
       alpha: a,
     });
@@ -275,7 +284,7 @@ scenes["01"] = function (s, t) {
       width: WEIGHT,
       alpha: a,
     });
-    nameText(L("更正", "Corrected"), (ua + ub) / 2, 380, {
+    nameText(L("更正", "Corrected"), (ua + ub) / 2, stretchTop(USED) - 24, {
       color: P.unknown,
       alpha: a,
     });

@@ -149,7 +149,6 @@ export function secondShots(s, t, edge) {
           align: "left",
           alpha: g * alpha(t, when),
           size: NOTE,
-          set: "stated",
         }),
       shots = en
         ? [
@@ -214,10 +213,10 @@ export function secondShots(s, t, edge) {
       ]
         .sort((a, b) => a[1] - b[1])
         .map(([k, when]) => ({ k, when })),
-      draw = (g, vis) => {
+      draw = (g, vis, floor = 0) => {
         const has = (k) => vis.includes(k);
         if (has("S")) {
-          const a = g * alpha(t, smallest),
+          const a = g * Math.max(alpha(t, smallest), floor),
             testName = L("最小检验", "The smallest test"),
             tagW = widest(L("延伸", "Extension"), NOTE) + 32,
             block = widest(testName) + 16 + tagW,
@@ -227,7 +226,7 @@ export function secondShots(s, t, edge) {
           extensionTag(left + block - tagW, TEST_Y, a, "left");
         }
         if (has("R")) {
-          const r = g * alpha(t, strong),
+          const r = g * Math.max(alpha(t, strong), floor),
             resultName = L("好结果", "The strong result"),
             row = widest(resultName) + CARD_GAP + CARD.w,
             nameRight = 960 - row / 2 + widest(resultName),
@@ -243,7 +242,7 @@ export function secondShots(s, t, edge) {
           beats(t, cardLeft + CARD.w / 2, cy, CARD.h / 2 + 14, [hindsight], { alpha: r });
         }
         if (has("C")) {
-          const a = g * alpha(t, compare);
+          const a = g * Math.max(alpha(t, compare), floor);
           link(SNAP[0].x1 + 36, SNAP_TOP + 70, SNAP[1].x0 - 36, SNAP_TOP + 70, {
             width: WEIGHT,
             alpha: a,
@@ -256,7 +255,7 @@ export function secondShots(s, t, edge) {
           if (!has(k)) return;
           const c = SNAP[i],
             when = i === 0 ? earlier : revised,
-            a = g * alpha(t, when);
+            a = g * Math.max(alpha(t, when), floor);
           box(c.x0 - 30, SNAP_TOP, 320, 120, {
             fill: P.row,
             stroke: P.line,
@@ -272,7 +271,7 @@ export function secondShots(s, t, edge) {
           });
         });
         if (has("T")) {
-          const a = g * alpha(t, each);
+          const a = g * Math.max(alpha(t, each), floor);
           line(TIME.left, TIME.y, TIME.right, TIME.y, { color: P.line, width: WEIGHT, alpha: a });
           for (let i = 0; i < 7; i++) {
             const x = TIME.left + 40 + i * 60;
@@ -290,7 +289,7 @@ export function secondShots(s, t, edge) {
           );
         }
         if (has("H")) {
-          const a = g * alpha(t, history);
+          const a = g * Math.max(alpha(t, history), floor);
           recordMark(RECORD_X, TIME.y - 60, 96, 120, { alpha: a });
           nameText(L("更正记录", "The correction history"), RECORD_X + 120, TIME.y, {
             align: "left",
@@ -311,7 +310,7 @@ export function secondShots(s, t, edge) {
             : items
                 .slice(Math.max(0, i - 2), i + 1)
                 .map((v) => v.k);
-      draw(g, vis);
+      draw(g, vis, i === 0 ? 1 : 0);
     });
   }
 }
