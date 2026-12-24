@@ -1,6 +1,9 @@
-/* 01 purpose: a backtest that looks strong. Who ran it on what, the correction the vendor made, what the backtest needed
- * and what today's series cannot show; then the department's work and the four things the guidelines keep apart. Every
- * change stands on an anchor of the script. */
+/* 01 purpose: a backtest that looks strong. Each spoken sentence is its own shot (design.md, Decision 1): the
+ * researcher and the prices, the backtest that looks strong, the vendor's document, the corrected series, the
+ * corrected prices the backtest used, the case as the guidelines' illustration extended, the decisions the backtest
+ * simulates and the values available then, today's corrected series that cannot prove what was knowable then, the
+ * department's work from signals to judgments, data assets and actions, and the guidelines telling four things apart.
+ * Every mark and name arrives on a word of its sentence and leaves with the sentence's shot. */
 
 import { ctx } from "../../canvas.js";
 import {
@@ -10,390 +13,469 @@ import {
   backtestCard,
   chartOf,
   correction,
-  documentBox,
   documentMark,
   extensionTag,
-  personBox,
+  factMark,
   personMark,
+  recordMark,
   republication,
-  TICK,
   saidAt,
   trace,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
-import { line, stroke } from "filmkit/drawing/strokes.js";
-import { path } from "../../drawing/strokes.js";
-import { SCREEN, attach, box, boxAt, column, place, row } from "../../layout.js";
 import { cross } from "../../drawing/symbols.js";
+import { fill, line, measure, stroke } from "filmkit/drawing/strokes.js";
 import { illustrative } from "../../framing/chapters.js";
-import { titleSignature } from "../../framing/titles.js";
-import { beats } from "../../naming/lists.js";
-import { NAME_GAP } from "filmkit/naming/names.js";
-import { nameBox, nameIn } from "../../naming/names.js";
-import { P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
-import { at, ats } from "../../timing/anchors.js";
-import { ramp } from "filmkit/timing/easing.js";
-import { STAGE_CUT, stageIn, stageOut } from "filmkit/timing/stages.js";
+import { NOTE } from "filmkit/naming/names.js";
+import { nameText } from "../../naming/names.js";
+import { LABEL, P } from "../../palette.js";
+import { L } from "filmkit/timeline.js";
+import { at } from "../../timing/anchors.js";
+import { mix, ramp } from "filmkit/timing/easing.js";
 import { scenes } from "filmkit/scenes/registry.js";
-import { fourStage } from "./four.js";
-import { workCut, workStage } from "./work.js";
+import { sentenceShots, shot } from "../../timing/shots.js";
 
-/* The case stage's numbers are its frame and its marks' own sizes (layout-sheet.md): the body band's edges, the
- * backtest card's size, the header's top, the chart's band and the gaps the sheet declares. The chart and the card are
- * one row, the card's foot on the chart's axis; the chart's width, the card's place, the header columns and every
- * label's place are derived from them. */
-const CASE_LEFT = 300,
-  CASE_RIGHT = 1600,
-  CASE_PERSON = 1.15, // the researcher's mark, at this share of its drawing
-  CASE_DOC = box(58, 74), // the vendor's document: its page
-  CASE_CARD_W = 360,
-  CASE_CARD_H = 290,
-  CASE_CARD_GAP = 160,
-  CASE_HEADER_TOP = 199,
-  CASE_BODY_TOP = 430,
-  CASE_BAND_H = 300, // the chart's band: its axis under the band's top
-  CASE_SERIES_CY = 170, // the series' middle in its band
-  CASE_VENDOR_GAP = 42,
-  CASE_TAG_GAP = 40, // the extension tag over the card's top-right corner
-  CASE_ROW = place(
-    row(
-      [
-        box(CASE_RIGHT - CASE_LEFT - CASE_CARD_W - CASE_CARD_GAP, CASE_BAND_H),
-        box(CASE_CARD_W, CASE_CARD_H),
-      ],
-      { gap: CASE_CARD_GAP, align: "bottom" },
-    ),
-    { x: CASE_LEFT, y: CASE_BODY_TOP },
-  ),
-  [CASE_BAND, CASE_CARD] = CASE_ROW.cells,
-  CHART = chartOf({
-    x0: CASE_BAND.x,
-    x1: CASE_BAND.x + CASE_BAND.w,
-    axis: CASE_BAND.y + CASE_BAND.h,
-    cy: CASE_BAND.y + CASE_SERIES_CY,
-  });
-/* A way's ends stand this far clear of the marks and names it joins: the frame audit reads a stroke within 3 px of a
- * name as touching it (geometry, 2026-12-14: the researcher's way began on its name's last line). */
-const WAY_PAD = 12;
-/* The opening: the case cuts in, and the signature (drawn outside the scene) leaves, as the voice begins, so no word
- * is spoken over the signature alone and the two never stand together; the researcher, the case's first mark, stands
- * from that cut (the films session's decision, 26 November 21:26). The cut is declared as the stage cuts are, a word's
- * time plus STAGE_CUT, so it falls on the voice's start. */
-const voiceCut = (s) => s.voice_start - STAGE_CUT;
+const ids = (s, names) => names.map((v) => at(s, v));
 
-/* The case: researcher, series, backtest, the vendor's correction and the series the backtest ran on. */
-function caseStage(s, t, q) {
-  if (q <= 0) return;
-  const c = CHART,
-    [who, prices, run, strong] = ats(s, ["researcher", "prices", "backtest", "strong"]),
-    [vendor, corrected, republished, used] = ats(s, ["vendor", "corrected", "republished", "used"]),
-    [shown, where, extended] = ats(s, ["illustrative", "where", "extended"]);
-  // The researcher stands at the top centre, so the stage opens balanced; the data and the result hang below.
-  // The researcher comes with the voice, about 0.1 s before the first word of its clause and 0.2 to 0.4 s before
-  // 「研究员」 / "researcher" (it came on that word); at the cut it stands at 0.6 of its ink and is whole 0.15 s later.
-  const whoIn = q * arrive(t, Math.min(who, s.voice_start - 0.1)),
-    vendorIn = q * arrive(t, vendor),
-    personName = L("研究员", "Researcher"),
-    person = place(
-      column([personBox(CASE_PERSON), nameBox(personName)], { gap: NAME_GAP, align: "center" }),
-      { centerX: SCREEN.w / 2, y: CASE_HEADER_TOP },
-    ),
-    [personCell, personNameCell] = person.cells,
-    personX = personCell.x + personCell.ax,
-    personY = personCell.y + personCell.ay;
-  // Outside the focus, the marks that name the case take the family's role tones: the researcher in the authority
-  // amber (`authorityColumns`, the four stage's 责任), the vendor's page as the evidence it holds, in blue.
-  personMark(personX, personY, { color: P.authority, alpha: whoIn, size: CASE_PERSON });
-  nameIn(personName, personNameCell, { alpha: whoIn });
-  // The series as published, on its axes, named as the chart's title. Where the backtest is said first (English), the
-  // series comes in on "strategy", within its clause and under a second before "historical prices", so the card can
-  // stand at its own place from its words and no stage glides (D-69, rule 2); otherwise on its own words.
-  const strategy = s.words.find((w) => w.text.replace(/\W/g, "") === "strategy"),
-    // In Chinese it comes 0.4 s before 「历史价格」, inside the clause the voice opens with, so the researcher, who now
-    // comes with the voice, does not stand alone over the 1.5 s the sparse-run gate allows (1.6 s on the derived timing),
-    // and the chart does not stand without the card for 1.5 s (the engine's mass audit).
-    chartAt = run < prices && strategy ? strategy.start : prices - 0.4,
-    chartIn = q * arrive(t, chartAt),
-    fixed = arrive(t, corrected);
-  axes(c, chartIn);
-  // The axis runs on as one ground under the card, so the stage has its full width from the moment the chart arrives.
-  line(c.x1, c.axis, CASE_CARD.x + CASE_CARD.w, c.axis, {
-    color: P.line,
-    width: WEIGHT,
-    alpha: chartIn,
-  });
-  correction(c, chartIn * fixed, { published: 0.62 });
-  trace(c.published(), { alpha: chartIn * (1 - fixed) });
-  const pricesName = L("历史价格", "Historical prices");
-  nameIn(
-    pricesName,
-    attach(CASE_BAND, nameBox(pricesName), { side: "above", gap: NAME_GAP, align: "start" }),
-    { align: "left", alpha: chartIn },
-  );
-  // The vendor and its correction: the published stretch steps back and the corrected one stands in rust over it,
-  // named above its own highest point. The vendor stands at the frame's left edge on the header's top line, its name
-  // one gap from its document.
-  const vendorName = L("数据供应商", "Data vendor"),
-    vendorGroup = place(
-      row([documentBox(CASE_DOC.w, CASE_DOC.h), nameBox(vendorName)], {
-        gap: CASE_VENDOR_GAP,
-        align: "middle",
-      }),
-      { x: c.x0, y: CASE_HEADER_TOP },
-    ),
-    [docCell, vendorNameCell] = vendorGroup.cells;
-  documentMark(docCell.x + docCell.ax, docCell.y + docCell.ay, CASE_DOC.w, CASE_DOC.h, {
-    color: P.evidence,
-    alpha: vendorIn,
-    rows: 2,
-  });
-  nameIn(vendorName, vendorNameCell, { align: "left", alpha: vendorIn });
-  // The backtest's result arrives on its own words, at its place beside the series; in Chinese 0.6 s before them, as the
-  // chart does, inside the same clause, so the chart does not hold the weight at the left alone for 1.5 s.
-  const card = CASE_CARD,
-    cardAt = en ? run : run - 0.6,
-    cardIn = q * arrive(t, cardAt),
-    left = card.x;
-  // The film's own beats (the strong result, the series it ran on) are drawn dashed as the narration says the film
-  // extends the case, and the tag names them: two beats in either edition's order of words.
-  const [first, second] = [Math.min(where, extended), Math.max(where, extended)];
-  backtestCard(left, card.y, card.w, card.h, {
-    alpha: cardIn,
-    draw: { t, at: cardAt + 0.1 },
-    on: ramp(t, used, at(s, "used", { end: true }) - used),
-    dashed: ramp(t, first, 0.45),
-  });
-  // "The guidelines' illustration": its own figures, the researcher and then the vendor, beat as it is said.
-  beats(t, personX, personY, 50, [shown], { color: P.authority, alpha: whoIn });
-  beats(
-    t,
-    docCell.x + docCell.w / 2,
-    docCell.y + docCell.h / 2,
-    58,
-    [at(s, "illustrative", { end: true })],
-    {
-      color: P.evidence,
-      alpha: vendorIn,
-    },
-  );
-  link(personX, person.y + person.h + WAY_PAD, left + card.w / 2, card.y, {
-    route: "vhv",
-    mid: (person.y + person.h + WAY_PAD + card.y) / 2,
-    color: P.line,
-    width: WEIGHT,
-    alpha: cardIn,
-    draw: { t, at: cardAt },
-  });
-  const strongName = L("看上去很好", "Looks strong");
-  nameIn(strongName, attach(card, nameBox(strongName), { side: "below", gap: NAME_GAP }), {
-    alpha: q * arrive(t, strong),
-  });
-  extensionTag(card.x + card.w, card.y - CASE_TAG_GAP, q * ramp(t, second, 0.4));
-  const [a, b] = c.window,
-    stretchTop = Math.min(
-      ...c.revised(a, b).map(([, y]) => y),
-      ...c.published(a, b).map(([, y]) => y),
-    );
-  const correctedName = L("更正", "Corrected");
-  nameIn(
-    correctedName,
-    attach(boxAt(a, stretchTop, b - a, 0), nameBox(correctedName), {
-      side: "above",
-      gap: NAME_GAP,
-    }),
-    { color: P.unknown, alpha: q * arrive(t, corrected) },
-  );
-  // The republication stands on the time axis, after the stretch it changed.
-  const againIn = q * arrive(t, republished);
-  republication(c, againIn);
-  const republishedName = L("重新发布", "Republished");
-  nameIn(
-    republishedName,
-    attach(boxAt(c.republished, c.axis - TICK, 0, 2 * TICK), nameBox(republishedName), {
-      side: "below",
-      gap: NAME_GAP,
-    }),
-    { color: P.unknown, alpha: againIn },
-  );
-  // The series the backtest ran on: a rust way from the corrected series to the card, which turns the card's curve
-  // to rust as its words end.
-  link(c.x1 + WAY_PAD, card.y + card.h / 2, left, card.y + card.h / 2, {
-    color: P.unknown,
-    width: WEIGHT,
-    alpha: q * arrive(t, used),
-    draw: { t, at: used },
-  });
-  // The case is the guidelines' illustration.
-  illustrative(q * arrive(t, shown));
-}
+/* The case's charts: the first prices beside the researcher; the corrected series beside its card; the wide chart
+ * under the decisions and the open places. */
+const PRICES = chartOf({ x0: 480, x1: 1080, axis: 620, cy: 480, sy: 0.8 }),
+  USED = chartOf({ x0: 380, x1: 1000, axis: 620, cy: 470, sy: 0.8 }),
+  WIDE = chartOf({ x0: 365, x1: 1605, axis: 665, cy: 505, sy: 1.2 });
 
-/* What the backtest needed and what today's series cannot show. The chart takes the whole stage: the series as first
- * published, the corrected stretch over it in rust and the republication after the decisions. The value each decision
- * needed is an open place above its time, on neither curve: neither the corrected series nor a value the department
- * has not shown it held can stand for it (data.md:72-74, 155-157). */
-// 25 px right of centre (pass r1-11b): the series' lit weight lies left of its middle, and the engine's mass audit read
-// the stage 101 to 106 px left for 3.3 to 3.8 s before the open places came.
-/* The stage's frame and its declared gaps (layout-sheet.md): the chart fills the frame; every other mark stands on a
- * point of the chart, through the layout's `attach`, at the film's name gap or a gap declared here. */
-const THEN_LEFT = 365,
-  THEN_RIGHT = 1605,
-  THEN_AXIS = 665,
-  THEN_CY = 505,
-  THEN_RING = 36, // an open place's diameter
-  THEN_RING_GAP = 48, // the open places' bottoms above both curves
-  THEN_BRACKET_GAP = 26, // the decisions' bracket under the time axis
-  THEN_BRACKET_LEG = 14,
-  THEN_TODAY_GAP = 132, // today's series name right of the last open place
-  WIDE = chartOf({
-    x0: THEN_LEFT,
-    x1: THEN_RIGHT,
-    axis: THEN_AXIS,
-    cy: THEN_CY,
-    sy: 1.2,
-  });
-function thenStage(s, t, q) {
-  if (q <= 0) return;
-  const c = WIDE,
-    [each, available, today, then] = ats(s, ["each-time", "available", "today", "then"]);
-  axes(c, q);
-  correction(c, q, { published: 0.62 });
-  // "The Data Department's work": the published history, one signal from the world, lights in blue as the next stage's
-  // subject is named; the corrected stretch is never lit, since blue is what is observed or recorded. The stage cuts
-  // to the signals on their own words.
-  const lit = at(s, "department"),
-    pulse = Math.sin(Math.PI * Math.min(1, Math.max(0, (t - lit) / 1.2))),
-    [wa, wb] = c.window;
-  for (const part of [c.published(c.x0, wa), c.published(wb, c.x1)])
-    path(part, { color: P.evidence, alpha: q * pulse, width: WEIGHT + 4 * pulse });
-  republication(c, q);
-  const republishedName = L("重新发布", "Republished");
-  nameIn(
-    republishedName,
-    attach(boxAt(c.republished, c.axis - TICK, 0, 2 * TICK), nameBox(republishedName), {
-      side: "below",
-      gap: NAME_GAP,
-    }),
-    { color: P.unknown, alpha: q },
-  );
-  illustrative(q);
-  // The decisions made before the correction, on one gold bracket under the axis, all before the republication. The
-  // bracket and its name come together on 「决策」 / "decisions": with the stage, at the thought's first words, the
-  // name stood more than the film's 1.5 s lead ahead of its word in Chinese, whose clause ends on it (check-picture:zh,
-  // 2026-12-14). The case still gives way as the thought begins, since the stage cuts there (EN-11).
-  const decIn = q * arrive(t, saidAt(s, "decisions", L("决策", "decisions"))),
-    [d0, d1, d2] = c.decisions,
-    bracket = attach(boxAt(d0, c.axis, d2 - d0, 0), box(d2 - d0, THEN_BRACKET_LEG), {
-      side: "below",
-      gap: THEN_BRACKET_GAP,
-    }),
-    under = bracket.y + bracket.h;
+/* The department's work: the readings that gather into a point, the member that runs from it to its tail, the open
+ * places above the decisions, and what hangs from the member: its plumb and datum, its end plate, the record band
+ * under it and the line that leaves it. Each part appears on the word that names or says it. */
+const WORK = {
+  fogX: 360,
+  gatherX: 860,
+  memberX: 860,
+  tailX: 1260,
+  beamY: 430,
+  beamH: 40,
+  plumbX: 1108,
+  datumY: 470,
+  band: { x: 900, y: 520, w: 320, h: 34 },
+  actX: 1290,
+  actTo: 1560,
+};
+function readings(t, alpha) {
+  if (alpha <= 0) return;
   stroke(
     () => {
-      for (const x of c.decisions) {
-        ctx.moveTo(x, bracket.y);
-        ctx.lineTo(x, under);
+      for (let k = 0; k < 16; k++) {
+        ctx.moveTo(WORK.fogX, 320 + k * 15);
+        ctx.lineTo(WORK.gatherX, WORK.beamY);
       }
-      ctx.moveTo(d0, under);
-      ctx.lineTo(d2, under);
     },
-    { color: P.authority, width: WEIGHT, alpha: decIn },
+    { color: P.line, width: 2.5, alpha: alpha * 0.5 },
   );
-  // The name is the bracket's own, not the clause it is spoken under (Decision 3): a string that repeats a spoken
-  // clause is a second copy of the narration, not a name. It hangs from the bracket's middle leg. 「决策时刻」 was
-  // spoken only in the next clause's 「每个决策时刻」, so the bracket's name stood 6 s before its words (check-picture:zh,
-  // 2026-12-14: before-clause at 22.77 s); the bracket holds the decisions, and its clause says 「决策」.
-  const decisionName = L("决策", "Decisions");
-  nameIn(
-    decisionName,
-    attach(boxAt(d1, under), nameBox(decisionName), { side: "below", gap: NAME_GAP }),
-    {
-      color: P.authority,
-      alpha: decIn,
+}
+function band(t, assets) {
+  const b = WORK.band,
+    grown = b.w * ramp(t, assets, 0.5);
+  if (grown <= 0) return;
+  fill(() => ctx.roundRect(b.x, b.y, grown, b.h, 0), { color: P.row });
+  stroke(
+    () => {
+      ctx.moveTo(b.x, b.y);
+      ctx.lineTo(b.x + grown, b.y);
+      ctx.moveTo(b.x, b.y + b.h);
+      ctx.lineTo(b.x + grown, b.y + b.h);
     },
+    { color: P.line, width: WEIGHT },
   );
-  // What each decision needed: a dashed stem from its time to an open place one gap above both curves, drawn as one
-  // mark; the open places' name stands one name gap above the middle one.
-  const rings = c.decisions.map((x) =>
-    attach(boxAt(x, c.top), box(THEN_RING, THEN_RING), { side: "above", gap: THEN_RING_GAP }),
-  );
-  // The open places stand on the first of their own words, 「每个决策时刻」 / "each decision time", or on the name's,
-  // whichever comes first: drawn as one mark, the set is named by the name standing over it, and drawn apart each
-  // place waited for a name that only the set's own name gives it (the frame judge, 2026-12-14: a seat of 3.5 s).
-  const ringIn = q * arrive(t, Math.min(each, available));
-  if (ringIn > 0)
-    stroke(
-      () => {
-        for (const r of rings) {
-          const x = r.x + r.w / 2;
-          ctx.moveTo(x, c.axis);
-          ctx.lineTo(x, r.y + r.h);
-          ctx.moveTo(r.x + r.w, r.y + r.h / 2);
-          ctx.ellipse(x, r.y + r.h / 2, r.w / 2, r.h / 2, 0, 0, Math.PI * 2);
-        }
-      },
-      { color: P.evidence, width: WEIGHT, alpha: ringIn, dash: [8, 7] },
-    );
-  const availableName = L("当时可得", "Available then");
-  // The name arrives with the ring it stands over, whichever of the two words comes first, so neither stands alone.
-  nameIn(
-    availableName,
-    attach(rings[1], nameBox(availableName), { side: "above", gap: NAME_GAP }),
-    {
-      color: P.evidence,
-      alpha: ringIn,
-    },
-  );
-  // Today's corrected series, the whole series as it stands (ink, with its corrected stretch in rust), is named in ink
-  // at the end of the row of open places and joined down to it from the name's middle; the way from it to the open
-  // places is refused, the cross carrying the refusal on a solid way. Decision 3 (design-scene-01-on-its-own-marks):
-  // the name is the drawn series' own, 「更正后的序列」, not the spoken clause 「今天这份更正后的序列」: a name that
-  // repeats the narration's clause is a second copy of it, and the spoken 今天 belongs to the caption.
-  const todayIn = q * arrive(t, today),
-    thenIn = q * arrive(t, then),
-    todayName = L("更正后的序列", "The corrected series"),
-    last = rings[rings.length - 1],
-    todayCell = attach(last, nameBox(todayName), { side: "right", gap: THEN_TODAY_GAP }),
-    // The stem lands on the corrected series after its rust stretch, at least 40 px left of the republication tick: at
-    // the name's centre it fell 6 px above the tick, and the name read as labelling the republication rather than the
-    // series (round-3 m1).
-    hang = Math.max(
-      last.x + last.w + WAY_PAD,
-      Math.min(todayCell.x + todayCell.w / 2, c.republished - 40),
-    ),
-    foot = c.revised(hang, hang)[0][1],
-    from = last.x + last.w + WAY_PAD,
-    to = todayCell.x - WAY_PAD;
-  nameIn(todayName, todayCell, { align: "left", alpha: todayIn });
-  // The stem ends on the series itself: its quiet point is the assertion that this name is this series.
-  link(hang, todayCell.y + todayCell.h + WAY_PAD, hang, foot, {
-    color: P.line,
-    width: WEIGHT,
-    alpha: todayIn,
-    draw: { t, at: today },
+  for (let k = 1; k < 4; k++) {
+    const x = b.x + grown * (k / 4);
+    line(x, b.y + 5, x, b.y + b.h - 5, { color: P.line, width: WEIGHT });
+  }
+}
+function member(t, memberAt, checked, limits) {
+  const m = arrive(t, memberAt);
+  if (m <= 0) return;
+  line(WORK.memberX, WORK.beamY, WORK.tailX, WORK.beamY, {
+    color: P.ink,
+    width: mix(2.5, WORK.beamH, ramp(t, memberAt, 0.5)),
+    alpha: m,
+    cap: "butt",
   });
-  const middle = last.y + last.h / 2;
-  line(from, middle, to, middle, { color: P.line, width: WEIGHT, alpha: thenIn });
-  cross((from + to) / 2, middle, 26, { alpha: thenIn, width: WEIGHT });
+  const dropAt = Math.max(memberAt, checked),
+    dropIn = ramp(t, dropAt, 0.55),
+    datumIn = ramp(t, dropAt + 0.4, 0.5),
+    limitAt = Math.max(dropAt + 0.2, limits),
+    limitIn = ramp(t, limitAt, 0.5);
+  if (dropIn > 0)
+    line(WORK.plumbX, WORK.beamY, WORK.plumbX, WORK.beamY + 40 * dropIn, {
+      color: P.ink,
+      width: 2.5,
+      alpha: m,
+    });
+  if (datumIn > 0)
+    line(
+      WORK.plumbX - 60 * datumIn,
+      WORK.datumY,
+      WORK.plumbX + 60 * datumIn,
+      WORK.datumY,
+      {
+        color: P.line,
+        width: WEIGHT,
+        alpha: m,
+      },
+    );
+  if (limitIn > 0)
+    line(
+      WORK.tailX + 6,
+      WORK.beamY - 28 * limitIn,
+      WORK.tailX + 6,
+      WORK.beamY + 28 * limitIn,
+      {
+        color: P.ink,
+        width: 10,
+        alpha: m * limitIn,
+        cap: "round",
+      },
+    );
 }
 
 scenes["01"] = function (s, t) {
-  const first = voiceCut(s);
-  // What the backtest needed cuts in on its thought's first words, 「回测模拟」 / "The backtest simulates" (EN-11).
-  const needs = at(s, "simulates"),
-    // The department's work cuts in on its signals (Decision 6).
-    work = workCut(s),
-    four = at(s, "guidelines");
-  caseStage(s, t, stageIn(t, first) * stageOut(t, needs));
-  thenStage(s, t, stageIn(t, needs) * stageOut(t, work));
-  workStage(s, t, stageIn(t, work) * stageOut(t, four));
-  fourStage(s, t, stageIn(t, four));
-};
-/* The opening's signature, drawn outside every scene as the cover's and the credits' are (playback.js), at the time,
- * place and opacity the scene gives it, so a check that weighs a scene's marks does not weigh it (the films session,
- * 26 November 20:55). It stands at the title card's place (`TITLE_DY`), which the cover shares. */
-scenes["01"].outside = function (s, t) {
-  // It leaves as the voice begins (it left 0.18 s after 「研究员」 / "researcher", 0.4 to 0.6 s later).
-  const title = stageOut(t, voiceCut(s));
-  if (title > 0) titleSignature(title, title);
+  const shots = sentenceShots(s);
+  if (shots.length !== 8)
+    throw Error(`Scene 01: expected 8 sentences, found ${shots.length}`);
+  const edge = (i) => (i < shots.length ? shots[i].from : null),
+    [
+      researcher,
+      prices,
+      backtest,
+      strong,
+      vendor,
+      corrected,
+      republished,
+      used,
+      illustrativeAt,
+      where,
+      extended,
+      simulates,
+      decisions,
+      eachTime,
+      available,
+      today,
+      then,
+      signals,
+      explained,
+      checked,
+      limits,
+      relied,
+      judgments,
+      assets,
+      actions,
+      guidelines,
+      facts,
+      responsibility,
+      action,
+      evidence,
+    ] = ids(s, [
+      "researcher",
+      "prices",
+      "backtest",
+      "strong",
+      "vendor",
+      "corrected",
+      "republished",
+      "used",
+      "illustrative",
+      "where",
+      "extended",
+      "simulates",
+      "decisions",
+      "each-time",
+      "available",
+      "today",
+      "then",
+      "signals",
+      "explained",
+      "checked",
+      "limits",
+      "relied",
+      "judgments",
+      "assets",
+      "actions",
+      "guidelines",
+      "facts",
+      "responsibility",
+      "action",
+      "evidence",
+    ]),
+    [wa, wb] = WIDE.window,
+    decX = WIDE.decisions;
+
+  /* S0 · 一位研究员用一份历史价格数据回测一个交易策略，结果看上去很好。 */
+  const voiceCut = s.voice_start - 0.18;
+  if (shot(t, voiceCut, backtest)) {
+    const a = arrive(t, Math.min(researcher, s.voice_start - 0.1)),
+      chartIn = arrive(t, prices - 0.4);
+    personMark(300, 500, { color: P.authority, alpha: a, size: 1.15 });
+    nameText(L("研究员", "Researcher"), 300, 592, { alpha: a });
+    axes(PRICES, chartIn);
+    trace(PRICES.published(), { alpha: chartIn });
+    nameText(L("历史价格", "Historical prices"), PRICES.x0, 380, {
+      align: "left",
+      alpha: arrive(t, prices),
+    });
+  }
+  if (shot(t, backtest, edge(1))) {
+    const chartIn = arrive(t, prices - 0.4);
+    axes(PRICES, chartIn);
+    trace(PRICES.published(), { alpha: chartIn });
+    nameText(L("历史价格", "Historical prices"), PRICES.x0, 380, {
+      align: "left",
+      alpha: arrive(t, prices),
+    });
+    backtestCard(1100, 360, 260, 170, {
+      alpha: arrive(t, backtest),
+      name: 1,
+      on: 0,
+    });
+    nameText(L("看上去很好", "Looks strong"), 1230, 560, {
+      alpha: arrive(t, strong),
+    });
+  }
+  /* S1 · 一家数据供应商不久前更正了这份价格数据，并重新发布。 The vendor's document, then the corrected series. */
+  if (shot(t, shots[1].from, corrected)) {
+    const a = arrive(t, shots[1].from),
+      name = L("数据供应商", "Data vendor"),
+      w = measure(name, LABEL),
+      left = 960 - (58 + 42 + w) / 2;
+    documentMark(left, 450, 58, 74, { color: P.evidence, alpha: a, rows: 2 });
+    nameText(name, left + 58 + 42, 487, { align: "left", alpha: a });
+  }
+  if (shot(t, corrected, edge(2))) {
+    const a = arrive(t, corrected);
+    axes(WIDE, a);
+    correction(WIDE, a, { published: 0.62 });
+    republication(WIDE, arrive(t, republished));
+    nameText(L("更正", "Corrected"), (wa + wb) / 2, 380, {
+      color: P.unknown,
+      alpha: a,
+    });
+    nameText(L("重新发布", "Republished"), WIDE.republished, 706, {
+      color: P.unknown,
+      alpha: arrive(t, republished),
+    });
+  }
+  /* S2 · 研究员用的，正是更正后重新发布的这一份。 The corrected prices, and the backtest that ran on them. */
+  if (shot(t, shots[2].from, edge(3))) {
+    const a = arrive(t, shots[2].from),
+      [ua, ub] = USED.window;
+    axes(USED, a);
+    correction(USED, a, { published: 0.62 });
+    republication(USED, a);
+    backtestCard(1100, 360, 260, 170, { alpha: a, name: 1, on: 1 });
+    link(USED.x1 + 10, 445, 1100, 445, {
+      color: P.unknown,
+      width: WEIGHT,
+      alpha: a,
+    });
+    nameText(L("更正", "Corrected"), (ua + ub) / 2, 380, {
+      color: P.unknown,
+      alpha: a,
+    });
+    nameText(L("重新发布", "Republished"), USED.republished, 660, {
+      color: P.unknown,
+      alpha: a,
+    });
+  }
+  /* S3 · 这是指南里的一个说明性例子，不是记录在案的事件；本片在指南没有讲到的地方作了延伸。 */
+  if (shot(t, shots[3].from, edge(4))) {
+    const first = Math.min(where, extended),
+      second = Math.max(where, extended);
+    backtestCard(1100, 360, 260, 170, {
+      alpha: arrive(t, shots[3].from),
+      name: 1,
+      on: 1,
+      dashed: ramp(t, first, 0.45),
+    });
+    extensionTag(1360, 320, ramp(t, second, 0.4));
+    illustrative(arrive(t, illustrativeAt));
+  }
+  /* S4 · 回测模拟的是更正之前作出的决策，需要的是每个决策时刻研究员可以获得的数值。 The decisions under the series,
+   * then the open places above them. */
+  if (shot(t, shots[4].from, eachTime)) {
+    const a = arrive(t, shots[4].from),
+      decIn = arrive(t, saidAt(s, "decisions", L("决策", "decisions"))),
+      under = WIDE.axis + 26,
+      bottom = under + 14;
+    axes(WIDE, a);
+    trace(WIDE.published(), { alpha: a });
+    stroke(
+      () => {
+        for (const x of decX) {
+          ctx.moveTo(x, under);
+          ctx.lineTo(x, bottom);
+        }
+        ctx.moveTo(decX[0], bottom);
+        ctx.lineTo(decX[2], bottom);
+      },
+      { color: P.authority, width: WEIGHT, alpha: decIn },
+    );
+    nameText(L("决策", "Decisions"), decX[1], bottom + 34, {
+      color: P.authority,
+      alpha: decIn,
+    });
+  }
+  if (shot(t, eachTime, edge(5))) {
+    const a = arrive(t, shots[4].from),
+      ringIn = arrive(t, Math.min(eachTime, available)),
+      ringY = WIDE.top - 48 - 18;
+    axes(WIDE, a);
+    trace(WIDE.published(), { alpha: a });
+    if (ringIn > 0)
+      stroke(
+        () => {
+          for (const x of decX) {
+            ctx.moveTo(x, ringY + 18);
+            ctx.lineTo(x, WIDE.axis);
+            ctx.moveTo(x + 18, ringY);
+            ctx.ellipse(x, ringY, 18, 18, 0, 0, Math.PI * 2);
+          }
+        },
+        { color: P.evidence, width: WEIGHT, alpha: ringIn, dash: [8, 7] },
+      );
+    nameText(L("当时可得", "Available then"), decX[1], ringY - 40, {
+      color: P.evidence,
+      alpha: ringIn,
+    });
+  }
+  /* S5 · 今天这份更正后的序列，不能证明当时能够知道什么。 Today's corrected series, then the way refused. */
+  if (shot(t, shots[5].from, then)) {
+    const a = arrive(t, shots[5].from);
+    axes(WIDE, a);
+    correction(WIDE, a, { published: 0.62 });
+    republication(WIDE, a);
+    nameText(L("更正后的序列", "The corrected series"), 1440, 380, {
+      alpha: arrive(t, today),
+    });
+  }
+  if (shot(t, then, edge(6))) {
+    const leftName = L("更正后的序列", "The corrected series"),
+      rightName = L("当时可得", "Available then"),
+      l = arrive(t, today),
+      r = arrive(t, then);
+    nameText(leftName, 820, 480, { align: "right", alpha: l });
+    nameText(rightName, 1100, 480, { align: "left", alpha: r });
+    const way = Math.min(l, r);
+    line(832, 480, 1088, 480, { color: P.line, width: WEIGHT, alpha: way });
+    cross(960, 480, 26, { alpha: way, width: WEIGHT });
+  }
+  /* S6 · 数据部门的工作，是把现实中的信号，变成能够解释、经得起核查、在明确的限度内可以依靠的判断、数据资产和行动。 */
+  const memberAt = Math.min(explained, judgments);
+  if (shot(t, shots[6].from, signals))
+    nameText(L("数据部门的工作", "The Data Department's work"), 960, 480, {
+      alpha: arrive(t, shots[6].from),
+      color: P.ink,
+      size: LABEL,
+    });
+  if (shot(t, signals, judgments)) {
+    readings(t, arrive(t, signals));
+    nameText(L("信号", "Signals"), 560, 660, {
+      alpha: arrive(t, signals),
+      size: NOTE,
+    });
+    member(t, memberAt, checked, limits);
+  }
+  if (shot(t, judgments, assets)) {
+    readings(t, 1);
+    nameText(L("信号", "Signals"), 560, 660, { alpha: 1, size: NOTE });
+    member(t, memberAt, checked, limits);
+    nameText(L("判断", "Judgments"), 1060, 386, {
+      alpha: arrive(t, judgments),
+    });
+  }
+  if (shot(t, assets, actions)) {
+    readings(t, 1);
+    nameText(L("信号", "Signals"), 560, 660, { alpha: 1, size: NOTE });
+    member(t, memberAt, checked, limits);
+    nameText(L("判断", "Judgments"), 1060, 386, { alpha: 1 });
+    band(t, assets);
+    nameText(L("数据资产", "Data assets"), 1060, 592, {
+      alpha: arrive(t, assets),
+    });
+  }
+  if (shot(t, actions, edge(7))) {
+    member(t, memberAt, checked, limits);
+    nameText(L("判断", "Judgments"), 1060, 386, { alpha: 1 });
+    band(t, assets);
+    nameText(L("数据资产", "Data assets"), 1060, 592, { alpha: 1 });
+    const actIn = ramp(t, actions, 0.5);
+    if (actIn > 0)
+      line(
+        WORK.actX,
+        WORK.beamY,
+        WORK.actX + (WORK.actTo - WORK.actX) * actIn,
+        WORK.beamY,
+        {
+          color: P.line,
+          width: 2.5,
+          alpha: actIn,
+        },
+      );
+    nameText(L("行动", "Actions"), 1425, 386, { alpha: arrive(t, actions) });
+  }
+  /* S7 · 《数据部门工作指南》帮助部门分清事实、责任、行动和证据这四者。 The guidelines' text, then each thing. */
+  if (shot(t, shots[7].from, facts)) {
+    const a = arrive(t, shots[7].from),
+      x0 = 420,
+      w = 1080,
+      shares = [1, 1, 0.92, 0.74, 0.88, 1, 0.62];
+    stroke(
+      () => {
+        shares.forEach((share, i) => {
+          const y = 330 + i * 58;
+          ctx.moveTo(x0, y);
+          ctx.lineTo(x0 + w * share, y);
+        });
+      },
+      { color: P.ink, width: 22, alpha: a },
+    );
+    nameText(
+      L("数据部门工作指南", "Data Department Work Guidelines"),
+      960,
+      740,
+      {
+        alpha: arrive(t, guidelines),
+      },
+    );
+  }
+  if (shot(t, facts, responsibility)) {
+    factMark(960, 470, { alpha: arrive(t, facts), size: 1.3 });
+    nameText(L("事实", "Facts"), 960, 566, {
+      color: P.evidence,
+      alpha: arrive(t, facts),
+    });
+  }
+  if (shot(t, responsibility, action)) {
+    personMark(960, 500, {
+      color: P.authority,
+      alpha: arrive(t, responsibility),
+      size: 1.3,
+    });
+    nameText(L("责任", "Responsibility"), 960, 580, {
+      color: P.authority,
+      alpha: arrive(t, responsibility),
+    });
+  }
+  if (shot(t, action, edge(8))) {
+    const actIn = arrive(t, action);
+    line(560, 480, 900, 480, {
+      color: P.muted,
+      width: 6,
+      alpha: actIn,
+      cap: "butt",
+    });
+    nameText(L("行动", "Action"), 730, 420, { color: P.muted, alpha: actIn });
+    recordMark(1160, 430, 90, 116, { alpha: arrive(t, evidence) });
+    nameText(L("证据", "Evidence"), 1205, 590, {
+      color: P.evidence,
+      alpha: arrive(t, evidence),
+    });
+  }
 };
