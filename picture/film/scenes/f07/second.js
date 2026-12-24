@@ -161,8 +161,8 @@ export function secondShots(s, t, edge) {
       ]),
       noTask = en ? at(s, "no-task") : lowCall;
     // Chinese says the record first; English says the call first, and names the record early in its clause.
-    const record = (g, when) => {
-      const skipped = g * alpha(t, when);
+    const record = (g, when, floor = 0) => {
+      const skipped = g * Math.max(alpha(t, when), floor);
       recordMark(760, 330, 90, 110, { alpha: skipped, rows: 3 });
       nameText(L("必要的记录", "A necessary record"), 805, 480, {
         alpha: skipped,
@@ -191,7 +191,7 @@ export function secondShots(s, t, edge) {
       if (g > 0) record(g, recordAt);
     } else {
       let g = shot(t, edge(8), lowCall);
-      if (g > 0) record(g, toAvoid);
+      if (g > 0) record(g, toAvoid, alpha(t, edge(8)));
       g = shot(t, lowCall, clear);
       if (g > 0) call(g, lowCall);
     }

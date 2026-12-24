@@ -180,7 +180,7 @@ export function firstShots(s, t, edge) {
         SBox = L({ left: 660, top: 550, w: 600, h: 98 }, { left: 700, top: 550, w: 600, h: 98 }),
         my = SBox.top + SBox.h / 2,
         mx = SBox.left + SBox.w / 2,
-        ev = g * alpha(t, evidence);
+        ev = g * Math.max(alpha(t, evidence), alpha(t, edge(2)));
       neededRing(EV.x, EV.y, { alpha: ev, r: 26 });
       nameText(L("证据", "The evidence"), EV.x, EV.y - 54, { alpha: ev });
       link(EV.x, EV.y + 36, EV.x, SBox.top - 4, {

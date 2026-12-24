@@ -207,7 +207,7 @@ scenes["03"] = function (s, t) {
   /* S5 a · 要豁免一项义务，必须在行动之前确立这项权限，并解决所有冲突。 */
   if (shot(t, shots[5].from, conflictWhen)) {
     nameText(L("豁免一项义务", "Waive an obligation"), 960, 410, {
-      alpha: arrive(t, waive),
+      alpha: Math.max(arrive(t, waive), arrive(t, shots[5].from)),
       color: P.unknown,
       size: LABEL,
     });

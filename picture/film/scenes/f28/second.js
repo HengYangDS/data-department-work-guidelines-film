@@ -200,7 +200,7 @@ export function secondShots(s, t, edge) {
       gAt = saidAt(s, "anomaly", L("机制", "mechanisms")),
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
-          a = g * arrive(t, anomaly),
+          a = g * Math.max(arrive(t, anomaly), arrive(t, edge(5))),
           e = g * arrive(t, equated),
           m = g * arrive(t, saidAt(s, "anomaly", L("必须", "must"))),
           c = g * arrive(t, saidAt(s, "anomaly", L("案例", "cases"))),

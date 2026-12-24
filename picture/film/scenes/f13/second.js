@@ -44,7 +44,7 @@ export function secondShots(s, t, edge) {
       [someone, series, feed] = ats(s, ["someone", "corrected-series", "feed"]),
       g = shot(t, edge(3), edge(4));
     if (g > 0) {
-    const lead = g * alpha(t, someone);
+    const lead = g * Math.max(alpha(t, someone), alpha(t, edge(3)));
     illustrative(lead);
     personMark(PERSON.x, PERSON.y, { alpha: lead });
     nameText(L("有人提议", "Someone proposes"), PERSON.x, PERSON.y + 58, {

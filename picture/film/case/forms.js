@@ -101,7 +101,6 @@ export function pageMap(
     nameText(L(zh, english), tile.x + tile.w / 2, tile.y + tile.h / 2, {
       alpha,
       size: NOTE,
-      set: "pages",
     });
   });
 }

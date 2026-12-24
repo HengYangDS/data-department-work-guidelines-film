@@ -126,7 +126,7 @@ export function secondShots(s, t, edge) {
       draw = (g, keys) => {
         const has = (k) => keys.includes(k);
         if (has("score")) {
-          const sc = g * arrive(t, score);
+          const sc = g * Math.max(arrive(t, score), arrive(t, edge(6)));
           scaleMark(COL.work, RULER.top + 50, RULER.bottom + 30, 5, { alpha: sc });
           nameText(L("工作评分", "A work score"), COL.work, 756, { alpha: sc });
         }

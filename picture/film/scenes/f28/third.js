@@ -181,7 +181,7 @@ export function thirdShots(s, t, edge) {
       ]),
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
-          lead = g * arrive(t, Math.min(senior, expert)),
+          lead = g * Math.max(arrive(t, Math.min(senior, expert)), arrive(t, edge(7))),
           named = [g * arrive(t, senior), g * arrive(t, expert)],
           a = g * arrive(t, further),
           m = g * arrive(t, adopted),

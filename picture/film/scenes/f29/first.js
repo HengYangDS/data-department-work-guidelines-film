@@ -47,8 +47,8 @@ export function firstShots(s, t, edge) {
       resolveName = L("解决问题", "Resolve the problem"),
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
-          sh = g * arrive(t, should),
-          r = g * arrive(t, resolve),
+          sh = g * Math.max(arrive(t, should), arrive(t, edge(1))),
+          r = g * Math.max(arrive(t, resolve), arrive(t, edge(1))),
           j = g * arrive(t, test),
           m = g * arrive(t, system);
         if (has("resolve")) {
