@@ -13,8 +13,7 @@ same boards. It passed the gates and the judge but the owner rejected the result
 eight conditions as eight ticks), or removed (scene 11's 委托范围, scene 22's unspoken state names, English scene 23's
 page pointer), and marks remained without their names behind faint recall rows. His words: 「逐句分镜重画」.
 
-The narration is fixed: 29 scenes; 224 sentences in 484 caption lines in zh, 232 in 678 captions in en; 206 thoughts in
-both editions; 103 stage functions.
+The narration is fixed: 29 scenes; 206 spoken sentences in each edition (`build/evidence/redraw-the-picture-shot-by-shot/sentences-{zh,en}.json`); 103 stage functions.
 
 ## Goals / Non-Goals
 
@@ -42,12 +41,14 @@ Within a shot every mark that means something is named while it is on screen: it
 mark with it; when the words move on, the mark and its name leave together. Nothing of an earlier shot is drawn again
 unless this shot names it again. There is no eviction by a count, no name replaced by a ring, a tick or a dot, and no
 faint row recalling a name that has left. If the sentence counts things, the count (a word of the sentence) is the
-name of the marks it counts.
+name of the marks it counts. A name the settled scene carried over from the sentence of the scene before (the case's
+recap) stands in that earlier scene's shot, not in this scene's.
 
 ### Decision 3: content is kept and checked
 
 The names the settled composition drew in a scene (texts.tsv rows of role label, chapter and title, the two tags left
-out) are the catalogue of that scene. Every catalogue name is drawn in a shot of the sentence that says it, and every
+out) are the catalogue of that scene. Every catalogue name is drawn in a shot of the sentence that says it (where that
+sentence stands in another scene, in that scene's shot), and every
 word of the narration that the old picture drew as a name is drawn; the coverage check reports names missing and
 phrases drawn only in part, and both must read zero before a scene is done. A name removed on purpose is removed only by
 the owner's word and recorded here.
@@ -58,7 +59,9 @@ A shot is composed beside its siblings, from the film's own marks (`tile`, `docu
 `gearMark`, `tableMark`, `link`, `cross`, `check`, `force` and the rest) and one of a few structures: a title with up
 to three named marks; a row of up to four named tiles; two sides joined by a way; a short sequence. No structure is
 kept as a board across sentences: each sentence's shot builds what it needs and leaves. A shared helper draws a shot's
-arrival and departure together with its marks' names, so a shot cannot leave a mark behind.
+arrival and departure together with its marks' names, so a shot cannot leave a mark behind. Surveyed before building
+(`tool-survey "sentence shot timing helper"`): no installed tool maps a segment's sentences to words or gates a shot
+on the film's stage cut, so the helper is `picture/film/timing/shots.js`.
 
 ### Decision 5: the review asks the question the count does not
 
@@ -71,5 +74,6 @@ there, as well as whether the shot says the sentence; the owner sees the stills.
 
 - **Short shots.** A sentence can last under a second (zh min 0.99 s); a shot must be readable at its own length, and a picture that carries too much fails the engine's motion and sync gates.
 - **Sub-shots.** A sentence that names more than four things needs sub-shots on its own words; where the words come fast the sub-shot stays simple, showing only the marks those words name, never a board with unnamed rest.
-- **Much more drawing code.** The 103 stage functions become about 224 shots in Chinese and 232 in English; a scene is finished and checked before the next begins, so no scene mixes the old board and the new shots.
+- **Much more drawing code.** The 103 stage functions become about 206 shots in each edition; a scene is finished and
+  checked before the next begins, so no scene mixes the old board and the new shots.
 - **Acceptance is not fully automatic.** Name coverage and partial phrases are checked by script; "every mark is named and nothing is missing" is checked by an independent judge and the owner, who may see what programmatic checks do not.

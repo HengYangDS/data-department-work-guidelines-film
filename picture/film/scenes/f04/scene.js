@@ -1,343 +1,374 @@
-/* 04 authority: what can establish a fact. The facts' column lit, the primary record with its four tags and the
- * analysis traced back to it, the five leads, the two kinds of authority that cannot stand in for each other, the
- * conflict reported, and what the strong result cannot establish. Every change stands on an anchor of the script. */
+/* 04 authority: what can establish a fact. Each spoken sentence is its own shot (design.md, Decision 1): the facts'
+ * column lit, the primary record and its four tags, the analysis traced back to its original basis, the five leads and
+ * the verified facts they are not, the two kinds of authority that cannot stand in for each other, the conflict
+ * reported with the record left whole, and what the strong result cannot establish. Every mark arrives on a word of
+ * its sentence and leaves with the sentence's shot. */
 
 import {
-  chartOf,
   WEIGHT,
   arrive,
-  factMark,
-  personMark,
   authorityColumns,
   backtestCard,
-  builtRule,
   documentMark,
-  extensionTag,
-  force,
   listArrive,
-  miniSeries,
   neededRing,
-  rails,
   recordMark,
   ruleRow,
   saidAt,
+  tableMark,
+  tile,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
-import { box, labelSize, line, measure, stroke } from "filmkit/drawing/strokes.js";
-import { cross } from "../../drawing/symbols.js";
-import { ctx } from "../../canvas.js";
-import { illustrative } from "../../framing/chapters.js";
-import { listLevel } from "../../naming/lists.js";
-import { LEADING, nameText } from "../../naming/names.js";
+import { box, labelSize, line } from "filmkit/drawing/strokes.js";
 import { NOTE } from "filmkit/naming/names.js";
-import { P } from "../../palette.js";
+import { LEADING, nameText } from "../../naming/names.js";
+import { LABEL, P } from "../../palette.js";
 import { L, en } from "filmkit/timeline.js";
 import { at } from "../../timing/anchors.js";
-import { stageIn, stageOut } from "filmkit/timing/stages.js";
+import { cue } from "../../timing/cues.js";
 import { scenes } from "filmkit/scenes/registry.js";
-import { CHART_Q, Q } from "../f03/scene.js";
+import { sentenceShots, shot } from "../../timing/shots.js";
 
 const ids = (s, names) => names.map((v) => at(s, v));
 
-/* The two columns again, the facts' column lit as authority about facts is named. */
-/* The two questions as chapter 2 opened on them, under the strong result, on the same places as 03 (Q); the facts'
- * column lit. */
-function columnsStage(s, t, q) {
-  if (q <= 0) return;
-  miniSeries(CHART_Q, q);
-  backtestCard(Q.cardX, 350 + Q.dy, 260, 170, { alpha: q, name: 0, on: 1, dashed: 1 });
-  extensionTag(Q.cardX + 260, 322 + Q.dy, q);
-  link(CHART_Q.x1 + 8, 435 + Q.dy, Q.cardX, 435 + Q.dy, {
-    color: P.unknown,
-    width: WEIGHT,
-    alpha: q,
-  });
-  nameText(L("看上去很好的结果", "The strong result"), Q.cardX + 130, 548 + Q.dy, { alpha: q });
-  nameText(L("两个问题", "Two questions"), 960, Q.two, { alpha: q });
-  illustrative(q);
-  stroke(
-    () => {
-      ctx.moveTo(960, 530 + Q.dy);
-      ctx.lineTo(960, Q.rail);
-      ctx.moveTo(Q.xs[0], Q.rail);
-      ctx.lineTo(Q.xs[1], Q.rail);
-    },
-    { color: P.line, width: WEIGHT, alpha: q },
-  );
-  authorityColumns(Q.cy, {
-    dividerTop: Q.dividerTop,
-    xs: Q.xs,
-    divider: q * arrive(t, at(s, "what-again")),
-    who: q,
-    act: q,
-    // The right column's question is named again as its words are said again.
-    what: q * arrive(t, at(s, "what-again")),
-    facts: q * arrive(t, at(s, "facts")),
+/* S0 · 事实依据，回答什么能够确立事实。 The facts' column lit: its name, its question and its mark. */
+function factsShot(s, t, leave) {
+  if (!shot(t, null, leave)) return;
+  authorityColumns(430, {
+    xs: [960, 960],
+    divider: 0,
+    act: 0,
+    who: 0,
+    facts: arrive(t, at(s, "facts")),
+    what: arrive(t, at(s, "what-again")),
   });
 }
 
-/* What should establish a fact: the primary record with its four tags; analysis and formal records traced back. */
-/* The stage stands 29 px lower, and the analysis 10 px closer under the tags, than first composed, so the record with
- * its tags' rail alone and the whole keep their boxes within 50 px of y 510 (D-70). */
-const P_DY = 29;
-function primaryStage(s, t, q) {
-  if (q <= 0) return;
-  const [primary, analysis, trace] = ids(s, ["primary", "analysis", "trace"]),
-    lead = q * arrive(t, primary);
-  recordMark(915, 345 + P_DY, 90, 110, { alpha: lead, rows: 3 });
+/* S1 · 应当优先采用原始记录和可以重复的观察，并带上来源、时间、对象和范围。 The force of the rule with the record's
+ * name, then the record on its own, its tags two at a time on their rail as the sentence says them. */
+const PRIMARY = L(
+    "原始记录和可以重复的观察",
+    "Primary records and repeatable observations",
+  ),
+  TAGS = [
+    L("来源", "Source"),
+    L("时间", "Time"),
+    L("对象", "Subject"),
+    L("范围", "Scope"),
+  ],
+  TAG_X = [760, 1160],
+  TAG_Y = 600,
+  TAG_RAIL = 560;
+function recordsShot(s, t, from, to) {
+  const [primary, source, time, subject, scope] = ids(s, [
+      "primary",
+      "source",
+      "time",
+      "subject",
+      "scope",
+    ]),
+    // Both editions name the force last word for word: Chinese opens the sentence with it, English closes it.
+    prefer = cue(s, "优先采用", "should be preferred"),
+    rule = (enter, leave) => {
+      if (shot(t, enter, leave))
+        ruleRow(PRIMARY, 960, 490, arrive(t, enter), {
+          kind: "should",
+          size: LABEL,
+        });
+    };
+  const pair = (gate, anchors, first) => {
+    if (!gate) return;
+    const p = arrive(t, primary);
+    recordMark(915, 320, 90, 110, { alpha: p, rows: 3 });
+    nameText(PRIMARY, 960, 490, { alpha: p });
+    line(TAG_X[0] - 140, TAG_RAIL, TAG_X[1] + 140, TAG_RAIL, {
+      color: P.line,
+      width: WEIGHT,
+      alpha: p,
+    });
+    anchors.forEach((anchor, k) => {
+      const a = arrive(t, anchor),
+        x = TAG_X[k];
+      link(x, TAG_RAIL, x, TAG_RAIL + 12, {
+        color: P.line,
+        width: WEIGHT,
+        alpha: a,
+      });
+      nameText(TAGS[first + k], x, TAG_Y, { alpha: a, size: NOTE });
+    });
+  };
+  if (en) {
+    pair(shot(t, from, subject), [source, time], 0);
+    pair(shot(t, subject, prefer), [subject, scope], 2);
+    rule(prefer, to);
+  } else {
+    rule(from, primary);
+    pair(shot(t, primary, subject), [source, time], 0);
+    pair(shot(t, subject, to), [subject, scope], 2);
+  }
+}
+
+/* S2 · 分析和正式记录，必须能够追溯到原始依据。 The analysis's document and the original basis it links back to, with
+ * the rule of force under them. */
+function analysisShot(s, t, enter, leave) {
+  if (!shot(t, enter, leave)) return;
+  const [analysis, trace] = ids(s, ["analysis", "trace"]),
+    a = arrive(t, analysis),
+    b = arrive(t, trace);
+  documentMark(760, 350, 80, 104, { alpha: a, rows: 2 });
+  nameText(L("分析和正式记录", "Analysis and formal records"), 800, 505, {
+    alpha: a,
+  });
+  tableMark(1160, 374, 90, 60, { alpha: b, rows: 2, cols: 3 });
+  nameText(L("原始依据", "Their original basis"), 1205, 505, { alpha: b });
+  link(844, 402, 1156, 402, {
+    color: P.line,
+    width: WEIGHT,
+    alpha: b,
+    draw: { t, at: trace },
+  });
   ruleRow(
-    L("原始记录和可以重复的观察", "Primary records and repeatable observations"),
+    L("追溯到原始依据", "Trace back to their original basis"),
     960,
-    490 + P_DY,
-    lead,
+    600,
+    b,
     {
-      kind: "should",
+      kind: "must",
       size: 26,
     },
   );
-  const tags = ids(s, ["source", "time", "subject", "scope"]),
-    bracket = lead;
-  // The tags' rail stands with the record, so the stage has its width from its first word.
-  line(520, 526 + P_DY, 1400, 526 + P_DY, { color: P.line, width: WEIGHT, alpha: bracket });
-  [L("来源", "Source"), L("时间", "Time"), L("对象", "Subject"), L("范围", "Scope")].forEach(
-    (name, i) => {
-      const a = q * listArrive(t, tags, i),
-        x = 560 + i * 267;
-      // Each tag's stem is 2 px shorter and its name 2 px lower than first composed (its 10 px clearance).
-      link(x, 526 + P_DY, x, 538 + P_DY, { color: P.line, width: WEIGHT, alpha: a });
-      nameText(name, x, 566 + P_DY, { alpha: a, size: NOTE, set: "tags" });
-    },
-  );
-  const traced = q * arrive(t, analysis);
-  documentMark(730, 590 + P_DY, 60, 76, { alpha: traced, rows: 2 });
-  nameText(L("分析和正式记录", "Analysis and formal records"), 760, 694 + P_DY, {
-    alpha: traced,
-  });
-  const back = q * arrive(t, trace);
-  link(760, 586 + P_DY, 760, 526 + P_DY, {
-    color: P.line,
-    width: WEIGHT,
-    alpha: back,
-    draw: { t, at: trace },
-  });
-  force("must", 822, 628 + P_DY, 32, back);
-  nameText(L("追溯到原始依据", "Trace back to their original basis"), 842, 628 + P_DY, {
-    align: "left",
-    alpha: back,
-    size: NOTE,
-  });
 }
 
-/* Leads, not verified facts: five sources on one rail, gathered as leads, and refused as facts. Fourth pass (rule 3
- * judged over the whole build-up): the five stand in one column on x 960, the rail beside them on their right from the
- * first, so each arrives centred; first set in a row from the left on a rail under them, the first two leaned the
- * stage 250 to 320 px left for 2.7 to 3.5 s. */
-// The boxes are 360 px wide and the rail stands 22 px off them, so the column covers 10% of the band from its first
-// box (filmkit's thin-run limit, rules/balance.mjs RUN_COVER; 300 px wide, it covered 9%).
-const LEAD = { x: 960, w: 360, h: 56, top: 300, pitch: 66, rail: 1162 };
-function leadsStage(s, t, q) {
-  if (q <= 0) return;
-  const items = ids(s, ["account", "cache", "views", "agent-output", "memory"]),
-    [lead, notVerified] = ids(s, ["lead", "not-verified"]),
-    rail = q * arrive(t, items[0]),
-    y = (i) => LEAD.top + i * LEAD.pitch;
-  line(LEAD.rail, y(0) - LEAD.h / 2, LEAD.rail, 692, { color: P.line, width: WEIGHT, alpha: rail });
-  [
+/* S3 · 转述、缓存、派生视图、智能体的输出和记忆，都是线索，不是核实过的事实。 The five sources named on their words,
+ * three then two, then leads refused as verified facts. */
+const LEAD = { x: 960, w: 360, h: 56, top: 350, pitch: 66 },
+  LEADS = [
     L("转述", "Secondhand accounts"),
     L("缓存", "Caches"),
     L("派生视图", "Generated views"),
     L("智能体的输出", "Agent output"),
     L("记忆", "Memory"),
-  ].forEach((name, i) => {
-    const a = q * listArrive(t, items, i);
-    box(LEAD.x - LEAD.w / 2, y(i) - LEAD.h / 2, LEAD.w, LEAD.h, {
-      fill: P.row,
-      stroke: P.line,
-      width: WEIGHT,
-      alpha: a,
+  ];
+function leadsShot(s, t, from, to) {
+  const items = ids(s, ["account", "cache", "views", "agent-output", "memory"]),
+    [lead, notVerified] = ids(s, ["lead", "not-verified"]),
+    y = (i) => LEAD.top + i * LEAD.pitch,
+    row = (i) => {
+      const a = listArrive(t, items, i);
+      box(LEAD.x - LEAD.w / 2, y(i) - LEAD.h / 2, LEAD.w, LEAD.h, {
+        fill: P.row,
+        stroke: P.line,
+        width: WEIGHT,
+        alpha: a,
+      });
+      nameText(LEADS[i], LEAD.x, y(i), { alpha: a, size: NOTE });
+    };
+  if (shot(t, from, items[3])) [0, 1, 2].forEach(row);
+  if (shot(t, items[3], lead)) [3, 4].forEach(row);
+  if (shot(t, lead, to)) {
+    nameText(L("线索", "Leads"), 960, 420, {
+      alpha: arrive(t, lead),
+      size: LABEL,
     });
-    // Each box touches the rail by a short tick, one mark with it.
-    line(LEAD.x + LEAD.w / 2, y(i), LEAD.rail, y(i), { color: P.line, width: WEIGHT, alpha: a });
-    nameText(name, LEAD.x, y(i), { alpha: a, size: NOTE, set: "leads" });
-  });
-  nameText(L("线索", "Leads"), 960, 686, { alpha: q * arrive(t, lead) });
-  ruleRow(L("核实过的事实", "Verified facts"), 960, 756, q * arrive(t, notVerified), {
-    kind: "refused",
-    size: 26,
-  });
+    ruleRow(
+      L("核实过的事实", "Verified facts"),
+      960,
+      540,
+      arrive(t, notVerified),
+      {
+        kind: "refused",
+        size: 26,
+      },
+    );
+  }
 }
 
-/* Neither authority stands in for the other: two refused ways between the columns, each named by the act refused, a
- * phrase of 04.5 without its negation (the cross carries the refusal; design.md, after §12). */
-function neitherStage(s, t, q) {
-  if (q <= 0) return;
-  const [falseTrue, noPermission] = ids(s, ["false-true", "no-permission"]);
-  authorityColumns(420, { divider: q, who: q, act: q, what: q, facts: q });
-  const one = q * arrive(t, falseTrue),
-    two = q * arrive(t, noPermission);
-  link(700, 570, 1220, 570, {
-    color: P.line,
-    width: WEIGHT,
-    alpha: one,
-    draw: { t, at: falseTrue },
-  });
-  cross(960, 570, 26, { alpha: one, width: WEIGHT });
-  nameText(L("让错误的事实变成真的", "Make a false fact true"), 960, 610, {
-    alpha: one,
-    size: NOTE,
-  });
-  link(1220, 670, 700, 670, {
-    color: P.line,
-    width: WEIGHT,
-    alpha: two,
-    draw: { t, at: noPermission },
-  });
-  cross(960, 670, 26, { alpha: two, width: WEIGHT });
-  nameText(L("授予行动的权限", "Grant permission to act"), 960, 710, {
-    alpha: two,
-    size: NOTE,
-  });
+/* S4 · 行动依据不能让错误的事实变成真的；事实证据本身，也不授予行动的权限。 The act's column, then the two things
+ * neither authority can do, each refused on its own words. */
+function authorityShot(s, t, from, to) {
+  const [toAct, falseTrue, noPermission] = ids(s, [
+    "authority-to-act",
+    "false-true",
+    "no-permission",
+  ]);
+  if (shot(t, from, falseTrue))
+    authorityColumns(430, {
+      xs: [960, 960],
+      divider: 0,
+      act: arrive(t, toAct),
+      who: arrive(t, toAct),
+      facts: 0,
+      what: 0,
+    });
+  if (shot(t, falseTrue, to)) {
+    ruleRow(
+      L("让错误的事实变成真的", "Make a false fact true"),
+      960,
+      450,
+      arrive(t, falseTrue),
+      {
+        kind: "refused",
+        size: 26,
+      },
+    );
+    ruleRow(
+      L("授予行动的权限", "Grant permission to act"),
+      960,
+      560,
+      arrive(t, noPermission),
+      {
+        kind: "refused",
+        size: 26,
+      },
+    );
+  }
 }
 
-/* When an authorized request conflicts with verified facts: three rules between two rails, the set the narration
- * states together in one sentence (D-69, rule 2: the rails mean that set). The set stands on the frame's centre line,
- * its rails from y 330 to 690 (rule 3: its box within 50 px of y 510 from its first state). */
-/* When the conflict itself is said: the last word of the Chinese clause, the fifth of the English one. */
-/* Third pass: in Chinese the stage cuts in on 「核实过的事实」, the verified facts the fact mark stands for, about 1 s
- * before 「冲突」 (its name then leads its word by about that much, within the sync audit's 1.5 s), instead of on 「冲突」
- * at the clause's end; the neither stage no longer holds still for 3.97 s on the derived timing (the motion audit's
- * limit is 3.5 s). English names the conflict first and keeps its cut on the clause's first word. */
-const conflictWord = (s) => (en ? at(s, "conflicts") : saidAt(s, "conflicts", "核实过的事实"));
-function conflictStage(s, t, q) {
-  if (q <= 0) return;
-  const [report, noAlter, noSilent] = ids(s, ["report", "no-alter", "no-silent"]),
-    lead = q * arrive(t, conflictWord(s)),
-    rows = [report, noAlter, noSilent];
-  const reportName = L("报告冲突和它的影响", "The conflict and its impact must be reported"),
-    alterName = L("改动记录", "The record must not be altered"),
-    silent = L("默默地当作一方压过了另一方", [
-      "No one may silently act as if either",
-      "authority had overridden the other",
+/* S5 · 经授权的要求和核实过的事实冲突时，必须报告冲突和它的影响，不能改动记录，也不能默默地当作一方压过了另一方。
+ * The two authorities in conflict, then the report and the two prohibitions, each on its own words. */
+function conflictShot(s, t, from, to) {
+  const [report, noAlter, noSilent] = ids(s, [
+      "report",
+      "no-alter",
+      "no-silent",
     ]),
-    // English: the three must rows start on one guide, the block centred on x 960, so their bars share one x; each row
-    // centred on its own, the bars stood at about 650, 738 and 714 px (round 0 of the December edition, EN-16,
-    // 8 December). Chinese has one bar: its other two rules are refusals, each row centred.
-    guide = en
-      ? 960 - Math.max(...[reportName, alterName, ...silent].map((v) => measure(v, 26))) / 2
-      : 960,
-    row = { size: 26, align: L("center", "left") };
-  rails(480, 1440, 330, 690, lead);
-  personMark(780, 382, { color: P.authority, alpha: lead, size: 0.9 });
-  factMark(1140, 386, { alpha: lead });
-  nameText(L("冲突", "Conflicts"), 960, 386, { color: P.unknown, alpha: lead });
-  // With its article, as the two rules under it are whole sentences (the echo-cuts sheet, row 3, D-90); its must bar
-  // stands 24 px before it.
-  ruleRow(reportName, guide, 470, q * listArrive(t, rows, 0), row);
-  ruleRow(alterName, guide, 550, q * listArrive(t, rows, 1), {
-    ...row,
-    kind: L("refused", "must"),
-  });
-  // At the label size as the two rules above it (fourth pass: the English reading saw one set in two sizes). The
-  // English rule is built by the shared builtRule, each authored line centred on x 960 and joining on its words, its
-  // bar growing as the second joins (pass 041a: whole from "No one", its second line stood 1.65 s before its words;
-  // pass 041c: the scene's own copy of the growing bar gave way to the shared one) and ending in the rows' bar form,
-  // as the two rules above it (pass 041d).
-  if (en)
-    builtRule(t, s, ["no-silent", silent], guide, 636, {
-      align: "left",
-      valign: "middle",
-      // As wide as its wider line, so each authored line stands on its own.
-      width: Math.max(...silent.map((v) => measure(v, 26))),
-      size: 26,
-      bar: "row",
-      alpha: q * listLevel(t, rows, 2),
+    conflictAt = saidAt(s, "conflicts", L("冲突", "conflicts")),
+    factsAt = saidAt(s, "conflicts", L("核实过的事实", "verified facts"));
+  if (shot(t, from, report)) {
+    tile(
+      L("经授权的要求", "An authorized request"),
+      620,
+      420,
+      360,
+      arrive(t, from),
+    );
+    tile(
+      L("核实过的事实", "Verified facts"),
+      1300,
+      420,
+      360,
+      arrive(t, factsAt),
+    );
+    nameText(L("冲突", "Conflicts"), 960, 420, {
+      color: P.unknown,
+      alpha: arrive(t, conflictAt),
     });
-  else ruleRow(silent, 960, 636, q * listArrive(t, rows, 2), { kind: "refused", size: 26 });
+  }
+  if (shot(t, report, noAlter))
+    ruleRow(
+      L("报告冲突和它的影响", "The conflict and its impact must be reported"),
+      960,
+      470,
+      arrive(t, report),
+      {
+        kind: "must",
+        size: 26,
+      },
+    );
+  if (shot(t, noAlter, noSilent))
+    ruleRow(
+      L("改动记录", "The record must not be altered"),
+      960,
+      470,
+      arrive(t, noAlter),
+      {
+        kind: L("refused", "must"),
+        size: 26,
+      },
+    );
+  if (shot(t, noSilent, to))
+    ruleRow(
+      L("默默地当作一方压过了另一方", [
+        "No one may silently act as if either",
+        "authority had overridden the other",
+      ]),
+      960,
+      470,
+      arrive(t, noSilent),
+      { kind: L("refused", "must"), size: 26 },
+    );
 }
 
-/* What the strong result cannot establish, and the three things that would: open places, needed and not held. */
+/* S6 · 结果再好，也不能确立当时能够知道什么；要确立这一点，需要更正之前的快照、它的可得时间和更正记录。 The strong
+ * result, what it cannot establish, and the three things needed, each named on its own words. */
 const NEED_X = [620, 960, 1300],
-  KNOW_DY = 12,
-  KNOW_CHART = chartOf({ x0: 560, x1: 1060, axis: 500 + KNOW_DY, cy: 430 + KNOW_DY, sy: 0.4 });
-function knowableStage(s, t, q) {
-  if (q <= 0) return;
-  const [however, cannot] = ids(s, ["however", "cannot-establish"]),
-    lead = q * arrive(t, however);
-  // The case as chapter 2 opened on it: the series and the strong result, 12 px lower (pass r1-11b), so the lifted
-  // Extension tag, its topmost mark, leaves the still box within 50 px of y 510 (it read −52.4).
-  miniSeries(KNOW_CHART, lead);
-  backtestCard(1100, 350 + KNOW_DY, 260, 170, { alpha: lead, name: 0, on: 1, dashed: 1 });
-  extensionTag(1360, 322 + KNOW_DY, lead);
-  link(KNOW_CHART.x1 + 8, 435 + KNOW_DY, 1100, 435 + KNOW_DY, {
-    color: P.unknown,
-    width: WEIGHT,
-    alpha: lead,
-  });
-  illustrative(lead);
-  nameText(L("结果", "The result"), 1230, 552 + KNOW_DY, { alpha: lead });
-  ruleRow(
-    // The cross refuses what the result would establish, so the words carry no negation of their own.
-    L("确立当时能够知道什么", "Establish what was knowable then"),
-    960,
-    // 12 px lower with the case (pass r1-11b), so the series stays more than 90 px over it, an illustration no name names
-    // (filmkit's seat check would read the series as waiting for this name).
-    614 + KNOW_DY,
-    q * arrive(t, cannot),
-    { kind: "refused", size: 26 },
-  );
-  const needs = ids(s, ["snapshot", "avail-time", "history"]),
-    rail = q * arrive(t, at(s, "needs"));
-  // What it needs: one rail as "needs" is said, an open place on it for each thing as it is named.
-  line(NEED_X[0], 728, NEED_X[2], 728, {
-    color: P.line,
-    width: WEIGHT,
-    alpha: rail,
-  });
-  [
+  NEED_RING_Y = 690,
+  NEED_RAIL_Y = 728,
+  NEED_NAME_Y = 766,
+  NEEDS = [
     L("更正之前的快照", "The earlier snapshot"),
     L("它的可得时间", "Its availability time"),
     L("更正记录", "The correction history"),
-  ].forEach((name, i) => {
-    const a = q * listArrive(t, needs, i),
-      x = NEED_X[i];
-    neededRing(x, 690, { alpha: a });
-    nameText(name, x, 766, {
-      color: P.evidence,
-      alpha: a,
-      size: NOTE,
-      set: "needs",
+  ];
+function knowableShot(s, t, from, to) {
+  const [cannot, needs, snapshot, avail, history] = ids(s, [
+    "cannot-establish",
+    "needs",
+    "snapshot",
+    "avail-time",
+    "history",
+  ]);
+  if (shot(t, from, cannot)) {
+    backtestCard(1100, 360, 260, 170, {
+      alpha: arrive(t, from),
+      name: 0,
+      on: 1,
+      dashed: 1,
     });
-    // 「可得时间」 is defined only at 12.2, six and a half minutes on: here a light line says what it means, in the
-    // definition's own words (round 0 of the December edition, F4; the owner's sheet of 9 December, section 4).
-    if (i === 1)
+    nameText(L("结果", "The result"), 1230, 560, { alpha: arrive(t, from) });
+  }
+  if (shot(t, cannot, needs))
+    ruleRow(
+      L("确立当时能够知道什么", "Establish what was knowable then"),
+      960,
+      470,
+      arrive(t, cannot),
+      {
+        kind: "refused",
+        size: 26,
+      },
+    );
+  const place = (gate, count, gloss) => {
+    if (!gate) return;
+    const ats = [snapshot, avail, history];
+    line(NEED_X[0], NEED_RAIL_Y, NEED_X[2], NEED_RAIL_Y, {
+      color: P.line,
+      width: WEIGHT,
+      alpha: arrive(t, needs),
+    });
+    for (let i = 0; i < count; i++) {
+      const a = arrive(t, ats[i]);
+      neededRing(NEED_X[i], NEED_RING_Y, { alpha: a });
+      nameText(NEEDS[i], NEED_X[i], NEED_NAME_Y, {
+        color: P.evidence,
+        alpha: a,
+        size: NOTE,
+        set: "needs",
+      });
+    }
+    if (gloss)
       nameText(
         L("从何时起可以获得", "when it became accessible"),
-        x,
-        766 + labelSize(NOTE) * LEADING,
-        {
-          color: P.muted,
-          alpha: a,
-          size: NOTE,
-        },
+        NEED_X[1],
+        NEED_NAME_Y + labelSize(NOTE) * LEADING,
+        { color: P.muted, alpha: arrive(t, avail), size: NOTE },
       );
-  });
+  };
+  place(shot(t, needs, avail), 1, false);
+  place(shot(t, avail, history), 2, true);
+  place(shot(t, history, to), 3, false);
 }
 
 scenes["04"] = function (s, t) {
-  // The two kinds of authority cut in on 04.5's first words, 「行动依据」 / "Authority to act", the name of the left
-  // column they open with, so the leads do not hold over the thought: cut on "cannot make a false fact true" they held
-  // 1.15 s into it in English (round 0 of the December edition, EN-11).
-  const [primary, account, toAct, however] = ids(s, [
-      "primary",
-      "account",
-      "authority-to-act",
-      "however",
-    ]),
-    conflicts = conflictWord(s);
-  columnsStage(s, t, stageOut(t, primary));
-  primaryStage(s, t, stageIn(t, primary) * stageOut(t, account));
-  leadsStage(s, t, stageIn(t, account) * stageOut(t, toAct));
-  neitherStage(s, t, stageIn(t, toAct) * stageOut(t, conflicts));
-  conflictStage(s, t, stageIn(t, conflicts) * stageOut(t, however));
-  knowableStage(s, t, stageIn(t, however));
+  const shots = sentenceShots(s);
+  if (shots.length !== 7)
+    throw Error(`Scene 04: expected 7 sentences, found ${shots.length}`);
+  const edge = (i) => (i < shots.length ? shots[i].from : null);
+  factsShot(s, t, edge(1));
+  recordsShot(s, t, shots[1].from, edge(2));
+  analysisShot(s, t, shots[2].from, edge(3));
+  leadsShot(s, t, shots[3].from, edge(4));
+  authorityShot(s, t, shots[4].from, edge(5));
+  conflictShot(s, t, shots[5].from, edge(6));
+  knowableShot(s, t, shots[6].from, edge(7));
 };
