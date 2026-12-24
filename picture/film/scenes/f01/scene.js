@@ -26,6 +26,7 @@ import { link } from "../../drawing/links.js";
 import { cross } from "../../drawing/symbols.js";
 import { fill, line, measure, stroke } from "filmkit/drawing/strokes.js";
 import { illustrative } from "../../framing/chapters.js";
+import { titleSignature } from "../../framing/titles.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { nameText } from "../../naming/names.js";
 import { LABEL, P } from "../../palette.js";
@@ -33,9 +34,14 @@ import { L } from "filmkit/timeline.js";
 import { at } from "../../timing/anchors.js";
 import { mix, ramp } from "filmkit/timing/easing.js";
 import { scenes } from "filmkit/scenes/registry.js";
+import { stageOut } from "filmkit/timing/stages.js";
 import { sentenceShots, shot } from "../../timing/shots.js";
 
 const ids = (s, names) => names.map((v) => at(s, v));
+
+/* The opening: the signature stands as the cover until the voice begins, the case's first shot cutting in on the
+ * voice's start, so no word is spoken over the signature alone and the two never stand together. */
+const voiceCut = (s) => s.voice_start - 0.18;
 
 /* The case's charts: the first prices beside the researcher; the corrected series beside its card; the wide chart
  * under the decisions and the open places. */
@@ -218,7 +224,6 @@ scenes["01"] = function (s, t) {
     decX = WIDE.decisions;
 
   /* S0 · 一位研究员用一份历史价格数据回测一个交易策略，结果看上去很好。 */
-  const voiceCut = s.voice_start - 0.18;
   if (shot(t, voiceCut, backtest)) {
     const a = arrive(t, Math.min(researcher, s.voice_start - 0.1)),
       chartIn = arrive(t, prices - 0.4);
@@ -487,4 +492,11 @@ scenes["01"] = function (s, t) {
       alpha: arrive(t, evidence),
     });
   }
+};
+
+/* The opening's signature, drawn outside every scene as the cover's and the credits' are (playback.js), so a check
+ * that weighs a scene's marks does not weigh it; it leaves as the voice begins. */
+scenes["01"].outside = function (s, t) {
+  const title = stageOut(t, voiceCut(s));
+  if (title > 0) titleSignature(title, title);
 };
