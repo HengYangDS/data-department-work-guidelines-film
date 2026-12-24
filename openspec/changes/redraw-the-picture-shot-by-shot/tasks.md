@@ -21,7 +21,9 @@
       light audit runs on the built films in 3.1. Evidence: `shot-plan-01.md` to `shot-plan-06.md`, stills and the
       `m3leg.mjs` / `coverage.mjs` scans in `build/runtime/work/shot-redraw/`, commits a6cdede, 85a73dd, 098d88c and
       those before them for scenes 03 to 05.
-- [ ] 2.3 Redraw scenes 07 to 13 in both editions. Done as 2.2.
+- [x] 2.3 Redraw scenes 07 to 13 in both editions. Done as 2.2. Evidence: `shot-plan-07.md` to
+      `shot-plan-13.md`, stills and the `m3leg.mjs` / `coverage.mjs` scans in `build/runtime/work/shot-redraw/`,
+      commits 874e9e5, b02198b, 6691309, b00c0c3, 01a4d41, 219777e and 270e69b.
 - [ ] 2.4 Redraw scenes 14 to 20 in both editions. Done as 2.2.
 - [ ] 2.5 Redraw scenes 21 to 29 in both editions. Done as 2.2.
 
