@@ -1,0 +1,317 @@
+/* Scene 12, sentences 4 to 6: a missing fact apart from an established timing defect; commitments within the
+ * evidence, with confidence, alternative explanations and the conclusions the data cannot support; the smallest test,
+ * its strong result, the snapshots compared, each value's availability time and the correction history. Each sentence
+ * is one shot; sub-shots cut on a word of the sentence, and names stay in a window of three with one role colour. */
+
+import {
+  WEIGHT,
+  backtestCard,
+  chartOf,
+  correction,
+  extensionTag,
+  force,
+  later,
+  recordMark,
+  trace,
+} from "../../case/objects.js";
+import { ctx } from "../../canvas.js";
+import { link } from "../../drawing/links.js";
+import { box, line, stroke } from "filmkit/drawing/strokes.js";
+import { illustrative } from "../../framing/chapters.js";
+import { beats } from "../../naming/lists.js";
+import { nameText } from "../../naming/names.js";
+import { NOTE } from "filmkit/naming/names.js";
+import { P } from "../../palette.js";
+import { L, en } from "filmkit/timeline.js";
+import { shot } from "../../timing/shots.js";
+import { alpha, ats, widest } from "./parts.js";
+
+export function secondShots(s, t, edge) {
+  // S3 — a missing fact and an established timing defect in two trays, the rule between them under its must bar.
+  {
+    const TRAY = { top: 400, bottom: 564 },
+      h = TRAY.bottom - TRAY.top,
+      [missing, defect, apart] = ats(s, ["missing", "defect", "apart"]),
+      left = (g) => {
+        const a = g * alpha(t, missing);
+        box(560, TRAY.top, 360, h, { stroke: P.line, width: WEIGHT, alpha: a, radius: 10 });
+        // The open ring in ink, so the must bar is the frame's one role colour.
+        stroke(() => ctx.ellipse(740, TRAY.top + 56, 26, 26, 0, 0, Math.PI * 2), {
+          color: P.ink,
+          width: WEIGHT,
+          alpha: a,
+          dash: [8, 7],
+        });
+        nameText(L("事实缺失", "A missing fact"), 740, TRAY.bottom - 36, { alpha: a });
+      },
+      right = (g) => {
+        const a = g * alpha(t, defect);
+        box(1000, TRAY.top, 360, h, { stroke: P.line, width: WEIGHT, alpha: a, radius: 10 });
+        line(1080, TRAY.top + 50, 1280, TRAY.top + 50, { color: P.line, width: WEIGHT, alpha: a });
+        line(1130, TRAY.top + 34, 1130, TRAY.top + 66, { color: P.ink, width: WEIGHT, alpha: a });
+        line(1230, TRAY.top + 34, 1230, TRAY.top + 66, { color: P.ink, width: WEIGHT, alpha: a });
+        nameText(
+          L("已经确立的时间缺陷", ["An established", "timing defect"]),
+          1180,
+          TRAY.bottom - L(36, 48),
+          { alpha: a },
+        );
+      },
+      rule = (g) => {
+        const a = g * alpha(t, apart);
+        line(960, TRAY.top - 12, 960, TRAY.bottom + 12, { color: P.line, width: WEIGHT, alpha: a });
+        force("must", 946, TRAY.top - 32, 28, a);
+      },
+      shots =
+        apart < defect
+          ? [
+              [edge(3), apart, ["L"]],
+              [apart, defect, ["L", "rule"]],
+              [defect, edge(4), ["L", "R", "rule"]],
+            ]
+          : [
+              [edge(3), defect, ["L"]],
+              [defect, apart, ["R"]],
+              [apart, edge(4), ["L", "R", "rule"]],
+            ];
+    shots.forEach(([from, to, keys]) => {
+      const g = shot(t, from, to);
+      if (g <= 0) return;
+      if (keys.includes("L")) left(g);
+      if (keys.includes("R")) right(g);
+      if (keys.includes("rule")) rule(g);
+    });
+  }
+
+  // S4 — commitments under the evidence, and what must be stated: confidence, alternative explanations and the
+  // conclusions the data cannot support. The evidence line and the must bar never share a frame.
+  {
+    const EVIDENCE_Y = 590,
+      COMMIT = L(
+        { x: 700, w: 370, from: 500, name: 510, bar: 1126, told: 1156 },
+        { x: 630, w: 540, from: 430, name: 440, bar: 1196, told: 1226 },
+      ),
+      TOLD_Y = L([616, 658, 700], [600, 642, 698]),
+      TOLD = [
+        L("把握", "Confidence"),
+        L("其他解释", "Alternative explanations"),
+        L("数据支持不了的结论", ["The conclusions the data", "cannot support"]),
+      ],
+      [commitments, evidence, confidence, alternatives, unsupported, state] = ats(s, [
+        "commitments",
+        "evidence",
+        "confidence",
+        "alternatives",
+        "unsupported",
+        "state",
+      ]),
+      commit = (g) => {
+        const c = g * alpha(t, commitments);
+        box(COMMIT.x, 608, COMMIT.w, 96, {
+          fill: P.row,
+          stroke: P.ink,
+          width: WEIGHT,
+          alpha: c,
+          radius: 8,
+        });
+        nameText(
+          L("研究和业务上的承诺", "Research and business commitments"),
+          COMMIT.x + COMMIT.w / 2,
+          656,
+          { alpha: c },
+        );
+      },
+      ev = (g) => {
+        const e = g * alpha(t, evidence);
+        link(COMMIT.from, EVIDENCE_Y, COMMIT.x + COMMIT.w, EVIDENCE_Y, {
+          color: P.evidence,
+          width: WEIGHT,
+          alpha: e,
+          draw: { t, at: evidence },
+          end: false,
+        });
+        nameText(L("证据", "The evidence"), COMMIT.name, EVIDENCE_Y + 36, {
+          align: "left",
+          alpha: e,
+          color: P.evidence,
+        });
+      },
+      bar = (g) =>
+        force(
+          "must",
+          COMMIT.bar,
+          (TOLD_Y[0] + TOLD_Y[2]) / 2 + L(0, 6),
+          L(110, 140),
+          g * alpha(t, state),
+        ),
+      told = (g, i, when) =>
+        nameText(TOLD[i], COMMIT.told, TOLD_Y[i], {
+          align: "left",
+          alpha: g * alpha(t, when),
+          size: NOTE,
+          set: "stated",
+        }),
+      shots = en
+        ? [
+            [edge(4), evidence, ["C"]],
+            [evidence, confidence, ["C", "Ev"]],
+            [confidence, alternatives, ["C", "Ev", 0, confidence]],
+            [alternatives, unsupported, ["Ev", 0, 1, confidence, alternatives]],
+            [unsupported, state, [1, 2, alternatives, unsupported]],
+            [state, edge(5), [1, 2, "bar", alternatives, unsupported]],
+          ]
+        : [
+            [edge(4), evidence, ["C"]],
+            [evidence, state, ["C", "Ev"]],
+            [state, confidence, ["C", "bar"]],
+            [confidence, alternatives, ["C", "bar", 0, confidence]],
+            [alternatives, unsupported, ["C", "bar", 0, 1, confidence, alternatives]],
+            [unsupported, edge(5), ["bar", 0, 1, 2, confidence, alternatives, unsupported]],
+          ];
+    shots.forEach(([from, to, keys]) => {
+      const g = shot(t, from, to);
+      if (g <= 0) return;
+      if (keys.includes("C")) commit(g);
+      if (keys.includes("Ev")) ev(g);
+      if (keys.includes("bar")) bar(g);
+      for (let i = 0; i < 3; i++)
+        if (keys.includes(i)) told(g, i, [confidence, alternatives, unsupported][i]);
+    });
+  }
+
+  // S5 — the smallest test, its strong result, the snapshots compared, each value's availability time and the
+  // correction history. Names stand in a window of three; the card and the revised snapshot carry the rust, the time
+  // line the blue, and they never share a frame.
+  {
+    const TEST_Y = 290,
+      CARD = { top: 330, h: 180, w: L(620, 480) },
+      CARD_GAP = 24,
+      SNAP_TOP = 540,
+      SNAP = [
+        chartOf({ x0: 600, x1: 860, axis: 642, cy: 596, sy: 0.24 }),
+        chartOf({ x0: 1060, x1: 1320, axis: 642, cy: 596, sy: 0.24 }),
+      ],
+      TIME = { left: 520, right: 960, y: 760 },
+      RECORD_X = 1010,
+      [smallest, strong, hindsight, compare, earlier, revised, each, history] = ats(s, [
+        "smallest",
+        "strong",
+        "hindsight-values",
+        "compare",
+        "earlier",
+        "revised",
+        "each-time",
+        "history",
+      ]),
+      items = [
+        ["S", smallest],
+        ["R", strong],
+        ["C", compare],
+        ["E", earlier],
+        ["V", revised],
+        ["T", each],
+        ["H", history],
+      ]
+        .sort((a, b) => a[1] - b[1])
+        .map(([k, when]) => ({ k, when })),
+      draw = (g, vis) => {
+        const has = (k) => vis.includes(k);
+        if (has("S")) {
+          const a = g * alpha(t, smallest),
+            testName = L("最小检验", "The smallest test"),
+            tagW = widest(L("延伸", "Extension"), NOTE) + 32,
+            block = widest(testName) + 16 + tagW,
+            left = 960 - block / 2;
+          illustrative(a);
+          nameText(testName, left, TEST_Y, { align: "left", alpha: a });
+          extensionTag(left + block - tagW, TEST_Y, a, "left");
+        }
+        if (has("R")) {
+          const r = g * alpha(t, strong),
+            resultName = L("好结果", "The strong result"),
+            row = widest(resultName) + CARD_GAP + CARD.w,
+            nameRight = 960 - row / 2 + widest(resultName),
+            cardLeft = nameRight + CARD_GAP,
+            cy = CARD.top + CARD.h / 2;
+          backtestCard(cardLeft, CARD.top, CARD.w, CARD.h, {
+            alpha: r,
+            name: 0,
+            on: 1,
+            rise: CARD.h - 70,
+          });
+          nameText(resultName, nameRight, cy, { align: "right", alpha: r });
+          beats(t, cardLeft + CARD.w / 2, cy, CARD.h / 2 + 14, [hindsight], { alpha: r });
+        }
+        if (has("C")) {
+          const a = g * alpha(t, compare);
+          link(SNAP[0].x1 + 36, SNAP_TOP + 70, SNAP[1].x0 - 36, SNAP_TOP + 70, {
+            width: WEIGHT,
+            alpha: a,
+            draw: { t, at: compare },
+            end: false,
+          });
+          nameText(L("比对", "Compare"), 960, SNAP_TOP + 40, { alpha: a, size: NOTE });
+        }
+        ["E", "V"].forEach((k, i) => {
+          if (!has(k)) return;
+          const c = SNAP[i],
+            when = i === 0 ? earlier : revised,
+            a = g * alpha(t, when);
+          box(c.x0 - 30, SNAP_TOP, 320, 120, {
+            fill: P.row,
+            stroke: P.line,
+            width: WEIGHT,
+            alpha: a,
+            radius: 8,
+          });
+          line(c.x0, c.axis, c.x1, c.axis, { color: P.line, width: WEIGHT, alpha: a });
+          if (i === 0) trace(c.published(c.x0, c.x1), { alpha: a });
+          else correction(c, a, { published: 0.62 });
+          nameText([L("更正前", "Earlier"), L("更正后", "Revised")][i], c.x0 + 130, SNAP_TOP + 148, {
+            alpha: a,
+          });
+        });
+        if (has("T")) {
+          const a = g * alpha(t, each);
+          line(TIME.left, TIME.y, TIME.right, TIME.y, { color: P.line, width: WEIGHT, alpha: a });
+          for (let i = 0; i < 7; i++) {
+            const x = TIME.left + 40 + i * 60;
+            line(x, TIME.y - 16, x, TIME.y + 16, {
+              color: P.evidence,
+              width: WEIGHT,
+              alpha: g * later(t, each, 0.1 * i),
+            });
+          }
+          nameText(
+            L("每个数值的可得时间", "Each value’s availability time"),
+            (TIME.left + TIME.right) / 2,
+            TIME.y + 44,
+            { alpha: a },
+          );
+        }
+        if (has("H")) {
+          const a = g * alpha(t, history);
+          recordMark(RECORD_X, TIME.y - 60, 96, 120, { alpha: a });
+          nameText(L("更正记录", "The correction history"), RECORD_X + 120, TIME.y, {
+            align: "left",
+            alpha: a,
+          });
+        }
+      };
+    items.forEach((it, i) => {
+      const from = i === 0 ? edge(5) : it.when,
+        to = i + 1 < items.length ? items[i + 1].when : null,
+        g = shot(t, from, to);
+      if (g <= 0) return;
+      const vis =
+        it.k === "T"
+          ? ["T"]
+          : it.k === "H"
+            ? ["T", "H"]
+            : items
+                .slice(Math.max(0, i - 2), i + 1)
+                .map((v) => v.k);
+      draw(g, vis);
+    });
+  }
+}
