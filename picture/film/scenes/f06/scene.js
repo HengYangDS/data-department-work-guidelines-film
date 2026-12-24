@@ -211,7 +211,7 @@ function caseStage(s, t) {
       { gap: Math.max(20, L(220, 242) - cellWidth), align: "center" },
     ),
     card = column(
-      "s-card",
+      "s-card-block",
       [
         row("s-tag-row", [{ id: "s-tag", kind: "tag", alpha: lead }], {}),
         row(
