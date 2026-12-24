@@ -1,0 +1,214 @@
+/* Scene 02's drawn parts: the failure card, the nine-function grid, the loop of six moves and the map of the pages.
+ * Shared by the scene's shots, which cut them in and out on the narration's words. */
+
+import { ctx } from "../../canvas.js";
+import {
+  PAGES,
+  WEIGHT,
+  arrive,
+  arriveAt,
+  backtestCard,
+  tileAt,
+} from "../../case/objects.js";
+import { box, stroke } from "filmkit/drawing/strokes.js";
+import { nameText } from "../../naming/names.js";
+import { NOTE } from "filmkit/naming/names.js";
+import { LABEL, P } from "../../palette.js";
+import { L, en } from "filmkit/timeline.js";
+import { ramp } from "filmkit/timing/easing.js";
+
+/* A failure card: the failing thing named on its word, what goes wrong under it on the next. */
+const CARD = { w: L(600, 660), h: 190, cx: 960, cy: 500 };
+export function card(t, alpha, name, nameAt, note, noteAt) {
+  const { w, h, cx, cy } = CARD;
+  box(cx - w / 2, cy - h / 2, w, h, {
+    fill: P.row,
+    stroke: P.line,
+    width: WEIGHT,
+    alpha,
+  });
+  nameText(name, cx, cy - 40, {
+    alpha: alpha * arrive(t, nameAt),
+    size: LABEL,
+    color: P.ink,
+  });
+  nameText(note, cx, cy + 30, {
+    alpha: alpha * arrive(t, noteAt),
+    width: w - 70,
+    size: NOTE,
+    color: P.muted,
+  });
+}
+
+/* The nine functions: six columns along the value chain, three bands across them. */
+export const SIX = [
+  L("信息采集", "Information acquisition"),
+  L("开发生产", "Development and production"),
+  L("分析建模", "Analysis and modeling"),
+  L("数据科学", "Data science"),
+  L("平台工程", "Platform engineering"),
+  L("基础设施", "Infrastructure"),
+];
+export const THREE = [
+  L("范式研究", "Paradigm research"),
+  L("产品治理", "Product governance"),
+  L("运营交付", "Operations and delivery"),
+];
+export const GRID = {
+    left: L(240, 60),
+    right: L(1680, 1860),
+    top: 360,
+    names: 414,
+    base: 470,
+    bandTop: 484,
+    band: 50,
+    pitch: 60,
+    bottom: 650,
+  },
+  PITCH = (GRID.right - GRID.left) / 6,
+  // English's two long names stand at 18 px so each stays inside its own 300 px column.
+  SIX_SIZE = en ? 18 : NOTE,
+  // The six names stand in two waves of three, so the grid never holds more than three of them.
+  COLUMN_MID = L(80.3, 74.0);
+export const colAt = (k, six) =>
+  arriveAt(k < 3 ? six : COLUMN_MID) + 0.15 + 0.25 * (k % 3);
+
+export function columns(alpha) {
+  stroke(
+    () => {
+      for (let k = 0; k <= 6; k++) {
+        ctx.moveTo(GRID.left + k * PITCH, GRID.top);
+        ctx.lineTo(GRID.left + k * PITCH, k % 6 ? GRID.base - 10 : GRID.bottom);
+      }
+    },
+    { color: P.line, width: WEIGHT, alpha },
+  );
+}
+export function bands(alpha, wide, named, t, three) {
+  THREE.forEach((name, k) => {
+    const y = GRID.bandTop + k * GRID.pitch,
+      a = named
+        ? alpha * ramp(t, arriveAt(three) + 0.15 + 0.25 * k, 0.4)
+        : alpha;
+    box(GRID.left, y, GRID.right - GRID.left, GRID.band, {
+      fill: P.row,
+      alpha: named ? alpha : a,
+      radius: 6,
+    });
+    for (const [color, share] of [
+      [P.line, 1 - wide],
+      [P.ink, wide],
+    ])
+      if (share > 0)
+        box(GRID.left, y, GRID.right - GRID.left, GRID.band, {
+          stroke: color,
+          width: WEIGHT,
+          alpha: a * share,
+          radius: 6,
+        });
+    if (named)
+      nameText(name, 960, y + GRID.band / 2, {
+        alpha: a,
+        size: NOTE,
+        set: "three",
+      });
+  });
+}
+
+/* The work's six moves: six open arcs, the backtest at the loop's centre. */
+export const MOVES = [
+  ["frame", L("界定", "Framing")],
+  ["analyse", L("分析", "Analysis")],
+  ["decide", L("决定", "Decision")],
+  ["execute", L("执行", "Execution")],
+  ["verify", L("核验", "Verification")],
+  ["learn", L("学习", "Learning")],
+];
+export const RING = { x: 960, y: 500, r: 240 },
+  angle = (i) => -Math.PI / 2 + (i * Math.PI) / 3;
+export function ring(alpha) {
+  stroke(
+    () => {
+      for (let i = 0; i < 6; i++) {
+        const gap = 0.16;
+        ctx.moveTo(
+          RING.x + RING.r * Math.cos(angle(i) + gap),
+          RING.y + RING.r * Math.sin(angle(i) + gap),
+        );
+        ctx.ellipse(
+          RING.x,
+          RING.y,
+          RING.r,
+          RING.r,
+          0,
+          angle(i) + gap,
+          angle(i + 1) - gap,
+        );
+      }
+    },
+    { color: P.line, width: WEIGHT, alpha },
+  );
+  backtestCard(RING.x - 100, RING.y - 90, 180, 120, {
+    alpha,
+    name: 0,
+    on: 0,
+    rise: 50,
+  });
+}
+export function moveName(i, alpha) {
+  const x = RING.x + RING.r * Math.cos(angle(i)),
+    y = RING.y + RING.r * Math.sin(angle(i)),
+    c = Math.cos(angle(i)),
+    side = c > 0.3 ? "right" : c < -0.3 ? "left" : "center";
+  nameText(
+    MOVES[i][1],
+    side === "right" ? x - 40 : side === "left" ? x + 40 : x,
+    side === "center" ? y - Math.sign(y - RING.y) * 44 : y,
+    {
+      alpha,
+      size: NOTE,
+      align: side,
+      valign: side === "center" ? (y < RING.y ? "top" : "bottom") : "middle",
+      set: "moves",
+    },
+  );
+}
+
+/* The map of the pages: the work question at hand above eight tiles; the pages are named in three waves. */
+export const MAP_Y = 542,
+  WAVES = L([108.7, 109.55, 110.4], [102.7, 103.55, 104.4]);
+export function tiles(boxA, nameA, lit, litAt) {
+  PAGES.forEach(([zh, english], i) => {
+    const tile = tileAt(i, MAP_Y),
+      b = boxA(i),
+      a = nameA(i);
+    if (b > 0) {
+      box(tile.x, tile.y, tile.w, tile.h, {
+        fill: P.row,
+        alpha: b,
+        radius: 10,
+      });
+      const k = i === lit ? litAt : 0;
+      if (k < 1)
+        box(tile.x, tile.y, tile.w, tile.h, {
+          stroke: P.line,
+          width: WEIGHT,
+          alpha: b * (1 - k),
+          radius: 10,
+        });
+      if (k > 0)
+        box(tile.x, tile.y, tile.w, tile.h, {
+          stroke: P.authority,
+          width: WEIGHT,
+          alpha: b * k,
+          radius: 10,
+        });
+    }
+    if (a > 0)
+      nameText(L(zh, english), tile.x + tile.w / 2, tile.y + tile.h / 2, {
+        alpha: a,
+        size: NOTE,
+        set: "pages",
+      });
+  });
+}
