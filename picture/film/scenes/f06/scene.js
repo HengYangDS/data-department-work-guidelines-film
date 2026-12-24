@@ -1,150 +1,160 @@
-/* 06 the stop rule (charter.md:15-19), and the case's stop. Four things that must be clear stand between two rails,
- * each named on its words; "unclear" turns them to open places; who must stop, and the two ways out. Then the case: the
- * researcher holds the result back from the internal report and asks the head of research (an extension). Then only
- * the affected step stops. Every change stands on an anchor of the script. */
+/* 06 the stop rule, declared (charter.md:15-19), and the case's stop. Four things that must be clear stand between two
+ * rails, each named on its words; "unclear" turns them to open places; who must stop, and the two ways out. Then the
+ * case: the researcher holds the result back from the internal report and asks the head of research (an extension).
+ * Then only the affected step stops. Every change stands on an anchor of the script. */
 
-import {
-  WEIGHT,
-  arrive,
-  backtestCard,
-  documentMark,
-  extensionTag,
-  agentMark,
-  gearMark,
-  listArrive,
-  neededRing,
-  personMark,
-  rails,
-  stopMark,
-  opens,
-} from "../../case/objects.js";
-import { ctx } from "../../canvas.js";
-import { link } from "../../drawing/links.js";
-import { stroke } from "filmkit/drawing/strokes.js";
-import { illustrative } from "../../framing/chapters.js";
-import { nameText } from "../../naming/names.js";
+import { declareScene } from "filmkit/layout/declared.js";
+import { measure } from "filmkit/drawing/strokes.js";
 import { NOTE } from "filmkit/naming/names.js";
-import { P } from "../../palette.js";
 import { L } from "filmkit/timeline.js";
+import { scenes } from "filmkit/scenes/registry.js";
+import { LABEL, P } from "../../palette.js";
+import { arrive, listArrive, opens } from "../../case/objects.js";
 import { at } from "../../timing/anchors.js";
 import { clamp } from "filmkit/timing/easing.js";
 import { voiceTime } from "filmkit/timing/pauses.js";
-import { stageIn, stageOut } from "filmkit/timing/stages.js";
-import { scenes } from "filmkit/scenes/registry.js";
+import "../../declared/kinds.js";
+import { placer } from "../../declared/placer.js";
 
 const ids = (s, names) => names.map((v) => at(s, v));
+const word = (id, text, o = {}) => ({ id, kind: "words", text, ...o });
+const row = (id, row, o = {}) => ({ id, row, ...o });
+const column = (id, column, o = {}) => ({ id, column, ...o });
 
-/* The four things that must be clear, the set the narration states together, two by two between two rails in its
- * order, a divider and a rule between them; on "unclear" each gains an open place, a value needed and not held.
- * Members and their Agents, the stop, and the two ways out: ask an authorized person to decide, or escalate. The
- * rails hold the four things only (D-69, rule 2: they mean that set and no longer frame the whole stage); they stand
- * from the scene's first word, so the set has its extent before its members arrive, and the first two members stand
- * either side of x 960, so the set keeps its weight on the centre while it builds (rule 3). */
-// Fourth pass: the four things' board, the row of who stops and the two ways out stand 40, 32 and 32 px lower than in
-// the third pass, so the opening (the board alone, for 4 to 6 s while the four things are said) sits 66 px high, not
-// 106, and 「只要有一项不清楚」 / "Unclear" keeps 10 px from the row under it.
-// Pass r1-11b: 20 px lower again (60), so the board alone, still for 4 to 4.6 s, stands within 50 px of y 510 by the
-// engine's box (it read −66).
-const BOARD_DY = 60;
-const FOUR_AT = [
-  [740, 318 + BOARD_DY],
-  [1180, 318 + BOARD_DY],
-  [740, 432 + BOARD_DY],
-  [1180, 432 + BOARD_DY],
+const FOUR = [
+  L("对象或目标", "The subject or target"),
+  L("权限或决策负责人", "The authority or decision owner"),
+  L("关键事实", "The critical facts"),
+  L("后果", "The consequences"),
 ];
-const LOW = 118;
-function ruleStage(s, t, q) {
-  if (q <= 0) return;
+const RING_GAP = 50 - 12.32 - 22;
+
+function ruleStage(s, t) {
   const things = ids(s, ["target", "owner-q", "critical", "consequences"]),
-    [unclear, members, stop, ask, escalate] = ids(s, [
-      "unclear",
-      "members",
-      "stop",
-      "ask",
-      "escalate",
-    ]),
-    // The set's rails stand on the scene's first word, which is its first thing's.
-    lead = q * Math.max(opens(t, s), arrive(t, things[0])),
-    open = q * arrive(t, unclear);
-  rails(520, 1400, 290 + BOARD_DY, 518 + BOARD_DY, lead, [960]);
-  // The rule between the two rows, its own stroke touching the rails and the divider: one mark with them.
-  stroke(
-    () => {
-      ctx.moveTo(520, 404 + BOARD_DY);
-      ctx.lineTo(1400, 404 + BOARD_DY);
+    [unclear, members, stop, ask, escalate] = ids(s, ["unclear", "members", "stop", "ask", "escalate"]),
+    lead = Math.max(opens(t, s), arrive(t, things[0])),
+    open = arrive(t, unclear),
+    cellWidth = 440,
+    cell = (i) => {
+      const a = listArrive(t, things, i);
+      return column(
+        `r-four-${i}`,
+        [
+          word(`r-name-${i}`, FOUR[i], { size: NOTE, align: "center", cell: cellWidth, width: cellWidth, set: "four", alpha: a }),
+          { id: `r-ring-${i}`, kind: "ring", alpha: Math.min(a, open) },
+        ],
+        { gap: RING_GAP, align: "center" },
+      );
     },
-    { color: P.line, width: WEIGHT, alpha: lead },
-  );
-  [
-    L("对象或目标", "The subject or target"),
-    // One line in English too: its cell is 440 px wide, so the name no longer breaks.
-    L("权限或决策负责人", "The authority or decision owner"),
-    L("关键事实", "The critical facts"),
-    L("后果", "The consequences"),
-  ].forEach((name, i) => {
-    const a = q * listArrive(t, things, i),
-      [x, y] = FOUR_AT[i];
-    nameText(name, x, y, { alpha: a, size: NOTE, set: "four" });
-    neededRing(x, y + 50, { alpha: Math.min(a, open) });
-  });
-  nameText(L("只要有一项不清楚", "Unclear"), 960, 552 + BOARD_DY, {
-    color: P.evidence,
-    alpha: open,
-    size: NOTE,
-  });
-  // Who must stop: members and their Agents, and the stop on the affected action, one row at the centre.
-  // The row's two halves are set by edition, so the English name of the members keeps 10 px from the stop sign.
-  const who = q * arrive(t, members),
-    halted = q * arrive(t, stop),
-    // The English members 40 px further left (pass r1-11b), clear of "Unclear" over them now the board is lower. The
-    // Chinese members 20 px further left and the stop 20 px further right, so 「只要有一项不清楚」 between them over the row
-    // keeps about 30 px from each, not 6 to 10 (the Chinese reading of the 0.35.0 preview, item 7).
-    [px, sx] = L([540, 1115], [440, 1100]);
-  personMark(px, 520 + LOW, { alpha: who });
-  agentMark(px + 76, 524 + LOW, { alpha: who });
-  nameText(L("成员和智能体", "Members and their Agents"), px + 120, 524 + LOW, {
-    align: "left",
-    alpha: who,
-  });
-  stopMark(sx, 524 + LOW, 26, { alpha: halted });
-  nameText(L("停下受影响的行动", "Stop the affected action"), sx + 44, 524 + LOW, {
-    align: "left",
-    alpha: halted,
-  });
-  // Two ways out of the stop, either one: to an authorized person who decides, or up.
-  const asked = q * arrive(t, ask),
-    up = q * arrive(t, escalate),
-    // Fourth pass: each way out ends level with its name, the person's name beside the person, so the stage's foot is
-    // 90 px higher than first composed and the whole stands within 50 px of y 510 once both ways stand.
-    outY = 620 + LOW;
-  link(sx, 556 + LOW, 720, outY - 36, {
-    route: "vhv",
-    width: WEIGHT,
-    alpha: asked,
-    draw: { t, at: ask },
-  });
-  personMark(720, outY, { color: P.authority, alpha: asked });
-  nameText(L("请有权的人决定", "Ask an authorized person to decide"), 760, outY, {
-    align: "left",
-    alpha: asked,
-    size: NOTE,
-  });
-  link(sx, 556 + LOW, sx + 220, outY - 30, {
-    route: "vhv",
-    width: WEIGHT,
-    alpha: up,
-    draw: { t, at: escalate },
-  });
-  // The fork's two outcomes in one size (the English reading of the 0.35.0 preview, finding 7).
-  nameText(L("上报", "Escalate"), sx + 220, outY, { alpha: up, size: NOTE });
+    board = column(
+      "r-board",
+      [
+        row("r-row-1", [cell(0), cell(1)], { gap: 0, align: "center" }),
+        { id: "r-divider", kind: "rule", w: 880, thickness: 4, alpha: lead },
+        row("r-row-2", [cell(2), cell(3)], { gap: 0, align: "center" }),
+      ],
+      { gap: 12.8, align: "center" },
+    ),
+    who = row(
+      "r-who",
+      [
+        row(
+          "r-who-left",
+          [
+            { id: "r-person", kind: "person", alpha: arrive(t, members) },
+            row(
+              "r-who-agent",
+              [
+                { id: "r-agent", kind: "agent", alpha: arrive(t, members) },
+                word("r-who-name", L("成员和智能体", "Members and their Agents"), {
+                  align: "left",
+                  alpha: arrive(t, members),
+                }),
+              ],
+              { gap: 20, align: "center" },
+            ),
+          ],
+          { gap: 28, align: "center" },
+        ),
+        row(
+          "r-who-right",
+          [
+            { id: "r-stop", kind: "stop", r: 26, alpha: arrive(t, stop) },
+            word("r-who-stop", L("停下受影响的行动", "Stop the affected action"), {
+              align: "left",
+              alpha: arrive(t, stop),
+            }),
+          ],
+          { gap: 16, align: "center" },
+        ),
+      ],
+      { gap: L(223, 150), align: "center" },
+    ),
+    out = row(
+      "r-out",
+      [
+        row(
+          "r-out-ask",
+          [
+            { id: "r-decider", kind: "person", color: P.authority, alpha: arrive(t, ask) },
+            word("r-ask", L("请有权的人决定", "Ask an authorized person to decide"), {
+              align: "left",
+              size: NOTE,
+              alpha: arrive(t, ask),
+            }),
+          ],
+          { gap: 16, align: "center" },
+        ),
+        word("r-escalate", L("上报", "Escalate"), { size: NOTE, alpha: arrive(t, escalate) }),
+      ],
+      { gap: L(324, 90), align: "center" },
+    );
+  return {
+    root: column(
+      "06r",
+      [
+        board,
+        word("r-unclear", L("只要有一项不清楚", "Unclear"), {
+          color: P.evidence,
+          size: NOTE,
+          alpha: open,
+        }),
+        who,
+        out,
+      ],
+      { gap: 30, align: "center", y: "centre" },
+    ),
+    links: [
+      {
+        id: "r-to-ask",
+        kind: "way",
+        from: "r-stop",
+        to: "r-decider",
+        fromSide: "bottom",
+        toSide: "top",
+        route: "vhv",
+        alpha: arrive(t, ask),
+        draw: { t, at: ask },
+      },
+      {
+        id: "r-to-up",
+        kind: "way",
+        from: "r-stop",
+        to: "r-escalate",
+        fromSide: "bottom",
+        toSide: "top",
+        route: "vhv",
+        alpha: arrive(t, escalate),
+        draw: { t, at: escalate },
+      },
+    ],
+  };
 }
 
-/* The case (an extension, derivation-2026-11-23.md:222): the researcher cannot say who decides whether the result may be
- * used, holds it back from the department's internal research report, and asks the head of research. Laid out on the
- * centre line: the question at the top between the researcher and the head of research, the result at the centre, the
- * report under it with the way to it refused, so the stage stays balanced as it builds in either language's order. */
-function caseStage(s, t, q) {
-  if (q <= 0) return;
+const VERTICAL_TOP = 23.5,
+  RING_TOP = 328 - 282 - 12.32 - 22;
+
+function caseStage(s, t) {
   const [result, decides, researcher, held, report, head] = ids(s, [
       "result",
       "cannot-say",
@@ -153,126 +163,207 @@ function caseStage(s, t, q) {
       "report",
       "head",
     ]),
-    // The result stands from the stage's first words: named by its own words in Chinese, which say it first, and in
-    // English, which says the researcher first, at most 1.4 s before its own words (fourth pass: on the 0.34.0
-    // timelines English says "the result" 2.0 s after "The researcher", and the card stood 2.0 s early).
-    lead = q * arrive(t, Math.max(L(result, researcher), result - 1.4)),
-    // The English stage stands 28 px further left than first composed, its names being longer on the right, so its
-    // box keeps within 50 px of x 960 (D-70).
-    dx = L(0, -28);
-  // Under 60,000 px², so the card is not read as a form to fill.
-  backtestCard(760 + dx, 444, 440, 136, {
-    alpha: lead,
-    name: 0,
-    on: 1,
-    dashed: 1,
-    rise: 60,
-  });
-  extensionTag(1200 + dx, 416, lead);
-  illustrative(lead);
-  // Named beside the card on the side that balances the stage in each language's order of words.
-  nameText(L("这项结果", "The result"), L(740, 1220) + dx, 512, {
-    align: L("right", "left"),
-    alpha: q * arrive(t, result),
-  });
-  // The question between the researcher and the head of research: who decides, a value not held.
-  const who = q * arrive(t, researcher),
-    asked = q * arrive(t, decides),
-    asks = q * arrive(t, head);
-  // The top row spreads to the width of each language's names. Fourth pass: the English researcher stands 28 px
-  // further right, so the researcher with the card does not hold the box over 90 px left for 1.5 s (1.8 s on the
-  // 0.34.0 timing, once the card came within 1.4 s of "the result").
-  const [left, middle, right] = L([760, 980, 1200], [700, 942, 1222]);
-  personMark(left, 282, { alpha: who });
-  nameText(L("研究员", "The researcher"), left, 342, { alpha: who });
-  link(left + 40, 282, right - 40, 282, {
-    width: WEIGHT,
-    alpha: asks,
-    draw: { t, at: head },
-  });
-  neededRing(middle, 282, { alpha: asked });
-  nameText(L("由谁决定", "Who decides"), middle, 328, {
-    color: P.evidence,
-    alpha: asked,
-    size: NOTE,
-  });
-  personMark(right, 282, { color: P.authority, alpha: asks });
-  nameText(L("研究负责人", "The head of research"), right, 342, {
-    alpha: asks,
-  });
-  // The way from the result down to the report, stopped for now: held back. The stop sign (an action stopped, as in
-  // 06.1), not a cross: the researcher pauses the step until the head of research decides, and refuses nothing; the
-  // words beside a cross may hold no negation, and 「暂不把它写进」 holds one.
-  const back = q * arrive(t, held),
-    named = q * arrive(t, report);
-  link(980 + dx, 596, 980 + dx, 694, {
-    width: WEIGHT,
-    alpha: back,
-    draw: { t, at: held },
-  });
-  stopMark(980 + dx, 645, 18, { alpha: back });
-  nameText(L("暂不把它写进", "Held back"), 1010 + dx, 645, {
-    align: "left",
-    color: P.muted,
-    alpha: back,
-    size: NOTE,
-  });
-  documentMark(930 + dx, 702, 100, 124, { alpha: named, rows: 4 });
-  nameText(L("部门内部的研究报告", "Internal research report"), 1050 + dx, 764, {
-    align: "left",
-    alpha: named,
-  });
+    lead = arrive(t, Math.max(L(result, researcher), result - 1.4)),
+    who = arrive(t, researcher),
+    asked = arrive(t, decides),
+    asks = arrive(t, head),
+    back = arrive(t, held),
+    named = arrive(t, report),
+    researcherName = L("研究员", "The researcher"),
+    headName = L("研究负责人", "The head of research"),
+    decideName = L("由谁决定", "Who decides"),
+    cellWidth = Math.max(measure(researcherName, LABEL), measure(headName, LABEL), measure(decideName, NOTE)),
+    person = (id, color, alpha) => ({ id, kind: "person", color, alpha }),
+    top = row(
+      "s-top",
+      [
+        column(
+          "s-left",
+          [
+            person("s-researcher", P.ink, who),
+            word("s-researcher-name", researcherName, { align: "center", cell: cellWidth, alpha: who }),
+          ],
+          { gap: VERTICAL_TOP, align: "center" },
+        ),
+        column(
+          "s-middle",
+          [
+            { id: "s-ring", kind: "ring", alpha: asked },
+            word("s-decide", decideName, {
+              color: P.evidence,
+              size: NOTE,
+              align: "center",
+              cell: cellWidth,
+              alpha: asked,
+            }),
+          ],
+          { gap: RING_TOP, align: "center" },
+        ),
+        column(
+          "s-right",
+          [
+            person("s-head", P.authority, asks),
+            word("s-head-name", headName, { align: "center", cell: cellWidth, alpha: asks }),
+          ],
+          { gap: VERTICAL_TOP, align: "center" },
+        ),
+      ],
+      { gap: Math.max(20, L(220, 242) - cellWidth), align: "center" },
+    ),
+    card = column(
+      "s-card",
+      [
+        row("s-tag-row", [{ id: "s-tag", kind: "tag", alpha: lead }], {}),
+        row(
+          "s-card-row",
+          [
+            word("s-result-name", L("这项结果", "The result"), {
+              align: L("right", "left"),
+              alpha: arrive(t, result),
+            }),
+            {
+              id: "s-card",
+              kind: "card",
+              w: 440,
+              h: 136,
+              name: 0,
+              on: 1,
+              dashed: 1,
+              rise: 60,
+              illustrative: true,
+              alpha: lead,
+            },
+          ],
+          { gap: L(20, 48), align: "center" },
+        ),
+      ],
+      { gap: 18, align: "end" },
+    ),
+    heldRow = row(
+      "s-held",
+      [
+        { id: "s-stop", kind: "stop", r: 18, alpha: back },
+        word("s-held-name", L("暂不把它写进", "Held back"), {
+          align: "left",
+          color: P.muted,
+          size: NOTE,
+          alpha: back,
+        }),
+      ],
+      { gap: 30, align: "center" },
+    ),
+    documentRow = row(
+      "s-report",
+      [
+        { id: "s-document", kind: "document", w: 100, h: 124, rows: 4, alpha: named },
+        word("s-report-name", L("部门内部的研究报告", "Internal research report"), {
+          align: "left",
+          alpha: named,
+        }),
+      ],
+      { gap: 18, align: "center" },
+    );
+  return {
+    root: column("06s", [top, card, heldRow, documentRow], { gap: 35, align: "center", y: "centre" }),
+    links: [
+      {
+        id: "s-way",
+        kind: "way",
+        from: "s-researcher",
+        to: "s-head",
+        fromSide: "right",
+        toSide: "left",
+        alpha: asks,
+        draw: { t, at: head },
+      },
+      {
+        id: "s-held-way",
+        kind: "way",
+        from: "s-card",
+        to: "s-document",
+        fromSide: "bottom",
+        toSide: "top",
+        route: "straight",
+        alpha: back,
+        draw: { t, at: held },
+      },
+    ],
+  };
 }
 
-/* Only the affected step stops: the stopped step at the left with its stop sign and its name under it, set apart by a
- * gap in the line; the other authorized work, four steps that do not depend on it, named above them with 「可以继续」 /
- * "May continue", turning on. Nothing that continues stands with the stopped step (the preview, 24 November: 「可以继续」
- * under the stopped gear read as "the affected step may continue"). */
-/* The stopped step and its stretch stand 80 px further right than first composed, so the stage's weight stays within
- * 90 px of x 960 before the other work is named (D-70). */
-const STEP_X = [520, 760, 1000, 1240, 1480];
-function onlyStage(s, t, q) {
-  if (q <= 0) return;
+const STEP_PITCH = 240,
+  GEAR_GAP = 156.8,
+  STOP_TOP = 0,
+  NAME_BELOW = 17.8,
+  LABELS_ABOVE = 20.1,
+  LABEL_GAP = 15.12,
+  TRACK_PAD = 80,
+  TRACK_BREAK = 38;
+
+function onlyStage(s, t) {
   const [affected, others, carry] = ids(s, ["affected", "others", "continue"]),
-    lead = q * arrive(t, affected),
-    named = q * arrive(t, others),
-    going = q * arrive(t, carry);
-  // One stroke: the stopped step's stretch, a gap, then the stretch of the work that goes on.
-  stroke(
-    () => {
-      ctx.moveTo(400, 520);
-      ctx.lineTo(600, 520);
-      ctx.moveTo(680, 520);
-      ctx.lineTo(1600, 520);
-    },
-    { color: P.line, width: WEIGHT, alpha: lead },
-  );
-  // The stopped step, dimmed, with the stop sign touching it; the other four as one mark that turns on the voice clock
-  // once 「可以继续」 / "may continue" is said, so they rest in the quiet after the thought.
-  gearMark(STEP_X[0], 520, 30, { alpha: lead * 0.62 });
-  stopMark(STEP_X[0], 466, 22, { alpha: lead });
-  gearMark(0, 520, 30, {
-    alpha: lead,
-    xs: STEP_X.slice(1),
-    turn: clamp((voiceTime(t) - voiceTime(carry)) / 2.5) * (Math.PI / 4),
-  });
-  nameText(L("受影响的这一步", "The affected step"), STEP_X[0], 594, {
-    alpha: lead,
-  });
-  nameText(L("经过授权的其他工作", "Other authorized work"), 1120, 404, {
-    alpha: named,
-  });
-  nameText(L("可以继续", "May continue"), 1120, 446, {
-    color: P.muted,
-    alpha: going,
-    size: NOTE,
-  });
+    lead = arrive(t, affected),
+    named = arrive(t, others),
+    going = arrive(t, carry),
+    stopped = column(
+      "o-stopped",
+      [
+        column(
+          "o-stop-gear",
+          [
+            { id: "o-stop", kind: "stop", r: 22, alpha: lead },
+            { id: "o-gear-0", kind: "gears", r: 30, n: 1, alpha: lead * 0.62 },
+          ],
+          { gap: STOP_TOP, align: "center" },
+        ),
+        word("o-affected", L("受影响的这一步", "The affected step"), { alpha: lead }),
+      ],
+      { gap: NAME_BELOW, align: "center" },
+    ),
+    othersColumn = column(
+      "o-others",
+      [
+        column(
+          "o-labels",
+          [
+            word("o-others-name", L("经过授权的其他工作", "Other authorized work"), { alpha: named }),
+            word("o-continue", L("可以继续", "May continue"), {
+              color: P.muted,
+              size: NOTE,
+              alpha: going,
+            }),
+          ],
+          { gap: LABEL_GAP, align: "center" },
+        ),
+        {
+          id: "o-gear-1",
+          kind: "gears",
+          r: 30,
+          n: 4,
+          pitch: STEP_PITCH,
+          turn: clamp((voiceTime(t) - voiceTime(carry)) / 2.5) * (Math.PI / 4),
+          alpha: lead,
+        },
+      ],
+      { gap: LABELS_ABOVE, align: "center" },
+    ),
+    root = row("06o", [stopped, othersColumn, { id: "o-track", kind: "track", around: ["o-gear-0", "o-gear-1"], pad: TRACK_PAD, break: { left: "o-gear-0", right: "o-gear-1", gap: TRACK_BREAK }, alpha: lead }], {
+      gap: GEAR_GAP,
+      align: "center",
+      y: "centre",
+    });
+  return { root };
 }
 
-scenes["06"] = function (s, t) {
+scenes["06"] = declareScene((s, t) => {
   const [result, affected] = ids(s, ["result", "affected"]),
     caseAt = L(result, at(s, "researcher"));
-  ruleStage(s, t, stageOut(t, caseAt));
-  caseStage(s, t, stageIn(t, caseAt) * stageOut(t, affected));
-  onlyStage(s, t, stageIn(t, affected));
-};
+  return {
+    placer: placer(),
+    stages: [
+      { close: caseAt, ...ruleStage(s, t) },
+      { open: caseAt, close: affected, ...caseStage(s, t) },
+      { open: affected, ...onlyStage(s, t) },
+    ],
+  };
+});
