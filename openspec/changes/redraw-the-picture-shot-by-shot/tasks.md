@@ -16,8 +16,11 @@
       reference scene, 04, in both editions. Done when its 7 sentence shots read as a reviewable set of stills.
       Evidence: `picture/film/timing/shots.js`, `shot-plan-04.md`, stills and the M3/M4 scan in
       `build/runtime/work/shot-redraw/`; names at reading contrast most 4 and one role colour, zero frames over.
-- [ ] 2.2 Redraw scenes 01 to 06 in both editions. Done when the scene passes the engine's light audit and its stills
-      read.
+- [x] 2.2 Redraw scenes 01 to 06 in both editions. Done when each scene's scan holds names at reading contrast at
+      most 4 and one role colour with zero frames over, its catalogue is covered, and its stills read; the engine's
+      light audit runs on the built films in 3.1. Evidence: `shot-plan-01.md` to `shot-plan-06.md`, stills and the
+      `m3leg.mjs` / `coverage.mjs` scans in `build/runtime/work/shot-redraw/`, commits a6cdede, 85a73dd, 098d88c and
+      those before them for scenes 03 to 05.
 - [ ] 2.3 Redraw scenes 07 to 13 in both editions. Done as 2.2.
 - [ ] 2.4 Redraw scenes 14 to 20 in both editions. Done as 2.2.
 - [ ] 2.5 Redraw scenes 21 to 29 in both editions. Done as 2.2.
