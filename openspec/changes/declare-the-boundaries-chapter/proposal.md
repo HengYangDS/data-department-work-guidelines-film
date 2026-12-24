@@ -9,9 +9,11 @@ lines a thought needs, by the film's picture gates passing unaided, and by the f
 ## What Changes
 
 - `picture/film/scenes/f05/scene.js`, `f06/scene.js` and `f07/scene.js` declare the chapter: each states its marks,
-  their words and their relations and types no position. The hand-written f07 stage modules
-  (`weights.js`, `levels.js`, `review.js`, `case-level.js`, `six.js`) leave; scene 07's seven stages become one
-  declaration in `picture/film/declared/ch07.js`.
+  their words and their relations and types no x or y position. Widths and gaps the hand-written scenes kept as
+  numbers (rail extents, column and cell widths, wrapping widths, gaps) stay in the declaration as relations or
+  spacing. The hand-written f07 stage modules (`weights.js`, `levels.js`, `review.js`, `case-level.js`, `six.js`)
+  leave; scene 07's seven stages become a declaration in `picture/film/declared/ch07-risk.js` and `ch07-case.js`,
+  with shared builders in `declared/build.js`.
 - `picture/film/declared/kinds.js` registers the film's mark kinds through the engine's `defineKind` (names and
   notes, built phrases and rules, person, agent, stop, gears, ring, document, record, seal, balance, card, tag,
   chip, force bar, check, cross, case point, level tile, plate, refused plate and refused name, boxed word, lined

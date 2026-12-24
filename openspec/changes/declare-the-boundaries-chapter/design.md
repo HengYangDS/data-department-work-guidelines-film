@@ -28,14 +28,18 @@ Groups only arrange: they carry no box and draw nothing. Marks that draw from ot
 gaps and aligns the hand-written scenes kept as numbers. Where the hand-written scene placed a name by a coordinate
 (force bar 30 px left of its name, notes in a column 310 px right of the names, level rows whose names, what and
 must columns start at fixed x), the declaration states the same relation: a cell width on the name, a gap between
-the columns. Rails and dividers keep the width the hand-written scenes gave them.
+the columns. Rails and dividers keep the width the hand-written scenes gave them, and some gaps and cell widths
+are computed from the old scenes' x values (for example the review row's left edge or the case's card-to-tile gap).
+The declaration therefore types no x or y, but does state widths and gaps as numbers: that is a departure from
+decision 6's "it types no x, y, width or height" and is recorded as a finding for the trial.
 
 **Stage cuts.** Scene 05 cuts between its two stages at `crossingAt`; scene 06 between its three at
 `L(result, at(s, "researcher"))` and `affected`; scene 07 between its seven at `form`, `levels`, `review`,
 `lowCallCut(s)`, `this-task` and `saidAt(s, "six", L("边界", "boundaries"))`. The engine turns the cut times into
 `stageIn`/`stageOut` as the hand-written scenes did.
 
-**Scene 07's seven stages.** `declared/ch07.js` returns each stage as a tree: weights (three rows between rails,
+**Scene 07's seven stages.** `declared/ch07-risk.js` (weights, form, levels, review) and `declared/ch07-case.js`
+(low call, the case's level, the six boundaries) return each stage as a tree: weights (three rows between rails,
 each a force bar, a name and its notes); form (three documents on one baseline, the title and the duty note);
 levels (three rows of name, what and must rule, between rails, a divider between rows); review (title, read row,
 refused name, who row, cannot row, checks row, replace-note, between rails); low call (record and refused plate on
@@ -57,8 +61,9 @@ release picture (lowest luma PSNR and the frames where it is lowest), the owner 
 release.
 
 **Lines a thought needs.** Non-blank lines of the chapter's declaration (`scenes/f05/scene.js`, `f06/scene.js`,
-`f07/scene.js`, `declared/ch07.js`, `declared/placer.js`) and of the kinds the film adds (`declared/kinds.js`),
-over the chapter's 20 thoughts, against the 1,392 lines (70 a thought) at `v2.0.0`.
+`f07/scene.js`, `declared/build.js`, `declared/ch07-risk.js`, `declared/ch07-case.js`, `declared/placer.js`) and of
+the kinds the film adds (`declared/kinds.js`), over the chapter's 20 thoughts, against the 1,392 lines (70 a thought)
+at `v2.0.0`.
 
 **The pin.** The trial runs on the engine Change's lane by path in `pyproject.toml` and `uv.lock`. The engine
 release that carries the declared form is cut only after the owner's choice; the final commit pins its tag and

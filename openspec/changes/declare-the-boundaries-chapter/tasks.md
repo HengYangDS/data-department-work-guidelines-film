@@ -9,7 +9,7 @@
       the two crossings. Done when both stages draw in zh and en under `yoga` and `kiwi`.
 - [x] 1.3 Declare scene 06 (`scenes/f06/scene.js`): the stop rule, the case's stop and the affected step. Done when
       its three stages draw in zh and en under `yoga` and `kiwi`.
-- [x] 1.4 Declare scene 07 (`scenes/f07/scene.js` on `declared/ch07.js`): the seven stages; remove the hand-written
+- [x] 1.4 Declare scene 07 (`scenes/f07/scene.js` on `declared/ch07-risk.js` and `ch07-case.js`): the seven stages; remove the hand-written
       f07 stage modules. Done when its seven stages draw in zh and en under `yoga` and `kiwi`.
 - [x] 1.5 Take `yoga-layout` 3.2.1 and `@lume/kiwi` 0.4.4 in `package.json` and `package-lock.json`; point
       `pyproject.toml` and `uv.lock` at the engine Change's lane by path for the trial. Done when the film's picture
