@@ -6,9 +6,10 @@
       composition, the names it draws in the scene (roles label, chapter, title; the two tags left out). Done when the
       two lists are recorded for all 29 scenes in `build/evidence/redraw-the-picture-shot-by-shot/`.
       Evidence: `sentences-{zh,en}.json`, `names-baseline-{zh,en}.json` (29 scenes each).
-- [ ] 1.2 Write the shot plan of each scene: for each sentence its shot, its sub-shots where it names more than four
+- [x] 1.2 Write the shot plan of each scene: for each sentence its shot, its sub-shots where it names more than four
       things, the names (at most four in any frame) and the marks. Done when every sentence of both editions has a plan
-      whose names cover the catalogue of 1.1.
+      whose names cover the catalogue of 1.1. Evidence: `shot-plan-01.md` to `shot-plan-29.md` in
+      `build/evidence/redraw-the-picture-shot-by-shot/`.
 
 ## 2. Shot grammar and the redraw
 
@@ -27,7 +28,9 @@
 - [x] 2.4 Redraw scenes 14 to 20 in both editions. Done as 2.2. Evidence: `shot-plan-14.md` to
       `shot-plan-20.md`, stills and the `m3leg.mjs` / `coverage.mjs` scans in `build/runtime/work/shot-redraw/`,
       commits af8f327, 4efb9b8, 0298296, 7315291, c8af329, b61c656 and 3975765.
-- [ ] 2.5 Redraw scenes 21 to 29 in both editions. Done as 2.2.
+- [x] 2.5 Redraw scenes 21 to 29 in both editions. Done as 2.2. Evidence: `shot-plan-21.md` to `shot-plan-29.md`,
+      stills and the `m3leg.mjs` / `coverage.mjs` scans in `build/runtime/work/shot-redraw/`, commits c696fd0, 69bc6e6,
+      752a5b5, df063ba, 45c611a, b270062, 2d0abb7, 7233156 and 26aa006.
 
 ## 3. Verification and the owner's eye
 
