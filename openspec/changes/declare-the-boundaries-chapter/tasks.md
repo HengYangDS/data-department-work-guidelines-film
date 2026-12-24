@@ -30,7 +30,7 @@
 
 ## 4. Measures
 
-- [ ] 4.1 Count the lines a thought needs: non-blank lines of the chapter's declaration and the film's added kinds
+- [x] 4.1 Count the lines a thought needs: non-blank lines of the chapter's declaration and the film's added kinds
       over the 20 thoughts, against 1,392 (70 a thought) at `v2.0.0`. Done when the count is recorded beside the
       baseline.
 

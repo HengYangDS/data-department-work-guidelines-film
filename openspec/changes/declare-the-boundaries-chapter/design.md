@@ -63,7 +63,8 @@ release.
 **Lines a thought needs.** Non-blank lines of the chapter's declaration (`scenes/f05/scene.js`, `f06/scene.js`,
 `f07/scene.js`, `declared/build.js`, `declared/ch07-risk.js`, `declared/ch07-case.js`, `declared/placer.js`) and of
 the kinds the film adds (`declared/kinds.js`), over the chapter's 20 thoughts, against the 1,392 lines (70 a thought)
-at `v2.0.0`.
+at `v2.0.0`. At `fe66a42` the declaration holds 1,679 non-blank lines (84 a thought): 05 263, 06 360, 07 29,
+`build.js` 8, `ch07-risk.js` 284, `ch07-case.js` 271, `placer.js` 3, `kinds.js` 461.
 
 **The pin.** The trial runs on the engine Change's lane by path in `pyproject.toml` and `uv.lock`. The engine
 release that carries the declared form is cut only after the owner's choice; the final commit pins its tag and
