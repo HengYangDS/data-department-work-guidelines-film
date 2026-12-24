@@ -24,7 +24,9 @@
 - [x] 2.3 Redraw scenes 07 to 13 in both editions. Done as 2.2. Evidence: `shot-plan-07.md` to
       `shot-plan-13.md`, stills and the `m3leg.mjs` / `coverage.mjs` scans in `build/runtime/work/shot-redraw/`,
       commits 874e9e5, b02198b, 6691309, b00c0c3, 01a4d41, 219777e and 270e69b.
-- [ ] 2.4 Redraw scenes 14 to 20 in both editions. Done as 2.2.
+- [x] 2.4 Redraw scenes 14 to 20 in both editions. Done as 2.2. Evidence: `shot-plan-14.md` to
+      `shot-plan-20.md`, stills and the `m3leg.mjs` / `coverage.mjs` scans in `build/runtime/work/shot-redraw/`,
+      commits af8f327, 4efb9b8, 0298296, 7315291, c8af329, b61c656 and 3975765.
 - [ ] 2.5 Redraw scenes 21 to 29 in both editions. Done as 2.2.
 
 ## 3. Verification and the owner's eye
