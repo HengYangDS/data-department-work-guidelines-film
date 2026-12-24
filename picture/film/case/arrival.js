@@ -2,10 +2,12 @@
  * inside a pause between thoughts. */
 
 import { luma } from "../drawing/colour.js";
+import { layout } from "../canvas.js";
 import { listLevel } from "../naming/lists.js";
 import { P } from "../palette.js";
 import { ramp } from "filmkit/timing/easing.js";
 import { thoughtEnd, thoughtJoins, voiceTime } from "filmkit/timing/pauses.js";
+import { STAGE_CUT, stageCuts } from "filmkit/timing/stages.js";
 import { pausedAt } from "../timing/pauses.js";
 import { WEIGHT } from "./weight.js";
 
@@ -15,15 +17,28 @@ export const ENTER = 0.4;
  * arrive over the 0.45 s before it, after the chapter card has left; its names still arrive on their own words. */
 export const opens = (t, s) => ramp(t, s.words[0].start - 0.45, ENTER);
 /* A thing arrives on its words: from 0.15 s before them, or, where that would start in the quiet before its thought,
- * from 0.05 s after the thought's first word, so nothing changes in a pause. An entrance that starts within speech is
- * never held back, so a name is never late for its words. */
+ * from 0.05 s after the thought's first word, so nothing changes in a pause. A thing that arrives on a word the scene
+ * cuts its stage on is lit from the cut frame on, where its stage begins: the cut shows it at a share just under the
+ * firm floor, so the frame it enters is lit and it is not yet firm, and it reaches full ink over its entrance. (A
+ * mark that appeared at full ink in its first frame popped: picture.motion, declared cut keeping its stage.) An
+ * entrance that starts within speech is never held back, so a name is never late for its words. */
+const CUT_SHARE = 0.25;
+const cutAt = (at) => {
+  const cut = at + STAGE_CUT;
+  return stageCuts.get(layout.scene)?.has(cut) ? cut : null;
+};
 export const arriveAt = (at) => {
+  const cut = cutAt(at);
+  if (cut !== null) return cut - CUT_SHARE * ENTER;
   const from = at - 0.15;
   for (const [end, next] of thoughtJoins) if (from > end && from < next) return next + 0.05;
   return from;
 };
 /* An entrance over `d` seconds, ENTER unless a stage needs it quicker. */
-export const arrive = (t, at, d = ENTER) => ramp(t, arriveAt(at), d);
+export const arrive = (t, at, d = ENTER) => {
+  const cut = cutAt(at);
+  return ramp(t, cut !== null ? cut - CUT_SHARE * d : arriveAt(at), d);
+};
 /* A thing that follows another's entrance by `delay` seconds of the voice's clock, so that a run of them, or a mark
  * that completes one, waits through a pause between thoughts instead of changing in it. With `whole`, one whose
  * entrance the pause would hold part-way waits whole through it instead, so it never stands faint and still through
