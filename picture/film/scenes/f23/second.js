@@ -188,7 +188,13 @@ export function secondShots(s, t, edge) {
             {
               align: "left",
               valign: "bottom",
-              alpha: g * arrive(t, cue(s, "研究部现有的数据接入流程", "the research team’s existing ingestion")),
+              alpha: g * arrive(
+                t,
+                Math.max(
+                  ingestion,
+                  cue(s, "研究部现有的数据接入流程", "the research team’s existing ingestion"),
+                ),
+              ),
             },
           );
         }

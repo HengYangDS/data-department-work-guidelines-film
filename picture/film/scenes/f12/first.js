@@ -236,7 +236,7 @@ export function firstShots(s, t, edge) {
         });
         if (keys.includes("E")) {
           const l = g * alpha(t, effects),
-            r = g * alpha(t, explain);
+            r = g * alpha(t, Math.max(effects, explain));
           nameText(effName, 960, 690, { alpha: l });
           force("must", 960 - widest(effName) / 2 - 24, 690, 36, r);
         }

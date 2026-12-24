@@ -448,7 +448,7 @@ scenes["02"] = function (s, t) {
     ]) {
       g = shot(t, W[k], k < 2 ? W[k + 1] : edge(9));
       if (g <= 0) continue;
-      const a = g * ramp(t, W[k], 0.3);
+      const a = g * arrive(t, W[k]);
       tiles(
         () => g,
         (i) => (i >= lo && i < hi ? a : 0),

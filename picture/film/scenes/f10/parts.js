@@ -9,10 +9,10 @@ import { LABEL, P } from "../../palette.js";
 import { L } from "filmkit/timeline.js";
 import { ramp } from "filmkit/timing/easing.js";
 import { at } from "../../timing/anchors.js";
-import { arriveAt } from "../../case/arrival.js";
+import { arrive } from "../../case/arrival.js";
 
 export const ats = (s, names) => names.map((v) => at(s, v));
-export const alpha = (t, a) => ramp(t, arriveAt(a), 0.4);
+export const alpha = (t, a) => arrive(t, a, 0.4);
 export const widest = (v, size = LABEL) =>
   Math.max(...[v].flat().map((x) => measure(x, size)));
 

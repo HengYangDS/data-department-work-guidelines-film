@@ -215,7 +215,7 @@ export function firstShots(s, t, edge) {
             align: L("right", "left"),
             alpha: lead,
           });
-        const ok = g * arrive(t, en ? checked : memberAt);
+        const ok = g * arrive(t, checked);
         check(WORK_X + 130, 545, 30, { color: P.ink, alpha: ok, draw: { t, at: checked }, width: WEIGHT });
         if (has("checked"))
           nameText(L("理解并检查过结果", "Has understood and checked the result"), WORK_X + 166, 553, {

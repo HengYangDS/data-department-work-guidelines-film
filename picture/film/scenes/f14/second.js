@@ -62,14 +62,14 @@ export function secondShots(s, t, edge) {
           });
         if (has("owner")) {
           const o = g * alpha(t, owner),
-            w = g * alpha(t, Math.min(back, owner));
+            w = g * alpha(t, owner);
           if (has("scope"))
             link(SCOPE.x + 164, SCOPE.y - 30, OWNER.x, OWNER.y + 34, {
               route: "hv",
               color: P.authority,
               width: WEIGHT,
               alpha: w,
-              draw: { t, at: Math.min(back, owner) },
+              draw: { t, at: owner },
             });
           personMark(OWNER.x, OWNER.y, { color: P.authority, alpha: o });
           force("must", nameRight - widest(ownerName, NOTE) - 24, OWNER.y, 32, o);

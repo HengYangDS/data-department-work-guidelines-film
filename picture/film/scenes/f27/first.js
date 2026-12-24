@@ -165,7 +165,7 @@ export function firstShots(s, t, edge) {
       left = 960 - w - gap / 2,
       spine = left - 24,
       end = 686,
-      draw = (g, keys) => {
+      draw = (g, keys, from) => {
         const has = (k) => keys.includes(k),
           lead = g * arrive(t, items[0]);
         line(spine, rows[0] - h / 2, spine, rows[0] + h / 2 + 10, { color: P.line, width: WEIGHT, alpha: lead });
@@ -178,7 +178,7 @@ export function firstShots(s, t, edge) {
           line(spine, y + h / 2 + 10, right, y + h / 2 + 10, { color: P.line, width: WEIGHT, alpha: a }),
         );
         tiles.forEach((v, i) => {
-          const a = g * listArrive(t, items, i);
+          const a = g * (from === notEvidence && i === 0 ? arrive(t, notEvidence) : listArrive(t, items, i));
           box(xs[i] - widths[i] / 2, ys[i] - h / 2, widths[i], h, {
             fill: P.row,
             stroke: P.line,
@@ -206,7 +206,7 @@ export function firstShots(s, t, edge) {
       ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);
-      if (g > 0) draw(g, keys);
+      if (g > 0) draw(g, keys, from);
     });
   }
 

@@ -65,7 +65,7 @@ export function secondShots(s, t, edge) {
             color: P.muted,
           });
         if (has("gear")) {
-          const r = g * arrive(t, rAt);
+          const r = g * arrive(t, response);
           link(px + 40, py - 10, gx - 44, py - 10, { width: WEIGHT, alpha: r, draw: { t, at: rAt }, end: false });
           gearMark(gx, py - 10, 26, {
             alpha: r,

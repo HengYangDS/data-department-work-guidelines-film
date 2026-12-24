@@ -128,7 +128,7 @@ export function secondShots(s, t, edge) {
             const a = g * arrive(t, writing);
             documentMark(RULE_PAGE.x, RULE_PAGE.y, RULE_PAGE.w, RULE_PAGE.h, { alpha: a, rows: 5 });
             if (has("mustHave")) {
-              sentence(head, [writing, mustHave], 960, RULE_ALONE_Y, g, t, 80);
+              sentence(head, [mustHave, mustHave], 960, RULE_ALONE_Y, g, t, 80);
               force("must", start - 24, RULE_ALONE_Y, 34, g * arrive(t, mustHave));
             } else sentence([head[0]], [writing], 960, RULE_ALONE_Y, g, t);
           }

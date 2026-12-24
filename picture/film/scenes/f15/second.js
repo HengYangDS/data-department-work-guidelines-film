@@ -122,7 +122,7 @@ export function secondShots(s, t, edge) {
             line(TEXT_X + L(270, 395), ry, TEXT_X + (r ? L(470, 500) : 580), ry, {
               color: P.ink,
               width: WEIGHT,
-              alpha: lead * 0.3,
+              alpha: g * arrive(t, partAts[i]) * 0.3,
             });
           }
         });

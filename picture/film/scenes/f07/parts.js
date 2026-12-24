@@ -4,13 +4,13 @@
 import { ctx } from "../../canvas.js";
 import {
   WEIGHT,
-  arriveAt,
+  arrive,
   backtestCard,
   extensionTag,
   force,
   rails,
 } from "../../case/objects.js";
-import { box, stroke } from "filmkit/drawing/strokes.js";
+import { box, fill, stroke } from "filmkit/drawing/strokes.js";
 import { illustrative } from "../../framing/chapters.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
@@ -20,7 +20,7 @@ import { at } from "../../timing/anchors.js";
 import { ramp } from "filmkit/timing/easing.js";
 
 export const ats = (s, names) => names.map((v) => at(s, v));
-export const alpha = (t, a) => ramp(t, arriveAt(a), 0.4);
+export const alpha = (t, a) => arrive(t, a, 0.4);
 
 /* S0: the three weights, one row per sub-shot. */
 export const WEIGHT_Y = [400, 520, 640],
@@ -147,21 +147,16 @@ export function sixGrid(t, g, names = {}) {
       });
   });
 }
-export function railPoints(t, g, reach) {
+export function railPoints(t, a, reach) {
   stroke(
     () => {
       ctx.moveTo(POINT_X[0] - 60, 620);
       ctx.lineTo(POINT_X[3] + 60, 620);
     },
-    { color: P.line, width: WEIGHT, alpha: g },
+    { color: P.line, width: WEIGHT, alpha: a },
   );
-  force("must", POINT_X[0] - 76, 620, 44, g);
+  force("must", POINT_X[0] - 76, 620, 44, a);
   for (let i = 0; i < 4; i++)
-    if (i < reach) {
-      const x = POINT_X[i];
-      ctx.fillStyle = P.ink;
-      ctx.beginPath();
-      ctx.arc(x, 620, 13 * Math.min(1, g), 0, Math.PI * 2);
-      ctx.fill();
-    }
+    if (i < reach)
+      fill(() => ctx.arc(POINT_X[i], 620, 13, 0, Math.PI * 2), { color: P.ink, alpha: a });
 }

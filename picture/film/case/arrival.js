@@ -17,15 +17,27 @@ export const ENTER = 0.4;
  * arrive over the 0.45 s before it, after the chapter card has left; its names still arrive on their own words. */
 export const opens = (t, s) => ramp(t, s.words[0].start - 0.45, ENTER);
 /* A thing arrives on its words: from 0.15 s before them, or, where that would start in the quiet before its thought,
- * from 0.05 s after the thought's first word, so nothing changes in a pause. A thing that arrives on a word the scene
- * cuts its stage on is lit from the cut frame on, where its stage begins: the cut shows it at a share just under the
- * firm floor, so the frame it enters is lit and it is not yet firm, and it reaches full ink over its entrance. (A
- * mark that appeared at full ink in its first frame popped: picture.motion, declared cut keeping its stage.) An
- * entrance that starts within speech is never held back, so a name is never late for its words. */
-const CUT_SHARE = 0.25;
+ * from 0.05 s after the thought's first word, so nothing changes in a pause. An entrance that starts within speech is
+ * never held back, so a name is never late for its words.
+ *
+ * A thing that arrives on a word the scene cuts its stage on is lit from the cut frame on, where its stage begins:
+ * the cut shows it at CUT_SHARE of its ink, held CUT_FLAT seconds so a frame sampled just after the cut stays under
+ * the firm floor (a mark that appeared at firm ink in its first frame popped: picture.motion, declared cut keeping
+ * its stage), then eased to full ink over CUT_RISE. The share is lit enough not to dim the frame (a muted mark at
+ * 0.22 rises 33 levels) and low enough that a structure stroke, whose alpha is raised, stays under the firm floor. */
+const CUT_SHARE = 0.2,
+  CUT_FLAT = 0.02,
+  CUT_RISE = 0.3;
+const ease = (q) => q * q * (3 - 2 * q);
 const cutAt = (at) => {
   const cut = at + STAGE_CUT;
   return stageCuts.get(layout.scene)?.has(cut) ? cut : null;
+};
+const cutArrival = (t, cut, d) => {
+  if (t < cut) return 0;
+  const k = d / ENTER,
+    q = Math.min(1, Math.max(0, (t - cut - CUT_FLAT * k) / (CUT_RISE * k)));
+  return CUT_SHARE + (1 - CUT_SHARE) * ease(q);
 };
 export const arriveAt = (at) => {
   const cut = cutAt(at);
@@ -37,7 +49,7 @@ export const arriveAt = (at) => {
 /* An entrance over `d` seconds, ENTER unless a stage needs it quicker. */
 export const arrive = (t, at, d = ENTER) => {
   const cut = cutAt(at);
-  return ramp(t, cut !== null ? cut - CUT_SHARE * d : arriveAt(at), d);
+  return cut !== null ? cutArrival(t, cut, d) : ramp(t, arriveAt(at), d);
 };
 /* A thing that follows another's entrance by `delay` seconds of the voice's clock, so that a run of them, or a mark
  * that completes one, waits through a pause between thoughts instead of changing in it. With `whole`, one whose

@@ -383,7 +383,7 @@ scenes["09"] = function (s, t) {
     if (g > 0) {
       const decision = g * arrive(t, goesInto);
       card(g, g);
-      tile("", DECISION.x, DECISION.y, DECISION.w, g, {
+      tile("", DECISION.x, DECISION.y, DECISION.w, decision, {
         h: 96,
         size: LABEL,
         edge: P.authority,

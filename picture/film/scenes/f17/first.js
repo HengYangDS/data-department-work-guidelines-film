@@ -199,7 +199,7 @@ export function firstShots(s, t, edge) {
         if (has("expl"))
           nameText(L("仍标为探索性的", "Kept exploratory"), TEXT_X, mid, { align: "left", alpha: e });
         if (has("rec")) {
-          const advise = g * arrive(t, L(clauseStart(recommend), recommend));
+          const advise = g * arrive(t, recommend);
           let adviseX = TEXT_X;
           for (const piece of L(
             ["建议这次发布", "不含这项历史结果"],

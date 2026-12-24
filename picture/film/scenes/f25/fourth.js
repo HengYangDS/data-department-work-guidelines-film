@@ -73,8 +73,8 @@ export function fourthShots(s, t) {
           fx = CASE.x[2] + CASE.w / 2 + 25;
         [
           [conflict, "目标冲突"],
-          [soon(s, short, conflict), "资源不足"],
-          [soon(s, stall, short), "决定停滞"],
+          [short, "资源不足"],
+          [stall, "决定停滞"],
         ].forEach(([when, name], i) => {
           if (!has("c" + i)) return;
           tile(name, CASE.x[i], CASE.y[i], CASE.w, g * arrive(t, when), {

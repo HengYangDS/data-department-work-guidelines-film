@@ -182,7 +182,8 @@ export function thirdShots(s, t, edge) {
           nameText(ctl, cl + 84, VER.top, { align: "left", alpha: lead });
         }
         if (has("fix")) nameText(L("核验修正", "The correction"), 960 + TITLE, VER.fix, { alpha: f });
-        if (has("bar")) force("must", L(600, 600), VER.tiles, 64, g * arrive(t, Math.max(mustVerify, aAt)));
+        if (has("bar"))
+          force("must", L(600, 600), VER.tiles, 64, g * arrive(t, en ? mustVerify : affected));
         ["t0", "t1"].forEach((k, i) => {
           if (!has(k)) return;
           const [when, name, x] = tiles[i],

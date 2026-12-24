@@ -253,7 +253,7 @@ export function secondShots(s, t, edge) {
         route: "hvh",
         mid: WAY_MID,
         width: WEIGHT,
-        alpha: g,
+        alpha: g * alpha(t, standard),
       });
       nameText(
         L(
@@ -353,7 +353,7 @@ export function secondShots(s, t, edge) {
       const gg = shot(t, align, recheck);
       if (gg > 0) {
         sixGrid(t, gg, { 0: align });
-        railPoints(t, gg, 1);
+        railPoints(t, gg * alpha(t, align), 1);
         nameText(
           L(
             ["在开始时对齐", "对象和成功条件"],
@@ -373,7 +373,7 @@ export function secondShots(s, t, edge) {
       const gg = shot(t, recheck, verifyEnd);
       if (gg > 0) {
         sixGrid(t, gg);
-        railPoints(t, gg, 2);
+        railPoints(t, gg * alpha(t, recheck), 2);
         nameText(
           L(
             ["在重大决定或风险变化时", "重新核对事实、方案和权限"],
@@ -397,7 +397,7 @@ export function secondShots(s, t, edge) {
       const gg = shot(t, verifyEnd, handoff);
       if (gg > 0) {
         sixGrid(t, gg, { 4: verifyEnd, 5: verifyEnd });
-        railPoints(t, gg, 3);
+        railPoints(t, gg * alpha(t, verifyEnd), 3);
         nameText(L("结束时核验", "verify at the end"), POINT_X[2], 660, {
           alpha: gg * alpha(t, verifyEnd),
           size: NOTE,
@@ -409,7 +409,7 @@ export function secondShots(s, t, edge) {
     {
       const gg = shot(t, handoff, null);
       if (gg > 0) {
-        railPoints(t, gg, 4);
+        railPoints(t, gg * alpha(t, handoff), 4);
         nameText(
           L("中断时留下交接", ["leave a handoff", "when interrupted"]),
           POINT_X[3],

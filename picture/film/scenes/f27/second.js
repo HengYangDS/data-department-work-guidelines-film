@@ -373,9 +373,9 @@ export function secondShots(s, t, edge) {
         ["每项要求是否都有", "被验收并使用的结果"],
         ["Every requirement", "has a result that was accepted and used"],
       ),
-      draw = (g, keys) => {
+      draw = (g, keys, from) => {
         const has = (k) => keys.includes(k),
-          lead = g * arrive(t, within),
+          lead = g * arrive(t, from === forB && keys.includes("head") ? forB : within),
           c = g * arrive(t, forC),
           b = g * arrive(t, forB);
         if (has("head")) {
@@ -427,7 +427,7 @@ export function secondShots(s, t, edge) {
       ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);
-      if (g > 0) draw(g, keys);
+      if (g > 0) draw(g, keys, from);
     });
   }
 }

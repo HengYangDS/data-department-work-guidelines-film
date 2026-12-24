@@ -58,7 +58,7 @@ export function thirdShots(s, t, edge) {
       ]),
       chiefAt = cue(s, "首席", "the chief grade"),
       forS = at(s, "for-s"),
-      draw = (g, keys) => {
+      draw = (g, keys, from) => {
         const has = (k) => keys.includes(k),
           lead = g * arrive(t, aAndS),
           n = g * arrive(t, nextGrade),
@@ -71,8 +71,9 @@ export function thirdShots(s, t, edge) {
           nameText(L("本职级", "The member’s grade"), 960, OWN_Y + 52, { alpha: lead, size: NOTE });
         if (has("next")) nameText(L("上一职级", "The next grade"), 960, NEXT.y - 40, { alpha: n, size: NOTE });
         if (has("A")) {
-          letterTile("A", A_X, 270, lead);
-          beats(t, A_X, 270, 46, [forA], { alpha: lead });
+          const aLead = from === twoPieces ? g * arrive(t, twoPieces) : lead;
+          letterTile("A", A_X, 270, aLead);
+          beats(t, A_X, 270, 46, [forA], { alpha: aLead });
         }
         if (has("S")) {
           letterTile("S", S_X, 270, lead);
@@ -135,7 +136,7 @@ export function thirdShots(s, t, edge) {
           ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);
-      if (g > 0) draw(g, keys);
+      if (g > 0) draw(g, keys, from);
     });
   }
 
@@ -148,7 +149,7 @@ export function thirdShots(s, t, edge) {
         "full-cycle",
         "except",
       ]),
-      draw = (g, keys) => {
+      draw = (g, keys, from) => {
         const has = (k) => keys.includes(k),
           r = g * arrive(t, responsibility),
           d = g * arrive(t, delegated),
@@ -162,7 +163,10 @@ export function thirdShots(s, t, edge) {
         if (has("next")) nameText(L("上一职级", "The next grade"), 960, NEXT.y - 40, { alpha: g, size: NOTE });
         gearMark(S_X, NEXT.y, 18, { alpha: r });
         if (has("resp"))
-          nameText(L("一项责任", "A responsibility"), S_X, NEXT.y + 48, { alpha: r, size: NOTE });
+          nameText(L("一项责任", "A responsibility"), S_X, NEXT.y + 48, {
+            alpha: from === fullCycle ? g * arrive(t, fullCycle) : r,
+            size: NOTE,
+          });
         link(S_X, NEXT.y + 76, S_X, 512, {
           color: P.authority,
           width: WEIGHT,
@@ -215,7 +219,7 @@ export function thirdShots(s, t, edge) {
           ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);
-      if (g > 0) draw(g, keys);
+      if (g > 0) draw(g, keys, from);
     });
   }
 

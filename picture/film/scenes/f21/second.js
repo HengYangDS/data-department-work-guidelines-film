@@ -155,11 +155,11 @@ export function secondShots(s, t, edge) {
       reach = rowItems + 68 + Math.max(measure(first, LABEL), measure(secondName, LABEL)) + 24,
       top = L(672, 662),
       bottom = 752,
-      drawRow = (g, keys) => {
+      drawRow = (g, keys, from) => {
         const has = (k) => keys.includes(k),
           lead = g * arrive(t, unknown),
           unproved = g * arrive(t, validity),
-          on = (v) => g * arrive(t, v),
+          on = (v) => g * arrive(t, Math.max(v, from)),
           way = (x1, y1, x2, y2, mid, a, b, end = true) =>
             link(x1, y1, x2, y2, {
               route: "hvh",
@@ -266,7 +266,7 @@ export function secondShots(s, t, edge) {
           ];
     rowShots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);
-      if (g > 0) drawRow(g, keys);
+      if (g > 0) drawRow(g, keys, from);
     });
     tailShots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);

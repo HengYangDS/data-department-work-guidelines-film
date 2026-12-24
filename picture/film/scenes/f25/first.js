@@ -360,7 +360,7 @@ export function firstShots(s, t, edge) {
           });
         }
         if (has("gear")) {
-          const c = g * arrive(t, cAt);
+          const c = g * arrive(t, contain);
           gearMark(fx, L(py, py - 12), 28, {
             alpha: c,
             turn: clamp((voiceTime(t) - voiceTime(arriveAt(cAt))) / 3) * (Math.PI / 2),
