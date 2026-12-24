@@ -209,7 +209,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "filmkit", directory = "/Users/yheng/projects/filmkit-worktrees/20261224-design-scene-layout" }]
+requires-dist = [{ name = "filmkit", directory = "/Users/yheng/projects/filmkit" }]
 
 [package.metadata.requires-dev]
 dev = [
@@ -231,7 +231,7 @@ wheels = [
 
 [[package]]
 name = "filmkit"
-source = { directory = "/Users/yheng/projects/filmkit-worktrees/20261224-design-scene-layout" }
+source = { directory = "/Users/yheng/projects/filmkit" }
 dependencies = [
     { name = "fonttools" },
     { name = "mlx-audio" },
