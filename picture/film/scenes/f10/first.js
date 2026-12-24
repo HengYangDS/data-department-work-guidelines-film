@@ -1,0 +1,153 @@
+/* Scene 10, sentences 1 to 4: the six kinds of statement named one cell at a time; the vendor's date a fact, stated
+ * with its source, subject, time and scope; the hindsight result a hypothesis, stated with the observation that could
+ * refute it; inference, judgment, decision and action, each first with its case statement and then with what is stated
+ * alongside it. Each sentence is one shot; sub-shots cut on a word of the sentence. */
+
+import { WEIGHT, force } from "../../case/objects.js";
+import { link } from "../../drawing/links.js";
+import { nameText } from "../../naming/names.js";
+import { NOTE } from "filmkit/naming/names.js";
+import { P } from "../../palette.js";
+import { L } from "filmkit/timeline.js";
+import { ramp } from "filmkit/timing/easing.js";
+import { shot } from "../../timing/shots.js";
+import { cue } from "../../timing/cues.js";
+import { at } from "../../timing/anchors.js";
+import { blend } from "filmkit/drawing/colour.js";
+import { BOARD, OTHERS, alpha, ats, board, kind, place, widest } from "./parts.js";
+
+export function firstShots(s, t, edge) {
+  // S0 — six kinds of statement, each named in its cell as it is said; then the rule that writing keeps them apart.
+  {
+    const kinds = ats(s, ["fact", "hypothesis", "inference", "judgment", "decision", "action"]),
+      distinct = at(s, "distinct"),
+      heading = L("六种说法", "Six kinds of statement"),
+      top = (g) => {
+        board(t, g);
+        nameText(heading, 960, BOARD.top - 40, {
+          alpha: g * ramp(t, s.words[0].start - 0.45, 0.4),
+        });
+      };
+    let g = shot(t, null, kinds[0]);
+    if (g > 0) top(g);
+    kinds.forEach((when, i) => {
+      g = shot(t, when, i < 5 ? kinds[i + 1] : distinct);
+      if (g <= 0) return;
+      top(g);
+      kind(t, g, i, P.muted, alpha(t, when));
+    });
+    g = shot(t, distinct, edge(1));
+    if (g > 0) {
+      top(g);
+      const apart = L("应当把它们分开", "Should keep them distinct"),
+        a = g * alpha(t, distinct);
+      force("should", 960 - widest(apart, NOTE) / 2 - 24, BOARD.bottom + 33, 32, a);
+      nameText(apart, 960, BOARD.bottom + 33, { color: P.muted, alpha: a, size: NOTE });
+    }
+  }
+
+  // S1 — the vendor's date is a fact, stated with its source, subject, time and scope.
+  {
+    const g = shot(t, edge(1), edge(2));
+    if (g > 0) {
+      const [vendor, isFact, factWith] = ats(s, ["vendor-date", "is-fact", "fact-with"]),
+        [x, top] = place(0);
+      board(t, g);
+      kind(t, g, 0, blend(P.ink, P.evidence, alpha(t, isFact)), alpha(t, vendor));
+      nameText(
+        L("供应商在哪一天重新发布了价格", "The date on which the vendor republished its prices"),
+        x,
+        top + 100,
+        { align: "center", color: P.ink, alpha: g * alpha(t, vendor), size: NOTE },
+      );
+      const rule = top + 190;
+      link(x - 80, rule, x + 80, rule, {
+        width: WEIGHT,
+        alpha: g * alpha(t, factWith),
+        draw: { t, at: factWith },
+        end: false,
+      });
+      nameText(L("来源、对象、时间和范围", "Source, subject, time and scope"), x, rule + 58, {
+        align: "center",
+        color: P.muted,
+        alpha: g * alpha(t, factWith),
+        size: NOTE,
+      });
+    }
+  }
+
+  // S2 — the hindsight result is a hypothesis, stated with the observation that would refute it.
+  {
+    const g = shot(t, edge(2), edge(3));
+    if (g > 0) {
+      const [hindsight, isHypothesis, refute] = ats(s, [
+          "hindsight",
+          "is-hypothesis",
+          "refute",
+        ]),
+        [x, top] = place(1);
+      board(t, g);
+      kind(t, g, 1, blend(P.ink, P.unknown, alpha(t, isHypothesis)), alpha(t, hindsight));
+      nameText(
+        L(
+          "好结果来自事后才知道的数值",
+          "The strong result comes from values known only in hindsight",
+        ),
+        x,
+        top + 100,
+        { align: "center", color: P.ink, alpha: g * alpha(t, hindsight), size: NOTE },
+      );
+      const rule = top + 190;
+      link(x - 80, rule, x + 80, rule, {
+        width: WEIGHT,
+        alpha: g * alpha(t, refute),
+        draw: { t, at: refute },
+        end: false,
+      });
+      nameText(L("什么观察能推翻它", "The observation that could refute it"), x, rule + 58, {
+        align: "center",
+        color: P.muted,
+        alpha: g * alpha(t, refute),
+        size: NOTE,
+      });
+    }
+  }
+
+  // S3 — inference, judgment, decision and action: each cell first shows its kind with the case's statement, then, at
+  // the picture's pace, its kind with what is stated alongside it.
+  {
+    const kinds2 = ats(s, ["inference-2", "judgment-2", "decision-2", "action-2"]),
+      listed = cue(s, "各要带上什么", "what to state"),
+      B = Math.max(listed, kinds2[3] + 0.55),
+      pace = (edge(4) - B) / 4;
+    const cell = (k, g, a) => {
+      const j = k + 2,
+        [x, top] = place(j);
+      board(t, g);
+      kind(t, g, j, P.muted, a);
+      return [x, top + 100];
+    };
+    kinds2.forEach((when, k) => {
+      const g = shot(t, when, k < 3 ? kinds2[k + 1] : B);
+      if (g <= 0) return;
+      const [x, y] = cell(k, g, alpha(t, when));
+      nameText(OTHERS[k].statement, x, y, {
+        align: "center",
+        color: P.ink,
+        alpha: g * alpha(t, when),
+        size: NOTE,
+      });
+    });
+    for (let k = 0; k < 4; k++) {
+      const g = shot(t, B + k * pace, k < 3 ? B + (k + 1) * pace : edge(4));
+      if (g <= 0) continue;
+      const [x, y] = cell(k, g, 1);
+      nameText(OTHERS[k].withIt, x, y, {
+        align: "center",
+        color: P.muted,
+        alpha: g * alpha(t, listed + 0.3 * k),
+        size: NOTE,
+      });
+    }
+  }
+}

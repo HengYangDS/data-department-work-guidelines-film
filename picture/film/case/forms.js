@@ -73,15 +73,16 @@ export const tileAt = (i, cy) => ({
   ...TILE,
 });
 /* Each tile holds its page's name, so no tile stands unnamed; `lit` picks out the page a chapter opens, and `inked`
- * raises each tile's outline to ink, one tile after another. */
+ * raises each tile's outline to ink, one tile after another. `shown` names the tiles drawn in this frame (all when
+ * null), so a scene that holds at most three page names a frame shows the map a wave at a time. */
 export function pageMap(
   cy,
-  { alpha = 1, lit = -1, lift = 0, inked = [] } = {},
+  { alpha = 1, lit = -1, lift = 0, inked = [], shown = null } = {},
 ) {
   PAGES.forEach(([zh, english], i) => {
     const tile = tileAt(i, cy),
       ink = clamp(inked[i] ?? 0);
-    if (alpha <= 0) return;
+    if (alpha <= 0 || (shown && !shown.includes(i))) return;
     box(tile.x, tile.y, tile.w, tile.h, { fill: P.row, alpha, radius: 10 });
     const edge = (color, a) =>
       box(tile.x, tile.y, tile.w, tile.h, {
