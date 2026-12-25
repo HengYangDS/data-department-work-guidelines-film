@@ -100,8 +100,10 @@ export function firstShots(s, t, edge) {
         const has = (k) => keys.includes(k),
           lead = g * arrive(t, writes);
         illustrative(lead);
-        personMark(left + 16, 220, { alpha: lead, size: 0.75 });
-        if (has("who")) nameText(who, left + 52, 212, { align: "left", alpha: lead });
+        if (has("who")) {
+          personMark(left + 16, 220, { alpha: lead, size: 0.75 });
+          nameText(who, left + 52, 212, { align: "left", alpha: lead });
+        }
         openBoard(BOARD.left, BOARD.right, BOARD.top, BOARD.bottom, lead, BOARD.cuts);
         stopMark(MARK_X, 290, 16, { alpha: g * arrive(t, halt) });
         request.forEach((v, k) => {
