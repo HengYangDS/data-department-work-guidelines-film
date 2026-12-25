@@ -88,7 +88,7 @@ function readings(t, alpha) {
 }
 function band(t, assets) {
   const b = WORK.band,
-    grown = b.w * ramp(t, assets, 0.5);
+    grown = b.w * ramp(t, assets, 1.0);
   if (grown <= 0) return;
   fill(() => ctx.roundRect(b.x, b.y, grown, b.h, 0), { color: P.row });
   stroke(
