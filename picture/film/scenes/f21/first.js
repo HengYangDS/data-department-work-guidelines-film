@@ -305,7 +305,7 @@ export function firstShots(s, t, edge) {
             draw: { t, at: recorded },
           });
       },
-      tail = ["researcher", "headM", "reframe", "rec", "chg", "rcd"],
+      tail = ["researcher", "headM", "head", "reframe", "rec", "chg", "rcd"],
       shots = [
         [edge(2), researcher, ["scope"]],
         [researcher, head, ["scope", "researcher"]],

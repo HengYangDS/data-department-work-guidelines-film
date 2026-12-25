@@ -83,7 +83,7 @@ export function secondShots(s, t, edge) {
           completed = g * arrive(t, goesOn),
           ticked = g * arrive(t, Math.max(rest, done));
         illustrative(lead);
-        snapshot(lead, gone, 1 - gone);
+        snapshot(lead, has("none") ? gone : 0, 1 - gone);
         extensionTag(G.x1, TAG_Y, lead);
         line(GAP[0], BAND_Y, GAP[1], BAND_Y, { color: P.ink, width: WEIGHT, alpha: lead });
         if (has("other"))
