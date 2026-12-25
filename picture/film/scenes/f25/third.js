@@ -314,7 +314,7 @@ export function thirdShots(s, t, edge) {
             [mustNot, items[0], ["expo", "not"]],
             [items[0], items[1], ["expo", "i0"]],
             [items[1], items[2], ["not", "i1"]],
-            [items[2], items[3], ["not", "i1", "i2"]],
+            [items[2], items[3], ["not", "i2"]],
             [items[3], items[4], ["not", "i2", "i3"]],
             [items[4], edge(10), ["not", "i3", "i4"]],
           ]

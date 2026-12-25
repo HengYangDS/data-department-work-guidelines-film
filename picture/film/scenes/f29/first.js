@@ -86,7 +86,7 @@ export function firstShots(s, t, edge) {
       shots = [
         [edge(1), test, ["resolve"]],
         [test, system, ["resolve", "judge"]],
-        [system, edge(2), ["resolve", "judge", "system"]],
+        [system, edge(2), ["judge", "system"]],
       ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);

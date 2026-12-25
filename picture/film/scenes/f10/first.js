@@ -132,15 +132,18 @@ export function firstShots(s, t, edge) {
     kinds2.forEach((when, k) => {
       const g = shot(t, k === 0 ? edge(3) : when, k < 3 ? kinds2[k + 1] : B);
       if (g <= 0) return;
-      const [x, y] = cell(k, g, alpha(t, when));
+      const [x, y] = cell(k, g, alpha(t, when)),
+        // A two-line statement with the heading and the running head would be five names: the heading leaves as
+        // the lines arrive, which come a fifth of a second after the kind so the heading's run stays whole.
+        late = en && Array.isArray(OTHERS[k].statement);
       nameText(heading, 960, BOARD.top - 40, {
-        alpha: g * alpha(t, headAt),
+        alpha: g * alpha(t, headAt) * (late ? 1 - ramp(t, when + 0.1, 0.12) : 1),
         size: NOTE,
       });
       nameText(OTHERS[k].statement, x, y, {
         align: "center",
         color: P.ink,
-        alpha: g * alpha(t, when),
+        alpha: g * alpha(t, when + (late ? 0.2 : 0)),
         size: NOTE,
       });
     });

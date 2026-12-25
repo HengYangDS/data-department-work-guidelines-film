@@ -140,7 +140,7 @@ export function firstShots(s, t, edge) {
             [four, condition, ["page", "bar", "l0", "n0"]],
             [condition, leave, ["page", "bar", "l0", "cond"]],
             [leave, three, ["page", "bar", "l0", "cond", "m0"]],
-            [three, keep, ["page", "bar", "l0", "l1", "cond", "m0", "n1"]],
+            [three, keep, ["page", "bar", "l0", "l1", "m0", "n1"]],
             [keep, eight, ["page", "bar", "l0", "l1", "n1", "m1"]],
             [eight, offAt, ["page", "bar", "l2", "n2", "m1"]],
             [offAt, edge(1), ["page", "bar", "l2", "n2", "offs"]],

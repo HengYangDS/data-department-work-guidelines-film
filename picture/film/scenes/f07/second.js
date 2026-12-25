@@ -352,7 +352,7 @@ export function secondShots(s, t, edge) {
     {
       const gg = shot(t, align, recheck);
       if (gg > 0) {
-        sixGrid(t, gg, { 0: align, 1: B, 2: B, 3: B });
+        sixGrid(t, gg, { 0: align });
         railPoints(t, gg * alpha(t, align), 1);
         nameText(
           L(
@@ -372,7 +372,6 @@ export function secondShots(s, t, edge) {
     {
       const gg = shot(t, recheck, verifyEnd);
       if (gg > 0) {
-        sixGrid(t, gg, { 0: align, 1: B, 2: B, 3: B });
         railPoints(t, gg * alpha(t, recheck), 2);
         nameText(
           L(
@@ -396,14 +395,7 @@ export function secondShots(s, t, edge) {
     {
       const gg = shot(t, verifyEnd, handoff);
       if (gg > 0) {
-        sixGrid(t, gg, {
-          0: align,
-          1: B,
-          2: B,
-          3: B,
-          4: verifyEnd,
-          5: verifyEnd,
-        });
+        sixGrid(t, gg, { 4: verifyEnd, 5: verifyEnd });
         railPoints(t, gg * alpha(t, verifyEnd), 3);
         nameText(L("结束时核验", "verify at the end"), POINT_X[2], 660, {
           alpha: gg * alpha(t, verifyEnd),

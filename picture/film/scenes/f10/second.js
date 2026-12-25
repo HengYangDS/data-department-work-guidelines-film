@@ -188,7 +188,7 @@ export function secondShots(s, t, edge) {
   // at a time.
   {
     const [model, steps, required, errors] = ats(s, ["model", "steps", "required", "errors"]),
-      mapCut = en ? saidAt(s, "errors", "checked") : at(s, "page"),
+      mapCut = en ? saidAt(s, "errors", "errors") : at(s, "page"),
       TW = L(300, 340),
       clear = L(10, 4),
       barW = (k) => (k === "must" ? 8 : 10),
@@ -288,21 +288,16 @@ export function secondShots(s, t, edge) {
       ],
       // The picture fades in the scene's last half second: every wave stands at reading contrast before it.
       pace = (s.end - 0.5 - mapCut) / waves.length;
-    let before = [];
     waves.forEach((shown, w) => {
       const from = mapCut + w * pace,
         g = shot(t, from, w < waves.length - 1 ? mapCut + (w + 1) * pace : null);
-      if (g > 0) {
-        if (before.length)
-          pageMap(520, { alpha: g, lit: 1, lift: 1, shown: before });
+      if (g > 0)
         pageMap(520, {
           alpha: g * arrive(t, from),
           lit: 1,
           lift: 1,
           shown,
         });
-      }
-      before = [...before, ...shown];
     });
   }
 }

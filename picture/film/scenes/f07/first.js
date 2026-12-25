@@ -209,7 +209,7 @@ export function firstShots(s, t, edge) {
     g = shot(t, stdMust, edge(4));
     if (g > 0) {
       levels(t, g);
-      levelName(t, g, 1, L("标准档", "Standard"), standard);
+      if (!en) levelName(t, g, 1, L("标准档", "Standard"), standard);
       levelNote(
         t,
         s,

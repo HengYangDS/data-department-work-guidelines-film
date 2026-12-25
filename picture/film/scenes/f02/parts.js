@@ -24,8 +24,7 @@ const CARD = { w: 520, h: 115, cx: 960, cy: 500 };
 export function card(t, alpha, name, nameAt, note, noteAt) {
   const { w, h, cx, cy } = CARD,
     lines = Array.isArray(note) ? note : [note],
-    ats = Array.isArray(noteAt) ? noteAt : lines.map(() => noteAt),
-    step = labelSize(NOTE) * LEADING;
+    ats = Array.isArray(noteAt) ? noteAt : lines.map(() => noteAt);
   box(cx - w / 2, cy - h / 2, w, h, {
     fill: P.row,
     stroke: P.line,
@@ -37,15 +36,13 @@ export function card(t, alpha, name, nameAt, note, noteAt) {
     size: LABEL,
     color: P.ink,
   });
-  lines.forEach((line, k) =>
-    nameText(line, cx, cy - 8 + k * step, {
-      alpha: alpha * arrive(t, ats[k]),
-      width: w - 40,
-      size: NOTE,
-      color: P.muted,
-      valign: "top",
-    }),
-  );
+  nameText(lines, cx, cy - 8, {
+    alpha: lines.map((_, k) => alpha * arrive(t, ats[k])),
+    width: w - 40,
+    size: NOTE,
+    color: P.muted,
+    valign: "top",
+  });
 }
 
 /* The nine functions: six columns along the value chain, three bands across them. */

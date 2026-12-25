@@ -96,15 +96,15 @@ export function secondShots(s, t, edge) {
             [edge(5), piece, ["dept"]],
             [piece, apart, ["dept", "piece"]],
             [apart, memberPeriod, ["dept", "apart", "piece"]],
-            [memberPeriod, standard, ["apart", "piece", "member"]],
-            [standard, edge(6), ["piece", "member"]],
+            [memberPeriod, standard, ["apart", "member"]],
+            [standard, edge(6), ["member"]],
           ]
         : [
             [edge(5), piece, ["dept"]],
             [piece, memberPeriod, ["dept", "piece"]],
             [memberPeriod, apart, ["piece", "member"]],
-            [apart, standard, ["apart", "piece", "member"]],
-            [standard, edge(6), ["piece", "member"]],
+            [apart, standard, ["apart", "member"]],
+            [standard, edge(6), ["member"]],
           ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);

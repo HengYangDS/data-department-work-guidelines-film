@@ -9,7 +9,6 @@ import {
   arrive,
   backtestCard,
   builtLabel,
-  completes,
   documentMark,
   extensionTag,
   force,
@@ -28,6 +27,7 @@ import { NOTE } from "filmkit/naming/names.js";
 import { LABEL, P } from "../../palette.js";
 import { L, en } from "filmkit/timeline.js";
 import { shot } from "../../timing/shots.js";
+import { at } from "../../timing/anchors.js";
 import { ats, ring } from "./parts.js";
 
 const ASK = { x: 960, card: 220, w: 560, h: 240, person: 696 },
@@ -144,6 +144,7 @@ export function firstShots(s, t, edge) {
       ]),
       [preserve, inGuidelines] = en ? [explain, null] : ats(s, ["preserve", "in-guidelines"]),
       cut2 = en ? saidAt(s, "system-gap", "or detect it in time") : null,
+      explainEnd = en ? at(s, "explain", { end: true }) : null,
       w = L(620, 780),
       h = 64,
       fl = 960 - w / 2,
@@ -224,17 +225,21 @@ export function firstShots(s, t, edge) {
         }
         if (has("preserve")) {
           const pv = g * arrive(t, preserve),
-            gd = g * (en ? completes(t, explain, 0.25) : arrive(t, inGuidelines)),
-            pr = fl - 30,
+            gd = en
+              ? g * arrive(t, explainEnd)
+              : g * arrive(t, inGuidelines),
+            pr = en ? fl - 8 : fl - 30,
             guide = L("见原文", "Analysis and Decisions");
           nameText(
-            L("保留症状、复现和复查的要求", ["Requirements to preserve,", "reproduce and recheck"]),
+            L("保留症状、复现和复查的要求", "What to preserve, reproduce and recheck"),
             pr,
             WHY.fy - 6,
             { align: "right", valign: "bottom", alpha: pv, size: NOTE, color: P.muted },
           );
-          documentMark(pr - measure(guide, NOTE) - 46, WHY.fy + 10, 30, 40, { alpha: gd, rows: 2 });
-          nameText(guide, pr, WHY.fy + 30, { align: "right", alpha: gd, size: NOTE });
+          if (!en || has("guide")) {
+            documentMark(pr - measure(guide, NOTE) - 46, WHY.fy + 10, 30, 40, { alpha: gd, rows: 2 });
+            nameText(guide, pr, WHY.fy + 30, { align: "right", alpha: gd, size: NOTE });
+          }
         }
       },
       shots = en
@@ -243,7 +248,8 @@ export function firstShots(s, t, edge) {
             [directCause, systemGap, ["fail", "direct"]],
             [systemGap, cut2, ["direct", "sys1"]],
             [cut2, explain, ["sys2"]],
-            [explain, edge(2), ["must", "preserve"]],
+            [explain, explainEnd, ["must", "preserve"]],
+            [explainEnd, edge(2), ["preserve", "guide"]],
           ]
         : [
             [edge(1), explain, ["fail"]],
