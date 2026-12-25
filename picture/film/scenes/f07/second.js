@@ -243,6 +243,9 @@ export function secondShots(s, t, edge) {
     g = shot(t, standard, none);
     if (g > 0) {
       caseCard(t, g);
+      nameText(L("这项任务", "This task"), CASE_X + CASE_W / 2, 614, {
+        alpha: g * alpha(t, task),
+      });
       tierTile(
         L("标准档", "Standard"),
         STD,
@@ -278,6 +281,9 @@ export function secondShots(s, t, edge) {
       const highAt = saidAt(s, "none-other", L("高风险档", "high risk")),
         a = g * alpha(t, highAt);
       caseCard(t, g);
+      nameText(L("这项任务", "This task"), CASE_X + CASE_W / 2, 614, {
+        alpha: g * alpha(t, task),
+      });
       tierTile(L("高风险档", "High risk"), HIGH, a, 0, 1);
       link(CASE_X + CASE_W + 20, 500, HIGH.x - TIER.w / 2 - 12, HIGH.y, {
         route: "hvh",

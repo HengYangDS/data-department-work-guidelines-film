@@ -156,7 +156,5 @@ export function railPoints(t, a, reach) {
     { color: P.line, width: WEIGHT, alpha: a },
   );
   force("must", POINT_X[0] - 76, 620, 44, a);
-  for (let i = 0; i < 4; i++)
-    if (i < reach)
-      fill(() => ctx.arc(POINT_X[i], 620, 13, 0, Math.PI * 2), { color: P.ink, alpha: a });
+  fill(() => ctx.arc(POINT_X[reach - 1], 620, 13, 0, Math.PI * 2), { color: P.ink, alpha: a });
 }

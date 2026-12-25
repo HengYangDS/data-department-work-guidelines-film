@@ -240,6 +240,7 @@ export function firstShots(s, t, edge) {
     g = shot(t, highWhat, edge(5));
     if (g > 0) {
       levels(t, g);
+      levelName(t, g, 2, L("高风险档", "High risk"), high);
       levelNote(
         t,
         s,
