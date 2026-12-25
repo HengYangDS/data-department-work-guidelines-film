@@ -20,6 +20,8 @@ const ids = (s, names) => names.map((v) => at(s, v));
 const word = (id, text, o = {}) => ({ id, kind: "words", text, ...o });
 const row = (id, row, o = {}) => ({ id, row, ...o });
 const column = (id, column, o = {}) => ({ id, column, ...o });
+const leaves = (cells) =>
+  cells.flatMap((c) => (c.row ? leaves(c.row) : c.column ? leaves(c.column) : [c.id]));
 
 const FOUR = [
   L("对象或目标", "The subject or target"),
@@ -113,7 +115,22 @@ function ruleStage(s, t) {
     root: column(
       "06r",
       [
-        board,
+        column(
+          "r-framed",
+          [
+            board,
+            {
+              id: "r-rails",
+              kind: "rails",
+              around: leaves([board]),
+              w: 880,
+              pad: { top: 15, bottom: 16 },
+              inner: [960],
+              alpha: lead,
+            },
+          ],
+          { align: "center" },
+        ),
         word("r-unclear", L("只要有一项不清楚", "Unclear"), {
           color: P.evidence,
           size: NOTE,
@@ -143,6 +160,7 @@ function ruleStage(s, t) {
         to: "r-escalate",
         fromSide: "bottom",
         toSide: "top",
+        toGap: 14,
         route: "vhv",
         alpha: arrive(t, escalate),
         draw: { t, at: escalate },
@@ -283,7 +301,7 @@ function caseStage(s, t) {
         to: "s-document",
         fromSide: "bottom",
         toSide: "top",
-        route: "straight",
+        route: "hv",
         alpha: back,
         draw: { t, at: held },
       },

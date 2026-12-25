@@ -446,7 +446,8 @@ defineKind("track", {
 });
 
 /* A relation drawn by the film's link between two placed marks: its ends are points of the marks' boxes (their centres,
- * or the side named by `fromSide`/`toSide`), and its route, flow and draw come from the film's own link. */
+ * or the side named by `fromSide`/`toSide`, moved `fromGap`/`toGap` beyond it), and its route, flow and draw come from
+ * the film's own link. */
 const sideOf = (box, side) =>
   side === "top"
     ? { x: box.x + box.w / 2, y: box.y }
@@ -457,12 +458,21 @@ const sideOf = (box, side) =>
         : side === "right"
           ? { x: box.x + box.w, y: box.y + box.h / 2 }
           : { x: box.x + box.w / 2, y: box.y + box.h / 2 };
+const outOf = (box, side, gap = 0) => {
+  const point = sideOf(box, side);
+  if (!gap) return point;
+  if (side === "top") return { x: point.x, y: point.y - gap };
+  if (side === "bottom") return { x: point.x, y: point.y + gap };
+  if (side === "left") return { x: point.x - gap, y: point.y };
+  if (side === "right") return { x: point.x + gap, y: point.y };
+  return point;
+};
 
 defineKind("way", {
   measure: () => ({ w: 0, h: 0 }),
   draw(props, box, env) {
-    const a = sideOf(env.boxes[props.from], props.fromSide),
-      b = sideOf(env.boxes[props.to], props.toSide);
+    const a = outOf(env.boxes[props.from], props.fromSide, props.fromGap),
+      b = outOf(env.boxes[props.to], props.toSide, props.toGap);
     drawLink(a.x, a.y, b.x, b.y, {
       route: props.route ?? null,
       mid: props.mid ?? null,
