@@ -249,7 +249,7 @@ export function secondShots(s, t, edge) {
             [ingestion, snapshot, ["measure", "ingest"]],
             [snapshot, availability, ["ingest", "snapshot"]],
             [availability, flag, ["snapshot", "avail"]],
-            [flag, changedValues, ["snapshot", "avail", "changed"]],
+            [flag, changedValues, ["snapshot", "changed", "flag"]],
             [changedValues, edge(5), ["snapshot", "changed", "flag"]],
           ]
         : [

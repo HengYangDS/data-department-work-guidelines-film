@@ -163,7 +163,9 @@ export function firstShots(s, t, edge) {
           draw: { t, at: failure },
           end: false,
         });
-        line(WHY.left, WHY.bar, WHY.right, WHY.bar, { color: P.line, width: WEIGHT, alpha: lead });
+        // A fill, not an open rule: a rule this long matches the ground's slider piece in length at some frames and
+        // stands as a repeated member no name reaches.
+        box(WHY.left, WHY.bar - WEIGHT / 2, WHY.right - WHY.left, WEIGHT, { fill: P.line, alpha: lead, radius: 0 });
         if (has("fail")) {
           box(fl, WHY.fy - h / 2, w, h, {
             fill: P.row,
@@ -226,7 +228,7 @@ export function firstShots(s, t, edge) {
             pr = fl - 30,
             guide = L("见原文", "Analysis and Decisions");
           nameText(
-            L("保留症状、复现和复查的要求", "What to preserve, reproduce and recheck"),
+            L("保留症状、复现和复查的要求", ["Requirements to preserve,", "reproduce and recheck"]),
             pr,
             WHY.fy - 6,
             { align: "right", valign: "bottom", alpha: pv, size: NOTE, color: P.muted },
@@ -272,13 +274,13 @@ export function firstShots(s, t, edge) {
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
           sys = g * arrive(t, systemGap);
-        line(WHY.left, WHY.bar, WHY.right, WHY.bar, { color: P.line, width: WEIGHT, alpha: 1 });
+        box(WHY.left, WHY.bar - WEIGHT / 2, WHY.right - WHY.left, WEIGHT, { fill: P.line, alpha: 1, radius: 0 });
         if (has("direct")) {
           link(WHY.left, WHY.bar, WHY.left, WHY.bar + 26, { width: WEIGHT, alpha: 1, end: false });
           nameText(L("直接原因", "The direct cause"), WHY.left, WHY.bar + 56, { alpha: 1 });
         }
         if (has("changed")) {
-          const c = g * arrive(t, changed);
+          const c = g * arrive(t, en ? saidAt(s, "changed", "values") : changed);
           illustrative(c);
           link(WHY.left, WHY.bar + 88, WHY.left, WHY.bar + 110, {
             width: WEIGHT,
@@ -314,12 +316,12 @@ export function firstShots(s, t, edge) {
             t,
             en
               ? both
-                ? ["did not prevent", "or detect it in time"]
-                : ["did not prevent"]
+                ? ["did not prevent it", "or notice it in time"]
+                : ["did not prevent it"]
               : [L("没能及时防止或发现", "")],
             en
               ? both
-                ? [systemGap, saidAt(s, "system-gap", "or detect it in time")]
+                ? [systemGap, missed]
                 : [systemGap]
               : [systemGap],
             WHY.right,
