@@ -13,10 +13,10 @@ import { ids, word, phrase, row, column, leaves } from "./build.js";
 const WEIGHT_X = L(650, 530),
   NOTE_X = L(960, 885);
 
-/* A rule's place before its row name: faint from the stage's first word, so the opening frame holds its structure
- * (the frame audit's thin_during_speech), and under the engine's floor for a firm mark (0.35 of full ink), so it waits
- * for no name (the sync audit's seats). stroke() raises a structure colour's alpha to 1 - (1 - a)^2, so 0.17 draws
- * at 0.31. */
+/* The weights table's rules before their row names: faint from the stage's first word, so the opening frame holds its
+ * structure (the frame audit's thin_during_speech), and under the engine's floor for a firm mark (0.35 of full ink),
+ * so they wait for no name (the sync audit's seats). stroke() raises a structure colour's alpha to 1 - (1 - a)^2, so
+ * 0.17 draws at 0.31. The levels table's rules are one stroke touching the rails, one mark with them and the heading. */
 const RULE_PLACE = 0.17,
   ruleInk = (row) => Math.max(RULE_PLACE, row);
 
@@ -174,9 +174,11 @@ export function levelsStage(s, t) {
       ),
     ),
     w = LEVEL_RAILS[1] - LEVEL_RAILS[0],
+    // The rows' rules are one stroke touching the rails, at full ink from the stage's opening as the hand-written 07.3
+    // drew them: one mark with the rails and the heading, and the frame's balanced mass while the first row builds.
     table = column(
       "lv-table",
-      [rows[0], { id: "lv-rule-0", kind: "divider", w, alpha: ruleInk(arrive(t, named[1])) }, rows[1], { id: "lv-rule-1", kind: "divider", w, alpha: ruleInk(arrive(t, named[2])) }, rows[2]],
+      [rows[0], { id: "lv-rule-0", kind: "space", h: 0 }, rows[1], { id: "lv-rule-1", kind: "space", h: 0 }, rows[2]],
       { gap: 28, align: "center" },
     );
   return {
@@ -184,9 +186,22 @@ export function levelsStage(s, t) {
       "07lv",
       [
         word("lv-head", L("三档", "Three levels"), { alpha: lead }),
-        column("lv-frame", [table, { id: "lv-rails", kind: "rails", around: leaves([table]), w, pad: { top: 30, bottom: 30 }, alpha: lead }], {
-          align: "center",
-        }),
+        column(
+          "lv-frame",
+          [
+            table,
+            {
+              id: "lv-rails",
+              kind: "rails",
+              around: leaves([table]),
+              rules: ["lv-rule-0", "lv-rule-1"],
+              w,
+              pad: { top: 30, bottom: 30 },
+              alpha: lead,
+            },
+          ],
+          { align: "center" },
+        ),
       ],
       { gap: 40, align: "center", y: "centre" },
     ),

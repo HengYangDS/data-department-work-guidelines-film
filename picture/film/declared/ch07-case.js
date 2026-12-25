@@ -113,6 +113,9 @@ export function caseTierStage(s, t) {
           gold: ramp(t, arriveAt(standard) + 0.3, 0.4),
           beat: swell(again(L("标准档", "standard"))),
           alpha: set,
+          // The tile's box stands with its reasons from the stage's opening: the card block at the left of the row
+          // holds the frame's weight left until the right-hand column has something lit (the mass audit).
+          shell: lead,
         },
         column(
           "ct-reasons",

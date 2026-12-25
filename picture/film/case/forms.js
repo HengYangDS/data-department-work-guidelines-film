@@ -117,6 +117,21 @@ export function rails(left, right, top, bottom, alpha, inner = [], { role = null
       ]),
     });
 }
+/* The rules between the rows of a table between rails: one stroke of the line colour touching the rails at both
+ * ends, at full ink from the table's opening word, as the hand-written 07.3 drew them: one mark, named with the
+ * rails by the table's heading, and a lit span that keeps the frame's weight balanced while its first row builds at
+ * the left. */
+export function rules(left, right, ys, alpha) {
+  stroke(
+    () => {
+      for (const y of ys) {
+        ctx.moveTo(left, y);
+        ctx.lineTo(right, y);
+      }
+    },
+    { color: P.line, width: WEIGHT, alpha },
+  );
+}
 /* A value or answer the work needs and does not hold: a dashed open blue ring (design.md §1, dashes). */
 export function neededRing(x, y, { alpha = 1, r = 20 } = {}) {
   stroke(() => ctx.ellipse(x, y, r, r, 0, 0, Math.PI * 2), {

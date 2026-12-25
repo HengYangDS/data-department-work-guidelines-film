@@ -25,7 +25,7 @@ import {
   sealMark,
   stopMark,
 } from "../case/signs.js";
-import { force as drawForce, neededRing, rails as drawRails } from "../case/forms.js";
+import { force as drawForce, neededRing, rails as drawRails, rules as drawRules } from "../case/forms.js";
 import { link as drawLink } from "../drawing/links.js";
 import { check, cross } from "../drawing/symbols.js";
 import { illustrative } from "../framing/chapters.js";
@@ -265,20 +265,19 @@ defineKind("casePoint", {
 });
 
 /* A level's tile (07): the outline in line, gold where the case is set, ink as the next thought names it again; `beat`
- * swells the gold outline once as the level is named again. */
+ * swells the gold outline once as the level is named again. `shell` arrives the box alone before the name does (the
+ * standard level's tile stands with its reasons from the stage's opening, its name and gold on the word). */
 defineKind("tile", {
   measure: () => ({ w: 320, h: 64 }),
   draw(props, box, env) {
     const a = alphaOf(props, env),
+      shell = (props.shell ?? props.alpha ?? 1) * env.q,
       gold = props.gold ?? 0,
       ink = props.ink ?? 0;
-    drawBox(box.x, box.y, box.w, box.h, { fill: P.row, alpha: a, radius: 8 });
-    drawBox(box.x, box.y, box.w, box.h, {
-      stroke: P.line,
-      width: WEIGHT,
-      alpha: a * (1 - gold) * (1 - ink),
-      radius: 8,
-    });
+    drawBox(box.x, box.y, box.w, box.h, { fill: P.row, alpha: shell, radius: 8 });
+    // The grey outline stays under the ink and gold strokes: fading it as they rise dropped it under the ink audit's
+    // firm line in one frame while the gold stroke it was trading with was already firm.
+    drawBox(box.x, box.y, box.w, box.h, { stroke: P.line, width: WEIGHT, alpha: shell, radius: 8 });
     if (ink > 0)
       drawBox(box.x, box.y, box.w, box.h, { stroke: P.ink, width: WEIGHT, alpha: a * ink, radius: 8 });
     if (gold > 0)
@@ -325,6 +324,7 @@ defineKind("rails", {
       bottom = Math.max(...boxes.map((b) => b.y + b.h)) + (pad.bottom ?? 0),
       a = alphaOf(props, env);
     drawRails(left, right, top, bottom, a, props.inner ?? [], { role: props.role ?? null });
+    if (props.rules?.length) drawRules(left, right, props.rules.map((id) => env.boxes[id].y), a);
     for (const id of props.ticks ?? []) {
       const b = env.boxes[id];
       drawLine(left, b.y + b.h / 2, left + 12, b.y + b.h / 2, { color: P.line, width: WEIGHT, alpha: a });
