@@ -12,6 +12,7 @@ import { P } from "./palette.js";
 import { scenes } from "filmkit/scenes/registry.js";
 import { refusals } from "./case/objects.js";
 import { film } from "filmkit/timeline.js";
+import { drawShotGround } from "./timing/shots.js";
 import "./scenes/f01/scene.js";
 import "./scenes/f02/scene.js";
 import "./scenes/f03/scene.js";
@@ -54,6 +55,7 @@ function drawScene(s, t, fade, words = fade) {
   ctx.save();
   push(s, t);
   scene(s, t);
+  drawShotGround(s, t);
   ctx.restore();
   layout.scene = null;
   setDrawing({ sceneFade: 1, wordFade: 1 });
