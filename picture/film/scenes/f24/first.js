@@ -243,22 +243,21 @@ export function firstShots(s, t, edge) {
           nameText(holds, holdX, 272, { align: "left", alpha: j });
         }
         [0, 1, 2].forEach((i) => {
-          if (!(has("t" + i) || has("c" + i))) return;
+          if (!has("c" + i)) return;
           check(x0 + 30, COND_Y[i], 26, { alpha: g * arrive(t, conds[i]), draw: { t, at: conds[i] }, width: WEIGHT });
-          if (has("c" + i))
-            nameText(names[i], x0 + 70, COND_Y[i], {
-              align: "left",
-              alpha: g * arrive(t, conds[i]),
-              size: NOTE,
-            });
+          nameText(names[i], x0 + 70, COND_Y[i], {
+            align: "left",
+            alpha: g * arrive(t, conds[i]),
+            size: NOTE,
+          });
         });
       },
       shots = [
         [edge(2), allHold, ["head"]],
         [allHold, conds[0], ["head", "rule"]],
         [conds[0], conds[1], ["head", "c0"]],
-        [conds[1], conds[2], ["head", "c1", "t0"]],
-        [conds[2], edge(3), ["head", "c2", "t0", "t1"]],
+        [conds[1], conds[2], ["head", "c1"]],
+        [conds[2], edge(3), ["head", "c2"]],
       ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);
@@ -307,7 +306,7 @@ export function firstShots(s, t, edge) {
             size: NOTE,
           });
         [3, 4, 5].forEach((i) => {
-          if (!(has("t" + i) || (i === 3 && has("c4")) || (i === 4 && has("c5")) || (i === 5 && has("c6")))) return;
+          if (!((i === 3 && has("c4")) || (i === 4 && has("c5")) || (i === 5 && has("c6")))) return;
           check(x0 + 30, COND_Y[i], 26, {
             alpha: g * arrive(t, conds[i]),
             draw: { t, at: conds[i] },
@@ -317,9 +316,9 @@ export function firstShots(s, t, edge) {
       },
       shots = [
         [edge(3), lifecycle, ["c4"]],
-        [lifecycle, qAt, ["c4", "c5", "t3"]],
-        [qAt, humanAccepted, ["c5", "c6q", "t4"]],
-        [humanAccepted, edge(4), ["c5", "c6q", "c6", "t4", "t5"]],
+        [lifecycle, qAt, ["c4", "c5"]],
+        [qAt, humanAccepted, ["c5", "c6q"]],
+        [humanAccepted, edge(4), ["c5", "c6q", "c6"]],
       ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);
