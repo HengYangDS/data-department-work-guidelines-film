@@ -182,10 +182,10 @@ function caseStage(s, t) {
       "report",
       "head",
     ]),
-    // In English the researcher is said first and the result 1.9 s later; the card stands 0.33 s before "The result",
+    // In English the researcher is said first and the result 1.9 s later; the card stands 0.28 s before "The result",
     // so the stage is not left to the researcher alone (off_centre_builds, sparse_runs) and waits for its name less
     // than the seat limit (the sync audit's seats).
-    lead = arrive(t, L(result, result - 0.33)),
+    lead = arrive(t, L(result, result - 0.28)),
     who = arrive(t, researcher),
     asked = arrive(t, decides),
     asks = arrive(t, head),
@@ -314,7 +314,7 @@ function caseStage(s, t) {
 }
 
 const STEP_PITCH = 240,
-  GEAR_GAP = 156.8,
+  GEAR_GAP = 64,
   STOP_TOP = 0,
   NAME_BELOW = 17.8,
   LABELS_ABOVE = 20.1,

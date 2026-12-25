@@ -25,7 +25,7 @@ import {
   sealMark,
   stopMark,
 } from "../case/signs.js";
-import { force as drawForce, neededRing } from "../case/forms.js";
+import { force as drawForce, neededRing, rails as drawRails } from "../case/forms.js";
 import { link as drawLink } from "../drawing/links.js";
 import { check, cross } from "../drawing/symbols.js";
 import { illustrative } from "../framing/chapters.js";
@@ -324,10 +324,7 @@ defineKind("rails", {
       top = Math.min(...boxes.map((b) => b.y)) - (pad.top ?? 0),
       bottom = Math.max(...boxes.map((b) => b.y + b.h)) + (pad.bottom ?? 0),
       a = alphaOf(props, env);
-    /* Each rail is its own line: a stage's opening frame holds the heading and its rails as firm marks, three of
-     * them, where one stroke of the two lines counts as one (the frame audit's thin_during_speech). */
-    for (const x of [left, ...(props.inner ?? []), right])
-      drawLine(x, top, x, bottom, { color: P.line, width: WEIGHT, alpha: a });
+    drawRails(left, right, top, bottom, a, props.inner ?? [], { role: props.role ?? null });
     for (const id of props.ticks ?? []) {
       const b = env.boxes[id];
       drawLine(left, b.y + b.h / 2, left + 12, b.y + b.h / 2, { color: P.line, width: WEIGHT, alpha: a });
