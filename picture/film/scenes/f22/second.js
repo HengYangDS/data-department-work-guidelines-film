@@ -112,7 +112,7 @@ export function secondShots(s, t, edge) {
           ring(X(i), a);
           nameText(name, X(i), RAIL_Y + 36, { alpha: a, size: NOTE, valign: "top" });
         });
-        if (has("s7")) {
+        if (has("s5") && has("s7")) {
           link(X(5), RAIL_Y - 18, X(7) - 18, RAIL_Y - 18, {
             route: "vhv",
             mid: RAIL_Y - 70,
@@ -125,7 +125,7 @@ export function secondShots(s, t, edge) {
             width: WEIGHT,
           });
         }
-        if (has("s8")) {
+        if (has("s7") && has("s8")) {
           link(X(7) + 18, RAIL_Y - 18, X(8), RAIL_Y - 18, {
             route: "vhv",
             mid: RAIL_Y - 46,
