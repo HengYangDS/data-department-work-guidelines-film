@@ -17,7 +17,7 @@ import {
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
 import { ctx } from "../../canvas.js";
-import { box, labelSize, line, text } from "filmkit/drawing/strokes.js";
+import { box, fill, labelSize, line, stroke, text } from "filmkit/drawing/strokes.js";
 import { beats } from "../../naming/lists.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
@@ -25,7 +25,7 @@ import { P } from "../../palette.js";
 import { L, en } from "filmkit/timeline.js";
 import { at } from "../../timing/anchors.js";
 import { shot } from "../../timing/shots.js";
-import { gradeSteps, turning } from "../f26/marks.js";
+import { turning } from "../f26/marks.js";
 import { ats, inkRecord } from "./parts.js";
 
 const PERIODS = [630, 810, 990, 1170],
@@ -77,8 +77,8 @@ export function thirdShots(s, t, edge) {
           dx = L(40, 0);
         ctx.save();
         ctx.translate(0, L(-14, -30));
-        line(PERIODS[0] - 20, 500, 1310, 500, { color: P.line, width: WEIGHT, alpha: g });
-        for (const x of PERIODS) line(x, 484, x, 516, { color: P.ink, width: WEIGHT, alpha: g });
+        line(PERIODS[0] - 20, 500, 1310, 500, { color: P.line, width: WEIGHT, alpha: c });
+        for (const x of PERIODS) line(x, 484, x, 516, { color: P.ink, width: WEIGHT, alpha: c });
         line(PERIODS[1] + 10, 540, PERIODS[3] - 10, 540, { color: P.ink, width: WEIGHT, alpha: c });
         if (has("line"))
           nameText(L("连续至少两个时期", "In at least two consecutive periods"), mid, 574, {
@@ -135,12 +135,12 @@ export function thirdShots(s, t, edge) {
               color: P.muted,
             },
           );
-        line(1020 + dx, 652, 1220 + dx, 652, { color: P.ink, width: WEIGHT, alpha: pr });
+        line(1020 + dx, 652, 1220 + dx, 652, { color: P.ink, width: WEIGHT, alpha: pr * (has("promoted") ? 1 : 0) });
         if (has("promoted")) nameText(L("晋升", "May be promoted"), 1120 + dx, 624, { alpha: pr });
         link(1010 + dx, 742, 1010 + dx, 652, {
           color: P.authority,
           width: WEIGHT,
-          alpha: pr,
+          alpha: pr * (has("promoted") ? 1 : 0),
           draw: { t, at: promoted },
         });
         ctx.restore();
@@ -148,7 +148,7 @@ export function thirdShots(s, t, edge) {
       shots = en
         ? [
             [edge(6), sOrA, ["promoted"]],
-            [sOrA, consecutive, ["sa"]],
+            [sOrA, consecutive, ["sa", "tier"]],
             [consecutive, carrying, ["tier", "line"]],
             [carrying, actual, ["reply"]],
             [actual, except, ["actual", "reply"]],
@@ -159,7 +159,7 @@ export function thirdShots(s, t, edge) {
             [sOrA, actual, ["sa", "tier"]],
             [actual, carrying, ["actual"]],
             [carrying, promoted, ["actual", "reply"]],
-            [promoted, except, ["promoted"]],
+            [promoted, except, ["promoted", "reply"]],
             [except, edge(7), ["except"]],
           ];
     shots.forEach(([from, to, keys]) => {
@@ -188,16 +188,40 @@ export function thirdShots(s, t, edge) {
           h = g * arrive(t, holds),
           ka = g * arrive(t, keeps),
           b = g * arrive(t, noProof);
-        gradeSteps(STEP_X, 640, 30, 80, {
-          shown: STEP_X.map(() => lead),
-          colors: STEP_X.map(() => P.ink),
-        });
+        stroke(
+          () => {
+            STEP_X.forEach((x, k) => {
+              ctx.moveTo(x - 40, 640 - k * 30);
+              ctx.lineTo(x + 40, 640 - k * 30);
+            });
+          },
+          { color: P.ink, width: WEIGHT, alpha: lead },
+        );
+        const recs = [4, 6].map((k) => [STEP_X[k] - 24, 640 - k * 30 - 136]);
+        fill(
+          () => {
+            for (const [x, y] of recs) ctx.roundRect(x, y, 48, 60, 6);
+          },
+          { color: P.row, alpha: named[0] },
+        );
+        stroke(
+          () => {
+            for (const [x, y] of recs) {
+              ctx.roundRect(x, y, 48, 60, 6);
+              for (let i = 0; i < 2; i++) {
+                const ry = y + 60 * (0.3 + (i * 0.5) / 2);
+                ctx.moveTo(x + 48 * 0.18, ry);
+                ctx.lineTo(x + 48 * (i % 2 ? 0.6 : 0.82), ry);
+              }
+            }
+          },
+          { color: P.ink, width: WEIGHT, alpha: named[0] },
+        );
         [4, 6].forEach((k, i) => {
           if (has("g" + i))
             nameText(L(["高级", "专家"][i], ["Senior", "Expert"][i]), STEP_X[k], 680, {
               alpha: named[i],
             });
-          inkRecord(STEP_X[k] - 24, 640 - k * 30 - 160, 48, 60, { alpha: named[i], rows: 2 });
         });
         if (has("need"))
           nameText(L("另有证据要求", "Requires further evidence"), 960, 220, { alpha: named[0] });

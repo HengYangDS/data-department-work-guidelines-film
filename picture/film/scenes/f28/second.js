@@ -106,12 +106,11 @@ export function secondShots(s, t, edge) {
       rightRefusal = L(1250, 1300),
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
-          lead = g,
           n = g * arrive(t, withName),
           f = g * arrive(t, agentFile),
           g2 = g * arrive(t, auto),
           c = g * arrive(t, cite);
-        scaleMark(960, 501, 601, 5, { alpha: lead, lit: 2 });
+        scaleMark(960, 501, 601, 5, { alpha: g * arrive(t, onlySee), lit: 2 });
         who.forEach((v, i) => {
           const a = g * (i || en ? later(t, onlySee, 0.25 * i) : arrive(t, onlySee)),
             x = SEE_X[i];
@@ -197,13 +196,15 @@ export function secondShots(s, t, edge) {
       iy = Y - 120,
       mid = (page - 22 + gear + 26) / 2,
       must = L("必须借助案例和机制调查", "Must be investigated"),
+      mAt = saidAt(s, "anomaly", L("必须", "must")),
+      cAt = saidAt(s, "anomaly", L("案例", "cases")),
       gAt = saidAt(s, "anomaly", L("机制", "mechanisms")),
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
           a = g * Math.max(arrive(t, anomaly), arrive(t, edge(5))),
           e = g * arrive(t, equated),
-          m = g * arrive(t, saidAt(s, "anomaly", L("必须", "must"))),
-          c = g * arrive(t, saidAt(s, "anomaly", L("案例", "cases"))),
+          m = g * arrive(t, mAt),
+          c = g * arrive(t, cAt),
           gg = g * arrive(t, gAt);
         line(510, Y, 1410, Y, { color: P.line, width: WEIGHT, alpha: a });
         for (const x of [510, 1410]) line(x, Y - 10, x, Y + 10, { color: P.line, width: WEIGHT, alpha: a });
@@ -216,7 +217,7 @@ export function secondShots(s, t, edge) {
         link(AX + 18, iy, page - 30, iy, {
           width: WEIGHT,
           alpha: m,
-          draw: { t, at: saidAt(s, "anomaly", L("必须", "must")) },
+          draw: { t, at: mAt },
         });
         box(mid - measure(must, NOTE) / 2 - 32, iy - 60 - 15, 8, 30, { fill: P.ink, alpha: m, radius: 2 });
         if (has("must")) nameText(must, mid, iy - 60, { alpha: m, size: NOTE });
@@ -237,7 +238,10 @@ export function secondShots(s, t, edge) {
       },
       shots = en
         ? [
-            [edge(5), equated, ["metric", "anomaly", "must"]],
+            [edge(5), mAt, ["metric", "anomaly"]],
+            [mAt, cAt, ["metric", "anomaly", "must"]],
+            [cAt, gAt, ["metric", "anomaly", "cases"]],
+            [gAt, equated, ["anomaly", "cases", "mechs"]],
             [equated, edge(6), ["cases", "mechs", "refused"]],
           ]
         : [
