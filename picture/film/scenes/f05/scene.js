@@ -15,10 +15,10 @@ import { opens } from "../../case/arrival.js";
 import { link } from "../../drawing/links.js";
 import { dot, measure } from "filmkit/drawing/strokes.js";
 import { NOTE } from "filmkit/naming/names.js";
-import { nameText } from "../../naming/names.js";
+import { nameText, wrapName } from "../../naming/names.js";
 import { LABEL, P } from "../../palette.js";
 import { L } from "filmkit/timeline.js";
-import { at } from "../../timing/anchors.js";
+import { at, partTimes } from "../../timing/anchors.js";
 import { scenes } from "filmkit/scenes/registry.js";
 import { sentenceShots, shot } from "../../timing/shots.js";
 import { flowingSince } from "../f26/marks.js";
@@ -26,16 +26,18 @@ import { flowingSince } from "../f26/marks.js";
 const ids = (s, names) => names.map((v) => at(s, v));
 
 /* A heading and its text, centred: the four boundaries' names and what each forbids. */
-function titleShot(t, heading, block, from, leave, anchors) {
+function titleShot(t, s, heading, block, from, leave, headingAt, anchors) {
   if (!shot(t, from, leave)) return;
   nameText(heading, 960, 400, {
-    alpha: arrive(t, from),
+    alpha: arrive(t, headingAt),
     color: P.ink,
     size: LABEL,
   });
   anchors.forEach((anchor, k) => {
-    nameText(block[k], 960, 490 + k * (LABEL * 1.3 + 20), {
-      alpha: arrive(t, anchor),
+    const text = block[k],
+      lines = Array.isArray(text) ? text : wrapName(text, 1100, LABEL);
+    nameText(text, 960, 490 + k * (LABEL * 1.3 + 20), {
+      alpha: partTimes(s, anchor, lines).map((v) => arrive(t, v)),
       width: 1100,
       size: LABEL,
     });
@@ -63,8 +65,11 @@ scenes["05"] = function (s, t) {
       first,
       firstQ,
       firstQ2,
+      second,
       secondQ,
+      third,
       thirdQ,
+      fourth,
       fourthQ,
       within,
       crossing,
@@ -77,8 +82,11 @@ scenes["05"] = function (s, t) {
       "first",
       "first-q",
       "first-q2",
+      "second",
       "second-q",
+      "third",
       "third-q",
+      "fourth",
       "fourth-q",
       "within",
       "crossing",
@@ -147,6 +155,7 @@ scenes["05"] = function (s, t) {
   /* S1 · 第二，守边界：不越过对象、时间、专业能力、权限、数据、安全、合规和行动的限度。 */
   titleShot(
     t,
+    s,
     L("守边界", "Stay in bounds"),
     [
       L(
@@ -156,11 +165,13 @@ scenes["05"] = function (s, t) {
     ],
     shots[1].from,
     edge(2),
-    [secondQ],
+    second,
+    ["second-q"],
   );
   /* S2 · 第三，点明负责人：判断、决定、改动和验收，都必须有负责的人。 */
   titleShot(
     t,
+    s,
     L("点明负责人", "Name the owner"),
     [
       L(
@@ -170,11 +181,13 @@ scenes["05"] = function (s, t) {
     ],
     shots[2].from,
     edge(3),
-    [thirdQ],
+    third,
+    ["third-q"],
   );
   /* S3 · 第四，不虚报完成：没有与说法相符的当前证据，不能说结果已经完成、正确、可用，或者已被采用。 */
   titleShot(
     t,
+    s,
     L("不虚报完成", "Do not claim false completion"),
     [
       L(
@@ -184,11 +197,18 @@ scenes["05"] = function (s, t) {
     ],
     shots[3].from,
     edge(4),
-    [fourthQ],
+    fourth,
+    ["fourth-q"],
   );
   /* S4 · 在这四条底线之内，欢迎自主、探索和创造。 The boundaries stand as two rails, the welcome inside them. */
   if (shot(t, shots[4].from, edge(5))) {
-    rails(560, 1360, 420, 640, arrive(t, shots[4].from));
+    const c = arrive(t, shots[4].from);
+    rails(560, 1360, 420, 640, c);
+    nameText(L("四条底线", "These boundaries"), 960, 450, {
+      alpha: c,
+      color: P.ink,
+      size: LABEL,
+    });
     nameText(
       L(
         "欢迎自主、探索和创造",
@@ -223,15 +243,18 @@ scenes["05"] = function (s, t) {
   }
   if (shot(t, breached, duties))
     caseShot(t, L("已经越过", "After a breach"), P.unknown, true, breached);
-  if (shot(t, duties, edge(6)))
-    ruleRow(
-      L(
+  if (shot(t, duties, edge(6))) {
+    const words = L(
         "停止受影响的行动、如实披露、在权限内纠正，并按风险上报",
         "the affected action must stop, and the breach must be disclosed, corrected within authority and escalated according to risk",
       ),
+      lines = Array.isArray(words) ? words : wrapName(words, 800, LABEL);
+    ruleRow(
+      words,
       960,
       470,
-      arrive(t, duties),
+      partTimes(s, "breach-duties", lines).map((v) => arrive(t, v)),
       { kind: "must", size: LABEL, width: 800 },
     );
+  }
 };

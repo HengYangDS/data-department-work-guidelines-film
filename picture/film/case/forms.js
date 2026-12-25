@@ -233,7 +233,13 @@ export function ruleRow(
     w = Math.max(...lines.map((line) => measure(line, size))),
     left = align === "left" ? x : x - w / 2;
   if (kind === "must" || kind === "should")
-    force(kind, left - 24, y, rowBar(size, lines.length - 1), alpha);
+    force(
+      kind,
+      left - 24,
+      y,
+      rowBar(size, lines.length - 1),
+      Array.isArray(alpha) ? alpha[0] : alpha,
+    );
   return nameText(lines, x, y, { alpha, size, align });
 }
 
