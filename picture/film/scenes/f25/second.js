@@ -196,9 +196,9 @@ export function secondShots(s, t, edge) {
         ? [
             [edge(5), inputs, ["person", "pname"]],
             [inputs, versions, ["pname", "keep", "rec"]],
-            [versions, impact, ["keep", "in", "rec"]],
-            [impact, verifyCorrection, ["keep", "in", "ver", "rec"]],
-            [verifyCorrection, escalateUp, ["keep", "ver", "imp", "rec"]],
+            [versions, impact, ["keep", "in", "ver", "rec"]],
+            [impact, verifyCorrection, ["keep", "ver", "imp", "rec"]],
+            [verifyCorrection, escalateUp, ["keep", "imp", "vcor", "rec"]],
             [escalateUp, owner, ["esc", "imp", "vcor", "rec"]],
             [owner, more, ["esc", "own", "rec"]],
             [more, edge(6), ["esc", "own", "more", "rec"]],

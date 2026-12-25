@@ -183,7 +183,7 @@ export function thirdShots(s, t, edge) {
         }
         if (has("fix")) nameText(L("核验修正", "The correction"), 960 + TITLE, VER.fix, { alpha: f });
         if (has("bar"))
-          force("must", L(600, 600), VER.tiles, 64, g * arrive(t, en ? mustVerify : affected));
+          force("must", L(600, 600), VER.tiles, 64, g * arrive(t, affected));
         ["t0", "t1"].forEach((k, i) => {
           if (!has(k)) return;
           const [when, name, x] = tiles[i],
@@ -314,7 +314,7 @@ export function thirdShots(s, t, edge) {
             [mustNot, items[0], ["expo", "not"]],
             [items[0], items[1], ["expo", "i0"]],
             [items[1], items[2], ["not", "i1"]],
-            [items[2], items[3], ["i1", "i2"]],
+            [items[2], items[3], ["not", "i1", "i2"]],
             [items[3], items[4], ["not", "i2", "i3"]],
             [items[4], edge(10), ["not", "i3", "i4"]],
           ]
@@ -325,7 +325,7 @@ export function thirdShots(s, t, edge) {
             [mustNot, items[0], ["mgrs", "expo", "not"]],
             [items[0], items[1], ["expo", "not", "i0"]],
             [items[1], items[2], ["not", "i0", "i1"]],
-            [items[2], items[3], ["i1", "i2"]],
+            [items[2], items[3], ["not", "i1", "i2"]],
             [items[3], items[4], ["not", "i2", "i3"]],
             [items[4], edge(10), ["i2", "i3", "i4"]],
           ];
