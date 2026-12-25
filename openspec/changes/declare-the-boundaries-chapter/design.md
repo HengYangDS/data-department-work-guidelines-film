@@ -60,6 +60,16 @@ engine's picture draw twice at the same instants as `v2.0.0`, once per placer, a
 release picture (lowest luma PSNR and the frames where it is lowest), the owner judging the frames beside the
 release.
 
+**The choice.** On 2026-12-25 17:48:57 CST the owner delegated the placer choice to the agent
+(「按照你认为的最佳选择，并给出原因」). The placer kept is `kiwi`. Both placers drew the same chapter: the luma
+PSNR between their draws is at least 65.66 dB (zh) and 67.11 dB (en), the lowest PSNR against the release and the
+frames where it is lowest are the same (zh 19.15 dB at 356.000–356.400 s; en 18.79 dB at 338.017–339.133 s), and
+the gates' 18 zh and 19 en gated findings are the same list under each, all against the declaration. The choice
+therefore rests on the engine: `kiwi` is plain JavaScript (`@lume/kiwi` 0.4.4, 196 KB, `layout/kiwi.js` 70 lines)
+where `yoga-layout` 3.2.1 embeds its Wasm in base64 (296 KB) and needs the engine's own base64 decoder and the
+composer's subpath resolution (`layout/yoga.js` 104 lines). The unchosen `yoga` leaves the engine and this film's
+dependencies.
+
 **Lines a thought needs.** Non-blank lines of the chapter's declaration (`scenes/f05/scene.js`, `f06/scene.js`,
 `f07/scene.js`, `declared/build.js`, `declared/ch07-risk.js`, `declared/ch07-case.js`, `declared/placer.js`) and of
 the kinds the film adds (`declared/kinds.js`), over the chapter's 20 thoughts, against the 1,392 lines (70 a thought)
