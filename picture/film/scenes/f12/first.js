@@ -246,7 +246,7 @@ export function firstShots(s, t, edge) {
             [edge(2), ["R"]],
             [four, ["F", "P"]],
             [biasAt[1], ["F", "P", "B0"]],
-            [biasAt[2], ["B0", "B1"]],
+            [biasAt[2], ["B0", "B1", "B2"]],
             [check, ["R", "B2", "B3"]],
             [effects, ["E"]],
           ]
