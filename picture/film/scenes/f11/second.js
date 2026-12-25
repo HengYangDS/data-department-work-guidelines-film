@@ -58,7 +58,6 @@ export function secondShots(s, t, edge) {
       names = [L("含义", "Meaning"), L("质量", "Quality"), L("历史可得性", "Historical availability")],
       midY = (FENCE.top + FENCE.bottom) / 2,
       sealY = FENCE.bottom + 22 + SEAL.r + 6,
-      openAt = Math.min(dataAt, ...unknownAt),
       events = [...unknownAt, dataAt, scopeAt, exploreAt, needsAt, permAt, refuseAt, assetAt],
       cuts = [...new Set(events.filter((v) => v > edge(4) + 0.05 && v < edge(5) - 0.05))].sort(),
       starts = [edge(4), ...cuts],
@@ -72,12 +71,12 @@ export function secondShots(s, t, edge) {
         if (b < needsAt) return { data: true, scope: at1(scopeAt), explore: at1(exploreAt) };
         if (b < permAt) return { scope: true, explore: true, delegated: true };
         if (b < refuseAt) return { permission: true };
-        if (b < assetAt) return { refuse: true };
+        if (b < assetAt) return { refuse: true, asset: true };
         return { refuse: true, asset: true };
       },
       draw = (g, v) => {
         if (v.data) {
-          const a = g * alpha(t, openAt);
+          const a = g * alpha(t, dataAt);
           tableMark(TABLE.left, TABLE.top, TABLE.w, TABLE.h, { alpha: a });
           nameText(L("数据", "Data"), TABLE.left - 20, ROW_Y, { align: "right", alpha: a });
           line(TABLE.left + TABLE.w + 8, ROW_Y, ROW_END, ROW_Y, {
@@ -170,7 +169,7 @@ export function secondShots(s, t, edge) {
             FENCE.right + 72 + ASSET_W / 2,
             midY,
             ASSET_W,
-            g * alpha(t, assetAt),
+            g * alpha(t, Math.min(refuseAt, assetAt)),
             { edge: P.line },
           );
       };
@@ -389,7 +388,7 @@ export function secondShots(s, t, edge) {
           kindWords.forEach((w, i) => {
             const k = note.indexOf(w),
               tx = noteL + measure(note.slice(0, k + w.length), LABEL) - measure(w, LABEL) / 2;
-            line(tx, 662, tx, 698, { color: P.ink, width: WEIGHT, alpha: g * alpha(t, tickAt[i]) });
+            line(tx, 672, tx, 686, { color: P.ink, width: WEIGHT, alpha: g * alpha(t, tickAt[i]) });
           });
           nameText(note, mid, 724, { align: "center", alpha: a, color: P.muted });
         }
