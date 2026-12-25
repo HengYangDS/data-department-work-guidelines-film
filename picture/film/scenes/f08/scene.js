@@ -284,14 +284,15 @@ scenes["08"] = function (s, t) {
     }
     g = shot(t, high, edge(3));
     if (g > 0) {
+      const frame = g * arrive(t, outside);
       box(760 + USE_DX, 300, 400, 140, {
         stroke: P.line,
         width: WEIGHT,
-        alpha: g,
+        alpha: frame,
         radius: 8,
       });
       backtestCard(800 + USE_DX, 318, 320, 104, {
-        alpha: g,
+        alpha: frame,
         name: 0,
         on: 0,
         dashed: 1,
