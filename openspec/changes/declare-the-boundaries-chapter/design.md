@@ -83,74 +83,67 @@ the engine and this film's dependencies.
 
 ## Findings
 
-The film's picture gates ran on the declared chapter with the gates as they stand: `filmkit build
-check-picture:zh check-picture:en` under `yoga` and again under `FILMKIT_PLACER=kiwi` (engine `bebf3d1d`, 2026-12-25).
-Both editions refused under both placers: 18 gated findings in zh and 19 in en, the same list under each placer. The
-two runs' reports are identical except one English mark box at 367.766 s (1 px wider on the right under kiwi), and
-their composition, timeline and frames-checked hashes agree. Every finding is therefore recorded against the
-declaration; none against the placer. The records and reports are kept in
-`build/evidence/declare-the-boundaries-chapter/gates-yoga/` and `gates-kiwi/` (local). The gate's recorded findings
-(22 zh, 15 en: sync held over and the wrapping exceptions `film.toml` declares) stand as recorded and are not
-repeated here.
+**The gates pass unaided.** `filmkit build check-picture:zh check-picture:en` on the declared chapter at `d2d9a66`
+(engine `bebf3d1d`, `FILMKIT_PLACER=kiwi`, ticket 93209) passes both editions: 52,291 frames checked in zh and 49,261
+in en, 0 gated findings. The gate's recorded findings stand as recorded: 22 zh (18 sync held over, 4 wrapped-label
+exceptions `film.toml` declares) and 15 en (9 held over, 6 wrapped). No gate was excluded, overridden or edited, and
+no script, voice or other scene changed. The reports are in `build/evidence/editions/{zh,en}/check-picture/` (local).
 
-**Six-boundary notes centred on the column's left edge** (declaration: `declared/kinds.js` `phrase`,
-`declared/ch07-case.js` `noteOf`). `phrase` takes x from `align` (default `"left"`, the box's left edge) and passes
-`centred: true` to `builtNote`, which centres each line on x; the note is therefore centred on the box's left edge,
-while `linedPhrase` (en note 0) centres on the box's centre. zh: overlap `对象和成功条件|重新核对事实、方案和权限`
-at 402.77 s; label spacing `结束时核验`/`中断时留下交接` 15.4 px (0.62 em) at 406.53 s. en: overlaps
-`align its subject|recheck facts, ` at 381.83 s, `condition |at material decisions ` and
-`at the start|at material decisions ` at 383.6 s; crammed lines at 382.93–388.23 s (2 px clear).
+**The runs.** The first run, under `yoga` and again under `FILMKIT_PLACER=kiwi` (engine `bebf3d1d`, 2026-12-25),
+refused both editions: 18 gated findings in zh and 19 in en, the same list under each placer. The two reports
+differed only in one English mark box at 367.766 s (1 px wider on the right under kiwi); their composition, timeline
+and frames-checked hashes agreed. Every finding was therefore recorded against the declaration, none against the
+placer; the records are in `build/evidence/declare-the-boundaries-chapter/gates-yoga/` and `gates-kiwi/` (local).
+Six more runs followed, each fixing the declaration and running the gates again (ledger in
+`filmkit build/evidence/declare-the-boundaries-chapter/tickets.md`): 54370 zh 8, en 13; 28593 zh 14, en 18 (the rails
+drawn as two strokes each waited for a name; drawn together again); 25156 zh 5, en 7; 72456 zh 2, en 3 (07's ink drop
+and mass both editions); 93209 pass. The first run's findings are kept below as the record of what the trial had to
+answer.
 
-**Six-boundary dot before its note** (declaration: `declared/ch07-case.js` `sixStage`). en sync seat 07.11 at
-381.90 s: the second dot arrives at the `recheck` anchor (381.89 s) and its note's first part joins 0.90 s later
-(382.80 s).
+**Six-boundary notes centred on the column's left edge** (first run: `declared/kinds.js` `phrase`, `ch07-case.js`
+`noteOf`; zh overlap `对象和成功条件|重新核对事实、方案和权限` at 402.77 s and label spacing 15.4 px at 406.53 s; en
+overlaps at 381.83 s and 383.6 s, crammed lines 382.93–388.23 s). Answered: a `centred` phrase takes `align: "center"`
+unless told otherwise, so each line centres on the box's centre (`71c857f`).
 
-**Weights and levels dividers before their row names** (declaration: `declared/ch07-risk.js` `weightsStage`,
-`levelsStage`). The dividers take `alpha: lead` (the stage's opening word) while the row names arrive on their own
-anchors. zh sync seats: 07.1 at 304.67 s, lags 1.60 s and 3.70 s; 07.3 at 319.10 s, lags 1.17 s and 9.70 s. en:
-07.1 at 291.60 s, lags 1.77 s and 3.87 s; 07.3 at 305.67 s, lags 1.20 s and 8.53 s. At `v2.0.0` the same rules were
-raw strokes the mark trace does not see; the declared `divider` kind is a traced mark, so the same timing now reads
-as a seat.
+**Six-boundary dot before its note** (first run: en sync seat 07.11 at 381.90 s, the dot arriving at the `recheck`
+anchor and its note 0.90 s later). Answered: each dot arrives on its note's first words (`noteStart`, `sixStage`;
+`71c857f`).
 
-**The case's card before its name in English** (declaration: `scenes/f06/scene.js` `caseStage`, `lead`). en sync
-seat 06.2 at 277.23 s, lag 1.50 s: `lead = arrive(t, Math.max(L(result, researcher), result - 1.4))`; in English
-`researcher` (276.72 s) precedes `result` (278.64 s), so the card stands 1.4 s before "The result". In Chinese
-`result` (288.40 s) precedes `researcher` (291.04 s) and the card arrives after the name.
+**Weights and levels dividers before their row names** (first run: zh 07.1 at 304.67 s lags 1.60 s and 3.70 s, 07.3 at
+319.10 s lags 1.17 s and 9.70 s; en 07.1 at 291.60 s lags 1.77 s and 3.87 s, 07.3 at 305.67 s lags 1.20 s and 8.53 s).
+Answered: the weights table's dividers hold a place alpha from the stage's opening (`ruleInk`, 0.17 in ink, 0.31
+drawn, under the firm floor); the levels table's rules are one stroke touching the rails at full ink from the opening,
+one mark with the rails and the heading, as the hand-written scene drew them (`edd8325`, `930a072`, `d2d9a66`).
 
-**The stop rule's board has no rails** (declaration: `scenes/f06/scene.js` `ruleStage`). The declared board is the
-four names and one divider (`r-divider`, w 880); the rails `v2.0.0` drew around the four things
-(`rails(520, 1400, 290 + BOARD_DY, 518 + BOARD_DY, lead, [960])`) are not declared. With the rows below still dark,
-the lit board stands above the axis and thin. zh: thin during speech 276.23–277.10 s; off-centre `06.1 two
-0%/-15%`; off-centre runs 276.23–280.93 s (15.2%); off-centre vertical 276.23–278.87 s (−163.1 px) and
-278.87–280.90 s (−144.1 px); thin runs 276.23–280.93 s (5.9%). en: thin during speech 265.80–266.57 s;
-off-centre `06.1 two 0%/-15%`; off-centre runs 265.80–269.67 s (15.2%); off-centre vertical 265.80–268.13 s
-(−163.1 px); thin runs 265.80–269.67 s (5.9%).
+**The case's card before its name in English** (first run: en sync seat 06.2 at 277.23 s, lag 1.50 s). Answered: in
+English the result card stands 0.42 s before "The result", inside the seat limit, and the held row follows `held`
+0.15 s sooner (`edd8325`, `8625247`, `930a072`).
 
-**The stop rule's up link ends in its word** (declaration: `scenes/f06/scene.js` `r-to-up`). The link ends at
-`r-escalate`'s box top and the arrow's fill overlaps the word's ink. zh: graphic collision `上报|fill` at 287.1 s
-(text [1216, 682, 1265, 708], graphic [1238, 680, 1244, 686]); touching marks `上报`, clear −1 px, 287.17–288.60 s.
-en: `Escalate|fill` at 275.43 s; touching marks `Escalate`, clear −0.5 px, 275.50–276.93 s. At `v2.0.0` the link
-ended 30 px above the word (`outY - 30`).
+**The stop rule's board has no rails** (first run: the board thin and off centre over zh 276.23–280.93 s and en
+265.80–269.67 s). Answered: the board stands in rails again, with a tick at the axis (`71ae036`); the rule stage takes
+an unpainted leading space and a tighter stack, its gears stand closer to the stopped step, and its only stage is
+centred (`edd8325`, `8625247`, `930a072`).
 
-**The case's held link crosses the held name** (declaration: `scenes/f06/scene.js` `s-held-way`). The straight link
-from the card's bottom to the document's top passes through the held row between them. zh `暂不把它写进|stroke` at
-292.93 s (text [921, 604, 1069, 630], graphic [1028, 562, 927, 616]); en `Held back|stroke` at 280.53 s. At
-`v2.0.0` the link ran at a typed x left of the name.
+**The stop rule's up link ends in its word** and **the case's held link crosses the held name** (first run: up link
+touching `上报` / `Escalate`; held link through `暂不把它写进` / `Held back`). Answered: the up link ends 14 px above
+its word, and the held way runs along the card's foot and turns down the document's centre, clear of the held name
+(`71ae036`).
 
-**The high-risk what column under the divider's axis** (declaration: `declared/ch07-risk.js` `levelsStage`). zh
-ragged columns 07, 347.73–356.43 s: the three lines of the high-risk what (`生产、资金、敏感数据、`,
-`安全或合规、删除或覆盖、`, `不可逆的操作，或者对外承诺`) are left-aligned and stand under the centred divider
-`lv-rule-1` with their centres −30.2, −17.8 and −5.5 px off its axis (960). At `v2.0.0` the rule was a raw stroke,
-not a traced mark, and the what column stood at a typed x (600).
+**The high-risk what column under the divider's axis** (first run: zh ragged columns 07, 347.73–356.43 s, the
+what lines' centres −30.2, −17.8 and −5.5 px off the divider's axis). Answered: the level columns are fixed cell
+widths and the what column stands left of the axis (`edd8325`).
 
-**A scene 07 stroke loses ink** (declaration: `declared/ch07-case.js` `caseTierStage`; cause not yet established).
-zh detail ink drop 07 at 386.68 s: a stroke loses 759 of 2,257 px in one frame (`film.js:531`,
-`filmkit:drawing/strokes.js`), between `is-standard` (386.27 s) and `report-only` (387.60 s). en at 368.20 s: 754
-of 2,282 px.
+**A scene 07 stroke loses ink** (first run: zh detail ink drop 07 at 386.68 s, 759 of 2,257 px; en at 368.20 s, 754 of
+2,282 px). Answered: the cause was the standard level's tile fading its grey outline under the gold stroke it was
+trading with: the outline now stays under the ink and gold strokes for good (`d2d9a66`).
 
-**Mass off centre** (declaration: the declared trees' balance). zh: 06 298.50–300.75 s (−120.2 px); 07
-391.50–397.50 s (96.5 px); 07 401.25–406.75 s (−105.3 px). en: 06 285.75–287.25 s (−99.0 px); 07 365.25–368.00 s
-(−237.7 px); 07 383.75–385.75 s (−92.1 px).
+**Mass off centre** (first run: zh 06 298.50–300.75 s (−120.2 px), 07 391.50–397.50 s (96.5 px), 401.25–406.75 s
+(−105.3 px); en 06 285.75–287.25 s (−99.0 px), 07 365.25–368.00 s (−237.7 px), 383.75–385.75 s (−92.1 px)).
+Answered: 06's rule stage stands lower and centred (`8625247`, `930a072`); 07's levels table draws its rules at full
+ink with the rails from the opening, so the frame keeps its weight while the first row builds at the left
+(`d2d9a66`); 07's standard-level tile stands with its reasons from the stage's cut, its name and gold on the word
+(`d2d9a66`); the later runs' worst offsets were zh −60.5 px, en −65.8 px (the levels openings) and en −114.0 px for
+0.5 s (the case's card before its second reason arrives).
 
 **Frames against the release (`v2.0.0`)** (record: `build/evidence/declare-the-boundaries-chapter/frames-vs-release/`).
 The declared chapter was drawn once per placer and edition at the instants where the lane's chapter span and the
