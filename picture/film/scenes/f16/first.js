@@ -107,17 +107,17 @@ export function firstShots(s, t, edge) {
             [null, acts[0], ["agent"]],
             [acts[0], acts[1], ["agent", "C0"]],
             [acts[1], acts[2], ["agent", "C0", "C1"]],
-            [acts[2], scope, ["C0", "C1", "C2"]],
-            [scope, admission, ["C1", "C2", "scope"]],
-            [admission, edge(1), ["C2", "scope", "adm"]],
+            [acts[2], scope, ["agent", "C1", "C2"]],
+            [scope, admission, ["agent", "C2", "scope"]],
+            [admission, edge(1), ["agent", "scope", "adm"]],
           ]
         : [
             [null, scope, ["agent"]],
             [scope, acts[0], ["agent", "scope"]],
             [acts[0], acts[1], ["agent", "scope", "C0"]],
-            [acts[1], acts[2], ["scope", "C0", "C1"]],
-            [acts[2], admission, ["C0", "C1", "C2"]],
-            [admission, edge(1), ["C1", "C2", "adm"]],
+            [acts[1], acts[2], ["agent", "scope", "C1"]],
+            [acts[2], admission, ["agent", "C1", "C2"]],
+            [admission, edge(1), ["agent", "C2", "adm"]],
           ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);

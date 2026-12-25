@@ -31,7 +31,7 @@ import { ats, inkRecord } from "./parts.js";
 const PERIODS = [630, 810, 990, 1170],
   STEP_X = [...Array(8)].map((_, k) => 470 + k * 140),
   HELD = {
-    name: 296,
+    name: 314,
     pages: [888, 336, 72, 112],
     bar: 500,
     cols: L([680, 1240], [720, 1240]),

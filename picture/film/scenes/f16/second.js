@@ -110,6 +110,10 @@ export function secondShots(s, t, edge) {
 
   // S4 — the fifth list, five kinds of situation, and the rule: stop the affected action and escalate.
   {
+    const agentWord = s.words.find(
+        (w) => w.start >= fiveKinds && (en ? w.text === "Agent" : w.text.startsWith("智")),
+      ),
+      agentAt = agentWord ? agentWord.start : stopEscalate;
     const draw = (g, keys) => {
       const has = (k) => keys.includes(k);
       line(SPINE_X, SPINE.top, SPINE_X, SPINE.bottom, { color: P.line, width: WEIGHT, alpha: g });
@@ -123,12 +127,17 @@ export function secondShots(s, t, edge) {
           p = pagePart(g, 3, a);
         drawLabel(g, 3, p);
       }
+      {
+        const ag = g * arrive(t, agentAt);
+        if (ag > 0 && (en ? has("rule") : true)) {
+          inkAgent(420, 742, { alpha: ag });
+          nameText(L("智能体", "An Agent"), 420, 686, { alpha: ag });
+        }
+      }
       if (has("rule")) {
         const halt = g * arrive(t, stopEscalate),
           w = widest(RULE),
           left = 960 - (w + 100) / 2;
-        inkAgent(420, 742, { alpha: halt });
-        nameText(L("智能体", "An Agent"), 420, 686, { alpha: halt });
         stopMark(left + 24, 742, 24, { alpha: halt });
         nameText(RULE, left + 96, 742, { align: "left", alpha: halt });
       }
