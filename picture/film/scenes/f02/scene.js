@@ -230,9 +230,14 @@ scenes["02"] = function (s, t) {
         ai,
         L(
           "只增加材料，判断和结果并没有因此更可靠",
-          "produces more material without making judgment or outcomes more reliable",
+          ["produces more material without making", "judgment or outcomes more reliable"],
         ),
-        at(s, "material"),
+        en
+          ? [
+              at(s, "material"),
+              partTimes(s, "material-q", ["judgment or outcomes more reliable"])[0],
+            ]
+          : at(s, "material"),
       );
   }
 
@@ -304,8 +309,7 @@ scenes["02"] = function (s, t) {
   {
     const g = shot(t, edge(5), edge(6));
     if (g > 0) {
-      const binds = at(s, "binds"),
-        member = g * arrive(t, at(s, "members")),
+      const member = g * arrive(t, at(s, "members")),
         bound = g * arrive(t, at(s, "agents"));
       stroke(
         () => {
@@ -318,7 +322,7 @@ scenes["02"] = function (s, t) {
           ctx.moveTo(1160, 720);
           ctx.lineTo(1160, 734);
         },
-        { color: P.line, width: WEIGHT, alpha: g * arrive(t, binds) },
+        { color: P.line, width: WEIGHT, alpha: member },
       );
       line(760, 734, 760, 742, { width: WEIGHT, alpha: member });
       line(1160, 734, 1160, 742, { width: WEIGHT, alpha: bound });
@@ -329,27 +333,24 @@ scenes["02"] = function (s, t) {
     }
   }
 
-  // S6 — one piece of work through six moves, named in pairs.
+  // S6 — one piece of work through six moves, each dot and its name arriving together, named in pairs.
   {
     const frame = at(s, "frame"),
       decide = at(s, "decide"),
       verify = at(s, "verify"),
-      dots = (alpha) => {
-        for (let i = 0; i < 6; i++)
-          dot(
-            RING.x + RING.r * Math.cos(angle(i)),
-            RING.y + RING.r * Math.sin(angle(i)),
-            14,
-            {
-              color: P.ink,
-              alpha,
-            },
-          );
-      };
+      moveDot = (i, alpha) =>
+        dot(
+          RING.x + RING.r * Math.cos(angle(i)),
+          RING.y + RING.r * Math.sin(angle(i)),
+          14,
+          {
+            color: P.ink,
+            alpha,
+          },
+        );
     let g = shot(t, edge(6), frame);
     if (g > 0) {
       ring(g);
-      dots(g * ramp(t, arriveAt(edge(6)), 0.4));
       nameText(L("一项工作", "One piece of work"), RING.x - 10, RING.y + 58, {
         alpha: g,
       });
@@ -362,12 +363,14 @@ scenes["02"] = function (s, t) {
       g = shot(t, from, to);
       if (g <= 0) continue;
       ring(g);
-      dots(g);
-      for (let j = 0; j < 2; j++) {
-        const i = first + j,
+      for (let i = 0; i < 6; i++) {
+        const j = i - first,
           a =
-            g * ramp(t, arriveAt(i === first ? from : at(s, MOVES[i][0])), 0.4);
-        moveName(i, a);
+            j < 0
+              ? g
+              : g * ramp(t, arriveAt(j === 0 ? from : at(s, MOVES[i][0])), 0.4);
+        moveDot(i, a);
+        if (j === 0 || j === 1) moveName(i, a);
       }
     }
   }
@@ -378,7 +381,8 @@ scenes["02"] = function (s, t) {
       review = at(s, "review");
     let g = shot(t, edge(7), changes);
     if (g > 0) {
-      ring(g);
+      const guide = g * arrive(t, at(s, "guide"));
+      ring(guide);
       for (let i = 0; i < 6; i++)
         dot(
           RING.x + RING.r * Math.cos(angle(i)),
@@ -386,9 +390,12 @@ scenes["02"] = function (s, t) {
           14,
           {
             color: P.ink,
-            alpha: g * arrive(t, at(s, "guide")),
+            alpha: guide,
           },
         );
+      nameText(L("这些动作", "These actions"), RING.x - 10, RING.y + 58, {
+        alpha: guide,
+      });
     }
     g = shot(t, changes, edge(8));
     if (g > 0) {
@@ -396,6 +403,9 @@ scenes["02"] = function (s, t) {
         reviewed = g * ramp(t, arriveAt(review), 0.4);
       balanceMark(RING.x, 480, { alpha: judged * (1 - reviewed) });
       balanceMark(RING.x, 480, { alpha: reviewed, color: P.authority });
+      nameText(L("证据或风险变了", "Evidence or risk changes"), RING.x, 380, {
+        alpha: g * arrive(t, changes),
+      });
       const shown = reviewed,
         pieces = L(
           ["受影响的判断", "必须重新审视"],
@@ -423,12 +433,9 @@ scenes["02"] = function (s, t) {
       question = at(s, "question");
     let g = shot(t, edge(8), W[0]);
     if (g > 0) {
-      tiles(
-        () => g,
-        () => 0,
-        -1,
-        0,
-      );
+      nameText(L("使用指南", "The guidelines are used"), 960, 690, {
+        alpha: g * arrive(t, at(s, "use")),
+      });
       const text = L("手头的工作问题", "The work question at hand"),
         width = 50 + measure(text),
         lead =
@@ -450,7 +457,7 @@ scenes["02"] = function (s, t) {
       if (g <= 0) continue;
       const a = g * arrive(t, W[k]);
       tiles(
-        () => g,
+        (i) => (i >= hi ? 0 : i >= lo ? a : g),
         (i) => (i >= lo && i < hi ? a : 0),
         lit,
         k === litWave ? litAt : 0,

@@ -10,18 +10,22 @@ import {
   backtestCard,
   tileAt,
 } from "../../case/objects.js";
-import { box, stroke } from "filmkit/drawing/strokes.js";
-import { nameText } from "../../naming/names.js";
+import { box, labelSize, stroke } from "filmkit/drawing/strokes.js";
+import { LEADING, nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { LABEL, P } from "../../palette.js";
 import { L, en } from "filmkit/timeline.js";
 import { ramp } from "filmkit/timing/easing.js";
 
 /* A failure card: the failing thing named on its word, what goes wrong under it on the next. Under 60,000 px², the
- * frame audit's size for a container whose contents must fill it; the card holds a name and its note. */
+ * frame audit's size for a container whose contents must fill it; the card holds a name and its note. The note takes
+ * one arrival time for its whole, or one per line, so a line spoken later joins on its own words. */
 const CARD = { w: 520, h: 115, cx: 960, cy: 500 };
 export function card(t, alpha, name, nameAt, note, noteAt) {
-  const { w, h, cx, cy } = CARD;
+  const { w, h, cx, cy } = CARD,
+    lines = Array.isArray(note) ? note : [note],
+    ats = Array.isArray(noteAt) ? noteAt : lines.map(() => noteAt),
+    step = labelSize(NOTE) * LEADING;
   box(cx - w / 2, cy - h / 2, w, h, {
     fill: P.row,
     stroke: P.line,
@@ -33,13 +37,15 @@ export function card(t, alpha, name, nameAt, note, noteAt) {
     size: LABEL,
     color: P.ink,
   });
-  nameText(note, cx, cy - 8, {
-    alpha: alpha * arrive(t, noteAt),
-    width: w - 40,
-    size: NOTE,
-    color: P.muted,
-    valign: "top",
-  });
+  lines.forEach((line, k) =>
+    nameText(line, cx, cy - 8 + k * step, {
+      alpha: alpha * arrive(t, ats[k]),
+      width: w - 40,
+      size: NOTE,
+      color: P.muted,
+      valign: "top",
+    }),
+  );
 }
 
 /* The nine functions: six columns along the value chain, three bands across them. */

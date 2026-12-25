@@ -7,7 +7,6 @@ import { line } from "filmkit/drawing/strokes.js";
 import { ramp } from "filmkit/timing/easing.js";
 import { STAGE_CUT, stageIn, stageOut } from "filmkit/timing/stages.js";
 import { layout } from "../canvas.js";
-import { P } from "../palette.js";
 import { units } from "./cues.js";
 
 const cache = new WeakMap();
@@ -62,7 +61,8 @@ export const shot = (t, enter = null, leave = null) => {
  * within the seat check's reach of is drawn at alpha 0.28, under the frame audit's firm alpha: a rule that is firm
  * while a name is near would be named late and wait as a seat, and a rule that is quiet whenever a name reaches it is
  * never named and so never a seat. The top rule stays clear of the head band; the bottom rule sits under the lowest
- * name the scenes draw, and the slider, a dark gap inside the bottom rule's own height, meets no text and no name. */
+ * name the scenes draw and breaks around the slider, whose small tick rides in the break, so the slider is no mark of
+ * its own (a covering stroke of ground colour was a firm mark the seat check could name) and meets no text. */
 const GROUND = {
   x0: 160,
   x1: 1760,
@@ -73,7 +73,6 @@ const GROUND = {
   firm: 0.36,
   quiet: 0.28,
   slider: 120,
-  gap: 0.65,
   tick: 24,
   tickAlpha: 0.34,
   pace: 240,
@@ -91,30 +90,21 @@ const reached = (s, y, x0, x1) =>
 export function drawShotGround(s, t) {
   const spans = layout.shotSpans;
   if (!spans?.length) return;
-  const { x0, x1, top, bottom, width, color, firm, quiet, slider, gap, tick, tickAlpha, pace } =
-    GROUND;
+  const { x0, x1, top, bottom, width, color, firm, quiet, slider, tick, tickAlpha, pace } = GROUND;
   const first = spans.reduce((a, b) => ((b.enter ?? s.start) < (a.enter ?? s.start) ? b : a));
   const start = (first.enter ?? s.start) + STAGE_CUT,
     opening = first.enter === null || first.enter < s.voice_start + 0.5,
     alpha = opening ? ramp(t, start, GROUND.fade) : 1;
   if (alpha <= 0) return;
-  for (const y of [top, bottom])
-    line(x0, y, x1, y, {
-      color,
-      width,
-      alpha: alpha * (reached(s, y, x0, x1) ? quiet : firm),
-      cap: "butt",
-    });
   const span = x1 - x0,
     half = slider / 2,
     phase = ((t - s.start) * pace) / span,
     q = 1 - Math.abs(1 - (phase % 2)),
-    x = x0 + slider + q * (span - 2 * slider);
-  line(x - half, bottom, x + half, bottom, { color: P.ground, width, alpha: alpha * gap, cap: "butt" });
-  line(x - tick / 2, bottom, x + tick / 2, bottom, {
-    color,
-    width,
-    alpha: alpha * tickAlpha,
-    cap: "butt",
-  });
+    x = x0 + slider + q * (span - 2 * slider),
+    rule = (a) => ({ color, width, alpha: alpha * a, cap: "butt" });
+  line(x0, top, x1, top, rule(reached(s, top, x0, x1) ? quiet : firm));
+  const low = reached(s, bottom, x0, x1) ? quiet : firm;
+  line(x0, bottom, x - half, bottom, rule(low));
+  line(x + half, bottom, x1, bottom, rule(low));
+  line(x - tick / 2, bottom, x + tick / 2, bottom, rule(tickAlpha));
 }
