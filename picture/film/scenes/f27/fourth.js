@@ -160,12 +160,14 @@ export function fourthShots(s, t, edge) {
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
           lead = g * arrive(t, nextStep);
-        line(x0, y, x1, y, { color: P.ink, width: WEIGHT, alpha: lead });
-        for (let k = 0; k < 5; k++) {
-          const x = x0 + (k * (x1 - x0)) / 4;
-          line(x, y - 16, x, y + 16, { color: P.ink, width: WEIGHT, alpha: lead });
+        if (has("scale")) {
+          line(x0, y, x1, y, { color: P.ink, width: WEIGHT, alpha: lead });
+          for (let k = 0; k < 5; k++) {
+            const x = x0 + (k * (x1 - x0)) / 4;
+            line(x, y - 16, x, y + 16, { color: P.ink, width: WEIGHT, alpha: lead });
+          }
+          nameText(L("评定等级", "Tiers"), 960, STEP.scaleName, { alpha: lead, size: NOTE });
         }
-        if (has("scale")) nameText(L("评定等级", "Tiers"), 960, STEP.scaleName, { alpha: lead, size: NOTE });
         if (has("head"))
           nameText(L("每个评定等级，也指向下一步", "Each tier also points to a next step"), 960, STEP.head, {
             alpha: lead,
@@ -196,18 +198,20 @@ export function fourthShots(s, t, edge) {
         ].forEach((row) => {
           const a = g * arrive(t, row.at),
             b = g * arrive(t, row.to);
-          box(STEP.tile - STEP.w / 2, row.y - STEP.h / 2, STEP.w, STEP.h, {
-            fill: P.row,
-            alpha: a,
-            radius: 8,
-          });
-          box(STEP.tile - STEP.w / 2, row.y - STEP.h / 2, STEP.w, STEP.h, {
-            stroke: P.line,
-            width: WEIGHT,
-            alpha: a,
-            radius: 8,
-          });
-          if (has(row.tileKey)) nameText(row.say, STEP.tile, row.y, { alpha: a });
+          if (has(row.tileKey)) {
+            box(STEP.tile - STEP.w / 2, row.y - STEP.h / 2, STEP.w, STEP.h, {
+              fill: P.row,
+              alpha: a,
+              radius: 8,
+            });
+            box(STEP.tile - STEP.w / 2, row.y - STEP.h / 2, STEP.w, STEP.h, {
+              stroke: P.line,
+              width: WEIGHT,
+              alpha: a,
+              radius: 8,
+            });
+            nameText(row.say, STEP.tile, row.y, { alpha: a });
+          }
           if (has(row.noteKey)) {
             link(STEP.way[0], row.y, STEP.way[1], row.y, {
               width: WEIGHT,
@@ -249,7 +253,7 @@ export function fourthShots(s, t, edge) {
           r = g * arrive(t, okDelegated),
           bad = g * later(t, unable, 0.35);
         line(GIVE.line[0], GIVE.rail, GIVE.line[1], GIVE.rail, { color: P.line, width: WEIGHT, alpha: g });
-        gearMark(960, GIVE.rail, 26, { alpha: r, turn: turning(t, okDelegated) });
+        if (has("deleg") || has("ok")) gearMark(960, GIVE.rail, 26, { alpha: r, turn: turning(t, okDelegated) });
         if (has("subject"))
           nameText(L("上一职级多出的责任", "A responsibility the next grade adds"), 960, GIVE.name, {
             alpha: g * arrive(t, edge(13)),

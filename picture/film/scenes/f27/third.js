@@ -170,33 +170,36 @@ export function thirdShots(s, t, edge) {
             alpha: en ? g : g * arrive(t, responsibility),
             size: NOTE,
           });
-        gearMark(S_X, NEXT.y, 18, { alpha: r });
-        if (has("resp"))
+        if (has("resp")) {
+          gearMark(S_X, NEXT.y, 18, { alpha: r });
           nameText(L("一项责任", "A responsibility"), S_X, NEXT.y + 48, {
             alpha: from === fullCycle ? g * arrive(t, fullCycle) : r,
             size: NOTE,
           });
-        link(S_X, NEXT.y + 76, S_X, 512, {
-          color: P.authority,
-          width: WEIGHT,
-          alpha: Math.min(d, r),
-          draw: { t, at: Math.max(delegated, responsibility) },
-        });
-        if (has("deleg"))
+        }
+        if (has("deleg")) {
+          link(S_X, NEXT.y + 76, S_X, 512, {
+            color: P.authority,
+            width: WEIGHT,
+            alpha: Math.min(d, r),
+            draw: { t, at: Math.max(delegated, responsibility) },
+          });
           nameText(L("委托给本人", "Delegated"), S_X + 26, 470, {
             align: "left",
             alpha: d,
             size: NOTE,
             color: P.authority,
           });
-        gearMark(S_X, 548, 20, { alpha: d, turn: turning(t, delegated) });
-        cycleRing(S_X, 548, 40, { alpha: c });
-        if (has("cycle"))
+          gearMark(S_X, 548, 20, { alpha: d, turn: turning(t, delegated) });
+        }
+        if (has("cycle")) {
+          cycleRing(S_X, 548, 40, { alpha: c });
           nameText(L("一个完整周期", "Carried it for a full cycle"), S_X, 604, {
             alpha: c,
             size: NOTE,
             valign: "top",
           });
+        }
         if (has("except"))
           nameText(
             L("未到高级时带领团队，不计在内", ["Other than leading", "a team below senior"]),
