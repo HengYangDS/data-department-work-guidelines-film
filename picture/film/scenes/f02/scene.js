@@ -363,14 +363,15 @@ scenes["02"] = function (s, t) {
       g = shot(t, from, to);
       if (g <= 0) continue;
       ring(g);
+      nameText(L("一项工作", "One piece of work"), RING.x - 10, RING.y + 58, {
+        alpha: g,
+      });
       for (let i = 0; i < 6; i++) {
-        const j = i - first,
-          a =
-            j < 0
-              ? g
-              : g * ramp(t, arriveAt(j === 0 ? from : at(s, MOVES[i][0])), 0.4);
+        const j = i - first;
+        if (j !== 0 && j !== 1) continue;
+        const a = g * ramp(t, arriveAt(j === 0 ? from : at(s, MOVES[i][0])), 0.4);
         moveDot(i, a);
-        if (j === 0 || j === 1) moveName(i, a);
+        moveName(i, a);
       }
     }
   }
@@ -457,7 +458,7 @@ scenes["02"] = function (s, t) {
       if (g <= 0) continue;
       const a = g * arrive(t, W[k]);
       tiles(
-        (i) => (i >= hi ? 0 : i >= lo ? a : g),
+        (i) => (i >= lo && i < hi ? a : 0),
         (i) => (i >= lo && i < hi ? a : 0),
         lit,
         k === litWave ? litAt : 0,
