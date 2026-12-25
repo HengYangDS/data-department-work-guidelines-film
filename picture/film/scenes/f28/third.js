@@ -292,7 +292,7 @@ export function thirdShots(s, t, edge) {
       },
       shots = [
         [edge(7), further, ["g0", "g1", "need"]],
-        [further, adopted, ["need", "title"]],
+        [further, adopted, ["title"]],
         [adopted, holds, ["title", "ex1"]],
         [holds, keeps, ["title", "ex2"]],
         [keeps, noProof, ["title", "keep"]],

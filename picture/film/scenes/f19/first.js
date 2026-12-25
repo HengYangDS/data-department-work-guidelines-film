@@ -59,7 +59,7 @@ export function firstShots(s, t, edge) {
         if (has("owner"))
           nameText(
             L("报告内容的决策负责人", "The decision owner of the report’s content"),
-            HEAD_X,
+            HEAD_X - L(0, 130),
             HEAD_Y + L(102, 116),
             { alpha: g * arrive(t, owner), size: NOTE, color: P.muted },
           );
