@@ -193,15 +193,15 @@ export function firstShots(s, t, edge) {
             [edge(2), lead_, ["head"]],
             [lead_, basis, ["head", "concl"]],
             [basis, needed, ["head", "concl", "basis"]],
-            [needed, next, ["concl", "basis", "needed"]],
-            [next, edge(3), ["needed", "next"]],
+            [needed, next, ["head", "concl", "basis", "needed"]],
+            [next, edge(3), ["head", "needed", "next"]],
           ]
         : [
             [edge(2), lead_, ["head"]],
             [lead_, basis, ["head", "concl"]],
             [basis, needed, ["head", "concl", "basis"]],
-            [needed, next, ["concl", "basis", "needed"]],
-            [next, edge(3), ["basis", "needed", "next"]],
+            [needed, next, ["head", "concl", "basis", "needed"]],
+            [next, edge(3), ["head", "basis", "needed", "next"]],
           ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);

@@ -119,9 +119,11 @@ export function secondShots(s, t, edge) {
         const has = (k) => keys.includes(k),
           lead = g * arrive(t, vague),
           c = g * arrive(t, checkable);
-        line(PAIRS.mid, PAIRS.top, PAIRS.mid, PAIRS.bottom, { color: P.line, width: WEIGHT, alpha: lead });
-        stroke(rowsOf(L(800, 740), PAIRS.mid - 30), { color: P.muted, width: WEIGHT, alpha: lead });
-        stroke(rowsOf(PAIRS.mid + 30, 1200), { color: P.ink, width: WEIGHT, alpha: c });
+        if (has("vague") || has("check")) {
+          line(PAIRS.mid, PAIRS.top, PAIRS.mid, PAIRS.bottom, { color: P.line, width: WEIGHT, alpha: lead });
+          stroke(rowsOf(L(800, 740), PAIRS.mid - 30), { color: P.muted, width: WEIGHT, alpha: lead });
+          stroke(rowsOf(PAIRS.mid + 30, 1200), { color: P.ink, width: WEIGHT, alpha: c });
+        }
         if (has("vague"))
           nameText(L("含糊的保证", "Vague assurances"), VAGUE_X, PAIRS.head, { alpha: lead, color: P.muted });
         if (has("check"))
@@ -143,7 +145,8 @@ export function secondShots(s, t, edge) {
           documentMark(PRACTICE.x - 28, PRACTICE.y[i], 56, 72, { alpha: a, rows: 0 });
           nameText(name, PRACTICE.x, PRACTICE.y[i] + 98, { alpha: a, size: NOTE });
         });
-        documentMark(READY.x, READY.y, READY.w, READY.h, { alpha: g * arrive(t, readiness), rows: 0 });
+        if (has("three") || has("s0") || has("s1") || has("s2"))
+          documentMark(READY.x, READY.y, READY.w, READY.h, { alpha: g * arrive(t, readiness), rows: 0 });
         if (has("three"))
           nameText(
             L("决定的三种就绪状态", ["Three states", "of readiness", "for a decision"]),
