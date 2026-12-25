@@ -23,6 +23,7 @@ import { L, en } from "filmkit/timeline.js";
 import { at } from "../../timing/anchors.js";
 import { cue } from "../../timing/cues.js";
 import { shot } from "../../timing/shots.js";
+import { ramp } from "filmkit/timing/easing.js";
 import { cycleRing, turning } from "../f26/marks.js";
 import { ats, inkRecord } from "./parts.js";
 
@@ -66,10 +67,14 @@ export function thirdShots(s, t, edge) {
           item = g * arrive(t, sameItem),
           two = g * arrive(t, twoPieces);
         line(NEXT.from, OWN_Y, NEXT.to, OWN_Y, { color: P.ink, width: WEIGHT, alpha: lead });
-        line(NEXT.from, NEXT.y, NEXT.to, NEXT.y, { color: P.ink, width: WEIGHT, alpha: Math.max(n, lead * 0.62) });
+        line(NEXT.from, NEXT.y, NEXT.to, NEXT.y, { color: P.ink, width: WEIGHT, alpha: n });
         if (has("own"))
           nameText(L("本职级", "The member’s grade"), 960, OWN_Y + 52, { alpha: lead, size: NOTE });
-        if (has("next")) nameText(L("上一职级", "The next grade"), 960, NEXT.y - 40, { alpha: n, size: NOTE });
+        if (has("next"))
+          nameText(L("上一职级", "The next grade"), 960, NEXT.y - 40, {
+            alpha: !en && from === forA ? g * ramp(t, sameItem - 0.15, 0.4) : n,
+            size: NOTE,
+          });
         if (has("A")) {
           const aLead = from === twoPieces ? g * arrive(t, twoPieces) : lead;
           letterTile("A", A_X, 270, aLead);
@@ -120,11 +125,11 @@ export function thirdShots(s, t, edge) {
       shots = en
         ? [
             [edge(8), nextGrade, ["A", "S"]],
-            [nextGrade, requiresB, ["own", "next"]],
+            [nextGrade, requiresB, ["own", "next", "chief"]],
             [requiresB, forA, ["A", "S", "B"]],
             [forA, twoPieces, ["chief", "next"]],
             [twoPieces, sameItem, ["two", "next"]],
-            [sameItem, edge(9), ["same", "two"]],
+            [sameItem, edge(9), ["same", "next"]],
           ]
         : [
             [edge(8), nextGrade, ["A", "S"]],
@@ -160,7 +165,11 @@ export function thirdShots(s, t, edge) {
           letterTile("S", S_X, 270, g);
           beats(t, S_X, 270, 46, [forS], { alpha: g });
         }
-        if (has("next")) nameText(L("上一职级", "The next grade"), 960, NEXT.y - 40, { alpha: g, size: NOTE });
+        if (has("next"))
+          nameText(L("上一职级", "The next grade"), 960, NEXT.y - 40, {
+            alpha: en ? g : g * arrive(t, responsibility),
+            size: NOTE,
+          });
         gearMark(S_X, NEXT.y, 18, { alpha: r });
         if (has("resp"))
           nameText(L("一项责任", "A responsibility"), S_X, NEXT.y + 48, {

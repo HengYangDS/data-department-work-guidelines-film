@@ -16,8 +16,9 @@ import {
   tableMark,
   tile,
 } from "../../case/objects.js";
+import { ctx } from "../../canvas.js";
 import { link } from "../../drawing/links.js";
-import { box, dot, line, measure } from "filmkit/drawing/strokes.js";
+import { box, dot, line, measure, stroke } from "filmkit/drawing/strokes.js";
 import { illustrative } from "../../framing/chapters.js";
 import { nameText } from "../../naming/names.js";
 import { LABEL, P } from "../../palette.js";
@@ -247,33 +248,46 @@ export function firstShots(s, t, edge) {
             ch = CARD.h;
           box(x, y, CARD.w, ch, { fill: P.row, stroke: P.ink, width: WEIGHT, alpha: a, radius: 6 });
           if (i === 0) {
-            for (const k of [1, 2, 3])
-              line(x + 18, y + (ch * k) / 4, x + CARD.w - 18, y + (ch * k) / 4, {
-                color: P.line,
-                width: WEIGHT,
-                alpha: a,
-              });
+            stroke(
+              () => {
+                for (const k of [1, 2, 3]) {
+                  ctx.moveTo(x + 18, y + (ch * k) / 4);
+                  ctx.lineTo(x + CARD.w - 18, y + (ch * k) / 4);
+                }
+              },
+              { color: P.line, width: WEIGHT, alpha: a },
+            );
             box(x + 22, y + (ch * 3) / 4 + 10, 8, ch / 4 - 20, { fill: P.ink, alpha: a, radius: 2 });
           } else if (i === 1) {
-            line(x + 24, y + 34, x + CARD.w - 24, y + 34, { color: P.ink, width: WEIGHT, alpha: a });
-            line(x + 24, y + 34, x + 24, y + 50, { color: P.ink, width: WEIGHT, alpha: a });
-            line(x + CARD.w - 24, y + 34, x + CARD.w - 24, y + 50, { color: P.ink, width: WEIGHT, alpha: a });
-            for (const k of [0, 1, 2])
-              line(x + 30, y + 72 + k * 26, x + (k % 2 ? 96 : 120), y + 72 + k * 26, {
-                color: P.ink,
-                width: WEIGHT,
-                alpha: a,
-              });
+            stroke(
+              () => {
+                ctx.moveTo(x + 24, y + 34);
+                ctx.lineTo(x + CARD.w - 24, y + 34);
+                ctx.lineTo(x + CARD.w - 24, y + 50);
+                ctx.moveTo(x + 24, y + 34);
+                ctx.lineTo(x + 24, y + 50);
+                for (const k of [0, 1, 2]) {
+                  ctx.moveTo(x + 30, y + 72 + k * 26);
+                  ctx.lineTo(x + (k % 2 ? 96 : 120), y + 72 + k * 26);
+                }
+              },
+              { color: P.ink, width: WEIGHT, alpha: a },
+            );
           } else if (i === 2) {
-            for (const k of [0, 1])
-              line(x + 30, y + 40 + k * 30, x + (k ? 96 : 120), y + 40 + k * 30, {
-                color: P.ink,
-                width: WEIGHT,
-                alpha: a,
-              });
+            stroke(
+              () => {
+                for (const k of [0, 1]) {
+                  ctx.moveTo(x + 30, y + 40 + k * 30);
+                  ctx.lineTo(x + (k % 2 ? 96 : 120), y + 40 + k * 30);
+                }
+                for (const tx of [x + 52, x + 108]) {
+                  ctx.moveTo(tx, y + 102);
+                  ctx.lineTo(tx, y + 130);
+                }
+              },
+              { color: P.ink, width: WEIGHT, alpha: a },
+            );
             line(x + 22, y + 116, x + CARD.w - 22, y + 116, { color: P.line, width: WEIGHT, alpha: a });
-            line(x + 52, y + 102, x + 52, y + 130, { color: P.ink, width: WEIGHT, alpha: a });
-            line(x + 108, y + 102, x + 108, y + 130, { color: P.ink, width: WEIGHT, alpha: a });
           } else {
             tableMark(x + 22, y + 34, 84, 72, { alpha: a, rows: 2, cols: 2 });
             line(x + 28, y + 70, x + 100, y + 70, { color: P.ink, width: WEIGHT, alpha: a });

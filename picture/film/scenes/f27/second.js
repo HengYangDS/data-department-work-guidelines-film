@@ -14,7 +14,6 @@ import {
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
 import { path } from "../../drawing/strokes.js";
-import { check } from "../../drawing/symbols.js";
 import { ctx } from "../../canvas.js";
 import { box, dot, labelSize, line, measure, stroke } from "filmkit/drawing/strokes.js";
 import { LEADING, nameText } from "../../naming/names.js";
@@ -22,7 +21,7 @@ import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
 import { L, en } from "filmkit/timeline.js";
 import { shot } from "../../timing/shots.js";
-import { questionBox } from "../f26/marks.js";
+import { periodTicks, questionBox } from "../f26/marks.js";
 import { ats } from "./parts.js";
 
 const OWN = { left: 530, right: 710, rows: [360, 430, 500, 570, 640], step: 700 },
@@ -43,10 +42,11 @@ function rails(set, alpha) {
         ctx.moveTo(x, set.rows[0] - 35);
         ctx.lineTo(x, set.step);
       }
+      ctx.moveTo(set.left - 20, set.step);
+      ctx.lineTo(set.right + 20, set.step);
     },
     { color: P.line, width: WEIGHT, alpha },
   );
-  line(set.left - 20, set.step, set.right + 20, set.step, { color: P.ink, width: WEIGHT, alpha });
 }
 function letter(set, i, alpha, setKey) {
   if (alpha <= 0) return;
@@ -68,7 +68,7 @@ export function secondShots(s, t, edge) {
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
           lead = g * arrive(t, readAt);
-        rails(OWN, g);
+        rails(OWN, lead);
         LETTERS.forEach((_, i) => has("l" + i) && letter(OWN, i, lead, "tiers"));
         if (has("other")) rails(OTHER, g * arrive(t, different));
         if (has("grade"))
@@ -177,41 +177,61 @@ export function secondShots(s, t, edge) {
           crossed,
         ],
       ],
+      secondAt = [
+        saidAt(s, "requirement", en ? "has no result that was accepted and used" : "没有被验收并使用的结果"),
+        saidAt(s, "improvement", en ? "with a requirement it named still not met" : "仍有它列明的要求未达到"),
+        saidAt(s, "crossed", en ? "boundary twice or more" : "越过同一条底线"),
+      ],
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
-          lead = g * arrive(t, start),
+          c1 = g * arrive(t, requirement),
           c2 = g * arrive(t, improvement),
           c3 = g * arrive(t, crossed),
           w = g * arrive(t, any);
-        stroke(() => ctx.arc(COND_X[0], 330, 20, 0, Math.PI * 2), {
-          color: P.ink,
-          width: WEIGHT,
-          alpha: lead,
-        });
-        path(
-          [
-            [COND_X[1] - 34, 316],
-            [COND_X[1] - 34, 344],
-            [COND_X[1] - 34, 330],
-            [COND_X[1] + 34, 330],
-            [COND_X[1] + 34, 316],
-            [COND_X[1] + 34, 344],
-          ],
-          { color: P.ink, width: WEIGHT, alpha: lead },
-        );
-        line(COND_X[2], 296, COND_X[2], 364, { color: P.ink, width: WEIGHT, alpha: lead });
-        dot(COND_X[1] + 34, 300, 8, { color: P.unknown, alpha: g * arrive(t, unmet) });
-        line(COND_X[2] - 22, 318, COND_X[2] + 22, 318, { color: P.unknown, width: WEIGHT, alpha: c3 });
-        line(COND_X[2] - 22, 342, COND_X[2] + 22, 342, {
-          color: P.unknown,
-          width: WEIGHT,
-          alpha: g * (en ? arrive(t, saidAt(s, "crossed", "twice")) : later(t, crossed, 0.3)),
-        });
+        if (has("period")) {
+          const p = g * arrive(t, start);
+          line(420, 400, 1500, 400, { color: P.line, width: WEIGHT, alpha: p });
+          periodTicks(760, 1160, 400, { alpha: p });
+          nameText(L("被评定的时期", "The period"), 960, 450, { alpha: p });
+        }
+        if (has("c1"))
+          stroke(() => ctx.arc(COND_X[0], 330, 20, 0, Math.PI * 2), {
+            color: P.ink,
+            width: WEIGHT,
+            alpha: c1,
+          });
+        if (has("c2")) {
+          path(
+            [
+              [COND_X[1] - 34, 316],
+              [COND_X[1] - 34, 344],
+              [COND_X[1] - 34, 330],
+              [COND_X[1] + 34, 330],
+              [COND_X[1] + 34, 316],
+              [COND_X[1] + 34, 344],
+            ],
+            { color: P.ink, width: WEIGHT, alpha: c2 },
+          );
+          dot(COND_X[1] + 34, 300, 8, { color: P.unknown, alpha: g * arrive(t, unmet) });
+        }
+        if (has("c3")) {
+          line(COND_X[2], 296, COND_X[2], 364, { color: P.ink, width: WEIGHT, alpha: c3 });
+          line(COND_X[2] - 22, 318, COND_X[2] + 22, 318, { color: P.unknown, width: WEIGHT, alpha: c3 });
+          line(COND_X[2] - 22, 342, COND_X[2] + 22, 342, {
+            color: P.unknown,
+            width: WEIGHT,
+            alpha: g * (en ? arrive(t, saidAt(s, "crossed", "twice")) : later(t, crossed, 0.3)),
+          });
+        }
         cond.forEach(([lines, when], i) => {
           if (!has("c" + (i + 1))) return;
           const a = g * arrive(t, when);
           line(COND_X[i], L(516, 520), COND_X[i], 600, { color: P.ink, width: WEIGHT, alpha: Math.min(a, w) });
-          nameText(lines, COND_X[i], colY, { alpha: a, size: NOTE, valign: "top" });
+          nameText(lines, COND_X[i], colY, {
+            alpha: [a, g * arrive(t, secondAt[i])],
+            size: NOTE,
+            valign: "top",
+          });
         });
         if (has("c1") || has("c2") || has("c3") || has("D")) {
           line(Math.min(...COND_X), 600, Math.max(...COND_X), 600, { color: P.line, width: WEIGHT, alpha: w });
@@ -255,14 +275,14 @@ export function secondShots(s, t, edge) {
       },
       shots = en
         ? [
-            [edge(5), isD, ["marks"]],
+            [edge(5), isD, ["whatever"]],
             [isD, requirement, ["D", "any", "whatever"]],
             [requirement, improvement, ["c1", "D"]],
             [improvement, crossed, ["c2", "D"]],
             [crossed, edge(6), ["c3", "D"]],
           ]
         : [
-            [edge(5), any, ["marks"]],
+            [edge(5), any, ["period"]],
             [any, requirement, ["any", "whatever", "D"]],
             [requirement, improvement, ["c1", "D"]],
             [improvement, crossed, ["c2", "D"]],
@@ -312,7 +332,12 @@ export function secondShots(s, t, edge) {
             size: NOTE,
           });
         if (has("q")) {
-          KIND.rows.slice(0, 4).forEach((y, i) => questionBox(bx, y, { alpha: g * later(t, question, 0.12 * i) }));
+          stroke(
+            () => {
+              for (const y of KIND.rows.slice(0, 4)) ctx.roundRect(bx - 13, y - 13, 26, 26, 2);
+            },
+            { color: P.ink, width: WEIGHT, alpha: g * arrive(t, question) },
+          );
           line(bx + 48, KIND.rows[0] - 20, bx + 48, KIND.rows[3] + 20, { color: P.ink, width: WEIGHT, alpha: above });
           line(bx + 34, KIND.rows[0] - 20, bx + 48, KIND.rows[0] - 20, { color: P.ink, width: WEIGHT, alpha: above });
           line(bx + 34, KIND.rows[3] + 20, bx + 48, KIND.rows[3] + 20, { color: P.ink, width: WEIGHT, alpha: above });
@@ -320,14 +345,14 @@ export function secondShots(s, t, edge) {
             nameText("Above D", bx + 74, KIND.rows[3], { align: "left", alpha: above, size: NOTE, color: P.muted });
             nameText(["Each tier answers one", "yes-or-no question"], bx + 74, mid, {
               align: "left",
-              alpha: qs,
+              alpha: [qs, g * arrive(t, saidAt(s, "question", "yes-or-no question"))],
               size: NOTE,
             });
           } else {
             nameText("D 之上，每个评定等级", edgeX, mid - step, { align: "left", alpha: above, size: NOTE });
             nameText(["对应一个问题，", "答案只有是或否"], edgeX, mid - em / 2, {
               align: "left",
-              alpha: qs,
+              alpha: [qs, g * arrive(t, saidAt(s, "question", "答案只有是或否"))],
               size: NOTE,
               valign: "top",
             });
@@ -387,24 +412,51 @@ export function secondShots(s, t, edge) {
         for (const [y, a] of [
           [ROW.c, er],
           [ROW.b, eq],
-        ])
-          SLOT_X.forEach((x) => box(x - 26, y - 26, 52, 52, { stroke: P.ink, width: WEIGHT, alpha: a, radius: 4 }));
-        SLOT_X.forEach((x, i) => {
-          check(x, ROW.c + 2, 30, { alpha: g * later(t, everyReq, 0.2 * i), width: WEIGHT });
-          check(x, ROW.b + 2, 30, { alpha: g * later(t, eachReq, 0.2 * i), width: WEIGHT });
-          personMark(x + 62, ROW.b - 6, { alpha: g * later(t, ownJudgment, 0.15 * i), size: 0.55 });
-        });
-        if (has("C")) {
-          nameText("C", ASK_X, ROW.c, { alpha: c });
-          questionBox(ASK_X + 52, ROW.c, { alpha: c });
+        ]) {
+          if (a <= 0) continue;
+          stroke(
+            () => {
+              for (const x of SLOT_X) ctx.roundRect(x - 26, y - 26, 52, 52, 4);
+            },
+            { color: P.ink, width: WEIGHT, alpha: a },
+          );
         }
-        if (has("B")) {
-          nameText("B", ASK_X, ROW.b, { alpha: b });
-          questionBox(ASK_X + 52, ROW.b, { alpha: b });
+        for (const [y, a] of [
+          [ROW.c, er],
+          [ROW.b, eq],
+        ]) {
+          if (a <= 0) continue;
+          stroke(
+            () => {
+              for (const x of SLOT_X) {
+                ctx.moveTo(x - 15, y + 2);
+                ctx.lineTo(x - 3.6, y + 2 + 11.4);
+                ctx.lineTo(x + 16.5, y + 2 - 12.6);
+              }
+            },
+            { color: P.evidence, width: WEIGHT, alpha: a },
+          );
+        }
+        SLOT_X.forEach((x, i) =>
+          personMark(x + 62, ROW.b - 6, { alpha: g * later(t, ownJudgment, 0.15 * i), size: 0.55 }),
+        );
+        if (has("C")) nameText("C", ASK_X, ROW.c, { alpha: c });
+        if (has("B")) nameText("B", ASK_X, ROW.b, { alpha: b });
+        if (has("C") && has("B") && c >= 1 && b >= 1)
+          stroke(
+            () => {
+              ctx.roundRect(ASK_X + 39, ROW.c - 13, 26, 26, 2);
+              ctx.roundRect(ASK_X + 39, ROW.b - 13, 26, 26, 2);
+            },
+            { color: P.ink, width: WEIGHT, alpha: 1 },
+          );
+        else {
+          if (has("C")) questionBox(ASK_X + 52, ROW.c, { alpha: c });
+          if (has("B")) questionBox(ASK_X + 52, ROW.b, { alpha: b });
         }
         if (has("cname"))
           nameText(cName, 1060, ROW.c + 58, {
-            alpha: er,
+            alpha: [er, g * arrive(t, saidAt(s, "every-req", en ? "that was accepted and used" : "被验收并使用的结果"))],
             size: NOTE,
             valign: "top",
             align: "center",

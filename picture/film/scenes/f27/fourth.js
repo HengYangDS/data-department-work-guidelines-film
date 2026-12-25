@@ -14,7 +14,8 @@ import {
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
 import { path } from "../../drawing/strokes.js";
-import { box, dashed, line, measure } from "filmkit/drawing/strokes.js";
+import { ctx } from "../../canvas.js";
+import { box, dashed, fill, line, measure, stroke } from "filmkit/drawing/strokes.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
@@ -23,7 +24,7 @@ import { shot } from "../../timing/shots.js";
 import { ramp } from "filmkit/timing/easing.js";
 import { flowDot, loopPhase } from "../../drawing/flows.js";
 import { flowingSince, scaleMark, turning } from "../f26/marks.js";
-import { ats, inkRecord } from "./parts.js";
+import { ats } from "./parts.js";
 
 const STEP = {
     head: 306,
@@ -61,9 +62,36 @@ export function fourthShots(s, t, edge) {
           st = g * arrive(t, sameTier);
         if (has("head"))
           nameText(L("同样的职级和同样的证据", "The same grade and the same evidence"), 960, 320, { alpha: lead });
-        for (const y of ROWS) {
-          line(840, y + 36, 940, y + 36, { color: P.ink, width: WEIGHT, alpha: lead });
-          inkRecord(940, y - 44, 72, 90, { alpha: lead, rows: 3 });
+        if (lead > 0) {
+          fill(
+            () => {
+              for (const y of ROWS) ctx.roundRect(940, y - 44, 72, 90, 6);
+            },
+            { color: P.row, alpha: lead },
+          );
+          stroke(
+            () => {
+              for (const y of ROWS) {
+                ctx.moveTo(840, y + 36);
+                ctx.lineTo(940, y + 36);
+                ctx.roundRect(940, y - 44, 72, 90, 6);
+              }
+            },
+            { color: P.ink, width: WEIGHT, alpha: lead },
+          );
+          stroke(
+            () => {
+              for (const y of ROWS)
+                for (let i = 0; i < 3; i++) {
+                  const ry = y - 44 + 90 * (0.3 + (i * 0.5) / 3),
+                    x0 = 940 + 72 * 0.18,
+                    x1 = 940 + 72 * (i % 2 ? 0.6 : 0.82);
+                  ctx.moveTo(x0, ry);
+                  ctx.lineTo(x1, ry);
+                }
+            },
+            { color: P.ink, width: WEIGHT, alpha: lead },
+          );
         }
         link(1020, ROWS[0], SPINE, ROWS[1], {
           width: WEIGHT,
@@ -222,6 +250,11 @@ export function fourthShots(s, t, edge) {
           bad = g * later(t, unable, 0.35);
         line(GIVE.line[0], GIVE.rail, GIVE.line[1], GIVE.rail, { color: P.line, width: WEIGHT, alpha: g });
         gearMark(960, GIVE.rail, 26, { alpha: r, turn: turning(t, okDelegated) });
+        if (has("subject"))
+          nameText(L("上一职级多出的责任", "A responsibility the next grade adds"), 960, GIVE.name, {
+            alpha: g * arrive(t, edge(13)),
+            size: NOTE,
+          });
         if (has("deleg")) nameText(L("委托", "Delegation"), 960, GIVE.name, { alpha: r, size: NOTE });
         if (has("ok")) {
           personMark(960, GIVE.person, { alpha: r, size: 1.05 });
@@ -261,7 +294,8 @@ export function fourthShots(s, t, edge) {
           });
       },
       shots = [
-        [edge(13), unable, ["deleg", "ok"]],
+        [edge(13), okDelegated, ["subject"]],
+        [okDelegated, unable, ["deleg", "ok"]],
         [unable, hangs, ["deleg", "bad"]],
         [hangs, noReliance, ["bad", "hangs"]],
         [noReliance, null, ["hangs", "noRel"]],
