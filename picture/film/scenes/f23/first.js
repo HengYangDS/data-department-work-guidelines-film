@@ -377,7 +377,7 @@ export function firstShots(s, t, edge) {
         [changed, missed, ["direct", "changed"]],
         [missed, noArchive, ["sys2"]],
         [noArchive, noCheck, ["deliv"]],
-        [noCheck, edge(3), ["check", "flag"]],
+        [noCheck, edge(3), ["deliv", "check", "flag"]],
       ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);

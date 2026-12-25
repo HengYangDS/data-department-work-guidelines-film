@@ -141,7 +141,7 @@ export function secondShots(s, t, edge) {
         [edge(3), repair, ["c0"]],
         [repair, prevent, ["c0", "c1"]],
         [prevent, threeLayers, ["c0", "c1", "c2"]],
-        [threeLayers, firstTwo, ["c1", "c2", "should"]],
+        [threeLayers, firstTwo, ["c0", "c1", "c2", "should"]],
         [firstTwo, systemic, ["c0", "c1", "two"]],
         [systemic, prevent2, ["two", "systemic"]],
         [prevent2, lightest, ["c2", "systemic"]],
@@ -198,7 +198,7 @@ export function secondShots(s, t, edge) {
             },
           );
         }
-        if (has("ingest") || has("snapshot"))
+        if (has("ingest"))
           [L(1170, 1110), L(1250, 1190)].forEach((x, i) =>
             documentMark(x - 26, FLOW_Y - 34, 52, 68, {
               alpha: g * later(t, ingestion, 0.3 + 0.25 * i),
