@@ -156,10 +156,16 @@ export function caseTierStage(s, t) {
       { gap: 60, align: "center" },
     );
   return {
-    root: row(
+    root: column(
       "07ct",
-      [cardBlock, column("ct-tiers", [stdBlock, highBlock], { gap: 70, align: "center" })],
-      { gap: L(90, 155), align: "center", y: "centre" },
+      [
+        { id: "ct-lead", kind: "space", h: 28 },
+        row("07ct-row", [cardBlock, column("ct-tiers", [stdBlock, highBlock], { gap: 70, align: "center" })], {
+          gap: L(90, 155),
+          align: "center",
+        }),
+      ],
+      { align: "center", y: "centre" },
     ),
     links: [
       { id: "ct-to-std", kind: "way", from: "ct-card", fromSide: "right", to: "ct-std", toSide: "left", route: "hvh", alpha: set, draw: { t, at: standard } },

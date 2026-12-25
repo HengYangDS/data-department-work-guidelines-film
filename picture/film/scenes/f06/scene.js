@@ -115,7 +115,7 @@ function ruleStage(s, t) {
     root: column(
       "06r",
       [
-        { id: "r-lead", kind: "space", h: 87 },
+        { id: "r-lead", kind: "space", h: 84 },
         column(
           "r-framed",
           [
@@ -140,7 +140,7 @@ function ruleStage(s, t) {
         who,
         out,
       ],
-      { gap: 20, align: "center", y: "centre" },
+      { gap: 22, align: "center", y: "centre" },
     ),
     links: [
       {
@@ -182,14 +182,14 @@ function caseStage(s, t) {
       "report",
       "head",
     ]),
-    // In English the researcher is said first and the result 1.9 s later; the card stands 0.28 s before "The result",
+    // In English the researcher is said first and the result 1.9 s later; the card stands 0.42 s before "The result",
     // so the stage is not left to the researcher alone (off_centre_builds, sparse_runs) and waits for its name less
     // than the seat limit (the sync audit's seats).
-    lead = arrive(t, L(result, result - 0.28)),
+    lead = arrive(t, L(result, result - 0.42)),
     who = arrive(t, researcher),
     asked = arrive(t, decides),
     asks = arrive(t, head),
-    back = arrive(t, held),
+    back = arrive(t, L(held, held - 0.15)),
     named = arrive(t, report),
     researcherName = L("研究员", "The researcher"),
     headName = L("研究负责人", "The head of research"),
