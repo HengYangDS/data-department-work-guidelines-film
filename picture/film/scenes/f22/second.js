@@ -96,7 +96,10 @@ export function secondShots(s, t, edge) {
         const has = (k) => keys.includes(k),
           lead = g * arrive(t, rerun);
         illustrative(lead);
-        line(X(0) - 40, RAIL_Y, X(8) + 40, RAIL_Y, { color: P.line, width: WEIGHT, alpha: lead });
+        // Two halves meeting at the centre: one full-width rule would match the ground rule above in length and
+        // stand as a repeated member that no state name reaches.
+        line(X(0) - 40, RAIL_Y, 960, RAIL_Y, { color: P.line, width: WEIGHT, alpha: lead });
+        line(960, RAIL_Y, X(8) + 40, RAIL_Y, { color: P.line, width: WEIGHT, alpha: lead });
         if (has("card")) {
           const m = g * arrive(t, rerun);
           backtestCard(CARD_X, CARD_Y, 240, 130, { alpha: m, name: 0, rise: 60 });
