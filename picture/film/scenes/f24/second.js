@@ -62,8 +62,8 @@ export function secondShots(s, t, edge) {
         if (has("acceptor")) {
           personMark(960, ACC.person, { color: P.authority, alpha: lead, outline: true });
           if (!has("card"))
-            nameText(L("模型复核负责人", "The model review lead"), L(1000, 960), L(386, 330), {
-              align: L("left", "center"),
+            nameText(L("模型复核负责人", "The model review lead"), 1000, ACC.person, {
+              align: "left",
               alpha: lead,
             });
         }
