@@ -43,14 +43,14 @@ export function thirdShots(s, t, edge) {
           p = g * arrive(t, proves),
           ad = g * arrive(t, adoption),
           rw = g * arrive(t, realWork);
-        if (has("rules") || has("reading") || has("watching") || has("proves")) {
+        if (has("rules")) {
           documentMark(700, 290, 72, 92, { alpha: lead, rows: 3 });
           link(790, 336, 1150, 336, { width: WEIGHT, alpha: lead });
           balanceMark(1210, 340, { alpha: lead });
-          if (has("rules")) {
-            nameText(L("规则", "Rules"), 736, 412, { alpha: lead });
-            nameText(L("判断", "Judgment"), 1210, 412, { alpha: lead });
-          }
+          nameText(L("规则", "Rules"), 736, 412, { alpha: lead });
+          nameText(L("判断", "Judgment"), 1210, 412, { alpha: lead });
+        }
+        if (has("reading") || has("watching") || has("proves")) {
           for (let i = 0; i < 8; i++) {
             const x = mapX + (i % 4) * 62,
               y = 520 + Math.floor(i / 4) * 44;
