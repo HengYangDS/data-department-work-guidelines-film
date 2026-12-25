@@ -420,9 +420,11 @@ export function secondShots(s, t, edge) {
       ),
       [page, five, sixFirst, seven, each] = ats(s, ["page", "five", "six-first", "seven", "each"]),
       headAt = en ? five : five - 0.5,
-      pageStart = en ? five + 0.8 : sixFirst,
+      pageStart = sixFirst,
       last = s.words.at(-1).end,
-      step = Math.max(0.3, (last - 0.4 - pageStart) / LISTS.length),
+      step = en
+        ? Math.max(0.3, (last - 0.4 - pageStart) / LISTS.length)
+        : Math.max(0.3, (seven - pageStart) / (LISTS.length - 1)),
       rowStep = Math.max(0, Math.min(0.3, (last - 0.4 - arriveAt(each)) / (LISTS.length - 1))),
       named = LISTS.map((name) => wrapName(name, L(Infinity, 300), NOTE)),
       xs = LIST_X ?? LISTS.map((_, i) => 960 + (i - 2) * LIST_PITCH),

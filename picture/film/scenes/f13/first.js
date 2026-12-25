@@ -11,6 +11,7 @@ import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
 import { L, en } from "filmkit/timeline.js";
+import { at } from "../../timing/anchors.js";
 import { cue } from "../../timing/cues.js";
 import { shot } from "../../timing/shots.js";
 import { alpha, ats, inkFact, inkRecord, widest } from "./parts.js";
@@ -52,8 +53,9 @@ export function firstShots(s, t, edge) {
       end = edge(1),
       span = end - eight,
       heading = L("八项条件", "All eight conditions"),
-      draw = (g, keys) => {
-        const l = g * alpha(t, data);
+      draw = (g, keys, from) => {
+        const row = g * alpha(t, from),
+          l = g * alpha(t, data);
         if (keys.includes("data") || keys.includes("system")) {
           tableMark(DATA.left, DATA.top, DATA.w, DATA.h, { alpha: l });
           nameText(L("数据", "Data"), DATA.left + DATA.w / 2, DATA.top + DATA.h + 28, { alpha: l });
@@ -75,7 +77,7 @@ export function firstShots(s, t, edge) {
           force("must", 960 - widest(heading) / 2 - 24, COND_HEAD_Y, 32, g * alpha(t, hold));
           keys.forEach((k) => {
             if (typeof k !== "number") return;
-            tile(CONDITIONS[k], COND_X[k % 4], COND_Y[Math.floor(k / 4)], 330, h, {
+            tile(CONDITIONS[k], COND_X[k % 4], COND_Y[Math.floor(k / 4)], 330, row, {
               size: NOTE,
               h: COND_H,
             });
@@ -87,12 +89,12 @@ export function firstShots(s, t, edge) {
       [system, eight, ["data", "system"]],
       ...[0, 1, 2, 3].map((k) => [
         eight + (span * k) / 4,
-        k < 3 ? eight + (span * (k + 1)) / 4 : end,
+        k < 3 ? eight + (span * (k + 1)) / 4 : en ? end : at(s, "labelled"),
         [2 * k, 2 * k + 1],
       ]),
     ].forEach(([from, to, keys]) => {
       const g = shot(t, from, to);
-      if (g > 0) draw(g, keys);
+      if (g > 0) draw(g, keys, from ?? eight);
     });
   }
 
@@ -126,7 +128,7 @@ export function firstShots(s, t, edge) {
         acc += measure(v, NOTE) + gap;
       });
     }
-    const draw = (g, keys) => {
+    const draw = (g, keys, from) => {
         if (keys.includes("data")) {
           const l = g * alpha(t, any);
           tableMark(DATA.left, DATA.top, DATA.w, DATA.h, { alpha: l });
@@ -134,7 +136,7 @@ export function firstShots(s, t, edge) {
         }
         const idx = keys.filter((k) => typeof k === "number");
         if (idx.length) {
-          const tag = g * alpha(t, tagAt),
+          const tag = g * alpha(t, Math.max(tagAt, from)),
             bx = pos[idx[0]] - 20,
             bw = pos[idx.at(-1)] + measure(LABELS[idx.at(-1)], NOTE) + 20 - bx;
           box(bx, tagTop, bw, 52, {
@@ -161,7 +163,7 @@ export function firstShots(s, t, edge) {
           });
       };
     [
-      [edge(1), tagAt, ["data"]],
+      [en ? edge(1) : labelled, tagAt, ["data"]],
       [exploratory, temporary, ["data", 0]],
       [temporary, limited, ["data", 0, 1]],
       [limited, awaiting, [0, 1, 2]],
@@ -169,7 +171,7 @@ export function firstShots(s, t, edge) {
       [own, edge(2), [2, 3, "own"]],
     ].forEach(([from, to, keys]) => {
       const g = shot(t, from, to);
-      if (g > 0) draw(g, keys);
+      if (g > 0) draw(g, keys, from);
     });
   }
 
