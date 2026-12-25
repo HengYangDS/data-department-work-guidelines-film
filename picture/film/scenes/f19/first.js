@@ -88,7 +88,7 @@ export function firstShots(s, t, edge) {
         ? [
             [edge(0), owner, ["head"]],
             [owner, decides, ["head", "owner"]],
-            [decides, resultAt, ["owner", "release"]],
+            [decides, resultAt, ["head", "owner", "release"]],
             [resultAt, edge(1), ["release", "result"]],
           ]
         : [
@@ -241,12 +241,12 @@ export function firstShots(s, t, edge) {
         [record, what, ["made", "head"]],
         [what, who, ["made", "head", "what"]],
         [who, date, ["head", "what", "who"]],
-        [date, why, ["what", "who", "date"]],
-        [why, revisit, ["who", "date", "why"]],
-        [revisit, firstAction, ["date", "why", "revisit"]],
-        [firstAction, actionOwner, ["why", "revisit", "first-action"]],
-        [actionOwner, done, ["revisit", "first-action", "action-owner"]],
-        [done, edge(3), ["first-action", "action-owner", "done"]],
+        [date, why, ["head", "what", "who", "date"]],
+        [why, revisit, ["head", "who", "date", "why"]],
+        [revisit, firstAction, ["head", "date", "why", "revisit"]],
+        [firstAction, actionOwner, ["head", "why", "revisit", "first-action"]],
+        [actionOwner, done, ["head", "revisit", "first-action", "action-owner"]],
+        [done, edge(3), ["head", "first-action", "action-owner", "done"]],
       ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);
