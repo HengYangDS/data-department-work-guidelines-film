@@ -167,8 +167,10 @@ export function firstShots(s, t, edge) {
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
           lead = g * arrive(t, update);
-        documentMark(left, 230, 36, 46, { alpha: lead, rows: 2 });
-        if (has("head")) nameText(name, left + 56, 254, { align: "left", alpha: lead });
+        if (has("head")) {
+          documentMark(left, 230, 36, 46, { alpha: lead, rows: 2 });
+          nameText(name, left + 56, 254, { align: "left", alpha: lead });
+        }
         const parts = openBoard(
             UPDATE.left,
             UPDATE.right,
@@ -193,15 +195,15 @@ export function firstShots(s, t, edge) {
             [edge(2), lead_, ["head"]],
             [lead_, basis, ["head", "concl"]],
             [basis, needed, ["head", "concl", "basis"]],
-            [needed, next, ["head", "concl", "basis", "needed"]],
-            [next, edge(3), ["head", "needed", "next"]],
+            [needed, next, ["concl", "basis", "needed"]],
+            [next, edge(3), ["needed", "next"]],
           ]
         : [
             [edge(2), lead_, ["head"]],
             [lead_, basis, ["head", "concl"]],
             [basis, needed, ["head", "concl", "basis"]],
-            [needed, next, ["head", "concl", "basis", "needed"]],
-            [next, edge(3), ["head", "basis", "needed", "next"]],
+            [needed, next, ["concl", "basis", "needed"]],
+            [next, edge(3), ["basis", "needed", "next"]],
           ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);

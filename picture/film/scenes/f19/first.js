@@ -58,7 +58,7 @@ export function firstShots(s, t, edge) {
         }
         if (has("owner"))
           nameText(
-            L("报告内容的决策负责人", ["The decision owner", "of the report's content"]),
+            L("报告内容的决策负责人", "The decision owner of the report’s content"),
             HEAD_X,
             HEAD_Y + L(102, 116),
             { alpha: g * arrive(t, owner), size: NOTE, color: P.muted },
@@ -211,12 +211,14 @@ export function firstShots(s, t, edge) {
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
           lead = g * arrive(t, made);
-        rails(FIELDS.left, FIELDS.right, FIELDS.top, FIELDS.bottom, lead);
-        line(FIELDS.mid, FIELDS.top, FIELDS.mid, FIELDS.bottom, {
-          color: P.line,
-          width: WEIGHT,
-          alpha: lead,
-        });
+        if (has("head")) {
+          rails(FIELDS.left, FIELDS.right, FIELDS.top, FIELDS.bottom, lead);
+          line(FIELDS.mid, FIELDS.top, FIELDS.mid, FIELDS.bottom, {
+            color: P.line,
+            width: WEIGHT,
+            alpha: lead,
+          });
+        }
         if (has("made"))
           nameText(L("决定作出后", "Once a choice is made"), 960, 252, {
             alpha: lead,
@@ -241,12 +243,12 @@ export function firstShots(s, t, edge) {
         [record, what, ["made", "head"]],
         [what, who, ["made", "head", "what"]],
         [who, date, ["head", "what", "who"]],
-        [date, why, ["head", "what", "who", "date"]],
-        [why, revisit, ["head", "who", "date", "why"]],
-        [revisit, firstAction, ["head", "date", "why", "revisit"]],
-        [firstAction, actionOwner, ["head", "why", "revisit", "first-action"]],
-        [actionOwner, done, ["head", "revisit", "first-action", "action-owner"]],
-        [done, edge(3), ["head", "first-action", "action-owner", "done"]],
+        [date, why, ["what", "who", "date"]],
+        [why, revisit, ["who", "date", "why"]],
+        [revisit, firstAction, ["date", "why", "revisit"]],
+        [firstAction, actionOwner, ["why", "revisit", "first-action"]],
+        [actionOwner, done, ["revisit", "first-action", "action-owner"]],
+        [done, edge(3), ["first-action", "action-owner", "done"]],
       ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);

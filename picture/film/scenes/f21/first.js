@@ -267,7 +267,7 @@ export function firstShots(s, t, edge) {
           personMark(RESEARCHER_X, 360, { alpha: r });
           nameText(L("研究员", "The researcher"), RESEARCHER_X, 426, { alpha: r });
         }
-        if (has("headM")) {
+        if (has("headM") && has("head")) {
           personMark(HEAD_X, 360, { color: P.authority, alpha: h });
           link(RESEARCHER_X + 44, 360, HEAD_X - 44, 360, {
             color: P.authority,
@@ -305,7 +305,7 @@ export function firstShots(s, t, edge) {
             draw: { t, at: recorded },
           });
       },
-      tail = ["researcher", "headM", "head", "reframe", "rec", "chg", "rcd"],
+      tail = ["researcher", "headM", "reframe", "rec", "chg", "rcd"],
       shots = [
         [edge(2), researcher, ["scope"]],
         [researcher, head, ["scope", "researcher"]],

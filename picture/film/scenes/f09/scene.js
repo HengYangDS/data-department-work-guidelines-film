@@ -373,11 +373,12 @@ scenes["09"] = function (s, t) {
         alpha: supports,
       });
       nameText(L("这项回测", "This backtest"), CARD_X + 180, 602, { alpha: g });
-      nameText(supportName, DECISION.x, DECISION.y - 76, {
-        color: P.muted,
-        alpha: supports,
-        size: NOTE,
-      });
+      if (!en)
+        nameText(supportName, DECISION.x, DECISION.y - 76, {
+          color: P.muted,
+          alpha: supports,
+          size: NOTE,
+        });
       tile("", DECISION.x, DECISION.y, DECISION.w, supports, {
         h: 96,
         size: LABEL,
@@ -394,11 +395,12 @@ scenes["09"] = function (s, t) {
         size: LABEL,
         edge: P.authority,
       });
-      nameText(supportName, DECISION.x, DECISION.y - 76, {
-        color: P.muted,
-        alpha: g,
-        size: NOTE,
-      });
+      if (!en)
+        nameText(supportName, DECISION.x, DECISION.y - 76, {
+          color: P.muted,
+          alpha: g,
+          size: NOTE,
+        });
       nameText(decisionName, DECISION.x, DECISION.y, {
         alpha: decision,
         size: LABEL,
@@ -432,15 +434,17 @@ scenes["09"] = function (s, t) {
         open = g * arrive(t, window),
         mid = (WINDOW[0] + WINDOW[1]) / 2;
       rails(240, 1720, 270, 820, g);
-      tile("", DECISION.x, DECISION.y, DECISION.w, g, {
-        h: 96,
-        size: LABEL,
-        edge: P.authority,
-      });
-      nameText(decisionName, DECISION.x, DECISION.y, {
-        alpha: g,
-        size: LABEL,
-      });
+      if (!en) {
+        tile("", DECISION.x, DECISION.y, DECISION.w, g, {
+          h: 96,
+          size: LABEL,
+          edge: P.authority,
+        });
+        nameText(decisionName, DECISION.x, DECISION.y, {
+          alpha: g,
+          size: LABEL,
+        });
+      }
       line(TIME_X[0], TIME_Y, TIME_X[1], TIME_Y, {
         color: P.line,
         width: WEIGHT,

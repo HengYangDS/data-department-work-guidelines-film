@@ -189,7 +189,7 @@ export function firstShots(s, t, edge) {
         }
         if (has("sum"))
           refusedInk(L("摘要", "Summaries"), 960, 360, { alpha: g * arrive(t, summaries), size: NOTE });
-        if (has("reconcile")) {
+        if (has("reconcile") && has("writing")) {
           link(ASSESS_X[0], 628, ASSESS_X[1], 628, {
             width: WEIGHT,
             alpha: r,
@@ -198,8 +198,9 @@ export function firstShots(s, t, edge) {
             mid: 670,
             end: false,
           });
-          nameText(L("按证据协调", "Reconcile on evidence"), 960, 706, { alpha: r, size: NOTE });
         }
+        if (has("reconcile"))
+          nameText(L("按证据协调", "Reconcile on evidence"), 960, 706, { alpha: r, size: NOTE });
         if (has("avg")) refusedInk(L("取平均", "Average"), 620, 770, { alpha: g * arrive(t, average), size: NOTE });
         if (has("half"))
           refusedInk(L("介于两个评定等级之间的结果", "Half tiers"), 1260, 770, {
@@ -211,18 +212,18 @@ export function firstShots(s, t, edge) {
         ? [
             [edge(2), original, ["each", "writing"]],
             [original, summaries, ["writing", "orig"]],
-            [summaries, reconcile, ["writing", "orig", "sum"]],
-            [reconcile, average, ["writing", "reconcile"]],
-            [average, half, ["writing", "reconcile", "avg"]],
-            [half, edge(3), ["writing", "reconcile", "half"]],
+            [summaries, reconcile, ["orig", "sum"]],
+            [reconcile, average, ["reconcile"]],
+            [average, half, ["reconcile", "avg"]],
+            [half, edge(3), ["reconcile", "half"]],
           ]
         : [
             [edge(2), original, ["each"]],
             [original, summaries, ["writing", "orig"]],
-            [summaries, reconcile, ["writing", "orig", "sum"]],
-            [reconcile, average, ["writing", "reconcile"]],
-            [average, half, ["writing", "reconcile", "avg"]],
-            [half, edge(3), ["writing", "reconcile", "half"]],
+            [summaries, reconcile, ["orig", "sum"]],
+            [reconcile, average, ["reconcile"]],
+            [average, half, ["reconcile", "avg"]],
+            [half, edge(3), ["reconcile", "half"]],
           ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);

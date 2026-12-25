@@ -345,7 +345,6 @@ export function firstShots(s, t, edge) {
             draw: { t, at: noArchive },
             end: false,
           });
-          line(xs[0], WHY.gap, xs[2], WHY.gap, { color: P.line, width: WEIGHT, alpha: m });
           line(xs[0], WHY.gap, xs[0], WHY.gap + 22, { color: P.line, width: WEIGHT, alpha: d2 });
           documentMark(xs[0] - 38, WHY.gap + 32, 52, 66, { alpha: d2, rows: 2 });
           documentMark(xs[0] - 14, WHY.gap + 24, 52, 66, { alpha: d2, rows: 2 });
@@ -358,6 +357,12 @@ export function firstShots(s, t, edge) {
           nameText(L("存档", "Archive"), xs[1], WHY.name, { alpha: r, valign: "top" });
           extensionTag(1290, WHY.gap - 40, d2);
         }
+        if (has("deliv") || has("check"))
+          line(xs[0], WHY.gap, xs[2], WHY.gap, {
+            color: P.line,
+            width: WEIGHT,
+            alpha: has("deliv") ? g * arrive(t, noArchive) : g * arrive(t, noCheck),
+          });
         if (has("check")) {
           const k = g * arrive(t, noCheck);
           line(xs[2], WHY.gap, xs[2], WHY.gap + 30, { color: P.line, width: WEIGHT, alpha: k });
@@ -377,7 +382,7 @@ export function firstShots(s, t, edge) {
         [changed, missed, ["direct", "changed"]],
         [missed, noArchive, ["sys2"]],
         [noArchive, noCheck, ["deliv"]],
-        [noCheck, edge(3), ["deliv", "check", "flag"]],
+        [noCheck, edge(3), ["check", "flag"]],
       ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);

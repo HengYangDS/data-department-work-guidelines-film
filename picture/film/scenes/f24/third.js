@@ -284,7 +284,7 @@ export function thirdShots(s, t, edge) {
           documentMark(920, 335, 80, 100, { alpha: lead * mix(1, 0.62, gone), rows: 3 });
           nameText(L("一条规则", "A rule"), 896, 385, { align: "right", alpha: lead });
         }
-        if (has("r0") || has("r1") || has("r2") || has("r3"))
+        if (has("rule") && (has("r0") || has("r1") || has("r2") || has("r3")))
           link(960, 439, 960, RETIRE_Y[1], {
             width: WEIGHT,
             alpha: g * arrive(t, four[0]),
@@ -310,16 +310,16 @@ export function thirdShots(s, t, edge) {
             [four[0], four[1], ["rule", "r0"]],
             [four[1], four[2], ["rule", "r0", "r1"]],
             [four[2], four[3], ["rule", "r1", "r2"]],
-            [four[3], retire, ["rule", "r2", "r3"]],
-            [retire, null, ["rule", "r3", "retire"]],
+            [four[3], retire, ["r2", "r3"]],
+            [retire, null, ["r3", "retire"]],
           ]
         : [
             [edge(10), four[0], ["rule"]],
             [four[0], four[1], ["rule", "r0"]],
             [four[1], four[2], ["rule", "r0", "r1"]],
             [four[2], four[3], ["rule", "r1", "r2"]],
-            [four[3], retire, ["rule", "r2", "r3"]],
-            [retire, null, ["rule", "r2", "r3", "retire"]],
+            [four[3], retire, ["r2", "r3"]],
+            [retire, null, ["r2", "r3", "retire"]],
           ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);

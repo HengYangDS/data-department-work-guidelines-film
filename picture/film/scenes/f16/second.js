@@ -135,7 +135,7 @@ export function secondShots(s, t, edge) {
     };
     const shots = [
       [edge(4), stopEscalate, ["title", "P3"]],
-      [stopEscalate, null, ["P3", "rule"]],
+      [stopEscalate, null, en ? ["rule"] : ["P3", "rule"]],
     ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);

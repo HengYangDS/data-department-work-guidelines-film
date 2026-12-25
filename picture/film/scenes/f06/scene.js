@@ -279,8 +279,6 @@ scenes["06"] = function (s, t) {
         align: L("right", "left"),
         alpha: g,
       });
-      personMark(CASE_LEFT, 282, { alpha: g });
-      nameText(L("研究员", "The researcher"), CASE_LEFT, 342, { alpha: g });
       const back = g * arrive(t, held),
         named = g * arrive(t, report);
       link(980 + CASE_DX, 596, 980 + CASE_DX, 694, {

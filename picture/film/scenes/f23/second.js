@@ -141,7 +141,7 @@ export function secondShots(s, t, edge) {
         [edge(3), repair, ["c0"]],
         [repair, prevent, ["c0", "c1"]],
         [prevent, threeLayers, ["c0", "c1", "c2"]],
-        [threeLayers, firstTwo, ["c0", "c1", "c2", "should"]],
+        [threeLayers, firstTwo, ["c1", "c2", "should"]],
         [firstTwo, systemic, ["c0", "c1", "two"]],
         [systemic, prevent2, ["two", "systemic"]],
         [prevent2, lightest, ["c2", "systemic"]],

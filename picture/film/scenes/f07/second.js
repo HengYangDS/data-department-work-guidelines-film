@@ -242,10 +242,6 @@ export function secondShots(s, t, edge) {
     }
     g = shot(t, standard, none);
     if (g > 0) {
-      caseCard(t, g);
-      nameText(L("这项任务", "This task"), CASE_X + CASE_W / 2, 614, {
-        alpha: g * alpha(t, task),
-      });
       tierTile(
         L("标准档", "Standard"),
         STD,
@@ -253,12 +249,6 @@ export function secondShots(s, t, edge) {
         ramp(t, arriveAt(standard) + 0.3, 0.4),
         0,
       );
-      link(CASE_X + CASE_W + 20, 470, STD.x - TIER.w / 2 - 12, STD.y, {
-        route: "hvh",
-        mid: WAY_MID,
-        width: WEIGHT,
-        alpha: g * alpha(t, standard),
-      });
       nameText(
         L(
           "只决定一份内部报告的内容",
@@ -276,30 +266,33 @@ export function secondShots(s, t, edge) {
         alpha: g * alpha(t, funds),
       });
     }
+    const hasTask = !en;
     g = shot(t, none, edge(10));
     if (g > 0) {
       const highAt = saidAt(s, "none-other", L("高风险档", "high risk")),
         a = g * alpha(t, highAt);
-      caseCard(t, g);
-      nameText(L("这项任务", "This task"), CASE_X + CASE_W / 2, 614, {
-        alpha: g * alpha(t, task),
-      });
       tierTile(L("高风险档", "High risk"), HIGH, a, 0, 1);
-      link(CASE_X + CASE_W + 20, 500, HIGH.x - TIER.w / 2 - 12, HIGH.y, {
-        route: "hvh",
-        mid: WAY_MID,
-        width: WEIGHT,
-        alpha: a,
-      });
-      cross(
-        L(WAY_MID, (WAY_MID + HIGH.x - TIER.w / 2 - 12) / 2),
-        L(HIGH.y - 32, HIGH.y),
-        24,
-        {
-          alpha: a,
+      if (hasTask) {
+        caseCard(t, g);
+        nameText(L("这项任务", "This task"), CASE_X + CASE_W / 2, 614, {
+          alpha: g * alpha(t, task),
+        });
+        link(CASE_X + CASE_W + 20, 500, HIGH.x - TIER.w / 2 - 12, HIGH.y, {
+          route: "hvh",
+          mid: WAY_MID,
           width: WEIGHT,
-        },
-      );
+          alpha: a,
+        });
+        cross(
+          L(WAY_MID, (WAY_MID + HIGH.x - TIER.w / 2 - 12) / 2),
+          L(HIGH.y - 32, HIGH.y),
+          24,
+          {
+            alpha: a,
+            width: WEIGHT,
+          },
+        );
+      }
       nameText(
         L(
           "不触及高风险档列出的其他情形",

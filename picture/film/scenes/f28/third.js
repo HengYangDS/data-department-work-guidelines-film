@@ -296,7 +296,7 @@ export function thirdShots(s, t, edge) {
         [adopted, holds, ["title", "ex1"]],
         [holds, keeps, ["title", "ex2"]],
         [keeps, noProof, ["title", "keep"]],
-        [noProof, edge(8), ["title", "keep", "absent"]],
+        [noProof, edge(8), ["keep", "absent"]],
       ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);
