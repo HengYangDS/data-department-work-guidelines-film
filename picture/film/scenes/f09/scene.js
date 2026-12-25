@@ -82,8 +82,6 @@ scenes["09"] = function (s, t) {
         size: LABEL,
         h: 100,
       });
-      documentMark(920 - 45, 650 - 56, 90, 112, { alpha: a1, rows: 3 });
-      link(920, 650 - 60, 920, 400 + 58, { width: WEIGHT, alpha: a1 });
       link(1130, 400 + 54, 1130, 650 - 40, {
         width: WEIGHT,
         alpha: a2,
@@ -390,6 +388,7 @@ scenes["09"] = function (s, t) {
     if (g > 0) {
       const decision = g * arrive(t, goesInto);
       card(g, g);
+      nameText(L("这项回测", "This backtest"), CARD_X + 180, 602, { alpha: g });
       tile("", DECISION.x, DECISION.y, DECISION.w, decision, {
         h: 96,
         size: LABEL,
@@ -422,6 +421,10 @@ scenes["09"] = function (s, t) {
         size: LABEL,
         edge: P.authority,
       });
+      nameText(decisionName, DECISION.x, DECISION.y, {
+        alpha: g,
+        size: LABEL,
+      });
     }
     g = shot(t, window, null);
     if (g > 0) {
@@ -433,6 +436,10 @@ scenes["09"] = function (s, t) {
         h: 96,
         size: LABEL,
         edge: P.authority,
+      });
+      nameText(decisionName, DECISION.x, DECISION.y, {
+        alpha: g,
+        size: LABEL,
       });
       line(TIME_X[0], TIME_Y, TIME_X[1], TIME_Y, {
         color: P.line,
