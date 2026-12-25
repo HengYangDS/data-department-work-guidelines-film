@@ -74,7 +74,7 @@ export function thirdShots(s, t, edge) {
           w = g * arrive(t, write),
           rr = g * arrive(t, rest);
         line(520, y, 1400, y, { color: P.line, width: WEIGHT, alpha: lead });
-        inkRecord(rx - 55, y - 58, 110, 116, { alpha: lead, rows: 2 });
+        if (has("write") || has("who")) inkRecord(rx - 55, y - 58, 110, 116, { alpha: lead, rows: 2 });
         if (has("cond"))
           nameText(L("先记录会拖慢应对时", "Recording first would delay the response"), 960, REC_TOP, {
             alpha: lead,
