@@ -177,7 +177,6 @@ export function firstShots(s, t, edge) {
           const a = g * arrive(t, items[i]),
             [x, y] = place(i);
           if (i && has("check" + (i - 1))) drop(i, Math.min(a, wayA));
-          link(x, y, x + 30, y, { width: WEIGHT, alpha: a, end: false });
           check(x + 56, y, 26, {
             alpha: a,
             draw: { t, at: i ? items[i] : said },
@@ -190,7 +189,6 @@ export function firstShots(s, t, edge) {
           const r = g * (en ? completes(t, approval, 0.3) : arrive(t, rest)),
             [rx, ry] = place(3);
           if (has("check2")) drop(3, Math.min(r, wayA));
-          link(rx, ry, rx + 30, ry, { width: WEIGHT, alpha: r, end: false });
           documentMark(rx + 40, ry - 20, 32, 40, { alpha: r, rows: 2 });
           nameText(L("细目见原文", "In the guidelines"), rx + 90, ry, {
             align: "left",
