@@ -224,7 +224,7 @@ scenes["01"] = function (s, t) {
     decX = WIDE.decisions;
 
   /* S0 · 一位研究员用一份历史价格数据回测一个交易策略，结果看上去很好。 */
-  if (shot(t, voiceCut, backtest)) {
+  if (shot(t, voiceCut(s), backtest)) {
     const a = arrive(t, Math.min(researcher, s.voice_start - 0.1)),
       chartIn = arrive(t, prices - 0.4);
     personMark(300, 500, { color: P.authority, alpha: a, size: 1.15 });
@@ -237,7 +237,7 @@ scenes["01"] = function (s, t) {
     });
   }
   if (shot(t, backtest, edge(1))) {
-    const chartIn = arrive(t, prices - 0.4);
+    const chartIn = arrive(t, prices - 0.55);
     axes(PRICES, chartIn);
     trace(PRICES.published(), { alpha: chartIn });
     nameText(L("历史价格", "Historical prices"), PRICES.x0 + 14, PRICES.top - 30, {

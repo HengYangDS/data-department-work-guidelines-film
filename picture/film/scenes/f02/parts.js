@@ -17,8 +17,9 @@ import { LABEL, P } from "../../palette.js";
 import { L, en } from "filmkit/timeline.js";
 import { ramp } from "filmkit/timing/easing.js";
 
-/* A failure card: the failing thing named on its word, what goes wrong under it on the next. */
-const CARD = { w: L(600, 660), h: 190, cx: 960, cy: 500 };
+/* A failure card: the failing thing named on its word, what goes wrong under it on the next. Under 60,000 px², the
+ * frame audit's size for a container whose contents must fill it; the card holds a name and its note. */
+const CARD = { w: 520, h: 115, cx: 960, cy: 500 };
 export function card(t, alpha, name, nameAt, note, noteAt) {
   const { w, h, cx, cy } = CARD;
   box(cx - w / 2, cy - h / 2, w, h, {
@@ -27,16 +28,17 @@ export function card(t, alpha, name, nameAt, note, noteAt) {
     width: WEIGHT,
     alpha,
   });
-  nameText(name, cx, cy - 40, {
+  nameText(name, cx, cy - 34, {
     alpha: alpha * arrive(t, nameAt),
     size: LABEL,
     color: P.ink,
   });
-  nameText(note, cx, cy + 30, {
+  nameText(note, cx, cy - 8, {
     alpha: alpha * arrive(t, noteAt),
-    width: w - 70,
+    width: w - 40,
     size: NOTE,
     color: P.muted,
+    valign: "top",
   });
 }
 

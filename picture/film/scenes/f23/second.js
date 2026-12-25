@@ -116,8 +116,8 @@ export function secondShots(s, t, edge) {
         if (has("existing")) {
           const e = g * arrive(t, existing);
           if (en) {
-            force("must", 512, ry, 48, e);
-            box(560, ry - 56, 800, 112, { stroke: P.ink, width: WEIGHT, alpha: e, radius: 8 });
+            force("must", 652, ry, 48, e);
+            box(700, ry - 56, 520, 112, { stroke: P.ink, width: WEIGHT, alpha: e, radius: 8 });
             builtLabel(
               t,
               ["An existing asset must be improved", "or linked before another is created"],
