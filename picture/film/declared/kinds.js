@@ -25,7 +25,7 @@ import {
   sealMark,
   stopMark,
 } from "../case/signs.js";
-import { force as drawForce, neededRing, rails as drawRails } from "../case/forms.js";
+import { force as drawForce, neededRing } from "../case/forms.js";
 import { link as drawLink } from "../drawing/links.js";
 import { check, cross } from "../drawing/symbols.js";
 import { illustrative } from "../framing/chapters.js";
@@ -305,6 +305,13 @@ defineKind("plate", {
     }),
 });
 
+/* A space the layout holds and nothing paints: a stage's column stands lower on the frame when its opening part must
+ * sit near the content centre while the full column stays centred (06.1's board, the frame audit's off_centre_vertical). */
+defineKind("space", {
+  measure: (props) => ({ w: 0, h: props.h ?? 0 }),
+  draw() {},
+});
+
 /* The stage's frame: rails between the marks it names (`around`), standing `pad` beyond their bounding box, a tick on
  * the left rail at each of `ticks`, a divider at each of `inner` and `cross` a horizontal rule at its middle. */
 defineKind("rails", {
@@ -317,7 +324,10 @@ defineKind("rails", {
       top = Math.min(...boxes.map((b) => b.y)) - (pad.top ?? 0),
       bottom = Math.max(...boxes.map((b) => b.y + b.h)) + (pad.bottom ?? 0),
       a = alphaOf(props, env);
-    drawRails(left, right, top, bottom, a, props.inner ?? [], { role: props.role ?? null });
+    /* Each rail is its own line: a stage's opening frame holds the heading and its rails as firm marks, three of
+     * them, where one stroke of the two lines counts as one (the frame audit's thin_during_speech). */
+    for (const x of [left, ...(props.inner ?? []), right])
+      drawLine(x, top, x, bottom, { color: P.line, width: WEIGHT, alpha: a });
     for (const id of props.ticks ?? []) {
       const b = env.boxes[id];
       drawLine(left, b.y + b.h / 2, left + 12, b.y + b.h / 2, { color: P.line, width: WEIGHT, alpha: a });
@@ -391,21 +401,23 @@ defineKind("boxWord", {
 defineKind("linedPhrase", {
   measure(props) {
     const size = props.size ?? NOTE,
-      lines = props.lines.map((parts) => growTexts(parts, Infinity, size));
+      lines = props.lines.map((parts) => growTexts(parts, Infinity, size)),
+      count = lines.reduce((n, line) => n + line.length, 0);
     return {
       w: props.cell ?? Math.max(...lines.map((line) => measure(line.join(""), size))),
-      h: props.lines.reduce((h, _, r) => h + blockHeight(lines[r].length, size), 0),
+      h: blockHeight(count, size),
     };
   },
   draw(props, box, env) {
     const size = props.size ?? NOTE,
       whole = wholeOf(props.lines.flat()),
-      a = alphaOf(props, env);
+      a = alphaOf(props, env),
+      h1 = blockHeight(1, size),
+      step = blockHeight(2, size) - h1;
     let y = box.y;
     for (const parts of props.lines) {
-      const lines = growTexts(parts, Infinity, size),
-        h = blockHeight(lines.length, size);
-      builtNote(env.t, env.s, [props.id ?? "lined", parts], box.x + box.w / 2, y + (props.centred === false ? 0 : h / 2), {
+      const lines = growTexts(parts, Infinity, size);
+      builtNote(env.t, env.s, [props.id ?? "lined", parts], box.x + box.w / 2, y + (props.centred === false ? 0 : h1 / 2), {
         size,
         align: "center",
         valign: "middle",
@@ -415,7 +427,7 @@ defineKind("linedPhrase", {
         whole,
         alpha: a,
       });
-      y += h;
+      y += step * lines.length;
     }
   },
 });

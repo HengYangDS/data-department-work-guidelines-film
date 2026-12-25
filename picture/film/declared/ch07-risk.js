@@ -13,6 +13,13 @@ import { ids, word, phrase, row, column, leaves } from "./build.js";
 const WEIGHT_X = L(650, 530),
   NOTE_X = L(960, 885);
 
+/* A rule's place before its row name: faint from the stage's first word, so the opening frame holds its structure
+ * (the frame audit's thin_during_speech), and under the engine's floor for a firm mark (0.35 of full ink), so it waits
+ * for no name (the sync audit's seats). stroke() raises a structure colour's alpha to 1 - (1 - a)^2, so 0.17 draws
+ * at 0.31. */
+const RULE_PLACE = 0.17,
+  ruleInk = (row, opening) => Math.max(RULE_PLACE * opening, row);
+
 export function weightsStage(s, t) {
   const [words, weights, ...rest] = ids(s, ["guide-words", "weights", "must", "should", "may"]),
     lead = Math.max(opens(t, s), arrive(t, words)),
@@ -46,7 +53,7 @@ export function weightsStage(s, t) {
     }),
     table = column(
       "w-table",
-      [cells[0], { id: "w-rule-0", kind: "divider", w: 1000, alpha: listArrive(t, rest, 1) }, cells[1], { id: "w-rule-1", kind: "divider", w: 1000, alpha: listArrive(t, rest, 2) }, cells[2]],
+      [cells[0], { id: "w-rule-0", kind: "divider", w: 1000, alpha: ruleInk(listArrive(t, rest, 1), lead) }, cells[1], { id: "w-rule-1", kind: "divider", w: 1000, alpha: ruleInk(listArrive(t, rest, 2), lead) }, cells[2]],
       { gap: 28, align: "center" },
     );
   return {
@@ -152,6 +159,7 @@ export function levelsStage(s, t) {
             align: "left",
             valign: "middle",
             width: noteW("what"),
+            cell: noteW("what"),
             color: P.muted,
           }),
           phrase(`lv-must-${i}`, [`${["low", "std", "high"][i]}-must`, must], {
@@ -159,6 +167,7 @@ export function levelsStage(s, t) {
             align: "left",
             valign: "middle",
             width: noteW("must"),
+            cell: noteW("must"),
           }),
         ],
         { gap: MUST_X - (WHAT_X + noteW("what")), align: "center" },
@@ -167,7 +176,7 @@ export function levelsStage(s, t) {
     w = LEVEL_RAILS[1] - LEVEL_RAILS[0],
     table = column(
       "lv-table",
-      [rows[0], { id: "lv-rule-0", kind: "divider", w, alpha: arrive(t, named[1]) }, rows[1], { id: "lv-rule-1", kind: "divider", w, alpha: arrive(t, named[2]) }, rows[2]],
+      [rows[0], { id: "lv-rule-0", kind: "divider", w, alpha: ruleInk(arrive(t, named[1]), lead) }, rows[1], { id: "lv-rule-1", kind: "divider", w, alpha: ruleInk(arrive(t, named[2]), lead) }, rows[2]],
       { gap: 28, align: "center" },
     );
   return {
