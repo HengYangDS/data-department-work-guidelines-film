@@ -77,14 +77,15 @@ export function thirdShots(s, t, edge) {
           dx = L(40, 0);
         ctx.save();
         ctx.translate(0, L(-14, -30));
-        line(PERIODS[0] - 20, 500, 1310, 500, { color: P.line, width: WEIGHT, alpha: c });
-        for (const x of PERIODS) line(x, 484, x, 516, { color: P.ink, width: WEIGHT, alpha: c });
-        line(PERIODS[1] + 10, 540, PERIODS[3] - 10, 540, { color: P.ink, width: WEIGHT, alpha: c });
-        if (has("line"))
+        if (has("line")) {
+          line(PERIODS[0] - 20, 500, 1310, 500, { color: P.line, width: WEIGHT, alpha: c });
+          for (const x of PERIODS) line(x, 484, x, 516, { color: P.ink, width: WEIGHT, alpha: c });
+          line(PERIODS[1] + 10, 540, PERIODS[3] - 10, 540, { color: P.ink, width: WEIGHT, alpha: c });
           nameText(L("连续至少两个时期", "In at least two consecutive periods"), mid, 574, {
             alpha: c,
             size: NOTE,
           });
+        }
         if (has("sa"))
           nameText(L("在本职级评定为 S 或 A", "Reaching S or A at their grade"), mid, 376, {
             alpha: sa,
@@ -101,9 +102,9 @@ export function thirdShots(s, t, edge) {
             });
             nameText(L("S 或 A", "S or A"), x, 443, { alpha: tier });
           }
-        line(800 + dx, 742, 1000 + dx, 742, { color: P.ink, width: WEIGHT, alpha: r });
-        gearMark(900 + dx, 702, 22, { alpha: r, turn: turning(t, carrying) });
         if (has("reply")) {
+          line(800 + dx, 742, 1000 + dx, 742, { color: P.ink, width: WEIGHT, alpha: r });
+          gearMark(900 + dx, 702, 22, { alpha: r, turn: turning(t, carrying) });
           const ofAt = en
             ? (s.words.find((w) => w.text === "of" && w.start >= carrying)?.start ?? carrying + 1.5)
             : carrying;
@@ -188,35 +189,39 @@ export function thirdShots(s, t, edge) {
           h = g * arrive(t, holds),
           ka = g * arrive(t, keeps),
           b = g * arrive(t, noProof);
-        stroke(
-          () => {
-            STEP_X.forEach((x, k) => {
-              ctx.moveTo(x - 40, 640 - k * 30);
-              ctx.lineTo(x + 40, 640 - k * 30);
-            });
-          },
-          { color: P.ink, width: WEIGHT, alpha: lead },
-        );
-        const recs = [4, 6].map((k) => [STEP_X[k] - 24, 640 - k * 30 - 136]);
-        fill(
-          () => {
-            for (const [x, y] of recs) ctx.roundRect(x, y, 48, 60, 6);
-          },
-          { color: P.row, alpha: named[0] },
-        );
-        stroke(
-          () => {
-            for (const [x, y] of recs) {
-              ctx.roundRect(x, y, 48, 60, 6);
-              for (let i = 0; i < 2; i++) {
-                const ry = y + 60 * (0.3 + (i * 0.5) / 2);
-                ctx.moveTo(x + 48 * 0.18, ry);
-                ctx.lineTo(x + 48 * (i % 2 ? 0.6 : 0.82), ry);
+        const namedSteps = [4, 6].filter((_, i) => has("g" + i));
+        if (namedSteps.length)
+          stroke(
+            () => {
+              for (const k of namedSteps) {
+                ctx.moveTo(STEP_X[k] - 40, 640 - k * 30);
+                ctx.lineTo(STEP_X[k] + 40, 640 - k * 30);
               }
-            }
-          },
-          { color: P.ink, width: WEIGHT, alpha: named[0] },
-        );
+            },
+            { color: P.ink, width: WEIGHT, alpha: lead },
+          );
+        const recs = [4, 6].map((k) => [STEP_X[k] - 24, 640 - k * 30 - 136]);
+        if (has("need")) {
+          fill(
+            () => {
+              for (const [x, y] of recs) ctx.roundRect(x, y, 48, 60, 6);
+            },
+            { color: P.row, alpha: named[0] },
+          );
+          stroke(
+            () => {
+              for (const [x, y] of recs) {
+                ctx.roundRect(x, y, 48, 60, 6);
+                for (let i = 0; i < 2; i++) {
+                  const ry = y + 60 * (0.3 + (i * 0.5) / 2);
+                  ctx.moveTo(x + 48 * 0.18, ry);
+                  ctx.lineTo(x + 48 * (i % 2 ? 0.6 : 0.82), ry);
+                }
+              }
+            },
+            { color: P.ink, width: WEIGHT, alpha: named[0] },
+          );
+        }
         [4, 6].forEach((k, i) => {
           if (has("g" + i))
             nameText(L(["高级", "专家"][i], ["Senior", "Expert"][i]), STEP_X[k], 680, {
@@ -230,16 +235,22 @@ export function thirdShots(s, t, edge) {
             alpha: a,
           });
         const [px, py, pw, ph] = HELD.pages;
-        [px, px + pw].forEach((x) => documentMark(x, py, pw, ph, { alpha: a, rows: 3 }));
-        link(960, py + ph + 4, 960, HELD.bar, { width: WEIGHT, alpha: a, draw: { t, at: further }, end: false });
-        line(HELD.cols[0], HELD.bar, HELD.cols[1], HELD.bar, { color: P.line, width: WEIGHT, alpha: a });
+        if (has("title")) {
+          [px, px + pw].forEach((x) => documentMark(x, py, pw, ph, { alpha: a, rows: 3 }));
+          link(960, py + ph + 4, 960, HELD.bar, { width: WEIGHT, alpha: a, draw: { t, at: further }, end: false });
+          line(HELD.cols[0], HELD.bar, HELD.cols[1], HELD.bar, { color: P.line, width: WEIGHT, alpha: a });
+        }
         const [left, right] = HELD.cols;
-        link(left, HELD.bar, left, HELD.hang, { width: WEIGHT, alpha: m, draw: { t, at: adopted }, end: false });
-        documentMark(left - 66, 556, 48, 64, { alpha: m, rows: 2 });
-        personMark(left + 30, 594, { alpha: m });
-        link(right, HELD.bar, right, HELD.hang, { width: WEIGHT, alpha: h, draw: { t, at: holds }, end: false });
-        inkRecord(right - 62, 548, 52, 80, { alpha: h, rows: 3 });
-        box(right + 10, 548, 52, 80, { stroke: P.ink, width: WEIGHT, alpha: h, radius: 6, dash: [10, 8] });
+        if (has("ex1")) {
+          link(left, HELD.bar, left, HELD.hang, { width: WEIGHT, alpha: m, draw: { t, at: adopted }, end: false });
+          documentMark(left - 66, 556, 48, 64, { alpha: m, rows: 2 });
+          personMark(left + 30, 594, { alpha: m });
+        }
+        if (has("ex2")) {
+          link(right, HELD.bar, right, HELD.hang, { width: WEIGHT, alpha: h, draw: { t, at: holds }, end: false });
+          inkRecord(right - 62, 548, 52, 80, { alpha: h, rows: 3 });
+          box(right + 10, 548, 52, 80, { stroke: P.ink, width: WEIGHT, alpha: h, radius: 6, dash: [10, 8] });
+        }
         if (has("ex1"))
           nameText(L("别人已经采用的方法", "A method another person adopted"), left, HELD.names, {
             alpha: m,
@@ -253,37 +264,39 @@ export function thirdShots(s, t, edge) {
             HELD.names,
             { alpha: h, size: NOTE, valign: "top" },
           );
-        personMark(KEEP.person[0], KEEP.person[1], { alpha: ka });
-        const [rx, ry, rw, rh] = KEEP.record;
-        inkRecord(rx, ry, rw, rh, { alpha: ka, rows: 2 });
-        if (has("keep"))
+        if (has("keep")) {
+          personMark(KEEP.person[0], KEEP.person[1], { alpha: ka });
+          const [rx, ry, rw, rh] = KEEP.record;
+          inkRecord(rx, ry, rw, rh, { alpha: ka, rows: 2 });
           nameText(L("不与人分享所知的人", "A member who keeps what they know"), KEEP.person[0], KEEP.name, {
             alpha: ka,
             size: NOTE,
             valign: "top",
           });
-        const [nx, ny, nw, nh] = KEEP.none;
-        box(nx + KEEP_DX, ny, nw, nh, {
-          stroke: P.ink,
-          width: WEIGHT,
-          alpha: b,
-          radius: 6,
-          dash: [10, 8],
-        });
-        if (has("absent"))
+        }
+        if (has("absent")) {
+          const [nx, ny, nw, nh] = KEEP.none;
+          box(nx + KEEP_DX, ny, nw, nh, {
+            stroke: P.ink,
+            width: WEIGHT,
+            alpha: b,
+            radius: 6,
+            dash: [10, 8],
+          });
           nameText(en ? "Cannot show this evidence" : ["无法提供", "这样的证据"], nx + nw / 2 + KEEP_DX, KEEP.absent, {
             alpha: b,
             size: NOTE,
             valign: "top",
           });
+        }
       },
       shots = [
         [edge(7), further, ["g0", "g1", "need"]],
         [further, adopted, ["need", "title"]],
-        [adopted, holds, ["ex1"]],
-        [holds, keeps, ["ex2"]],
-        [keeps, noProof, ["keep"]],
-        [noProof, edge(8), ["keep", "absent"]],
+        [adopted, holds, ["title", "ex1"]],
+        [holds, keeps, ["title", "ex2"]],
+        [keeps, noProof, ["title", "keep"]],
+        [noProof, edge(8), ["title", "keep", "absent"]],
       ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);
@@ -313,6 +326,7 @@ export function thirdShots(s, t, edge) {
         line(COL_X[0], TRUNK.bar, COL_X[1], TRUNK.bar, { color: P.line, width: WEIGHT, alpha: p });
         line(TRUNK.x, TRUNK.bar, TRUNK.x, TRUNK.low, { color: P.line, width: WEIGHT, alpha: p });
         [steps, ...lists].forEach((when, i) => {
+          if (!has("s" + i)) return;
           const a = g * arrive(t, when),
             [cx, y] = at4(i),
             x = cx - PAGE.w / 2;

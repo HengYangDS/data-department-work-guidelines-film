@@ -47,16 +47,20 @@ export function firstShots(s, t, edge) {
         const has = (k) => keys.includes(k),
           lead = g * arrive(t, beforePeriod),
           p = g * arrive(t, publish);
-        line(420, PUB.line, 1500, PUB.line, { color: P.line, width: WEIGHT, alpha: lead });
-        periodTicks(PUB.start, 1480, PUB.line, { alpha: lead });
-        documentMark(PUB.page - 60, 300, 120, 170, { alpha: p, rows: 5 });
-        link(PUB.page, 478, PUB.page, PUB.line - 6, {
-          width: WEIGHT,
-          alpha: p,
-          draw: { t, at: publish },
-          end: false,
-        });
-        line(PUB.page, PUB.line - 16, PUB.page, PUB.line + 16, { color: P.ink, width: WEIGHT, alpha: p });
+        if (has("before")) {
+          line(420, PUB.line, 1500, PUB.line, { color: P.line, width: WEIGHT, alpha: lead });
+          periodTicks(PUB.start, 1480, PUB.line, { alpha: lead });
+        }
+        if (has("must")) {
+          documentMark(PUB.page - 60, 300, 120, 170, { alpha: p, rows: 5 });
+          link(PUB.page, 478, PUB.page, PUB.line - 6, {
+            width: WEIGHT,
+            alpha: p,
+            draw: { t, at: publish },
+            end: false,
+          });
+          line(PUB.page, PUB.line - 16, PUB.page, PUB.line + 16, { color: P.ink, width: WEIGHT, alpha: p });
+        }
         if (has("before"))
           nameText(L("每个时期开始之前", "Before a period starts"), 900, PUB.line + 46, {
             alpha: lead,
@@ -112,26 +116,32 @@ export function firstShots(s, t, edge) {
           lead = g * arrive(t, owner),
           a = g * arrive(t, twoAssessors),
           m = g * arrive(t, notMember);
-        personMark(960, 320, { color: P.authority, alpha: lead });
-        if (has("owner")) nameText(L("决策负责人", "The decision owner"), 960, 382, { alpha: lead });
+        if (has("owner")) {
+          personMark(960, 320, { color: P.authority, alpha: lead });
+          nameText(L("决策负责人", "The decision owner"), 960, 382, { alpha: lead });
+        }
         for (const x of ASSESS_X) {
-          link(960, 414, x, 528, {
-            color: P.authority,
-            width: WEIGHT,
-            alpha: a,
-            draw: { t, at: twoAssessors },
-            route: "vhv",
-            mid: 446,
-          });
-          personMark(x, 590, { alpha: a });
-          if (has("assess"))
+          if (has("owner"))
+            link(960, 414, x, 528, {
+              color: P.authority,
+              width: WEIGHT,
+              alpha: a,
+              draw: { t, at: twoAssessors },
+              route: "vhv",
+              mid: 446,
+            });
+          if (has("assess")) {
+            personMark(x, 590, { alpha: a });
             nameText(L("了解这项工作的评定人", "Assessors who know the work"), x, 668, {
               alpha: a,
               size: NOTE,
             });
+          }
         }
-        personMark(960, 600, { alpha: m });
-        if (has("member")) nameText(L("成员本人", "The member"), 960, 668, { alpha: m, size: NOTE });
+        if (has("member")) {
+          personMark(960, 600, { alpha: m });
+          nameText(L("成员本人", "The member"), 960, 668, { alpha: m, size: NOTE });
+        }
       },
       shots = [
         [edge(1), twoAssessors, ["owner"]],
@@ -163,30 +173,33 @@ export function firstShots(s, t, edge) {
           r = g * arrive(t, reconcile),
           rise = en ? RISE * (1 - glide(t, arriveAt(writing) - glideTime(RISE) / 2, RISE)) : 0;
         for (const x of ASSESS_X) {
-          personMark(x, 360 + rise, { alpha: lead });
-          documentMark(x - 36, 450, 72, 96, { alpha: wr, rows: 3 });
-          if (has("writing"))
+          if (has("each") || has("writing")) personMark(x, 360 + rise, { alpha: lead });
+          if (has("writing")) {
+            documentMark(x - 36, 450, 72, 96, { alpha: wr, rows: 3 });
             nameText(L("书面评定", "In writing"), x, 574, { alpha: wr, size: NOTE });
+          }
         }
         if (has("each"))
           nameText(L("两人各自", "Each judges separately"), 960, 250, { alpha: lead, size: NOTE });
-        inkRecord(910, 430, 100, 130, { alpha: o, rows: 4 });
-        if (has("orig"))
+        if (has("orig")) {
+          inkRecord(910, 430, 100, 130, { alpha: o, rows: 4 });
           nameText(L("原始记录", "The original records"), 960, 628, { alpha: o, size: NOTE });
-        link(902, 496, ASSESS_X[0] + 44, 496, { width: WEIGHT, alpha: o, draw: { t, at: original } });
-        link(1018, 496, ASSESS_X[1] - 44, 496, { width: WEIGHT, alpha: o, draw: { t, at: original } });
+          link(902, 496, ASSESS_X[0] + 44, 496, { width: WEIGHT, alpha: o, draw: { t, at: original } });
+          link(1018, 496, ASSESS_X[1] - 44, 496, { width: WEIGHT, alpha: o, draw: { t, at: original } });
+        }
         if (has("sum"))
           refusedInk(L("摘要", "Summaries"), 960, 360, { alpha: g * arrive(t, summaries), size: NOTE });
-        link(ASSESS_X[0], 628, ASSESS_X[1], 628, {
-          width: WEIGHT,
-          alpha: r,
-          draw: { t, at: reconcile },
-          route: "vhv",
-          mid: 670,
-          end: false,
-        });
-        if (has("reconcile"))
+        if (has("reconcile")) {
+          link(ASSESS_X[0], 628, ASSESS_X[1], 628, {
+            width: WEIGHT,
+            alpha: r,
+            draw: { t, at: reconcile },
+            route: "vhv",
+            mid: 670,
+            end: false,
+          });
           nameText(L("按证据协调", "Reconcile on evidence"), 960, 706, { alpha: r, size: NOTE });
+        }
         if (has("avg")) refusedInk(L("取平均", "Average"), 620, 770, { alpha: g * arrive(t, average), size: NOTE });
         if (has("half"))
           refusedInk(L("介于两个评定等级之间的结果", "Half tiers"), 1260, 770, {
@@ -198,18 +211,18 @@ export function firstShots(s, t, edge) {
         ? [
             [edge(2), original, ["each", "writing"]],
             [original, summaries, ["writing", "orig"]],
-            [summaries, reconcile, ["orig", "sum"]],
-            [reconcile, average, ["reconcile"]],
-            [average, half, ["reconcile", "avg"]],
-            [half, edge(3), ["reconcile", "half"]],
+            [summaries, reconcile, ["writing", "orig", "sum"]],
+            [reconcile, average, ["writing", "reconcile"]],
+            [average, half, ["writing", "reconcile", "avg"]],
+            [half, edge(3), ["writing", "reconcile", "half"]],
           ]
         : [
             [edge(2), original, ["each"]],
             [original, summaries, ["writing", "orig"]],
-            [summaries, reconcile, ["orig", "sum"]],
-            [reconcile, average, ["reconcile"]],
-            [average, half, ["reconcile", "avg"]],
-            [half, edge(3), ["reconcile", "half"]],
+            [summaries, reconcile, ["writing", "orig", "sum"]],
+            [reconcile, average, ["writing", "reconcile"]],
+            [average, half, ["writing", "reconcile", "avg"]],
+            [half, edge(3), ["writing", "reconcile", "half"]],
           ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);
