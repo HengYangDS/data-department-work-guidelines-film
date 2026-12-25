@@ -142,6 +142,28 @@ of 2,282 px.
 391.50–397.50 s (96.5 px); 07 401.25–406.75 s (−105.3 px). en: 06 285.75–287.25 s (−99.0 px); 07 365.25–368.00 s
 (−237.7 px); 07 383.75–385.75 s (−92.1 px).
 
+**Frames against the release (`v2.0.0`)** (record: `build/evidence/declare-the-boundaries-chapter/frames-vs-release/`).
+The declared chapter was drawn once per placer and edition at the instants where the lane's chapter span and the
+release's overlap: zh frames 13471–24541 (224.517–409.017 s, 11,071 frames; lane `[223.944, 409.025)`, release
+`[224.512, 409.62)`); en frames 12871–23351 (214.517–389.183 s, 10,481 frames; lane `[214.514, 389.193)`, release
+`[214.207, 389.336)`). The draw was the engine's native canvas at 60 fps, keyframe group 120, band rows 1890–1990
+(zh) and 1896–1968 (en), with the engine's encoder settings; each draw was compared frame by frame with the release
+frame at the same instant (ffmpeg `psnr`, luma). The lane's narration is the December state, so the two chapters
+start 0.57 s apart in zh and 0.31 s apart in en; at the lowest frames both pictures hold a still frame, so their
+value is the layout alone.
+
+Lowest luma PSNR: zh 19.15 dB at frames 21360–21384 (356.000–356.400 s, 25 held frames, scene 07 levels); en
+18.79 dB at frames 20281–20348 (338.017–339.133 s, 68 held frames, scene 07 levels). `yoga` and `kiwi` give the same
+lowest value and the same frames; the luma PSNR between their two draws is at least 65.66 dB (zh) and 67.11 dB (en),
+and against the release the two differ on 156 zh frames and 15 en frames by at most 0.01 dB. Per scene: zh 05
+21.08 dB at 264.100 s, 06 22.55 dB at 287.600 s; en 05 19.73 dB at 252.550 s, 06 21.62 dB at 264.517 s. Across the
+compared instants the median is 24.34 dB (zh) and 23.97 dB (en) and no frame reaches 40 dB: the declared layout
+stacks blocks by content height and centres them on the axis, so the blocks sit lower and inward of the release's
+typed positions. The lowest frames, beside the release frame and under both placers, are in the session folder
+`build/evidence/declare-the-boundaries-chapter/frames-vs-release/`: `zh-356_000-beside.png`,
+`en-338_017-beside.png` and the per-scene lowest `zh-264_100-beside.png`, `zh-287_600-beside.png`,
+`en-252_550-beside.png`, `en-264_517-beside.png`, with each instant's three frames also as separate pictures.
+
 ## Risks / Trade-offs
 
 - The declaration makes the kinds file general for the film; the chapter measure counts all of it once.

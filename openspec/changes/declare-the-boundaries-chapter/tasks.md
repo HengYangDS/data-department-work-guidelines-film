@@ -24,7 +24,7 @@
 
 ## 3. Frames against the release
 
-- [ ] 3.1 Draw the declared chapter at the same instants as `v2.0.0`, once per placer and edition, and compare each
+- [x] 3.1 Draw the declared chapter at the same instants as `v2.0.0`, once per placer and edition, and compare each
       against the release picture: the lowest luma PSNR and the frames where it is lowest. Done when both placers'
       figures are recorded and the lowest frames are put beside the release picture for the owner.
 
