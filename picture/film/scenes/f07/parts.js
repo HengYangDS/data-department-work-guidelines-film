@@ -12,11 +12,11 @@ import {
 } from "../../case/objects.js";
 import { box, fill, stroke } from "filmkit/drawing/strokes.js";
 import { illustrative } from "../../framing/chapters.js";
-import { nameText } from "../../naming/names.js";
+import { nameText, wrapName } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
 import { L, en } from "filmkit/timeline.js";
-import { at } from "../../timing/anchors.js";
+import { at, partTimes } from "../../timing/anchors.js";
 import { ramp } from "filmkit/timing/easing.js";
 
 export const ats = (s, names) => names.map((v) => at(s, v));
@@ -68,12 +68,14 @@ export function levels(t, g) {
 export function levelName(t, g, i, name, when) {
   nameText(name, NAME_X, mid(i), { align: "left", alpha: g * alpha(t, when) });
 }
-export function levelNote(t, g, kind, i, text, when) {
-  const a = g * alpha(t, when);
-  if (kind === "must") force("must", MUST_X - 24, mid(i), 44, a);
+export function levelNote(t, s, g, kind, i, text, id) {
+  const width = noteW(kind),
+    lines = Array.isArray(text) ? text : wrapName(text, width, NOTE),
+    a = partTimes(s, id, lines).map((v) => g * arrive(t, v));
+  if (kind === "must") force("must", MUST_X - 24, mid(i), 44, a[0]);
   nameText(text, kind === "must" ? MUST_X : WHAT_X, mid(i), {
     align: "left",
-    width: noteW(kind),
+    width,
     color: P.muted,
     size: NOTE,
     alpha: a,
@@ -132,19 +134,17 @@ export const SIX_AT = [...Array(6)].map((_, i) => [
   POINT_X = L([580, 860, 1140, 1420], [408, 838, 1268, 1698]);
 export function sixGrid(t, g, names = {}) {
   SIX_NAMES.forEach((name, i) => {
-    const [x, y] = SIX_AT[i];
+    if (names[i] == null) return;
+    const [x, y] = SIX_AT[i],
+      a = g * alpha(t, names[i]);
     box(x - 130, y - 30, 260, 60, {
       fill: P.row,
       stroke: P.line,
       width: WEIGHT,
-      alpha: g,
+      alpha: a,
       radius: 8,
     });
-    if (names[i] != null)
-      nameText(name, x, y, {
-        alpha: g * alpha(t, names[i]),
-        size: NOTE,
-      });
+    nameText(name, x, y, { alpha: a, size: NOTE });
   });
 }
 export function railPoints(t, a, reach) {

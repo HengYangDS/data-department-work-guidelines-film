@@ -4,6 +4,7 @@
 import { ctx } from "../../canvas.js";
 import {
   WEIGHT,
+  arrive,
   arriveAt,
   balanceMark,
   documentMark,
@@ -20,7 +21,7 @@ import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
 import { L, en } from "filmkit/timeline.js";
-import { at } from "../../timing/anchors.js";
+import { at, partTimes } from "../../timing/anchors.js";
 import { ramp } from "filmkit/timing/easing.js";
 import { shot } from "../../timing/shots.js";
 import { ahead } from "../f26/marks.js";
@@ -197,16 +198,16 @@ export function secondShots(s, t, edge) {
     }
     const g = shot(t, clear, edge(9));
     if (g > 0) {
-      const a = g * alpha(t, clear),
-        lines = L(
+      const lines = L(
           ["事实、范围、归属、证据", "和验收，都必须讲清楚"],
           [
             "facts, scope, ownership, evidence",
             "and acceptance must remain clear",
           ],
         ),
+        a = partTimes(s, "clear", lines).map((v) => g * arrive(t, v)),
         w = measure(lines[0], NOTE);
-      force("must", 960 - w / 2 - 24, 520, 84, a);
+      force("must", 960 - w / 2 - 24, 520, 84, a[0]);
       nameText(lines, 960, 520, { alpha: a, size: NOTE });
     }
   }
@@ -305,7 +306,7 @@ export function secondShots(s, t, edge) {
           align: NOT_HIGH.align,
           color: P.muted,
           size: NOTE,
-          alpha: a,
+          alpha: g * arrive(t, none),
         },
       );
     }
@@ -339,7 +340,6 @@ export function secondShots(s, t, edge) {
     }
     g = shot(t, six, B);
     if (g > 0) {
-      sixGrid(t, g);
       const head = g * alpha(t, six);
       force("should", L(860, 830), 330, 40, head);
       nameText(L("六条边界", "Six boundaries"), L(890, 860), 330, {
@@ -352,7 +352,7 @@ export function secondShots(s, t, edge) {
     {
       const gg = shot(t, align, recheck);
       if (gg > 0) {
-        sixGrid(t, gg, { 0: align });
+        sixGrid(t, gg, { 0: align, 1: B, 2: B, 3: B });
         railPoints(t, gg * alpha(t, align), 1);
         nameText(
           L(
@@ -372,7 +372,7 @@ export function secondShots(s, t, edge) {
     {
       const gg = shot(t, recheck, verifyEnd);
       if (gg > 0) {
-        sixGrid(t, gg);
+        sixGrid(t, gg, { 0: align, 1: B, 2: B, 3: B });
         railPoints(t, gg * alpha(t, recheck), 2);
         nameText(
           L(
@@ -396,7 +396,14 @@ export function secondShots(s, t, edge) {
     {
       const gg = shot(t, verifyEnd, handoff);
       if (gg > 0) {
-        sixGrid(t, gg, { 4: verifyEnd, 5: verifyEnd });
+        sixGrid(t, gg, {
+          0: align,
+          1: B,
+          2: B,
+          3: B,
+          4: verifyEnd,
+          5: verifyEnd,
+        });
         railPoints(t, gg * alpha(t, verifyEnd), 3);
         nameText(L("结束时核验", "verify at the end"), POINT_X[2], 660, {
           alpha: gg * alpha(t, verifyEnd),

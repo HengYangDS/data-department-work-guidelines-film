@@ -16,7 +16,7 @@ import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
 import { L, en } from "filmkit/timeline.js";
-import { at } from "../../timing/anchors.js";
+import { at, partTimes } from "../../timing/anchors.js";
 import { ramp } from "filmkit/timing/easing.js";
 import { shot } from "../../timing/shots.js";
 import {
@@ -149,6 +149,7 @@ export function firstShots(s, t, edge) {
       levelName(t, g, 0, L("低风险档", "Low risk"), low);
       levelNote(
         t,
+        s,
         g,
         "what",
         0,
@@ -156,7 +157,7 @@ export function firstShots(s, t, edge) {
           "局部、可逆、没有对外承诺的工作",
           "local, reversible work without an external commitment",
         ),
-        lowWhat,
+        "low-what",
       );
     }
     g = shot(t, lowMust, edge(3));
@@ -165,6 +166,7 @@ export function firstShots(s, t, edge) {
       levelName(t, g, 0, L("低风险档", "Low risk"), low);
       levelNote(
         t,
+        s,
         g,
         "must",
         0,
@@ -172,7 +174,7 @@ export function firstShots(s, t, edge) {
           "its conclusion, basis and action",
           "must be stated in one clear exchange",
         ]),
-        lowMust,
+        "low-must",
       );
     }
   }
@@ -190,6 +192,7 @@ export function firstShots(s, t, edge) {
       levelName(t, g, 1, L("标准档", "Standard"), standard);
       levelNote(
         t,
+        s,
         g,
         "what",
         1,
@@ -200,7 +203,7 @@ export function firstShots(s, t, edge) {
             "options or material uncertainty",
           ],
         ),
-        stdWhat,
+        "std-what",
       );
     }
     g = shot(t, stdMust, edge(4));
@@ -209,6 +212,7 @@ export function firstShots(s, t, edge) {
       levelName(t, g, 1, L("标准档", "Standard"), standard);
       levelNote(
         t,
+        s,
         g,
         "must",
         1,
@@ -220,7 +224,7 @@ export function firstShots(s, t, edge) {
             "in the existing work record",
           ],
         ),
-        stdMust,
+        "std-must",
       );
     }
   }
@@ -238,6 +242,7 @@ export function firstShots(s, t, edge) {
       levels(t, g);
       levelNote(
         t,
+        s,
         g,
         "what",
         2,
@@ -252,15 +257,14 @@ export function firstShots(s, t, edge) {
             "irreversibility, or an external commitment",
           ],
         ),
-        highWhat,
+        "high-what",
       );
     }
   }
 
   // S5 — what the high level must have, two items per sub-shot.
   {
-    const highMust = at(s, "high-must"),
-      mid5 = L(352.4, 336.3);
+    const mid5 = L(353.55, 336.3);
     const items = [
       [
         L(
@@ -274,18 +278,18 @@ export function firstShots(s, t, edge) {
         L("以及人的验收", "and human acceptance"),
       ],
     ];
+    const atItem = partTimes(s, "high-must", items.flat());
     for (const [k, [from, to]] of [
       [0, [edge(5), mid5]],
       [1, [mid5, edge(6)]],
     ]) {
       const g = shot(t, from, to);
       if (g <= 0) continue;
-      const a = g * (k === 0 ? 1 : alpha(t, highMust));
-      force("must", 660, 500, 100, a);
+      force("must", 660, 500, 100, g * arrive(t, atItem[k * 2]));
       items[k].forEach((text, j) =>
         nameText(text, 700, 468 + j * 56, {
           align: "left",
-          alpha: a,
+          alpha: g * arrive(t, atItem[k * 2 + j]),
           size: NOTE,
           color: P.ink,
         }),
