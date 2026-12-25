@@ -17,7 +17,7 @@
 
 ## 2. The film's gates, unaided
 
-- [ ] 2.1 Run the film's picture gates on the declared chapter (both editions, both placers) with no exclusion,
+- [x] 2.1 Run the film's picture gates on the declared chapter (both editions, both placers) with no exclusion,
       override or edit to a gate: frame, sync, texts, motion, detail and mass audits, wrapping rules, name rules and
       review floors. Done when each edition's check passes with the gates as they stand, or every finding is recorded
       in `design.md` against the declaration or the placer.

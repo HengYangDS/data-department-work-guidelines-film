@@ -71,6 +71,77 @@ release that carries the declared form is cut only after the owner's choice; the
 `tests/test_film.py::test_the_engine_is_the_release_the_lock_pins` passes again. The unchosen placer then leaves
 the engine and this film's dependencies.
 
+## Findings
+
+The film's picture gates ran on the declared chapter with the gates as they stand: `filmkit build
+check-picture:zh check-picture:en` under `yoga` and again under `FILMKIT_PLACER=kiwi` (engine `bebf3d1d`, 2026-12-25).
+Both editions refused under both placers: 18 gated findings in zh and 19 in en, the same list under each placer. The
+two runs' reports are identical except one English mark box at 367.766 s (1 px wider on the right under kiwi), and
+their composition, timeline and frames-checked hashes agree. Every finding is therefore recorded against the
+declaration; none against the placer. The records and reports are kept in
+`build/evidence/declare-the-boundaries-chapter/gates-yoga/` and `gates-kiwi/` (local). The gate's recorded findings
+(22 zh, 15 en: sync held over and the wrapping exceptions `film.toml` declares) stand as recorded and are not
+repeated here.
+
+**Six-boundary notes centred on the column's left edge** (declaration: `declared/kinds.js` `phrase`,
+`declared/ch07-case.js` `noteOf`). `phrase` takes x from `align` (default `"left"`, the box's left edge) and passes
+`centred: true` to `builtNote`, which centres each line on x; the note is therefore centred on the box's left edge,
+while `linedPhrase` (en note 0) centres on the box's centre. zh: overlap `对象和成功条件|重新核对事实、方案和权限`
+at 402.77 s; label spacing `结束时核验`/`中断时留下交接` 15.4 px (0.62 em) at 406.53 s. en: overlaps
+`align its subject|recheck facts, ` at 381.83 s, `condition |at material decisions ` and
+`at the start|at material decisions ` at 383.6 s; crammed lines at 382.93–388.23 s (2 px clear).
+
+**Six-boundary dot before its note** (declaration: `declared/ch07-case.js` `sixStage`). en sync seat 07.11 at
+381.90 s: the second dot arrives at the `recheck` anchor (381.89 s) and its note's first part joins 0.90 s later
+(382.80 s).
+
+**Weights and levels dividers before their row names** (declaration: `declared/ch07-risk.js` `weightsStage`,
+`levelsStage`). The dividers take `alpha: lead` (the stage's opening word) while the row names arrive on their own
+anchors. zh sync seats: 07.1 at 304.67 s, lags 1.60 s and 3.70 s; 07.3 at 319.10 s, lags 1.17 s and 9.70 s. en:
+07.1 at 291.60 s, lags 1.77 s and 3.87 s; 07.3 at 305.67 s, lags 1.20 s and 8.53 s. At `v2.0.0` the same rules were
+raw strokes the mark trace does not see; the declared `divider` kind is a traced mark, so the same timing now reads
+as a seat.
+
+**The case's card before its name in English** (declaration: `scenes/f06/scene.js` `caseStage`, `lead`). en sync
+seat 06.2 at 277.23 s, lag 1.50 s: `lead = arrive(t, Math.max(L(result, researcher), result - 1.4))`; in English
+`researcher` (276.72 s) precedes `result` (278.64 s), so the card stands 1.4 s before "The result". In Chinese
+`result` (288.40 s) precedes `researcher` (291.04 s) and the card arrives after the name.
+
+**The stop rule's board has no rails** (declaration: `scenes/f06/scene.js` `ruleStage`). The declared board is the
+four names and one divider (`r-divider`, w 880); the rails `v2.0.0` drew around the four things
+(`rails(520, 1400, 290 + BOARD_DY, 518 + BOARD_DY, lead, [960])`) are not declared. With the rows below still dark,
+the lit board stands above the axis and thin. zh: thin during speech 276.23–277.10 s; off-centre `06.1 two
+0%/-15%`; off-centre runs 276.23–280.93 s (15.2%); off-centre vertical 276.23–278.87 s (−163.1 px) and
+278.87–280.90 s (−144.1 px); thin runs 276.23–280.93 s (5.9%). en: thin during speech 265.80–266.57 s;
+off-centre `06.1 two 0%/-15%`; off-centre runs 265.80–269.67 s (15.2%); off-centre vertical 265.80–268.13 s
+(−163.1 px); thin runs 265.80–269.67 s (5.9%).
+
+**The stop rule's up link ends in its word** (declaration: `scenes/f06/scene.js` `r-to-up`). The link ends at
+`r-escalate`'s box top and the arrow's fill overlaps the word's ink. zh: graphic collision `上报|fill` at 287.1 s
+(text [1216, 682, 1265, 708], graphic [1238, 680, 1244, 686]); touching marks `上报`, clear −1 px, 287.17–288.60 s.
+en: `Escalate|fill` at 275.43 s; touching marks `Escalate`, clear −0.5 px, 275.50–276.93 s. At `v2.0.0` the link
+ended 30 px above the word (`outY - 30`).
+
+**The case's held link crosses the held name** (declaration: `scenes/f06/scene.js` `s-held-way`). The straight link
+from the card's bottom to the document's top passes through the held row between them. zh `暂不把它写进|stroke` at
+292.93 s (text [921, 604, 1069, 630], graphic [1028, 562, 927, 616]); en `Held back|stroke` at 280.53 s. At
+`v2.0.0` the link ran at a typed x left of the name.
+
+**The high-risk what column under the divider's axis** (declaration: `declared/ch07-risk.js` `levelsStage`). zh
+ragged columns 07, 347.73–356.43 s: the three lines of the high-risk what (`生产、资金、敏感数据、`,
+`安全或合规、删除或覆盖、`, `不可逆的操作，或者对外承诺`) are left-aligned and stand under the centred divider
+`lv-rule-1` with their centres −30.2, −17.8 and −5.5 px off its axis (960). At `v2.0.0` the rule was a raw stroke,
+not a traced mark, and the what column stood at a typed x (600).
+
+**A scene 07 stroke loses ink** (declaration: `declared/ch07-case.js` `caseTierStage`; cause not yet established).
+zh detail ink drop 07 at 386.68 s: a stroke loses 759 of 2,257 px in one frame (`film.js:531`,
+`filmkit:drawing/strokes.js`), between `is-standard` (386.27 s) and `report-only` (387.60 s). en at 368.20 s: 754
+of 2,282 px.
+
+**Mass off centre** (declaration: the declared trees' balance). zh: 06 298.50–300.75 s (−120.2 px); 07
+391.50–397.50 s (96.5 px); 07 401.25–406.75 s (−105.3 px). en: 06 285.75–287.25 s (−99.0 px); 07 365.25–368.00 s
+(−237.7 px); 07 383.75–385.75 s (−92.1 px).
+
 ## Risks / Trade-offs
 
 - The declaration makes the kinds file general for the film; the chapter measure counts all of it once.
