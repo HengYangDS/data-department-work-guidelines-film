@@ -60,7 +60,8 @@ defineKind("words", {
 });
 
 /* A phrase of the narration built in parts on its words: `builtNote`, or with `kind` ("must" or "should") the film's
- * `builtRule` with its force bar. `align` and `valign` say which edge or centre of the block the box's point holds. */
+ * `builtRule` with its force bar. `align` and `valign` say which edge or centre of the block the box's point holds;
+ * a `centred` phrase centres each of its lines on the box's centre unless `align` says otherwise. */
 export const partsOf = (spans) =>
   (typeof spans[0] === "string" ? [spans] : spans).flatMap(([, own]) => own);
 
@@ -73,7 +74,7 @@ defineKind("phrase", {
   },
   draw(props, box, env) {
     const size = props.size ?? NOTE,
-      align = props.align ?? (props.rule ? "center" : "left"),
+      align = props.align ?? (props.rule || props.centred ? "center" : "left"),
       valign = props.valign ?? "top",
       x = box.x + (align === "center" ? box.w / 2 : align === "right" ? box.w : 0),
       y = box.y + (valign === "middle" ? box.h / 2 : valign === "bottom" ? box.h : 0),

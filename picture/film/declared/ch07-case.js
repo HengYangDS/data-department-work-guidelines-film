@@ -209,6 +209,11 @@ export function sixStage(s, t) {
     ];
   whens[0] = saidAt(s, "align", L("对象", "subject"));
   const noteWidth = (i) => L(300, [320, 420, 270, 270][i]);
+  /* Each dot arrives with its note's first words, not on the checkpoint's anchor, where the note opens later. */
+  const noteStart = (i) => {
+    const [id, parts] = notes[i];
+    return saidAt(s, id, Array.isArray(parts[0]) ? parts[0][0] : parts[0]);
+  };
   const noteOf = ([id, parts], i) =>
     Array.isArray(parts[0])
       ? { id: `sx-note-${id}`, kind: "linedPhrase", id, lines: parts, alpha: 1 }
@@ -265,7 +270,7 @@ export function sixStage(s, t) {
           points.map((when, i) =>
             column(
               `sx-point-${i}`,
-              [{ id: `sx-dot-${i}`, kind: "dot", r: 13, alpha: arrive(t, when) }, noteOf(notes[i], i)],
+              [{ id: `sx-dot-${i}`, kind: "dot", r: 13, alpha: arrive(t, noteStart(i)) }, noteOf(notes[i], i)],
               { gap: 12, align: "center" },
             ),
           ),

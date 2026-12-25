@@ -163,7 +163,7 @@ function caseStage(s, t) {
       "report",
       "head",
     ]),
-    lead = arrive(t, Math.max(L(result, researcher), result - 1.4)),
+    lead = arrive(t, result),
     who = arrive(t, researcher),
     asked = arrive(t, decides),
     asks = arrive(t, head),

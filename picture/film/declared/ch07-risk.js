@@ -46,7 +46,7 @@ export function weightsStage(s, t) {
     }),
     table = column(
       "w-table",
-      [cells[0], { id: "w-rule-0", kind: "divider", w: 1000, alpha: lead }, cells[1], { id: "w-rule-1", kind: "divider", w: 1000, alpha: lead }, cells[2]],
+      [cells[0], { id: "w-rule-0", kind: "divider", w: 1000, alpha: listArrive(t, rest, 1) }, cells[1], { id: "w-rule-1", kind: "divider", w: 1000, alpha: listArrive(t, rest, 2) }, cells[2]],
       { gap: 28, align: "center" },
     );
   return {
@@ -167,7 +167,7 @@ export function levelsStage(s, t) {
     w = LEVEL_RAILS[1] - LEVEL_RAILS[0],
     table = column(
       "lv-table",
-      [rows[0], { id: "lv-rule-0", kind: "divider", w, alpha: lead }, rows[1], { id: "lv-rule-1", kind: "divider", w, alpha: lead }, rows[2]],
+      [rows[0], { id: "lv-rule-0", kind: "divider", w, alpha: arrive(t, named[1]) }, rows[1], { id: "lv-rule-1", kind: "divider", w, alpha: arrive(t, named[2]) }, rows[2]],
       { gap: 28, align: "center" },
     );
   return {
