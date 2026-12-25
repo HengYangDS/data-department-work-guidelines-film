@@ -373,12 +373,11 @@ scenes["09"] = function (s, t) {
         alpha: supports,
       });
       nameText(L("这项回测", "This backtest"), CARD_X + 180, 602, { alpha: g });
-      if (!en)
-        nameText(supportName, DECISION.x, DECISION.y - 76, {
-          color: P.muted,
-          alpha: supports,
-          size: NOTE,
-        });
+      nameText(supportName, DECISION.x, DECISION.y - 76, {
+        color: P.muted,
+        alpha: supports,
+        size: NOTE,
+      });
       tile("", DECISION.x, DECISION.y, DECISION.w, supports, {
         h: 96,
         size: LABEL,
