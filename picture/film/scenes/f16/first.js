@@ -63,8 +63,10 @@ export function firstShots(s, t, edge) {
         boundaryFrame(FRAME.left, FRAME.top, FRAME.right, FRAME.bottom, {
           alpha: g * arrive(t, Math.max(agent, scope)),
         });
-        inkAgent(cx, 416, { alpha: lead, size: 1.2 });
-        if (has("agent")) nameText(L("智能体", "An Agent"), cx, 482, { alpha: lead });
+        if (has("agent")) {
+          inkAgent(cx, 416, { alpha: lead, size: 1.2 });
+          nameText(L("智能体", "An Agent"), cx, 482, { alpha: lead });
+        }
         if (has("scope"))
           nameText(L("委托范围", "Within its delegation"), cx, FRAME.bottom + 32, {
             alpha: g * arrive(t, scope),
@@ -74,11 +76,12 @@ export function firstShots(s, t, edge) {
         line(ACT_X[0] - 40, hang, ACT_X[2] + 40, hang, { color: P.line, width: WEIGHT, alpha: lead });
         actNames.forEach((name, i) => {
           const a = g * arrive(t, acts[i]);
+          if (!has("C" + i)) return;
           gearMark(ACT_X[i], ACT_Y, 20, {
             alpha: a,
             turn: clamp((voiceTime(t) - voiceTime(arriveAt(acts[i]))) / 3) * (Math.PI / 4),
           });
-          if (has("C" + i)) nameText(name, ACT_X[i], ACT_Y + 56, { alpha: a });
+          nameText(name, ACT_X[i], ACT_Y + 56, { alpha: a });
         });
         const d = g * arrive(t, admission);
         link(FRAME.right + 4, FRAME.top + 40, cx + tw / 2 + 4, 266, {
@@ -130,19 +133,23 @@ export function firstShots(s, t, edge) {
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
           lead = g * arrive(t, caller);
-        personMark(CALLER_X, CALL_Y, { alpha: lead });
-        if (has("caller"))
+        if (has("caller")) {
+          personMark(CALLER_X, CALL_Y, { alpha: lead });
           nameText(L("调用智能体的人", "The person who calls an Agent"), CALLER_X, CALL_Y + 66, {
             alpha: lead,
           });
-        link(CALLER_X + 40, CALL_Y, CALLED_X - 40, CALL_Y, {
-          color: P.ink,
-          width: WEIGHT,
-          alpha: lead,
-          draw: { t, at: caller },
-        });
-        inkAgent(CALLED_X, CALL_Y, { alpha: lead });
-        if (has("agent")) nameText(L("智能体", "Agent"), CALLED_X, CALL_Y + 66, { alpha: lead });
+        }
+        if (has("caller") && has("agent"))
+          link(CALLER_X + 40, CALL_Y, CALLED_X - 40, CALL_Y, {
+            color: P.ink,
+            width: WEIGHT,
+            alpha: lead,
+            draw: { t, at: caller },
+          });
+        if (has("agent")) {
+          inkAgent(CALLED_X, CALL_Y, { alpha: lead });
+          nameText(L("智能体", "Agent"), CALLED_X, CALL_Y + 66, { alpha: lead });
+        }
         const gathered = g * arrive(t, four[0]);
         line(OWN_X[0] - 100, OWN_Y + 64, OWN_X[3] + 40, OWN_Y + 64, {
           color: P.line,
@@ -155,21 +162,22 @@ export function firstShots(s, t, edge) {
           link(OWN_X[i], OWN_Y + 32, OWN_X[i], OWN_Y + 64, { color: P.ink, width: WEIGHT, alpha: a, end: false });
           tile(name, OWN_X[i], OWN_Y, 200, a, { edge: P.ink });
         });
-        const o = g * arrive(t, owns);
-        link(OWN_X[0] - 100, OWN_Y + 64, CALLER_X - 40, CALL_Y, {
-          route: "hvh",
-          mid: CALLER_X - 250,
-          color: P.authority,
-          width: WEIGHT,
-          alpha: o,
-          draw: en ? { t, at: owns } : null,
-        });
-        if (has("owns"))
+        if (has("owns")) {
+          const o = g * arrive(t, owns);
+          link(OWN_X[0] - 100, OWN_Y + 64, CALLER_X - 40, CALL_Y, {
+            route: "hvh",
+            mid: CALLER_X - 250,
+            color: P.authority,
+            width: WEIGHT,
+            alpha: o,
+            draw: en ? { t, at: owns } : null,
+          });
           nameText(L("负责", "Owns"), CALLER_X - 266, CALL_Y + 66, {
             align: "right",
             color: P.authority,
             alpha: o,
           });
+        }
       },
       shots = en
         ? [

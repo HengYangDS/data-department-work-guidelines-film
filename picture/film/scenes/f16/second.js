@@ -12,7 +12,7 @@ import { P } from "../../palette.js";
 import { L, en } from "filmkit/timeline.js";
 import { at } from "../../timing/anchors.js";
 import { shot } from "../../timing/shots.js";
-import { ats, widest } from "./parts.js";
+import { ats, inkAgent, widest } from "./parts.js";
 
 const SPINE_X = L(960, 970),
   PAGE_W = 90,
@@ -127,6 +127,8 @@ export function secondShots(s, t, edge) {
         const halt = g * arrive(t, stopEscalate),
           w = widest(RULE),
           left = 960 - (w + 100) / 2;
+        inkAgent(420, 742, { alpha: halt });
+        nameText(L("智能体", "An Agent"), 420, 686, { alpha: halt });
         stopMark(left + 24, 742, 24, { alpha: halt });
         nameText(RULE, left + 96, 742, { align: "left", alpha: halt });
       }
