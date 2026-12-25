@@ -306,12 +306,6 @@ scenes["08"] = function (s, t) {
         g * arrive(t, high),
         { edge: P.ink },
       );
-      nameText(L("涉及资金", "Involves funds"), 736 + USE_DX, 660, {
-        align: "right",
-        color: P.muted,
-        alpha: g,
-        size: NOTE,
-      });
       nameText(L("这项任务", "This task"), 960 + USE_DX, 270, {
         alpha: g * arrive(t, outside),
       });
