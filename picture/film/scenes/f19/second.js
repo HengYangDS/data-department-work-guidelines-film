@@ -172,7 +172,7 @@ export function secondShots(s, t, edge) {
         if (has("prec0") || has("prec1")) {
           if (en) sentence(precTexts, [order], 960, PREC_Y, g, t);
           else if (has("prec1")) sentence(precTexts, [order, prevails], 960, PREC_Y, g, t);
-          else sentence([precTexts[0]], [order], 960, PREC_Y, g, t);
+          else sentence([precTexts[0]], [order], 960, PREC_Y, g, t, -widthOf([precTexts[1]]));
         }
       },
       shots = [
