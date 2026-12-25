@@ -226,7 +226,7 @@ export function firstShots(s, t, edge) {
             pr = fl - 30,
             guide = L("见原文", "Analysis and Decisions");
           nameText(
-            L("保留症状、复现和复查的要求", ["What to preserve, reproduce", "and recheck"]),
+            L("保留症状、复现和复查的要求", "What to preserve, reproduce and recheck"),
             pr,
             WHY.fy - 6,
             { align: "right", valign: "bottom", alpha: pv, size: NOTE, color: P.muted },

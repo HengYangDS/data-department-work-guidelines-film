@@ -50,7 +50,6 @@ export function secondShots(s, t, edge) {
       crossX = (CARD.x + 140 + PAGE_X - 44) / 2,
       midX = (PAGE_X + LATER_X) / 2,
       dLines = [L("代价是推迟，", "Delays it ").trim(), L("并要重新定期限", "and requires a new deadline")],
-      dLeft = midX - Math.max(...dLines.map((v) => measure(v, LABEL))) / 2,
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
           lead = g * arrive(t, proceeds);
@@ -97,9 +96,9 @@ export function secondShots(s, t, edge) {
           alpha: g * arrive(t, deadline),
         });
         if (has("delays"))
-          nameText(dLines[0], dLeft, 632, { align: "left", alpha: d, size: LABEL });
+          nameText(dLines[0], midX, 632, { align: "center", alpha: d, size: LABEL });
         if (has("deadline"))
-          nameText(dLines[1], dLeft, 632 + STEP, { align: "left", alpha: g * arrive(t, deadline), size: LABEL });
+          nameText(dLines[1], midX, 632 + STEP, { align: "center", alpha: g * arrive(t, deadline), size: LABEL });
       },
       shots = [
         [edge(4), hindsight, ["proceeds"]],

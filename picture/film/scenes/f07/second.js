@@ -199,10 +199,10 @@ export function secondShots(s, t, edge) {
     if (g > 0) {
       const a = g * alpha(t, clear),
         lines = L(
-          ["事实、范围、归属、证据和验收，", "都必须讲清楚"],
+          ["事实、范围、归属、证据", "和验收，都必须讲清楚"],
           [
-            "facts, scope, ownership, evidence and acceptance",
-            "must remain clear",
+            "facts, scope, ownership, evidence",
+            "and acceptance must remain clear",
           ],
         ),
         w = measure(lines[0], NOTE);

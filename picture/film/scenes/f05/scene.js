@@ -198,7 +198,7 @@ scenes["05"] = function (s, t) {
       530,
       {
         alpha: arrive(t, within),
-        width: 700,
+        width: 760,
         size: LABEL,
         color: P.ink,
       },

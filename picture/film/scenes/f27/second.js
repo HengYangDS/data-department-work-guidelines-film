@@ -173,7 +173,7 @@ export function secondShots(s, t, edge) {
           improvement,
         ],
         [
-          L(["两次或更多次", "越过同一条底线"], ["Crossed the same non-negotiable boundary", "twice or more"]),
+          L(["两次或更多次", "越过同一条底线"], ["Crossed the same non-negotiable", "boundary twice or more"]),
           crossed,
         ],
       ],
@@ -371,7 +371,7 @@ export function secondShots(s, t, edge) {
       ]),
       cName = L(
         ["每项要求是否都有", "被验收并使用的结果"],
-        ["Every requirement", "has a result that was accepted and used"],
+        ["Every requirement has a result", "that was accepted and used"],
       ),
       draw = (g, keys, from) => {
         const has = (k) => keys.includes(k),

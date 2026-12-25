@@ -20,5 +20,5 @@ export function refusedInk(v, x, y, { alpha = 1, size = LABEL } = {}) {
   const lines = Array.isArray(v) ? v : [v],
     w = Math.max(...lines.map((t) => measure(t, size)));
   nameText(v, x, y, { alpha, size });
-  cross(x + w / 2 + 16, y, 24, { alpha, color: P.ink, width: WEIGHT });
+  cross(x + w / 2 + 19, y, 24, { alpha, color: P.ink, width: WEIGHT });
 }

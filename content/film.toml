@@ -209,40 +209,6 @@ fonts = [
 [picture.spacing]
 row = 1.5
 
-# Wrapped labels kept against the wrapping rules, one item to a line, each as the labels sheet's section three states it
-# (sheet-labels-1013.md, rows 10 to 15), approved by the owner on 2026-11-29: a series of clauses or a list of the
-# source's items, which a break at its marks does not keep even and which set as separate names would show more names
-# than a frame may hold (twelve).
-[[picture.wrapping.exceptions]]
-edition = "zh"
-lines = ["跨角色或持续较久的工作、", "有相互竞争的方案，", "或者有实质的不确定"]
-reason = "07.4's standard level: three clauses, one to a line, each line entering as its clause is said; its second line spans 74 % of the widest, and set as three names the stage would show thirteen names with the chapter's title (labels sheet, row 10)."
-
-[[picture.wrapping.exceptions]]
-edition = "zh"
-lines = ["书面决定和明确授权、", "回滚或降级的办法、", "独立评审，以及人的验收"]
-reason = "07.6's high-risk level: three clauses, one to a line, each line entering as its clause is said; its second line spans 77 % of the widest, and set as three names the stage would show thirteen names with the chapter's title (labels sheet, row 11)."
-
-[[picture.wrapping.exceptions]]
-edition = "zh"
-lines = ["对象", "受影响的人", "现状", "比较基准"]
-reason = "09.2's left column: the first four items of the problem itself in the source, listed in the picture and not read out; its shortest line spans 40 % of the widest, and set one item to a name the stage would show nineteen names (labels sheet, row 12)."
-
-[[picture.wrapping.exceptions]]
-edition = "zh"
-lines = ["目标", "成功标准", "不做的事", "约束"]
-reason = "09.2's right column: the last four items of the problem itself in the source, listed in the picture and not read out; its shortest line spans 50 % of the widest, and set one item to a name the stage would show nineteen names (labels sheet, row 13). The third line was 「非目标」 until the owner approved 「不做的事」 on 9 December 2026 (D-134), which keeps the line's length."
-
-[[picture.wrapping.exceptions]]
-edition = "en"
-lines = ["Subject", "Who is affected", "Present state", "Comparison baseline"]
-reason = "09.2's left column: the first four items of the problem itself in the source, listed in the picture and not read out; its shortest line spans 36 % of the widest, and set one item to a name the stage would show nineteen names (labels sheet, row 14)."
-
-[[picture.wrapping.exceptions]]
-edition = "en"
-lines = ["Target", "Success criteria", "Non-goals", "Constraints"]
-reason = "09.2's right column: the last four items of the problem itself in the source, listed in the picture and not read out; its shortest line spans 41 % of the widest, and set one item to a name the stage would show nineteen names (labels sheet, row 15)."
-
 # Two English names broken at their phrases against the wrapping rule's shares, the owner's choice of 2026-12-01.
 [[picture.wrapping.exceptions]]
 edition = "en"

@@ -20,9 +20,9 @@ import {
   tile,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
-import { box, line, measure, stroke } from "filmkit/drawing/strokes.js";
+import { box, labelSize, line, measure, stroke } from "filmkit/drawing/strokes.js";
 import { illustrative } from "../../framing/chapters.js";
-import { nameText } from "../../naming/names.js";
+import { LEADING, nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { LABEL, P } from "../../palette.js";
 import { L, en } from "filmkit/timeline.js";
@@ -158,11 +158,16 @@ scenes["09"] = function (s, t) {
       );
     }
     const P0 = problem;
+    // Each item of a list is a name of its own, one to a line, so no item is read as a broken phrase.
+    const stack = (lines, x, y, o) => {
+      const step = labelSize(NOTE) * LEADING;
+      lines.forEach((line, k) => nameText(line, x, y + k * step, o));
+    };
     const wave = (from, to, lines, x = 600, y = 470) => {
       const gg = shot(t, from, to);
       if (gg <= 0) return;
       grid(t, gg);
-      nameText(lines, x, y, {
+      stack(lines, x, y, {
         valign: "top",
         color: P.muted,
         alpha: gg * ramp(t, from, 0.35),
@@ -207,7 +212,7 @@ scenes["09"] = function (s, t) {
         valign: "top",
         alpha: g * ramp(t, P0, 0.35),
       });
-      nameText(items.problem.slice(0, 2), 600, 470, {
+      stack(items.problem.slice(0, 2), 600, 470, {
         valign: "top",
         color: P.muted,
         alpha: g * ramp(t, P0, 0.35),
@@ -234,7 +239,7 @@ scenes["09"] = function (s, t) {
         valign: "top",
         alpha: g * ramp(t, P0 + 2.75, 0.35),
       });
-      nameText(items.roles.slice(0, 2), 600, 470, {
+      stack(items.roles.slice(0, 2), 600, 470, {
         valign: "top",
         color: P.muted,
         alpha: g * ramp(t, P0 + 2.75, 0.35),

@@ -104,7 +104,7 @@ export function firstShots(s, t, edge) {
         ["Exploratory", "Temporary", "Limited-use", "Awaiting verification"],
       ),
       DATA = { left: L(520, 580), top: 428, w: 116, h: 218 },
-      gap = 30,
+      gap = 38,
       width = LABELS.reduce((w, v) => w + measure(v, NOTE), 0) + gap * (LABELS.length - 1),
       tagTop = DATA.top + DATA.h + 68,
       [any, labelled, exploratory, temporary, limited, awaiting] = ats(s, [

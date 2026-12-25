@@ -43,7 +43,7 @@ export const NOW_X = 795,
   WINDOW = [1140, 1360],
   BOARD = { left: 360, right: 1560, top: 256, bottom: 800, cuts: [448, 548, 630] },
   MARK_X = 520,
-  TEXT_X = 606,
+  TEXT_X = 630,
   SERIES = chartOf({ x0: 1250, x1: 1530, axis: 432, cy: 374, sy: 0.36 }),
   STEP = labelSize(LABEL) * LEADING;
 

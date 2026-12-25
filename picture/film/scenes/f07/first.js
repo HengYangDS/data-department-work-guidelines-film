@@ -168,7 +168,7 @@ export function firstShots(s, t, edge) {
         g,
         "must",
         0,
-        L("在一次清楚的交流里讲明结论、依据和行动", [
+        L(["在一次清楚的交流里讲明", "结论、依据和行动"], [
           "its conclusion, basis and action",
           "must be stated in one clear exchange",
         ]),
@@ -194,10 +194,10 @@ export function firstShots(s, t, edge) {
         "what",
         1,
         L(
-          ["跨角色或持续较久的工作、有相互竞争的方案，", "或者有实质的不确定"],
+          ["跨角色或持续较久的工作、有相互竞争的", "方案，或者有实质的不确定"],
           [
-            "cross-role or extended work,",
-            "competing options or material uncertainty",
+            "cross-role or extended work, competing",
+            "options or material uncertainty",
           ],
         ),
         stdWhat,
@@ -213,12 +213,11 @@ export function firstShots(s, t, edge) {
         "must",
         1,
         L(
-          ["在现有的工作记录里写下问题、方案、", "执行路径和验收"],
+          ["在现有的工作记录里写下问题、", "方案、执行路径和验收"],
           [
-            "the problem, options,",
-            "execution path and acceptance",
-            "must be recorded in the",
-            "existing work record",
+            "the problem, options, execution path",
+            "and acceptance must be recorded",
+            "in the existing work record",
           ],
         ),
         stdMust,
@@ -248,8 +247,8 @@ export function firstShots(s, t, edge) {
             "删除或覆盖、不可逆的操作，或者对外承诺",
           ],
           [
-            "production, funds, sensitive data,",
-            "security or compliance, deletion or overwrite,",
+            "production, funds, sensitive data, security",
+            "or compliance, deletion or overwrite,",
             "irreversibility, or an external commitment",
           ],
         ),

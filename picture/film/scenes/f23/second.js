@@ -120,7 +120,7 @@ export function secondShots(s, t, edge) {
             box(560, ry - 56, 800, 112, { stroke: P.ink, width: WEIGHT, alpha: e, radius: 8 });
             builtLabel(
               t,
-              ["An existing asset must be improved or linked", "before another is created"],
+              ["An existing asset must be improved", "or linked before another is created"],
               [existing, next],
               960,
               ry,

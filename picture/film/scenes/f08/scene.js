@@ -382,8 +382,8 @@ scenes["08"] = function (s, t) {
       }
       nameText(
         L(
-          ["不能从一个角色", "推断出另一个角色的权限"],
-          ["one role’s authority", "must not be inferred from another"],
+          "不能从一个角色推断出另一个角色的权限",
+          "one role’s authority must not be inferred from another",
         ),
         960,
         640,
