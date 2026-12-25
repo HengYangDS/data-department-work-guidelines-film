@@ -320,6 +320,7 @@ scenes["01"] = function (s, t) {
       bottom = under + 14;
     axes(WIDE, a);
     trace(WIDE.published(), { alpha: a });
+    nameText(L("回测", "Backtest"), 1440, 380, { alpha: arrive(t, simulates) });
     stroke(
       () => {
         for (const x of decX) {
@@ -390,7 +391,7 @@ scenes["01"] = function (s, t) {
     });
   if (shot(t, signals, judgments)) {
     readings(t, arrive(t, signals));
-    nameText(L("信号", "Signals"), 560, 660, {
+    nameText(L("信号", "Signals"), 560, 610, {
       alpha: arrive(t, signals),
       size: NOTE,
     });
@@ -398,7 +399,7 @@ scenes["01"] = function (s, t) {
   }
   if (shot(t, judgments, assets)) {
     readings(t, 1);
-    nameText(L("信号", "Signals"), 560, 660, { alpha: 1, size: NOTE });
+    nameText(L("信号", "Signals"), 560, 610, { alpha: 1, size: NOTE });
     member(t, memberAt, checked, limits);
     nameText(L("判断", "Judgments"), 1060, 386, {
       alpha: arrive(t, judgments),
@@ -406,7 +407,7 @@ scenes["01"] = function (s, t) {
   }
   if (shot(t, assets, actions)) {
     readings(t, 1);
-    nameText(L("信号", "Signals"), 560, 660, { alpha: 1, size: NOTE });
+    nameText(L("信号", "Signals"), 560, 610, { alpha: 1, size: NOTE });
     member(t, memberAt, checked, limits);
     nameText(L("判断", "Judgments"), 1060, 386, { alpha: 1 });
     band(t, assets);
