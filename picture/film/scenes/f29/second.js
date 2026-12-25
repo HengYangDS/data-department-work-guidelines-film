@@ -37,31 +37,31 @@ export function secondShots(s, t, edge) {
           kept = 1 - 0.38 * arrive(t, revise),
           o = g * arrive(t, outrank),
           f = g * arrive(t, newFacts);
-        inkFact(560, Y, lead);
-        link(598, Y, 1300, Y, { width: WEIGHT, alpha: lead });
-        balanceMark(1360, Y, { alpha: lead });
         if (has("reason")) {
+          inkFact(560, Y, lead);
+          link(598, Y, 1300, Y, { width: WEIGHT, alpha: lead });
+          balanceMark(1360, Y, { alpha: lead });
           const ww = measure(why);
           force("should", 960 - ww / 2 - 24, Y - 40, 30, lead);
           nameText(why, 960, Y - 40, { alpha: lead });
         }
-        for (const [x, y] of [
-          [960, 350],
-          [910, 420],
-          [1010, 420],
-        ])
-          dot(x, y, 10, { color: P.ink, alpha: st });
-        line(960, 360, 912, 410, { color: P.ink, width: WEIGHT, alpha: st });
-        line(960, 360, 1008, 410, { color: P.ink, width: WEIGHT, alpha: st * kept });
         if (has("need")) {
+          for (const [x, y] of [
+            [960, 350],
+            [910, 420],
+            [1010, 420],
+          ])
+            dot(x, y, 10, { color: P.ink, alpha: st });
+          line(960, 360, 912, 410, { color: P.ink, width: WEIGHT, alpha: st });
+          line(960, 360, 1008, 410, { color: P.ink, width: WEIGHT, alpha: st * kept });
           const nw = Math.max(...need.map((v) => measure(v, NOTE)));
           force("must", 870 - nw - 22, 386, 52, st);
           nameText(need, 870, 386, { align: "right", alpha: st, size: NOTE });
         }
         const fx = L(1110, 1100);
-        inkFact(fx, 360, rv);
-        line(fx - 34, 372, 1020, 414, { color: P.ink, width: WEIGHT, alpha: rv });
         if (has("changed")) {
+          inkFact(fx, 360, rv);
+          line(fx - 34, 372, 1020, 414, { color: P.ink, width: WEIGHT, alpha: rv });
           nameText(L("证据变了", "When the evidence changes"), fx + 50, 360, {
             align: "left",
             alpha: rv,
@@ -81,15 +81,16 @@ export function secondShots(s, t, edge) {
             color: P.muted,
           });
         });
-        link(L(1189, 1204), 695, L(1330, 1350), 695, {
-          width: WEIGHT,
-          alpha: o,
-          draw: { t, at: outrank },
-        });
-        cross(L(1258, 1282), 695, 26, { alpha: o, width: WEIGHT });
-        inkFact(L(1370, 1390), 695, f);
-        if (has("new-facts"))
+        if (has("new-facts")) {
+          link(L(1189, 1204), 695, L(1330, 1350), 695, {
+            width: WEIGHT,
+            alpha: o,
+            draw: { t, at: outrank },
+          });
+          cross(L(1258, 1282), 695, 26, { alpha: o, width: WEIGHT });
+          inkFact(L(1370, 1390), 695, f);
           nameText(L("压过新的事实", "Outrank new facts"), L(1258, 1282), 755, { alpha: f, size: NOTE });
+        }
       },
       shots = [
         [edge(2), minimum, ["reason"]],

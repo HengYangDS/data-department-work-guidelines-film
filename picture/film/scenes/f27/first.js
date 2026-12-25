@@ -42,7 +42,6 @@ export function firstShots(s, t, edge) {
       nameText(L("证据", "Evidence"), 960 + dx, 312, { alpha: lead });
       recordMark(880 + dx, 350, 160, 290, { alpha: lead, rows: 4 });
       nameText(L("能够打开的记录", "A record"), 960 + dx, 684, { alpha: r, size: NOTE });
-      personMark(660 + dx, 490, { alpha: a * 0.62 });
       personMark(1260 + dx, 490, { alpha: a });
       nameText(L("第二位评定人", "A second assessor can open"), 1260 + dx, 560, {
         alpha: a,
@@ -179,6 +178,7 @@ export function firstShots(s, t, edge) {
           line(spine, y + h / 2 + 10, right, y + h / 2 + 10, { color: P.line, width: WEIGHT, alpha: a }),
         );
         tiles.forEach((v, i) => {
+          if (!has("q" + i)) return;
           const a = g * (from === notEvidence && i === 0 ? arrive(t, notEvidence) : listArrive(t, items, i));
           box(xs[i] - widths[i] / 2, ys[i] - h / 2, widths[i], h, {
             fill: P.row,
@@ -186,7 +186,7 @@ export function firstShots(s, t, edge) {
             width: WEIGHT,
             alpha: a,
           });
-          if (has("q" + i)) nameText(v, xs[i], ys[i], { alpha: a, size: NOTE });
+          nameText(v, xs[i], ys[i], { alpha: a, size: NOTE });
         });
         if (has("leads")) {
           const l = g * arrive(t, leads);

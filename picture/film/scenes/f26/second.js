@@ -50,10 +50,11 @@ export function secondShots(s, t, edge) {
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
           lead = g * arrive(t, department);
-        if (has("dept"))
+        if (has("dept")) {
           nameText(L("部门", "The department"), COL.divider, L(244, 218), { alpha: lead, size: NOTE });
-        balanceMark(COL.divider, L(300, 274), { alpha: lead });
-        line(COL.divider, L(324, 298), COL.divider, 830, { color: P.line, width: WEIGHT, alpha: lead });
+          balanceMark(COL.divider, L(300, 274), { alpha: lead });
+          line(COL.divider, L(324, 298), COL.divider, 830, { color: P.line, width: WEIGHT, alpha: lead });
+        }
         if (has("apart"))
           nameText(L("分开评判", "Separately"), COL.divider + 16, 420, {
             align: "left",

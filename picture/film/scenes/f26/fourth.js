@@ -143,7 +143,8 @@ export function fourthShots(s, t, edge) {
       },
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
-          lead = g * arrive(t, eight);
+          lead = g * arrive(t, eight),
+          shownBand = (i) => has("b" + i) || (i === 0 && has("g0"));
         stroke(
           () => {
             for (let k = 0; k <= 4; k++) {
@@ -153,10 +154,13 @@ export function fourthShots(s, t, edge) {
           },
           { color: P.line, width: WEIGHT, alpha: lead },
         );
-        gradeSteps(GRADE_X, 606, 16, 104, { shown: GRADE_X.map((_, k) => g * step(k)) });
+        // A step stands only in the sub-shot that names it: its name and its mark leave together.
+        gradeSteps(GRADE_X, 606, 16, 104, {
+          shown: GRADE_X.map((_, k) => (shownBand(k >> 1) ? g * step(k) : 0)),
+        });
         bands.forEach((at, i) => {
           if (has("b" + i)) nameText(BANDS[i], BAND.left + w * (i + 0.5), 384, { alpha: g * arrive(t, at) });
-          if (has("b" + i) || (i === 0 && has("g0")))
+          if (shownBand(i))
             [0, 1].forEach((j) => {
               const k = i * 2 + j;
               nameText(GRADES[k], GRADE_X[k] + (en && k === 3 ? -12 : 0), 664, {

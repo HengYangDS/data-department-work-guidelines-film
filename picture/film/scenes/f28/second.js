@@ -110,28 +110,29 @@ export function secondShots(s, t, edge) {
           f = g * arrive(t, agentFile),
           g2 = g * arrive(t, auto),
           c = g * arrive(t, cite);
-        scaleMark(960, 501, 601, 5, { alpha: g * arrive(t, onlySee), lit: 2 });
-        who.forEach((v, i) => {
-          const a = g * (i || en ? later(t, onlySee, 0.25 * i) : arrive(t, onlySee)),
-            x = SEE_X[i];
-          personMark(x, 377, { alpha: a, color: i === 2 ? P.authority : P.ink });
-          if (has("p" + i)) nameText(v, x, 431, { alpha: a, size: NOTE });
-          link(x, 459, 960, 493, {
-            width: WEIGHT,
-            alpha: a,
-            draw: { t, at: i || en ? onlySee + 0.25 * i : onlySee },
-            route: "vhv",
-            mid: 476,
-            end: false,
+        if (keys.some((k) => k.startsWith("p")))
+          who.forEach((v, i) => {
+            const a = g * (i || en ? later(t, onlySee, 0.25 * i) : arrive(t, onlySee)),
+              x = SEE_X[i];
+            personMark(x, 377, { alpha: a, color: i === 2 ? P.authority : P.ink });
+            nameText(v, x, 431, { alpha: a, size: NOTE });
+            link(x, 459, 960, 493, {
+              width: WEIGHT,
+              alpha: a,
+              draw: { t, at: i || en ? onlySee + 0.25 * i : onlySee },
+              route: "vhv",
+              mid: 476,
+              end: false,
+            });
           });
-        });
-        box(leftRefusal - 55, 655, 110, 60, { stroke: P.ink, width: WEIGHT, alpha: n, radius: 4 });
-        line(leftRefusal - 37, 675, leftRefusal + 37, 675, { color: P.ink, width: WEIGHT, alpha: n });
-        line(leftRefusal - 37, 695, leftRefusal + 11, 695, { color: P.ink, width: WEIGHT, alpha: n });
-        if (has("ref1"))
+        if (has("ref1")) {
+          box(leftRefusal - 55, 655, 110, 60, { stroke: P.ink, width: WEIGHT, alpha: n, radius: 4 });
+          line(leftRefusal - 37, 675, leftRefusal + 37, 675, { color: P.ink, width: WEIGHT, alpha: n });
+          line(leftRefusal - 37, 695, leftRefusal + 11, 695, { color: P.ink, width: WEIGHT, alpha: n });
           refusedInk(L("连同姓名公布", "Published with a name"), leftRefusal, 755, { alpha: n, size: NOTE });
-        inkRecord(L(1220, 1270), L(636, 614), 52, 64, { alpha: f, rows: 2 });
-        {
+        }
+        if (has("ref2")) {
+          inkRecord(L(1220, 1270), L(636, 614), 52, 64, { alpha: f, rows: 2 });
           const ax = L(1290, 1340), ay = L(676, 654), ar = 12;
           path(
             [
@@ -144,17 +145,17 @@ export function secondShots(s, t, edge) {
             { color: P.ink, width: WEIGHT, alpha: f },
           );
           dot(ax, ay, 4, { color: P.ink, alpha: f });
-        }
-        if (has("ref2"))
           refusedInk(
             L("放进智能体读取的文件", ["Placed in a file", "an Agent reads"]),
             rightRefusal,
             L(755, 739),
             { alpha: f, size: NOTE },
           );
-        gearMark(middleRefusal, 685, 24, { alpha: g2, turn: turning(t, auto) });
-        if (has("ref3"))
+        }
+        if (has("ref3")) {
+          gearMark(middleRefusal, 685, 24, { alpha: g2, turn: turning(t, auto) });
           refusedInk(L("自动计算", "Computed automatically"), middleRefusal, 755, { alpha: g2, size: NOTE });
+        }
         if (has("cite")) {
           force("must", 1016, 515, 26, c);
           nameText(L("引用时，必须连同", "Must be cited with"), 1036, 515, {
@@ -206,48 +207,52 @@ export function secondShots(s, t, edge) {
           m = g * arrive(t, mAt),
           c = g * arrive(t, cAt),
           gg = g * arrive(t, gAt);
-        line(510, Y, 1410, Y, { color: P.line, width: WEIGHT, alpha: a });
-        for (const x of [510, 1410]) line(x, Y - 10, x, Y + 10, { color: P.line, width: WEIGHT, alpha: a });
-        if (has("metric"))
+        if (has("metric")) {
+          line(510, Y, 1410, Y, { color: P.line, width: WEIGHT, alpha: a });
+          for (const x of [510, 1410]) line(x, Y - 10, x, Y + 10, { color: P.line, width: WEIGHT, alpha: a });
           nameText(L("指标", "A metric"), 1410, Y + 36, { align: "right", alpha: a, size: NOTE });
-        line(AX, Y - 4, AX, Y - 106, { color: P.unknown, width: WEIGHT, alpha: a });
-        dot(AX, Y - 120, 14, { color: P.unknown, alpha: a });
-        if (has("anomaly"))
+        }
+        if (has("anomaly")) {
+          line(AX, Y - 4, AX, Y - 106, { color: P.unknown, width: WEIGHT, alpha: a });
+          dot(AX, Y - 120, 14, { color: P.unknown, alpha: a });
           nameText(L("异常", "An anomaly"), AX, Y - 180, { alpha: a, size: NOTE });
-        link(AX + 18, iy, page - 30, iy, {
-          width: WEIGHT,
-          alpha: m,
-          draw: { t, at: mAt },
-        });
-        box(mid - measure(must, NOTE) / 2 - 32, iy - 60 - 15, 8, 30, { fill: P.ink, alpha: m, radius: 2 });
-        if (has("must")) nameText(must, mid, iy - 60, { alpha: m, size: NOTE });
-        documentMark(page - 22, iy - 28, 44, 56, { alpha: c, rows: 3 });
-        gearMark(gear, iy, 26, {
-          alpha: gg,
-          turn: turning(t, gAt, { from: Math.PI / 8, by: Math.PI / 4 }),
-        });
-        link(page + 30, iy, gear - 41, iy, { width: WEIGHT, alpha: gg, draw: { t, at: gAt } });
-        if (en && has("cases")) nameText("Cases", page, iy + 60, { alpha: c, size: NOTE });
-        if (en && has("mechs")) nameText("Mechanisms", gear, iy + 60, { alpha: gg, size: NOTE });
-        link(AX, Y + 8, AX, Y + 100, { width: WEIGHT, alpha: e, draw: { t, at: equated } });
-        if (has("refused"))
+        }
+        if (has("must")) {
+          link(AX + 18, iy, page - 30, iy, {
+            width: WEIGHT,
+            alpha: m,
+            draw: { t, at: mAt },
+          });
+          box(mid - measure(must, NOTE) / 2 - 32, iy - 60 - 15, 8, 30, { fill: P.ink, alpha: m, radius: 2 });
+          nameText(must, mid, iy - 60, { alpha: m, size: NOTE });
+        }
+        if (has("cases")) {
+          documentMark(page - 22, iy - 28, 44, 56, { alpha: c, rows: 3 });
+          nameText(L("案例", "Cases"), page, iy + 60, { alpha: c, size: NOTE });
+        }
+        if (has("mechs")) {
+          gearMark(gear, iy, 26, {
+            alpha: gg,
+            turn: turning(t, gAt, { from: Math.PI / 8, by: Math.PI / 4 }),
+          });
+          link(page + 30, iy, gear - 41, iy, { width: WEIGHT, alpha: gg, draw: { t, at: gAt } });
+          nameText(L("机制", "Mechanisms"), gear, iy + 60, { alpha: gg, size: NOTE });
+        }
+        if (has("refused")) {
+          link(AX, Y + 8, AX, Y + 100, { width: WEIGHT, alpha: e, draw: { t, at: equated } });
           refusedInk(L("直接等同于个人表现", "Equated directly with individual performance"), AX, Y + 130, {
             alpha: e,
             size: NOTE,
           });
+        }
       },
-      shots = en
-        ? [
-            [edge(5), mAt, ["metric", "anomaly"]],
-            [mAt, cAt, ["metric", "anomaly", "must"]],
-            [cAt, gAt, ["metric", "anomaly", "cases"]],
-            [gAt, equated, ["anomaly", "cases", "mechs"]],
-            [equated, edge(6), ["cases", "mechs", "refused"]],
-          ]
-        : [
-            [edge(5), equated, ["metric", "anomaly", "must"]],
-            [equated, edge(6), ["metric", "anomaly", "refused"]],
-          ];
+      shots = [
+        [edge(5), mAt, ["metric", "anomaly"]],
+        [mAt, cAt, ["metric", "anomaly", "must"]],
+        [cAt, gAt, ["metric", "anomaly", "cases"]],
+        [gAt, equated, ["anomaly", "cases", "mechs"]],
+        [equated, edge(6), ["cases", "mechs", "refused"]],
+      ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);
       if (g > 0) draw(g, keys);
