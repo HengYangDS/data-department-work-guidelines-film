@@ -8,7 +8,7 @@ import { link } from "../../drawing/links.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L } from "filmkit/timeline.js";
+import { L, en } from "filmkit/timeline.js";
 import { ramp } from "filmkit/timing/easing.js";
 import { shot } from "../../timing/shots.js";
 import { cue } from "../../timing/cues.js";
@@ -53,7 +53,7 @@ export function firstShots(s, t, edge) {
       const [vendor, isFact, factWith] = ats(s, ["vendor-date", "is-fact", "fact-with"]),
         [x, top] = place(0);
       board(t, g);
-      kind(t, g, 0, blend(P.ink, P.evidence, alpha(t, isFact)), alpha(t, vendor));
+      kind(t, g, 0, blend(P.ink, P.evidence, alpha(t, isFact)), alpha(t, isFact));
       nameText(
         L("供应商在哪一天重新发布了价格", "The date on which the vendor republished its prices"),
         x,
@@ -87,7 +87,7 @@ export function firstShots(s, t, edge) {
         ]),
         [x, top] = place(1);
       board(t, g);
-      kind(t, g, 1, blend(P.ink, P.unknown, alpha(t, isHypothesis)), alpha(t, hindsight));
+      kind(t, g, 1, blend(P.ink, P.unknown, alpha(t, isHypothesis)), alpha(t, isHypothesis));
       nameText(
         L(
           "好结果来自事后才知道的数值",
@@ -119,7 +119,9 @@ export function firstShots(s, t, edge) {
     const kinds2 = ats(s, ["inference-2", "judgment-2", "decision-2", "action-2"]),
       listed = cue(s, "各要带上什么", "what to state"),
       B = Math.max(listed, kinds2[3] + 0.55),
-      pace = (edge(4) - B) / 4;
+      pace = (edge(4) - B) / 4,
+      heading = L("要带上什么", "What to state"),
+      headAt = en ? Math.max(edge(3), listed - 1.3) : listed;
     const cell = (k, g, a) => {
       const j = k + 2,
         [x, top] = place(j);
@@ -131,6 +133,10 @@ export function firstShots(s, t, edge) {
       const g = shot(t, k === 0 ? edge(3) : when, k < 3 ? kinds2[k + 1] : B);
       if (g <= 0) return;
       const [x, y] = cell(k, g, alpha(t, when));
+      nameText(heading, 960, BOARD.top - 40, {
+        alpha: g * alpha(t, headAt),
+        size: NOTE,
+      });
       nameText(OTHERS[k].statement, x, y, {
         align: "center",
         color: P.ink,
@@ -142,6 +148,10 @@ export function firstShots(s, t, edge) {
       const g = shot(t, B + k * pace, k < 3 ? B + (k + 1) * pace : edge(4));
       if (g <= 0) continue;
       const [x, y] = cell(k, g, 1);
+      nameText(heading, 960, BOARD.top - 40, {
+        alpha: g * alpha(t, headAt),
+        size: NOTE,
+      });
       nameText(OTHERS[k].withIt, x, y, {
         align: "center",
         color: P.muted,

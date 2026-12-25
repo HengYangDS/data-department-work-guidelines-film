@@ -6,6 +6,7 @@
 import { ctx } from "../../canvas.js";
 import {
   WEIGHT,
+  arrive,
   arriveAt,
   documentMark,
   extensionTag,
@@ -287,9 +288,21 @@ export function secondShots(s, t, edge) {
       ],
       // The picture fades in the scene's last half second: every wave stands at reading contrast before it.
       pace = (s.end - 0.5 - mapCut) / waves.length;
+    let before = [];
     waves.forEach((shown, w) => {
-      const g = shot(t, mapCut + w * pace, w < waves.length - 1 ? mapCut + (w + 1) * pace : null);
-      if (g > 0) pageMap(520, { alpha: g, lit: 1, lift: 1, shown });
+      const from = mapCut + w * pace,
+        g = shot(t, from, w < waves.length - 1 ? mapCut + (w + 1) * pace : null);
+      if (g > 0) {
+        if (before.length)
+          pageMap(520, { alpha: g, lit: 1, lift: 1, shown: before });
+        pageMap(520, {
+          alpha: g * arrive(t, from),
+          lit: 1,
+          lift: 1,
+          shown,
+        });
+      }
+      before = [...before, ...shown];
     });
   }
 }
