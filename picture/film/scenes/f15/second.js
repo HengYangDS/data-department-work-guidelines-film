@@ -191,10 +191,12 @@ export function secondShots(s, t, edge) {
       draw = (g, keys) => {
         const has = (k) => keys.includes(k);
         const lead = g * arrive(t, missing);
-        ring(960, GO_Y, { alpha: lead });
-        line(WAY_ON.left, GO_Y, 936, GO_Y, { color: P.line, width: WEIGHT, alpha: lead });
-        line(984, GO_Y, WAY_ON.right, GO_Y, { color: P.line, width: WEIGHT, alpha: lead });
-        if (has("missing")) nameText(L("缺少的背景", "Missing context"), 960, GO_Y - L(80, 70), { alpha: lead });
+        if (has("missing")) {
+          ring(960, GO_Y, { alpha: lead });
+          line(WAY_ON.left, GO_Y, 936, GO_Y, { color: P.line, width: WEIGHT, alpha: lead });
+          line(984, GO_Y, WAY_ON.right, GO_Y, { color: P.line, width: WEIGHT, alpha: lead });
+          nameText(L("缺少的背景", "Missing context"), 960, GO_Y - L(80, 70), { alpha: lead });
+        }
         if (has("notAffect"))
           nameText(
             L(["不实质影响方向、安全或权限"], ["Does not materially affect", "direction, safety or authority"]),
@@ -202,16 +204,18 @@ export function secondShots(s, t, edge) {
             GO_Y + L(64, 70),
             { alpha: g * arrive(t, notAffect), size: NOTE, color: P.muted },
           );
-        const a = g * arrive(t, agent);
-        inkAgent(ASK_AGENT_X, 590, { alpha: a });
-        if (has("agent")) nameText(L("智能体", "The Agent"), ASK_AGENT_X, 650, { alpha: a });
-        link(ASK_AGENT_X, 564, WAY_ON.left, GO_Y, {
-          route: "vh",
-          width: WEIGHT,
-          alpha: a,
-          draw: { t, at: agent },
-          end: false,
-        });
+        if (has("agent")) {
+          const a = g * arrive(t, agent);
+          inkAgent(ASK_AGENT_X, 590, { alpha: a });
+          nameText(L("智能体", "The Agent"), ASK_AGENT_X, 650, { alpha: a });
+          link(ASK_AGENT_X, 564, WAY_ON.left, GO_Y, {
+            route: "vh",
+            width: WEIGHT,
+            alpha: a,
+            draw: { t, at: agent },
+            end: false,
+          });
+        }
         if (has("go")) {
           gearMark(1430, GO_Y, 26, {
             alpha: g * arrive(t, should),
@@ -228,14 +232,14 @@ export function secondShots(s, t, edge) {
         }
         if (has("cont")) nameText(goName, 1430, GO_Y + 70, { alpha: g * arrive(t, cont), size: NOTE });
         five.forEach((at5, i) => {
+          if (!has("F" + i)) return;
           const r = g * arrive(t, five[i]);
           ring(OPEN_X[i], STOP_Y, { alpha: r });
-          if (has("F" + i))
-            nameText(fiveNames[i], OPEN_X[i], STOP_Y + 44, {
-              alpha: r,
-              size: NOTE,
-              valign: "top",
-            });
+          nameText(fiveNames[i], OPEN_X[i], STOP_Y + 44, {
+            alpha: r,
+            size: NOTE,
+            valign: "top",
+          });
         });
         link(ASK_AGENT_X + 26, 590, OPEN_X[0] - 24, STOP_Y, {
           route: "hvh",
