@@ -114,16 +114,17 @@ export function firstShots(s, t, edge) {
             });
           x += widths[i] + KEEP_GAP;
         });
+        const keptLinkAt = Math.max(retain, kept[0]);
         line(960 - total / 2, KEEP_Y - 32, 960 + total / 2, KEEP_Y - 32, {
           color: P.ink,
           width: WEIGHT,
-          alpha: g * arrive(t, Math.min(retain, kept[0])),
+          alpha: g * arrive(t, kept[0]),
         });
         link(960, KEEP_Y - 32, 960, PERSON_Y + 28, {
           color: P.ink,
           width: WEIGHT,
-          alpha: g * arrive(t, retain),
-          draw: { t, at: retain },
+          alpha: g * arrive(t, keptLinkAt),
+          draw: { t, at: keptLinkAt },
           end: false,
         });
       },
@@ -283,8 +284,8 @@ export function firstShots(s, t, edge) {
             [edge(2), researcher, []],
             [researcher, compare, ["researcher"]],
             [compare, cutoff, ["researcher", "compare"]],
-            [cutoff, readOnly, ["compare", "cutoff"]],
-            [readOnly, sourceTime, ["researcher", "cutoff", "readOnly"]],
+            [cutoff, readOnly, ["researcher", "compare", "cutoff"]],
+            [readOnly, sourceTime, ["compare", "cutoff", "readOnly"]],
             [sourceTime, differences, ["cutoff", "readOnly", "sourceTime"]],
             [differences, unverifiable, ["readOnly", "sourceTime", "differences"]],
             [unverifiable, edge(3), ["sourceTime", "differences", "unverifiable"]],
