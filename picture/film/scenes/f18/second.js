@@ -54,7 +54,6 @@ export function secondShots(s, t, edge) {
   // S3 — "I don't know" must be said plainly; new evidence overturning a position must be revised at once.
   {
     const [unknown, said, overturned, revised] = ats(s, ["unknown", "said", "overturned", "revised"]),
-      unknownCut = L(at(s, "said"), cue(s, "不知道", "not known")),
       evidence = L(overturned, cue(s, "新证据", "new evidence")),
       [fx, bx] = [WHAT_X - 110, WHAT_X + 110],
       draw = (g, keys) => {
@@ -67,7 +66,7 @@ export function secondShots(s, t, edge) {
           ring(WHAT_X, ROW_Y[0], { alpha: lead, r: 50 });
           nameText(L("不知道", "Something is not known"), WHAT_X, ROW_Y[0] - 84, { alpha: lead });
         }
-        if (has("rule1")) leftForced(t, RULES[0], rulesLeft(), ROW_Y[0], g, [said], "must", g * arrive(t, unknownCut));
+        if (has("rule1")) leftForced(t, RULES[0], rulesLeft(), ROW_Y[0], g, [said], "must");
         if (has("evidence")) {
           inkFact(fx, ROW_Y[1], { alpha: e });
           nameText(L("新证据", "New evidence"), fx, ROW_Y[1] - 62, { alpha: e });
@@ -105,6 +104,7 @@ export function secondShots(s, t, edge) {
       [meetings, documents, sending] = ats(s, ["meetings", "documents", "sending"]),
       practice = [meetings, documents, sending],
       enter = L(practice, [ahead(s, "meetings", 1.3), practice[1], ahead(s, "sending", 0.8)]),
+      joins = en ? [enter[0], enter[1], sending] : enter,
       pKeys = ["meet", "doc", "send"],
       pNames = [L("会议", "Meetings"), L("决定文件", "Decision documents"), L("发出之前的做法", "Review before sending")],
       states = [L("就绪", "Ready"), L("受阻", "Blocked"), L("暂缓", "Deferred")],
@@ -139,7 +139,7 @@ export function secondShots(s, t, edge) {
           });
         pNames.forEach((name, i) => {
           if (!has(pKeys[i])) return;
-          const a = g * arrive(t, enter[i]);
+          const a = g * arrive(t, joins[i]);
           documentMark(PRACTICE.x - 28, PRACTICE.y[i], 56, 72, { alpha: a, rows: 0 });
           nameText(name, PRACTICE.x, PRACTICE.y[i] + 98, { alpha: a, size: NOTE });
         });
@@ -181,7 +181,8 @@ export function secondShots(s, t, edge) {
             [documents, readiness, ["meet", "doc"]],
             [readiness, s1, ["three"]],
             [s1, s2, ["s0", "s1"]],
-            [s2, required, ["s0", "s1", "s2"]],
+            [s2, sending, ["s0", "s1", "s2"]],
+            [sending, required, ["s1", "s2", "send"]],
             [required, null, ["analysis", "send", "required"]],
           ]
         : [
