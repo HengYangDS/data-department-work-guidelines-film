@@ -275,6 +275,10 @@ scenes["06"] = function (s, t) {
     g = shot(t, held, head);
     if (g > 0) {
       caseCard(t, g);
+      nameText(L("这项结果", "The result"), L(740, 1220) + CASE_DX, 512, {
+        align: L("right", "left"),
+        alpha: g,
+      });
       personMark(CASE_LEFT, 282, { alpha: g });
       nameText(L("研究员", "The researcher"), CASE_LEFT, 342, { alpha: g });
       const back = g * arrive(t, held),
