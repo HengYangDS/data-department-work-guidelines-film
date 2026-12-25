@@ -28,6 +28,7 @@ import { LABEL, P } from "../../palette.js";
 import { L, en } from "filmkit/timeline.js";
 import { at } from "../../timing/anchors.js";
 import { ramp } from "filmkit/timing/easing.js";
+import { ahead } from "../f26/marks.js";
 import { thoughtStart } from "../../timing/pauses.js";
 import { sentenceShots, shot } from "../../timing/shots.js";
 import { scenes } from "filmkit/scenes/registry.js";
@@ -105,16 +106,17 @@ scenes["09"] = function (s, t) {
     const framesAt = Math.min(record, groups);
     let g = shot(t, edge(1), who);
     if (g > 0) {
-      grid(t, g);
       const heading = L("四组问题", "Four groups of questions"),
         recordName = L("现有的记录", "The existing record"),
         hw = widest(heading),
         rw = widest(recordName, NOTE),
         row = 24 + hw + 48 + 36 + 14 + rw,
         x0 = 960 - row / 2,
+        keptAt = ahead(s, "record", 1.45),
         head = g * arrive(t, L(groups, framesAt)),
-        kept = g * arrive(t, L(record, framesAt)),
-        keptName = g * arrive(t, L(record, Math.max(framesAt, record - 1.4)));
+        kept = g * arrive(t, keptAt),
+        keptName = g * arrive(t, keptAt);
+      grid(t, kept);
       force("must", x0, 306, 36, head);
       nameText(heading, x0 + 24, 306, { align: "left", alpha: head });
       if (en)
@@ -414,6 +416,11 @@ scenes["09"] = function (s, t) {
       nameText(L("期限", "Its deadline"), TIME_X[0] - 20, TIME_Y, {
         align: "right",
         alpha: g * arrive(t, deadline),
+      });
+      tile("", DECISION.x, DECISION.y, DECISION.w, g, {
+        h: 96,
+        size: LABEL,
+        edge: P.authority,
       });
     }
     g = shot(t, window, null);
