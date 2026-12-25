@@ -20,32 +20,43 @@ import {
   tile,
 } from "../../case/objects.js";
 import { opens } from "../../case/arrival.js";
-import { box, line, measure } from "filmkit/drawing/strokes.js";
+import { box, labelSize, line, measure, text } from "filmkit/drawing/strokes.js";
 import { cross } from "../../drawing/symbols.js";
 import { NOTE } from "filmkit/naming/names.js";
-import { nameText } from "../../naming/names.js";
+import { hangOf } from "filmkit/naming/names.js";
+import { LEADING, nameText, wholeOf, wrapName } from "../../naming/names.js";
 import { LABEL, P } from "../../palette.js";
 import { L, en } from "filmkit/timeline.js";
-import { at } from "../../timing/anchors.js";
+import { at, partTimes } from "../../timing/anchors.js";
 import { scenes } from "filmkit/scenes/registry.js";
 import { sentenceShots, shot } from "../../timing/shots.js";
 
 const ids = (s, names) => names.map((v) => at(s, v));
 
-/* A rank of the order of authority to act: its name in a card, wrapped to the card's width. */
+/* A rank of the order of authority to act: its name in a card. The name is a line or authored lines, each with its
+ * own arrival (`alpha` one number for all, or one per line), so a line its sentence says later joins on its words. */
 const RANK = { w: 860, y: 450, h: 96 };
 function rankShot(t, name, alpha) {
+  const lines = Array.isArray(name) ? name : wrapName(name, RANK.w - 60, LABEL),
+    at = (k) => (Array.isArray(alpha) ? alpha[Math.min(k, alpha.length - 1)] : alpha),
+    em = labelSize(LABEL),
+    step = em * LEADING,
+    top = RANK.y + RANK.h / 2 - (step * (lines.length - 1)) / 2,
+    whole = wholeOf(lines);
   box(960 - RANK.w / 2, RANK.y, RANK.w, RANK.h, {
     fill: P.row,
     stroke: P.line,
     width: WEIGHT,
-    alpha,
+    alpha: at(0),
   });
-  nameText(name, 960, RANK.y + RANK.h / 2, {
-    alpha,
-    width: RANK.w - 60,
-    size: LABEL,
-  });
+  lines.forEach((line, k) =>
+    text(line, 960 + hangOf(line, "center", LABEL), top + k * step, LABEL, {
+      align: "center",
+      color: P.muted,
+      alpha: at(k),
+      whole,
+    }),
+  );
 }
 
 scenes["03"] = function (s, t) {
@@ -153,9 +164,14 @@ scenes["03"] = function (s, t) {
       t,
       L(
         "法律、法规、安全要求和公司的强制政策",
-        "Law, regulation, security requirements and mandatory company policy",
+        ["Law, regulation, security requirements", "and mandatory company policy"],
       ),
-      arrive(t, law),
+      en
+        ? [
+            arrive(t, law),
+            arrive(t, partTimes(s, "law", ["and mandatory company policy"])[0]),
+          ]
+        : arrive(t, law),
     );
   }
   if (shot(t, owner, edge(3)))
@@ -173,9 +189,14 @@ scenes["03"] = function (s, t) {
       t,
       L(
         "有效的契约、政策、规范和决策记录",
-        "Effective contracts, policies, specifications and decision records",
+        ["Effective contracts, policies,", "specifications and decision records"],
       ),
-      arrive(t, shots[3].from),
+      en
+        ? [
+            arrive(t, contracts),
+            arrive(t, partTimes(s, "contracts", ["specifications and decision records"])[0]),
+          ]
+        : arrive(t, contracts),
     );
   if (shot(t, plans, edge(4)))
     rankShot(
