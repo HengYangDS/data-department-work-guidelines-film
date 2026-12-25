@@ -173,7 +173,7 @@ export function thirdShots(s, t, edge) {
         if (has("grade")) {
           const gr = g * arrive(t, onePeriod);
           scaleMark(FLOW.grade, FLOW.y - 60, FLOW.y + 60, 8, { alpha: gr });
-          nameText(L("职级", "A grade"), FLOW.grade, FLOW.y + 96, { alpha: gr });
+          nameText(L("职级", "Grade"), FLOW.grade, FLOW.y + 96, { alpha: gr });
         }
         if (has("op")) {
           const op = g * arrive(t, onePeriod);

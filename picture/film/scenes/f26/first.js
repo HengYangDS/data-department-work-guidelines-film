@@ -18,6 +18,7 @@ import { link } from "../../drawing/links.js";
 import { flowDot, loopPhase } from "../../drawing/flows.js";
 import { path } from "../../drawing/strokes.js";
 import { along, lengthOf, line } from "filmkit/drawing/strokes.js";
+import { ramp } from "filmkit/timing/easing.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
@@ -110,24 +111,25 @@ export function firstShots(s, t, edge) {
   // S2 — growth is the reach of what others can rely on: three arcs widening from one point.
   {
     const [reach] = ats(s, ["reach"]),
-      lead = shot(t, edge(2), edge(3));
+      lead = shot(t, edge(2), edge(3)),
+      shown = lead * ramp(t, reach - L(0.65, 0.38), 0.4);
     if (lead > 0) {
       path([...reachRun(0, 1).reverse(), ...reachRun(0, -1).slice(1)], {
         color: P.ink,
         width: WEIGHT,
-        alpha: lead,
+        alpha: shown,
         draw: { t, at: reach + 0.3 },
       });
       [1, 2].forEach((i) =>
         path(reachWay(i), {
           color: P.ink,
           width: WEIGHT,
-          alpha: lead,
+          alpha: shown,
           draw: { t, at: reach + 0.3 * i },
         }),
       );
       nameText(L("能够依靠其工作的范围", "The reach of work others can rely on"), REACH.x, REACH.whole, {
-        alpha: lead,
+        alpha: shown,
         size: NOTE,
         color: P.muted,
       });

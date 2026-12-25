@@ -96,14 +96,14 @@ export function secondShots(s, t, edge) {
             [edge(5), piece, ["dept"]],
             [piece, apart, ["dept", "piece"]],
             [apart, memberPeriod, ["dept", "apart", "piece"]],
-            [memberPeriod, standard, ["apart", "member"]],
+            [memberPeriod, standard, ["apart", "piece", "member"]],
             [standard, edge(6), ["piece", "member"]],
           ]
         : [
             [edge(5), piece, ["dept"]],
             [piece, memberPeriod, ["dept", "piece"]],
             [memberPeriod, apart, ["piece", "member"]],
-            [apart, standard, ["dept", "apart", "piece"]],
+            [apart, standard, ["apart", "piece", "member"]],
             [standard, edge(6), ["piece", "member"]],
           ];
     shots.forEach(([from, to, keys]) => {
@@ -214,19 +214,15 @@ export function secondShots(s, t, edge) {
   // S8 — all three rest only on the work the member did.
   {
     const [allThree, did] = ats(s, ["all-three", "did"]),
-      scales = [
-        [5, L("工作评分", "A work score")],
-        [5, L("评定等级", "A tier")],
-        [8, L("职级", "A grade")],
-      ],
+      levels = [5, 5, 8],
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
           lead = g * arrive(t, allThree);
-        scales.forEach(([n, v], i) => {
-          if (!has("s" + i)) return;
-          scaleMark(REST_X[i], 320, 382, n, { alpha: lead });
-          nameText(v, REST_X[i], 456, { alpha: lead, size: NOTE });
-        });
+        if (has("all")) {
+          REST_X.forEach((x, i) => scaleMark(x, 320, 382, levels[i], { alpha: lead }));
+          line(REST_X[0], 382, REST_X[2], 382, { color: P.ink, width: WEIGHT, alpha: lead });
+          nameText(L("三者", "All three"), 960, 456, { alpha: lead, size: NOTE });
+        }
         if (has("did")) {
           const d = g * arrive(t, did);
           for (const x of REST_X)
@@ -239,8 +235,8 @@ export function secondShots(s, t, edge) {
           nameText(L("成员做过的工作", "Work the member did"), 960, 670, { alpha: lead });
       },
       shots = [
-        [edge(8), did, ["s0", "s1", "s2"]],
-        [did, edge(9), ["s0", "s1", "did", "work"]],
+        [edge(8), did, ["all"]],
+        [did, edge(9), ["all", "did", "work"]],
       ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);

@@ -7,6 +7,7 @@ import {
   WEIGHT,
   agentMark,
   arrive,
+  arriveAt,
   boundaryFrame,
   builtLabel,
   documentMark,
@@ -24,6 +25,7 @@ import { line, stroke } from "filmkit/drawing/strokes.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
+import { ramp } from "filmkit/timing/easing.js";
 import { L, en } from "filmkit/timeline.js";
 import { shot } from "../../timing/shots.js";
 import { gradeSteps, scaleMark, turning } from "./marks.js";
@@ -135,6 +137,10 @@ export function fourthShots(s, t, edge) {
       ]),
       bands = [tools, craft, method, direction],
       w = (BAND.right - BAND.left) / 4,
+      step = (k) => {
+        const at = k < 2 ? eight : bands[k >> 1];
+        return k % 2 ? ramp(t, arriveAt(at) + L(0.22, 0.14), 0.4) : arrive(t, at);
+      },
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
           lead = g * arrive(t, eight);
@@ -147,23 +153,21 @@ export function fourthShots(s, t, edge) {
           },
           { color: P.line, width: WEIGHT, alpha: lead },
         );
-        const shown = GRADE_X.map((_, k) => g * (k ? later(t, eight, L(0.22, 0.14) * k) : arrive(t, eight)));
-        gradeSteps(GRADE_X, 606, 16, 104, { shown });
+        gradeSteps(GRADE_X, 606, 16, 104, { shown: GRADE_X.map((_, k) => g * step(k)) });
         bands.forEach((at, i) => {
-          if (!has("b" + i)) return;
-          const a = g * arrive(t, at);
-          nameText(BANDS[i], BAND.left + w * (i + 0.5), 384, { alpha: a });
-          [0, 1].forEach((j) => {
-            const k = i * 2 + j;
-            nameText(GRADES[k], GRADE_X[k] + (en && k === 3 ? -12 : 0), 664, {
-              alpha: a,
-              size: NOTE,
+          if (has("b" + i)) nameText(BANDS[i], BAND.left + w * (i + 0.5), 384, { alpha: g * arrive(t, at) });
+          if (has("b" + i) || (i === 0 && has("g0")))
+            [0, 1].forEach((j) => {
+              const k = i * 2 + j;
+              nameText(GRADES[k], GRADE_X[k] + (en && k === 3 ? -12 : 0), 664, {
+                alpha: g * step(k),
+                size: NOTE,
+              });
             });
-          });
         });
       },
       shots = [
-        [edge(12), tools, []],
+        [edge(12), tools, ["g0"]],
         [tools, craft, ["b0"]],
         [craft, method, ["b1"]],
         [method, direction, ["b2"]],
