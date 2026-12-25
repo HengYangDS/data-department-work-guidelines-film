@@ -162,7 +162,7 @@ export function firstShots(s, t, edge) {
           color: P.authority,
           width: WEIGHT,
           alpha: o,
-          draw: { t, at: owns },
+          draw: en ? { t, at: owns } : null,
         });
         if (has("owns"))
           nameText(L("负责", "Owns"), CALLER_X - 266, CALL_Y + 66, {

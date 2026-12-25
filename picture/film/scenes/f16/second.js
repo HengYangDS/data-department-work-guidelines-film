@@ -2,7 +2,7 @@
  * situation in which an Agent must stop the affected action and escalate. Each sentence is one shot; sub-shots cut on
  * a word of the sentence, and names stay in a window of three rows with one role colour. */
 
-import { WEIGHT, arrive, builtLabel, documentMark, saidAt, stopMark, tile } from "../../case/objects.js";
+import { WEIGHT, arrive, builtLabel, documentMark, stopMark, tile } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
 import { line } from "filmkit/drawing/strokes.js";
 import { ahead } from "../f26/marks.js";
@@ -36,40 +36,34 @@ const SPINE_X = L(960, 970),
   ),
   TITLE = L("人与人工智能的协作", "Human–AI Collaboration"),
   RULE = L("必须停下受影响的行动并上报", "Must stop the affected action and escalate"),
-  TREES = [[5, 0], [5, "confirm"], [0, null], [5, null]];
+  ROWS = [5, 5, 0, 5];
 
 export function secondShots(s, t, edge) {
   const [page, stopEscalate] = ats(s, ["page", "stop-escalate"]),
     [confirm, roles, parallel, fiveKinds] = ats(s, ["confirm", "roles", "parallel", "five-kinds"]),
-    open = en ? page : saidAt(s, "roles", "保留"),
+    open = en ? page : roles,
     first = L(open, roles),
-    lists = [first, first, parallel, fiveKinds],
     named = [first, L(open, ahead(s, "confirm", 1.2)), parallel, fiveKinds],
+    lists = [first, en ? named[1] : confirm, parallel, fiveKinds],
     spineAt = en ? open : roles;
 
   const pagePart = (g, i, a) => {
     const right = i % 2 === 1,
       x = right ? SPINE_X + PAGE_GAP : SPINE_X - PAGE_GAP - PAGE_W,
       y = ROW_TOP[Math.floor(i / 2)],
-      cy = y + PAGE_H / 2,
-      rows = TREES[i][0],
-      own = TREES[i][1];
+      cy = y + PAGE_H / 2;
     line(right ? SPINE_X : SPINE_X - PAGE_GAP, cy, right ? SPINE_X + PAGE_GAP : SPINE_X, cy, {
       color: P.line,
       width: WEIGHT,
       alpha: a,
     });
-    documentMark(x, y, PAGE_W, PAGE_H, { alpha: a, rows: 0 });
-    for (let k = 0; k < rows; k++) {
-      const ry = y + 34 + (k * 80) / rows;
-      line(x + 16, ry, x + (k % 2 ? 54 : 72), ry, { color: P.ink, width: WEIGHT, alpha: a });
-    }
+    documentMark(x, y, PAGE_W, PAGE_H, { alpha: a, rows: ROWS[i] });
     const lines = Array.isArray(PAGE_NAMES[i]) ? PAGE_NAMES[i] : [PAGE_NAMES[i]];
-    return { right, x, cy, lines, own };
+    return { right, x, cy, lines };
   };
   const drawLabel = (g, i, p) => {
     const lines = p.lines,
-      ats2 = lines.map((v, k) => (p.own && k ? saidAt(s, p.own, v) : en ? named[i] : lists[i]));
+      ats2 = lines.map(() => (en ? named[i] : lists[i]));
     builtLabel(t, lines, ats2, p.right ? p.x + PAGE_W + 20 : p.x - 20, p.cy, {
       align: p.right ? "left" : "right",
       alpha: g,
@@ -103,8 +97,7 @@ export function secondShots(s, t, edge) {
           [parallel, edge(4), ["title", "P2"]],
         ]
       : [
-          [edge(3), open, []],
-          [open, confirm, ["P0"]],
+          [roles, confirm, ["P0"]],
           [confirm, parallel, ["P1"]],
           [parallel, page, ["P2"]],
           [page, edge(4), ["title", "P2"]],
