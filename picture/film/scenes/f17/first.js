@@ -177,7 +177,7 @@ export function firstShots(s, t, edge) {
           ["结果可能依赖模拟决策时还没有的信息"],
           ["Could make the result depend on information", "unavailable at the simulated decision"],
         ),
-        [depend, unavailable],
+        [en ? depend : Math.max(todayFile, depend - 0.27), unavailable],
         TEXT_X,
         mid,
         { align: "left", alpha: g, size: LABEL },

@@ -120,13 +120,13 @@ export function secondShots(s, t, edge) {
       running = (voiceTime(t) - voiceTime(arriveAt(continues))) * 0.8,
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
-          lead = g * arrive(t, owner);
+          lead = g * arrive(t, owner),
+          c = g * arrive(t, choose);
         illustrative(lead);
-        releaseLine(lead);
+        releaseLine(c);
         personMark(OWNER_X, 330, { alpha: lead, color: P.authority });
         if (has("owner"))
           nameText(L("这项用途的决策负责人", "The decision owner for this use"), OWNER_X, 394, { alpha: lead });
-        const c = g * arrive(t, choose);
         link(OWNER_X, 432, OWNER_X, LINE_Y - 20, {
           color: P.authority,
           width: WEIGHT,
