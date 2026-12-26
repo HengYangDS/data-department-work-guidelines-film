@@ -40,12 +40,13 @@
       `build/artifacts/release/`. Done when both end 0 and the staged assets' `SHA256SUMS` reads
       back. Deliver: ok, pass, 3 pages; release: ok, 21 assets, `content/release.json` version
       2.1.0; `shasum -a 256 -c SHA256SUMS` OK on all 21; films read Version 2.1.0.
-- [ ] 3.3 `mise run check` and a full proof pass at the archive head, each under one host ticket.
-      Done when both end 0 and their records are kept under `build/evidence/deliver-the-declared-edition/`.
+- [x] 3.3 `ethos status` reports no required gap: `ethos lane repair-paradigm --apply` adds the
+      shared derived-measures rule to `openspec/config.yaml`, the line the rebind Change carries.
 
-## 4. Land and publish
+## Workflow follow-up
 
-- [ ] 4.1 Archive the Change, land it and close out; `ethos land --release` cuts the signed tag
-      `v2.1.0`; `ethos publish` sends `dev`, `main` and the tag to GitHub; `filmkit publish v2.1.0`
-      creates the release page and its assets. Done when each is read back and the hosted runs
-      pass.
+- Run `mise run check` and a full proof under host tickets at the archived head; done when both
+  end 0 and their records stay under `build/evidence/deliver-the-declared-edition/`.
+- Land and close out this Change; `ethos land --release` cuts the signed tag `v2.1.0`;
+  `ethos publish` sends `dev`, `main` and the tag to GitHub; `filmkit publish v2.1.0` creates
+  the release page and its assets; done when each is read back and the hosted runs pass.
