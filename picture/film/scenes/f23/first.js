@@ -280,7 +280,8 @@ export function firstShots(s, t, edge) {
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
           sys = g * arrive(t, systemGap);
-        box(WHY.left, WHY.bar - WEIGHT / 2, WHY.right - WHY.left, WEIGHT, { fill: P.line, alpha: 1, radius: 0 });
+        if (has("direct") || has("sys2"))
+          box(WHY.left, WHY.bar - WEIGHT / 2, WHY.right - WHY.left, WEIGHT, { fill: P.line, alpha: 1, radius: 0 });
         if (has("direct")) {
           link(WHY.left, WHY.bar, WHY.left, WHY.bar + 26, { width: WEIGHT, alpha: 1, end: false });
           nameText(L("直接原因", "The direct cause"), WHY.left, WHY.bar + 56, { alpha: 1 });
@@ -339,12 +340,13 @@ export function firstShots(s, t, edge) {
           const m = g * arrive(t, noArchive),
             d2 = m,
             r = g * later(t, noArchive, 0.7);
-          link(WHY.right, WHY.bar + L(132, 154), WHY.right, WHY.gap, {
-            width: WEIGHT,
-            alpha: m,
-            draw: { t, at: noArchive },
-            end: false,
-          });
+          if (has("sys2"))
+            link(WHY.right, WHY.bar + L(132, 154), WHY.right, WHY.gap, {
+              width: WEIGHT,
+              alpha: m,
+              draw: { t, at: noArchive },
+              end: false,
+            });
           line(xs[0], WHY.gap, xs[0], WHY.gap + 22, { color: P.line, width: WEIGHT, alpha: d2 });
           documentMark(xs[0] - 38, WHY.gap + 32, 52, 66, { alpha: d2, rows: 2 });
           documentMark(xs[0] - 14, WHY.gap + 24, 52, 66, { alpha: d2, rows: 2 });
