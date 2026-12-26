@@ -255,7 +255,9 @@ export function secondShots(s, t, edge) {
             alpha: no,
             draw: { t, at: notApprove },
           });
+          // The seal beside it is the frame's one role colour, so the refusal is an ink cross (as S11's).
           cross((AGENT_X - 26 + 1002) / 2, APPROVE_Y, 26, {
+            color: P.ink,
             alpha: g * completes(t, notApprove, 0.45),
             width: WEIGHT,
           });
@@ -272,8 +274,8 @@ export function secondShots(s, t, edge) {
             [approve, owner, ["line", "Approve"]],
             [owner, agent, ["line", "Approve", "Owner"]],
             [agent, implement, ["line", "Approve", "Owner", "Agent"]],
-            [implement, notApprove, ["line", "Owner", "Agent", "Impl"]],
-            [notApprove, edge(6), ["Agent", "Impl", "Refuse"]],
+            [implement, notApprove, ["line", "Approve", "Agent", "Impl"]],
+            [notApprove, edge(6), ["line", "Approve", "Agent", "Impl", "Refuse"]],
           ]
         : [
             [edge(5), admission, ["line", "H"]],
@@ -286,7 +288,7 @@ export function secondShots(s, t, edge) {
             [approve, agent, ["line", "Owner", "Approve"]],
             [agent, implement, ["line", "Owner", "Approve", "Agent"]],
             [implement, notApprove, ["line", "Approve", "Agent", "Impl"]],
-            [notApprove, edge(6), ["Agent", "Impl", "Refuse"]],
+            [notApprove, edge(6), ["line", "Approve", "Agent", "Impl", "Refuse"]],
           ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);

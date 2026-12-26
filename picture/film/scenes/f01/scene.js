@@ -30,7 +30,7 @@ import { titleSignature } from "../../framing/titles.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { nameText } from "../../naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L } from "filmkit/timeline.js";
+import { L, en } from "filmkit/timeline.js";
 import { at } from "../../timing/anchors.js";
 import { mix, ramp } from "filmkit/timing/easing.js";
 import { scenes } from "filmkit/scenes/registry.js";
@@ -105,7 +105,7 @@ function band(t, assets) {
     line(x, b.y + 5, x, b.y + b.h - 5, { color: P.line, width: WEIGHT });
   }
 }
-function member(t, memberAt, checked, limits) {
+function member(t, memberAt, checked, limits, qualities = true) {
   const m = arrive(t, memberAt);
   if (m <= 0) return;
   line(WORK.memberX, WORK.beamY, WORK.tailX, WORK.beamY, {
@@ -114,6 +114,7 @@ function member(t, memberAt, checked, limits) {
     alpha: m,
     cap: "butt",
   });
+  if (!qualities) return;
   const dropAt = Math.max(memberAt, checked),
     dropIn = ramp(t, dropAt, 0.55),
     datumIn = ramp(t, dropAt + 0.4, 0.5),
@@ -383,57 +384,81 @@ scenes["01"] = function (s, t) {
   }
   /* S6 · 数据部门的工作，是把现实中的信号，变成能够解释、经得起核查、在明确的限度内可以依靠的判断、数据资产和行动。 */
   const memberAt = Math.min(explained, judgments);
+  /* zh says the judgments' qualities before the outputs, en after them: one sub-shot names the qualities on their
+   * marks (the thick bar 能够解释 / Explained, its plumb and datum 经得起核查 / Checked, its end plate 明确的限度 /
+   * Clear limits), and the outputs hold their own sub-shots. */
+  const qualities = (t) => {
+    member(t, memberAt, checked, limits);
+    nameText(L("能够解释", "Explained"), 1060, 386, {
+      alpha: arrive(t, explained),
+    });
+    nameText(L("经得起核查", "Checked"), 1182, 476, {
+      align: "left",
+      alpha: arrive(t, checked),
+    });
+    nameText(L("明确的限度", "Clear limits"), 1292, 436, {
+      align: "left",
+      alpha: arrive(t, limits),
+    });
+  };
+  const outputs = (t, from, to, withBand, withAction) => {
+    if (!shot(t, from, to)) return;
+    member(t, memberAt, checked, limits, false);
+    nameText(L("判断", "Judgments"), 1060, 386, { alpha: arrive(t, judgments) });
+    if (withBand) {
+      band(t, assets);
+      nameText(L("数据资产", "Data assets"), 1060, 592, { alpha: arrive(t, assets) });
+    }
+    if (withAction) {
+      const actIn = arrive(t, actions);
+      line(
+        WORK.actX,
+        WORK.beamY,
+        WORK.actX + (WORK.actTo - WORK.actX) * ramp(t, actions, 0.5),
+        WORK.beamY,
+        { color: P.line, width: 2.5, alpha: actIn },
+      );
+      nameText(L("行动", "Actions"), 1425, 386, { alpha: arrive(t, actions) });
+    }
+  };
   if (shot(t, shots[6].from, signals))
     nameText(L("数据部门的工作", "The Data Department's work"), 960, 480, {
       alpha: arrive(t, shots[6].from),
       color: P.ink,
       size: LABEL,
     });
-  if (shot(t, signals, judgments)) {
-    readings(t, arrive(t, signals));
-    nameText(L("信号", "Signals"), 560, 610, {
-      alpha: arrive(t, signals),
-      size: NOTE,
-    });
-    member(t, memberAt, checked, limits);
-  }
-  if (shot(t, judgments, assets)) {
-    readings(t, 1);
-    nameText(L("信号", "Signals"), 560, 610, { alpha: 1, size: NOTE });
-    member(t, memberAt, checked, limits);
-    nameText(L("判断", "Judgments"), 1060, 386, {
-      alpha: arrive(t, judgments),
-    });
-  }
-  if (shot(t, assets, actions)) {
-    readings(t, 1);
-    nameText(L("信号", "Signals"), 560, 610, { alpha: 1, size: NOTE });
-    member(t, memberAt, checked, limits);
-    nameText(L("判断", "Judgments"), 1060, 386, { alpha: 1 });
-    band(t, assets);
-    nameText(L("数据资产", "Data assets"), 1060, 592, {
-      alpha: arrive(t, assets),
-    });
-  }
-  if (shot(t, actions, edge(7))) {
-    member(t, memberAt, checked, limits);
-    nameText(L("判断", "Judgments"), 1060, 386, { alpha: 1 });
-    band(t, assets);
-    nameText(L("数据资产", "Data assets"), 1060, 592, { alpha: 1 });
-    const actIn = ramp(t, actions, 0.5);
-    if (actIn > 0)
-      line(
-        WORK.actX,
-        WORK.beamY,
-        WORK.actX + (WORK.actTo - WORK.actX) * actIn,
-        WORK.beamY,
-        {
-          color: P.line,
-          width: 2.5,
-          alpha: actIn,
-        },
-      );
-    nameText(L("行动", "Actions"), 1425, 386, { alpha: arrive(t, actions) });
+  if (en) {
+    if (shot(t, signals, judgments)) {
+      readings(t, arrive(t, signals));
+      nameText(L("信号", "Signals"), 560, 610, {
+        alpha: arrive(t, signals),
+        size: NOTE,
+      });
+    }
+    if (shot(t, judgments, assets)) {
+      readings(t, 1);
+      nameText(L("信号", "Signals"), 560, 610, { alpha: 1, size: NOTE });
+      outputs(t, judgments, assets, false, false);
+    }
+    if (shot(t, assets, actions)) {
+      readings(t, 1);
+      nameText(L("信号", "Signals"), 560, 610, { alpha: 1, size: NOTE });
+      outputs(t, assets, actions, true, false);
+    }
+    if (shot(t, actions, explained)) outputs(t, actions, explained, true, true);
+    if (shot(t, explained, edge(7))) qualities(t);
+  } else {
+    if (shot(t, signals, explained)) {
+      readings(t, arrive(t, signals));
+      nameText(L("信号", "Signals"), 560, 610, {
+        alpha: arrive(t, signals),
+        size: NOTE,
+      });
+    }
+    if (shot(t, explained, judgments)) qualities(t);
+    if (shot(t, judgments, assets)) outputs(t, judgments, assets, false, false);
+    if (shot(t, assets, actions)) outputs(t, assets, actions, true, false);
+    if (shot(t, actions, edge(7))) outputs(t, actions, edge(7), true, true);
   }
   /* S7 · 《数据部门工作指南》帮助部门分清事实、责任、行动和证据这四者。 The guidelines' text, then each thing. */
   if (shot(t, shots[7].from, facts)) {

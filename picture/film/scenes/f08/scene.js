@@ -282,7 +282,19 @@ scenes["08"] = function (s, t) {
         size: NOTE,
       });
     }
-    g = shot(t, high, edge(3));
+    g = shot(t, high, outside);
+    if (g > 0) {
+      tile(L("高风险档", "High risk"), 960 + USE_DX, 790, 240, g * arrive(t, high), {
+        edge: P.ink,
+      });
+      nameText(L("涉及资金", "Involves funds"), 820 + USE_DX, 790, {
+        align: "right",
+        color: P.muted,
+        alpha: g * arrive(t, funds),
+        size: NOTE,
+      });
+    }
+    g = shot(t, outside, edge(3));
     if (g > 0) {
       const frame = g * arrive(t, outside);
       box(760 + USE_DX, 300, 400, 140, {
@@ -298,17 +310,9 @@ scenes["08"] = function (s, t) {
         dashed: 1,
         rise: 40,
       });
-      tile(
-        L("高风险档", "High risk"),
-        960 + USE_DX,
-        790,
-        240,
-        g * arrive(t, high),
-        { edge: P.ink },
-      );
-      nameText(L("这项任务", "This task"), 960 + USE_DX, 270, {
-        alpha: g * arrive(t, outside),
-      });
+      tile(L("高风险档", "High risk"), 960 + USE_DX, 790, 240, g, { edge: P.ink });
+      nameText(L("这项任务", "This task"), 960 + USE_DX, 270, { alpha: frame });
+      nameText(L("结果", "The result"), 960 + USE_DX, 480, { alpha: frame });
     }
   }
 

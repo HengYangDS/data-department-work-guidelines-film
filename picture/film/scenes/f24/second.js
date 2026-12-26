@@ -180,7 +180,7 @@ export function secondShots(s, t, edge) {
       nx = 470,
       pieces = en
         ? [["Earlier"], ["Judge it more easily"], ["Need less manual rescue"]]
-        : [["更早被发现"], ["更容易判断"], ["更少依赖", "人工补救"]],
+        : [["更早被发现"], ["更容易判断"], ["更少依赖人工补救"]],
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
           lead = g * arrive(t, purpose);
@@ -214,9 +214,9 @@ export function secondShots(s, t, edge) {
       shots = [
         [edge(6), next, ["title"]],
         [next, aims[0], ["title", "next"]],
-        [aims[0], aims[1], ["next", "a0"]],
-        [aims[1], aims[2], ["a0", "a1"]],
-        [aims[2], edge(7), en ? ["a0", "a1", "a2"] : ["a1", "a2"]],
+        [aims[0], aims[1], ["title", "next", "a0"]],
+        [aims[1], aims[2], ["title", "next", "a1"]],
+        [aims[2], edge(7), ["title", "next", "a2"]],
       ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);

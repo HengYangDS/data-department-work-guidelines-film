@@ -182,8 +182,8 @@ export function firstShots(s, t, edge) {
           personMark(760, 596, { alpha: m });
           nameText(L("这位成员", "This member"), 760, 668, { alpha: m, size: NOTE });
         }
-        if (has("did") && !en)
-          nameText(L("做过的事", "what they did"), 1062, 668, { alpha: m, size: NOTE, color: P.muted });
+        if (has("did"))
+          nameText(L("做过的事", "what the member did"), 1062, 668, { alpha: m, size: NOTE, color: P.muted });
         if (has("member")) {
           pileMark(1010, 570, 104, 74, 3, { alpha: m });
           link(796, 560, 1010, 604, { width: WEIGHT, alpha: lead });
@@ -192,7 +192,7 @@ export function firstShots(s, t, edge) {
       shots = en
         ? [
             [edge(4), whoRelies, ["q"]],
-            [whoRelies, edge(5), ["q", "relies", "member"]],
+            [whoRelies, edge(5), ["relies", "member", "did"]],
           ]
         : [
             [edge(4), whoRelies, ["q"]],

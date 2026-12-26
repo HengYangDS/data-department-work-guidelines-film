@@ -225,7 +225,7 @@ export function thirdShots(s, t, edge) {
         : [
             [edge(9), responsibility, ["S", "next"]],
             [responsibility, delegated, ["S", "resp"]],
-            [delegated, fullCycle, ["S", "deleg"]],
+            [delegated, fullCycle, ["S", "resp", "deleg"]],
             [fullCycle, except, ["S", "cycle", "resp"]],
             [except, edge(10), ["except", "cycle"]],
           ];

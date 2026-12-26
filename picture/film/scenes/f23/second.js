@@ -63,7 +63,9 @@ export function secondShots(s, t, edge) {
               alpha: a,
               radius: 8,
             });
-            nameText(name, BANDS.x + 44, y + BANDS.h / 2, { align: "left", alpha: a, color: P.ink });
+            // The count (应当分三层 / Should be distinct layers) is the name of the three layers it counts.
+            if (!has("should"))
+              nameText(name, BANDS.x + 44, y + BANDS.h / 2, { align: "left", alpha: a, color: P.ink });
           };
         illustrative(lead);
         band("c0", contain, L("控制影响", "Containment"));
@@ -141,7 +143,7 @@ export function secondShots(s, t, edge) {
         [edge(3), repair, ["c0"]],
         [repair, prevent, ["c0", "c1"]],
         [prevent, threeLayers, ["c0", "c1", "c2"]],
-        [threeLayers, firstTwo, ["c1", "c2", "should"]],
+        [threeLayers, firstTwo, ["c0", "c1", "c2", "should"]],
         [firstTwo, systemic, ["c0", "c1", "two"]],
         [systemic, prevent2, ["two", "systemic"]],
         [prevent2, lightest, ["c2", "systemic"]],

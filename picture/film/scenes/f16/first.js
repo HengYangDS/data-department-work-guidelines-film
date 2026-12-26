@@ -116,8 +116,8 @@ export function firstShots(s, t, edge) {
             [scope, acts[0], ["agent", "scope"]],
             [acts[0], acts[1], ["agent", "scope", "C0"]],
             [acts[1], acts[2], ["agent", "scope", "C1"]],
-            [acts[2], admission, ["agent", "C1", "C2"]],
-            [admission, edge(1), ["agent", "C2", "adm"]],
+            [acts[2], admission, ["agent", "scope", "C2"]],
+            [admission, edge(1), ["agent", "scope", "adm"]],
           ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);
@@ -186,14 +186,14 @@ export function firstShots(s, t, edge) {
             [four[0], four[1], ["caller", "owns", "O0"]],
             [four[1], four[2], ["caller", "owns", "O1"]],
             [four[2], four[3], ["caller", "owns", "O2"]],
-            [four[3], edge(2), ["O1", "O2", "O3"]],
+            [four[3], edge(2), ["caller", "owns", "O3"]],
           ]
         : [
             [edge(1), four[0], ["caller", "agent"]],
             [four[0], four[1], ["caller", "agent", "O0"]],
-            [four[1], four[2], ["agent", "O0", "O1"]],
-            [four[2], four[3], ["O0", "O1", "O2"]],
-            [four[3], owns, ["O1", "O2", "O3"]],
+            [four[1], four[2], ["caller", "O0", "O1"]],
+            [four[2], four[3], ["caller", "O1", "O2"]],
+            [four[3], owns, ["caller", "O2", "O3"]],
             [owns, edge(2), ["caller", "O3", "owns"]],
           ];
     shots.forEach(([from, to, keys]) => {

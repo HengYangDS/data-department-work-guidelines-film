@@ -178,6 +178,7 @@ export function thirdShots(s, t, edge) {
         if (has("op")) {
           const op = g * arrive(t, onePeriod);
           scaleMark(FLOW.periods[1], SH - 28, SH + 28, 5, { alpha: op, lit: 1, tick: 10 });
+          nameText(L("一个时期", "One period"), FLOW.periods[1], SH - 44, { alpha: op });
           link(FLOW.periods[1] + 24, SH, FLOW.grade, FLOW.y + 134, {
             width: WEIGHT,
             alpha: op,
@@ -196,7 +197,7 @@ export function thirdShots(s, t, edge) {
         [edge(10), onePiece, ["tier"]],
         [onePiece, inPlace, ["tier", "piece"]],
         [inPlace, onePeriod, ["tier", "piece", "inPlace"]],
-        [onePeriod, edge(11), ["grade", "op", "inPlace"]],
+        [onePeriod, edge(11), ["grade", "op"]],
       ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);
