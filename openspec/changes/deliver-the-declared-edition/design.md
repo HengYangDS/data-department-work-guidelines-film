@@ -36,8 +36,8 @@
    dimension at least 95, mean at least 95, every level passing and no material finding.
 5. **Delivery order.** `filmkit deliver` to `~/Movies/ddwg-introduction-film` → `filmkit release`
    writes `content/release.json` and stages assets under `build/artifacts/release/` → commit →
-   `mise run check` and full proof at the archive head → land and close out → `ethos land
-   --release` cuts the signed tag `v2.1.0` → `ethos publish` sends branches and tag to GitHub →
+   `mise run check` and full proof at the archive head → land and close out → the signed tag
+   `v2.1.0` cut by `ethos land --release` → `ethos publish` sends branches and tag to GitHub →
    `filmkit publish v2.1.0` publishes the release page and its assets → read back.
 
 ## Risks / Trade-offs

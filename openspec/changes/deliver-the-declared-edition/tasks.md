@@ -29,15 +29,17 @@
 
 ## 3. Delivery and release record
 
-- [ ] 3.1 `VERSION` holds 2.1.0; `CHANGELOG.md` carries the 2.1.0 text under `[Unreleased]` with
+- [x] 3.1 `VERSION` holds 2.1.0; `CHANGELOG.md` carries the 2.1.0 text under `[Unreleased]` with
       the review figures as fields, and `filmkit release` fills its dated heading above an empty
       `[Unreleased]` heading; `README.md` lists `v2.0.0` among the record-only pages, reads the
       release from `v$(cat VERSION)` in its download example and quotes the recorded review scores
-      96.2 and 98.7; the Markdown check passes.
-- [ ] 3.2 `filmkit deliver` fills `~/Movies/ddwg-introduction-film` and reads every file back;
+      96.2 and 98.7; the Markdown check passes. Release wrote `## [2.1.0] - 2026-12-27` with 96.2,
+      98.7, 95, 21 Chinese and 4 English notes; `npm run format:markdown:check` passed.
+- [x] 3.2 `filmkit deliver` fills `~/Movies/ddwg-introduction-film` and reads every file back;
       `filmkit release` writes `content/release.json` and stages the assets under
       `build/artifacts/release/`. Done when both end 0 and the staged assets' `SHA256SUMS` reads
-      back.
+      back. Deliver: ok, pass, 3 pages; release: ok, 21 assets, `content/release.json` version
+      2.1.0; `shasum -a 256 -c SHA256SUMS` OK on all 21; films read Version 2.1.0.
 - [ ] 3.3 `mise run check` and a full proof pass at the archive head, each under one host ticket.
       Done when both end 0 and their records are kept under `build/evidence/deliver-the-declared-edition/`.
 
