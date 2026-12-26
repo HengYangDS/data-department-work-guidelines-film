@@ -52,17 +52,21 @@ export function secondShots(s, t, edge) {
         const has = (k) => keys.includes(k),
           o = g * arrive(t, confirms),
           m = g * arrive(t, at2("told", L("本人", "member")));
-        link(TELL.owner, TELL.way, TELL.member, TELL.way, {
-          color: P.authority,
-          width: WEIGHT,
-          alpha: g,
-          end: false,
-        });
-        personMark(TELL.owner, TELL.row, { color: P.authority, alpha: o });
-        if (has("owner"))
+        if (has("owner") && has("member"))
+          link(TELL.owner, TELL.way, TELL.member, TELL.way, {
+            color: P.authority,
+            width: WEIGHT,
+            alpha: g,
+            end: false,
+          });
+        if (has("owner")) {
+          personMark(TELL.owner, TELL.row, { color: P.authority, alpha: o });
           nameText(L("决策负责人", "The decision owner"), TELL.owner, TELL.names, { alpha: o });
-        personMark(TELL.member, TELL.row, { alpha: m });
-        if (has("member")) nameText(L("本人", "The member"), TELL.member, TELL.names, { alpha: m });
+        }
+        if (has("member")) {
+          personMark(TELL.member, TELL.row, { alpha: m });
+          nameText(L("本人", "The member"), TELL.member, TELL.names, { alpha: m });
+        }
         cards.reduce((x, [name, when, key], i) => {
           if (has(key))
             tile(name, x + widths[i] / 2, ROW.y, widths[i], g * arrive(t, when), {

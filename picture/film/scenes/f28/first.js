@@ -46,20 +46,23 @@ export function firstShots(s, t, edge) {
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
           lead = g * arrive(t, beforePeriod),
-          p = g * arrive(t, publish);
+          p = g * arrive(t, publish),
+          shown = items.some((_, i) => has("i" + i)),
+          pd = Math.max(p, g * arrive(t, items[0])),
+          page = has("must") || shown;
         if (has("before")) {
           line(420, PUB.line, 1500, PUB.line, { color: P.line, width: WEIGHT, alpha: lead });
           periodTicks(PUB.start, 1480, PUB.line, { alpha: lead });
         }
-        if (has("must")) {
-          documentMark(PUB.page - 60, 300, 120, 170, { alpha: p, rows: 5 });
+        if (page) documentMark(PUB.page - 60, 300, 120, 170, { alpha: pd, rows: 5 });
+        if (has("before") && page) {
           link(PUB.page, 478, PUB.page, PUB.line - 6, {
             width: WEIGHT,
-            alpha: p,
-            draw: { t, at: publish },
+            alpha: pd,
+            draw: { t, at: Math.min(publish, items[0]) },
             end: false,
           });
-          line(PUB.page, PUB.line - 16, PUB.page, PUB.line + 16, { color: P.ink, width: WEIGHT, alpha: p });
+          line(PUB.page, PUB.line - 16, PUB.page, PUB.line + 16, { color: P.ink, width: WEIGHT, alpha: pd });
         }
         if (has("before"))
           nameText(L("每个时期开始之前", "Before a period starts"), 900, PUB.line + 46, {
@@ -87,20 +90,20 @@ export function firstShots(s, t, edge) {
         ? [
             [edge(0), items[0], ["before"]],
             [items[0], items[1], ["before", "i0"]],
-            [items[1], items[2], ["i0", "i1"]],
-            [items[2], items[3], ["i1", "i2"]],
-            [items[3], items[4], ["i2", "i3"]],
-            [items[4], publish, ["i3", "i4"]],
+            [items[1], items[2], ["before", "i0", "i1"]],
+            [items[2], items[3], ["before", "i1", "i2"]],
+            [items[3], items[4], ["before", "i2", "i3"]],
+            [items[4], publish, ["before", "i3", "i4"]],
             [publish, edge(1), ["must", "i4"]],
           ]
         : [
             [edge(0), publish, ["before"]],
             [publish, items[0], ["before", "must"]],
             [items[0], items[1], ["before", "must", "i0"]],
-            [items[1], items[2], ["must", "i1"]],
-            [items[2], items[3], ["i1", "i2"]],
-            [items[3], items[4], ["i2", "i3"]],
-            [items[4], edge(1), ["i3", "i4"]],
+            [items[1], items[2], ["before", "must", "i1"]],
+            [items[2], items[3], ["must", "i1", "i2"]],
+            [items[3], items[4], ["must", "i2", "i3"]],
+            [items[4], edge(1), ["must", "i3", "i4"]],
           ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);
