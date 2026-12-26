@@ -15,7 +15,6 @@ import {
   extensionTag,
   gearMark,
   later,
-  openBoard,
   opens,
   personMark,
   saidAt,
@@ -36,7 +35,7 @@ import { clamp, mix, ramp } from "filmkit/timing/easing.js";
 import { voiceTime } from "filmkit/timing/pauses.js";
 import { shot } from "../../timing/shots.js";
 import { LINE_Y, releaseLine } from "./case.js";
-import { ats, inkAgent, ring, widest } from "./parts.js";
+import { ats, ring, widest } from "./parts.js";
 
 export const NOW_X = 795,
   AGENT_X = NOW_X - 90,
@@ -45,7 +44,8 @@ export const NOW_X = 795,
   MARK_X = 520,
   TEXT_X = 630,
   SERIES = chartOf({ x0: 1250, x1: 1530, axis: 432, cy: 374, sy: 0.36 }),
-  STEP = labelSize(LABEL) * LEADING;
+  STEP = labelSize(LABEL) * LEADING,
+  PART_MID = [BOARD.top, ...BOARD.cuts, BOARD.bottom].slice(0, -1).map((y, i, edges) => (y + edges[i + 1]) / 2);
 
 export function firstShots(s, t, edge) {
   // S0 — the comparison still running, the report's release window near.
@@ -57,7 +57,6 @@ export function firstShots(s, t, edge) {
     if (g0 > 0) {
       illustrative(g0 * lead);
       releaseLine(g0 * lead);
-      inkAgent(AGENT_X, 480, { alpha: g0 * lead });
       gearMark(NOW_X, 480, 24, { alpha: g0 * lead, turn: running });
       link(NOW_X, 506, NOW_X, LINE_Y - 18, { color: P.ink, width: WEIGHT, alpha: g0 * lead, end: false });
       line(NOW_X, LINE_Y - 16, NOW_X, LINE_Y + 16, { color: P.ink, width: WEIGHT, alpha: g0 * lead });
@@ -104,7 +103,6 @@ export function firstShots(s, t, edge) {
           personMark(left + 16, 220, { alpha: lead, size: 0.75 });
           nameText(who, left + 52, 212, { align: "left", alpha: lead });
         }
-        openBoard(BOARD.left, BOARD.right, BOARD.top, BOARD.bottom, lead, BOARD.cuts);
         stopMark(MARK_X, 290, 16, { alpha: g * arrive(t, halt) });
         request.forEach((v, k) => {
           if (has("Q" + k))
@@ -163,8 +161,7 @@ export function firstShots(s, t, edge) {
       g = shot(t, edge(2), edge(3));
     if (g > 0) {
       const lead = g * arrive(t, todayFile),
-        parts = openBoard(BOARD.left, BOARD.right, BOARD.top, BOARD.bottom, lead, BOARD.cuts),
-        mid = (parts[1][0] + parts[1][1]) / 2;
+        mid = PART_MID[1];
       illustrative(lead);
       backtestCard(MARK_X - 56, mid - 36, 112, 72, {
         alpha: g * arrive(t, todayFile),
@@ -193,13 +190,13 @@ export function firstShots(s, t, edge) {
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
           lead = g * arrive(t, exploratory),
-          parts = openBoard(BOARD.left, BOARD.right, BOARD.top, BOARD.bottom, lead, BOARD.cuts),
-          mid = (parts[2][0] + parts[2][1]) / 2;
+          mid = PART_MID[2];
         illustrative(lead);
         const e = g * arrive(t, exploratory);
-        documentMark(MARK_X - 24, mid - 31, 48, 62, { alpha: e, rows: 2 });
-        if (has("expl"))
+        if (has("expl")) {
+          documentMark(MARK_X - 24, mid - 31, 48, 62, { alpha: e, rows: 2 });
           nameText(L("仍标为探索性的", "Kept exploratory"), TEXT_X, mid, { align: "left", alpha: e });
+        }
         if (has("rec")) {
           const advise = g * arrive(t, recommend);
           let adviseX = TEXT_X;
@@ -211,17 +208,18 @@ export function firstShots(s, t, edge) {
             adviseX += measure(piece, LABEL);
           }
         }
-        const o = g * arrive(t, obtain);
-        gearMark(MARK_X, 744, 18, {
-          alpha: o,
-          turn: clamp((voiceTime(t) - voiceTime(arriveAt(obtain))) / 3) * (Math.PI / 2),
-        });
-        if (has("obt"))
+        if (has("obt")) {
+          const o = g * arrive(t, obtain);
+          gearMark(MARK_X, 744, 18, {
+            alpha: o,
+            turn: clamp((voiceTime(t) - voiceTime(arriveAt(obtain))) / 3) * (Math.PI / 2),
+          });
           nameText(L("取得更正前的快照和更正记录", "The earlier snapshot and correction history"), TEXT_X, 724, {
             align: "left",
             alpha: o,
             size: NOTE,
           });
+        }
         if (has("recheck"))
           nameText(L("重新核对可得时间", "Availability rechecked"), TEXT_X, 764, {
             align: "left",

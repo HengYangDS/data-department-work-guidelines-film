@@ -55,58 +55,65 @@ export function secondShots(s, t, edge) {
           lead = g * arrive(t, proceeds);
         illustrative(lead);
         releaseLine(lead);
-        releaseMark(lead);
-        if (has("proceeds")) nameText(L("发布照常进行", "The release proceeds"), PAGE_X, 438, { alpha: lead });
-        const h = g * arrive(t, hindsight);
-        resultCard(h);
-        if (has("hindsight"))
+        if (has("proceeds")) {
+          releaseMark(lead);
+          nameText(L("发布照常进行", "The release proceeds"), PAGE_X, 438, { alpha: lead });
+        }
+        if (has("hindsight")) {
+          const h = g * arrive(t, hindsight);
+          resultCard(h);
           nameText(L("事后的信息", "Hindsight"), CARD.x + CARD.w / 2, CARD.y - 30, { alpha: h, color: P.unknown });
-        const refused = g * arrive(t, asEvidence);
-        link(CARD.x + 140, CARD.y + CARD.h + 4, PAGE_X - 44, 515, {
-          route: "vh",
-          width: WEIGHT,
-          alpha: refused,
-          draw: { t, at: asEvidence },
-        });
-        cross(crossX, 515, 26, { alpha: g * later(t, asEvidence, 0.4), width: WEIGHT });
-        if (has("asEv"))
+        }
+        if (has("asEv")) {
+          const refused = g * arrive(t, asEvidence);
+          link(CARD.x + 140, CARD.y + CARD.h + 4, PAGE_X - 44, 515, {
+            route: "vh",
+            width: WEIGHT,
+            alpha: refused,
+            draw: { t, at: asEvidence },
+          });
+          cross(crossX, 515, 26, { alpha: g * later(t, asEvidence, 0.4), width: WEIGHT });
           nameText(L("当成当时的证据", "As point-in-time evidence"), crossX, 558, { alpha: refused, size: NOTE });
-        const r = g * arrive(t, reschedule);
-        link(CARD.x + CARD.w, CARD.y + 20, LATER_X, LINE_Y - 12, {
-          route: "hv",
-          width: WEIGHT,
-          alpha: r,
-          draw: { t, at: reschedule },
-        });
-        if (has("resched"))
+        }
+        if (has("resched")) {
+          const r = g * arrive(t, reschedule);
+          link(CARD.x + CARD.w, CARD.y + 20, LATER_X, LINE_Y - 12, {
+            route: "hv",
+            width: WEIGHT,
+            alpha: r,
+            draw: { t, at: reschedule },
+          });
           nameText(L("这项结果改期发布", "Reschedule this result"), (CARD.x + CARD.w + LATER_X) / 2, CARD.y - 14, {
             alpha: r,
           });
-        const d = g * arrive(t, delays);
-        link(PAGE_X + 8, LINE_Y, LATER_X - 8, LINE_Y, {
-          color: P.ink,
-          width: WEIGHT,
-          alpha: d,
-          draw: { t, at: delays },
-          end: false,
-        });
-        line(LATER_X, LINE_Y - 18, LATER_X, LINE_Y + 18, {
-          color: P.ink,
-          width: WEIGHT,
-          alpha: g * arrive(t, deadline),
-        });
-        if (has("delays"))
+        }
+        if (has("delays")) {
+          const d = g * arrive(t, delays);
+          link(PAGE_X + 8, LINE_Y, LATER_X - 8, LINE_Y, {
+            color: P.ink,
+            width: WEIGHT,
+            alpha: d,
+            draw: { t, at: delays },
+            end: false,
+          });
           nameText(dLines[0], midX, 632, { align: "center", alpha: d, size: LABEL });
-        if (has("deadline"))
+        }
+        if (has("deadline")) {
+          line(LATER_X, LINE_Y - 18, LATER_X, LINE_Y + 18, {
+            color: P.ink,
+            width: WEIGHT,
+            alpha: g * arrive(t, deadline),
+          });
           nameText(dLines[1], midX, 632 + STEP, { align: "center", alpha: g * arrive(t, deadline), size: LABEL });
+        }
       },
       shots = [
         [edge(4), hindsight, ["proceeds"]],
         [hindsight, asEvidence, ["proceeds", "hindsight"]],
         [asEvidence, reschedule, ["proceeds", "hindsight", "asEv"]],
-        [reschedule, delays, ["hindsight", "asEv", "resched"]],
-        [delays, deadline, ["asEv", "resched", "delays"]],
-        [deadline, edge(5), ["resched", "delays", "deadline"]],
+        [reschedule, delays, ["hindsight", "resched"]],
+        [delays, deadline, ["hindsight", "resched", "delays"]],
+        [deadline, edge(5), ["hindsight", "delays", "deadline"]],
       ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);
@@ -124,37 +131,41 @@ export function secondShots(s, t, edge) {
           c = g * arrive(t, choose);
         illustrative(lead);
         releaseLine(c);
-        personMark(OWNER_X, 330, { alpha: lead, color: P.authority });
-        if (has("owner"))
+        if (has("owner")) {
+          personMark(OWNER_X, 330, { alpha: lead, color: P.authority });
           nameText(L("这项用途的决策负责人", "The decision owner for this use"), OWNER_X, 394, { alpha: lead });
-        link(OWNER_X, 432, OWNER_X, LINE_Y - 20, {
-          color: P.authority,
-          width: WEIGHT,
-          alpha: c,
-          draw: { t, at: choose },
-          end: false,
-        });
-        line(OWNER_X, LINE_Y - 16, OWNER_X, LINE_Y + 16, { color: P.authority, width: WEIGHT, alpha: c });
-        windowMark(WINDOW_2, c, { ends: false });
+          link(OWNER_X, 432, OWNER_X, LINE_Y - 20, {
+            color: P.authority,
+            width: WEIGHT,
+            alpha: c,
+            draw: { t, at: choose },
+            end: false,
+          });
+          line(OWNER_X, LINE_Y - 16, OWNER_X, LINE_Y + 16, { color: P.authority, width: WEIGHT, alpha: c });
+        }
+        if (has("owner") || has("choose")) windowMark(WINDOW_2, c, { ends: false });
         if (has("choose"))
           nameText(L("要在发布窗口之前选择", "Must choose before the release window"), L(OWNER_X - 4, OWNER_X + 16), 648, {
             align: "left",
             alpha: c,
           });
-        const g2 = g * arrive(t, continues);
-        inkAgent(GEAR_X - 80, 520, { alpha: g2 });
-        gearMark(GEAR_X, 520, 22, { alpha: g2, turn: running });
-        link(GEAR_X, 544, GEAR_X, LINE_Y - 4, { color: P.ink, width: WEIGHT, alpha: g2, end: false });
-        if (has("cont"))
+        if (has("cont")) {
+          const g2 = g * arrive(t, continues);
+          inkAgent(GEAR_X - 80, 520, { alpha: g2 });
+          gearMark(GEAR_X, 520, 22, { alpha: g2, turn: running });
+          link(GEAR_X, 544, GEAR_X, LINE_Y - 4, { color: P.ink, width: WEIGHT, alpha: g2, end: false });
           nameText(
             L("证据收集在现有委托内继续", ["Evidence gathering continues", "within the existing delegation"]),
             GEAR_X,
             648 - labelSize(LABEL) / 2,
             { alpha: g2, valign: "top" },
           );
-        const p = g * arrive(t, pending);
-        backtestCard(1360, 420, 160, 90, { alpha: p, name: 0, on: 0, rise: 36 });
-        if (has("pending")) nameText(L("保持待定", "The use stays pending"), 1440, 546, { alpha: p });
+        }
+        if (has("pending")) {
+          const p = g * arrive(t, pending);
+          backtestCard(1360, 420, 160, 90, { alpha: p, name: 0, on: 0, rise: 36 });
+          nameText(L("保持待定", "The use stays pending"), 1440, 546, { alpha: p });
+        }
       },
       shots = [
         [edge(5), choose, ["owner"]],
@@ -181,11 +192,12 @@ export function secondShots(s, t, edge) {
       ]),
       [first, , last] = BOARD.cuts,
       cuts = [first, (first + last) / 2, last],
+      parts = [BOARD.top, ...cuts, BOARD.bottom].slice(0, -1).map((y, i, edges) => [y, edges[i + 1]]),
+      PART_MID = parts.map(([y0, y1]) => (y0 + y1) / 2),
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
           lead = g,
-          parts = openBoard(BOARD.left, BOARD.right, BOARD.top, BOARD.bottom, lead, cuts),
-          mid = (i) => (parts[i][0] + parts[i][1]) / 2,
+          mid = (i) => PART_MID[i],
           shouldBar = g * arrive(t, should),
           rows = [
             ["risk", L("风险", "The risk"), mid(0), risk, "must"],
@@ -193,15 +205,19 @@ export function secondShots(s, t, edge) {
             ["contain", L("已做的控制", "The containment attempted"), mid(2), containment, "should"],
             ["options", L("方案和建议", "The options and the recommendation"), mid(3) - 26, options, "should"],
             ["decides", L("由谁在何时之前决定", "Who must decide, by when"), mid(3) + 26, decides, "must"],
-          ];
-        if (has("head"))
+          ],
+          rowKeys = [["risk"], ["impact"], ["contain"], ["options", "decides"]];
+        if (has("head")) {
+          openBoard(BOARD.left, BOARD.right, BOARD.top, BOARD.bottom, lead, cuts);
           nameText(
             L("指南给上报定的四个部分", "The four parts the guidelines set for an escalation"),
             960,
             212,
             { alpha: lead },
           );
+        }
         parts.forEach(([y0, y1], k) => {
+          if (!rowKeys[k].some(has)) return;
           const n = ROWS[k];
           for (let r = 0; r < n; r++) {
             const ry = (y0 + y1) / 2 + (r - (n - 1) / 2) * 40;
