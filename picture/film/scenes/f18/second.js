@@ -145,15 +145,15 @@ export function secondShots(s, t, edge) {
           documentMark(PRACTICE.x - 28, PRACTICE.y[i], 56, 72, { alpha: a, rows: 0 });
           nameText(name, PRACTICE.x, PRACTICE.y[i] + 98, { alpha: a, size: NOTE });
         });
-        if (has("three") || has("s0") || has("s1") || has("s2"))
+        if (has("three")) {
           documentMark(READY.x, READY.y, READY.w, READY.h, { alpha: g * arrive(t, readiness), rows: 0 });
-        if (has("three"))
           nameText(
             L("决定的三种就绪状态", ["Three states", "of readiness", "for a decision"]),
             READY.x + READY.w / 2,
             L(582, 608),
             { alpha: g * arrive(t, readiness), size: NOTE },
           );
+        }
         states.forEach((name, k) => {
           if (!has("s" + k)) return;
           const a = g * later(t, readiness, 0.35 * (k + 1)),
@@ -186,7 +186,7 @@ export function secondShots(s, t, edge) {
             [s1, s2, ["s0", "s1"]],
             [s2, sending, ["s0", "s1", "s2"]],
             [sending, required, ["s1", "s2", "send"]],
-            [required, null, ["analysis", "send", "required"]],
+            [required, null, ["tile", "analysis", "required"]],
           ]
         : [
             [edge(4), checkable, ["vague"]],
@@ -200,7 +200,7 @@ export function secondShots(s, t, edge) {
             [s2, sending, ["s0", "s1", "s2"]],
             [sending, pages, ["s1", "s2", "send"]],
             [pages, required, ["s2", "send", "analysis"]],
-            [required, null, ["send", "analysis", "required"]],
+            [required, null, ["tile", "analysis", "required"]],
           ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);

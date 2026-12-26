@@ -84,8 +84,15 @@ export function firstShots(s, t, edge) {
       s26 = Math.min(26, labelSize(LABEL) * 0.9),
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
-          lead = g * arrive(t, missing);
-        line(GAP_X, GAP_Y[0] + 30, GAP_X, GAP_Y[3] - 38, { color: P.line, width: WEIGHT, alpha: lead });
+          lead = g * arrive(t, missing),
+          stations = [
+            has("missing") ? GAP_Y[0] + 30 : null,
+            has("gap") ? GAP_Y[1] : null,
+            has("clarify") ? GAP_Y[2] : null,
+            has("ask") ? GAP_Y[3] - 38 : null,
+          ].filter((v) => v !== null);
+        if (stations.length > 1)
+          line(GAP_X, stations[0], GAP_X, stations[stations.length - 1], { color: P.line, width: WEIGHT, alpha: lead });
         if (has("missing")) {
           ring(GAP_X, GAP_Y[0], { alpha: lead, r: 24 });
           nameText(L("决定性的事实或权限", "Decisive facts or authority"), GAP_X, GAP_Y[0] - 56, { alpha: lead });
@@ -149,6 +156,8 @@ export function firstShots(s, t, edge) {
       name = L("重要的更新", "An important update"),
       left = 960 - (widest(name) + 56) / 2,
       h = (UPDATE.bottom - UPDATE.top) / 4,
+      edges = [UPDATE.top, UPDATE.top + h, UPDATE.top + 2 * h, UPDATE.top + 3 * h, UPDATE.bottom],
+      parts = edges.slice(0, 4).map((y, k) => [y, edges[k + 1]]),
       rows = [
         ["concl", L("结论或现状", "The conclusion or present state"), lead_, "should"],
         ["basis", BASIS, basis, "must"],
@@ -170,16 +179,9 @@ export function firstShots(s, t, edge) {
         if (has("head")) {
           documentMark(left, 230, 36, 46, { alpha: lead, rows: 2 });
           nameText(name, left + 56, 254, { align: "left", alpha: lead });
+          openBoard(UPDATE.left, UPDATE.right, UPDATE.top, UPDATE.bottom, lead, edges.slice(1, 4));
         }
-        const parts = openBoard(
-            UPDATE.left,
-            UPDATE.right,
-            UPDATE.top,
-            UPDATE.bottom,
-            lead,
-            [1, 2, 3].map((k) => UPDATE.top + k * h),
-          ),
-          mustBars = g * arrive(t, given);
+        const mustBars = g * arrive(t, given);
         rows.forEach((row, k) => {
           if (!has(row.key)) return;
           const a = g * arrive(t, row.word),
