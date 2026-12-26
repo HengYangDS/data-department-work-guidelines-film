@@ -29,7 +29,8 @@
 
 ## 3. Delivery and release record
 
-- [ ] 3.1 `VERSION` holds 2.1.0; `CHANGELOG.md` dates its heading 2026-12-26 above an empty
+- [ ] 3.1 `VERSION` holds 2.1.0; `CHANGELOG.md` carries the 2.1.0 text under `[Unreleased]` with
+      the review figures as fields, and `filmkit release` fills its dated heading above an empty
       `[Unreleased]` heading; `README.md` lists `v2.0.0` among the record-only pages, reads the
       release from `v$(cat VERSION)` in its download example and quotes the recorded review scores
       96.2 and 98.7; the Markdown check passes.

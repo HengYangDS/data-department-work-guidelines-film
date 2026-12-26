@@ -4,18 +4,17 @@ All notable changes to the DDWG introduction films and their build are recorded 
 
 ## [Unreleased]
 
-## [2.1.0] - 2026-12-26
-
 ### Changed
 
 - **The edition is rebuilt and delivered on filmkit 0.53.0** (OpenSpec Change
   `deliver-the-declared-edition`). Both editions are narrated again from the landed takes with no
   new synthesis, assembled, composed, rendered and packaged; `filmkit verify` passes every node.
-  Review round 1 scored the Chinese edition 96.2 and the English edition 98.7, with every one of
-  the twelve dimensions at 95 or more, each of 信, 达 and 雅 passing and no material or minor
-  finding. Its 21 Chinese and 4 English notes are listed in the published review records,
-  `ddwg-zh-production-review.md` and `ddwg-en-production-review.md`. The review is a model's
-  judgment of the media and their measurements; human listening is a separate acceptance.
+  Review round 1 scored the Chinese edition {{zh score}} and the English edition {{en score}},
+  with every one of the twelve dimensions at {{lowest dimension}} or more, each of 信, 达 and 雅
+  passing and no material or minor finding. Its {{zh notes}} and {{en notes}} are listed in the
+  published review records, `ddwg-zh-production-review.md` and `ddwg-en-production-review.md`.
+  The review is a model's judgment of the media and their measurements; human listening is a
+  separate acceptance.
 - **The film runs on filmkit 0.53.0 and its declared chapter places with the constraint solver**
   (OpenSpec Change `adopt-filmkit-0-53-0`). `NOTICE` names filmkit 0.53.0 and `@lume/kiwi` 0.4.4,
   the placer the declared scenes of `declare-the-boundaries-chapter` place with. The engine's
@@ -275,8 +274,7 @@ All notable changes to the DDWG introduction films and their build are recorded 
 - ETHOS governance, with its portable proof projected into GitHub Actions.
 - The MIT License for the code and CC BY 4.0 for the films' content, with the third-party notices and the narrator's provenance in `NOTICE`.
 
-[Unreleased]: https://github.com/HengYangDS/data-department-work-guidelines-film/compare/v2.1.0...HEAD
-[2.1.0]: https://github.com/HengYangDS/data-department-work-guidelines-film/compare/v2.0.0...v2.1.0
+[Unreleased]: https://github.com/HengYangDS/data-department-work-guidelines-film/compare/v2.0.0...HEAD
 [2.0.0]: https://github.com/HengYangDS/data-department-work-guidelines-film/compare/v1.3.1...v2.0.0
 [1.3.1]: https://github.com/HengYangDS/data-department-work-guidelines-film/releases/tag/v1.3.1
 [1.3.0]: https://github.com/HengYangDS/data-department-work-guidelines-film/releases/tag/v1.3.0
