@@ -289,12 +289,6 @@ export function firstShots(s, t, edge) {
           inkRecord(RESEARCHER_X - 55, 560 + DROP, 110, 140, { alpha: rec, rows: 3 });
           nameText(L("改变和决定", "The change and the decision"), RESEARCHER_X, NAMES_Y, { alpha: rec });
         }
-        if (has("chg"))
-          link(SCOPE_X - 200, 640 + DROP, RESEARCHER_X + 65, 640 + DROP, {
-            width: WEIGHT,
-            alpha: g * arrive(t, change),
-            draw: { t, at: change },
-          });
         if (has("rcd"))
           link(HEAD_X, 456, RESEARCHER_X + 40, 552 + DROP, {
             route: "vhv",
@@ -305,7 +299,7 @@ export function firstShots(s, t, edge) {
             draw: { t, at: recorded },
           });
       },
-      tail = ["researcher", "headM", "reframe", "rec", "chg", "rcd"],
+      tail = ["researcher", "headM", "head", "rec", "rcd"],
       shots = [
         [edge(2), researcher, ["scope"]],
         [researcher, head, ["scope", "researcher"]],

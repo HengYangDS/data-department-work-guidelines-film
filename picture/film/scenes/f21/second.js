@@ -176,7 +176,7 @@ export function secondShots(s, t, edge) {
               draw: { t, at: Math.max(a, b) },
             });
         illustrative(lead);
-        snapshot(lead, lead);
+        snapshot(lead, has("unknown") ? lead : 0);
         extensionTag(G.x1, TAG_Y, lead);
         if (has("unknown"))
           nameText(L("可得时间不明", "Availability is unknown"), MIDX, OVER_Y, { alpha: lead });
@@ -221,7 +221,7 @@ export function secondShots(s, t, edge) {
           lead = g * arrive(t, last),
           turn = clamp((voiceTime(t) - voiceTime(arriveAt(explore))) / 3) * (Math.PI / 2);
         illustrative(lead);
-        snapshot(lead, lead);
+        snapshot(lead, has("unknown") ? lead : 0);
         extensionTag(G.x1, TAG_Y, lead);
         if (has("unknown"))
           nameText(L("可得时间不明", "Availability is unknown"), MIDX, OVER_Y, { alpha: lead });
