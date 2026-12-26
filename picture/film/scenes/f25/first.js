@@ -313,8 +313,8 @@ export function firstShots(s, t, edge) {
       [tAt[0], tAt[1], ["f1", "f2", "t0"]],
       [tAt[1], tAt[2], ["f2", "t0", "t1"]],
       [tAt[2], tAt[3], ["t0", "t1", "t2"]],
-      [tAt[3], twoSteps, ["t1", "t2", "t3"]],
-      [twoSteps, edge(3), ["two", "t2", "t3"]],
+      [tAt[3], twoSteps, ["t0", "t2", "t3"]],
+      [twoSteps, edge(3), ["two", "t0", "t3"]],
     ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);

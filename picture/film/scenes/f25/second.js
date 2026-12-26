@@ -132,7 +132,7 @@ export function secondShots(s, t, edge) {
           force("must", rx - 24, ry - 40, 32, p);
           nameText(L("必须保留", "Must preserve"), rx, ry - 40, { align: "left", alpha: p, size: NOTE });
         }
-        if (has("in") || has("ver")) {
+        if (has("in") || has("ver") || has("imp") || has("vcor")) {
           inkRecord(rx, ry, 110, 140, { alpha: p, rows: 0 });
           [inputs, versions].forEach((when, i) =>
             line(rx + 18, ry + 48 + i * 46, rx + 92, ry + 48 + i * 46, {
