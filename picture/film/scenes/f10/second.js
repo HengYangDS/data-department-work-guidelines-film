@@ -98,9 +98,9 @@ export function secondShots(s, t, edge) {
       hyp = L("这个假设", "The hypothesis"),
       obs = L("能推翻它的观察", "The observation that would refute it"),
       from = HYP_X + Math.max(widest(hyp), widest(obs)) + 16,
-      timeline = (g, a) => {
+      timeline = (g, a, tick = false) => {
         line(380, LINE_Y, 1540, LINE_Y, { color: P.line, width: WEIGHT, alpha: a });
-        line(1460, LINE_Y - 24, 1460, LINE_Y + 24, { color: P.ink, width: WEIGHT, alpha: a });
+        if (tick) line(1460, LINE_Y - 24, 1460, LINE_Y + 24, { color: P.ink, width: WEIGHT, alpha: a });
       },
       person = (g) => {
         personMark(WRITER_X, HYP_Y[0] + 34, { alpha: g });
@@ -110,7 +110,7 @@ export function secondShots(s, t, edge) {
     let g = shot(t, edge(5), writer);
     if (g > 0) {
       const lead = g * alpha(t, before);
-      timeline(g, lead);
+      timeline(g, lead, true);
       nameText(L("比对开始之前", "Before any comparison"), 1440, LINE_Y + 58, {
         align: "right",
         alpha: lead,
@@ -118,7 +118,11 @@ export function secondShots(s, t, edge) {
     }
     g = shot(t, writer, hypothesis);
     if (g > 0) {
-      timeline(g, g);
+      timeline(g, g, true);
+      nameText(L("比对开始之前", "Before any comparison"), 1440, LINE_Y + 58, {
+        align: "right",
+        alpha: g,
+      });
       person(g);
     }
     g = shot(t, hypothesis, record);
