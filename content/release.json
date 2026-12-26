@@ -1,10 +1,10 @@
 {
-  "version": "2.0.0",
+  "version": "2.1.0",
   "editions": {
     "zh": {
-      "soundtrack_sha256": "ee3e0cf292b0b5947c0e2b7cec0255b7408a30f70bf2d933e32c8d784ee10eee",
-      "stage_sha256": "7b0e47a664a96ed361128667d695132d9e27a648a860cb6257f866dc619c93ed",
-      "uncaptioned_stage_sha256": "e52974a16b5b8690546748dac2471fd5a10669aae1b8bdaaa979361a6f495df1",
+      "soundtrack_sha256": "c51ae046c337f1f9a2f78a7bea8606327364bf2683452e32ad006e5a6bf9353c",
+      "stage_sha256": "5035e14e4e701adf676c86058e839f447eedfca41b4e47bbfcd9d37595bfc12c",
+      "uncaptioned_stage_sha256": "5d3a1115d5d9288747f57957334544a69dd713a5cac8fae63a7a284055d53d4e",
       "picture_floor_db": {},
       "ffmpeg": {
         "ddwg-zh-uhd.mp4": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
@@ -13,13 +13,14 @@
         "ddwg-zh-1080p-uncaptioned.mp4": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers"
       },
       "drawn_sha256": {
-        "captioned": "7072e53b87b8d6a3674412be878c98f7480fd83054f9493d4f1e46497efae13b"
+        "captioned": "a28b7b30f4d822d4e8cf8904ebbdbfae4be20341d67c16c46f6f7477acb97988",
+        "uncaptioned": "ed5a5affd36f7ebb0ea4526f189f39e1659757f314a1e7fbee7b9d96cb74fb8e"
       }
     },
     "en": {
-      "soundtrack_sha256": "c85ce63158d3877f19634249d2448248338ffa6fb00b3eda33c21cbafaf190f3",
-      "stage_sha256": "fa4672e549f70adcc380b900ac30ed8614726bacd8a7c692bf10ce990ddef862",
-      "uncaptioned_stage_sha256": "deaa84f395e93668b098e88dd0dcbdd7f721fa19177e49ed3ac03036d7260c26",
+      "soundtrack_sha256": "b9df0943d9782e87ec9842bde6eb4b00846e629122fff0c669177ed09d53dfd9",
+      "stage_sha256": "86b21ccf174509b58dad4756c71e70fd3d21eb6cbaca3ad09125c2206245eb64",
+      "uncaptioned_stage_sha256": "2c1e16e83a7970fa60dc553df7d35c7fffad947e99046d91864c70966271bddc",
       "picture_floor_db": {},
       "ffmpeg": {
         "ddwg-en-uhd.mp4": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
@@ -28,7 +29,8 @@
         "ddwg-en-1080p-uncaptioned.mp4": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers"
       },
       "drawn_sha256": {
-        "captioned": "371a1211224aa716831c36c40ca98c4ab5533370598c951aeb724b83b9377e6b"
+        "captioned": "ab2fed3aa49ec18bf6ad694ba5dedb74ef50aade46c27a0fabcb0a6c4d59e989",
+        "uncaptioned": "98bca5eb8c36501665fb67a8f745723df1865bdb8b60447d0c6ca65a0d2ee58b"
       }
     }
   },
@@ -41,55 +43,157 @@
     "assets/fonts/IBMPlexSans-Regular.ttf": "975dcda37d80f038dcd143c22e33ca2d97a0cc5a929aace1c749153b0fe1afa5",
     "assets/fonts/NotoSansCJKsc-Bold.otf": "b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a",
     "assets/fonts/NotoSansCJKsc-Regular.otf": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
-    "content/en/film-script.json": "639f9e2c887b2e9858b625a6dfc70d91319347f3b4a8f95e859ad940191e5ca3",
+    "content/en/film-script.json": "f19701f51caf9c7fb1eb09580e7f496d8a49f9fe83129c1eb47ba90287e88b7b",
     "content/en/pronunciation.json": "80d5d90379f6d0207ffa60bbdbb9e4bd0bd65cff989496d25b5573a36dd646ce",
     "content/en/readings.json": "4327ce87e121d0757844e45d0539f1bd731e2a96904b92bd1c3f89de756b8363",
-    "content/en/voice-reference.json": "c7de61042fa989bf76a54d7e53046923f506d00956e5f0b2218c4acb15b0d0ab",
+    "content/en/voice-reference.json": "c48c2c8b8fec4cad9a97a995dfbba755651303abc05130b836378696a513b4a3",
     "content/index.html": "7faf4965c61365b3b161152caabdf0ed8a6295517bf769a1175453e712eafc10",
     "content/source-manifest.json": "6f27481353036e0c762d1513018c696ec00628368786a93cd19d4ffa2b156a24",
-    "content/zh/film-script.json": "73cd8ae8e067e681437d9767c9917d39c6b17cf899e0f8f95c832744345e55a9",
+    "content/zh/film-script.json": "bea25a1e89ded9451b98b7476cf06872766330e37cfd8e110285f360afae650a",
     "content/zh/pronunciation.json": "48e091776d80f19c0edb4babcb2ada51961e46170b2286965d12b248498fe322",
     "content/zh/readings.json": "caccd60cba9edbac90dd7217a140e21866df91ba77b7e19fd2d82c2f81da9b48",
-    "content/zh/voice-reference.json": "8eb1e6a5a9a25610a23b21afdb7fbfd3a0561f7177e18d65bdf88576c19781c1",
+    "content/zh/voice-reference.json": "ff04c0c195ae9bf7b9a3f45f54a4686252241bf6c3dfadb49553df4725e9a7dd",
     "picture/film.css": "b408b001a62019005dd98ea1d4648a3d65b975928e8de2137124053da122e257",
-    "picture/film.js": "d37e0f60e65db4c7e28052ee8fbf525de8a03fa3f921a9b28b6b64c7a273eeb6",
+    "picture/film/canvas.js": "93781d81335d2eb73f6caed114675496eb2f9772483d5bd0da8e3323a5a8f6ac",
+    "picture/film/case/arrival.js": "ed6b9b093e456bf63ac9b6455890a245cea5aefcc529ff695f6412174e457739",
+    "picture/film/case/figure.js": "b707a2c62ada7cc77768f160a424c2122a4a9ac6e0dbd70f54bddfb3decf0bf1",
+    "picture/film/case/forms.js": "6bb4164248de0cdb7254939c63f0983ad66482df6e2b7bd95da5f2a912c38cf9",
+    "picture/film/case/objects.js": "60838bb313cb5153ec082b6b24f0ffd859d1baf7612fd9ef6ffe4816e2edd7ea",
+    "picture/film/case/prices.js": "17bc633ac97fea6c45c3e2ff676396496d89130f4d812d36869e34f47971bfb6",
+    "picture/film/case/signs.js": "e365b8a9b9973b08f013392cd14608472e90e90b115769a92d36a8f67e36e686",
+    "picture/film/case/text.js": "dc30bd1a8c471b8f26366b0ff90121f385da1cfe0d9c095ee0295bae9ddd3c90",
+    "picture/film/case/weight.js": "645e19e3c5675c67eef3f03ab12d98c1662faa605e766c88a00b31d5d1173acd",
+    "picture/film/declared/build.js": "810ef1428792a34cd9c2b0aed5ed4eee5a583787c1c49d4d176db3dcf075ff3f",
+    "picture/film/declared/ch07-case.js": "a314b1d07309fcb265db0dcc1d0cb8874f65107ff4bfeb287692ab8e44ef8e5c",
+    "picture/film/declared/ch07-risk.js": "49829db3bea7bde7cd7d45d93155f0c3725187438a4f0c2f224bbd53a73fac81",
+    "picture/film/declared/kinds.js": "d8b908256ecf07153150a6b2630d61ee49ebf8d077d4da7e02e9c336a3f6f489",
+    "picture/film/declared/placer.js": "ab13359e4a205c263daaa001cacfc32cf862c40e050b7e3b8c78c887f134e1ac",
+    "picture/film/drawing/colour.js": "1518d38cacc83d150695858d7924fff4df58e7f90e5d6eadbe37aa0856bdeed2",
+    "picture/film/drawing/flows.js": "1b80f7891fc3b3f77474fd9a6d8810b1b0afd70f75b8bb8a33441de03a51192b",
+    "picture/film/drawing/levels.js": "c7be08eb8d2a953636ce5206209427301fed6795ff8b6347c47764e94a20fc99",
+    "picture/film/drawing/links.js": "626661301713ce69acb8fce79c3e6549ffb952be1848ec432ae7967c98cae3c8",
+    "picture/film/drawing/strokes.js": "0db3ce6e16b0e6902c037607cd6a34e662f9e9657ad0046fdd2f0fa12b7851af",
+    "picture/film/drawing/symbols.js": "85b5ce222ddec03d343c58d8715dca4b41643ed7c4acdaf496c097240fdafd4d",
+    "picture/film/framing/captions.js": "2befc0fd7b2cdcb0aadafccb1f816781fc2cee8f89c23bb21d2a8d2e2564667b",
+    "picture/film/framing/chapters.js": "f000838a7c5d8ffaf70c7244d03737da636f86d6dcb5fb4cc15462d2627cee4b",
+    "picture/film/framing/screen.js": "d3e740de645bda1358407c4713ebc1c1fb8112e2b770dc0777176275fddd5dc7",
+    "picture/film/framing/titles.js": "c830c3295a3d68099ec3022938c7de7d201700ab79a3938f7f4c771448c9e458",
+    "picture/film/layout.js": "4f16a22745f927fb37dd892c69bb94569d100eb1193537943ee8320a4afaa943",
+    "picture/film/naming/lists.js": "827a0bf65a63458db7e5c1701ed17dc7e42ba0c49426a9a04877388b5895567d",
+    "picture/film/naming/names.js": "de0caa73bb415e23a0bd156d187075836d2027664cbe093bce791127fcd66235",
+    "picture/film/naming/parts.js": "fdc7c0f0e4bf66e2aa77b76fad5f5184266a2e0d34e523dd905f191b6f42d5a0",
+    "picture/film/naming/rejected.js": "bfa712226d2b970ffaf8f22ca7429921261b8d163e8f8929bf4b052fcbcd05c1",
+    "picture/film/palette.js": "29562f0e837f3516dd6778e90667c493ceea302296f66161e42c0681a81adace",
+    "picture/film/playback.js": "c983fb79fb0b5d121bfa33fdbc5960e7212e05006a73578a2820707e2cb79ef3",
+    "picture/film/scenes/f01/four.js": "ff93a6aadc51f6f41c7c15d162300ca5b786c07c5948a2ba4fe8a507c88295d1",
+    "picture/film/scenes/f01/scene.js": "718d27f798a41a0bb0216b896095d9168cd3ff9acea43eec609c4bb2f4794a47",
+    "picture/film/scenes/f01/work.js": "1681311a617147c1d1d002c179a9e88f82b64a6c483663b284a1a5fce273f609",
+    "picture/film/scenes/f02/contract.js": "fc32d9fcef79f1372c3324e21980ec2a7f19b3da2c60e6b025c981b2dc66593f",
+    "picture/film/scenes/f02/loop.js": "81d9d4e6fd51b7fd4b305522ad97e37d0fb86c6ac89aaffaf1068c0e9e78a74a",
+    "picture/film/scenes/f02/map.js": "0323c1d924e04fa98bf79969c67a1be3215c4bbaa689ab3267a2b64decb46f48",
+    "picture/film/scenes/f02/nine.js": "4834155b7aa64187091bcd1f892092341a4e7607f6e53b9fae56bde9e085e260",
+    "picture/film/scenes/f02/scene.js": "08f3e761cd449b23867e83649ba06e4225b8696ce8ae524a3f946e43217e3c83",
+    "picture/film/scenes/f02/values.js": "80f917c3ead66549144292a39eedbfd62c52a5166e643011d5a1ad51f66f3ad2",
+    "picture/film/scenes/f03/scene.js": "6f9fe63b02f287c4d9703636fc581f49c31b597cb34c407e1935dad5ee118506",
+    "picture/film/scenes/f04/scene.js": "94ad354ea8f10c8f9c3a74ef0d7f675261f27c46dde890fa860880835c35e339",
+    "picture/film/scenes/f05/scene.js": "35a24e77cb4a0b64126ab92642c2cb5eac9b57e356f24d885ec6cda8e9080608",
+    "picture/film/scenes/f06/scene.js": "0d528d1cb34f23b46e8bc796e3a628959c7c295c38e52a54f228f7165398ee50",
+    "picture/film/scenes/f07/scene.js": "4cc2e9e7fb3f0ae5351eadef4fbd905d46abdd25c46d2a772aa67a89ac938a3d",
+    "picture/film/scenes/f08/scene.js": "9d91dbdfa37e7aa5f197a6b18c148bf70672c3c4587cb1f860405ff0ba510178",
+    "picture/film/scenes/f09/scene.js": "38970d44685ecba1dd355cf68b0647846294bde4bcbc79ad5217074d259af023",
+    "picture/film/scenes/f10/scene.js": "3ba4adbc142b64d8e5fbd75ec3e0543c937abd9da3e29f125a7d6088457a400d",
+    "picture/film/scenes/f11/projection.js": "4cbed883efdd7922a3f67c0053ffc4c8b71fb9c3727849b1554c64f7869392f5",
+    "picture/film/scenes/f11/scene.js": "63558820c879bf786073dc6150d07426850cb97d930f6135a73f79117863a97e",
+    "picture/film/scenes/f11/stage.js": "b582e2a47a9f16c5d4f01fbb025878d915484ca775502446889716d7f4455456",
+    "picture/film/scenes/f12/scene.js": "9b823367161836e761055f2afe56eec73a135b63dfe0359462b0a2a7568d5501",
+    "picture/film/scenes/f13/conditions.js": "5b4a3f42254aeb288fc2dd0130586278bad9f034a22e1cd63f38e57390008c9b",
+    "picture/film/scenes/f13/conflict.js": "dbd984c491ff41964c5b5cc737c10b056bb369e8b7b118c178a7ea849a8cfb36",
+    "picture/film/scenes/f13/scene.js": "ebc19f56c6dd8ef084edfd43f6adaa15d5be6fa89fa2d64dabe3d7344e1bdc3e",
+    "picture/film/scenes/f13/stage.js": "9424d93a3965c0744bf197e9860cae8adc74e7dab9d8cc4f51e46a293995743b",
+    "picture/film/scenes/f14/scene.js": "641ad97f03220cf8f0fe2f91783d9a17f6bcced9ad8d54edfef4ed4c4f61ec01",
+    "picture/film/scenes/f15/scene.js": "801e6879f546f476197e4fbe63b25c8d7044e579fa3294e17a558403a042f73b",
+    "picture/film/scenes/f16/scene.js": "6b5f39e1d004cd302ca6a51c50e3e72b86c0fe14e1d09ca1278051ac3041243d",
+    "picture/film/scenes/f17/case.js": "99f5162bd5012802a452396520c159ba2b73b73ca41d910cb879f97fb1161692",
+    "picture/film/scenes/f17/scene.js": "4a6ea182edb8c07a96270780d1edce793fbb227d5c20ef86eade840f4e5b26bb",
+    "picture/film/scenes/f18/scene.js": "4a130cfa8bf3c715ada3bb3dc78153fc7b7693616089c31bf9543cf8e5f94c83",
+    "picture/film/scenes/f19/scene.js": "ae73654f9d0bfee25faa21ade5b198ea4523ca156218235a47ecc61f6f6f12b9",
+    "picture/film/scenes/f20/scene.js": "0effd5b2a00988d8e7fd797ce08bb894e8037520944ae0a67cc05fc702aaed42",
+    "picture/film/scenes/f21/a.js": "fde81749beace1fbd0801a544ec1fb81e7372cb7129b02d1fcf799d0a4d03756",
+    "picture/film/scenes/f21/b.js": "71ab0db5c89f1a06d2d02de7cea68bd5a3b15783c97c5adcb0e7eedfdf8a7419",
+    "picture/film/scenes/f21/c.js": "b99310de48f8cd0754dde3dbe01fec90a528d3a9fc1eab0c6049dedccd115fbe",
+    "picture/film/scenes/f21/scene.js": "06af58256aa827e22106e3e8947b423d03f5e57c07c6e33070394b2c7dc50210",
+    "picture/film/scenes/f22/a.js": "a83c2a27201b27e4bec7bb543c41a656f3dec8b15a5673edd3776aa51bd5c694",
+    "picture/film/scenes/f22/b.js": "c8c0789623410aea9d0a06a2de6e58f189203b5db36306a59095443a25c35690",
+    "picture/film/scenes/f22/c.js": "ff90ac619ad4a0bcbfcd556e9270fb0db744e46422f2f5a19822dd6363e166f9",
+    "picture/film/scenes/f22/scene.js": "db58a501aa1e0084d1ab947b0f09f9904c074e77664c4219ccff7f5bb6dc4faa",
+    "picture/film/scenes/f23/scene.js": "b99598e4909d7b2e319936799d936ab53049dcdf610a25f69c9eb8664efa29d7",
+    "picture/film/scenes/f24/admission.js": "599b64aecd74a1ebc93ef720325e31de9ee7d3162c812017e903a54ee654c7e1",
+    "picture/film/scenes/f24/proposal.js": "c9111154c0897ad0abdec16ac88ab37bad710b51972f7468eac8c170f5de0b9f",
+    "picture/film/scenes/f24/safeguard.js": "3eb9facc52aab9f927e670543cf6924d6570144655eeb5ec59c688750459fd22",
+    "picture/film/scenes/f24/scene.js": "8c9cbcc294b2c2be19ef087e3fb54a9bf9eae83380b9c9150eaa1070750ba454",
+    "picture/film/scenes/f24/stage.js": "f0cf4743ea0479e9f885796b0adae92bb2a042634be2f88b1a59a0536396b9fd",
+    "picture/film/scenes/f25/duty.js": "dacd2e4f88bcad92e495ece72c6cbe767480973fc5a5672fadfd2ea161158df4",
+    "picture/film/scenes/f25/response.js": "68b7af66b11df5bb821b8d6691795bbcd3abe34386b14c7484510c80d122c4da",
+    "picture/film/scenes/f25/scene.js": "219b4d255c5537b01ee6d7fa6707d76530eba6c106559e1f6b2f3dbd749dfe25",
+    "picture/film/scenes/f25/signal.js": "900e44545f03de22cb66b16295f0e31d189d68af9cc0c9dc276c9da32e8b3e11",
+    "picture/film/scenes/f26/ask.js": "fcf3362e38080b946f00b484fa6f4def1636888544a9117a3c23e9b10d958ad1",
+    "picture/film/scenes/f26/marks.js": "6e43e138c3cbc343703dc722c2e3ac3c616c73d89469e9c8098190c3afea183c",
+    "picture/film/scenes/f26/reach.js": "5065b816d615f3404ff42c771bb5d07b3c68f8d82bfbb7c7cd90e039d0c46d06",
+    "picture/film/scenes/f26/scales.js": "62cfc5b9e4c1c31f92e50b70509f743a716a5e27f2b7f9adb5d54830c7cb342e",
+    "picture/film/scenes/f26/scene.js": "693db7151b1a617679ed8988eb973f0b8df6e0ad2780b25cd543bd138d130e7a",
+    "picture/film/scenes/f26/stage.js": "89c42d2d84ce5487f6c4111a96bd7af72b67497c23da8a89ec0828b83cfd60fc",
+    "picture/film/scenes/f27/a.js": "b6e83b66ee41713d49f6d93417d97ddf6704e7cb12b9d65cc95a8b2a4160a35a",
+    "picture/film/scenes/f27/b.js": "be64537f6eac87afd6c834e7b944494c761e6cfa1e91ace0ab93fc81beb8987e",
+    "picture/film/scenes/f27/c.js": "d3967563b55ebf9b114a8628218e8e41079bfa658133ffc038b4f43572ff88de",
+    "picture/film/scenes/f27/scene.js": "73d82c787f0f58253b33683a590d026961c1e4f6bd582dcb4012e357c70d8ffd",
+    "picture/film/scenes/f28/judge.js": "b694b1382f37b035dbdb293524df9c86c261ff13897cb66f86034fcf2d2fa239",
+    "picture/film/scenes/f28/private.js": "f1a04443dbe5267ae5318e94e720bd0c1e3180cc300b2e62756872ce5254352d",
+    "picture/film/scenes/f28/promote.js": "b01fa35963fb34c97485753ca51be22c42a90c3a58c2ad047673f7eae954532c",
+    "picture/film/scenes/f28/scene.js": "402afb614cdef5b9a27b34cc9d320ca3f8003faf7c6046416e5888506c1f2827",
+    "picture/film/scenes/f28/stage.js": "f0cf4743ea0479e9f885796b0adae92bb2a042634be2f88b1a59a0536396b9fd",
+    "picture/film/scenes/f29/scene.js": "1bf542f4ca9b143825a75d8403657053ab1dfc58b9a8d08e2099fbd935ccbaf2",
+    "picture/film/scenes/pending/scene.js": "e7c27227c0c6884f006be6bed8ff770e4546d7a5ab2b32389592d8f41ed874a7",
+    "picture/film/timing/anchors.js": "d57c1cee8ab4ae942ddb89e78464e9e3a15c6a34fc284589750ff2f809febedd",
+    "picture/film/timing/cues.js": "f59ddfecfa3d6fc8686543f0f59f755c596c9d785b3af248436d3661b980b34b",
+    "picture/film/timing/pace.js": "c66162253b23a4acfe74542b7c71bde82a0fd5d18f9ac808cb9840e8a68cbe66",
+    "picture/film/timing/pauses.js": "0894596cb6b60c92c2cea83572d03937a343e3ae16b7d58b2801bb1c899b2cdf",
     "picture/index.html": "497f9598f5b03e39295ba4f82d4cc00d7ca24cca56ac5f5533e5f16112a6e2ff"
   },
   "assets": [
     {
       "name": "ddwg-zh-uhd.mp4",
-      "bytes": 209008634,
-      "sha256": "b4b674ff04e6f6084f31f328dfd3d1710f7568e5e03265dd41136f7c29acc6bf"
+      "bytes": 203288865,
+      "sha256": "ea7c0c71f6f79ab2f30ee7ae36ad44d56734e8e86ccc4e2d8a509fb696982415"
     },
     {
       "name": "ddwg-zh-1080p-captioned.mp4",
-      "bytes": 127428917,
-      "sha256": "92dfd631ea02d9089d349944033cc71f8452074e003c72ffca3541487a547704"
+      "bytes": 124979085,
+      "sha256": "c91fa10563e322a3b1793212d94bc4abf869a02fa98dc8557f79c613f7a4f65e"
     },
     {
       "name": "ddwg-zh-uhd-uncaptioned.mp4",
-      "bytes": 179207647,
-      "sha256": "9a855fb27d0dbc2057136651fa6912077e5cec47ebab7bea04fbe19d9dd889fc"
+      "bytes": 175148769,
+      "sha256": "787d45ca59100e6740f5f29e580f36a1ba093bc3d17a766bd315d913b096e5c2"
     },
     {
       "name": "ddwg-zh-1080p-uncaptioned.mp4",
-      "bytes": 112960760,
-      "sha256": "506f72e53014480cd06a6bb8c128b86ce44e89aaf1014c5d4d09385c6452d571"
+      "bytes": 110527138,
+      "sha256": "0f49e010f807728749df61a21483d77790aee797a16933b2942b8edbb8e86b61"
     },
     {
       "name": "ddwg-zh.srt",
       "bytes": 44856,
-      "sha256": "b9ae90ca197ab958ca8ec4fde22fb78b308f9e381cc196501f77b750db965aee"
+      "sha256": "e81d1e4f2f2c78569e9dce901a026e511bf1b157a445785ede637fafc33f6c2a"
     },
     {
       "name": "ddwg-zh.vtt",
       "bytes": 43036,
-      "sha256": "ce679c7497855e930b6d7a3aaab56418d56537bd95dd42e3763deeb23fdbfc48"
+      "sha256": "0ec707fc1c9c97acb46a861d3fb1b7028e21f983a249d100d2b01193dada3005"
     },
     {
       "name": "ddwg-zh-transcript.md",
-      "bytes": 29468,
-      "sha256": "69e4761ee0e99d44d6bd084b41b6d40f9f3e798f403c579c024c5fe805291fdf"
+      "bytes": 29467,
+      "sha256": "1a45c6e84f595c479f325466406dd6ad3feb664d3f47c8ab1dbeafb0041f7202"
     },
     {
       "name": "ddwg-zh-cover.png",
@@ -98,48 +202,48 @@
     },
     {
       "name": "ddwg-zh-production-review.json",
-      "bytes": 24728,
-      "sha256": "b7a7c48cc39541a9267e82ab86dc40207015a785a28aa0e3d0e3d25189ff52c7"
+      "bytes": 25049,
+      "sha256": "38e04b82e4accb8f31ebbc631e7c4ba7c5cffecee6f977d336b040a57880e5b8"
     },
     {
       "name": "ddwg-zh-production-review.md",
-      "bytes": 30601,
-      "sha256": "c5c8932dc2dfc74723a379fd0e255a635b5be0639f590bf523cc8991e52748d2"
+      "bytes": 25555,
+      "sha256": "531566563cec9f10780dd821c4f07cd0cc2ab290de8b51981518dcc65352c72c"
     },
     {
       "name": "ddwg-en-uhd.mp4",
-      "bytes": 213478050,
-      "sha256": "164a4f4bd49dff107faa72199e9d2244305fba0162551890d5ead6910473494e"
+      "bytes": 206424556,
+      "sha256": "a4dace3ee9381dd8b1478c7c9539075a0ef97bbdfafd746d801c06a1ef11fa4b"
     },
     {
       "name": "ddwg-en-1080p-captioned.mp4",
-      "bytes": 129657200,
-      "sha256": "d9ecc6e335b6df4e33767e3958d45a688b299cb869359840e8a3ccff1beae50c"
+      "bytes": 126431964,
+      "sha256": "9b2031d5cb42fa58767d964ba017bf9b6fa19d2a6962746113e827397ca3b161"
     },
     {
       "name": "ddwg-en-uhd-uncaptioned.mp4",
-      "bytes": 188103275,
-      "sha256": "b77612575a839c3b9b7e0cfd76a2159bf4958b548af5e5835e7103fcf24b5018"
+      "bytes": 182830612,
+      "sha256": "041bd7a2d1f82db3a631166b30609b32fce28f51feb0d73ba7b99db33e1ef7cd"
     },
     {
       "name": "ddwg-en-1080p-uncaptioned.mp4",
-      "bytes": 117514595,
-      "sha256": "4c5631d5f00b2b6a938b825c689f12d63b5ce54266c56f30bb16330694daf5ca"
+      "bytes": 114221141,
+      "sha256": "4b614e3ad9b074d03c2df1e8512e41dcbe83e2b7d39dc15254ce36ebb0848bbf"
     },
     {
       "name": "ddwg-en.srt",
       "bytes": 55031,
-      "sha256": "6df7a281727f07fa08bffc768d3e5e101a242f8727ee6d72288d3848b85e9675"
+      "sha256": "f0d16fa85e5030970033f00bda86539a0c389596e3e2895e4660d3d8fc3dfbb3"
     },
     {
       "name": "ddwg-en.vtt",
       "bytes": 52435,
-      "sha256": "309ccb9e9a1d063d1c9f740ad5687ba553c67d40870adfe73e245c5608a851e4"
+      "sha256": "e5a339e5ccd72960b4aba50e49bb1491a48887dce03c247c32bbc10957475b33"
     },
     {
       "name": "ddwg-en-transcript.md",
       "bytes": 33299,
-      "sha256": "40dd306f20f2b42ad54e1f976f088c8d7b053832ca6380dee1d85947af2a7614"
+      "sha256": "a3579ccdee25f021bee95de119ce444d4b5dcd5711d4437a00ed305df83ef5ac"
     },
     {
       "name": "ddwg-en-cover.png",
@@ -148,18 +252,18 @@
     },
     {
       "name": "ddwg-en-production-review.json",
-      "bytes": 13265,
-      "sha256": "5d841ea038b3d213992c67b4f183ee28d7f1f6a798f5d2a74e0653e5754a0e3d"
+      "bytes": 12817,
+      "sha256": "e7781b9fb127f3263cef05a091612d915e6dd1d83015955a5e0fe27e9413be88"
     },
     {
       "name": "ddwg-en-production-review.md",
-      "bytes": 16894,
-      "sha256": "92f349ccd67d23e94cd52a18955a39f795489cc0beaf8a71826f39babe059ac6"
+      "bytes": 24232,
+      "sha256": "88e871580e1c92e559658677c896c1693b8b8f40848459dcecdf4b2e8da64856"
     },
     {
       "name": "SHA256SUMS",
       "bytes": 1772,
-      "sha256": "d4a173b4b8a51804c5aa92494be2a65df786a9ca9c45ceaee065ba5b6b3e6fcc"
+      "sha256": "f993feb5797f6150a602ae7833c234ef2e4cb44959e470261be7047dc1d2379b"
     }
   ]
 }

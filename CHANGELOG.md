@@ -6,6 +6,28 @@ All notable changes to the DDWG introduction films and their build are recorded 
 
 ### Changed
 
+- **The ETHOS pin is 0.3.0-beta.1** (OpenSpec Change `rebind-ethos-0-3-0-beta-1`). The toolchain moves to node 26.15.1, uv 0.14.0 and Vale 3.33.1, `uv.lock` and `package-lock.json` (including `puppeteer-core` 26.3.0) move to the latest stable releases, and `openspec/config.yaml` carries the new shared design rule on derived measures.
+
+## [2.1.0] - 2026-12-27
+
+### Changed
+
+- **The edition is rebuilt and delivered on filmkit 0.53.0** (OpenSpec Change
+  `deliver-the-declared-edition`). Both editions are narrated again from the landed takes with no
+  new synthesis, assembled, composed, rendered and packaged; `filmkit verify` passes every node.
+  Review round 1 scored the Chinese edition 96.2 and the English edition 98.7,
+  with every one of the twelve dimensions at 95 or more, each of 信, 达 and 雅
+  passing and no material or minor finding. Its 21 Chinese notes and 4 English notes are listed in the
+  published review records, `ddwg-zh-production-review.md` and `ddwg-en-production-review.md`.
+  The review is a model's judgment of the media and their measurements; human listening is a
+  separate acceptance.
+- **The film runs on filmkit 0.53.0 and its declared chapter places with the constraint solver**
+  (OpenSpec Change `adopt-filmkit-0-53-0`). `NOTICE` names filmkit 0.53.0 and `@lume/kiwi` 0.4.4,
+  the placer the declared scenes of `declare-the-boundaries-chapter` place with. The engine's
+  `check` node reports no finding, the build stages (`compose-picture`, `check`, `narrate`,
+  `assemble`, the picture stages and the picture gates) are recorded again on 0.53.0, and the
+  narration restates both editions from the landed takes with no new synthesis. `check-picture:zh`
+  and `check-picture:en` pass with `FILMKIT_PLACER=kiwi` (52,291 and 49,261 frames, 0 gated).
 - **The ETHOS pin is 0.2.0** (OpenSpec Change `ethos-0-2-0`). `.config/mise/config.toml`
   and `.config/mise/mise.lock` select the release through its GitHub pin with attestation provenance.
 - **The film runs on filmkit 0.49.1, and its picture modules import the engine's drawing library**
@@ -70,6 +92,10 @@ All notable changes to the DDWG introduction films and their build are recorded 
   3.12.16 and `mise run check` stopped at `uv sync` with "The requested interpreter resolved to
   Python 3.12.16, which is incompatible with the project's Python requirement". The flag leaves
   every command, the pin moves to 3.14.11, and the README and CONTRIBUTING commands drop it.
+- The declared chapter's weights table aligns its rows on one left edge, as `v2.0.0` had them:
+  its force marks share one 10 px cell and the table starts at the frame's left margin, where
+  review round 0 found each row centred as a whole and the name and note columns stepping by up
+  to 273 px between rows.
 
 ## [2.0.0] - 2026-12-11
 
@@ -254,7 +280,8 @@ All notable changes to the DDWG introduction films and their build are recorded 
 - ETHOS governance, with its portable proof projected into GitHub Actions.
 - The MIT License for the code and CC BY 4.0 for the films' content, with the third-party notices and the narrator's provenance in `NOTICE`.
 
-[Unreleased]: https://github.com/HengYangDS/data-department-work-guidelines-film/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/HengYangDS/data-department-work-guidelines-film/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/HengYangDS/data-department-work-guidelines-film/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/HengYangDS/data-department-work-guidelines-film/compare/v1.3.1...v2.0.0
 [1.3.1]: https://github.com/HengYangDS/data-department-work-guidelines-film/releases/tag/v1.3.1
 [1.3.0]: https://github.com/HengYangDS/data-department-work-guidelines-film/releases/tag/v1.3.0
