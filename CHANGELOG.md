@@ -4,6 +4,8 @@ All notable changes to the DDWG introduction films and their build are recorded 
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-26
+
 ### Changed
 
 - **The film runs on filmkit 0.53.0 and its declared chapter places with the constraint solver**
@@ -261,7 +263,8 @@ All notable changes to the DDWG introduction films and their build are recorded 
 - ETHOS governance, with its portable proof projected into GitHub Actions.
 - The MIT License for the code and CC BY 4.0 for the films' content, with the third-party notices and the narrator's provenance in `NOTICE`.
 
-[Unreleased]: https://github.com/HengYangDS/data-department-work-guidelines-film/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/HengYangDS/data-department-work-guidelines-film/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/HengYangDS/data-department-work-guidelines-film/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/HengYangDS/data-department-work-guidelines-film/compare/v1.3.1...v2.0.0
 [1.3.1]: https://github.com/HengYangDS/data-department-work-guidelines-film/releases/tag/v1.3.1
 [1.3.0]: https://github.com/HengYangDS/data-department-work-guidelines-film/releases/tag/v1.3.0
