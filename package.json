@@ -11,9 +11,9 @@
   "devDependencies": {
     "@lume/kiwi": "0.4.4",
     "@napi-rs/canvas": "1.2.1",
-    "@puppeteer/browsers": "3.3.3",
+    "@puppeteer/browsers": "3.3.1",
     "esbuild": "0.28.2",
     "prettier": "3.10.3",
-    "puppeteer-core": "26.3.0"
+    "puppeteer-core": "26.0.0"
   }
 }

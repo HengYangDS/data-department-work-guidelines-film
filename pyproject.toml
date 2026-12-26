@@ -20,15 +20,25 @@ prerelease = "disallow"
 exclude-newer = "24 hours"
 # The lock solves for every platform but win32, which the owner removed on 25 November 2026.
 environments = ["sys_platform != 'win32'"]
-# The engine's runtime packages at the versions filmkit 0.49.1 was released on, as its check asks.
+# The engine's runtime packages at the versions filmkit 0.53.0 was released on, as its check asks.
 constraint-dependencies = [
   "filelock==4.3.3",
+  "hf-xet==1.8.0",
   "httpcore2==2.18.0",
   "httpx2==2.18.0",
   "huggingface-hub==2.6.0",
   "idna==3.21",
+  "kernels==0.19.1",
+  "markdown-it-py==4.3.0",
+  "mlx==0.32.5",
+  "mlx-metal==0.32.5",
+  "pygments==2.21.0",
+  "pyyaml==6.0.4",
   "regex==2026.12.6",
+  "tqdm==4.70.1",
   "transformers==5.26.0",
+  "typer==0.29.3",
+  "urllib3==2.8.0",
 ]
 
 # The film engine, at the release whose tag the lock pins to its commit. The film needs 0.21.0 or
