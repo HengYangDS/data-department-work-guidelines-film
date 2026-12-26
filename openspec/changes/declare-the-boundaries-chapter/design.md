@@ -76,10 +76,13 @@ the kinds the film adds (`declared/kinds.js`), over the chapter's 20 thoughts, a
 at `v2.0.0`. At `fe66a42` the declaration holds 1,679 non-blank lines (84 a thought): 05 263, 06 360, 07 29,
 `build.js` 8, `ch07-risk.js` 284, `ch07-case.js` 271, `placer.js` 3, `kinds.js` 461.
 
-**The pin.** The trial runs on the engine Change's lane by path in `pyproject.toml` and `uv.lock`. The engine
-release that carries the declared form is cut only after the owner's choice; the final commit pins its tag and
-`tests/test_film.py::test_the_engine_is_the_release_the_lock_pins` passes again. The unchosen placer then leaves
-the engine and this film's dependencies.
+**The pin.** The trial ran on the engine Change's lane by path in `pyproject.toml` and `uv.lock`. The engine
+release that carries the declared form is v0.53.0 (tag `v0.53.0`, commit `df2e7f6d`, cut on 2026-12-26 after the
+owner's choice); commit `1f50ac4` pins its tag in `pyproject.toml` and `uv.lock`, drops `yoga-layout` from
+`package.json` and `package-lock.json`, and sets `declared/placer.js`'s default to `"kiwi"`.
+`tests/test_film.py::test_the_engine_is_the_release_the_lock_pins` passes and `mise run check` passes (ticket
+33906: npm test 35 pass, 7 skipped, 0 fail; pytest 15 passed). The unchosen placer left the engine in 0.53.0 (engine
+Change `keep-the-constraint-solver`) and left this film's dependencies in `1f50ac4`.
 
 ## Findings
 
@@ -172,7 +175,9 @@ separate pictures. The first comparison under both placers at the round-1 declar
 - The declaration makes the kinds file general for the film; the chapter measure counts all of it once.
 - A declared stage's picture differs from `v2.0.0` wherever the hand-set layout typed a position; the owner judges
   whether the declared chapter reads as well.
-- The provisional path pin leaves one film test red by design until the engine release is pinned.
+- The owner judged the chosen placer by delegating the choice (D-269, 2026-12-25 17:48:57 CST, 「按照你认为的最佳选择，并给出原因」)
+  and on 2026-12-26 said 「继续」 to finish the gates, records, the Yoga removal, the 0.53.0 release and this film's
+  pin. The lowest frames beside the release picture are in `build/evidence/declare-the-boundaries-chapter/frames-vs-release-final/`.
 
 ## Migration
 

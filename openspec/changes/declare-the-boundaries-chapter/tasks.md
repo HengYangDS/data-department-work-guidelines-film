@@ -36,8 +36,10 @@
 
 ## 5. After the owner's choice
 
-- [ ] 5.1 Pin the engine release that carries the declared form in `pyproject.toml` and `uv.lock`; drop the
+- [x] 5.1 Pin the engine release that carries the declared form in `pyproject.toml` and `uv.lock`; drop the
       unchosen placer's package from `package.json`. Done when `tests/test_film.py::test_the_engine_is_the_release_the_lock_pins`
-      passes and the full film check passes.
-- [ ] 5.2 Record the owner's judgement and the chosen placer in `design.md`, commit the final picture and archive
-      the Change only after the owner has chosen.
+      passes and the full film check passes. Commit `1f50ac4` pins v0.53.0 (`df2e7f6d`) and drops `yoga-layout`;
+      the pin test passes and `mise run check` passes (ticket 33906).
+- [x] 5.2 Record the owner's judgement and the chosen placer in `design.md`, commit the final picture and archive
+      the Change only after the owner has chosen. D-269 chose `kiwi`; the frames, the gates' pass and the 0.53.0 pin
+      are recorded in `design.md`.
