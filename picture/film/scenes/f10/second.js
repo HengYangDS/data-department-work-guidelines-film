@@ -127,7 +127,6 @@ export function secondShots(s, t, edge) {
     }
     g = shot(t, hypothesis, record);
     if (g > 0) {
-      timeline(g, g * alpha(t, record));
       person(g);
       nameText(hyp, HYP_X, HYP_Y[0], { align: "left", alpha: g * alpha(t, hypothesis) });
       nameText(obs, HYP_X, HYP_Y[1], { align: "left", alpha: g * alpha(t, refuting) });
@@ -135,7 +134,7 @@ export function secondShots(s, t, edge) {
     g = shot(t, record, edge(6));
     if (g > 0) {
       const kept = g * alpha(t, record);
-      timeline(g, g);
+      // The time line stands only while its name, 比对开始之前, is on screen (round-7 judge: a nameless baseline).
       nameText(hyp, HYP_X, HYP_Y[0], { align: "left", alpha: g });
       nameText(obs, HYP_X, HYP_Y[1], { align: "left", alpha: g });
       for (const y of HYP_Y)
