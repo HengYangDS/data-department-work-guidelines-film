@@ -209,7 +209,12 @@ export function firstShots(s, t, edge) {
         const has = (k) => keys.includes(k);
         const lead = g * alpha(t, change);
         // The critical path stands with the blocker that crosses it and the name that says so.
-        if (has("Blk")) line(PATH.left, PATH.y, PATH.right, PATH.y, { color: P.line, width: WEIGHT, alpha: lead });
+        if (has("Blk"))
+          line(PATH.left, PATH.y, PATH.right, PATH.y, {
+            color: P.line,
+            width: WEIGHT,
+            alpha: g * alpha(t, blocker),
+          });
         if (has("head")) nameText(head, headLeft, HEAD_Y, { align: "left", alpha: lead });
         if (has("checked")) {
           const must = g * alpha(t, checked);

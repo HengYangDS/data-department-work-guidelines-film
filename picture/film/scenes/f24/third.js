@@ -66,7 +66,11 @@ export function thirdShots(s, t, edge) {
           nameText(kindsText, kx, y + L(36, 48), { align: "left", alpha: lead, size: NOTE, color: P.ink });
         if (has("kinds")) link(kx, y, gx, y, { width: WEIGHT, alpha: lead, end: false });
         if (has("kinds") || has("practice") || has("g1") || has("n1"))
-          line(gx, y - gate, gx, y + gate, { color: P.ink, width: WEIGHT, alpha: lead });
+          line(gx, y - gate, gx, y + gate, {
+            color: P.ink,
+            width: WEIGHT,
+            alpha: has("kinds") || has("practice") ? lead : has("g1") ? g * arrive(t, grounds[1]) : g,
+          });
         if (has("practice")) {
           const p = g * arrive(t, practice);
           if (en) {

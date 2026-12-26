@@ -161,22 +161,23 @@ export function firstShots(s, t, edge) {
       g = shot(t, edge(2), edge(3));
     if (g > 0) {
       const lead = g * arrive(t, todayFile),
-        mid = PART_MID[1];
+        mid = PART_MID[1],
+        label = en ? depend : Math.max(todayFile, depend - 0.27);
       illustrative(lead);
       backtestCard(MARK_X - 56, mid - 36, 112, 72, {
-        alpha: g * arrive(t, todayFile),
+        alpha: g * arrive(t, label),
         name: 0,
         on: ramp(t, depend, Math.max(0.4, dependent - depend)),
         rise: 28,
       });
-      beats(t, MARK_X, mid, 70, [unavailable], { alpha: g * arrive(t, todayFile), color: P.unknown });
+      beats(t, MARK_X, mid, 70, [unavailable], { alpha: g * arrive(t, label), color: P.unknown });
       builtLabel(
         t,
         L(
           ["结果可能依赖模拟决策时还没有的信息"],
           ["Could make the result depend on information", "unavailable at the simulated decision"],
         ),
-        [en ? depend : Math.max(todayFile, depend - 0.27), unavailable],
+        [label, unavailable],
         TEXT_X,
         mid,
         { align: "left", alpha: g, size: LABEL },

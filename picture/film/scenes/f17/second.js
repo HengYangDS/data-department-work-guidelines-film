@@ -219,10 +219,11 @@ export function secondShots(s, t, edge) {
         }
         parts.forEach(([y0, y1], k) => {
           if (!rowKeys[k].some(has)) return;
-          const n = ROWS[k];
+          const n = ROWS[k],
+            a = g * arrive(t, [risk, impact, containment, options][k]);
           for (let r = 0; r < n; r++) {
             const ry = (y0 + y1) / 2 + (r - (n - 1) / 2) * 40;
-            line(1040, ry, r % 2 ? 1320 : 1460, ry, { color: P.ink, width: WEIGHT, alpha: lead * 0.3 });
+            line(1040, ry, r % 2 ? 1320 : 1460, ry, { color: P.ink, width: WEIGHT, alpha: a * 0.3 });
           }
         });
         for (const [key, name, y, word, kind] of rows) {

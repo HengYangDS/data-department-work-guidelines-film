@@ -127,7 +127,7 @@ export function secondShots(s, t, edge) {
     }
     g = shot(t, hypothesis, record);
     if (g > 0) {
-      timeline(g, g);
+      timeline(g, g * alpha(t, record));
       person(g);
       nameText(hyp, HYP_X, HYP_Y[0], { align: "left", alpha: g * alpha(t, hypothesis) });
       nameText(obs, HYP_X, HYP_Y[1], { align: "left", alpha: g * alpha(t, refuting) });

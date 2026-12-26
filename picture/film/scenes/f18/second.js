@@ -199,7 +199,7 @@ export function secondShots(s, t, edge) {
             [s1, s2, ["three", "s0", "s1"]],
             [s2, sending, ["s0", "s1", "s2"]],
             [sending, pages, ["s1", "s2", "send"]],
-            [pages, required, ["s2", "send", "analysis"]],
+            [pages, required, ["tile", "send", "analysis"]],
             [required, null, ["tile", "analysis", "required"]],
           ];
     shots.forEach(([from, to, keys]) => {

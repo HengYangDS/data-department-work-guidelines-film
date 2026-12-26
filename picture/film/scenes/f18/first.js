@@ -92,7 +92,11 @@ export function firstShots(s, t, edge) {
             has("ask") ? GAP_Y[3] - 38 : null,
           ].filter((v) => v !== null);
         if (stations.length > 1)
-          line(GAP_X, stations[0], GAP_X, stations[stations.length - 1], { color: P.line, width: WEIGHT, alpha: lead });
+          line(GAP_X, stations[0], GAP_X, stations[stations.length - 1], {
+            color: P.line,
+            width: WEIGHT,
+            alpha: g * arrive(t, gap),
+          });
         if (has("missing")) {
           ring(GAP_X, GAP_Y[0], { alpha: lead, r: 24 });
           nameText(L("决定性的事实或权限", "Decisive facts or authority"), GAP_X, GAP_Y[0] - 56, { alpha: lead });
