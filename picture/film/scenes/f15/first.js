@@ -16,10 +16,11 @@ import {
   personMark,
   pileMark,
   saidAt,
+  tile,
   trace,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
-import { box, line } from "filmkit/drawing/strokes.js";
+import { box, line, measure } from "filmkit/drawing/strokes.js";
 import { illustrative } from "../../framing/chapters.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
@@ -29,10 +30,12 @@ import { shot } from "../../timing/shots.js";
 import { ats, inkAgent, widest } from "./parts.js";
 
 const BOUND = { left: 810, right: 1110, top: 330, bottom: 520 },
-  RAIL = { left: 640, right: 1280, y: 586 },
   PERSON_Y = 664,
   KEEP_Y = 772,
   KEEP_GAP = L(47, 44),
+  CAP_Y = 562,
+  CAP_H = 56,
+  CAP_GAP = 28,
   SNAPSHOT = chartOf({ x0: 810, x1: 1110, axis: 380, cy: 320, sy: 0.32 }),
   CARD = { left: L(660, 690), right: L(1300, 1330), top: 262, bottom: 790 },
   TEXT_X = CARD.left + 40,
@@ -40,7 +43,7 @@ const BOUND = { left: 810, right: 1110, top: 330, bottom: 520 },
   AGENT_X = CARD.right + 90;
 
 export function firstShots(s, t, edge) {
-  // S0 — the Agent inside its delegated boundary, three ways up from people's rail, and what people keep in gold-ink.
+  // S0 — the Agent inside its delegated boundary, the three capacities people hold below it, and what people retain.
   {
     const [agent, boundary, extend, people, retain] = ats(s, [
         "agent",
@@ -52,17 +55,22 @@ export function firstShots(s, t, edge) {
       capacities = ats(s, ["investigate", "reason", "act"]),
       kept = ats(s, ["direction", "authorization", "decisions", "consequences"]),
       capNames = [L("调查", "Investigate"), L("推理", "Reason"), L("行动能力", "Act")],
-      ways = [
-        [RAIL.left, BOUND.left - 6, 425, "vh"],
-        [960, 960, BOUND.bottom + 6, null],
-        [RAIL.right, BOUND.right + 6, 425, "vh"],
-      ],
       keepNames = [
         L("方向", "Direction"),
         L("授权", "Authorization"),
         L("决定", "Decisions"),
         L("对后果的责任", "Responsibility for consequences"),
       ],
+      capW = capNames.map((v) => 40 + measure(v, NOTE)),
+      capTotal = capW.reduce((a, b) => a + b, 0) + CAP_GAP * (capNames.length - 1),
+      capX = capW.map(
+        (_, i) =>
+          960 -
+          capTotal / 2 +
+          capW.slice(0, i).reduce((a, b) => a + b, 0) +
+          CAP_GAP * i +
+          capW[i] / 2,
+      ),
       size = L(LABEL, NOTE),
       widths = keepNames.map((v) => widest(v, size)),
       total = widths.reduce((a, b) => a + b, 0) + KEEP_GAP * (keepNames.length - 1),
@@ -70,90 +78,80 @@ export function firstShots(s, t, edge) {
       draw = (g, keys) => {
         const has = (k) => keys.includes(k);
         illustrative(lead(g));
-        boundaryFrame(BOUND.left, BOUND.top, BOUND.right, BOUND.bottom, { alpha: g * arrive(t, boundary) });
-        inkAgent(960, 410, { alpha: lead(g), size: 1.2 });
-        if (has("A")) nameText(L("智能体", "Agents"), 960, 486, { alpha: lead(g) });
+        if (has("A") && has("B"))
+          boundaryFrame(BOUND.left, BOUND.top, BOUND.right, BOUND.bottom, {
+            alpha: g * arrive(t, boundary),
+          });
+        if (has("A")) {
+          inkAgent(960, 410, { alpha: lead(g), size: 1.2 });
+          nameText(L("智能体", "Agents"), 960, 486, { alpha: lead(g) });
+        }
         if (has("B"))
           nameText(L("委托的边界", "A delegated boundary"), 960, BOUND.top - 38, {
             alpha: g * arrive(t, boundary),
           });
-        line(RAIL.left, RAIL.y, RAIL.right, RAIL.y, {
-          color: P.line,
-          width: WEIGHT,
-          alpha: g * arrive(t, people),
-        });
         capNames.forEach((name, i) => {
-          const a = g * arrive(t, capacities[i]),
-            [x0, x1, y1, route] = ways[i];
-          link(x0, RAIL.y, x1, y1, { route, width: WEIGHT, alpha: a, draw: { t, at: capacities[i] } });
-          if (!has("C" + i)) return;
-          if (i === 1)
-            nameText(name, 974, (RAIL.y + BOUND.bottom) / 2, {
-              align: "left",
-              alpha: a,
-              size: NOTE,
+          if (has("C" + i))
+            tile(name, capX[i], CAP_Y, capW[i], g * arrive(t, capacities[i]), { h: CAP_H });
+        });
+        if (has("P")) {
+          const p = g * arrive(t, people);
+          personMark(960, PERSON_Y, { alpha: p });
+          nameText(L("人", "People"), 924, PERSON_Y, { align: "right", alpha: p });
+        }
+        if (keepNames.some((_, i) => has("K" + i))) {
+          line(960 - total / 2, KEEP_Y - 32, 960 + total / 2, KEEP_Y - 32, {
+            color: P.ink,
+            width: WEIGHT,
+            alpha: g * arrive(t, kept[0]),
+          });
+          let x = 960 - total / 2;
+          keepNames.forEach((name, i) => {
+            if (has("K" + i))
+              nameText(name, x, KEEP_Y, {
+                align: "left",
+                size,
+                alpha: g * arrive(t, kept[i]),
+              });
+            x += widths[i] + KEEP_GAP;
+          });
+          const keptLinkAt = Math.max(retain, kept[0]);
+          if (has("P"))
+            link(960, KEEP_Y - 32, 960, PERSON_Y + 28, {
+              color: P.ink,
+              width: WEIGHT,
+              alpha: g * arrive(t, keptLinkAt),
+              draw: { t, at: keptLinkAt },
+              end: false,
             });
-          else
-            nameText(name, i ? RAIL.right + 14 : RAIL.left - 14, 505, {
-              align: i ? "left" : "right",
-              alpha: a,
-              size: NOTE,
-            });
-        });
-        const p = g * arrive(t, people);
-        personMark(960, PERSON_Y, { alpha: p });
-        if (has("P")) nameText(L("人", "People"), 924, PERSON_Y, { align: "right", alpha: p });
-        link(960, PERSON_Y - 36, 960, RAIL.y + 4, { width: WEIGHT, alpha: p, end: false });
-        let x = 960 - total / 2;
-        keepNames.forEach((name, i) => {
-          if (has("K" + i))
-            nameText(name, x, KEEP_Y, {
-              align: "left",
-              size,
-              alpha: g * arrive(t, kept[i]),
-            });
-          x += widths[i] + KEEP_GAP;
-        });
-        const keptLinkAt = Math.max(retain, kept[0]);
-        line(960 - total / 2, KEEP_Y - 32, 960 + total / 2, KEEP_Y - 32, {
-          color: P.ink,
-          width: WEIGHT,
-          alpha: g * arrive(t, kept[0]),
-        });
-        link(960, KEEP_Y - 32, 960, PERSON_Y + 28, {
-          color: P.ink,
-          width: WEIGHT,
-          alpha: g * arrive(t, keptLinkAt),
-          draw: { t, at: keptLinkAt },
-          end: false,
-        });
+        }
       },
       shots = en
         ? [
             [null, agent, []],
             [agent, people, ["A"]],
             [people, capacities[0], ["A", "P"]],
-            [capacities[0], capacities[1], ["A", "P", "C0"]],
+            [capacities[0], capacities[1], ["P", "C0"]],
             [capacities[1], capacities[2], ["P", "C0", "C1"]],
-            [capacities[2], boundary, ["C0", "C1", "C2"]],
-            [boundary, kept[0], ["C1", "C2", "B"]],
-            [kept[0], kept[1], ["C2", "B", "K0"]],
-            [kept[1], kept[2], ["B", "K0", "K1"]],
-            [kept[2], kept[3], ["K0", "K1", "K2"]],
-            [kept[3], edge(1), ["K1", "K2", "K3"]],
+            [capacities[2], boundary, ["P", "C1", "C2"]],
+            [boundary, kept[0], ["A", "B", "P"]],
+            [kept[0], kept[1], ["P", "K0"]],
+            [kept[1], kept[2], ["P", "K0", "K1"]],
+            [kept[2], kept[3], ["P", "K1", "K2"]],
+            [kept[3], edge(1), ["P", "K2", "K3"]],
           ]
         : [
             [null, agent, []],
             [agent, boundary, ["A"]],
             [boundary, people, ["A", "B"]],
             [people, capacities[0], ["A", "B", "P"]],
-            [capacities[0], capacities[1], ["B", "P", "C0"]],
+            [capacities[0], capacities[1], ["P", "C0"]],
             [capacities[1], capacities[2], ["P", "C0", "C1"]],
-            [capacities[2], kept[0], ["C0", "C1", "C2"]],
-            [kept[0], kept[1], ["C1", "C2", "K0"]],
-            [kept[1], kept[2], ["C2", "K0", "K1"]],
-            [kept[2], kept[3], ["K0", "K1", "K2"]],
-            [kept[3], edge(1), ["K1", "K2", "K3"]],
+            [capacities[2], kept[0], ["P", "C1", "C2"]],
+            [kept[0], kept[1], ["P", "K0"]],
+            [kept[1], kept[2], ["P", "K0", "K1"]],
+            [kept[2], kept[3], ["P", "K1", "K2"]],
+            [kept[3], edge(1), ["P", "K2", "K3"]],
           ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);
@@ -232,13 +230,26 @@ export function firstShots(s, t, edge) {
         const card = g * arrive(t, cardAt),
           parts = delegationCard(CARD.left, CARD.right, CARD.top, CARD.bottom, card, { strip: 0 }),
           mid = (k) => (parts[k][0] + parts[k][1]) / 2;
-        personMark(RESEARCHER_X, 500, { alpha: g * arrive(t, researcher) });
-        if (has("researcher"))
+        if (has("researcher")) {
+          personMark(RESEARCHER_X, 500, { alpha: g * arrive(t, researcher) });
           nameText(L("研究员", "The researcher"), RESEARCHER_X, 566, { alpha: g * arrive(t, researcher) });
-        link(RESEARCHER_X + 40, 500, CARD.left - 8, 500, { width: WEIGHT, alpha: card, draw: { t, at: cardAt } });
-        link(CARD.right + 8, 500, AGENT_X - 34, 500, { width: WEIGHT, alpha: card, draw: { t, at: cardAt } });
-        inkAgent(AGENT_X, 500, { alpha: card });
-        if (has("agent")) nameText(L("智能体", ""), AGENT_X, 566, { alpha: card });
+          link(RESEARCHER_X + 40, 500, CARD.left - 8, 500, {
+            width: WEIGHT,
+            alpha: card,
+            draw: { t, at: cardAt },
+            end: false,
+          });
+        }
+        if (has("agent")) {
+          link(CARD.right + 8, 500, AGENT_X - 34, 500, {
+            width: WEIGHT,
+            alpha: card,
+            draw: { t, at: cardAt },
+            end: false,
+          });
+          inkAgent(AGENT_X, 500, { alpha: card });
+          nameText(L("智能体", "The Agent"), AGENT_X, 566, { alpha: card });
+        }
         if (has("cutoff"))
           nameText(L("按研究截止时点", "For the research cutoff"), TEXT_X, mid(0) - L(28, 40), {
             align: "left",

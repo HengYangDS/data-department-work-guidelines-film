@@ -241,14 +241,15 @@ export function secondShots(s, t, edge) {
             valign: "top",
           });
         });
-        link(ASK_AGENT_X + 26, 590, OPEN_X[0] - 24, STOP_Y, {
-          route: "hvh",
-          mid: L(470, 438),
-          width: WEIGHT,
-          alpha: g * arrive(t, five[0]),
-          draw: { t, at: five[0] },
-          end: false,
-        });
+        if (has("agent") && has("F0"))
+          link(ASK_AGENT_X + 26, 590, OPEN_X[0] - 24, STOP_Y, {
+            route: "hvh",
+            mid: L(470, 438),
+            width: WEIGHT,
+            alpha: g * arrive(t, five[0]),
+            draw: { t, at: five[0] },
+            end: false,
+          });
         if (has("undet"))
           nameText(L("无法确定", "Cannot be established"), OPEN_X[4] + 50, STOP_Y, {
             align: "left",
