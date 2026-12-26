@@ -16,7 +16,7 @@ import {
 } from "../../case/objects.js";
 import { ctx } from "../../canvas.js";
 import { link } from "../../drawing/links.js";
-import { box, line, measure, stroke } from "filmkit/drawing/strokes.js";
+import { box, line, measure } from "filmkit/drawing/strokes.js";
 import { check, cross } from "../../drawing/symbols.js";
 import { illustrative } from "../../framing/chapters.js";
 import { beats } from "../../naming/lists.js";
@@ -208,17 +208,8 @@ export function firstShots(s, t, edge) {
       draw = (g, keys) => {
         const has = (k) => keys.includes(k);
         const lead = g * alpha(t, change);
-        // The critical path and its stations stand as structure from the stage's first word.
-        line(PATH.left, PATH.y, PATH.right, PATH.y, { color: P.line, width: WEIGHT, alpha: lead });
-        stroke(
-          () => {
-            for (const x of [PATH.left + 40, PATH.left + 150, PATH.right - 130, PATH.right - 20]) {
-              ctx.moveTo(x, PATH.y - 14);
-              ctx.lineTo(x, PATH.y + 14);
-            }
-          },
-          { color: P.line, width: WEIGHT, alpha: lead },
-        );
+        // The critical path stands with the blocker that crosses it and the name that says so.
+        if (has("Blk")) line(PATH.left, PATH.y, PATH.right, PATH.y, { color: P.line, width: WEIGHT, alpha: lead });
         if (has("head")) nameText(head, headLeft, HEAD_Y, { align: "left", alpha: lead });
         if (has("checked")) {
           const must = g * alpha(t, checked);
