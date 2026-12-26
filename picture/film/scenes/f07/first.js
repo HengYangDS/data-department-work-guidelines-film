@@ -240,7 +240,7 @@ export function firstShots(s, t, edge) {
     g = shot(t, highWhat, edge(5));
     if (g > 0) {
       levels(t, g);
-      if (!en) levelName(t, g, 2, L("高风险档", "High risk"), high);
+      levelName(t, g, 2, L("高风险档", "High risk"), high);
       levelNote(
         t,
         s,
@@ -252,13 +252,10 @@ export function firstShots(s, t, edge) {
             "生产、资金、敏感数据、安全或合规、",
             "删除或覆盖、不可逆的操作，或者对外承诺",
           ],
-          [
-            "production, funds, sensitive data, security",
-            "or compliance, deletion or overwrite,",
-            "irreversibility, or an external commitment",
-          ],
+          "production, funds, sensitive data, security or compliance, deletion or overwrite, irreversibility, or an external commitment",
         ),
         "high-what",
+        en ? 800 : undefined,
       );
     }
   }

@@ -68,9 +68,8 @@ export function levels(t, g) {
 export function levelName(t, g, i, name, when) {
   nameText(name, NAME_X, mid(i), { align: "left", alpha: g * alpha(t, when) });
 }
-export function levelNote(t, s, g, kind, i, text, id) {
-  const width = noteW(kind),
-    lines = Array.isArray(text) ? text : wrapName(text, width, NOTE),
+export function levelNote(t, s, g, kind, i, text, id, width = noteW(kind)) {
+  const lines = Array.isArray(text) ? text : wrapName(text, width, NOTE),
     a = partTimes(s, id, lines).map((v) => g * arrive(t, v));
   if (kind === "must") force("must", MUST_X - 24, mid(i), 44, a[0]);
   nameText(text, kind === "must" ? MUST_X : WHAT_X, mid(i), {
