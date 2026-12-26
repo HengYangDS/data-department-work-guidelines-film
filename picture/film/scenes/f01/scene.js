@@ -340,7 +340,7 @@ scenes["01"] = function (s, t) {
   }
   if (shot(t, eachTime, edge(5))) {
     const a = arrive(t, shots[4].from),
-      ringIn = arrive(t, Math.min(eachTime, available)),
+      ringIn = arrive(t, Math.min(eachTime, available)) * arrive(t, eachTime),
       ringY = WIDE.top - 48 - 18;
     axes(WIDE, a);
     trace(WIDE.published(), { alpha: a });

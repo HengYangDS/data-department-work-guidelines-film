@@ -196,7 +196,11 @@ export function secondShots(s, t, edge) {
           // The spine and the ring's way join the ring to the title's rule: both stand only while all three do,
           // so no line hangs from a rule that has left or ends with no ring.
           if (has("title") && has("a0")) {
-            line(SPINE, LY + 330, SPINE, LY + 470, { color: P.line, width: WEIGHT, alpha: lead });
+            line(SPINE, LY + 330, SPINE, LY + 470, {
+              color: P.line,
+              width: WEIGHT,
+              alpha: lead * arrive(t, aims[0]),
+            });
             link(nx + 34, LY + 470, SPINE, LY + 470, {
               width: WEIGHT,
               alpha: g * arrive(t, aims[0]),

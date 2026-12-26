@@ -47,10 +47,10 @@ export function board(t, g) {
 export const CELL = { left: 580, top: 260, w: 760, h: 300 };
 /* Open rails and two open rules, not a closed box: a closed frame over the shot's names reads as a container whose
  * contents must fill half of it (the engine's underfilled container audit). */
-export function cellFrame(g) {
+export function cellFrame(g, low = g) {
   rails(CELL.left, CELL.left + CELL.w, CELL.top, CELL.top + CELL.h, g);
   line(CELL.left, CELL.top, CELL.left + CELL.w, CELL.top, { color: P.line, width: WEIGHT, alpha: g });
-  line(CELL.left, CELL.top + CELL.h, CELL.left + CELL.w, CELL.top + CELL.h, { color: P.line, width: WEIGHT, alpha: g });
+  line(CELL.left, CELL.top + CELL.h, CELL.left + CELL.w, CELL.top + CELL.h, { color: P.line, width: WEIGHT, alpha: low });
 }
 export function kind(t, g, i, colour, a) {
   const [x, top] = place(i);

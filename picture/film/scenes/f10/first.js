@@ -53,7 +53,8 @@ export function firstShots(s, t, edge) {
       const [vendor, isFact, factWith] = ats(s, ["vendor-date", "is-fact", "fact-with"]),
         x = 960,
         top = CELL.top;
-      cellFrame(g);
+      // The lower rule stands only once the qualifier beneath it is said, the first name within its reach.
+      cellFrame(g, g * alpha(t, factWith));
       nameText(KINDS[0], x, top + NAME_DY, {
         color: blend(P.ink, P.evidence, alpha(t, isFact)),
         alpha: g * alpha(t, isFact),
@@ -91,7 +92,7 @@ export function firstShots(s, t, edge) {
         ]),
         x = 960,
         top = CELL.top;
-      cellFrame(g);
+      cellFrame(g, g * alpha(t, refute));
       nameText(KINDS[1], x, top + NAME_DY, {
         color: blend(P.ink, P.unknown, alpha(t, isHypothesis)),
         alpha: g * alpha(t, isHypothesis),
@@ -138,7 +139,9 @@ export function firstShots(s, t, edge) {
     kinds2.forEach((when, k) => {
       const g = shot(t, k === 0 ? edge(3) : when, k < 3 ? kinds2[k + 1] : B);
       if (g <= 0) return;
-      const [x, y] = cell(k, g, alpha(t, when)),
+      // The kind's name and its statement arrive on the cut twice over: the first ramp is the cut's 0.2 share, the
+      // second holds the frame under the firm floor where the follower no longer reads the cut (round-6 gate).
+      const [x, y] = cell(k, g, alpha(t, when) * alpha(t, when)),
         // A two-line statement with the heading and the running head would be five names: the heading leaves as
         // the lines arrive, which come a fifth of a second after the kind so the heading's run stays whole.
         late = en && Array.isArray(OTHERS[k].statement);
@@ -149,14 +152,14 @@ export function firstShots(s, t, edge) {
       nameText(OTHERS[k].statement, x, y, {
         align: "center",
         color: P.ink,
-        alpha: g * alpha(t, when + (late ? 0.2 : 0)),
+        alpha: g * alpha(t, when + (late ? 0.2 : 0)) * alpha(t, when),
         size: NOTE,
       });
     });
     for (let k = 0; k < 4; k++) {
       const g = shot(t, B + k * pace, k < 3 ? B + (k + 1) * pace : edge(4));
       if (g <= 0) continue;
-      const [x, y] = cell(k, g, 1);
+      const [x, y] = cell(k, g, alpha(t, B + k * pace) * alpha(t, B + k * pace));
       nameText(heading, 960, CELL.top - 100, {
         alpha: g * alpha(t, headAt),
         size: NOTE,

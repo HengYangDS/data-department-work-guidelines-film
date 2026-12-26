@@ -123,7 +123,7 @@ export function secondShots(s, t, edge) {
         }
         if (has("pname"))
           nameText(
-            L("受影响工作的负责人", ["The person responsible", "for the affected work"]),
+            L("受影响工作的负责人", "The person responsible for the affected work"),
             px,
             L(py + 70, py + 86),
             { alpha: p },

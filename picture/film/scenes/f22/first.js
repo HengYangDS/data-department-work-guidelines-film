@@ -91,23 +91,24 @@ export function firstShots(s, t, edge) {
         }
         const top = ["i0", "i1", "i2", "i3"].some(has),
           low = ["i4", "i5", "i6"].some(has);
+        // Each bar arrives on the cut twice over (its own word's ramp squared), so it rises from the cut without a pop.
         if (top)
           line(ITEM_X[0][0], BAR_Y[0], ITEM_X[0][3], BAR_Y[0], {
             color: P.line,
             width: WEIGHT,
-            alpha: spine,
+            alpha: spine * arrive(t, asked[0]),
           });
         if (top && low)
           line(ITEM_X[1][1], BAR_Y[0], ITEM_X[1][1], BAR_Y[1], {
             color: P.line,
             width: WEIGHT,
-            alpha: spine,
+            alpha: spine * arrive(t, asked[4]),
           });
         if (low)
           line(ITEM_X[1][0], BAR_Y[1], ITEM_X[1][2], BAR_Y[1], {
             color: P.line,
             width: WEIGHT,
-            alpha: spine,
+            alpha: spine * arrive(t, asked[4]),
           });
         names.forEach((name, k) => {
           if (!has("i" + k)) return;
