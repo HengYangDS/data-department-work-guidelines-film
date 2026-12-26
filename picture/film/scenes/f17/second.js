@@ -192,7 +192,8 @@ export function secondShots(s, t, edge) {
       ]),
       [first, , last] = BOARD.cuts,
       cuts = [first, (first + last) / 2, last],
-      parts = [BOARD.top, ...cuts, BOARD.bottom].slice(0, -1).map((y, i, edges) => [y, edges[i + 1]]),
+      edges = [BOARD.top, ...cuts, BOARD.bottom],
+      parts = edges.slice(0, -1).map((y, i) => [y, edges[i + 1]]),
       PART_MID = parts.map(([y0, y1]) => (y0 + y1) / 2),
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
