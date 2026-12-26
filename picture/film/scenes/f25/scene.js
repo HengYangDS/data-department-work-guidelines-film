@@ -15,5 +15,5 @@ scenes["25"] = function (s, t) {
   firstShots(s, t, edge);
   secondShots(s, t, edge);
   thirdShots(s, t, edge);
-  fourthShots(s, t);
+  fourthShots(s, t, edge);
 };

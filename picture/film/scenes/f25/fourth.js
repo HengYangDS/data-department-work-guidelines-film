@@ -14,8 +14,7 @@ import { at } from "../../timing/anchors.js";
 import { shot } from "../../timing/shots.js";
 import { ats, soon } from "./parts.js";
 
-const OPEN = 1313.289,
-  CASE = L(
+const CASE = L(
     { x: [720, 1200, 960], y: [410, 410, 524], w: 290 },
     { x: [815, 1105, 670, 960, 1250], y: [410, 410, 524, 524, 524], w: 260 },
   ),
@@ -23,7 +22,7 @@ const OPEN = 1313.289,
   REP = { x: 960, repair: 670 },
   WAY_TOP = CASE.y.at(-1) + CASE_H / 2;
 
-export function fourthShots(s, t) {
+export function fourthShots(s, t, edge) {
   const [conflict, short, stall, should, repair, blame] = ats(s, [
       "conflict",
       "short",
@@ -109,7 +108,7 @@ export function fourthShots(s, t) {
           });
       }
       if (en && has("ph") && !has("c0"))
-        nameText("Five situations", 960, 340, { alpha: g * arrive(t, OPEN) });
+        nameText("Five situations", 960, 340, { alpha: g * arrive(t, edge(10)) });
       if (has("should")) {
         const wayAt = L(repair, conflict);
         link(REP.x, WAY_TOP, REP.x, REP.repair - L(40, 56), {
@@ -149,7 +148,7 @@ export function fourthShots(s, t) {
   }
   const shots = en
     ? [
-        [OPEN, repair, ["ph"]],
+        [edge(10), repair, ["ph"]],
         [repair, should, ["ph", "rule1", "should"]],
         [should, blame, ["rule1", "rule2", "should"]],
         [blame, conflict, ["rule1", "rule2", "should"]],
