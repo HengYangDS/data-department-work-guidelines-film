@@ -40,7 +40,6 @@ export function firstShots(s, t, edge) {
       CHAIN_X = L([1030, 1134, 1238, 1342, 1446, 1550], [1050, 1154, 1258, 1362, 1466, 1570]),
       ITEM_Y = TIME_Y - L(78, 62),
       TILE_H = L(64, 84),
-      STEM_TOP = ITEM_Y + TILE_H / 2,
       MUST_Y = TIME_Y - L(142, 136),
       FORM_FOOT = TIME_Y - L(170, 165),
       CHAIN_Y = TIME_Y - L(174, 170),
@@ -97,7 +96,6 @@ export function firstShots(s, t, edge) {
         ITEMS.forEach((name, i) => {
           if (!has("C" + i)) return;
           const a = g * alpha(t, items[i]);
-          line(ITEM_X[i], STEM_TOP, ITEM_X[i], TIME_Y - 4, { color: P.line, width: WEIGHT, alpha: a });
           tile(name, ITEM_X[i], ITEM_Y, 220, a, {
             edge: P.ink,
             h: TILE_H,
@@ -137,7 +135,7 @@ export function firstShots(s, t, edge) {
             draw: { t, at: skip },
             end: false,
           });
-          cross(CHAIN_X[1], CHAIN_Y - 48, 26, { alpha: g * later(t, skip, 0.4), width: WEIGHT });
+          cross(CHAIN_X[1], CHAIN_Y - 48, 26, { alpha: g * alpha(t, skip), width: WEIGHT });
           nameText(L("跳过任何一环", "Skip a link"), CHAIN_X[2] + 20, CHAIN_Y - 48, {
             align: "left",
             alpha: sk,
@@ -172,10 +170,12 @@ export function firstShots(s, t, edge) {
           [chain, skip, ["Fm", "Sh", "Ch"]],
           [skip, edge(2), ["Fm", "Ch", "Sk"]],
         ];
+    // S1 names none of the comparison's start, so its time line and gear are not drawn: the shot stands on its own
+    // tiles, form and chain, and the illustrative tag is framing.
     S1.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);
       if (g <= 0) return;
-      base(g);
+      illustrative(g);
       draw(g, keys);
     });
   }

@@ -123,8 +123,8 @@ export function thirdShots(s, t, edge) {
             [rest, r1, ["gear", "write", "head"]],
             [r1, r2, ["write", "head", "r0"]],
             [r2, r3, ["head", "r0", "r1"]],
-            [r3, whoDecided, ["who", "r0", "r1"]],
-            [whoDecided, edge(8), ["who", "r1", "r2"]],
+            [r3, whoDecided, ["head", "r0", "r1"]],
+            [whoDecided, edge(8), ["head", "who", "r2"]],
           ]
         : [
             [edge(7), containFirst, ["cond"]],
@@ -134,7 +134,7 @@ export function thirdShots(s, t, edge) {
             [rest, r1, ["write", "who", "head"]],
             [r1, r2, ["head", "r0", "who"]],
             [r2, r3, ["head", "r0", "r1"]],
-            [r3, edge(8), ["r0", "r1", "r2"]],
+            [r3, edge(8), ["head", "r1", "r2"]],
           ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);
@@ -256,20 +256,18 @@ export function thirdShots(s, t, edge) {
       ],
       width = (v) => Math.max(...[v].flat().map((w) => measure(w, NOTE))),
       head = L("不得", "Must not"),
-      wa = Math.max(...names.slice(0, 3).map(width)),
-      wb = Math.max(...names.slice(3).map(width)),
+      wmax = Math.max(...names.map(width)),
       hw = measure(head, LABEL),
-      gap = 60,
-      whole = hw + 16 + 8 + 22 + wa + gap + wb,
+      whole = hw + 16 + 8 + 22 + wmax,
       left = 960 - whole / 2,
       bar = left + hw + 16,
-      colA = bar + 30,
-      colB = colA + wa + gap,
+      col = bar + 30,
+      // Each item keeps its row, so no name moves at a cut; the two items shown at a time stand beside the bar.
       rows = L(
-        [y + 120, y + 164, y + 208, y + 120, y + 164],
-        [y + 130, y + 186.5, y + 243, y + 170, y + 243],
+        [y + 120, y + 164, y + 208, y + 252, y + 296],
+        [y + 130, y + 184, y + 240, y + 284, y + 328],
       ),
-      last = rows[2],
+      last = rows[4],
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
           lead = g * arrive(t, managers),
@@ -299,7 +297,7 @@ export function thirdShots(s, t, edge) {
         }
         [0, 1, 2, 3, 4].forEach((i) => {
           if (!has("i" + i)) return;
-          nameText(names[i], i < 3 ? colA : colB, rows[i], {
+          nameText(names[i], col, rows[i], {
             align: "left",
             alpha: g * arrive(t, items[i]),
             size: NOTE,
@@ -312,7 +310,7 @@ export function thirdShots(s, t, edge) {
             [protect, exposers, ["mgrs", "prot"]],
             [exposers, mustNot, ["mgrs", "expo"]],
             [mustNot, items[0], ["expo", "not"]],
-            [items[0], items[1], ["expo", "i0"]],
+            [items[0], items[1], ["not", "i0"]],
             [items[1], items[2], ["not", "i1"]],
             [items[2], items[3], ["not", "i2"]],
             [items[3], items[4], ["not", "i2", "i3"]],
@@ -327,7 +325,7 @@ export function thirdShots(s, t, edge) {
             [items[1], items[2], ["not", "i0", "i1"]],
             [items[2], items[3], ["not", "i1", "i2"]],
             [items[3], items[4], ["not", "i2", "i3"]],
-            [items[4], edge(10), ["i2", "i3", "i4"]],
+            [items[4], edge(10), ["not", "i3", "i4"]],
           ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);

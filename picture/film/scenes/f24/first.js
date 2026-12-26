@@ -199,14 +199,15 @@ export function firstShots(s, t, edge) {
         if (has("recorded"))
           nameText(L("都有记录", "Recorded"), 1170, 802, { alpha: g * arrive(t, recorded), color: P.evidence });
       },
+      // The rerun's card and its name stand through the sentence; the checks leave as the record's rows begin.
       shots = [
         [edge(1), passes, ["card"]],
         [passes, fields[0], ["card", "checks"]],
-        [fields[0], fields[1], ["checks", "f0"]],
-        [fields[1], fields[2], ["checks", "f0", "f1"]],
-        [fields[2], fields[3], ["checks", "f1", "f2"]],
-        [fields[3], recorded, ["checks", "f2", "f3"]],
-        [recorded, edge(2), ["checks", "f3", "recorded"]],
+        [fields[0], fields[1], ["card", "f0"]],
+        [fields[1], fields[2], ["card", "f0", "f1"]],
+        [fields[2], fields[3], ["card", "f1", "f2"]],
+        [fields[3], recorded, ["card", "f2", "f3"]],
+        [recorded, edge(2), ["card", "f3", "recorded"]],
       ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);

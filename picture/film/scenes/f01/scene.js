@@ -321,7 +321,6 @@ scenes["01"] = function (s, t) {
       bottom = under + 14;
     axes(WIDE, a);
     trace(WIDE.published(), { alpha: a });
-    nameText(L("回测", "Backtest"), 1440, 380, { alpha: arrive(t, simulates) });
     stroke(
       () => {
         for (const x of decX) {

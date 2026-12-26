@@ -12,6 +12,7 @@ import {
   backtestCard,
   balanceMark,
   documentMark,
+  gearMark,
   personMark,
   refusedName,
   ruleRow,
@@ -287,14 +288,19 @@ scenes["03"] = function (s, t) {
       arrive(t, decideFirst),
       { kind: "must", size: LABEL, width: 880 },
     );
-  /* S6 a · 智能体、工具或仓库里的文件：the agent and the file. */
+  /* S6 a · 智能体、工具或仓库里的文件：the agent, the tool and the file. */
   if (shot(t, shots[6].from, selfGrant)) {
     const agentName = L("智能体", "Agent"),
+      toolName = L("工具", "Tool"),
       fileName = L("文件", "File"),
       aw = measure(agentName, LABEL),
+      tw = measure(toolName, LABEL),
       fw = measure(fileName, LABEL),
-      left = 960 - (44 + 14 + aw + 24 + 46 + 14 + fw) / 2,
+      left = 960 - (44 + 14 + aw + 24 + 52 + 14 + tw + 24 + 46 + 14 + fw) / 2,
       y = 480,
+      toolAt = saidAt(s, "agents-files", toolName),
+      tooled = arrive(t, toolAt),
+      docLeft = left + 44 + 14 + aw + 24 + 52 + 14 + tw + 24,
       filed = arrive(t, at(s, "agents-files", { end: true }) - 0.4);
     agentMark(left + 22, y, { alpha: arrive(t, agentsFiles) });
     nameText(agentName, left + 58, y, {
@@ -302,8 +308,14 @@ scenes["03"] = function (s, t) {
       alpha: arrive(t, agentsFiles),
       size: LABEL,
     });
-    documentMark(left + 82 + aw, y - 30, 46, 60, { alpha: filed, rows: 2 });
-    nameText(fileName, left + 82 + aw + 60, y, {
+    gearMark(left + 44 + 14 + aw + 24 + 26, y, 20, { alpha: tooled });
+    nameText(toolName, left + 44 + 14 + aw + 24 + 52 + 14, y, {
+      align: "left",
+      alpha: tooled,
+      size: LABEL,
+    });
+    documentMark(docLeft, y - 30, 46, 60, { alpha: filed, rows: 2 });
+    nameText(fileName, docLeft + 60, y, {
       align: "left",
       alpha: filed,
       size: LABEL,

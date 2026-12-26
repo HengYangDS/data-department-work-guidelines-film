@@ -14,7 +14,7 @@ import { shot } from "../../timing/shots.js";
 import { cue } from "../../timing/cues.js";
 import { at } from "../../timing/anchors.js";
 import { blend } from "filmkit/drawing/colour.js";
-import { BOARD, OTHERS, alpha, ats, board, kind, place, widest } from "./parts.js";
+import { BOARD, CELL, KINDS, NAME_DY, OTHERS, alpha, ats, board, cellFrame, kind, widest } from "./parts.js";
 
 export function firstShots(s, t, edge) {
   // S0 — six kinds of statement, each named in its cell as it is said; then the rule that writing keeps them apart.
@@ -46,14 +46,18 @@ export function firstShots(s, t, edge) {
     }
   }
 
-  // S1 — the vendor's date is a fact, stated with its source, subject, time and scope.
+  // S1 — the vendor's date is a fact, stated with its source, subject, time and scope: the cell of the fact alone.
   {
     const g = shot(t, edge(1), edge(2));
     if (g > 0) {
       const [vendor, isFact, factWith] = ats(s, ["vendor-date", "is-fact", "fact-with"]),
-        [x, top] = place(0);
-      board(t, g);
-      kind(t, g, 0, blend(P.ink, P.evidence, alpha(t, isFact)), alpha(t, isFact));
+        x = 960,
+        top = CELL.top;
+      cellFrame(g);
+      nameText(KINDS[0], x, top + NAME_DY, {
+        color: blend(P.ink, P.evidence, alpha(t, isFact)),
+        alpha: g * alpha(t, isFact),
+      });
       nameText(
         L("供应商在哪一天重新发布了价格", "The date on which the vendor republished its prices"),
         x,
@@ -76,7 +80,7 @@ export function firstShots(s, t, edge) {
     }
   }
 
-  // S2 — the hindsight result is a hypothesis, stated with the observation that would refute it.
+  // S2 — the hindsight result is a hypothesis, stated with the observation that would refute it: its cell alone.
   {
     const g = shot(t, edge(2), edge(3));
     if (g > 0) {
@@ -85,9 +89,13 @@ export function firstShots(s, t, edge) {
           "is-hypothesis",
           "refute",
         ]),
-        [x, top] = place(1);
-      board(t, g);
-      kind(t, g, 1, blend(P.ink, P.unknown, alpha(t, isHypothesis)), alpha(t, isHypothesis));
+        x = 960,
+        top = CELL.top;
+      cellFrame(g);
+      nameText(KINDS[1], x, top + NAME_DY, {
+        color: blend(P.ink, P.unknown, alpha(t, isHypothesis)),
+        alpha: g * alpha(t, isHypothesis),
+      });
       nameText(
         L(
           "好结果来自事后才知道的数值",
@@ -123,11 +131,9 @@ export function firstShots(s, t, edge) {
       heading = L("要带上什么", "What to state"),
       headAt = en ? Math.max(edge(3), listed - 1.3) : listed;
     const cell = (k, g, a) => {
-      const j = k + 2,
-        [x, top] = place(j);
-      board(t, g);
-      kind(t, g, j, P.muted, a);
-      return [x, top + 100];
+      cellFrame(g);
+      nameText(KINDS[k + 2], 960, CELL.top + NAME_DY, { color: P.muted, alpha: g * a });
+      return [960, CELL.top + 100];
     };
     kinds2.forEach((when, k) => {
       const g = shot(t, k === 0 ? edge(3) : when, k < 3 ? kinds2[k + 1] : B);
@@ -136,7 +142,7 @@ export function firstShots(s, t, edge) {
         // A two-line statement with the heading and the running head would be five names: the heading leaves as
         // the lines arrive, which come a fifth of a second after the kind so the heading's run stays whole.
         late = en && Array.isArray(OTHERS[k].statement);
-      nameText(heading, 960, BOARD.top - 40, {
+      nameText(heading, 960, CELL.top - 100, {
         alpha: g * alpha(t, headAt) * (late ? 1 - ramp(t, when + 0.1, 0.12) : 1),
         size: NOTE,
       });
@@ -151,7 +157,7 @@ export function firstShots(s, t, edge) {
       const g = shot(t, B + k * pace, k < 3 ? B + (k + 1) * pace : edge(4));
       if (g <= 0) continue;
       const [x, y] = cell(k, g, 1);
-      nameText(heading, 960, BOARD.top - 40, {
+      nameText(heading, 960, CELL.top - 100, {
         alpha: g * alpha(t, headAt),
         size: NOTE,
       });

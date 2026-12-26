@@ -62,7 +62,7 @@ export function firstShots(s, t, edge) {
       crossAt = saidAt(s, "eight", L("抵消", "offset")),
       names = en
         ? [["Four conditions"], ["Three periodic reviews"], ["Eight hard risks"]]
-        : [["四种情形"], ["三类定期复盘，", "各自的目的都必须保留"], ["八种风险"]],
+        : [["四种情形"], ["三类定期复盘", "各自的目的都必须保留"], ["八种风险"]],
       step = labelSize(NOTE) * 1.3,
       ny = LIST_Y + 110,
       nyTop = LIST_Y + 110 + labelSize(NOTE) / 2 + 20,

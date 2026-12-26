@@ -93,27 +93,29 @@ export function fourthShots(s, t, edge) {
             { color: P.ink, width: WEIGHT, alpha: lead },
           );
         }
-        link(1020, ROWS[0], SPINE, ROWS[1], {
-          width: WEIGHT,
-          alpha: sc,
-          draw: { t, at: sameTier },
-          route: "hv",
-          end: false,
-        });
-        link(1020, ROWS[1], SPINE, ROWS[1], {
-          width: WEIGHT,
-          alpha: sc,
-          draw: { t, at: sameTier },
-          end: false,
-        });
-        link(SPINE, ROWS[1], 986, reading, {
-          width: WEIGHT,
-          alpha: sc,
-          draw: { t, at: sameTier + 0.2 },
-          route: "vh",
-        });
-        scaleMark(960, 636, 726, 5, { alpha: sc, lit: 2 });
+        // The tier's scale and the ways that lead to it stand only with the rule that names them: the quota and
+        // forced-distribution shots show the refusals alone (the scale's gold bar would also be a second role colour).
         if (has("must")) {
+          link(1020, ROWS[0], SPINE, ROWS[1], {
+            width: WEIGHT,
+            alpha: sc,
+            draw: { t, at: sameTier },
+            route: "hv",
+            end: false,
+          });
+          link(1020, ROWS[1], SPINE, ROWS[1], {
+            width: WEIGHT,
+            alpha: sc,
+            draw: { t, at: sameTier },
+            end: false,
+          });
+          link(SPINE, ROWS[1], 986, reading, {
+            width: WEIGHT,
+            alpha: sc,
+            draw: { t, at: sameTier + 0.2 },
+            route: "vh",
+          });
+          scaleMark(960, 636, 726, 5, { alpha: sc, lit: 2 });
           force("must", 960 - measure(must, NOTE) / 2 - 24, 766, 30, st);
           nameText(must, 960, 766, { alpha: st, size: NOTE });
         }

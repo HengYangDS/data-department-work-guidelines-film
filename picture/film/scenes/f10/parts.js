@@ -3,7 +3,7 @@
 
 import { ctx } from "../../canvas.js";
 import { WEIGHT, rails } from "../../case/objects.js";
-import { measure, stroke } from "filmkit/drawing/strokes.js";
+import { box, measure, stroke } from "filmkit/drawing/strokes.js";
 import { nameText } from "../../naming/names.js";
 import { LABEL, P } from "../../palette.js";
 import { L } from "filmkit/timeline.js";
@@ -41,6 +41,12 @@ export function board(t, g) {
     },
     { color: P.line, width: WEIGHT, alpha: g },
   );
+}
+/* One cell of the six kinds alone, closed, under its kind's name: the form of the sentences that name one kind (or
+ * the four that follow). The six-cell board is drawn and named only in its own sentence. */
+export const CELL = { left: 580, top: 260, w: 760, h: 300 };
+export function cellFrame(g) {
+  box(CELL.left, CELL.top, CELL.w, CELL.h, { stroke: P.line, width: WEIGHT, alpha: g, radius: 8 });
 }
 export function kind(t, g, i, colour, a) {
   const [x, top] = place(i);

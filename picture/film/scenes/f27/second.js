@@ -407,8 +407,9 @@ export function secondShots(s, t, edge) {
           nameText(L("在本职级之内", "Within the member’s grade"), 1060, ROW.c - L(104, 95), { alpha: lead });
           line(860, ROW.c - L(74, 49), 1260, ROW.c - L(74, 49), { color: P.ink, width: WEIGHT, alpha: lead });
         }
-        const er = g * arrive(t, everyReq),
-          eq = g * arrive(t, eachReq);
+        // A row's boxes stand only while its question is named: the C row leaves with the C letter and its name.
+        const er = (has("C") || has("cname")) && g * arrive(t, everyReq),
+          eq = (has("B") || has("own")) && g * arrive(t, eachReq);
         for (const [y, a] of [
           [ROW.c, er],
           [ROW.b, eq],
@@ -437,9 +438,10 @@ export function secondShots(s, t, edge) {
             { color: P.evidence, width: WEIGHT, alpha: a },
           );
         }
-        SLOT_X.forEach((x, i) =>
-          personMark(x + 62, ROW.b - 6, { alpha: g * later(t, ownJudgment, 0.15 * i), size: 0.55 }),
-        );
+        if (eq > 0)
+          SLOT_X.forEach((x, i) =>
+            personMark(x + 62, ROW.b - 6, { alpha: g * later(t, ownJudgment, 0.15 * i), size: 0.55 }),
+          );
         if (has("C")) nameText("C", ASK_X, ROW.c, { alpha: c });
         if (has("B")) nameText("B", ASK_X, ROW.b, { alpha: b });
         if (has("C") && has("B") && c >= 1 && b >= 1)
