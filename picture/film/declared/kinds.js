@@ -5,7 +5,14 @@
  * marks they name. */
 
 import { defineKind } from "filmkit/layout/kinds.js";
-import { along, box as drawBox, dot as drawDot, labelSize, line as drawLine, measure } from "filmkit/drawing/strokes.js";
+import {
+  along,
+  box as drawBox,
+  dot as drawDot,
+  labelSize,
+  line as drawLine,
+  measure,
+} from "filmkit/drawing/strokes.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { LABEL, P } from "../palette.js";
 import { nameText, wholeOf, wrapName } from "../naming/names.js";
@@ -25,7 +32,12 @@ import {
   sealMark,
   stopMark,
 } from "../case/signs.js";
-import { force as drawForce, neededRing, rails as drawRails, rules as drawRules } from "../case/forms.js";
+import {
+  force as drawForce,
+  neededRing,
+  rails as drawRails,
+  rules as drawRules,
+} from "../case/forms.js";
 import { link as drawLink } from "../drawing/links.js";
 import { check, cross } from "../drawing/symbols.js";
 import { illustrative } from "../framing/chapters.js";
@@ -82,7 +94,8 @@ defineKind("phrase", {
     if (props.centred !== undefined) o.centred = props.centred;
     if (props.wholeLines !== undefined) o.wholeLines = props.wholeLines;
     if (props.color !== undefined) o.color = props.color;
-    if (props.rule) builtRule(env.t, env.s, props.spans, x, y, { ...o, kind: props.rule, bar: props.bar });
+    if (props.rule)
+      builtRule(env.t, env.s, props.spans, x, y, { ...o, kind: props.rule, bar: props.bar });
     else builtNote(env.t, env.s, props.spans, x, y, o);
   },
 });
@@ -148,7 +161,10 @@ defineKind("ring", {
     return { w: 2 * r, h: 2 * r };
   },
   draw: (props, box, env) =>
-    neededRing(box.x + box.w / 2, box.y + box.h / 2, { r: props.r ?? 20, alpha: alphaOf(props, env) }),
+    neededRing(box.x + box.w / 2, box.y + box.h / 2, {
+      r: props.r ?? 20,
+      alpha: alphaOf(props, env),
+    }),
 });
 
 /* A document or a record: the page's size plus its outline's stroke; `rows` rules its lines. */
@@ -274,20 +290,19 @@ defineKind("tile", {
       shell = (props.shell ?? props.alpha ?? 1) * env.q,
       gold = props.gold ?? 0,
       ink = props.ink ?? 0;
+    const edge = (stroke, width, alpha) =>
+      drawBox(box.x, box.y, box.w, box.h, { stroke, width, alpha, radius: 8 });
     drawBox(box.x, box.y, box.w, box.h, { fill: P.row, alpha: shell, radius: 8 });
     // The grey outline stays under the ink and gold strokes: fading it as they rise dropped it under the ink audit's
     // firm line in one frame while the gold stroke it was trading with was already firm.
-    drawBox(box.x, box.y, box.w, box.h, { stroke: P.line, width: WEIGHT, alpha: shell, radius: 8 });
-    if (ink > 0)
-      drawBox(box.x, box.y, box.w, box.h, { stroke: P.ink, width: WEIGHT, alpha: a * ink, radius: 8 });
-    if (gold > 0)
-      drawBox(box.x, box.y, box.w, box.h, {
-        stroke: P.authority,
-        width: WEIGHT + 2.5 * (props.beat ?? 0),
-        alpha: a * gold,
-        radius: 8,
-      });
-    nameText(props.text, box.x + box.w / 2, box.y + box.h / 2, { alpha: a, size: NOTE, set: "tiers" });
+    edge(P.line, WEIGHT, shell);
+    if (ink > 0) edge(P.ink, WEIGHT, a * ink);
+    if (gold > 0) edge(P.authority, WEIGHT + 2.5 * (props.beat ?? 0), a * gold);
+    nameText(props.text, box.x + box.w / 2, box.y + box.h / 2, {
+      alpha: a,
+      size: NOTE,
+      set: "tiers",
+    });
   },
 });
 
@@ -318,21 +333,31 @@ defineKind("rails", {
   draw(props, box, env) {
     const boxes = props.around.map((id) => env.boxes[id]),
       pad = props.pad ?? {},
-      left = props.w === undefined ? Math.min(...boxes.map((b) => b.x)) - (pad.x ?? 0) : env.frame.axis - props.w / 2,
-      right = props.w === undefined ? Math.max(...boxes.map((b) => b.x + b.w)) + (pad.x ?? 0) : env.frame.axis + props.w / 2,
+      left =
+        props.w === undefined
+          ? Math.min(...boxes.map((b) => b.x)) - (pad.x ?? 0)
+          : env.frame.axis - props.w / 2,
+      right =
+        props.w === undefined
+          ? Math.max(...boxes.map((b) => b.x + b.w)) + (pad.x ?? 0)
+          : env.frame.axis + props.w / 2,
       top = Math.min(...boxes.map((b) => b.y)) - (pad.top ?? 0),
       bottom = Math.max(...boxes.map((b) => b.y + b.h)) + (pad.bottom ?? 0),
       a = alphaOf(props, env);
     drawRails(left, right, top, bottom, a, props.inner ?? [], { role: props.role ?? null });
-    if (props.rules?.length) drawRules(left, right, props.rules.map((id) => env.boxes[id].y), a);
+    const line = { color: P.line, width: WEIGHT, alpha: a };
+    if (props.rules?.length) {
+      const ys = props.rules.map((id) => env.boxes[id].y);
+      drawRules(left, right, ys, a);
+    }
     for (const id of props.ticks ?? []) {
       const b = env.boxes[id];
-      drawLine(left, b.y + b.h / 2, left + 12, b.y + b.h / 2, { color: P.line, width: WEIGHT, alpha: a });
+      drawLine(left, b.y + b.h / 2, left + 12, b.y + b.h / 2, line);
     }
-    if (props.cross) drawLine(left, (top + bottom) / 2, right, (top + bottom) / 2, { color: P.line, width: WEIGHT, alpha: a });
+    if (props.cross) drawLine(left, (top + bottom) / 2, right, (top + bottom) / 2, line);
     for (const share of props.bars ?? []) {
       const y = top + (bottom - top) * share;
-      drawLine(left + 20, y, right - 20, y, { color: P.line, width: WEIGHT, alpha: a });
+      drawLine(left + 20, y, right - 20, y, line);
     }
   },
 });
@@ -353,7 +378,13 @@ defineKind("refusedPlate", {
   measure: (props) => ({ w: props.w ?? 320, h: props.h ?? 64 }),
   draw(props, box, env) {
     const a = alphaOf(props, env);
-    drawBox(box.x, box.y, box.w, box.h, { fill: P.row, stroke: P.line, width: WEIGHT, alpha: a, radius: 8 });
+    drawBox(box.x, box.y, box.w, box.h, {
+      fill: P.row,
+      stroke: P.line,
+      width: WEIGHT,
+      alpha: a,
+      radius: 8,
+    });
     refusedName(props.text, box.x + box.w / 2, box.y + box.h / 2, { alpha: a, size: NOTE });
   },
 });
@@ -364,12 +395,18 @@ defineKind("refused", {
     const size = props.size ?? NOTE,
       lines = wrapName(props.text, props.width ?? width, size);
     return {
-      w: Math.max(...lines.map((line) => measure(line, size))) + 16 + Math.min(26, labelSize(size) * 0.9),
+      w:
+        Math.max(...lines.map((line) => measure(line, size))) +
+        16 +
+        Math.min(26, labelSize(size) * 0.9),
       h: blockHeight(lines.length, size),
     };
   },
   draw: (props, box, env) =>
-    refusedName(props.text, box.x + box.w / 2, box.y + box.h / 2, { alpha: alphaOf(props, env), size: props.size ?? NOTE }),
+    refusedName(props.text, box.x + box.w / 2, box.y + box.h / 2, {
+      alpha: alphaOf(props, env),
+      size: props.size ?? NOTE,
+    }),
 });
 
 /* A boxed name: a plate `w` by `h` with its name centred in it (the six boundaries' grid). */
@@ -414,16 +451,23 @@ defineKind("linedPhrase", {
     let y = box.y;
     for (const parts of props.lines) {
       const lines = growTexts(parts, Infinity, size);
-      builtNote(env.t, env.s, [props.id ?? "lined", parts], box.x + box.w / 2, y + (props.centred === false ? 0 : h1 / 2), {
-        size,
-        align: "center",
-        valign: "middle",
-        width: Infinity,
-        centred: true,
-        wholeLines: false,
-        whole,
-        alpha: a,
-      });
+      builtNote(
+        env.t,
+        env.s,
+        [props.id ?? "lined", parts],
+        box.x + box.w / 2,
+        y + (props.centred === false ? 0 : h1 / 2),
+        {
+          size,
+          align: "center",
+          valign: "middle",
+          width: Infinity,
+          centred: true,
+          wholeLines: false,
+          whole,
+          alpha: a,
+        },
+      );
       y += step * lines.length;
     }
   },
@@ -457,16 +501,15 @@ defineKind("track", {
 /* A relation drawn by the film's link between two placed marks: its ends are points of the marks' boxes (their centres,
  * or the side named by `fromSide`/`toSide`, moved `fromGap`/`toGap` beyond it), and its route, flow and draw come from
  * the film's own link. */
-const sideOf = (box, side) =>
-  side === "top"
-    ? { x: box.x + box.w / 2, y: box.y }
-    : side === "bottom"
-      ? { x: box.x + box.w / 2, y: box.y + box.h }
-      : side === "left"
-        ? { x: box.x, y: box.y + box.h / 2 }
-        : side === "right"
-          ? { x: box.x + box.w, y: box.y + box.h / 2 }
-          : { x: box.x + box.w / 2, y: box.y + box.h / 2 };
+const sideOf = (box, side) => {
+  const cx = box.x + box.w / 2,
+    cy = box.y + box.h / 2;
+  if (side === "top") return { x: cx, y: box.y };
+  if (side === "bottom") return { x: cx, y: box.y + box.h };
+  if (side === "left") return { x: box.x, y: cy };
+  if (side === "right") return { x: box.x + box.w, y: cy };
+  return { x: cx, y: cy };
+};
 const outOf = (box, side, gap = 0) => {
   const point = sideOf(box, side);
   if (!gap) return point;
@@ -497,14 +540,18 @@ defineKind("way", {
     });
     if (props.cross) {
       // The cross on the way at `share` of its length, from the route's own corners.
-      const kind = props.route ?? (Math.abs(a.x - b.x) < 0.5 || Math.abs(a.y - b.y) < 0.5 ? "straight" : "vhv"),
+      const kind =
+          props.route ??
+          (Math.abs(a.x - b.x) < 0.5 || Math.abs(a.y - b.y) < 0.5 ? "straight" : "vhv"),
         m = props.mid ?? (kind === "vhv" ? (a.y + b.y) / 2 : (a.x + b.x) / 2),
+        p = [a.x, a.y],
+        q = [b.x, b.y],
         corners = {
-          straight: [[a.x, a.y], [b.x, b.y]],
-          vhv: [[a.x, a.y], [a.x, m], [b.x, m], [b.x, b.y]],
-          hvh: [[a.x, a.y], [m, a.y], [m, b.y], [b.x, b.y]],
-          vh: [[a.x, a.y], [a.x, b.y], [b.x, b.y]],
-          hv: [[a.x, a.y], [b.x, a.y], [b.x, b.y]],
+          straight: [p, q],
+          vhv: [p, [a.x, m], [b.x, m], q],
+          hvh: [p, [m, a.y], [m, b.y], q],
+          vh: [p, [a.x, b.y], q],
+          hv: [p, [b.x, a.y], q],
         }[kind],
         [px, py] = along(corners, props.cross.share).point;
       cross(px, py, props.cross.size ?? 24, { alpha: alphaOf(props, env), width: WEIGHT });

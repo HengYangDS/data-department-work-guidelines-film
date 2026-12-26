@@ -24,7 +24,11 @@ export function weightsStage(s, t) {
   const [words, weights, ...rest] = ids(s, ["guide-words", "weights", "must", "should", "may"]),
     lead = Math.max(opens(t, s), arrive(t, words)),
     rows = [
-      ["must", L("必须和不得", "Must and must not"), [["must-q", L("不容偏离", "Allow no departure")]]],
+      [
+        "must",
+        L("必须和不得", "Must and must not"),
+        [["must-q", L("不容偏离", "Allow no departure")]],
+      ],
       [
         "should",
         L("应当和不应当", "Should and should not"),
@@ -33,7 +37,11 @@ export function weightsStage(s, t) {
           ["should-q", L("讲明理由可以偏离", "A stated reason allows departure")],
         ],
       ],
-      ["may", L("可以", "May"), [["may-q", L("把选择留给负责的人", "Leaves the choice to the responsible person")]]],
+      [
+        "may",
+        L("可以", "May"),
+        [["may-q", L("把选择留给负责的人", "Leaves the choice to the responsible person")]],
+      ],
     ],
     cells = rows.map(([kind, name, notes], i) => {
       const a = listArrive(t, rest, i);
@@ -41,10 +49,17 @@ export function weightsStage(s, t) {
         `w-row-${i}`,
         [
           { id: `w-force-${i}`, kind: "force", rule: kind, h: 44, alpha: a },
-          word(`w-name-${i}`, name, { align: "left", set: "weights", alpha: a, cell: NOTE_X - WEIGHT_X }),
+          word(`w-name-${i}`, name, {
+            align: "left",
+            set: "weights",
+            alpha: a,
+            cell: NOTE_X - WEIGHT_X,
+          }),
           column(
             `w-notes-${i}`,
-            notes.map(([id, v]) => word(`w-${id}`, v, { align: "left", size: NOTE, alpha: arrive(t, at(s, id)) })),
+            notes.map(([id, v]) =>
+              word(`w-${id}`, v, { align: "left", size: NOTE, alpha: arrive(t, at(s, id)) }),
+            ),
             { gap: 8, align: "start" },
           ),
         ],
@@ -53,7 +68,13 @@ export function weightsStage(s, t) {
     }),
     table = column(
       "w-table",
-      [cells[0], { id: "w-rule-0", kind: "divider", w: 1000, alpha: ruleInk(listArrive(t, rest, 1)) }, cells[1], { id: "w-rule-1", kind: "divider", w: 1000, alpha: ruleInk(listArrive(t, rest, 2)) }, cells[2]],
+      [
+        cells[0],
+        { id: "w-rule-0", kind: "divider", w: 1000, alpha: ruleInk(listArrive(t, rest, 1)) },
+        cells[1],
+        { id: "w-rule-1", kind: "divider", w: 1000, alpha: ruleInk(listArrive(t, rest, 2)) },
+        cells[2],
+      ],
       { gap: 28, align: "center" },
     );
   return {
@@ -64,13 +85,30 @@ export function weightsStage(s, t) {
           "w-head",
           [
             word("w-title", L("指南的用语", "The guidelines’ words"), { alpha: arrive(t, words) }),
-            word("w-sub", L("三种分量", "Three weights"), { size: NOTE, alpha: arrive(t, weights) }),
+            word("w-sub", L("三种分量", "Three weights"), {
+              size: NOTE,
+              alpha: arrive(t, weights),
+            }),
           ],
           { gap: 12, align: "center" },
         ),
-        column("w-frame", [table, { id: "w-rails", kind: "rails", around: leaves([table]), w: 1040, pad: { top: 30, bottom: 30 }, alpha: lead }], {
-          align: "center",
-        }),
+        column(
+          "w-frame",
+          [
+            table,
+            {
+              id: "w-rails",
+              kind: "rails",
+              around: leaves([table]),
+              w: 1040,
+              pad: { top: 30, bottom: 30 },
+              alpha: lead,
+            },
+          ],
+          {
+            align: "center",
+          },
+        ),
       ],
       { gap: 44, align: "center", y: "centre" },
     ),
@@ -96,7 +134,10 @@ export function formStage(s, t) {
         word("f-title", L("风险决定的是形式", "Risk determines the form"), { alpha: lead }),
         word("f-not-duty", L("不决定义务是否存在", "not whether the duty exists"), {
           size: NOTE,
-          alpha: arrive(t, saidAt(s, "not-duty", L("不决定义务是否存在", "not whether the duty exists"))),
+          alpha: arrive(
+            t,
+            saidAt(s, "not-duty", L("不决定义务是否存在", "not whether the duty exists")),
+          ),
         }),
       ],
       { gap: 30, align: "center", y: "centre" },
@@ -120,7 +161,10 @@ const LEVELS = [
       ["局部、", "可逆、", "没有对外承诺的工作"],
       ["local, ", "reversible work ", "without an ", "external commitment"],
     ),
-    L(["在一次清楚的交流里", "讲明结论、", "依据和行动"], ["its conclusion, ", "basis and action ", "must be stated ", "in one clear exchange"]),
+    L(
+      ["在一次清楚的交流里", "讲明结论、", "依据和行动"],
+      ["its conclusion, ", "basis and action ", "must be stated ", "in one clear exchange"],
+    ),
   ],
   [
     L("标准档", "Standard"),
@@ -130,18 +174,50 @@ const LEVELS = [
     ),
     L(
       ["在现有的工作记录里", "写下问题、", "方案、", "执行路径和验收"],
-      ["the problem, ", "options, ", "execution path ", "and acceptance ", "must be recorded ", "in the existing ", "work record"],
+      [
+        "the problem, ",
+        "options, ",
+        "execution path ",
+        "and acceptance ",
+        "must be recorded ",
+        "in the existing ",
+        "work record",
+      ],
     ),
   ],
   [
     L("高风险档", "High risk"),
     L(
-      ["生产、", "资金、", "敏感数据、", "安全或合规、", "删除或覆盖、", "不可逆的操作，", "或者对外承诺"],
-      ["production, ", "funds, ", "sensitive data, ", "security or compliance, ", "deletion or overwrite, ", "irreversibility, ", "or an external commitment"],
+      [
+        "生产、",
+        "资金、",
+        "敏感数据、",
+        "安全或合规、",
+        "删除或覆盖、",
+        "不可逆的操作，",
+        "或者对外承诺",
+      ],
+      [
+        "production, ",
+        "funds, ",
+        "sensitive data, ",
+        "security or compliance, ",
+        "deletion or overwrite, ",
+        "irreversibility, ",
+        "or an external commitment",
+      ],
     ),
     L(
       ["书面决定和明确授权、", "回滚或降级的办法、", "独立评审，", "以及人的验收"],
-      ["a written decision ", "and explicit ", "authorization, ", "a rollback or ", "degradation path, ", "independent review, ", "and human acceptance"],
+      [
+        "a written decision ",
+        "and explicit ",
+        "authorization, ",
+        "a rollback or ",
+        "degradation path, ",
+        "independent review, ",
+        "and human acceptance",
+      ],
     ),
   ],
 ];
@@ -154,7 +230,12 @@ export function levelsStage(s, t) {
       row(
         `lv-row-${i}`,
         [
-          word(`lv-name-${i}`, name, { align: "left", set: "levels", alpha: arrive(t, named[i]), cell: WHAT_X - NAME_X }),
+          word(`lv-name-${i}`, name, {
+            align: "left",
+            set: "levels",
+            alpha: arrive(t, named[i]),
+            cell: WHAT_X - NAME_X,
+          }),
           phrase(`lv-what-${i}`, [`${["low", "std", "high"][i]}-what`, what], {
             align: "left",
             valign: "middle",
@@ -178,7 +259,13 @@ export function levelsStage(s, t) {
     // drew them: one mark with the rails and the heading, and the frame's balanced mass while the first row builds.
     table = column(
       "lv-table",
-      [rows[0], { id: "lv-rule-0", kind: "space", h: 0 }, rows[1], { id: "lv-rule-1", kind: "space", h: 0 }, rows[2]],
+      [
+        rows[0],
+        { id: "lv-rule-0", kind: "space", h: 0 },
+        rows[1],
+        { id: "lv-rule-1", kind: "space", h: 0 },
+        rows[2],
+      ],
       { gap: 28, align: "center" },
     );
   return {
@@ -265,20 +352,33 @@ export function reviewStage(s, t) {
               "rv-actual",
               [
                 "actual",
-                L(["实际的事实、", "推理、", "改动和证据"], ["the actual facts, ", "reasoning, ", "changes and evidence"]),
+                L(
+                  ["实际的事实、", "推理、", "改动和证据"],
+                  ["the actual facts, ", "reasoning, ", "changes and evidence"],
+                ),
               ],
               { align: "center", valign: "middle" },
             ),
           ],
           { gap: 20, align: "center" },
         ),
-        { id: "rv-own", kind: "refused", text: L("作者或智能体自己的说法", "The author’s or Agent’s own account"), size: NOTE, alpha: arrive(t, own) },
+        {
+          id: "rv-own",
+          kind: "refused",
+          text: L("作者或智能体自己的说法", "The author’s or Agent’s own account"),
+          size: NOTE,
+          alpha: arrive(t, own),
+        },
         who,
         row(
           "rv-cannot",
           [
             { id: "rv-cannot-bar", kind: "force", rule: "must", h: 36, alpha: cannot },
-            word("rv-cannot-w", L("作者不能兼任", "The author cannot fill that role"), { align: "left", alpha: cannot, size: NOTE }),
+            word("rv-cannot-w", L("作者不能兼任", "The author cannot fill that role"), {
+              align: "left",
+              alpha: cannot,
+              size: NOTE,
+            }),
           ],
           { gap: 20, align: "center" },
         ),
@@ -286,7 +386,11 @@ export function reviewStage(s, t) {
           "rv-checks",
           [
             { id: "rv-check", kind: "check", s: 30, color: P.evidence, alpha: checked },
-            word("rv-checks-w", L("技术检查支持评审", "Technical checks support review"), { align: "left", alpha: checked, size: NOTE }),
+            word("rv-checks-w", L("技术检查支持评审", "Technical checks support review"), {
+              align: "left",
+              alpha: checked,
+              size: NOTE,
+            }),
           ],
           { gap: 24, align: "center" },
         ),
@@ -294,7 +398,10 @@ export function reviewStage(s, t) {
           "rv-replace",
           [
             "replace-not",
-            L(["不能取代判断、", "授权和人的验收"], ["replace neither judgment, ", "authorization ", "nor human acceptance"]),
+            L(
+              ["不能取代判断、", "授权和人的验收"],
+              ["replace neither judgment, ", "authorization ", "nor human acceptance"],
+            ),
           ],
           { align: "center", valign: "middle", color: P.muted },
         ),
@@ -306,12 +413,25 @@ export function reviewStage(s, t) {
       "07rv",
       [
         title,
-        column("rv-frame", [set, { id: "rv-rails", kind: "rails", around: leaves([set]), w: 1080, pad: { top: 30, bottom: 30 }, alpha: lead }], {
-          align: "center",
-        }),
+        column(
+          "rv-frame",
+          [
+            set,
+            {
+              id: "rv-rails",
+              kind: "rails",
+              around: leaves([set]),
+              w: 1080,
+              pad: { top: 30, bottom: 30 },
+              alpha: lead,
+            },
+          ],
+          {
+            align: "center",
+          },
+        ),
       ],
       { gap: 36, align: "center", y: "centre" },
     ),
   };
 }
-

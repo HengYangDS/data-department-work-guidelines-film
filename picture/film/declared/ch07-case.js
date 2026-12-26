@@ -51,7 +51,13 @@ export function lowCallStage(s, t) {
     rule = phrase(
       "lc-rule",
       [
-        ["clear", L(["事实、", "范围、", "归属、", "证据和验收，"], ["facts, ", "scope, ", "ownership, ", "evidence ", "and acceptance "])],
+        [
+          "clear",
+          L(
+            ["事实、", "范围、", "归属、", "证据和验收，"],
+            ["facts, ", "scope, ", "ownership, ", "evidence ", "and acceptance "],
+          ),
+        ],
         ["must-clear", L(["都必须讲清楚"], ["must remain clear"])],
       ],
       { rule: "must", align: "center", width: 900 },
@@ -60,10 +66,26 @@ export function lowCallStage(s, t) {
   return {
     root: column(
       "07lc",
-      [column("lc-frame", [...inner, { id: "lc-rails", kind: "rails", around: leaves(inner), w: 1040, pad: { top: 30, bottom: 30 }, alpha: lead }], {
-        gap: 60,
-        align: "center",
-      })],
+      [
+        column(
+          "lc-frame",
+          [
+            ...inner,
+            {
+              id: "lc-rails",
+              kind: "rails",
+              around: leaves(inner),
+              w: 1040,
+              pad: { top: 30, bottom: 30 },
+              alpha: lead,
+            },
+          ],
+          {
+            gap: 60,
+            align: "center",
+          },
+        ),
+      ],
       { align: "center", y: "centre" },
     ),
   };
@@ -98,7 +120,18 @@ export function caseTierStage(s, t) {
       "ct-cardblock",
       [
         { id: "ct-tag", kind: "tag", alpha: lead },
-        { id: "ct-card", kind: "card", w: CASE_W, h: 140, name: 0, on: 1, dashed: 1, rise: 70, illustrative: true, alpha: lead },
+        {
+          id: "ct-card",
+          kind: "card",
+          w: CASE_W,
+          h: 140,
+          name: 0,
+          on: 1,
+          dashed: 1,
+          rise: 70,
+          illustrative: true,
+          alpha: lead,
+        },
         word("ct-name", L("这项任务", "This task"), { align: "center", cell: CASE_W, alpha: lead }),
       ],
       { gap: 16, align: "end" },
@@ -119,8 +152,13 @@ export function caseTierStage(s, t) {
         },
         column(
           "ct-reasons",
-          [L("跨了角色", "Crosses roles"), L("有实质的不确定", "Carries material uncertainty")].map((name, i) =>
-            word(`ct-reason-${i}`, name, { size: NOTE, set: "reasons", alpha: listArrive(t, reasons, i) }),
+          [L("跨了角色", "Crosses roles"), L("有实质的不确定", "Carries material uncertainty")].map(
+            (name, i) =>
+              word(`ct-reason-${i}`, name, {
+                size: NOTE,
+                set: "reasons",
+                alpha: listArrive(t, reasons, i),
+              }),
           ),
           { gap: 8, align: "center" },
         ),
@@ -135,7 +173,10 @@ export function caseTierStage(s, t) {
           [
             L("只决定一份内部报告的内容", "Decides only what an internal report contains"),
             L("不动用资金", "Moves no funds"),
-            L("不触及高风险档列出的其他情形", "Touches none of the other situations listed for high risk"),
+            L(
+              "不触及高风险档列出的其他情形",
+              "Touches none of the other situations listed for high risk",
+            ),
           ].map((name, i) =>
             word(`ct-not-high-${i}`, name, {
               width: L(Infinity, 520),
@@ -163,15 +204,29 @@ export function caseTierStage(s, t) {
       "07ct",
       [
         { id: "ct-lead", kind: "space", h: 28 },
-        row("07ct-row", [cardBlock, column("ct-tiers", [stdBlock, highBlock], { gap: 70, align: "center" })], {
-          gap: L(90, 155),
-          align: "center",
-        }),
+        row(
+          "07ct-row",
+          [cardBlock, column("ct-tiers", [stdBlock, highBlock], { gap: 70, align: "center" })],
+          {
+            gap: L(90, 155),
+            align: "center",
+          },
+        ),
       ],
       { align: "center", y: "centre" },
     ),
     links: [
-      { id: "ct-to-std", kind: "way", from: "ct-card", fromSide: "right", to: "ct-std", toSide: "left", route: "hvh", alpha: set, draw: { t, at: standard } },
+      {
+        id: "ct-to-std",
+        kind: "way",
+        from: "ct-card",
+        fromSide: "right",
+        to: "ct-std",
+        toSide: "left",
+        route: "hvh",
+        alpha: set,
+        draw: { t, at: standard },
+      },
       {
         id: "ct-to-high",
         kind: "way",
@@ -210,7 +265,12 @@ export function sixStage(s, t) {
         "recheck",
         L(
           ["在重大决定或风险变化时", "重新核对事实、方案和权限"],
-          ["recheck facts, ", "options and authority ", "at material decisions ", "or changed risk"],
+          [
+            "recheck facts, ",
+            "options and authority ",
+            "at material decisions ",
+            "or changed risk",
+          ],
         ),
       ],
       ["verify-end", L(["结束时核验"], ["verify at the end"])],
@@ -226,7 +286,12 @@ export function sixStage(s, t) {
   const noteOf = ([id, parts], i) =>
     Array.isArray(parts[0])
       ? { id: `sx-note-${id}`, kind: "linedPhrase", id, lines: parts, alpha: 1 }
-      : phrase(`sx-note-${id}`, [id, parts], { alpha: 1, centred: true, wholeLines: false, width: noteWidth(i) });
+      : phrase(`sx-note-${id}`, [id, parts], {
+          alpha: 1,
+          centred: true,
+          wholeLines: false,
+          width: noteWidth(i),
+        });
   return {
     root: column(
       "07sx",
@@ -273,13 +338,24 @@ export function sixStage(s, t) {
           ],
           { gap: 16, align: "center" },
         ),
-        { id: "sx-rail", kind: "track", around: [0, 1, 2, 3].map((i) => `sx-dot-${i}`), pad: 47, force: "must", forceH: 44, alpha: arrive(t, points[0]) },
+        {
+          id: "sx-rail",
+          kind: "track",
+          around: [0, 1, 2, 3].map((i) => `sx-dot-${i}`),
+          pad: 47,
+          force: "must",
+          forceH: 44,
+          alpha: arrive(t, points[0]),
+        },
         row(
           "sx-points",
           points.map((when, i) =>
             column(
               `sx-point-${i}`,
-              [{ id: `sx-dot-${i}`, kind: "dot", r: 13, alpha: arrive(t, noteStart(i)) }, noteOf(notes[i], i)],
+              [
+                { id: `sx-dot-${i}`, kind: "dot", r: 13, alpha: arrive(t, noteStart(i)) },
+                noteOf(notes[i], i),
+              ],
               { gap: 12, align: "center" },
             ),
           ),
