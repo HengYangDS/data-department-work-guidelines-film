@@ -251,9 +251,11 @@ export function secondShots(s, t, edge) {
           });
         }
         const gateIn = g * alpha(t, fitAt);
-        box(886, GATE_Y - 6, 148, 12, { fill: P.ink, alpha: gateIn, radius: 3 });
-        force("must", 1066, GATE_Y, L(32, 60), gateIn);
-        if (has("fit")) nameText(gateName, 1090, GATE_Y, { align: "left", alpha: gateIn, size: NOTE });
+        if (has("fit")) {
+          box(886, GATE_Y - 6, 148, 12, { fill: P.ink, alpha: gateIn, radius: 3 });
+          force("must", 1066, GATE_Y, L(32, 60), gateIn);
+          nameText(gateName, 1090, GATE_Y, { align: "left", alpha: gateIn, size: NOTE });
+        }
         pathAt.forEach((when, i) => {
           if (!has("p" + i)) return;
           const a = g * alpha(t, when);
@@ -270,7 +272,11 @@ export function secondShots(s, t, edge) {
       };
     run.forEach(([when], i) => {
       const g = shot(t, when, i < run.length - 1 ? run[i + 1][0] : edge(6));
-      if (g > 0) draw(g, run.slice(Math.max(0, i - 2), i + 1).map((v) => v[1]));
+      if (g <= 0) return;
+      const keys = run.slice(Math.max(0, i - 2), i + 1).map((v) => v[1]);
+      // The gate keeps its name in the window to the end; the oldest path tile gives way to it.
+      if (i === run.length - 1 && !keys.includes("fit")) keys.splice(0, 1, "fit");
+      draw(g, keys);
     });
   }
 
@@ -358,11 +364,12 @@ export function secondShots(s, t, edge) {
           const a = g * alpha(t, truthAt),
             rx = sx + 182,
             ry = GRID_SEAL_Y - 60;
-          link(sx + 44, GRID_SEAL_Y, sx + 176, GRID_SEAL_Y, {
-            width: WEIGHT,
-            alpha: a,
-            draw: { t, at: truthAt },
-          });
+          if (has("designation"))
+            link(sx + 44, GRID_SEAL_Y, sx + 176, GRID_SEAL_Y, {
+              width: WEIGHT,
+              alpha: a,
+              draw: { t, at: truthAt },
+            });
           // The record in ink, so the seal's gold stays the frame's one role colour.
           box(rx, ry, 96, 120, { fill: P.row, stroke: P.ink, width: WEIGHT, alpha: a, radius: 6 });
           for (let i = 0; i < 3; i++) {
