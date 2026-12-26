@@ -392,8 +392,7 @@ scenes["01"] = function (s, t) {
     nameText(L("能够解释", "Explained"), 1060, 386, {
       alpha: arrive(t, explained),
     });
-    nameText(L("经得起核查", "Checked"), 1182, 476, {
-      align: "left",
+    nameText(L("经得起核查", "Checked"), 1108, 512, {
       alpha: arrive(t, checked),
     });
     nameText(L("明确的限度", "Clear limits"), 1292, 436, {

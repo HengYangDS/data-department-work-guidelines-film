@@ -171,16 +171,17 @@ export function secondShots(s, t, edge) {
     });
   }
 
-  // S6 — the aim of learning, the next failure and its three aims.
+  // S6 — the aim of learning, the next failure and its three aims. The aims take turns in one tile slot: its box
+  // stands from the first aim on, so a cut swaps the aim's name without a mark leaping across the frame.
   {
     const [purpose, next] = ats(s, ["purpose", "next"]),
       aims = ats(s, ["earlier", "easier", "less-rescue"]),
-      enter = [aims[0], soon(s, aims[1], aims[0], 0.9), aims[2]],
-      rule = [440, AIM_X[2] + AIM_W / 2],
+      slotX = AIM_X[1],
+      rule = [440, slotX + AIM_W / 2],
       nx = 470,
       pieces = en
-        ? [["Earlier"], ["Judge it more easily"], ["Need less manual rescue"]]
-        : [["更早被发现"], ["更容易判断"], ["更少依赖人工补救"]],
+        ? ["Earlier", "Judge it more easily", "Need less manual rescue"]
+        : ["更早被发现", "更容易判断", "更少依赖人工补救"],
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
           lead = g * arrive(t, purpose);
@@ -202,13 +203,8 @@ export function secondShots(s, t, edge) {
           });
         ["a0", "a1", "a2"].forEach((k, i) => {
           if (!has(k)) return;
-          const a = g * arrive(t, enter[i]);
-          tile([], AIM_X[i], LY + 470, AIM_W, a, { edge: P.ink });
-          let x = AIM_X[i] - measure(pieces[i].join(""), NOTE) / 2;
-          pieces[i].forEach((piece) => {
-            nameText(piece, x, LY + 470, { align: "left", alpha: a, size: NOTE });
-            x += measure(piece, NOTE);
-          });
+          tile([], slotX, LY + 470, AIM_W, i === 0 ? g * arrive(t, aims[0]) : g, { edge: P.ink });
+          nameText(pieces[i], slotX, LY + 470, { alpha: g * arrive(t, aims[i]), size: NOTE });
         });
       },
       shots = [

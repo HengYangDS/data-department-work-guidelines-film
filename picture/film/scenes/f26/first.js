@@ -183,7 +183,7 @@ export function firstShots(s, t, edge) {
           nameText(L("这位成员", "This member"), 760, 668, { alpha: m, size: NOTE });
         }
         if (has("did"))
-          nameText(L("做过的事", "what the member did"), 1062, 668, { alpha: m, size: NOTE, color: P.muted });
+          nameText(L("做过的事", "What the member did"), 1062, 668, { alpha: m, size: NOTE, color: P.muted });
         if (has("member")) {
           pileMark(1010, 570, 104, 74, 3, { alpha: m });
           link(796, 560, 1010, 604, { width: WEIGHT, alpha: lead });

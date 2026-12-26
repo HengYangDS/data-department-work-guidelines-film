@@ -209,12 +209,13 @@ scenes["08"] = function (s, t) {
   // S2 — using the result for investment decisions is a later, separate use decision, high risk, outside this task.
   {
     const [use, later, funds, high, outside] = ats(s, [
-      "use",
-      "later",
-      "funds",
-      "high",
-      "outside",
-    ]);
+        "use",
+        "later",
+        "funds",
+        "high",
+        "outside",
+      ]),
+      resultAt = saidAt(s, "use", L("结果", "The result"));
     let g = shot(t, edge(2), later);
     if (g > 0) {
       box(760 + USE_DX, 300, 400, 140, {
@@ -232,6 +233,9 @@ scenes["08"] = function (s, t) {
       });
       illustrative(g);
       link(960 + USE_DX, 422, 960 + USE_DX, 592, { width: WEIGHT, alpha: g });
+      nameText(L("结果", "The result"), 960 + USE_DX, 276, {
+        alpha: g * arrive(t, resultAt),
+      });
       nameText(
         L("把结果用于投资决策", "Using the result for investment decisions"),
         984 + USE_DX,

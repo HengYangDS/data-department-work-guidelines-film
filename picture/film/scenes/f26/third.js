@@ -178,7 +178,7 @@ export function thirdShots(s, t, edge) {
         if (has("op")) {
           const op = g * arrive(t, onePeriod);
           scaleMark(FLOW.periods[1], SH - 28, SH + 28, 5, { alpha: op, lit: 1, tick: 10 });
-          nameText(L("一个时期", "One period"), FLOW.periods[1], SH - 44, { alpha: op });
+          nameText(L("一个时期", "One period"), FLOW.periods[1], SH - 64, { alpha: op });
           link(FLOW.periods[1] + 24, SH, FLOW.grade, FLOW.y + 134, {
             width: WEIGHT,
             alpha: op,
