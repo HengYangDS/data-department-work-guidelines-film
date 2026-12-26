@@ -433,26 +433,25 @@ scenes["09"] = function (s, t) {
         open = g * arrive(t, window),
         mid = (WINDOW[0] + WINDOW[1]) / 2;
       rails(240, 1720, 270, 820, g);
-      if (!en) {
-        tile("", DECISION.x, DECISION.y, DECISION.w, g, {
-          h: 96,
-          size: LABEL,
-          edge: P.authority,
-        });
-        nameText(decisionName, DECISION.x, DECISION.y, {
-          alpha: g,
-          size: LABEL,
-        });
-      }
+      tile("", DECISION.x, DECISION.y, DECISION.w, g, {
+        h: 96,
+        size: LABEL,
+        edge: P.authority,
+      });
+      nameText(decisionName, DECISION.x, DECISION.y, {
+        alpha: g,
+        size: LABEL,
+      });
       line(TIME_X[0], TIME_Y, TIME_X[1], TIME_Y, {
         color: P.line,
         width: WEIGHT,
         alpha: due,
       });
-      nameText(L("期限", "Its deadline"), TIME_X[0] - 20, TIME_Y, {
-        align: "right",
-        alpha: due,
-      });
+      if (!en)
+        nameText(L("期限", "Its deadline"), TIME_X[0] - 20, TIME_Y, {
+          align: "right",
+          alpha: due,
+        });
       line(WINDOW[0], TIME_Y, WINDOW[1], TIME_Y, {
         color: P.authority,
         width: WEIGHT * 2,
