@@ -4,6 +4,10 @@ All notable changes to the DDWG introduction films and their build are recorded 
 
 ## [Unreleased]
 
+### Changed
+
+- **The ETHOS pin is 0.3.0-beta.1** (OpenSpec Change `rebind-ethos-0-3-0-beta-1`). The toolchain moves to node 26.15.1, uv 0.14.0 and Vale 3.33.1, `uv.lock` and `package-lock.json` (including `puppeteer-core` 26.3.0) move to the latest stable releases, and `openspec/config.yaml` carries the new shared design rule on derived measures.
+
 ## [2.1.0] - 2026-12-27
 
 ### Changed
