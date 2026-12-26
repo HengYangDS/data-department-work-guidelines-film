@@ -163,7 +163,7 @@ scenes["06"] = function (s, t) {
         alpha: open,
         size: NOTE,
       });
-      FOUR_AT.forEach(([x, y]) => neededRing(x, y + 50, { alpha: open }));
+      FOUR_AT.slice(0, 2).forEach(([x, y]) => neededRing(x, y + 50, { alpha: open }));
     }
     // Who must stop: the members and their Agents.
     g = shot(t, members, stop);
