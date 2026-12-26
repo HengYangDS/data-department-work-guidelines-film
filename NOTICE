@@ -34,8 +34,9 @@ THIRD-PARTY SOFTWARE AND MODELS
 The repository includes no third-party code. The build installs the following under
 their own licenses, which the licenses above do not cover:
 
-- filmkit 0.49.1, the film engine, from https://github.com/HengYangDS/filmkit, under the
+- filmkit 0.53.0, the film engine, from https://github.com/HengYangDS/filmkit, under the
   MIT License;
+- @lume/kiwi 0.4.4, from npm, under the MIT License, which the declared scenes place with;
 - puppeteer-core 26.0.0 and @puppeteer/browsers 3.3.1, from npm, under the Apache
   License 2.0, and @napi-rs/canvas 1.2.1, from npm, under the MIT License, which runs
   the composition's modules on the engine's headless runtime;
