@@ -170,19 +170,21 @@ export function secondShots(s, t, edge) {
         L("什么观察会改变判断", "What later observation would change the judgment"),
       ],
       ys = [360, 450, 540, 630, 720],
-      frame = (g) => {
+      // The rail is structure; a tick stands only beside the name it marks (round-6 judge: four nameless ticks).
+      frame = (g, tick = -1, tickA = g) => {
         const lead = g * alpha(t, bounded);
         force("must", 960 - widest(rule, NOTE) / 2 - 24, 250, 36, lead);
         nameText(rule, 960, 250, { alpha: lead, size: NOTE });
         rails(520, 1400, 300, 790, g);
-        for (const y of ys) line(520, y, 534, y, { color: P.line, width: WEIGHT, alpha: g });
+        if (tick >= 0) line(520, ys[tick], 534, ys[tick], { color: P.line, width: WEIGHT, alpha: tickA });
       };
     let g = shot(t, edge(6), parts[0]);
     if (g > 0) frame(g);
     parts.forEach((when, i) => {
       g = shot(t, when, i < 4 ? parts[i + 1] : edge(7));
       if (g <= 0) return;
-      frame(g);
+      // The tick arrives on its word's cut ramp, so it rises from the cut without a pop.
+      frame(g, i, g * alpha(t, when));
       nameText(names[i], 960, ys[i], { alpha: g * alpha(t, when) });
     });
   }

@@ -78,10 +78,10 @@ export const GRID = {
 export const colAt = (k, six) =>
   arriveAt(k < 3 ? six : COLUMN_MID) + 0.15 + 0.25 * (k % 3);
 
-export function columns(alpha) {
+export function columns(alpha, from = 0, to = 6) {
   stroke(
     () => {
-      for (let k = 0; k <= 6; k++) {
+      for (let k = from; k <= to; k++) {
         ctx.moveTo(GRID.left + k * PITCH, GRID.top);
         ctx.lineTo(GRID.left + k * PITCH, k % 6 ? GRID.base - 10 : GRID.bottom);
       }

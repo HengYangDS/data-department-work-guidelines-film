@@ -259,7 +259,8 @@ scenes["02"] = function (s, t) {
     g = shot(t, six, COLUMN_MID);
     if (g > 0) {
       const a = g * arrive(t, six);
-      columns(a);
+      // Only the three columns of this wave stand with their names; the other wave's columns wait for its names.
+      columns(a, 0, 3);
       SIX.slice(0, 3).forEach((name, k) =>
         nameText(name, GRID.left + (k + 0.5) * PITCH, GRID.names, {
           alpha: g * ramp(t, colAt(k, six), 0.4),
@@ -269,7 +270,7 @@ scenes["02"] = function (s, t) {
     }
     g = shot(t, COLUMN_MID, three);
     if (g > 0) {
-      columns(g);
+      columns(g, 3, 6);
       SIX.slice(3).forEach((name, j) => {
         const k = j + 3;
         nameText(name, GRID.left + (k + 0.5) * PITCH, GRID.names, {
@@ -280,12 +281,11 @@ scenes["02"] = function (s, t) {
     }
     g = shot(t, three, tradeoffs);
     if (g > 0) {
-      columns(g);
+      // The columns leave with the six column names; the bands stand alone under their own names.
       bands(g, ramp(t, arriveAt(methods), 0.4), true, t, three);
     }
     g = shot(t, tradeoffs, edge(5));
     if (g > 0) {
-      columns(g);
       bands(g, 1, false, t, three);
       link(GRID.left, GRID.base, GRID.right, GRID.base, {
         width: WEIGHT,

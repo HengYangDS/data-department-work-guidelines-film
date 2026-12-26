@@ -177,7 +177,9 @@ export function fourthShots(s, t, edge) {
             color: P.muted,
           });
         const walking = loopPhase(flowingSince(t, nextStep), x1 - x0);
-        if (walking !== null) flowDot(x0 + walking * (x1 - x0), y, 6, walking, { color: P.evidence, alpha: lead });
+        // The dot walks the tier scale only while the scale stands; without it the dot is a nameless mark (round-6 judge).
+        if (walking !== null && has("scale"))
+          flowDot(x0 + walking * (x1 - x0), y, 6, walking, { color: P.evidence, alpha: lead });
         [
           {
             at: fromBas,

@@ -235,9 +235,11 @@ export function secondShots(s, t, edge) {
           r = g * arrive(t, reliable),
           gr = g * arrive(t, grants);
         if (has("clockM")) {
-          box(cx - 40, cy - 40, 80, 80, { stroke: P.unknown, width: WEIGHT, alpha: 1, radius: 40 });
-          line(cx, cy, cx, cy - 26, { color: P.unknown, width: WEIGHT, alpha: 1 });
-          line(cx, cy, cx + 22, cy, { color: P.unknown, width: WEIGHT, alpha: 1 });
+          // With the gold grant in the last sub-shot the clock stands in ink: one role colour a frame.
+          const ink = has("grant") ? P.ink : P.unknown;
+          box(cx - 40, cy - 40, 80, 80, { stroke: ink, width: WEIGHT, alpha: 1, radius: 40 });
+          line(cx, cy, cx, cy - 26, { color: ink, width: WEIGHT, alpha: 1 });
+          line(cx, cy, cx + 22, cy, { color: ink, width: WEIGHT, alpha: 1 });
         }
         if (has("urgName")) nameText(L("紧急", "Urgency"), cx - 60, cy, { align: "right", alpha: 1 });
         if (has("ringM")) box(ux - 30, uy - 30, 60, 60, { stroke: P.unknown, width: WEIGHT, alpha: u, radius: 30 });
@@ -259,7 +261,7 @@ export function secondShots(s, t, edge) {
         [edge(6), uncertain, ["clockM", "urgName"]],
         [uncertain, reliable, ["clockM", "ringM", "urgName", "uncName"]],
         [reliable, grants, ["clockM", "ringM", "urgName", "uncName", "rel"]],
-        [grants, edge(7), ["grant", "rel", "urgName"]],
+        [grants, edge(7), ["clockM", "grant", "rel", "urgName"]],
       ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);
