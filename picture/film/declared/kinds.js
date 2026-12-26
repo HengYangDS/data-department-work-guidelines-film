@@ -240,9 +240,9 @@ defineKind("chip", {
   draw: (props, box, env) => illustrative(alphaOf(props, env)),
 });
 
-/* A force bar: solid 8 px for must, hollow 10 px for should (`rule`), `h` tall. */
+/* A force bar: solid 8 px for must, hollow 10 px for should (`rule`), `h` tall; a `cell` gives it one width. */
 defineKind("force", {
-  measure: (props) => ({ w: props.rule === "should" ? 10 : 8, h: props.h ?? 44 }),
+  measure: (props) => ({ w: props.cell ?? (props.rule === "should" ? 10 : 8), h: props.h ?? 44 }),
   draw: (props, box, env) =>
     drawForce(props.rule ?? "must", box.x, box.y + box.h / 2, box.h, alphaOf(props, env)),
 });

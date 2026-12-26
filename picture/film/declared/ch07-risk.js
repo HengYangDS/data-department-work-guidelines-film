@@ -47,7 +47,7 @@ export function weightsStage(s, t) {
       return row(
         `w-row-${i}`,
         [
-          { id: `w-force-${i}`, kind: "force", rule: kind, h: 44, alpha: a },
+          { id: `w-force-${i}`, kind: "force", rule: kind, h: 44, alpha: a, cell: 10 },
           word(`w-name-${i}`, name, {
             align: "left",
             set: "weights",
@@ -74,7 +74,7 @@ export function weightsStage(s, t) {
         { id: "w-rule-1", kind: "divider", w: 1000, alpha: ruleInk(listArrive(t, rest, 2)) },
         cells[2],
       ],
-      { gap: 28, align: "center" },
+      { gap: 28, align: "start" },
     );
   return {
     root: column(
