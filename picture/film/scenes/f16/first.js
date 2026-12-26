@@ -162,7 +162,7 @@ export function firstShots(s, t, edge) {
           link(OWN_X[i], OWN_Y + 32, OWN_X[i], OWN_Y + 64, { color: P.ink, width: WEIGHT, alpha: a, end: false });
           tile(name, OWN_X[i], OWN_Y, 200, a, { edge: P.ink });
         });
-        if (has("owns")) {
+        if (has("owns") && has("caller")) {
           const o = g * arrive(t, owns);
           link(OWN_X[0] - 100, OWN_Y + 64, CALLER_X - 40, CALL_Y, {
             route: "hvh",
@@ -184,8 +184,8 @@ export function firstShots(s, t, edge) {
             [edge(1), owns, ["caller", "agent"]],
             [owns, four[0], ["caller", "agent", "owns"]],
             [four[0], four[1], ["caller", "owns", "O0"]],
-            [four[1], four[2], ["owns", "O0", "O1"]],
-            [four[2], four[3], ["O0", "O1", "O2"]],
+            [four[1], four[2], ["caller", "owns", "O1"]],
+            [four[2], four[3], ["caller", "owns", "O2"]],
             [four[3], edge(2), ["O1", "O2", "O3"]],
           ]
         : [
@@ -194,7 +194,7 @@ export function firstShots(s, t, edge) {
             [four[1], four[2], ["agent", "O0", "O1"]],
             [four[2], four[3], ["O0", "O1", "O2"]],
             [four[3], owns, ["O1", "O2", "O3"]],
-            [owns, edge(2), ["O2", "O3", "owns"]],
+            [owns, edge(2), ["caller", "O3", "owns"]],
           ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);
@@ -213,34 +213,41 @@ export function firstShots(s, t, edge) {
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
           lead = g * arrive(t, submit);
-        documentMark(WORK_X, 416, 100, 200, { alpha: lead, rows: 3 });
-        inkAgent(WORK_X - 18, 416, { alpha: lead, size: 0.55 });
-        const helper = g * arrive(t, helperAt);
-        inkAgent(WORK_X + 50, foot, { alpha: helper, size: 1.2 });
-        if (has("helper")) nameText(L("智能体", "Agent"), WORK_X + 92, foot, { align: "left", alpha: helper });
-        if (has("work"))
+        if (has("work")) {
+          documentMark(WORK_X, 416, 100, 200, { alpha: lead, rows: 3 });
+          inkAgent(WORK_X - 18, 416, { alpha: lead, size: 0.55 });
           nameText(L("提交借助智能体完成的工作", "Submitting Agent-assisted work"), WORK_X + L(70, 20), 376, {
             align: L("right", "left"),
             alpha: lead,
           });
-        const ok = g * arrive(t, checked);
-        check(WORK_X + 130, 545, 30, { color: P.ink, alpha: ok, draw: { t, at: checked }, width: WEIGHT });
-        if (has("checked"))
+        }
+        const helper = g * arrive(t, helperAt);
+        if (has("helper")) {
+          inkAgent(WORK_X + 50, foot, { alpha: helper, size: 1.2 });
+          nameText(L("智能体", "Agent"), WORK_X + 92, foot, { align: "left", alpha: helper });
+        }
+        if (has("checked")) {
+          const ok = g * arrive(t, checked);
+          check(WORK_X + 130, 545, 30, { color: P.ink, alpha: ok, draw: { t, at: checked }, width: WEIGHT });
           nameText(L("理解并检查过结果", "Has understood and checked the result"), WORK_X + 166, 553, {
             align: "left",
             alpha: ok,
             size: NOTE,
           });
-        const m = g * arrive(t, memberAt);
-        personMark(MEMBER_X, 505, { alpha: m });
-        if (has("member")) nameText(L("成员", "The member"), MEMBER_X, 571, { alpha: m });
-        link(MEMBER_X + 40, WAY_Y, WORK_X - 8, WAY_Y, {
-          color: P.ink,
-          width: WEIGHT,
-          alpha: m,
-          draw: { t, at: member },
-          end: false,
-        });
+        }
+        if (has("member")) {
+          const m = g * arrive(t, memberAt);
+          personMark(MEMBER_X, 505, { alpha: m });
+          nameText(L("成员", "The member"), MEMBER_X, 571, { alpha: m });
+        }
+        if (has("member") && has("work"))
+          link(MEMBER_X + 40, WAY_Y, WORK_X - 8, WAY_Y, {
+            color: P.ink,
+            width: WEIGHT,
+            alpha: g * arrive(t, memberAt),
+            draw: { t, at: member },
+            end: false,
+          });
         const dt = g * arrive(t, consequences);
         if (en && has("cons")) {
           const parts = ["Accepts responsibility ", "for its consequences"];
@@ -263,15 +270,15 @@ export function firstShots(s, t, edge) {
             [edge(2), helperAt, ["work"]],
             [helperAt, member, ["work", "helper"]],
             [member, checked, ["work", "helper", "member"]],
-            [checked, consequences, ["helper", "member", "checked"]],
+            [checked, consequences, ["work", "member", "checked"]],
             [consequences, edge(3), ["member", "cons"]],
           ]
         : [
             [edge(2), helperAt, ["work"]],
             [helperAt, memberAt, ["work", "helper"]],
             [memberAt, checked, ["work", "helper", "member"]],
-            [checked, consequences, ["helper", "member", "checked"]],
-            [consequences, edge(3), ["member", "checked", "cons"]],
+            [checked, consequences, ["work", "member", "checked"]],
+            [consequences, edge(3), ["member", "work", "cons"]],
           ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);

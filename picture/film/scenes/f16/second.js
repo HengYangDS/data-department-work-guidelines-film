@@ -115,8 +115,9 @@ export function secondShots(s, t, edge) {
       ),
       agentAt = agentWord ? agentWord.start : stopEscalate;
     const draw = (g, keys) => {
-      const has = (k) => keys.includes(k);
-      line(SPINE_X, SPINE.top, SPINE_X, SPINE.bottom, { color: P.line, width: WEIGHT, alpha: g });
+        const has = (k) => keys.includes(k);
+      if (has("title") || has("P3"))
+        line(SPINE_X, SPINE.top, SPINE_X, SPINE.bottom, { color: P.line, width: WEIGHT, alpha: g });
       if (has("title")) {
         const p = g * arrive(t, page);
         tile(TITLE, SPINE_X, 328, 384, p, { edge: P.authority, h: 96 });
