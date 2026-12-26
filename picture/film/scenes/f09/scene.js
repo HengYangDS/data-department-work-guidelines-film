@@ -53,7 +53,7 @@ function grid(t, g) {
 
 /* S3: the case's decision and its deadline. */
 const CARD_X = L(585, 553),
-  DECISION = { x: L(1185, 1173), y: 397, w: L(400, 440) },
+  DECISION = { x: L(1185, 1273), y: 397, w: L(400, 640) },
   TIME_Y = 712,
   TIME_X = [640, 1360],
   WINDOW = [1040, 1200];
@@ -339,10 +339,10 @@ scenes["09"] = function (s, t) {
       "window",
     ]);
     const supportName = L("要支持的决定", "The decision to support"),
-      decisionName = L("结果能否写进内部报告", [
-        "Whether the result goes",
-        "into the internal report",
-      ]),
+      decisionName = L(
+        "结果能否写进内部报告",
+        "Whether the result goes into the internal report",
+      ),
       left = DECISION.x - DECISION.w / 2;
     const card = (g, alpha) =>
       backtestCard(CARD_X, 412, 360, 130, {
@@ -394,12 +394,11 @@ scenes["09"] = function (s, t) {
         size: LABEL,
         edge: P.authority,
       });
-      if (!en)
-        nameText(supportName, DECISION.x, DECISION.y - 76, {
-          color: P.muted,
-          alpha: g,
-          size: NOTE,
-        });
+      nameText(supportName, DECISION.x, DECISION.y - 76, {
+        color: P.muted,
+        alpha: g,
+        size: NOTE,
+      });
       nameText(decisionName, DECISION.x, DECISION.y, {
         alpha: decision,
         size: LABEL,
@@ -447,11 +446,10 @@ scenes["09"] = function (s, t) {
         width: WEIGHT,
         alpha: due,
       });
-      if (!en)
-        nameText(L("期限", "Its deadline"), TIME_X[0] - 20, TIME_Y, {
-          align: "right",
-          alpha: due,
-        });
+      nameText(L("期限", "Its deadline"), TIME_X[0] - 20, TIME_Y, {
+        align: "right",
+        alpha: due,
+      });
       line(WINDOW[0], TIME_Y, WINDOW[1], TIME_Y, {
         color: P.authority,
         width: WEIGHT * 2,

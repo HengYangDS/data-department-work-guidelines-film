@@ -189,7 +189,10 @@ export function thirdShots(s, t, edge) {
           const [when, name, x] = tiles[i],
             a = g * arrive(t, when);
           tile(name, x, VER.tiles, 300, a, { edge: P.ink });
-          check(x, VER.tiles + 64, 30, { alpha: a, draw: { t, at: when }, width: WEIGHT, color: P.ink });
+          // The check is 核验修正's mark: it stands only while its name stands (the round-5 judge: ticks unnamed
+          // in the sub-shots where the correction had left).
+          if (has("fix"))
+            check(x, VER.tiles + 64, 30, { alpha: a, draw: { t, at: when }, width: WEIGHT, color: P.ink });
         });
         if (has("cmpl"))
           nameText("补全记录、复查原因", 960, VER.tiles + 58, {

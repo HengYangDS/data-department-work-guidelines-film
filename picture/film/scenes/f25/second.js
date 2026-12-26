@@ -52,7 +52,7 @@ export function secondShots(s, t, edge) {
           const p = g * arrive(t, affected);
           personMark(px, py, { alpha: p });
           nameText(
-            L("受影响工作的负责人", ["The person responsible", "for the affected work"]),
+            L("受影响工作的负责人", "The person responsible for the affected work"),
             px,
             L(py + 70, py + 86),
             { alpha: p },
@@ -82,7 +82,7 @@ export function secondShots(s, t, edge) {
             [edge(4), affected, ["step"]],
             [affected, leadAt, ["step", "person"]],
             [leadAt, response, ["person", "task"]],
-            [response, edge(5), ["person", "gear"]],
+            [response, edge(5), ["person", "gear", "task"]],
           ]
         : [
             [edge(4), affected, ["step"]],

@@ -89,21 +89,26 @@ export function firstShots(s, t, edge) {
             end: false,
           });
         }
-        line(ITEM_X[0][0], BAR_Y[0], ITEM_X[0][3], BAR_Y[0], {
-          color: P.line,
-          width: WEIGHT,
-          alpha: spine,
-        });
-        line(ITEM_X[1][1], BAR_Y[0], ITEM_X[1][1], BAR_Y[1], {
-          color: P.line,
-          width: WEIGHT,
-          alpha: spine,
-        });
-        line(ITEM_X[1][0], BAR_Y[1], ITEM_X[1][2], BAR_Y[1], {
-          color: P.line,
-          width: WEIGHT,
-          alpha: spine,
-        });
+        const top = ["i0", "i1", "i2", "i3"].some(has),
+          low = ["i4", "i5", "i6"].some(has);
+        if (top)
+          line(ITEM_X[0][0], BAR_Y[0], ITEM_X[0][3], BAR_Y[0], {
+            color: P.line,
+            width: WEIGHT,
+            alpha: spine,
+          });
+        if (top && low)
+          line(ITEM_X[1][1], BAR_Y[0], ITEM_X[1][1], BAR_Y[1], {
+            color: P.line,
+            width: WEIGHT,
+            alpha: spine,
+          });
+        if (low)
+          line(ITEM_X[1][0], BAR_Y[1], ITEM_X[1][2], BAR_Y[1], {
+            color: P.line,
+            width: WEIGHT,
+            alpha: spine,
+          });
         names.forEach((name, k) => {
           if (!has("i" + k)) return;
           const a = g * arrive(t, asked[k]),

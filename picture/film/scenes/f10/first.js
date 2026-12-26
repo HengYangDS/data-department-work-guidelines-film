@@ -164,7 +164,7 @@ export function firstShots(s, t, edge) {
       nameText(OTHERS[k].withIt, x, y, {
         align: "center",
         color: P.muted,
-        alpha: g * alpha(t, listed + 0.3 * k),
+        alpha: g * alpha(t, listed + 0.3 * k) * alpha(t, B + k * pace),
         size: NOTE,
       });
     }

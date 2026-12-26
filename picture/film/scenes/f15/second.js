@@ -55,7 +55,15 @@ export function secondShots(s, t, edge) {
             alpha: g * arrive(t, write),
             size: NOTE,
           });
-        stopMark(TEXT_X + L(240, 490), mid(3), 18, { alpha: g * arrive(t, stop) });
+        if (has("stop")) {
+          const at = TEXT_X + L(240, 490);
+          stopMark(at, mid(3), 18, { alpha: g * arrive(t, stop) });
+          nameText(L("就停下", "Stop"), at + 30, mid(3), {
+            align: "left",
+            alpha: g * arrive(t, stop),
+            size: NOTE,
+          });
+        }
         if (has("approve"))
           refusedName(L("批准这份数据的使用", "Approve the data for use"), TEXT_X, mid(2) + 22, {
             align: "left",
@@ -63,8 +71,25 @@ export function secondShots(s, t, edge) {
             size: NOTE,
           });
       },
-      g = shot(t, edge(3), edge(4));
-    if (g > 0) draw(g, ["missing", "write", "approve"]);
+      // Four names (the two conditions, the stop and the refusal) cannot stand with the running head in three rows,
+      // so sub-shots cut on the words: the stop stands named from its word, the refusal alone at the end. English
+      // says "Stop" first, so its first two cuts sit on missing and write.
+      shots = en
+        ? [
+            [edge(3), missing, ["stop"]],
+            [missing, write, ["stop", "missing"]],
+            [write, approve, ["stop", "missing", "write"]],
+            [approve, edge(4), ["missing", "write", "approve"]],
+          ]
+        : [
+            [edge(3), write, ["missing"]],
+            [write, approve, ["missing", "write", "stop"]],
+            [approve, edge(4), ["missing", "write", "approve"]],
+          ];
+    shots.forEach(([from, to, keys]) => {
+      const g = shot(t, from, to);
+      if (g > 0) draw(g, keys);
+    });
   }
 
   // S4 — the four parts a standard or high-risk delegation states, and the high-risk handoff names under the card.

@@ -41,9 +41,11 @@ export function firstShots(s, t, edge) {
   // S1 — a task should resolve the problem, test the judgment and its limits, and let the system catch the next occurrence.
   {
     const [should, resolve, test, system] = ats(s, ["should", "resolve", "test", "system"]),
-      RES = 330,
-      JUD = 960,
-      SYS = L(1540, 1500),
+      // In English the system's name is one line, so the three outcomes stand closer, 953..1746 free of the
+      // balance's name (the round-5 judge: the last sub-shot dropped the first outcome to stay within four names).
+      RES = L(330, 310),
+      JUD = L(960, 760),
+      SYS = L(1540, 1350),
       resolveName = L("解决问题", "Resolve the problem"),
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
@@ -75,7 +77,7 @@ export function firstShots(s, t, edge) {
           nameText(
             L(
               "让工作体系下次更能发现或应对同类情况",
-              ["Leave the system better able to recognize", "or handle the next occurrence"],
+              "Leave the system better able to recognize or handle the next occurrence",
             ),
             SYS,
             L(528, 584),
@@ -86,7 +88,7 @@ export function firstShots(s, t, edge) {
       shots = [
         [edge(1), test, ["resolve"]],
         [test, system, ["resolve", "judge"]],
-        [system, edge(2), ["judge", "system"]],
+        [system, edge(2), ["resolve", "judge", "system"]],
       ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);

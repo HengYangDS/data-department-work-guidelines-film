@@ -321,6 +321,7 @@ scenes["01"] = function (s, t) {
       bottom = under + 14;
     axes(WIDE, a);
     trace(WIDE.published(), { alpha: a });
+    nameText(L("历史价格", "Historical prices"), WIDE.x0 + 14, WIDE.top - 30, { align: "left", alpha: a });
     stroke(
       () => {
         for (const x of decX) {
@@ -343,6 +344,7 @@ scenes["01"] = function (s, t) {
       ringY = WIDE.top - 48 - 18;
     axes(WIDE, a);
     trace(WIDE.published(), { alpha: a });
+    nameText(L("历史价格", "Historical prices"), WIDE.x0 + 14, WIDE.top - 30, { align: "left", alpha: a });
     if (ringIn > 0)
       stroke(
         () => {

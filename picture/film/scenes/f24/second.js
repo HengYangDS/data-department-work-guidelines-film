@@ -171,48 +171,53 @@ export function secondShots(s, t, edge) {
     });
   }
 
-  // S6 — the aim of learning, the next failure and its three aims. The aims take turns in one tile slot: its box
-  // stands from the first aim on, so a cut swaps the aim's name without a mark leaping across the frame.
+  // S6 — the aim of learning, the next failure and its three aims. The three aims stand as one row of three tiles,
+  // each on its own words: the row is the final sub-shot (three names beside the running head), the title and the
+  // next failure stand with the first two aims, up to four names a frame.
   {
     const [purpose, next] = ats(s, ["purpose", "next"]),
       aims = ats(s, ["earlier", "easier", "less-rescue"]),
-      slotX = AIM_X[1],
-      rule = [440, slotX + AIM_W / 2],
       nx = 470,
+      rule = [nx - 30, AIM_X[2] + AIM_W / 2],
       pieces = en
         ? ["Earlier", "Judge it more easily", "Need less manual rescue"]
         : ["更早被发现", "更容易判断", "更少依赖人工补救"],
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
           lead = g * arrive(t, purpose);
-        if (has("title"))
+        if (has("title")) {
           nameText(L("学习的目的", "The aim of learning"), (rule[0] + rule[1]) / 2, LY + 290, { alpha: lead });
-        line(SPINE, LY + 330, SPINE, LY + 510, { color: P.line, width: WEIGHT, alpha: lead });
-        line(rule[0], LY + 330, rule[1], LY + 330, { color: P.line, width: WEIGHT, alpha: lead });
+          line(rule[0], LY + 330, rule[1], LY + 330, { color: P.line, width: WEIGHT, alpha: lead });
+        }
         if (has("next")) {
           const n = g * arrive(t, next);
           box(nx - 30, LY + 440, 60, 60, { stroke: P.unknown, width: WEIGHT, alpha: n, radius: 30 });
           nameText(L("下一次失败", "The next failure"), nx, LY + 540, { alpha: n });
+          // The spine and the ring's way join the ring to the title's rule: both stand only while all three do,
+          // so no line hangs from a rule that has left or ends with no ring.
+          if (has("title") && has("a0")) {
+            line(SPINE, LY + 330, SPINE, LY + 470, { color: P.line, width: WEIGHT, alpha: lead });
+            link(nx + 34, LY + 470, SPINE, LY + 470, {
+              width: WEIGHT,
+              alpha: g * arrive(t, aims[0]),
+              draw: { t, at: aims[0] },
+              end: false,
+            });
+          }
         }
-        if (has("a0"))
-          link(nx + 34, LY + 470, SPINE, LY + 470, {
-            width: WEIGHT,
-            alpha: g * arrive(t, aims[0]),
-            draw: { t, at: aims[0] },
-            end: false,
-          });
         ["a0", "a1", "a2"].forEach((k, i) => {
           if (!has(k)) return;
-          tile([], slotX, LY + 470, AIM_W, i === 0 ? g * arrive(t, aims[0]) : g, { edge: P.ink });
-          nameText(pieces[i], slotX, LY + 470, { alpha: g * arrive(t, aims[i]), size: NOTE });
+          const a = g * arrive(t, aims[i]);
+          tile([], AIM_X[i], LY + 470, AIM_W, a, { edge: P.ink });
+          nameText(pieces[i], AIM_X[i], LY + 470, { alpha: a, size: NOTE });
         });
       },
       shots = [
         [edge(6), next, ["title"]],
         [next, aims[0], ["title", "next"]],
         [aims[0], aims[1], ["title", "next", "a0"]],
-        [aims[1], aims[2], ["title", "next", "a1"]],
-        [aims[2], edge(7), ["title", "next", "a2"]],
+        [aims[1], aims[2], ["title", "a0", "a1"]],
+        [aims[2], edge(7), ["a0", "a1", "a2"]],
       ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);

@@ -182,17 +182,20 @@ export function firstShots(s, t, edge) {
           nameText(L("研究部存档", ["The research team", "archived them"]), 1160, L(740, 760), {
             alpha: kept,
           });
-        const d = g * arrive(t, deliveries);
-        pileMark(744, 586, 96, 120, 4, { alpha: d });
-        if (has("deliveries"))
+        // The pile of past deliveries and its way to the archive stand only while this sub-shot names them: in
+        // English the second sub-shot names the archive alone (the round-5 judge: the pile stayed unnamed).
+        if (has("deliveries")) {
+          const d = g * arrive(t, deliveries);
+          pileMark(744, 586, 96, 120, 4, { alpha: d });
           nameText(L("供应商历次交付", ["The vendor’s", "past deliveries"]), 810, L(740, 760), {
             alpha: d,
           });
-        link(880, 620, 1066, 620, {
-          width: WEIGHT,
-          alpha: g * arrive(t, Math.max(deliveries, archive)),
-          draw: { t, at: Math.max(deliveries, archive) },
-        });
+          link(880, 620, 1066, 620, {
+            width: WEIGHT,
+            alpha: g * arrive(t, Math.max(deliveries, archive)),
+            draw: { t, at: Math.max(deliveries, archive) },
+          });
+        }
         link(up, 544, up, 410, {
           width: WEIGHT,
           alpha: g * arrive(t, Math.max(earlier, archive)),

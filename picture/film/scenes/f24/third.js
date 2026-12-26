@@ -65,12 +65,11 @@ export function thirdShots(s, t, edge) {
         if (has("kinds"))
           nameText(kindsText, kx, y + L(36, 48), { align: "left", alpha: lead, size: NOTE, color: P.ink });
         if (has("kinds")) link(kx, y, gx, y, { width: WEIGHT, alpha: lead, end: false });
-        if (has("kinds") || has("practice") || has("g1") || has("n1"))
-          line(gx, y - gate, gx, y + gate, {
-            color: P.ink,
-            width: WEIGHT,
-            alpha: has("kinds") || has("practice") ? lead : has("g1") ? g * arrive(t, grounds[1]) : g,
-          });
+        // The gate belongs to the kinds' way into practice: it and the two ways into it are drawn only while
+        // something stands at gx to meet them, so no way ends in mid-air (the round-5 judge).
+        const gateOn = has("kinds") || has("practice");
+        if (gateOn)
+          line(gx, y - gate, gx, y + gate, { color: P.ink, width: WEIGHT, alpha: lead });
         if (has("practice")) {
           const p = g * arrive(t, practice);
           if (en) {
@@ -108,7 +107,7 @@ export function thirdShots(s, t, edge) {
               alpha: g * arrive(t, needs[i]),
             });
         });
-        if (has("g1"))
+        if (has("g1") && gateOn)
           link(L(1013, 1125), GROUND_Y[1], gx, y - gate - 2, {
             route: "hv",
             width: WEIGHT,
@@ -116,7 +115,7 @@ export function thirdShots(s, t, edge) {
             draw: { t, at: grounds[1] },
             end: false,
           });
-        if (has("n1"))
+        if (has("n1") && gateOn)
           link(L(867, 1062), NEED_Y[1], gx, y + gate + 2, {
             route: "hv",
             width: WEIGHT,

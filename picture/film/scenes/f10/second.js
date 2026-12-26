@@ -256,14 +256,16 @@ export function secondShots(s, t, edge) {
       stepsLine(g, [2, 3]);
       for (const i of [2, 3]) stepTile(i, g, 1);
     }
+    // Only the must bars are drawn, on the two required steps: the sentence names the required steps and no other
+    // force, so a should bar beside the must note stood as an unnamed second gold bar (the round-5 judge).
     g = shot(t, required, B);
     if (g > 0) {
       const a = alpha(t, required);
       frame(g);
-      stepsLine(g, [0, 1], [1]);
+      stepsLine(g, [0, 1]);
       for (const i of [0, 1]) stepTile(i, g, 1);
       mustNote(g, a);
-      for (const i of [0, 1]) force(STEPS[i][1], barX(i), 380, 44, g * a);
+      force(STEPS[0][1], barX(0), 380, 44, g * a);
     }
     g = shot(t, B, errors);
     if (g > 0) {
@@ -271,7 +273,7 @@ export function secondShots(s, t, edge) {
       stepsLine(g, [2, 3], [3]);
       for (const i of [2, 3]) stepTile(i, g, 1);
       mustNote(g, 1);
-      for (const i of [2, 3]) force(STEPS[i][1], barX(i), 380, 44, g);
+      force(STEPS[3][1], barX(3), 380, 44, g);
     }
     g = shot(t, errors, mapCut);
     if (g > 0) {

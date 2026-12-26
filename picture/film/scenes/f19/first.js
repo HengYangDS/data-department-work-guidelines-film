@@ -10,7 +10,6 @@ import {
   documentMark,
   extensionTag,
   force,
-  later,
   personMark,
   rails,
   saidAt,
@@ -155,7 +154,7 @@ export function firstShots(s, t, edge) {
             alpha: refuse,
             draw: { t, at: standIn },
           });
-          cross(crossX, WAY_Y, 26, { alpha: g * later(t, standIn, 0.4), width: WEIGHT, color: P.ink });
+          cross(crossX, WAY_Y, 26, { alpha: refuse, width: WEIGHT, color: P.ink });
           nameText(L("代替授权", "Stand in for authorization"), crossX, WAY_Y + 44, {
             alpha: refuse,
             size: NOTE,

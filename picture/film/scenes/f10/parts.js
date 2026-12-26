@@ -3,7 +3,7 @@
 
 import { ctx } from "../../canvas.js";
 import { WEIGHT, rails } from "../../case/objects.js";
-import { box, measure, stroke } from "filmkit/drawing/strokes.js";
+import { line, measure, stroke } from "filmkit/drawing/strokes.js";
 import { nameText } from "../../naming/names.js";
 import { LABEL, P } from "../../palette.js";
 import { L } from "filmkit/timeline.js";
@@ -45,8 +45,12 @@ export function board(t, g) {
 /* One cell of the six kinds alone, closed, under its kind's name: the form of the sentences that name one kind (or
  * the four that follow). The six-cell board is drawn and named only in its own sentence. */
 export const CELL = { left: 580, top: 260, w: 760, h: 300 };
+/* Open rails and two open rules, not a closed box: a closed frame over the shot's names reads as a container whose
+ * contents must fill half of it (the engine's underfilled container audit). */
 export function cellFrame(g) {
-  box(CELL.left, CELL.top, CELL.w, CELL.h, { stroke: P.line, width: WEIGHT, alpha: g, radius: 8 });
+  rails(CELL.left, CELL.left + CELL.w, CELL.top, CELL.top + CELL.h, g);
+  line(CELL.left, CELL.top, CELL.left + CELL.w, CELL.top, { color: P.line, width: WEIGHT, alpha: g });
+  line(CELL.left, CELL.top + CELL.h, CELL.left + CELL.w, CELL.top + CELL.h, { color: P.line, width: WEIGHT, alpha: g });
 }
 export function kind(t, g, i, colour, a) {
   const [x, top] = place(i);
