@@ -446,14 +446,20 @@ scenes["02"] = function (s, t) {
       personMark(960 - width / 2 + 14, 306, { alpha: lead });
       nameText(text, 960 - width / 2 + 50, 306, { align: "left", alpha: lead });
     }
-    const lit = en ? 0 : 3,
+    const lit = 0,
       litWave = en ? 0 : 1,
       litAt = ramp(t, arriveAt(nextPage), 0.45);
-    for (const [k, lo, hi] of [
-      [0, 0, 3],
-      [1, 3, 6],
-      [2, 6, 8],
-    ]) {
+    for (const [k, lo, hi] of en
+      ? [
+          [0, 0, 3],
+          [1, 3, 6],
+          [2, 6, 8],
+        ]
+      : [
+          [0, 3, 6],
+          [1, 0, 3],
+          [2, 6, 8],
+        ]) {
       g = shot(t, W[k], k < 2 ? W[k + 1] : edge(9));
       if (g <= 0) continue;
       const a = g * arrive(t, W[k]);
