@@ -82,10 +82,13 @@ export function secondShots(s, t, edge) {
           halted = g * arrive(t, stops),
           completed = g * arrive(t, goesOn),
           ticked = g * arrive(t, Math.max(rest, done));
+        // The chart stands only while one of its names does (round-7 judge: it stayed unnamed through the last sub-shots).
         illustrative(lead);
-        snapshot(lead, has("none") ? gone : 0, 1 - gone);
-        extensionTag(G.x1, TAG_Y, lead);
-        line(GAP[0], BAND_Y, GAP[1], BAND_Y, { color: P.ink, width: WEIGHT, alpha: lead });
+        if (has("other") || has("none")) {
+          snapshot(lead, has("none") ? gone : 0, 1 - gone);
+          extensionTag(G.x1, TAG_Y, lead);
+          line(GAP[0], BAND_Y, GAP[1], BAND_Y, { color: P.ink, width: WEIGHT, alpha: lead });
+        }
         if (has("other"))
           nameText(L("另一部分日期", "Other dates"), GAP[1] + 36, BAND_Y, { align: "left", alpha: lead });
         if (has("none"))
@@ -176,10 +179,11 @@ export function secondShots(s, t, edge) {
               draw: { t, at: Math.max(a, b) },
             });
         illustrative(lead);
-        snapshot(lead, has("unknown") ? lead : 0);
-        extensionTag(G.x1, TAG_Y, lead);
-        if (has("unknown"))
+        if (has("unknown")) {
+          snapshot(lead, lead);
+          extensionTag(G.x1, TAG_Y, lead);
           nameText(L("可得时间不明", "Availability is unknown"), MIDX, OVER_Y, { alpha: lead });
+        }
         if (has("validity")) {
           line(GAP[0], BAND_Y, GAP[1], BAND_Y, { color: P.unknown, width: WEIGHT, alpha: unproved });
           nameText(L("当时的有效性", "Point-in-time validity"), MIDX, L(608, 600), {
@@ -221,10 +225,11 @@ export function secondShots(s, t, edge) {
           lead = g * arrive(t, last),
           turn = clamp((voiceTime(t) - voiceTime(arriveAt(explore))) / 3) * (Math.PI / 2);
         illustrative(lead);
-        snapshot(lead, has("unknown") ? lead : 0);
-        extensionTag(G.x1, TAG_Y, lead);
-        if (has("unknown"))
+        if (has("unknown")) {
+          snapshot(lead, lead);
+          extensionTag(G.x1, TAG_Y, lead);
           nameText(L("可得时间不明", "Availability is unknown"), MIDX, OVER_Y, { alpha: lead });
+        }
         if (has("limit")) {
           boundaryFrame(800, 572, 1120, 740, { alpha: g * arrive(t, limit) });
           nameText(L("在这个限度内", "Within that limit"), 960, 608, { alpha: g * arrive(t, limit) });

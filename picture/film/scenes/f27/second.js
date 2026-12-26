@@ -385,34 +385,26 @@ export function secondShots(s, t, edge) {
   }
 
   // S7 — within the member's grade: C for accepted and used results; B for the key judgment being the member's own.
+  // Each row — its letter, question box, slot boxes, checks and name — stands only while its question is named
+  // (round-7 judge: the C row's checks and the B letter outlived their names).
   {
-    const [within, forC, everyReq, forB, eachReq, ownJudgment] = ats(s, [
-        "within",
-        "for-c",
-        "every-req",
-        "for-b",
-        "each-req",
-        "own-judgment",
-      ]),
+    const [within, everyReq, ownJudgment] = ats(s, ["within", "every-req", "own-judgment"]),
       cName = L(
         ["每项要求是否都有", "被验收并使用的结果"],
         ["Every requirement has a result", "that was accepted and used"],
       ),
-      draw = (g, keys, from) => {
+      draw = (g, keys) => {
         const has = (k) => keys.includes(k),
-          lead = g * arrive(t, from === forB && keys.includes("head") ? forB : within),
-          c = g * arrive(t, forC),
-          b = g * arrive(t, forB);
+          lead = g * arrive(t, within),
+          c = g * arrive(t, everyReq),
+          b = g * arrive(t, ownJudgment);
         if (has("head")) {
           nameText(L("在本职级之内", "Within the member’s grade"), 1060, ROW.c - L(104, 95), { alpha: lead });
           line(860, ROW.c - L(74, 49), 1260, ROW.c - L(74, 49), { color: P.ink, width: WEIGHT, alpha: lead });
         }
-        // A row's boxes stand only while its question is named: the C row leaves with the C letter and its name.
-        const er = (has("C") || has("cname")) && g * arrive(t, everyReq),
-          eq = (has("B") || has("own")) && g * arrive(t, eachReq);
         for (const [y, a] of [
-          [ROW.c, er],
-          [ROW.b, eq],
+          [ROW.c, has("cname") ? c : 0],
+          [ROW.b, has("own") ? b : 0],
         ]) {
           if (a <= 0) continue;
           stroke(
@@ -421,12 +413,6 @@ export function secondShots(s, t, edge) {
             },
             { color: P.ink, width: WEIGHT, alpha: a },
           );
-        }
-        for (const [y, a] of [
-          [ROW.c, er],
-          [ROW.b, eq],
-        ]) {
-          if (a <= 0) continue;
           stroke(
             () => {
               for (const x of SLOT_X) {
@@ -438,50 +424,38 @@ export function secondShots(s, t, edge) {
             { color: P.evidence, width: WEIGHT, alpha: a },
           );
         }
-        if (eq > 0)
-          SLOT_X.forEach((x, i) =>
-            personMark(x + 62, ROW.b - 6, { alpha: g * later(t, ownJudgment, 0.15 * i), size: 0.55 }),
-          );
-        if (has("C")) nameText("C", ASK_X, ROW.c, { alpha: c });
-        if (has("B")) nameText("B", ASK_X, ROW.b, { alpha: b });
-        if (has("C") && has("B") && c >= 1 && b >= 1)
-          stroke(
-            () => {
-              ctx.roundRect(ASK_X + 39, ROW.c - 13, 26, 26, 2);
-              ctx.roundRect(ASK_X + 39, ROW.b - 13, 26, 26, 2);
-            },
-            { color: P.ink, width: WEIGHT, alpha: 1 },
-          );
-        else {
-          if (has("C")) questionBox(ASK_X + 52, ROW.c, { alpha: c });
-          if (has("B")) questionBox(ASK_X + 52, ROW.b, { alpha: b });
-        }
-        if (has("cname"))
+        if (has("cname")) {
+          nameText("C", ASK_X, ROW.c, { alpha: c });
+          questionBox(ASK_X + 52, ROW.c, { alpha: c });
           nameText(cName, 1060, ROW.c + 58, {
-            alpha: [er, g * arrive(t, saidAt(s, "every-req", en ? "that was accepted and used" : "被验收并使用的结果"))],
+            alpha: [c, g * arrive(t, saidAt(s, "every-req", en ? "that was accepted and used" : "被验收并使用的结果"))],
             size: NOTE,
             valign: "top",
             align: "center",
           });
-        if (has("own"))
+        }
+        if (has("own")) {
+          nameText("B", ASK_X, ROW.b, { alpha: b });
+          questionBox(ASK_X + 52, ROW.b, { alpha: b });
+          SLOT_X.forEach((x, i) =>
+            personMark(x + 62, ROW.b - 6, { alpha: g * later(t, ownJudgment, 0.15 * i), size: 0.55 }),
+          );
           nameText(
             L("关键判断出自本人", ["The key judgment", "is the member’s own"]),
             L(704, SLOT_X[0] - 116),
             ROW.b + L(46, 60),
-            { align: "right", alpha: g * arrive(t, ownJudgment), size: NOTE, valign: "top" },
+            { align: "right", alpha: b, size: NOTE, valign: "top" },
           );
+        }
       },
       shots = [
-        [edge(7), forC, ["head"]],
-        [forC, everyReq, ["head", "C"]],
-        [everyReq, forB, ["C", "cname"]],
-        [forB, eachReq, ["head", "B", "C"]],
-        [eachReq, ownJudgment, ["B", "C"]],
-        [ownJudgment, edge(8), ["B", "own"]],
+        [edge(7), everyReq, ["head"]],
+        [everyReq, ownJudgment, ["cname"]],
+        [ownJudgment, edge(8), ["own"]],
       ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);
-      if (g > 0) draw(g, keys, from);
+      if (g > 0) draw(g, keys);
     });
   }
 }

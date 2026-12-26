@@ -46,14 +46,17 @@ export function secondShots(s, t, edge) {
       rx = RECORD.left + RECORD.w / 2,
       draw = (g, keys) => {
         const has = (k) => keys.includes(k);
-        if (has("scope")) {
+        // The frame stands through the record's sub-shots as the mark of 改变 / The change, without its own name
+        // there (round-7 judge: the change and the decision stood as bare names once the frame had left).
+        if (has("scope") || has("frame")) {
           const a = g * alpha(t, scope),
             grow = later(t, changes, 0.15, 0.9),
             hw = 120 + 40 * grow,
             hh = 70 + 22 * grow;
           boundaryFrame(SCOPE.x - hw, SCOPE.y - hh, SCOPE.x + hw, SCOPE.y + hh, { alpha: a });
           gearMark(SCOPE.x, SCOPE.y, 24, { alpha: a });
-          nameText(L("范围或风险", "Scope or risk"), SCOPE.x, SCOPE.y - 122, { alpha: a });
+          if (has("scope"))
+            nameText(L("范围或风险", "Scope or risk"), SCOPE.x, SCOPE.y - 122, { alpha: a });
         }
         if (has("changes"))
           nameText(L("实质改变", "Materially changes"), SCOPE.x, SCOPE.y + 126, {
@@ -81,11 +84,10 @@ export function secondShots(s, t, edge) {
             alpha: g * alpha(t, theChange),
             size: NOTE,
           });
+        // The decision that resolves it is a gold tile, the thing the record receives; it stands from its word.
         if (has("decision"))
-          nameText(decision, nameRight, OWNER.y + 60, {
-            align: "right",
-            alpha: g * alpha(t, resolves),
-            size: NOTE,
+          tile(decision, OWNER.x, OWNER.y + 60, widest(decision, NOTE) + 40, g * alpha(t, resolves), {
+            edge: P.authority,
           });
         if (has("record")) {
           const rec = g * alpha(t, record);
@@ -95,35 +97,26 @@ export function secondShots(s, t, edge) {
             alpha: rec,
             draw: { t, at: record },
           });
-          link(nameRight - widest(decision, NOTE) - 12, OWNER.y + 60, RECORD.left + RECORD.w + 8, OWNER.y + 60, {
+          link(OWNER.x - (widest(decision, NOTE) + 40) / 2 - 8, OWNER.y + 60, RECORD.left + RECORD.w + 8, OWNER.y + 60, {
             width: WEIGHT,
             alpha: rec,
             draw: { t, at: record },
             color: P.authority,
           });
           inkRecord(RECORD.left, RECORD.top, RECORD.w, RECORD.h, { alpha: rec });
-          nameText(L("现有的工作记录", ["The existing", "work record"]), rx, RECORD.top - L(28, 48), {
+          nameText(L("现有的工作记录", "The existing work record"), rx, RECORD.top - L(28, 48), {
             alpha: rec,
           });
         }
       },
-      shots = en
-        ? [
-            [edge(3), changes, ["scope"]],
-            [changes, owner, ["scope", "changes"]],
-            [owner, theChange, ["scope", "changes", "owner"]],
-            [theChange, resolves, ["scope", "owner", "theChange"]],
-            [resolves, record, ["owner", "theChange", "decision"]],
-            [record, edge(4), ["decision", "record"]],
-          ]
-        : [
-            [edge(3), changes, ["scope"]],
-            [changes, owner, ["scope", "changes"]],
-            [owner, theChange, ["scope", "changes", "owner"]],
-            [theChange, resolves, ["scope", "owner", "theChange"]],
-            [resolves, record, ["owner", "theChange", "decision"]],
-            [record, edge(4), ["theChange", "decision", "record"]],
-          ];
+      shots = [
+        [edge(3), changes, ["scope"]],
+        [changes, owner, ["scope", "changes"]],
+        [owner, theChange, ["scope", "changes", "owner"]],
+        [theChange, resolves, ["scope", "owner", "theChange"]],
+        [resolves, record, ["frame", "owner", "theChange", "decision"]],
+        [record, edge(4), ["frame", "theChange", "decision", "record"]],
+      ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);
       if (g > 0) draw(g, keys);

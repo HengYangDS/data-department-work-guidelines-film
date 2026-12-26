@@ -211,22 +211,25 @@ export function firstShots(s, t, edge) {
         }
         if (has("obt")) {
           const o = g * arrive(t, obtain);
-          gearMark(MARK_X, 744, 18, {
-            alpha: o,
-            turn: clamp((voiceTime(t) - voiceTime(arriveAt(obtain))) / 3) * (Math.PI / 2),
-          });
           nameText(L("取得更正前的快照和更正记录", "The earlier snapshot and correction history"), TEXT_X, 724, {
             align: "left",
             alpha: o,
             size: NOTE,
           });
         }
-        if (has("recheck"))
+        // The gear is the recheck's mark, so it rises with its name (round-7 judge: it stood named for no one).
+        if (has("recheck")) {
+          const rc = g * arrive(t, recheck);
+          gearMark(MARK_X, 744, 18, {
+            alpha: rc,
+            turn: clamp((voiceTime(t) - voiceTime(arriveAt(recheck))) / 3) * (Math.PI / 2),
+          });
           nameText(L("重新核对可得时间", "Availability rechecked"), TEXT_X, 764, {
             align: "left",
-            alpha: g * arrive(t, recheck),
+            alpha: rc,
             size: NOTE,
           });
+        }
       },
       shots = [
         [edge(3), recommend, ["expl"]],

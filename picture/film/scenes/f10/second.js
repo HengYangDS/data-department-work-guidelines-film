@@ -58,15 +58,15 @@ export function secondShots(s, t, edge) {
         L("截止时点", "Time cutoff"),
       ],
       rule = L("必须明说", "It must be said"),
-      frame = (g) => {
+      // The ink underline stands only under the column whose name is on screen (round-7 judge: three unnamed underlines).
+      frame = (g, k = -1) => {
         changeFrame(t, g);
         nameText(L("讨论中", "In discussion"), 960, 360, { alpha: g * alpha(t, discussion) });
-        const moved = g * alpha(t, changes);
-        for (let i = 0; i < 4; i++)
-          link(FOUR_X[i] - 100, 520, FOUR_X[i] + 100, 520, {
+        if (k >= 0)
+          link(FOUR_X[k] - 100, 520, FOUR_X[k] + 100, 520, {
             color: P.ink,
             width: WEIGHT,
-            alpha: moved,
+            alpha: g * alpha(t, changes),
             draw: { t, at: changes },
             end: false,
           });
@@ -79,7 +79,7 @@ export function secondShots(s, t, edge) {
     items.forEach((when, k) => {
       g = shot(t, when, k < 3 ? items[k + 1] : edge(5));
       if (g <= 0) return;
-      frame(g);
+      frame(g, k);
       nameText(names[k], FOUR_X[k], 470, { alpha: g * alpha(t, when) });
     });
   }
