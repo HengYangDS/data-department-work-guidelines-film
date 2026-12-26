@@ -74,13 +74,14 @@ export function secondShots(s, t, edge) {
           periodTicks(COL.member - span, COL.member + span, 514, { alpha: mp, h: 10 });
           if (en) {
             nameText("A member’s competence and performance", COL.member, 568, { alpha: mp, size: NOTE });
-            nameText("over a period", COL.member + span + 16, 516, {
-              align: "left",
-              alpha: g * arrive(t, overAPeriod(s)),
-              size: NOTE,
-            });
+            if (has("period"))
+              nameText("over a period", COL.member + span + 16, 516, {
+                align: "left",
+                alpha: g * arrive(t, overAPeriod(s)),
+                size: NOTE,
+              });
           } else
-            nameText(["一位成员一段时期的", "专业能力和工作表现"], COL.member, 568, {
+            nameText("一位成员一段时期的专业能力和工作表现", COL.member, 568, {
               alpha: mp,
               size: NOTE,
             });
@@ -90,6 +91,7 @@ export function secondShots(s, t, edge) {
           line(COL.work, 590, COL.work, 620, { color: P.line, width: WEIGHT, alpha: own });
           line(COL.member, 616, COL.member, 624, { color: P.line, width: WEIGHT, alpha: own });
           line(COL.tier, 624, COL.grade, 624, { color: P.line, width: WEIGHT, alpha: own });
+          nameText(L("各有各的标准", "Each by its own standard"), 960, 648, { alpha: own });
         }
       },
       shots = en
@@ -97,15 +99,16 @@ export function secondShots(s, t, edge) {
             [edge(5), piece, ["dept"]],
             [piece, apart, ["dept", "piece"]],
             [apart, memberPeriod, ["dept", "apart", "piece"]],
-            [memberPeriod, standard, ["apart", "member"]],
-            [standard, edge(6), ["member"]],
+            [memberPeriod, overAPeriod(s), ["piece", "apart", "member"]],
+            [overAPeriod(s), standard, ["piece", "member", "period"]],
+            [standard, edge(6), ["piece", "member", "standard"]],
           ]
         : [
             [edge(5), piece, ["dept"]],
             [piece, memberPeriod, ["dept", "piece"]],
             [memberPeriod, apart, ["piece", "member"]],
-            [apart, standard, ["apart", "member"]],
-            [standard, edge(6), ["member"]],
+            [apart, standard, ["piece", "apart", "member"]],
+            [standard, edge(6), ["piece", "member", "standard"]],
           ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);
@@ -126,10 +129,10 @@ export function secondShots(s, t, edge) {
       riskAt = en ? partTimes(s, "risk", riskLines)[1] : risk,
       draw = (g, keys) => {
         const has = (k) => keys.includes(k);
-        if (has("score")) {
+        if (has("score") || has("risk")) {
           const sc = g * Math.max(arrive(t, score), arrive(t, edge(6)));
           scaleMark(COL.work, RULER.top + 50, RULER.bottom + 30, 5, { alpha: sc });
-          nameText(L("工作评分", "A work score"), COL.work, 756, { alpha: sc });
+          if (has("score")) nameText(L("工作评分", "A work score"), COL.work, 756, { alpha: sc });
         }
         if (has("risk")) {
           if (en)
