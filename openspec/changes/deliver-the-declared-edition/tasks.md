@@ -20,16 +20,19 @@
 
 ## 2. Review
 
-- [ ] 2.1 `filmkit review prepare` writes a round for the rebuilt media; reviewers on Opus score
+- [x] 2.1 `filmkit review prepare` writes a round for the rebuilt media; reviewers on Opus score
       both editions against the declared dimensions and levels; `filmkit review record` qualifies.
       Done when every dimension is at least 95, the mean at least 95, every level passes and no
-      material finding remains.
+      material finding remains. Round 0 (zh 96.2; en 97.3, material EN-26, note EN-27) led to
+      `f20613d` and a fresh rebuild; round 1 recorded zh 96.2 (lowest dimension 95) and en 98.7
+      (lowest 96), every level passes, 0 material.
 
 ## 3. Delivery and release record
 
 - [ ] 3.1 `VERSION` holds 2.1.0; `CHANGELOG.md` dates its heading 2026-12-26 above an empty
-      `[Unreleased]` heading; `README.md` names `v2.1.0` as the current edition and its download
-      example; the Markdown check passes.
+      `[Unreleased]` heading; `README.md` lists `v2.0.0` among the record-only pages, reads the
+      release from `v$(cat VERSION)` in its download example and quotes the recorded review scores
+      96.2 and 98.7; the Markdown check passes.
 - [ ] 3.2 `filmkit deliver` fills `~/Movies/ddwg-introduction-film` and reads every file back;
       `filmkit release` writes `content/release.json` and stages the assets under
       `build/artifacts/release/`. Done when both end 0 and the staged assets' `SHA256SUMS` reads

@@ -8,6 +8,14 @@ All notable changes to the DDWG introduction films and their build are recorded 
 
 ### Changed
 
+- **The edition is rebuilt and delivered on filmkit 0.53.0** (OpenSpec Change
+  `deliver-the-declared-edition`). Both editions are narrated again from the landed takes with no
+  new synthesis, assembled, composed, rendered and packaged; `filmkit verify` passes every node.
+  Review round 1 scored the Chinese edition 96.2 and the English edition 98.7, with every one of
+  the twelve dimensions at 95 or more, each of 信, 达 and 雅 passing and no material or minor
+  finding. Its 21 Chinese and 4 English notes are listed in the published review records,
+  `ddwg-zh-production-review.md` and `ddwg-en-production-review.md`. The review is a model's
+  judgment of the media and their measurements; human listening is a separate acceptance.
 - **The film runs on filmkit 0.53.0 and its declared chapter places with the constraint solver**
   (OpenSpec Change `adopt-filmkit-0-53-0`). `NOTICE` names filmkit 0.53.0 and `@lume/kiwi` 0.4.4,
   the placer the declared scenes of `declare-the-boundaries-chapter` place with. The engine's
@@ -79,6 +87,10 @@ All notable changes to the DDWG introduction films and their build are recorded 
   3.12.16 and `mise run check` stopped at `uv sync` with "The requested interpreter resolved to
   Python 3.12.16, which is incompatible with the project's Python requirement". The flag leaves
   every command, the pin moves to 3.14.11, and the README and CONTRIBUTING commands drop it.
+- The declared chapter's weights table aligns its rows on one left edge, as `v2.0.0` had them:
+  its force marks share one 10 px cell and the table starts at the frame's left margin, where
+  review round 0 found each row centred as a whole and the name and note columns stepping by up
+  to 273 px between rows.
 
 ## [2.0.0] - 2026-12-11
 
