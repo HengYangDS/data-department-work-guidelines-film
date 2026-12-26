@@ -7,6 +7,7 @@ All notable changes to the DDWG introduction films and their build are recorded 
 ### Changed
 
 - **The ETHOS pin is 0.3.0-beta.1** (OpenSpec Change `rebind-ethos-0-3-0-beta-1`). The toolchain moves to node 26.15.1, uv 0.14.0 and Vale 3.33.1, `uv.lock` and `package-lock.json` (including `puppeteer-core` 26.3.0) move to the latest stable releases, and `openspec/config.yaml` carries the new shared design rule on derived measures.
+- **The filmkit 0.53.0 runtime and register are held** (OpenSpec Change `hold-filmkit-0-53-0-runtime`). Vale stays at 3.31.0, `puppeteer-core` 26.0.0 with `@puppeteer/browsers` 3.3.1, and the ten Python runtime packages stay at the versions filmkit 0.53.0 was released on, as `filmkit build check` requires; `NOTICE` states Prettier 3.10.3.
 
 ## [2.1.0] - 2026-12-27
 
