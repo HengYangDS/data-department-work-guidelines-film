@@ -6,6 +6,13 @@ All notable changes to the DDWG introduction films and their build are recorded 
 
 ### Changed
 
+- **The film runs on filmkit 0.53.0 and its declared chapter places with the constraint solver**
+  (OpenSpec Change `adopt-filmkit-0-53-0`). `NOTICE` names filmkit 0.53.0 and `@lume/kiwi` 0.4.4,
+  the placer the declared scenes of `declare-the-boundaries-chapter` place with. The engine's
+  `check` node reports no finding, the build stages (`compose-picture`, `check`, `narrate`,
+  `assemble`, the picture stages and the picture gates) are recorded again on 0.53.0, and the
+  narration restates both editions from the landed takes with no new synthesis. `check-picture:zh`
+  and `check-picture:en` pass with `FILMKIT_PLACER=kiwi` (52,291 and 49,261 frames, 0 gated).
 - **The ETHOS pin is 0.2.0** (OpenSpec Change `ethos-0-2-0`). `.config/mise/config.toml`
   and `.config/mise/mise.lock` select the release through its GitHub pin with attestation provenance.
 - **The film runs on filmkit 0.49.1, and its picture modules import the engine's drawing library**
