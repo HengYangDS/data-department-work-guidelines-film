@@ -4,7 +4,6 @@
 
 import { L, en } from "filmkit/timeline.js";
 import { NOTE } from "filmkit/naming/names.js";
-import { measure } from "filmkit/drawing/strokes.js";
 import { P } from "../palette.js";
 import { arrive, listArrive, opens, saidAt } from "../case/objects.js";
 import { at } from "../timing/anchors.js";

@@ -454,7 +454,7 @@ defineKind("linedPhrase", {
       builtNote(
         env.t,
         env.s,
-        [props.id ?? "lined", parts],
+        [props.thought ?? props.id ?? "lined", parts],
         box.x + box.w / 2,
         y + (props.centred === false ? 0 : h1 / 2),
         {

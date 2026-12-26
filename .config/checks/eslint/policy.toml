@@ -3,6 +3,7 @@ paths = [
   "picture/film/canvas.js",
   "picture/film/playback.js",
   "picture/film/framing/screen.js",
+  "picture/film/declared/placer.js",
 ]
 globals = ["browser"]
-reason = "the composition runs in the render page that picture/index.html loads: the modules that read the page's canvas and timeline and give it the frame renderer use window and document, browser globals; the framing's screen reads the page's current scene off window"
+reason = "the composition runs in the render page that picture/index.html loads: the modules that read the page's canvas and timeline and give it the frame renderer use window and document, browser globals; the framing's screen reads the page's current scene off window, and the declared chapter's placer reads the placer the engine names on the page off window"

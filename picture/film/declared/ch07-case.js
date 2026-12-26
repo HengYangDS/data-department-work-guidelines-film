@@ -92,8 +92,7 @@ export function lowCallStage(s, t) {
 }
 
 /* ---- the case's level ---- */
-const CASE_W = L(300, 200),
-  TIER = { w: 320, h: 64 };
+const CASE_W = L(300, 200);
 
 export function caseTierStage(s, t) {
   const [task, , uncertainty, standard, only, funds, none] = ids(s, [
@@ -285,7 +284,7 @@ export function sixStage(s, t) {
   };
   const noteOf = ([id, parts], i) =>
     Array.isArray(parts[0])
-      ? { id: `sx-note-${id}`, kind: "linedPhrase", id, lines: parts, alpha: 1 }
+      ? { id: `sx-note-${id}`, kind: "linedPhrase", thought: id, lines: parts, alpha: 1 }
       : phrase(`sx-note-${id}`, [id, parts], {
           alpha: 1,
           centred: true,
