@@ -75,6 +75,8 @@ dependencies.
 the kinds the film adds (`declared/kinds.js`), over the chapter's 20 thoughts, against the 1,392 lines (70 a thought)
 at `v2.0.0`. At `fe66a42` the declaration holds 1,679 non-blank lines (84 a thought): 05 263, 06 360, 07 29,
 `build.js` 8, `ch07-risk.js` 284, `ch07-case.js` 271, `placer.js` 3, `kinds.js` 461.
+After the lane formatter's output at `2824433` the same files hold 2,002 non-blank lines (100 a thought): 05 263, 06 382,
+07 29, `build.js` 9, `ch07-risk.js` 428, `ch07-case.js` 361, `placer.js` 3, `kinds.js` 527.
 
 **The pin.** The trial ran on the engine Change's lane by path in `pyproject.toml` and `uv.lock`. The engine
 release that carries the declared form is v0.53.0 (tag `v0.53.0`, commit `df2e7f6d`, cut on 2026-12-26 after the
