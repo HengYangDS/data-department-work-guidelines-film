@@ -40,7 +40,7 @@ constraint-dependencies = [
 # appearance of a label, opens the players' film and cover links in a new tab and joins the
 # keywords as Spotlight imports them.
 [tool.uv.sources]
-filmkit = { path = "/Users/yheng/projects/filmkit" }
+filmkit = { git = "https://github.com/HengYangDS/filmkit", tag = "v0.53.0" }
 
 # VERSION is the only version source, as ETHOS requires of a repository that tags releases.
 [tool.hatch.version]
