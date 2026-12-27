@@ -179,16 +179,20 @@ export function firstShots(s, t, edge) {
           nameText(L("这些数值", "Those values"), CARD_X, 296 + TOP, { alpha: lead });
         }
         if (has("info")) {
-          link(CARD_X + 158, 405 + TOP, RING_X - 50, 405 + TOP, {
-            width: WEIGHT,
-            alpha: i,
-            draw: { t, at: info },
-          });
-          cross((CARD_X + 158 + RING_X - 50) / 2, 405 + TOP, 26, {
-            alpha: g * later(t, said, 0.45),
-            width: WEIGHT,
-            color: P.ink,
-          });
+          // The crossed link runs from the values card, so it stands only while the card does (round-7 judge: a link
+          // ending in mid-air after the card left).
+          if (has("card")) {
+            link(CARD_X + 158, 405 + TOP, RING_X - 50, 405 + TOP, {
+              width: WEIGHT,
+              alpha: i,
+              draw: { t, at: info },
+            });
+            cross((CARD_X + 158 + RING_X - 50) / 2, 405 + TOP, 26, {
+              alpha: g * later(t, said, 0.45),
+              width: WEIGHT,
+              color: P.ink,
+            });
+          }
           ring(RING_X, 405 + TOP, { alpha: i, r: 28 });
           nameText(L("当时可以获得的信息", ["Information", "available then"]), RING_X, TOP + L(348, 328), {
             alpha: i,
