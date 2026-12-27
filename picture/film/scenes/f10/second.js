@@ -189,32 +189,16 @@ export function secondShots(s, t, edge) {
     const [model, steps, required, errors] = ats(s, ["model", "steps", "required", "errors"]),
       mapCut = en ? saidAt(s, "errors", "errors") : at(s, "page"),
       TW = L(300, 340),
-      clear = L(10, 4),
-      barW = (k) => (k === "must" ? 8 : 10),
-      barX = (i) =>
-        (i ? (STEP_X[i - 1] + STEP_X[i]) / 2 : (200 + STEP_X[0] - TW / 2) / 2) -
-        barW(STEPS[i][1]) / 2,
       A = (steps + required) / 2,
       B = (required + errors) / 2,
       frame = (g) => rails(200, 1720, 300, 800, g),
-      stepsLine = (g, shown, bars = []) => {
+      stepsLine = (g, shown) => {
         stroke(
           () => {
             for (let i = 0; i < 3; i++) {
               if (!shown.includes(i) || !shown.includes(i + 1)) continue;
-              const l = STEP_X[i] + TW / 2,
-                r = STEP_X[i + 1] - TW / 2,
-                bar = bars.includes(i + 1);
-              if (!bar) {
-                ctx.moveTo(l, 380);
-                ctx.lineTo(r, 380);
-              } else {
-                const b = barX(i + 1);
-                ctx.moveTo(l, 380);
-                ctx.lineTo(b - clear, 380);
-                ctx.moveTo(b + barW(STEPS[i + 1][1]) + clear, 380);
-                ctx.lineTo(r, 380);
-              }
+              ctx.moveTo(STEP_X[i] + TW / 2, 380);
+              ctx.lineTo(STEP_X[i + 1] - TW / 2, 380);
             }
           },
           { color: P.line, width: WEIGHT, alpha: g },
@@ -222,12 +206,13 @@ export function secondShots(s, t, edge) {
       },
       note = (g, a) =>
         nameText(L("分四步", "Has four steps"), 960, 272, { color: P.muted, alpha: g * a, size: NOTE }),
-      mustNote = (g, a) =>
-        nameText(L("其中有必须遵守的", "Some of them required"), 960, 460, {
-          color: P.muted,
-          alpha: g * a,
-          size: NOTE,
-        }),
+      mustText = L("其中有必须遵守的", "Some of them required"),
+      // The must bar stands beside its own name, as in S0 h, S4 e and S6 (round-7 judge: a bar beside one step
+      // tile sat far from the name that named it).
+      mustNote = (g, a) => {
+        force("must", 960 - widest(mustText, NOTE) / 2 - 24, 460, 36, g * a);
+        nameText(mustText, 960, 460, { color: P.muted, alpha: g * a, size: NOTE });
+      },
       stepTile = (i, g, a) => tile(STEPS[i][0], STEP_X[i], 380, TW, g * a, {});
     let g = shot(t, edge(7), steps);
     if (g > 0) {
@@ -251,8 +236,8 @@ export function secondShots(s, t, edge) {
       stepsLine(g, [2, 3]);
       for (const i of [2, 3]) stepTile(i, g, 1);
     }
-    // Only the must bars are drawn, on the two required steps: the sentence names the required steps and no other
-    // force, so a should bar beside the must note stood as an unnamed second gold bar (the round-5 judge).
+    // Only the must bar is drawn: the sentence names one required force, so a should bar beside the must note stood
+    // as an unnamed second gold bar (the round-5 judge).
     g = shot(t, required, B);
     if (g > 0) {
       const a = alpha(t, required);
@@ -260,15 +245,13 @@ export function secondShots(s, t, edge) {
       stepsLine(g, [0, 1]);
       for (const i of [0, 1]) stepTile(i, g, 1);
       mustNote(g, a);
-      force(STEPS[0][1], barX(0), 380, 44, g * a);
     }
     g = shot(t, B, errors);
     if (g > 0) {
       frame(g);
-      stepsLine(g, [2, 3], [3]);
+      stepsLine(g, [2, 3]);
       for (const i of [2, 3]) stepTile(i, g, 1);
       mustNote(g, 1);
-      force(STEPS[3][1], barX(3), 380, 44, g);
     }
     g = shot(t, errors, mapCut);
     if (g > 0) {
