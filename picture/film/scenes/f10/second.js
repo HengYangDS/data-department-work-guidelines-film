@@ -147,12 +147,6 @@ export function secondShots(s, t, edge) {
       extensionTag(REC_X + 160, 302, kept);
       illustrative(g);
       nameText(L("工作记录", "The work record"), REC_X + 80, 560, { alpha: kept });
-      line(REC_X + 80, 590, REC_X + 80, LINE_Y - 12, { color: P.evidence, width: WEIGHT, alpha: kept });
-      line(REC_X + 80, LINE_Y - 24, REC_X + 80, LINE_Y + 24, {
-        color: P.evidence,
-        width: WEIGHT,
-        alpha: kept,
-      });
     }
   }
 
