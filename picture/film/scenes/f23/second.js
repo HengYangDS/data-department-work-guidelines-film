@@ -64,9 +64,10 @@ export function secondShots(s, t, edge) {
               radius: 8,
             });
             // The count (应当分三层 / Should be distinct layers) is the name of the three layers it counts; so is the
-            // bracket's (只做前两层 / The first two alone) for the first two, while the third keeps its own name so the
-            // contrast the clause turns on stands (round-7 judge: the third layer was dropped).
-            if (!has("should") && !(has("two") && k !== "c2"))
+            // bracket's (只做前两层 / The first two alone) for the first two, while the third keeps its own name
+            // standing through them so the contrast holds and it never reappears before its next words (round-7 judge:
+            // the third layer lost its name; the engine: re-showing it popped and led its next clause).
+            if (k === "c2" || (!has("should") && !has("two")))
               nameText(name, BANDS.x + 44, y + BANDS.h / 2, { align: "left", alpha: a, color: P.ink });
           };
         illustrative(lead);

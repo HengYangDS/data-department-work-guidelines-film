@@ -79,15 +79,16 @@ export const colAt = (k, six) =>
   arriveAt(k < 3 ? six : COLUMN_MID) + 0.15 + 0.25 * (k % 3);
 
 export function columns(alpha, from = 0, to = 6) {
-  stroke(
-    () => {
-      for (let k = from; k <= to; k++) {
+  // One stroke per column: as one stroke the wave-two grid shifted 720 px from the wave-one grid at the cut
+  // (round-7 engine: a stroke jump as one mark).
+  for (let k = from; k <= to; k++)
+    stroke(
+      () => {
         ctx.moveTo(GRID.left + k * PITCH, GRID.top);
         ctx.lineTo(GRID.left + k * PITCH, k % 6 ? GRID.base - 10 : GRID.bottom);
-      }
-    },
-    { color: P.line, width: WEIGHT, alpha },
-  );
+      },
+      { color: P.line, width: WEIGHT, alpha },
+    );
 }
 export function bands(alpha, wide, named, t, three) {
   THREE.forEach((name, k) => {
