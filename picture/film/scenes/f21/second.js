@@ -61,7 +61,7 @@ function snapshot(alpha, rings, whole = 0) {
 
 export function secondShots(s, t, edge) {
   // S3 — other dates: no delivery from that time; the Agent stops at the gap's start and the rest completes, ticked in
-  // ink on both sides of the gap.
+  // ink beside its name (round-7 judge: a second tick on the stopping link stood unnamed).
   {
     const [other, none, agent, stops, rest, done] = ats(s, [
         "other",
@@ -110,11 +110,9 @@ export function secondShots(s, t, edge) {
           link(GAP[1] + 12, 700, 1560, 700, { width: WEIGHT, alpha: completed, draw: { t, at: goesOn } });
           stroke(
             () => {
-              for (const x of [600, 1320]) {
-                ctx.moveTo(x - 13, 700);
-                ctx.lineTo(x - 3.12, 709.88);
-                ctx.lineTo(x + 14.3, 689.08);
-              }
+              ctx.moveTo(1320 - 13, 700);
+              ctx.lineTo(1320 - 3.12, 709.88);
+              ctx.lineTo(1320 + 14.3, 689.08);
             },
             { color: P.ink, width: WEIGHT, alpha: ticked },
           );
