@@ -604,7 +604,7 @@ sources = [
   "picture/film/timing/pace.js",
   "picture/film/timing/pauses.js",
   "picture/film/timing/shots.js",
-  "picture/index.html"
+  "picture/index.html",
 ]
 
 # The caption cues above an edition's reading rate that the film keeps, each with why

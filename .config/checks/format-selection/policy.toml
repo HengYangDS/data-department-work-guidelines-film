@@ -170,7 +170,7 @@ paths = [
   "picture/film/timing/pace.js",
   "picture/film/timing/pauses.js",
   "picture/film/timing/shots.js",
-  "picture/index.html"
+  "picture/index.html",
 ]
 format_owner = "immutable-carrier"
 format_command = "not-applicable:film-media-bound"
