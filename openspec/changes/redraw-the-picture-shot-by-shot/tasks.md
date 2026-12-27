@@ -37,10 +37,10 @@
 - [x] 3.1 Both editions pass `check-picture` and the whole-film motion preview with no gated finding; most names in a
       frame four and most role colours one, zero frames over; every name of 1.1 drawn in some frame; no phrase drawn
       in part. Done when the counts and verdicts are recorded beside bundle `picture/film.js`'s hash. Evidence:
-      `build/evidence/redraw-the-picture-shot-by-shot/verification-3-1.md` on commit 10f416d (bundle sha256
-      `72d644c1…`; zh 52291 frames, en 49261; check-picture pass zh and en, whole-film preview pass zh and en, gated 0
-      each; M3 max 4, over 4 zero, M4 max 1, over 1 zero; coverage missing 0 outside scene 04's two rows drawn in
-      scene 03).
+      `build/evidence/redraw-the-picture-shot-by-shot/verification-3-1.md` on commit 234042d (bundle sha256
+      `4e0bfca5…`, after the lint cleanup that draws the same picture; zh 52291 frames, en 49261; check-picture pass
+      zh and en, whole-film preview pass zh and en, gated 0 each; M3 max 4, over 4 zero, M4 max 1, over 1 zero;
+      coverage missing 0 outside scene 04's two rows drawn in scene 03).
 - [x] 3.2 An independent judge, asked whether each shot is complete and self-contained (no unnamed mark, no missing
       content) as well as whether it says its sentence, names no blocking or material finding; the owner sees the
       stills. Done when his answer is recorded. Evidence: `build/evidence/redraw-the-picture-shot-by-shot/judge-r7.md`
