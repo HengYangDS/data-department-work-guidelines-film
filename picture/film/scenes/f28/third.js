@@ -23,7 +23,6 @@ import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
 import { L, en } from "filmkit/timeline.js";
-import { at } from "../../timing/anchors.js";
 import { shot } from "../../timing/shots.js";
 import { turning } from "../f26/marks.js";
 import { ats, inkRecord } from "./parts.js";
@@ -67,7 +66,6 @@ export function thirdShots(s, t, edge) {
       mid = (PERIODS[1] + PERIODS[3]) / 2,
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
-          c0 = g * arrive(t, consecutive),
           c = g * arrive(t, consecutive),
           sa = g * arrive(t, sOrA),
           tier = g * arrive(t, saidAt(s, "s-or-a", L("S 或 A", "S or A"))),

@@ -21,7 +21,7 @@ import { illustrative } from "../../framing/chapters.js";
 import { line } from "filmkit/drawing/strokes.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
-import { LABEL, P } from "../../palette.js";
+import { P } from "../../palette.js";
 import { L, en } from "filmkit/timeline.js";
 import { shot } from "../../timing/shots.js";
 import { CARD, PAGE_X, releaseLine, releaseMark } from "../f17/case.js";

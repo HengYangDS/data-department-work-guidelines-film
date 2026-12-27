@@ -48,7 +48,7 @@ function rails(set, alpha) {
     { color: P.line, width: WEIGHT, alpha },
   );
 }
-function letter(set, i, alpha, setKey) {
+function letter(set, i, alpha) {
   if (alpha <= 0) return;
   nameText(LETTERS[i], (set.left + set.right) / 2, set.rows[i], { alpha });
 }

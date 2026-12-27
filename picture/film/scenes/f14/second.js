@@ -31,10 +31,9 @@ export function secondShots(s, t, edge) {
       SCOPE = { x: 960 + DX, y: 590 },
       OWNER = { x: L(1180, 1250), y: 344 },
       RECORD = { left: L(700, 660), top: 290, w: 96, h: 120 },
-      [scope, changes, back, owner, theChange, resolves, record] = ats(s, [
+      [scope, changes, owner, theChange, resolves, record] = ats(s, [
         "scope-risk",
         "changes",
-        "return",
         "decision-owner",
         "the-change",
         "resolves",

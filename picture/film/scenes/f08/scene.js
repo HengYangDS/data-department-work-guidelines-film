@@ -29,7 +29,7 @@ import { illustrative } from "../../framing/chapters.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { L } from "filmkit/timeline.js";
 import { at } from "../../timing/anchors.js";
 import { sentenceShots, shot } from "../../timing/shots.js";
 import { scenes } from "filmkit/scenes/registry.js";
@@ -208,8 +208,7 @@ scenes["08"] = function (s, t) {
 
   // S2 — using the result for investment decisions is a later, separate use decision, high risk, outside this task.
   {
-    const [use, later, funds, high, outside] = ats(s, [
-        "use",
+    const [later, funds, high, outside] = ats(s, [
         "later",
         "funds",
         "high",

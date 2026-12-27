@@ -21,7 +21,7 @@ import {
 import { link } from "../../drawing/links.js";
 import { check, cross } from "../../drawing/symbols.js";
 import { ctx } from "../../canvas.js";
-import { line, stroke } from "filmkit/drawing/strokes.js";
+import { stroke } from "filmkit/drawing/strokes.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";

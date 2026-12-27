@@ -1,17 +1,12 @@
 /* Scene 07, sentences 0 to 5: the three weights, risk sets the form, and the three levels with what each involves
  * and what the high level must have. */
 
-import { ctx } from "../../canvas.js";
 import {
-  WEIGHT,
   arrive,
-  balanceMark,
   documentMark,
   force,
-  rails,
   saidAt,
 } from "../../case/objects.js";
-import { stroke } from "filmkit/drawing/strokes.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
@@ -23,8 +18,6 @@ import {
   WEIGHT_Y,
   WEIGHT_X,
   NOTE_X,
-  WHAT_X,
-  MUST_X,
   ats,
   alpha,
   levelName,
@@ -130,10 +123,9 @@ export function firstShots(s, t, edge) {
 
   // S2 — three levels, and low risk.
   {
-    const [levelsAt, low, lowWhat, lowMust] = ats(s, [
+    const [levelsAt, low, lowMust] = ats(s, [
       "levels",
       "low",
-      "low-what",
       "low-must",
     ]);
     let g = shot(t, edge(2), low);
@@ -181,9 +173,8 @@ export function firstShots(s, t, edge) {
 
   // S3 — standard.
   {
-    const [standard, stdWhat, stdMust] = ats(s, [
+    const [standard, stdMust] = ats(s, [
       "standard",
-      "std-what",
       "std-must",
     ]);
     let g = shot(t, edge(3), stdMust);

@@ -12,7 +12,6 @@ import {
   arrive,
   backtestCard,
   balanceMark,
-  documentMark,
   extensionTag,
   force,
   rails,
@@ -29,7 +28,6 @@ import { L, en } from "filmkit/timeline.js";
 import { at } from "../../timing/anchors.js";
 import { ramp } from "filmkit/timing/easing.js";
 import { ahead } from "../f26/marks.js";
-import { thoughtStart } from "../../timing/pauses.js";
 import { sentenceShots, shot } from "../../timing/shots.js";
 import { scenes } from "filmkit/scenes/registry.js";
 

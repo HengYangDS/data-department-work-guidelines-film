@@ -10,8 +10,8 @@ import {
   backtestCard,
   tileAt,
 } from "../../case/objects.js";
-import { box, labelSize, stroke } from "filmkit/drawing/strokes.js";
-import { LEADING, nameText } from "../../naming/names.js";
+import { box, stroke } from "filmkit/drawing/strokes.js";
+import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { LABEL, P } from "../../palette.js";
 import { L, en } from "filmkit/timeline.js";

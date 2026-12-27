@@ -11,7 +11,6 @@ import {
   listArrive,
   personMark,
   recordMark,
-  refusedName,
   ruleRow,
   tableMark,
   tile,
@@ -58,8 +57,7 @@ export function firstShots(s, t, edge) {
 
   // S1 — nine kinds of such record, three named: delegation and acceptance records, delivery states, predictions.
   {
-    const [nine, delegation, states, predictions] = ats(s, [
-        "nine",
+    const [delegation, states, predictions] = ats(s, [
         "delegation-records",
         "states",
         "predictions",

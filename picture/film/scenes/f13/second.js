@@ -28,7 +28,6 @@ import { nameText, wrapName } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
 import { L, en } from "filmkit/timeline.js";
-import { thoughtEnd } from "filmkit/timing/pauses.js";
 import { shot } from "../../timing/shots.js";
 import { mix } from "filmkit/timing/easing.js";
 import { alpha, ats, inkAgent, widest } from "./parts.js";

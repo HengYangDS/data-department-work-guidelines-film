@@ -14,7 +14,6 @@ import {
   opens,
   tile,
 } from "../../case/objects.js";
-import { ctx } from "../../canvas.js";
 import { link } from "../../drawing/links.js";
 import { box, line, measure } from "filmkit/drawing/strokes.js";
 import { check, cross } from "../../drawing/symbols.js";

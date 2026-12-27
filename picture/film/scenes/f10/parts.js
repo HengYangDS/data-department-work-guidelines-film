@@ -7,7 +7,6 @@ import { line, measure, stroke } from "filmkit/drawing/strokes.js";
 import { nameText } from "../../naming/names.js";
 import { LABEL, P } from "../../palette.js";
 import { L } from "filmkit/timeline.js";
-import { ramp } from "filmkit/timing/easing.js";
 import { at } from "../../timing/anchors.js";
 import { arrive } from "../../case/arrival.js";
 

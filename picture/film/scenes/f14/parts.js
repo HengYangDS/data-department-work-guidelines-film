@@ -6,7 +6,6 @@ import { at } from "../../timing/anchors.js";
 import { arrive } from "../../case/arrival.js";
 import { WEIGHT } from "../../case/objects.js";
 import { box, line, measure } from "filmkit/drawing/strokes.js";
-import { ramp } from "filmkit/timing/easing.js";
 
 export const ats = (s, names) => names.map((v) => at(s, v));
 export const alpha = (t, a) => arrive(t, a, 0.4);

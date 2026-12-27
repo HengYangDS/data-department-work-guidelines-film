@@ -18,10 +18,8 @@ import {
 import { cross } from "../../drawing/symbols.js";
 import { dot, labelSize, line } from "filmkit/drawing/strokes.js";
 import { nameText } from "../../naming/names.js";
-import { NOTE } from "filmkit/naming/names.js";
 import { LABEL, P } from "../../palette.js";
 import { L, en } from "filmkit/timeline.js";
-import { at } from "../../timing/anchors.js";
 import { cue } from "../../timing/cues.js";
 import { shot } from "../../timing/shots.js";
 import { ats, forcedName, ring, widest } from "./parts.js";

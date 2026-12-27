@@ -268,8 +268,7 @@ export function firstShots(s, t, edge) {
   // S2 — here the direct cause is the vendor's change to historical values; the system missed it because the period's
   // deliveries were not archived and no check flagged a change to history.
   {
-    const [directCause, systemGap, changed, missed, noArchive, noCheck] = ats(s, [
-        "direct-cause",
+    const [systemGap, changed, missed, noArchive, noCheck] = ats(s, [
         "system-gap",
         "changed",
         "missed",

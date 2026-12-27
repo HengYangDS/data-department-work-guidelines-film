@@ -23,7 +23,6 @@ import {
 import { opens } from "../../case/arrival.js";
 import { box, labelSize, line, measure, text } from "filmkit/drawing/strokes.js";
 import { cross } from "../../drawing/symbols.js";
-import { NOTE } from "filmkit/naming/names.js";
 import { hangOf } from "filmkit/naming/names.js";
 import { LEADING, nameText, wholeOf, wrapName } from "../../naming/names.js";
 import { LABEL, P } from "../../palette.js";
@@ -70,7 +69,6 @@ scenes["03"] = function (s, t) {
       two,
       act,
       answers,
-      order,
       law,
       owner,
       contracts,
@@ -92,7 +90,6 @@ scenes["03"] = function (s, t) {
       "two",
       "act",
       "answers",
-      "order",
       "law",
       "owner",
       "contracts",

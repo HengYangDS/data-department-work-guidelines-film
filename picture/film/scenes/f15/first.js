@@ -45,10 +45,9 @@ const BOUND = { left: 810, right: 1110, top: 330, bottom: 520 },
 export function firstShots(s, t, edge) {
   // S0 — the Agent inside its delegated boundary, the three capacities people hold below it, and what people retain.
   {
-    const [agent, boundary, extend, people, retain] = ats(s, [
+    const [agent, boundary, people, retain] = ats(s, [
         "agent",
         "boundary",
-        "extends",
         "people",
         "retain",
       ]),

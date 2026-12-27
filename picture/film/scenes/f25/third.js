@@ -160,8 +160,6 @@ export function thirdShots(s, t, edge) {
       TITLE = L(0, 70),
       cl = 960 - cw / 2 + TITLE,
       fAt = L(soon(s, fix, mustVerify), fix),
-      aAt = soon(s, affected, L(mustVerify, fix), L(1.3, 1.4)),
-      dAt = soon(s, downstream, aAt),
       tiles = [
         [affected, L("受影响的数据", "Affected data"), L(790, 820)],
         [downstream, L("下游使用", "Dependent uses"), L(1130, 1220)],

@@ -17,7 +17,7 @@ import { ctx } from "../../canvas.js";
 import { link } from "../../drawing/links.js";
 import { check, cross } from "../../drawing/symbols.js";
 import { illustrative } from "../../framing/chapters.js";
-import { dot, labelSize, line, stroke, text } from "filmkit/drawing/strokes.js";
+import { labelSize, line, stroke, text } from "filmkit/drawing/strokes.js";
 import { beats } from "../../naming/lists.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";

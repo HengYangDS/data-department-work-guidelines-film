@@ -7,7 +7,6 @@ import {
   WEIGHT,
   arrive,
   builtLabel,
-  completes,
   documentMark,
   extensionTag,
   force,
@@ -27,7 +26,7 @@ import { LABEL, P } from "../../palette.js";
 import { L, en } from "filmkit/timeline.js";
 import { shot } from "../../timing/shots.js";
 import { cue } from "../../timing/cues.js";
-import { ats, inkRecord, ring } from "./parts.js";
+import { ats, inkRecord } from "./parts.js";
 
 const FLOW_Y = 520,
   BANDS = { x: 670, w: 500, h: 92, y: [330, 436, 542] };

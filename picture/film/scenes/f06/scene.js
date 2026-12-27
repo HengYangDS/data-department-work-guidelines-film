@@ -311,8 +311,7 @@ scenes["06"] = function (s, t) {
   {
     const g = shot(t, edge(2), null);
     if (g > 0) {
-      const [affected, others, carry] = ats(s, [
-          "affected",
+      const [others, carry] = ats(s, [
           "others",
           "continue",
         ]),

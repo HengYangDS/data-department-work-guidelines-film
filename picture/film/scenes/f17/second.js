@@ -17,7 +17,7 @@ import {
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
 import { cross } from "../../drawing/symbols.js";
-import { labelSize, line, measure } from "filmkit/drawing/strokes.js";
+import { labelSize, line } from "filmkit/drawing/strokes.js";
 import { illustrative } from "../../framing/chapters.js";
 import { LEADING, nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
@@ -27,7 +27,7 @@ import { voiceTime } from "filmkit/timing/pauses.js";
 import { shot } from "../../timing/shots.js";
 import { CARD, LINE_Y, PAGE_X, releaseLine, releaseMark, resultCard, windowMark } from "./case.js";
 import { BOARD } from "./first.js";
-import { ats, inkAgent, widest } from "./parts.js";
+import { ats, inkAgent } from "./parts.js";
 
 const LATER_X = 1420,
   OWNER_X = 960,
@@ -181,8 +181,7 @@ export function secondShots(s, t, edge) {
 
   // S6 — the guidelines' four parts of an escalation, each named with its force.
   {
-    const [fourParts, risk, impact, containment, options, should, decides] = ats(s, [
-        "four-parts",
+    const [risk, impact, containment, options, should, decides] = ats(s, [
         "risk",
         "impact",
         "containment",

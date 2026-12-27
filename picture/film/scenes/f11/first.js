@@ -6,7 +6,6 @@
 
 import {
   WEIGHT,
-  arriveAt,
   documentMark,
   force,
   later,

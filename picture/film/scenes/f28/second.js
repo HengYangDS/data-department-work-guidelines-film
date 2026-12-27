@@ -23,7 +23,7 @@ import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
 import { L, en } from "filmkit/timeline.js";
 import { shot } from "../../timing/shots.js";
-import { scaleMark, turning } from "../f26/marks.js";
+import { turning } from "../f26/marks.js";
 import { ats, inkRecord, refusedInk } from "./parts.js";
 
 const ROW = { y: 604, h: 96, pad: 48, gap: 48, mid: L(982, 990) },

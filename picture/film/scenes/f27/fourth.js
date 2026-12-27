@@ -21,7 +21,6 @@ import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
 import { L, en } from "filmkit/timeline.js";
 import { shot } from "../../timing/shots.js";
-import { ramp } from "filmkit/timing/easing.js";
 import { flowDot, loopPhase } from "../../drawing/flows.js";
 import { flowingSince, scaleMark, turning } from "../f26/marks.js";
 import { ats } from "./parts.js";

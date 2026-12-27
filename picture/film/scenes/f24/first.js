@@ -20,7 +20,7 @@ import {
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
 import { check } from "../../drawing/symbols.js";
-import { box, line, measure } from "filmkit/drawing/strokes.js";
+import { line, measure } from "filmkit/drawing/strokes.js";
 import { illustrative } from "../../framing/chapters.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";

@@ -12,7 +12,7 @@ import { P } from "../../palette.js";
 import { L, en } from "filmkit/timeline.js";
 import { at } from "../../timing/anchors.js";
 import { shot } from "../../timing/shots.js";
-import { ats, soon } from "./parts.js";
+import { ats } from "./parts.js";
 
 const CASE = L(
     { x: [720, 1200, 960], y: [410, 410, 524], w: 290 },

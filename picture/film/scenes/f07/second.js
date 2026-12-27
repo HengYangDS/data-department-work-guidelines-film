@@ -1,7 +1,6 @@
 /* Scene 07, sentences 6 to 10: independent review and who may fill it, no task called low risk to avoid a record,
  * the case set at standard risk and kept from high risk, and the six boundaries with the four checkpoints. */
 
-import { ctx } from "../../canvas.js";
 import {
   WEIGHT,
   arrive,
@@ -14,7 +13,7 @@ import {
   sealMark,
   saidAt,
 } from "../../case/objects.js";
-import { box, measure, stroke } from "filmkit/drawing/strokes.js";
+import { box, measure } from "filmkit/drawing/strokes.js";
 import { check, cross } from "../../drawing/symbols.js";
 import { link } from "../../drawing/links.js";
 import { nameText } from "../../naming/names.js";

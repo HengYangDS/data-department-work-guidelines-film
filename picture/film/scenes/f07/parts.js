@@ -17,7 +17,6 @@ import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
 import { L, en } from "filmkit/timeline.js";
 import { at, partTimes } from "../../timing/anchors.js";
-import { ramp } from "filmkit/timing/easing.js";
 
 export const ats = (s, names) => names.map((v) => at(s, v));
 export const alpha = (t, a) => arrive(t, a, 0.4);

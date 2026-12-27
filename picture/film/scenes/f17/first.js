@@ -30,7 +30,6 @@ import { NOTE } from "filmkit/naming/names.js";
 import { LABEL, P } from "../../palette.js";
 import { L, en } from "filmkit/timeline.js";
 import { at, partTimes } from "../../timing/anchors.js";
-import { clauseStart } from "../../timing/cues.js";
 import { clamp, mix, ramp } from "filmkit/timing/easing.js";
 import { voiceTime } from "filmkit/timing/pauses.js";
 import { shot } from "../../timing/shots.js";

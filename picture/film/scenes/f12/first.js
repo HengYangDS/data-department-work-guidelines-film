@@ -18,7 +18,7 @@ import {
   trace,
 } from "../../case/objects.js";
 import { link } from "../../drawing/links.js";
-import { box, line } from "filmkit/drawing/strokes.js";
+import { line } from "filmkit/drawing/strokes.js";
 import { cross } from "../../drawing/symbols.js";
 import { illustrative } from "../../framing/chapters.js";
 import { nameText } from "../../naming/names.js";
@@ -27,7 +27,6 @@ import { P } from "../../palette.js";
 import { L, en } from "filmkit/timeline.js";
 import { mix, ramp } from "filmkit/timing/easing.js";
 import { shot } from "../../timing/shots.js";
-import { at } from "../../timing/anchors.js";
 import { alpha, ats, widest } from "./parts.js";
 
 export function firstShots(s, t, edge) {

@@ -24,7 +24,7 @@ import { early } from "../f26/marks.js";
 import { illustrative } from "../../framing/chapters.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
-import { LABEL, P } from "../../palette.js";
+import { P } from "../../palette.js";
 import { L, en } from "filmkit/timeline.js";
 import { clamp } from "filmkit/timing/easing.js";
 import { voiceTime } from "filmkit/timing/pauses.js";
