@@ -1,0 +1,45 @@
+# Tasks: deliver the redrawn picture
+
+## 1. Build on filmkit 0.53.0
+
+- [ ] 1.1 `filmkit supply` installs the pinned browser build and the speech models below the
+      lane's `build/runtime/tool-cache/` (host ticket). Done when every part checks against its
+      pinned SHA-256.
+- [ ] 1.2 The lane's `build/evidence/editions` is seeded from the canonical checkout's landed
+      takes. Done when both editions' recordings are present and identical to the canonical copy.
+- [ ] 1.3 `filmkit narrate --edition all` restates both editions from the landed takes (host
+      ticket). Done when the run reports `takes_generated` 0 and every thought settled on its
+      landed take.
+- [ ] 1.4 Light stages run fresh: `compose-picture`, `check`, `select`, `assemble`, `check-sound`,
+      `stage-picture`, `stage-picture-uncaptioned`, `prove-captions`, `entry`, `player-check-cover`,
+      `validate-picture`, `validate-picture-uncaptioned`, both editions. Done when each ends 0.
+- [ ] 1.5 Heavy stages run fresh under host tickets: `narrate`, `geometry-check`, `check-picture`,
+      `render-picture` (captioned and uncaptioned, both editions), `qualify-renderer`,
+      `compare-pictures`, `package-film`, `scan-film`. Done when `filmkit verify` reports every
+      node fresh and passed and every byte accounted for.
+
+## 2. Review
+
+- [ ] 2.1 `filmkit review prepare` writes a round for the rebuilt media; reviewers on Opus score
+      both editions against the declared dimensions and levels; `filmkit review record` qualifies.
+      Done when every dimension is at least 95, the mean at least 95, every level passes and no
+      material finding remains.
+
+## 3. Delivery and release record
+
+- [ ] 3.1 `VERSION` holds 2.2.0; `CHANGELOG.md` carries the redraw entry under `[Unreleased]`
+      with the review figures as fields, and `filmkit release` fills its dated heading above an
+      empty `[Unreleased]` heading; `README.md` names `v2.2.0` as the current edition and quotes
+      the recorded review scores; the Markdown check passes.
+- [ ] 3.2 `filmkit deliver` fills `~/Movies/ddwg-introduction-film` and reads every file back;
+      `filmkit release` writes `content/release.json` and stages the assets under
+      `build/artifacts/release/`. Done when both end 0, the staged assets' `SHA256SUMS` reads back,
+      and `content/release.json` lists the current picture sources.
+
+## 4. Proof and release
+
+- [ ] 4.1 `mise run check` and a full proof pass at the archived head (host ticket); their records
+      stay under `build/evidence/deliver-the-redrawn-picture/`.
+- [ ] 4.2 Land and close out this Change; `ethos land --release` cuts the signed tag `v2.2.0`;
+      `ethos publish` sends `dev`, `main` and the tag to GitHub; `filmkit publish v2.2.0` creates
+      the release page and its assets; done when each is read back and the hosted runs pass.
