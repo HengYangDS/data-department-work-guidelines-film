@@ -254,30 +254,27 @@ scenes["02"] = function (s, t) {
         alpha: head,
       });
       pips(960, 334, 9, [], { alpha: head });
-      columns(head);
     }
     g = shot(t, six, COLUMN_MID);
     if (g > 0) {
-      const a = g * arrive(t, six);
-      // Only the three columns of this wave stand with their names; the other wave's columns wait for its names.
-      columns(a, 0, 3);
-      SIX.slice(0, 3).forEach((name, k) =>
-        nameText(name, GRID.left + (k + 0.5) * PITCH, GRID.names, {
-          alpha: g * ramp(t, colAt(k, six), 0.4),
-          size: SIX_SIZE,
-        }),
-      );
+      // Each column rises with its own name and the boundary at its right edge with the name on its left; no column
+      // stands before its name (round-7 engine: three columns waited 3 s for theirs).
+      const at = (k) => g * ramp(t, colAt(k, six), 0.4);
+      SIX.slice(0, 3).forEach((name, k) => {
+        columns(at(k), k, k);
+        nameText(name, GRID.left + (k + 0.5) * PITCH, GRID.names, { alpha: at(k), size: SIX_SIZE });
+      });
+      columns(at(2), 3, 3);
     }
     g = shot(t, COLUMN_MID, three);
     if (g > 0) {
-      columns(g, 3, 6);
+      const at = (k) => g * ramp(t, colAt(k, six), 0.4);
       SIX.slice(3).forEach((name, j) => {
         const k = j + 3;
-        nameText(name, GRID.left + (k + 0.5) * PITCH, GRID.names, {
-          alpha: g * ramp(t, colAt(k, six), 0.4),
-          size: SIX_SIZE,
-        });
+        columns(at(k), k, k);
+        nameText(name, GRID.left + (k + 0.5) * PITCH, GRID.names, { alpha: at(k), size: SIX_SIZE });
       });
+      columns(at(5), 6, 6);
     }
     g = shot(t, three, tradeoffs);
     if (g > 0) {
