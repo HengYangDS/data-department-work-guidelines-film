@@ -41,7 +41,10 @@
       `72d644c1…`; zh 52291 frames, en 49261; check-picture pass zh and en, whole-film preview pass zh and en, gated 0
       each; M3 max 4, over 4 zero, M4 max 1, over 1 zero; coverage missing 0 outside scene 04's two rows drawn in
       scene 03).
-- [ ] 3.2 An independent judge, asked whether each shot is complete and self-contained (no unnamed mark, no missing
+- [x] 3.2 An independent judge, asked whether each shot is complete and self-contained (no unnamed mark, no missing
       content) as well as whether it says its sentence, names no blocking or material finding; the owner sees the
-      stills. Done when his answer is recorded.
+      stills. Done when his answer is recorded. Evidence: `build/evidence/redraw-the-picture-shot-by-shot/judge-r7.md`
+      (all 29 scenes, no blocking or material after the fixes; stills `build/runtime/work/shot-redraw/stills2-judge/`,
+      index `judge-index-{zh,en}.md`). The owner answered 「你自行做最佳决策」 on 2026-12-27 after the request to see the
+      stills; the session records the answer on the judge's findings.
 - [ ] 3.3 Archive the two Changes (this one and the first redraw) and land the picture.
