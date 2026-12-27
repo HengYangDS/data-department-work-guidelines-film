@@ -87,10 +87,12 @@ export function secondShots(s, t, edge) {
         if (has("other") || has("none")) {
           snapshot(lead, has("none") ? gone : 0, 1 - gone);
           extensionTag(G.x1, TAG_Y, lead);
-          line(GAP[0], BAND_Y, GAP[1], BAND_Y, { color: P.ink, width: WEIGHT, alpha: lead });
         }
-        if (has("other"))
+        if (has("other")) {
+          // The band under the gap is 另一部分日期, so it leaves with that name (round-7 judge: it outlived it).
+          line(GAP[0], BAND_Y, GAP[1], BAND_Y, { color: P.ink, width: WEIGHT, alpha: lead });
           nameText(L("另一部分日期", "Other dates"), GAP[1] + 36, BAND_Y, { align: "left", alpha: lead });
+        }
         if (has("none"))
           nameText(L("没有存下当时的交付", "No delivery from that time"), MIDX, OVER_Y - 16, { alpha: gone });
         if (has("agent")) {

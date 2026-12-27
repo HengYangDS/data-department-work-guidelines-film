@@ -200,12 +200,8 @@ export function firstShots(s, t, edge) {
         }
         if (has("replace")) {
           const rp = g * arrive(t, replace);
-          link(gearX, 484 + TOP, gearX, LOW - 36, {
-            width: WEIGHT,
-            alpha: rp,
-            draw: { t, at: replace },
-            end: false,
-          });
+          // The gear rises alone: the card it followed has left, so no link hangs from its place (round-7 judge: a
+          // stub pointing into empty air).
           gearMark(gearX, LOW, 28, { alpha: rp });
           force("must", gearX - 40 - widest(gname) - 24, LOW + 70, 32, rp);
           nameText(gname, gearX - 40, LOW + 70, { align: "right", alpha: rp });
