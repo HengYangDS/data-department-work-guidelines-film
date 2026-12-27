@@ -47,4 +47,6 @@
       (all 29 scenes, no blocking or material after the fixes; stills `build/runtime/work/shot-redraw/stills2-judge/`,
       index `judge-index-{zh,en}.md`). The owner answered 「你自行做最佳决策」 on 2026-12-27 after the request to see the
       stills; the session records the answer on the judge's findings.
-- [x] 3.3 Archive the two Changes (this one and the first redraw) and land the picture.
+- [x] 3.3 Archive this Change and land the picture. Done when the archive proof passes and `ethos land` moves
+      `dev` to the Change's tip. The first redraw Change (`redraw-the-picture-to-the-two-rules`) is superseded by
+      this one and stays on its own unmerged branch, outside this Change's scope (design Non-Goals).
