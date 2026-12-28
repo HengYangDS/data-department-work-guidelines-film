@@ -44,8 +44,8 @@ import {
 } from "./parts.js";
 
 export function secondShots(s, t, edge) {
-  // S4 — a changed subject, definition, comparison criterion or time cutoff must be said: each named in its place, the
-  // lines drawn under them as the change is said, and the rule under them.
+  // S4 — a changed subject, definition, comparison criterion or time cutoff must be said: the four stand in their
+  // places from their words to the sentence's cut, each underlined as the change is said, and the rule under them.
   {
     const items = ats(s, ["subject", "definition", "criterion", "cutoff"]),
       discussion = at(s, "discussion"),
@@ -58,30 +58,25 @@ export function secondShots(s, t, edge) {
         L("截止时点", "Time cutoff"),
       ],
       rule = L("必须明说", "It must be said"),
-      // The ink underline stands only under the column whose name is on screen (round-7 judge: three unnamed underlines).
-      frame = (g, k = -1) => {
-        changeFrame(t, g);
-        nameText(L("讨论中", "In discussion"), 960, 360, { alpha: g * alpha(t, discussion) });
-        if (k >= 0)
-          link(FOUR_X[k] - 100, 520, FOUR_X[k] + 100, 520, {
-            color: P.ink,
-            width: WEIGHT,
-            alpha: g * alpha(t, changes),
-            draw: { t, at: changes },
-            end: false,
-          });
-        const a = g * alpha(t, said);
-        force("must", 960 - widest(rule, NOTE) / 2 - 24, 636, 36, a);
-        nameText(rule, 960, 636, { alpha: a, size: NOTE });
-      };
-    let g = shot(t, edge(4), items[0]);
-    if (g > 0) frame(g);
-    items.forEach((when, k) => {
-      g = shot(t, when, k < 3 ? items[k + 1] : edge(5));
-      if (g <= 0) return;
-      frame(g, k);
-      nameText(names[k], FOUR_X[k], 470, { alpha: g * alpha(t, when) });
-    });
+      g = shot(t, edge(4), edge(5));
+    if (g > 0) {
+      changeFrame(t, g);
+      nameText(L("讨论中", "In discussion"), 960, 360, { alpha: g * alpha(t, discussion) });
+      const a = g * alpha(t, said);
+      force("must", 960 - widest(rule, NOTE) / 2 - 24, 636, 36, a);
+      nameText(rule, 960, 636, { alpha: a, size: NOTE });
+      items.forEach((when, k) => {
+        const atItem = g * alpha(t, when);
+        nameText(names[k], FOUR_X[k], 470, { alpha: atItem, set: "change" });
+        link(FOUR_X[k] - 100, 520, FOUR_X[k] + 100, 520, {
+          color: P.ink,
+          width: WEIGHT,
+          alpha: atItem * alpha(t, changes),
+          draw: { t, at: changes },
+          end: false,
+        });
+      });
+    }
   }
 
   // S5 — before any comparison the researcher writes the hypothesis and the observation that would refute it into the
@@ -150,7 +145,8 @@ export function secondShots(s, t, edge) {
     }
   }
 
-  // S6 — a bounded conclusion: the rule under its must bar, and its five parts one after another between the rails.
+  // S6 — a bounded conclusion: the rule under its must bar, and its five parts from their words to the sentence's
+  // cut between the rails, each with its tick beside its own name.
   {
     const parts = ats(s, ["supports", "confidence", "possible", "next", "would-change"]),
       bounded = at(s, "bounded"),
@@ -163,23 +159,18 @@ export function secondShots(s, t, edge) {
         L("什么观察会改变判断", "What later observation would change the judgment"),
       ],
       ys = [360, 450, 540, 630, 720],
-      // The rail is structure; a tick stands only beside the name it marks (round-6 judge: four nameless ticks).
-      frame = (g, tick = -1, tickA = g) => {
-        const lead = g * alpha(t, bounded);
-        force("must", 960 - widest(rule, NOTE) / 2 - 24, 250, 36, lead);
-        nameText(rule, 960, 250, { alpha: lead, size: NOTE });
-        rails(520, 1400, 300, 790, g);
-        if (tick >= 0) line(520, ys[tick], 534, ys[tick], { color: P.line, width: WEIGHT, alpha: tickA });
-      };
-    let g = shot(t, edge(6), parts[0]);
-    if (g > 0) frame(g);
-    parts.forEach((when, i) => {
-      g = shot(t, when, i < 4 ? parts[i + 1] : edge(7));
-      if (g <= 0) return;
-      // The tick arrives on its word's cut ramp, so it rises from the cut without a pop.
-      frame(g, i, g * alpha(t, when));
-      nameText(names[i], 960, ys[i], { alpha: g * alpha(t, when) });
-    });
+      g = shot(t, edge(6), edge(7));
+    if (g > 0) {
+      const lead = g * alpha(t, bounded);
+      force("must", 960 - widest(rule, NOTE) / 2 - 24, 250, 36, lead);
+      nameText(rule, 960, 250, { alpha: lead, size: NOTE });
+      rails(520, 1400, 300, 790, g);
+      parts.forEach((when, i) => {
+        const a = g * alpha(t, when);
+        line(520, ys[i], 534, ys[i], { color: P.line, width: WEIGHT, alpha: a });
+        nameText(names[i], 960, ys[i], { alpha: a, set: "parts" });
+      });
+    }
   }
 
   // S7 — the smallest sufficient model: its heading, its four steps two at a time, the bars of the required steps, the

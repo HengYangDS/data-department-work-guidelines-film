@@ -51,9 +51,9 @@ export function cellFrame(g, low = g) {
   line(CELL.left, CELL.top, CELL.left + CELL.w, CELL.top, { color: P.line, width: WEIGHT, alpha: g });
   line(CELL.left, CELL.top + CELL.h, CELL.left + CELL.w, CELL.top + CELL.h, { color: P.line, width: WEIGHT, alpha: low });
 }
-export function kind(t, g, i, colour, a) {
+export function kind(t, g, i, colour, a, set = "kinds") {
   const [x, top] = place(i);
-  nameText(KINDS[i], x, top + NAME_DY, { color: colour, alpha: g * a });
+  nameText(KINDS[i], x, top + NAME_DY, { color: colour, alpha: g * a, set });
 }
 
 /* The other four kinds' case statements and what each is stated with. */

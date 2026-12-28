@@ -276,6 +276,7 @@ export function nameText(
     align = "center",
     color = P.muted,
     alpha = 1,
+    whole = null,
     ...o
   } = {},
 ) {
@@ -294,7 +295,7 @@ export function nameText(
       color,
       ...o,
       alpha: Array.isArray(alpha) ? alpha[Math.min(k, alpha.length - 1)] : alpha,
-      whole: wholeOf(lines),
+      whole: whole ?? wholeOf(lines),
     }),
   );
   return { lines, top: top - em / 2, bottom: top + step * (lines.length - 1) + em / 2 };

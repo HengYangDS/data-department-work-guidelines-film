@@ -14,10 +14,25 @@ import { shot } from "../../timing/shots.js";
 import { cue } from "../../timing/cues.js";
 import { at } from "../../timing/anchors.js";
 import { blend } from "filmkit/drawing/colour.js";
-import { BOARD, CELL, KINDS, NAME_DY, OTHERS, alpha, ats, board, cellFrame, kind, widest } from "./parts.js";
+import { rails } from "../../case/objects.js";
+import { line } from "filmkit/drawing/strokes.js";
+import {
+  BOARD,
+  CELL,
+  KINDS,
+  NAME_DY,
+  OTHERS,
+  alpha,
+  ats,
+  board,
+  cellFrame,
+  kind,
+  widest,
+} from "./parts.js";
 
 export function firstShots(s, t, edge) {
-  // S0 — six kinds of statement, each named in its cell as it is said; then the rule that writing keeps them apart.
+  // S0 — six kinds of statement, each named in its cell as it is said and kept there to the sentence's cut, the one
+  // being spoken in ink; then the rule that writing keeps them apart.
   {
     const kinds = ats(s, ["fact", "hypothesis", "inference", "judgment", "decision", "action"]),
       distinct = at(s, "distinct"),
@@ -28,17 +43,11 @@ export function firstShots(s, t, edge) {
           alpha: g * ramp(t, s.words[0].start - 0.45, 0.4),
         });
       };
-    let g = shot(t, null, kinds[0]);
-    if (g > 0) top(g);
-    kinds.forEach((when, i) => {
-      g = shot(t, when, i < 5 ? kinds[i + 1] : distinct);
-      if (g <= 0) return;
-      top(g);
-      kind(t, g, i, P.muted, alpha(t, when));
-    });
-    g = shot(t, distinct, edge(1));
+    const g = shot(t, null, edge(1));
     if (g > 0) {
       top(g);
+      const cur = (i) => t >= kinds[i] && t < (i < 5 ? kinds[i + 1] : distinct);
+      kinds.forEach((when, i) => kind(t, g, i, cur(i) ? P.ink : P.muted, alpha(t, when)));
       const apart = L("应当把它们分开", "Should keep them distinct"),
         a = g * alpha(t, distinct);
       force("should", 960 - widest(apart, NOTE) / 2 - 24, BOARD.bottom + 33, 32, a);
@@ -122,54 +131,46 @@ export function firstShots(s, t, edge) {
     }
   }
 
-  // S3 — inference, judgment, decision and action: each cell first shows its kind with the case's statement, then, at
-  // the picture's pace, its kind with what is stated alongside it.
+  // S3 — inference, judgment, decision and action: the four kinds stand together on one board of two rows, each
+  // named on its word with the case's statement under it, then with what is stated alongside it; all stay to the
+  // sentence's cut, the kind being spoken in ink and the others in muted ink.
   {
     const kinds2 = ats(s, ["inference-2", "judgment-2", "decision-2", "action-2"]),
       listed = cue(s, "各要带上什么", "what to state"),
       B = Math.max(listed, kinds2[3] + 0.55),
       pace = (edge(4) - B) / 4,
       heading = L("要带上什么", "What to state"),
-      headAt = en ? Math.max(edge(3), listed - 1.3) : listed;
-    const cell = (k, g, a) => {
-      cellFrame(g);
-      nameText(KINDS[k + 2], 960, CELL.top + NAME_DY, { color: P.muted, alpha: g * a });
-      return [960, CELL.top + 100];
-    };
-    kinds2.forEach((when, k) => {
-      const g = shot(t, k === 0 ? edge(3) : when, k < 3 ? kinds2[k + 1] : B);
-      if (g <= 0) return;
-      // The kind's name and its statement arrive on the cut twice over: the first ramp is the cut's 0.2 share, the
-      // second holds the frame under the firm floor where the follower no longer reads the cut (round-6 gate).
-      const [x, y] = cell(k, g, alpha(t, when) * alpha(t, when)),
-        // A two-line statement with the heading and the running head would be five names: the heading leaves as
-        // the lines arrive, which come a fifth of a second after the kind so the heading's run stays whole.
-        late = en && Array.isArray(OTHERS[k].statement);
-      nameText(heading, 960, CELL.top - 100, {
-        alpha: g * alpha(t, headAt) * (late ? 1 - ramp(t, when + 0.1, 0.12) : 1),
-        size: NOTE,
-      });
-      nameText(OTHERS[k].statement, x, y, {
-        align: "center",
-        color: P.ink,
-        alpha: g * alpha(t, when + (late ? 0.2 : 0)) * alpha(t, when),
-        size: NOTE,
-      });
-    });
-    for (let k = 0; k < 4; k++) {
-      const g = shot(t, B + k * pace, k < 3 ? B + (k + 1) * pace : edge(4));
-      if (g <= 0) continue;
-      const [x, y] = cell(k, g, alpha(t, B + k * pace) * alpha(t, B + k * pace));
-      nameText(heading, 960, CELL.top - 100, {
-        alpha: g * alpha(t, headAt),
-        size: NOTE,
-      });
-      nameText(OTHERS[k].withIt, x, y, {
-        align: "center",
-        color: P.muted,
-        alpha: g * alpha(t, listed + 0.3 * k) * alpha(t, B + k * pace),
-        size: NOTE,
+      headAt = en ? Math.max(edge(3), listed - 1.3) : listed,
+      g = shot(t, edge(3), edge(4));
+    if (g > 0) {
+      // The rule between the two rows arrives with the first name of the row under it, so it never waits for its name.
+      rails(200, 1720, 200, 790, g, [960]);
+      for (const y of [200, 495, 790])
+        line(200, y, 1720, y, {
+          color: P.line,
+          width: WEIGHT,
+          alpha: y === 495 ? g * alpha(t, kinds2[2]) : g,
+        });
+      nameText(heading, 960, 160, { alpha: g * alpha(t, headAt), size: NOTE });
+      kinds2.forEach((when, k) => {
+        const x = 580 + (k % 2) * 760,
+          top = 200 + Math.floor(k / 2) * 295,
+          statement = OTHERS[k].statement,
+          withIt = OTHERS[k].withIt,
+          whole = [KINDS[k + 2], [statement].flat().join(" "), [withIt].flat().join(" ")].join(" · "),
+          cur = t >= when && (k < 3 ? t < kinds2[k + 1] : true),
+          a = g * alpha(t, when);
+        nameText(KINDS[k + 2], x, top + NAME_DY, { color: cur ? P.ink : P.muted, alpha: a, set: "others", whole });
+        nameText(statement, x, top + 100, { align: "center", color: P.ink, alpha: a, size: NOTE, set: "others", whole });
+        nameText(withIt, x, top + 180, {
+          align: "center",
+          color: P.muted,
+          alpha: g * alpha(t, listed + 0.3 * k) * alpha(t, B + k * pace),
+          size: NOTE,
+          set: "others",
+          whole,
+        });
       });
     }
-  }
-}
+  
+}}
