@@ -21,11 +21,15 @@
       both editions. Done when each ends 0. (2026-12-28: on commit `68dc817` after refreshing the
       base to `303303d`; `filmkit plan` reports every light node fresh; the stages last re-ran on
       the scene-26 arc fix.)
-- [ ] 1.5 Heavy stages run fresh under host tickets: `narrate`, `geometry-check`, `check-picture`,
+- [x] 1.5 Heavy stages run fresh under host tickets: `narrate`, `geometry-check`, `check-picture`,
       `render-picture` (captioned and uncaptioned, both editions), `validate-picture`,
       `validate-picture-uncaptioned`, `qualify-renderer`, `compare-pictures`, `package-film`,
       `scan-film`. Done when `filmkit verify` reports every node fresh and passed and every byte
-      accounted for.
+      accounted for. (2026-12-28 on commit `77c9d1c`: narrate ticket 70181; geometry-check 1725;
+      check-picture 4971; render-picture 15526; render-picture-uncaptioned 30598; qualify-renderer
+      40798; compare-pictures 46197; package-film 47417; scan-film 51555; validate-picture and its
+      uncaptioned pair ran light and passed; `filmkit verify` pass, 17,718 hashed, 0 refusals;
+      `filmkit plan` reports no node not fresh.)
 - [x] 1.6 The 13 `faint_during_speech` spots the geometry-check reported are fixed in the picture
       sources' shot timing only (owner approved 2026-12-28 14:31; design Decision 7). Done when
       geometry-check reports 0 findings in both editions and check-picture passes. (2026-12-28:
