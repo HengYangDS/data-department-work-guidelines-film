@@ -36,12 +36,16 @@
       eleven scene files in commit `68dc817`; geometry-check ticket 1725 exit 0, zh 52290 frames,
       en 49260 frames, 0 findings; check-picture ticket 4971 exit 0, zh 52291 frames pass, en 49261
       frames pass.)
-- [ ] 1.7 The spoken lists the round 0 review found replaced are fixed in both editions' picture
+- [x] 1.7 The spoken lists the round 0 review found replaced are fixed in both editions' picture
       sources (owner approved 2026-12-28; design Decision 8): each named item stays at full
       contrast until its list's stage cut, the list leaves whole, and each list declares `set`.
       Done when the light checks pass, geometry-check reports 0 findings, check-picture passes
       with `lists_leaving_early` and `lists_leaving_dimmed` empty, and the heavy stages are fresh
-      again.
+      again. (2026-12-28/29: commits `ad948b1`, `2c8f36d`, `b134de4`, 33 scene files; check-picture
+      ticket 43819 exit 0, zh 52291 frames pass, en 49261 frames pass, both list gates empty;
+      geometry-check 0 findings; render-picture ticket 35654, render-picture-uncaptioned 76338,
+      qualify-renderer 72798, package-film 7286, scan-film 58412 all exit 0; verify pass 17,718
+      hashed; plan all fresh.)
 
 ## 2. Review
 
