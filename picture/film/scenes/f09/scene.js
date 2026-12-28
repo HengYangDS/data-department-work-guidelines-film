@@ -58,11 +58,12 @@ const CARD_X = L(585, 553),
 
 scenes["09"] = function (s, t) {
   const S = sentenceShots(s),
-    edge = (i) => (i < S.length ? S[i].from : null);
+    edge = (i) => (i < S.length ? S[i].from : null),
+    framesAt = Math.min(at(s, "record"), at(s, "four-groups"));
 
   // S0 — the decision an analysis supports, before its depth.
   {
-    const g = shot(t, null, edge(1));
+    const g = shot(t, null, framesAt);
     if (g > 0) {
       const [first, depth] = ats(s, ["decide-first", "depth"]),
         decisionName = L(
@@ -100,7 +101,7 @@ scenes["09"] = function (s, t) {
       "ownership",
     ]);
     const framesAt = Math.min(record, groups);
-    let g = shot(t, edge(1), who);
+    let g = shot(t, framesAt, who);
     if (g > 0) {
       const heading = L("四组问题", "Four groups of questions"),
         recordName = L("现有的记录", "The existing record"),

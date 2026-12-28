@@ -172,7 +172,7 @@ scenes["03"] = function (s, t) {
         : arrive(t, law),
     );
   }
-  if (shot(t, owner, edge(3)))
+  if (shot(t, owner, contracts))
     rankShot(
       t,
       L(
@@ -182,7 +182,7 @@ scenes["03"] = function (s, t) {
       arrive(t, owner),
     );
   /* S3 · 再往下，是有效的契约、政策、规范和决策记录；最后才是工作计划、临时约定和个人偏好。 */
-  if (shot(t, shots[3].from, plans))
+  if (shot(t, contracts, plans))
     rankShot(
       t,
       L(

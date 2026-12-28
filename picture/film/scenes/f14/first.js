@@ -142,15 +142,15 @@ export function firstShots(s, t, edge) {
           });
         }
       },
-      g0 = shot(t, null, edge(1));
+      enter = en ? commitment : visible,
+      g0 = shot(t, null, enter);
     if (g0 > 0) {
       base(g0);
       draw(g0, ["start"]);
     }
     const S1 = en
       ? [
-          [edge(1), commitment, []],
-          [commitment, owner, ["C0"]],
+          [enter, owner, ["C0"]],
           [owner, completion, ["C0", "C1"]],
           [completion, visible, ["C1", "C2"]],
           [visible, form, ["C2", "V"]],
@@ -160,7 +160,7 @@ export function firstShots(s, t, edge) {
           [skip, edge(2), ["Fm", "Ch", "Sk"]],
         ]
       : [
-          [edge(1), commitment, ["V"]],
+          [enter, commitment, ["V"]],
           [commitment, owner, ["V", "C0"]],
           [owner, completion, ["V", "C0", "C1"]],
           [completion, form, ["C0", "C1", "C2"]],

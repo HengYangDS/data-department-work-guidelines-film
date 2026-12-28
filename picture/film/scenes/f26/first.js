@@ -104,14 +104,16 @@ export function firstShots(s, t, edge) {
           alpha: g * arrive(t, growAt),
         });
       },
-      g = shot(t, edge(1), edge(2));
+      cut = ats(s, ["reach"])[0] - L(0.65, 0.38),
+      g = shot(t, edge(1), cut);
     if (g > 0) draw(g);
   }
 
   // S2 — growth is the reach of what others can rely on: three arcs widening from one point.
   {
     const [reach] = ats(s, ["reach"]),
-      lead = shot(t, edge(2), edge(3)),
+      cut = reach - L(0.65, 0.38),
+      lead = shot(t, cut, edge(3)),
       shown = lead * ramp(t, reach - L(0.65, 0.38), 0.4);
     if (lead > 0) {
       path([...reachRun(0, 1).reverse(), ...reachRun(0, -1).slice(1)], {
@@ -120,12 +122,14 @@ export function firstShots(s, t, edge) {
         alpha: shown,
         draw: { t, at: reach + 0.3 },
       });
+      // The widest arc is keyed on the cut, so it sets off before the shot cuts in and draws at the tip's pace
+      // to the end of the thought; keyed later, the cut would squeeze its tip past the pace at which a mark races.
       [1, 2].forEach((i) =>
         path(reachWay(i), {
           color: P.ink,
           width: WEIGHT,
           alpha: shown,
-          draw: { t, at: reach + 0.3 * i },
+          draw: { t, at: i === 2 ? cut : reach + 0.3 * i },
         }),
       );
       nameText(L("能够依靠其工作的范围", "The reach of work others can rely on"), REACH.x, REACH.whole, {

@@ -123,7 +123,7 @@ export function secondShots(s, t, edge) {
       },
       shots = en
         ? [
-            [edge(4), b, ["grade", "l0", "l1"]],
+            [readAt, b, ["grade", "l0", "l1"]],
             [b, c, ["l2", "perf"]],
             [c, d, ["l0", "l3", "pass"]],
             [d, different, ["l1", "l4", "below"]],
@@ -131,7 +131,7 @@ export function secondShots(s, t, edge) {
             [compared, edge(5), ["other", "diff", "compared"]],
           ]
         : [
-            [edge(4), b, ["grade", "l0", "l1"]],
+            [readAt, b, ["grade", "l0", "l1"]],
             [b, c, ["l1", "l2", "perf"]],
             [c, d, ["l0", "l3", "pass"]],
             [d, different, ["l1", "l4", "below"]],

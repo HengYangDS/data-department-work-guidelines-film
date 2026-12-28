@@ -310,7 +310,7 @@ export function firstShots(s, t, edge) {
             [hypothesis, check, ["c1", "c2"]],
             [check, leftBy, ["c2", "c3"]],
             [leftBy, such, ["head", "c0", "c1"]],
-            [such, edge(4), ["head", "c3", "such"]],
+            [such, ats(s, ["read-at"])[0], ["head", "c3", "such"]],
           ]
         : [
             [edge(3), delegation, ["head"]],
@@ -318,7 +318,7 @@ export function firstShots(s, t, edge) {
             [decision, hypothesis, ["head", "c0", "c1"]],
             [hypothesis, check, ["head", "c1", "c2"]],
             [check, such, ["c1", "c2", "c3"]],
-            [such, edge(4), ["head", "c3", "such"]],
+            [such, ats(s, ["read-at"])[0], ["head", "c3", "such"]],
           ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);

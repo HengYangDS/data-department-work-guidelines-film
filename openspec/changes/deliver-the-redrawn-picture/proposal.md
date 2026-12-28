@@ -17,6 +17,10 @@ review binds the `v2.1.0` media and composition. The film cannot be released as 
 - Both editions are rebuilt on filmkit 0.53.0 from the landed narration takes (no new synthesis):
   narration restated, assembly, captions, picture, picture gates, renders, validation, comparison,
   packaging and scanning; `mise run check` and a full proof pass on the lane's head.
+- The 13 spots the geometry-check reported as faint during speech (zh: scenes 03, 05, 07, 09, 14,
+  17, 26, 27, 28, with 05 twice; en: scenes 02, 05, 14, 17) are fixed in the picture sources' shot
+  timing only: each affected shot cuts, or its first bright mark arrives, on the word that names
+  it. The owner approved the fix on 2026-12-28 14:31. No script, voice, mark or name changes.
 - A new review round binds the rebuilt media and the redrawn composition, and the film-media gate
   verifies it.
 - The edition is delivered (`filmkit deliver`) to `~/Movies/ddwg-introduction-film`, its release
@@ -41,7 +45,8 @@ No spec delta: the film's contracts (`film-production`, `film-publication`, `fil
 ## Impact
 
 - `VERSION`, `CHANGELOG.md`, `README.md`, `content/release.json` (written by `filmkit release`),
-  `content/source-manifest.json` (the commit pin only).
+  `content/source-manifest.json` (the commit pin only), and the eleven picture scene files whose
+  shot timing moves (scenes 02, 03, 05, 07, 09, 14, 17, 26, 27, 28).
 - Generated output under `build/` only; the tracked tree holds sources and the release record.
-- Out of scope: any change to the script, voice, declared chapters or picture sources; another
-  engine release; the ETHOS pin, which the Change `rebind-ethos-0-3-0-beta-2` carries.
+- Out of scope: any change to the script, voice, declared chapters or the picture's marks, names
+  and layout; another engine release; the ETHOS pin, which the rebind Changes carry.

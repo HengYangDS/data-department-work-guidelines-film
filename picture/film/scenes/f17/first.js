@@ -47,6 +47,7 @@ export const NOW_X = 795,
   PART_MID = [BOARD.top, ...BOARD.cuts, BOARD.bottom].slice(0, -1).map((y, i, edges) => (y + edges[i + 1]) / 2);
 
 export function firstShots(s, t, edge) {
+  const s3Cut = en ? at(s, "depend") : Math.max(at(s, "today-file"), at(s, "depend") - 0.27);
   // S0 — the comparison still running, the report's release window near.
   {
     const [comparison, window, near] = ats(s, ["comparison", "window", "near"]),
@@ -144,7 +145,7 @@ export function firstShots(s, t, edge) {
         [qt[2], vendor, ["Q0", "Q1", "Q2"]],
         [vendor, knowable, ["Q2", "V"]],
         [knowable, unverified, ["V", "know"]],
-        [unverified, edge(2), ["know", "unv"]],
+        [unverified, s3Cut, ["know", "unv"]],
       ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);
@@ -157,11 +158,11 @@ export function firstShots(s, t, edge) {
     const [todayFile, depend] = ats(s, ["today-file", "depend"]),
       dependent = at(s, "depend", { end: true }),
       unavailable = saidAt(s, "depend", L("还没有的信息", "unavailable at the simulated decision")),
-      g = shot(t, edge(2), edge(3));
+      g = shot(t, s3Cut, edge(3));
     if (g > 0) {
       const lead = g * arrive(t, todayFile),
         mid = PART_MID[1],
-        label = en ? depend : Math.max(todayFile, depend - 0.27);
+        label = s3Cut;
       illustrative(lead);
       backtestCard(MARK_X - 56, mid - 36, 112, 72, {
         alpha: g * arrive(t, label),

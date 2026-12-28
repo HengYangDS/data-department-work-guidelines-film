@@ -27,6 +27,17 @@ import {
 } from "./parts.js";
 
 export function firstShots(s, t, edge) {
+  const highItems = [
+      [
+        L("书面决定和明确授权、", "a written decision and explicit authorization,"),
+        L("回滚或降级的办法、", "a rollback or degradation path,"),
+      ],
+      [
+        L("独立评审，", "independent review,"),
+        L("以及人的验收", "and human acceptance"),
+      ],
+    ],
+    atItem = partTimes(s, "high-must", highItems.flat());
   // S0 — the three weights of the guidelines' words.
   {
     const [words, weights, must, should, def, shouldQ, may, mayQ] = ats(s, [
@@ -228,7 +239,7 @@ export function firstShots(s, t, edge) {
       levels(t, g);
       levelName(t, g, 2, L("高风险档", "High risk"), high);
     }
-    g = shot(t, highWhat, edge(5));
+    g = shot(t, highWhat, atItem[0]);
     if (g > 0) {
       levels(t, g);
       levelName(t, g, 2, L("高风险档", "High risk"), high);
@@ -254,22 +265,9 @@ export function firstShots(s, t, edge) {
   // S5 — what the high level must have, two items per sub-shot.
   {
     const mid5 = L(353.55, 336.3);
-    const items = [
-      [
-        L(
-          "书面决定和明确授权、",
-          "a written decision and explicit authorization,",
-        ),
-        L("回滚或降级的办法、", "a rollback or degradation path,"),
-      ],
-      [
-        L("独立评审，", "independent review,"),
-        L("以及人的验收", "and human acceptance"),
-      ],
-    ];
-    const atItem = partTimes(s, "high-must", items.flat());
+    const items = highItems;
     for (const [k, [from, to]] of [
-      [0, [edge(5), mid5]],
+      [0, [atItem[0], mid5]],
       [1, [mid5, edge(6)]],
     ]) {
       const g = shot(t, from, to);

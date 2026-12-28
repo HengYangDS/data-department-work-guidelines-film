@@ -281,7 +281,7 @@ scenes["02"] = function (s, t) {
       // The columns leave with the six column names; the bands stand alone under their own names.
       bands(g, ramp(t, arriveAt(methods), 0.4), true, t, three);
     }
-    g = shot(t, tradeoffs, edge(5));
+    g = shot(t, tradeoffs, at(s, "members"));
     if (g > 0) {
       bands(g, 1, false, t, three);
       link(GRID.left, GRID.base, GRID.right, GRID.base, {
@@ -304,7 +304,7 @@ scenes["02"] = function (s, t) {
 
   // S5 — it binds the department's members and the Agents under their delegation.
   {
-    const g = shot(t, edge(5), edge(6));
+    const g = shot(t, at(s, "members"), edge(6));
     if (g > 0) {
       const member = g * arrive(t, at(s, "members")),
         bound = g * arrive(t, at(s, "agents"));

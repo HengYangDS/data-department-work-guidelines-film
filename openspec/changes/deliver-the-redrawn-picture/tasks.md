@@ -23,6 +23,13 @@
       `render-picture` (captioned and uncaptioned, both editions), `qualify-renderer`,
       `compare-pictures`, `package-film`, `scan-film`. Done when `filmkit verify` reports every
       node fresh and passed and every byte accounted for.
+- [ ] 1.6 The 13 `faint_during_speech` spots the geometry-check reported are fixed in the picture
+      sources' shot timing only (owner approved 2026-12-28 14:31; design Decision 7). Done when
+      geometry-check reports 0 findings in both editions and check-picture passes. (2026-12-28:
+      eleven scene files edited; geometry-check 0 findings, zh 52290 frames, en 49260 frames; the
+      first check-picture refused scene 26's sync seats and racing tip, the widest arc's draw cue
+      is fixed, light stages recomposed, short frame-audit seats 0 and arc pace 820/869 px/s;
+      geometry-check and check-picture re-queued.)
 
 ## 2. Review
 

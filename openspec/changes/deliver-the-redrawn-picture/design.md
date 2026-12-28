@@ -17,15 +17,22 @@
 - filmkit 0.53.0 is the engine the film pins (`pyproject.toml`, `uv.lock`). `filmkit plan` in a
   fresh lane reports all 38 nodes stale: a lane's `build/` holds no stage record and no tool cache.
 - A sibling lane (`rebind-ethos-0-3-0-beta-2`) moves the ETHOS pin and the `Unreleased` changelog
-  on the candidate branch; this lane refreshes its base before landing.
+  on the candidate branch; it has since landed `rebind-ethos-0-3-0-beta-3`, and this lane refreshes
+  its base before its next commit.
+- The geometry-check on the rebuilt stage reports 13 `faint_during_speech` spots (during speech the
+  brightest scene mark stays below 90 levels for at least 0.5 s): zh nine scenes (03, 05, 07, 09,
+  14, 17, 26, 27, 28; scene 05 twice), en four (02, 05, 14, 17). Each is a sentence shot that cuts
+  on the sentence's first word while its first bright mark arrives 0.7–1.44 s later, on the word
+  that names it, leaving only the dim ground (level 58). The owner approved fixing these shots on
+  2026-12-28 14:31.
 
 ## Goals / Non-Goals
 
 **Goals:** both editions rebuilt with the redrawn picture on filmkit 0.53.0, reviewed, delivered and
 released as `v2.2.0`.
 
-**Non-Goals:** any change to the script, voice, declared chapters or picture sources; adopting
-another engine release; the ETHOS pin; the narration text, cast and timing.
+**Non-Goals:** any change to the script, voice, declared chapters or the picture's marks, names and
+layout; adopting another engine release; the ETHOS pin; the narration text, cast and timing.
 
 ## Decisions
 
@@ -53,6 +60,14 @@ another engine release; the ETHOS pin; the narration text, cast and timing.
    `mise run check` and full proof at the archive head → land and close out → the signed tag
    `v2.2.0` cut by `ethos land --release` → `ethos publish` sends branches and tag to GitHub →
    `filmkit publish v2.2.0` publishes the release page and its assets → read back.
+7. **Fix the faint shots in the picture sources' shot timing (owner approved 2026-12-28 14:31).**
+   Each affected shot cuts on the word that names its first bright mark, or its mark arrives on
+   that word, instead of cutting on the sentence's first word before any bright mark arrives. The
+   marks, names and layout stay as the redraw drew them. In scene 26 the cut moves to the reach
+   arcs' fade-in (`reach` less 0.65 s zh, 0.38 s en) and the widest arc is keyed on that cut so its
+   tip draws at 820 px/s (zh) and 869 px/s (en), under the 900 px/s line at which a mark races,
+   and the arcs are named within 0.6 s of becoming firm. Verified by the geometry-check (0
+   findings in both editions) and by check-picture (0 gated findings).
 
 ## Risks / Trade-offs
 

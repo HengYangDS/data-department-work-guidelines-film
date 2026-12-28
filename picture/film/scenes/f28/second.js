@@ -37,6 +37,7 @@ const ROW = { y: 604, h: 96, pad: 48, gap: 48, mid: L(982, 990) },
   SEE_X = [700, 960, 1220];
 
 export function secondShots(s, t, edge) {
+  const onlySeeCut = ats(s, ["only-see"])[0];
   // S3 — the decision owner confirms the tier, tells the member in person, with the records it rests on and the next step.
   {
     const [confirms, told, together] = ats(s, ["confirms", "told", "together"]),
@@ -79,7 +80,7 @@ export function secondShots(s, t, edge) {
       shots = [
         [edge(3), told, ["owner", "tier"]],
         [told, together, ["member", "tier", "rec"]],
-        [together, edge(4), ["member", "tier", "next"]],
+        [together, onlySeeCut, ["member", "tier", "next"]],
       ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);
@@ -176,7 +177,7 @@ export function secondShots(s, t, edge) {
         });
       },
       shots = [
-        [edge(4), withName, ["p0", "p1", "p2"]],
+        [onlySee, withName, ["p0", "p1", "p2"]],
         [withName, agentFile, ["ref1"]],
         [agentFile, auto, ["ref2"]],
         [auto, cite, ["ref3"]],

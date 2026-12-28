@@ -17,7 +17,7 @@ import { dot, measure } from "filmkit/drawing/strokes.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { nameText, wrapName } from "../../naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L } from "filmkit/timeline.js";
+import { L, en } from "filmkit/timeline.js";
 import { at, partTimes } from "../../timing/anchors.js";
 import { scenes } from "filmkit/scenes/registry.js";
 import { sentenceShots, shot } from "../../timing/shots.js";
@@ -120,7 +120,7 @@ scenes["05"] = function (s, t) {
     });
   }
   /* S0 c · 第一，说真话：不捏造、不隐瞒、不选择性地呈现事实，也不把不确定说成确定。 */
-  if (shot(t, first, edge(1))) {
+  if (shot(t, first, en ? second : edge(1))) {
     nameText(L("说真话", "Tell the truth"), 960, 400, {
       alpha: arrive(t, first),
       color: P.ink,
@@ -157,8 +157,8 @@ scenes["05"] = function (s, t) {
         "no crossing the limits of subject, time, professional competence, permission, data, security, compliance or action",
       ),
     ],
-    shots[1].from,
-    edge(2),
+    en ? second : shots[1].from,
+    en ? edge(2) : third,
     second,
     ["second-q"],
   );
@@ -173,8 +173,8 @@ scenes["05"] = function (s, t) {
         "judgments, decisions, changes and acceptances must each have an accountable person",
       ),
     ],
-    shots[2].from,
-    edge(3),
+    en ? shots[2].from : third,
+    en ? edge(3) : fourth,
     third,
     ["third-q"],
   );
@@ -189,7 +189,7 @@ scenes["05"] = function (s, t) {
         "no result may be called complete, correct, usable or adopted without current evidence matching that claim",
       ),
     ],
-    shots[3].from,
+    en ? shots[3].from : fourth,
     edge(4),
     fourth,
     ["fourth-q"],
