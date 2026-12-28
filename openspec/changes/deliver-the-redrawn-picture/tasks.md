@@ -12,9 +12,10 @@
 - [x] 1.2 The lane's `build/evidence/editions` is seeded from the canonical checkout's landed
       takes. Done when both editions' recordings are present and identical to the canonical copy.
       (2026-12-27: seeded before this session took over, 3.7G.)
-- [ ] 1.3 `filmkit narrate --edition all` restates both editions from the landed takes (host
+- [x] 1.3 `filmkit narrate --edition all` restates both editions from the landed takes (host
       ticket). Done when the run reports `takes_generated` 0 and every thought settled on its
-      landed take.
+      landed take. (2026-12-28: ticket 70181 exit 0; zh and en `takes_generated` 0, every thought
+      settled on the first take.)
 - [ ] 1.4 Light stages run fresh: `compose-picture`, `check`, `select`, `assemble`, `check-sound`,
       `stage-picture`, `stage-picture-uncaptioned`, `prove-captions`, `entry`, `player-check-cover`,
       `validate-picture`, `validate-picture-uncaptioned`, both editions. Done when each ends 0.
