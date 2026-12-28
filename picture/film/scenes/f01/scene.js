@@ -475,37 +475,38 @@ scenes["01"] = function (s, t) {
       },
     );
   }
-  if (shot(t, facts, responsibility)) {
-    factMark(960, 470, { alpha: arrive(t, facts), size: 1.3 });
-    nameText(L("事实", "Facts"), 960, 566, {
+  // The four stand in a row from their words to the sentence's cut: facts, responsibility, action, evidence.
+  if (shot(t, facts, edge(8))) {
+    const xs = [420, 780, 1140, 1500];
+    factMark(xs[0], 480, { alpha: arrive(t, facts), size: 1.3 });
+    nameText(L("事实", "Facts"), xs[0], 590, {
       color: P.evidence,
       alpha: arrive(t, facts),
+      set: "four",
     });
-  }
-  if (shot(t, responsibility, action)) {
-    personMark(960, 500, {
+    personMark(xs[1], 480, {
       color: P.authority,
       alpha: arrive(t, responsibility),
       size: 1.3,
     });
-    nameText(L("责任", "Responsibility"), 960, 580, {
+    nameText(L("责任", "Responsibility"), xs[1], 590, {
       color: P.authority,
       alpha: arrive(t, responsibility),
+      set: "four",
     });
-  }
-  if (shot(t, action, edge(8))) {
     const actIn = arrive(t, action);
-    line(560, 480, 900, 480, {
+    line(xs[2] - 150, 480, xs[2] + 150, 480, {
       color: P.muted,
       width: 6,
       alpha: actIn,
       cap: "butt",
     });
-    nameText(L("行动", "Action"), 730, 420, { color: P.muted, alpha: actIn });
-    recordMark(1160, 430, 90, 116, { alpha: arrive(t, evidence) });
-    nameText(L("证据", "Evidence"), 1205, 590, {
+    nameText(L("行动", "Action"), xs[2], 590, { color: P.muted, alpha: actIn, set: "four" });
+    recordMark(xs[3] - 45, 422, 90, 116, { alpha: arrive(t, evidence) });
+    nameText(L("证据", "Evidence"), xs[3], 590, {
       color: P.evidence,
       alpha: arrive(t, evidence),
+      set: "four",
     });
   }
 };
