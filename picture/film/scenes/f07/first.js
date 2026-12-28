@@ -239,8 +239,25 @@ export function firstShots(s, t, edge) {
     }
   }
 
-  // S5 — what the high level must have, two items per sub-shot.
-  {
+  // S5 — what the high level must have: en's four requirements stand in one set from their words to the sentence
+  // cut, the one being spoken in ink; zh keeps its two sub-shots of two items.
+  if (en) {
+    const g = shot(t, atItem[0], edge(6));
+    if (g > 0) {
+      const ys = [450, 506, 562, 618];
+      force("must", 660, (ys[0] + ys[3]) / 2, ys[3] - ys[0] + 44, g * arrive(t, atItem[0]));
+      highItems.flat().forEach((text, j) => {
+        const cur = t >= atItem[j] && (j === 3 || t < atItem[j + 1]);
+        nameText(text, 700, ys[j], {
+          align: "left",
+          alpha: g * arrive(t, atItem[j]),
+          size: NOTE,
+          color: cur ? P.ink : P.muted,
+          set: "requirements",
+        });
+      });
+    }
+  } else {
     const mid5 = L(353.55, 336.3);
     const items = highItems;
     for (const [k, [from, to]] of [

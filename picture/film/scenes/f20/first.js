@@ -141,6 +141,7 @@ export function firstShots(s, t, edge) {
   }
 
   // S1 — the three groups' three checks, each a tick in ink drawn on its own words, and the rest in the guidelines.
+  // In English the three stand from their words to the sentence's cut, the one being spoken in ink.
   {
     const [three, said, evidence, approval] = ats(s, ["three", "version", "evidence", "approval"]),
       rest = en ? null : at(s, "rest"),
@@ -183,7 +184,17 @@ export function firstShots(s, t, edge) {
             width: WEIGHT,
             color: P.ink,
           });
-          nameText(v, x + 90, y, { align: "left", alpha: a, size: CHECK_SIZE });
+          nameText(v, x + 90, y, {
+            align: "left",
+            alpha: a,
+            size: CHECK_SIZE,
+            ...(en
+              ? {
+                  color: t >= items[i] && (i < 2 ? t < items[i + 1] : true) ? P.ink : P.muted,
+                  set: "checks",
+                }
+              : {}),
+          });
         });
         if (has("rest")) {
           const r = g * (en ? completes(t, approval, 0.3) : arrive(t, rest)),
@@ -198,12 +209,18 @@ export function firstShots(s, t, edge) {
           });
         }
       },
-      shots = [
-        [edge(1), evidence, ["pile", "check0"]],
-        [evidence, approval, ["pile", "check0", "check1"]],
-        [approval, restCut, ["check0", "check1", "check2"]],
-        [restCut, edge(2), ["check2", "rest"]],
-      ];
+      shots = en
+        ? [
+            [edge(1), evidence, ["pile", "check0"]],
+            [evidence, approval, ["pile", "check0", "check1"]],
+            [approval, edge(2), ["check0", "check1", "check2", "rest"]],
+          ]
+        : [
+            [edge(1), evidence, ["pile", "check0"]],
+            [evidence, approval, ["pile", "check0", "check1"]],
+            [approval, restCut, ["check0", "check1", "check2"]],
+            [restCut, edge(2), ["check2", "rest"]],
+          ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);
       if (g > 0) draw(g, keys);

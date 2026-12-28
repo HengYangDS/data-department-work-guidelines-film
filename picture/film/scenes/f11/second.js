@@ -3,8 +3,8 @@
  * durable trusted asset; exploratory code and temporary data move quickly inside that scope, but neither enters a
  * shared, production or decision path until shown fit; reports, catalogs, caches and Agent summaries are projections
  * that become the source of truth only by an explicit, authorized designation, and the history of revisions, backfills
- * and derivations is preserved. Each sentence is one shot; sub-shots cut on a word of the sentence, and names are shown
- * in a moving window of three. */
+ * and derivations is preserved. Each sentence is one shot; sub-shots cut on a word of the sentence, and Chinese names
+ * are shown in a moving window of three while English keeps a spoken list's names to its cut. */
 
 import {
   WEIGHT,
@@ -25,7 +25,7 @@ import { cross } from "../../drawing/symbols.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L } from "filmkit/timeline.js";
+import { L, en } from "filmkit/timeline.js";
 import { at } from "../../timing/anchors.js";
 import { cue } from "../../timing/cues.js";
 import { saidAt } from "../../case/objects.js";
@@ -41,7 +41,7 @@ export function secondShots(s, t, edge) {
     const DX = L(24, 0),
       TABLE = { left: 666 + DX, top: 365, w: 96, h: 210 },
       ROW_Y = 365 + 210 / 6,
-      UNKNOWN_X = L([930, 1120, 1310], [880, 1060, 1280]),
+      UNKNOWN_X = L([930, 1120, 1310], [880, 1060, 1300]),
       ROW_END = L(1390, 1360),
       FENCE = { left: 574 + DX, right: 979 + DX, top: 590, bottom: 666 },
       GEAR_X = TABLE.left + TABLE.w / 2,
@@ -66,7 +66,9 @@ export function secondShots(s, t, edge) {
         if (b < Math.min(scopeAt, exploreAt))
           return {
             data: true,
-            unknown: [0, 1, 2].filter((k) => at1(unknownAt[k])).slice(-2),
+            unknown: en
+              ? [0, 1, 2].filter((k) => at1(unknownAt[k]))
+              : [0, 1, 2].filter((k) => at1(unknownAt[k])).slice(-2),
           };
         if (b < needsAt) return { data: true, scope: at1(scopeAt), explore: at1(exploreAt) };
         if (b < permAt) return { scope: true, explore: true, delegated: true };
@@ -87,9 +89,14 @@ export function secondShots(s, t, edge) {
         }
         if (v.unknown)
           for (const k of v.unknown) {
-            const a = g * alpha(t, unknownAt[k]);
+            const a = g * alpha(t, unknownAt[k]),
+              cur = t >= unknownAt[k] && (k < 2 ? t < unknownAt[k + 1] : true);
             neededRing(UNKNOWN_X[k], ROW_Y, { alpha: a, r: 30 });
-            nameText(names[k], UNKNOWN_X[k], ROW_Y + 46, { alpha: a, valign: "top" });
+            nameText(names[k], UNKNOWN_X[k], ROW_Y + 46, {
+              alpha: a,
+              valign: "top",
+              ...(en && { color: cur ? P.ink : P.muted, set: "unknowns" }),
+            });
           }
         box(FENCE.left, FENCE.top, FENCE.right - FENCE.left, FENCE.bottom - FENCE.top, {
           stroke: P.line,
@@ -327,8 +334,10 @@ export function secondShots(s, t, edge) {
         const has = (k) => vis.includes(k);
         kinds.forEach((when, i) => {
           if (!has("p" + i)) return;
+          const cur = t >= when && (i < 3 ? t < kinds[i + 1] : true);
           tile(kindNames[i], GRID_X[i % 2] + dx, GRID_Y[Math.floor(i / 2)], GRID_TILE.w, g * alpha(t, when), {
             h: GRID_TILE.h,
+            ...(en && { color: cur ? P.ink : P.muted, set: "kinds" }),
           });
         });
         const struct = vis.some((k) =>
@@ -407,7 +416,12 @@ export function secondShots(s, t, edge) {
       };
     run.forEach(([when], i) => {
       const g = shot(t, when, i < run.length - 1 ? run[i + 1][0] : null);
-      if (g > 0) draw(g, run.slice(Math.max(0, i - 2), i + 1).map((v) => v[1]));
+      if (g <= 0) return;
+      const vis = run.slice(Math.max(0, i - 2), i + 1).map((v) => v[1]);
+      // English: the four kinds stand from their words to the cut at the designation, each in ink while spoken.
+      if (en && when < designAt)
+        for (const k of ["p0", "p1", "p2", "p3"]) if (!vis.includes(k)) vis.push(k);
+      draw(g, vis);
     });
   }
 }

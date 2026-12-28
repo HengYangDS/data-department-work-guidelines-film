@@ -39,7 +39,12 @@ const KIND = { x: [700, 1220, 960], y: [320, 320, 430], w: 300, h: 80 },
   FIELD_Y = [620, 660, 700, 740],
   COND_Y = [338, 404, 470, 536, 602, 708],
   COND = { x0: L(690, 590), w: L(612, 824) },
-  RULE_GAP = 64;
+  RULE_GAP = 64,
+  OPENING = [
+    L("交付物在约定的位置", "The deliverable is at the agreed location"),
+    L("每项完成标准都满足", "Every completion criterion is met"),
+    L("与说法相符的当前核验已经运行并通过", "Current verification matching the claim has run and passed"),
+  ];
 
 export function firstShots(s, t, edge) {
   // S0 — the kinds, 完成 before which the four things stay in the existing system of responsibility.
@@ -255,11 +260,7 @@ export function firstShots(s, t, edge) {
       w = COND.w,
       hx = x0 + (w - headW - RULE_GAP - measure(holds, LABEL)) / 2,
       holdX = hx + headW + RULE_GAP,
-      names = [
-        L("交付物在约定的位置", "The deliverable is at the agreed location"),
-        L("每项完成标准都满足", "Every completion criterion is met"),
-        L("与说法相符的当前核验已经运行并通过", "Current verification matching the claim has run and passed"),
-      ],
+      names = OPENING,
       cur = (i) => t >= conds[i] && t < conds[i + 1],
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
@@ -317,13 +318,30 @@ export function firstShots(s, t, edge) {
           lead = g * arrive(t, recorded);
         line(x0, 304, x0, 740, { color: P.line, width: WEIGHT, alpha: lead });
         line(x0, 304, x0 + w, 304, { color: P.line, width: WEIGHT, alpha: lead });
+        // The first three conditions of 24.3.1 stand on through 24.4.1 so the six rows of the bracket fill together.
+        if (en)
+          [0, 1, 2].forEach((i) => {
+            if (!has("c" + i)) return;
+            check(x0 + 30, COND_Y[i], 26, {
+              alpha: g * arrive(t, conds[i]),
+              draw: { t, at: conds[i] },
+              width: WEIGHT,
+            });
+            nameText(OPENING[i], x0 + 70, COND_Y[i], {
+              align: "left",
+              alpha: g * arrive(t, conds[i]),
+              size: NOTE,
+              color: i === 2 && t < conds[3] ? P.ink : P.muted,
+              set: "conditions",
+            });
+          });
         if (has("c4"))
           nameText(c4, x0 + 70, COND_Y[3], {
             align: "left",
             alpha: g * arrive(t, p[0]),
             size: NOTE,
             color: ink(p[0], lifecycle),
-            set: "closing",
+            set: en ? "conditions" : "closing",
           });
         if (has("c5"))
           nameText(L("达到了约定的生命周期状态", "The agreed lifecycle state is reached"), x0 + 70, COND_Y[4], {
@@ -331,7 +349,7 @@ export function firstShots(s, t, edge) {
             alpha: g * arrive(t, lifecycle),
             size: NOTE,
             color: ink(lifecycle, humanAccepted),
-            set: "closing",
+            set: en ? "conditions" : "closing",
           });
         if (has("c6q"))
           nameText(L("需要人验收时", "Where human acceptance is required"), x0 + 70, COND_Y[5] - 40, {
@@ -346,7 +364,7 @@ export function firstShots(s, t, edge) {
             alpha: g * arrive(t, humanAccepted),
             size: NOTE,
             color: ink(humanAccepted, Infinity),
-            set: "closing",
+            set: en ? "conditions" : "closing",
           });
         [3, 4, 5].forEach((i) => {
           if (!((i === 3 && has("c4")) || (i === 4 && has("c5")) || (i === 5 && has("c6")))) return;
@@ -358,10 +376,14 @@ export function firstShots(s, t, edge) {
         });
       },
       shots = [
-        [edge(3), lifecycle, ["c4"]],
-        [lifecycle, qAt, ["c4", "c5"]],
-        [qAt, humanAccepted, ["c4", "c5", "c6q"]],
-        [humanAccepted, edge(4), ["c4", "c5", "c6q", "c6"]],
+        [edge(3), lifecycle, en ? ["c0", "c1", "c2", "c4"] : ["c4"]],
+        [lifecycle, qAt, en ? ["c0", "c1", "c2", "c4", "c5"] : ["c4", "c5"]],
+        [qAt, humanAccepted, en ? ["c0", "c1", "c2", "c4", "c5", "c6q"] : ["c4", "c5", "c6q"]],
+        [
+          humanAccepted,
+          edge(4),
+          en ? ["c0", "c1", "c2", "c4", "c5", "c6q", "c6"] : ["c4", "c5", "c6q", "c6"],
+        ],
       ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);

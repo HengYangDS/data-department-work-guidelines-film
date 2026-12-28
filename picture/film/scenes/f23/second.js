@@ -48,6 +48,15 @@ export function secondShots(s, t, edge) {
         "new",
       ]),
       ry = 720,
+      // In English the three layer names stand from their words to the sentence's cut; the first two are lit when
+      // "the first two alone" is said.
+      layerInk = (k) =>
+        (k === "c0"
+          ? t >= contain && t < repair
+          : k === "c1"
+            ? t >= repair && t < prevent
+            : t >= prevent && t < threeLayers) ||
+        (k !== "c2" && t >= firstTwo && t < systemic),
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
           lead = g * arrive(t, contain),
@@ -66,7 +75,14 @@ export function secondShots(s, t, edge) {
             // bracket's (只做前两层 / The first two alone) for the first two, while the third keeps its own name
             // standing through them so the contrast holds and it never reappears before its next words (round-7 judge:
             // the third layer lost its name; the engine: re-showing it popped and led its next clause).
-            if (k === "c2" || (!has("should") && !has("two")))
+            if (en)
+              nameText(name, BANDS.x + 44, y + BANDS.h / 2, {
+                align: "left",
+                alpha: a,
+                color: layerInk(k) ? P.ink : P.muted,
+                set: "layers",
+              });
+            else if (k === "c2" || (!has("should") && !has("two")))
               nameText(name, BANDS.x + 44, y + BANDS.h / 2, { align: "left", alpha: a, color: P.ink });
           };
         illustrative(lead);
@@ -141,18 +157,31 @@ export function secondShots(s, t, edge) {
           tile("再考虑新建", 1190, ry, 240, n, { edge: P.ink });
         }
       },
-      shots = [
-        [edge(3), repair, ["c0"]],
-        [repair, prevent, ["c0", "c1"]],
-        [prevent, threeLayers, ["c0", "c1", "c2"]],
-        [threeLayers, firstTwo, ["c0", "c1", "c2", "should"]],
-        [firstTwo, systemic, ["c0", "c1", "c2", "two"]],
-        [systemic, prevent2, ["c0", "c1", "c2", "two", "systemic"]],
-        [prevent2, lightest, ["c2", "systemic"]],
-        [lightest, existing, ["c2", "lightest"]],
-        [existing, next, ["existing"]],
-        [next, edge(4), en ? ["existing"] : ["existing", "next"]],
-      ];
+      shots = en
+        ? [
+            [edge(3), repair, ["c0"]],
+            [repair, prevent, ["c0", "c1"]],
+            [prevent, threeLayers, ["c0", "c1", "c2"]],
+            [threeLayers, firstTwo, ["c0", "c1", "c2", "should"]],
+            [firstTwo, systemic, ["c0", "c1", "c2", "two"]],
+            [systemic, prevent2, ["c0", "c1", "c2", "two", "systemic"]],
+            [prevent2, lightest, ["c0", "c1", "c2", "systemic"]],
+            [lightest, existing, ["c0", "c1", "c2", "lightest"]],
+            [existing, next, ["c0", "c1", "c2", "existing"]],
+            [next, edge(4), ["c0", "c1", "c2", "existing"]],
+          ]
+        : [
+            [edge(3), repair, ["c0"]],
+            [repair, prevent, ["c0", "c1"]],
+            [prevent, threeLayers, ["c0", "c1", "c2"]],
+            [threeLayers, firstTwo, ["c0", "c1", "c2", "should"]],
+            [firstTwo, systemic, ["c0", "c1", "c2", "two"]],
+            [systemic, prevent2, ["c0", "c1", "c2", "two", "systemic"]],
+            [prevent2, lightest, ["c2", "systemic"]],
+            [lightest, existing, ["c2", "lightest"]],
+            [existing, next, ["existing"]],
+            [next, edge(4), ["existing", "next"]],
+          ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);
       if (g > 0) draw(g, keys);

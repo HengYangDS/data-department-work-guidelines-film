@@ -97,8 +97,36 @@ function recordsShot(s, t, from, to) {
     });
   };
   if (en) {
-    pair(shot(t, from, subject), [source, time], 0);
-    pair(shot(t, subject, prefer), [subject, scope], 2);
+    // en — the four tags stand in one row from their words to the sentence cut, the tag being spoken in ink.
+    const p = arrive(t, primary),
+      anchors = [source, time, subject, scope],
+      xs = [600, 840, 1080, 1320];
+    if (shot(t, from, to)) {
+      // The record mark and its rows arrive a little after the name so its rows never stand firm ahead of it.
+      recordMark(915, 320, 90, 110, { alpha: arrive(t, primary + 0.6), rows: 3 });
+      line(xs[0] - 140, TAG_RAIL, xs[3] + 140, TAG_RAIL, {
+        color: P.line,
+        width: WEIGHT,
+        alpha: p,
+      });
+      anchors.forEach((anchor, k) => {
+        const a = arrive(t, anchor),
+          x = xs[k],
+          cur = t >= anchor && (k === 3 || t < anchors[k + 1]);
+        link(x, TAG_RAIL, x, TAG_RAIL + 12, {
+          color: P.line,
+          width: WEIGHT,
+          alpha: a,
+        });
+        nameText(TAGS[k], x, TAG_Y, {
+          alpha: a,
+          size: NOTE,
+          color: cur ? P.ink : P.muted,
+          set: "tags",
+        });
+      });
+    }
+    if (shot(t, from, prefer)) nameText(PRIMARY, 960, 490, { alpha: p });
     rule(prefer, to);
   } else {
     rule(from, primary);

@@ -279,6 +279,8 @@ export function firstShots(s, t, edge) {
             ["合规", "合规"],
           ],
       tAt = threats.map(([, said]) => saidAt(s, "threatens", said)),
+      curF = (i) => t >= fAt[i] && (i < 2 ? t < fAt[i + 1] : t < threatens),
+      curT = (i) => t >= tAt[i] && (i < 3 ? t < tAt[i + 1] : t < twoSteps),
       twoName = L("责任分两步", "Responsibility falls in two steps"),
       tw = measure(twoName, LABEL),
       left = 960 - (tw + 24 + 48 + 16 + 48) / 2,
@@ -291,6 +293,7 @@ export function firstShots(s, t, edge) {
           tile(fails[i][0], centres[i], THREAT.y, widths[i], g * arrive(t, fAt[i]), {
             edge: P.unknown,
             h: 80,
+            ...(en ? { color: curF(i) ? P.ink : P.muted, set: "events" } : {}),
           });
         });
         if (has("f0") && has("f2")) {
@@ -304,6 +307,7 @@ export function firstShots(s, t, edge) {
           if (!has("t" + i)) return;
           tile(threats[i][0], 420 + i * 360, THREAT.under, 240, g * arrive(t, tAt[i]), {
             edge: P.ink,
+            ...(en ? { color: curT(i) ? P.ink : P.muted, set: "threats" } : {}),
           });
         });
         if (has("two")) {
@@ -314,17 +318,24 @@ export function firstShots(s, t, edge) {
           );
         }
       };
-    const shots = [
-      [edge(2), fAt[1], ["f0"]],
-      [fAt[1], fAt[2], ["f0", "f1"]],
-      [fAt[2], threatens, ["f0", "f1", "f2"]],
-      [threatens, tAt[0], ["f0", "f1", "f2"]],
-      [tAt[0], tAt[1], ["f1", "f2", "t0"]],
-      [tAt[1], tAt[2], ["f2", "t0", "t1"]],
-      [tAt[2], tAt[3], ["t0", "t1", "t2"]],
-      [tAt[3], twoSteps, ["t0", "t2", "t3"]],
-      [twoSteps, edge(3), ["two", "t0", "t3"]],
-    ];
+    const shots = en
+      ? [
+          [edge(2), fAt[1], ["f0"]],
+          [fAt[1], fAt[2], ["f0", "f1"]],
+          [fAt[2], twoSteps, ["f0", "f1", "f2", "t0", "t1", "t2", "t3"]],
+          [twoSteps, edge(3), ["two", "t0", "t1", "t2", "t3"]],
+        ]
+      : [
+          [edge(2), fAt[1], ["f0"]],
+          [fAt[1], fAt[2], ["f0", "f1"]],
+          [fAt[2], threatens, ["f0", "f1", "f2"]],
+          [threatens, tAt[0], ["f0", "f1", "f2"]],
+          [tAt[0], tAt[1], ["f1", "f2", "t0"]],
+          [tAt[1], tAt[2], ["f2", "t0", "t1"]],
+          [tAt[2], tAt[3], ["t0", "t1", "t2"]],
+          [tAt[3], twoSteps, ["t0", "t2", "t3"]],
+          [twoSteps, edge(3), ["two", "t0", "t3"]],
+        ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);
       if (g > 0) draw(g, keys);

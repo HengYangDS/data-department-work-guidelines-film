@@ -30,8 +30,9 @@ import { shot } from "../../timing/shots.js";
 import { alpha, ats, widest } from "./parts.js";
 
 export function firstShots(s, t, edge) {
-  // S0 — then and in hindsight: the four kinds of work named in a window of three; the case's series in two views, the
-  // decision's time splitting both, the corrected stretch drawn in rust in the hindsight view.
+  // S0 — then and in hindsight: the four kinds of work named in a window of three (English keeps all four to the cut);
+  // the case's series in two views, the decision's time splitting both, the corrected stretch drawn in rust in the
+  // hindsight view.
   {
     const WORK_X = L([785, 1135], [775, 1145]),
       WORK_Y = [460, 538],
@@ -103,11 +104,16 @@ export function firstShots(s, t, edge) {
       const g = shot(t, i === 0 ? null : when, i < 3 ? work[i + 1] : distinguish);
       if (g <= 0) return;
       charts(g, false, false);
-      work.slice(Math.max(0, i - 2), i + 1).forEach((w, k) => {
-        const j = Math.max(0, i - 2) + k;
-        tile(workNames[j], WORK_X[j % 2], WORK_Y[Math.floor(j / 2)], WORK.w, g * alpha(t, w), {
+      // English: the four kinds of work stand from their words to the sentence's cut, the one spoken in ink.
+      const js = en
+        ? work.map((_, j) => j).filter((j) => j <= i)
+        : work.slice(Math.max(0, i - 2), i + 1).map((_, k) => Math.max(0, i - 2) + k);
+      js.forEach((j) => {
+        const cur = t >= work[j] && (j < 3 ? t < work[j + 1] : true);
+        tile(workNames[j], WORK_X[j % 2], WORK_Y[Math.floor(j / 2)], WORK.w, g * alpha(t, work[j]), {
           size: NOTE,
           h: WORK.h,
+          ...(en && { color: cur ? P.ink : P.muted, set: "works" }),
         });
       });
     });

@@ -290,6 +290,7 @@ export function thirdShots(s, t, edge) {
         L("与权威来源重复", "Duplicates a source of truth"),
         L("得不偿失", ["Costs more", "than it returns"]),
       ],
+      cur = (i) => t >= four[i] && (i < 3 ? t < four[i + 1] : t < retire),
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
           lead = g * arrive(t, oldRule),
@@ -309,6 +310,7 @@ export function thirdShots(s, t, edge) {
           if (!has("r" + i)) return;
           tile(name, RETIRE_X[i % 2], RETIRE_Y[i >> 1], RETIRE_W, g * arrive(t, four[i]), {
             h: L(64, 96),
+            ...(en ? { color: cur(i) ? P.ink : P.muted, set: "retirements" } : {}),
           });
         });
         if (has("retire")) {
@@ -323,9 +325,9 @@ export function thirdShots(s, t, edge) {
             [edge(10), four[0], ["rule"]],
             [four[0], four[1], ["rule", "r0"]],
             [four[1], four[2], ["rule", "r0", "r1"]],
-            [four[2], four[3], ["rule", "r1", "r2"]],
-            [four[3], retire, ["r2", "r3"]],
-            [retire, null, ["r3", "retire"]],
+            [four[2], four[3], ["rule", "r0", "r1", "r2"]],
+            [four[3], retire, ["rule", "r0", "r1", "r2", "r3"]],
+            [retire, null, ["rule", "r0", "r1", "r2", "r3", "retire"]],
           ]
         : [
             [edge(10), four[0], ["rule"]],

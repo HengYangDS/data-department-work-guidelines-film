@@ -56,6 +56,8 @@ export function firstShots(s, t, edge) {
         L("做重放检查", "Run replay checks"),
       ],
       tw = L(340, 460),
+      // The en list's one being spoken is in ink, the ones already named in muted ink.
+      curAct = (i) => t >= acts[i] && t < (i < 2 ? acts[i + 1] : scope),
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
           lead = g * arrive(t, agent);
@@ -81,7 +83,12 @@ export function firstShots(s, t, edge) {
             alpha: a,
             turn: clamp((voiceTime(t) - voiceTime(arriveAt(acts[i]))) / 3) * (Math.PI / 4),
           });
-          nameText(name, ACT_X[i], ACT_Y + 56, { alpha: a });
+          nameText(name, ACT_X[i], ACT_Y + 56, {
+            alpha: a,
+            ...(en
+              ? { color: curAct(i) ? P.ink : P.muted, set: "acts" }
+              : {}),
+          });
         });
         const d = g * arrive(t, admission);
         link(FRAME.right + 4, FRAME.top + 40, cx + tw / 2 + 4, 266, {
@@ -107,8 +114,8 @@ export function firstShots(s, t, edge) {
             [null, acts[0], ["agent"]],
             [acts[0], acts[1], ["agent", "C0"]],
             [acts[1], acts[2], ["agent", "C0", "C1"]],
-            [acts[2], scope, ["agent", "C1", "C2"]],
-            [scope, admission, ["agent", "C2", "scope"]],
+            [acts[2], scope, ["agent", "C0", "C1", "C2"]],
+            [scope, admission, ["agent", "C0", "C1", "C2", "scope"]],
             [admission, edge(1), ["agent", "scope", "adm"]],
           ]
         : [

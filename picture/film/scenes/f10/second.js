@@ -212,37 +212,55 @@ export function secondShots(s, t, edge) {
         alpha: g * alpha(t, model),
       });
     }
-    g = shot(t, steps, A);
-    if (g > 0) {
-      frame(g);
-      note(g, alpha(t, steps));
-      stepsLine(g, [0, 1]);
-      for (const i of [0, 1])
-        stepTile(i, g, ramp(t, arriveAt(steps) + 0.15 * (i + 1), 0.4));
-    }
-    g = shot(t, A, required);
-    if (g > 0) {
-      frame(g);
-      note(g, 1);
-      stepsLine(g, [2, 3]);
-      for (const i of [2, 3]) stepTile(i, g, 1);
-    }
-    // Only the must bar is drawn: the sentence names one required force, so a should bar beside the must note stood
-    // as an unnamed second gold bar (the round-5 judge).
-    g = shot(t, required, B);
-    if (g > 0) {
-      const a = alpha(t, required);
-      frame(g);
-      stepsLine(g, [0, 1]);
-      for (const i of [0, 1]) stepTile(i, g, 1);
-      mustNote(g, a);
-    }
-    g = shot(t, B, errors);
-    if (g > 0) {
-      frame(g);
-      stepsLine(g, [2, 3]);
-      for (const i of [2, 3]) stepTile(i, g, 1);
-      mustNote(g, 1);
+    if (en) {
+      // The four steps stand together as one set from their words to the stage cut at errors.
+      g = shot(t, steps, errors);
+      if (g > 0) {
+        frame(g);
+        note(g, alpha(t, steps));
+        for (let i = 0; i < 3; i++)
+          line(STEP_X[i] + TW / 2, 380, STEP_X[i + 1] - TW / 2, 380, {
+            color: P.line,
+            width: WEIGHT,
+            alpha: g * ramp(t, arriveAt(steps) + 0.15 * (i + 2), 0.4),
+          });
+        for (let i = 0; i < 4; i++)
+          stepTile(i, g, ramp(t, arriveAt(steps) + 0.15 * (i + 1), 0.4));
+        mustNote(g, alpha(t, required));
+      }
+    } else {
+      g = shot(t, steps, A);
+      if (g > 0) {
+        frame(g);
+        note(g, alpha(t, steps));
+        stepsLine(g, [0, 1]);
+        for (const i of [0, 1])
+          stepTile(i, g, ramp(t, arriveAt(steps) + 0.15 * (i + 1), 0.4));
+      }
+      g = shot(t, A, required);
+      if (g > 0) {
+        frame(g);
+        note(g, 1);
+        stepsLine(g, [2, 3]);
+        for (const i of [2, 3]) stepTile(i, g, 1);
+      }
+      // Only the must bar is drawn: the sentence names one required force, so a should bar beside the must note stood
+      // as an unnamed second gold bar (the round-5 judge).
+      g = shot(t, required, B);
+      if (g > 0) {
+        const a = alpha(t, required);
+        frame(g);
+        stepsLine(g, [0, 1]);
+        for (const i of [0, 1]) stepTile(i, g, 1);
+        mustNote(g, a);
+      }
+      g = shot(t, B, errors);
+      if (g > 0) {
+        frame(g);
+        stepsLine(g, [2, 3]);
+        for (const i of [2, 3]) stepTile(i, g, 1);
+        mustNote(g, 1);
+      }
     }
     g = shot(t, errors, mapCut);
     if (g > 0) {

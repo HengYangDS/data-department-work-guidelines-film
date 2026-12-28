@@ -83,7 +83,8 @@ const RAIL_Y = 610,
 
 export function secondShots(s, t, edge) {
   // S2 — the state ladder: the rerun's result, the states about awaiting verification, then the refused ways from
-  // verified to published and from published to use, each window of states named in at most three rows.
+  // verified to published and from published to use, each window of states named in at most three rows. In English
+  // each rung stands from its words to the sentence's cut, so the passed states stay visible.
   {
     const [rerun, awaiting, verified, published, used] = ats(s, [
         "rerun",
@@ -92,6 +93,17 @@ export function secondShots(s, t, edge) {
         "published",
         "used",
       ]),
+      statesAt = [
+        rerun,
+        rerun,
+        awaiting,
+        awaiting,
+        awaiting,
+        verified,
+        verified,
+        published,
+        used,
+      ],
       draw = (g, keys, word) => {
         const has = (k) => keys.includes(k),
           lead = g * arrive(t, rerun);
@@ -108,7 +120,7 @@ export function secondShots(s, t, edge) {
         }
         STATES.forEach((name, i) => {
           if (!has("s" + i)) return;
-          const a = g * arrive(t, word);
+          const a = g * arrive(t, Array.isArray(word) ? word[i] : word);
           ring(X(i), a);
           nameText(name, X(i), RAIL_Y + 36, { alpha: a, size: NOTE, valign: "top" });
         });
@@ -146,10 +158,19 @@ export function secondShots(s, t, edge) {
         [published, used, ["s5", "s6", "s7"], published],
         [used, edge(3), en ? ["s7", "s8"] : ["s6", "s7", "s8"], used],
       ];
-    shots.forEach(([from, to, keys, word]) => {
-      const g = shot(t, from, to);
-      if (g > 0) draw(g, keys, word);
-    });
+    if (en) {
+      const g = shot(t, edge(2), edge(3));
+      if (g > 0)
+        draw(
+          g,
+          ["card", ...STATES.map((_, i) => `s${i}`)],
+          statesAt,
+        );
+    } else
+      shots.forEach(([from, to, keys, word]) => {
+        const g = shot(t, from, to);
+        if (g > 0) draw(g, keys, word);
+      });
   }
 
   // S3 — the delivery page and its four lists.
@@ -186,9 +207,15 @@ export function secondShots(s, t, edge) {
           }
           const lines = name,
             whole = lines.join(L("", " ")),
-            step = labelSize(NOTE) * 1.3;
+            step = labelSize(NOTE) * 1.3,
+            cur = t >= lists[i] && (i < 3 ? t < lists[i + 1] : true);
           lines.forEach((v, k) =>
-            text(v, cx, y + PAGE.h + 36 + k * step, NOTE, { align: "center", alpha: a, whole }),
+            text(v, cx, y + PAGE.h + 36 + k * step, NOTE, {
+              align: "center",
+              alpha: a,
+              whole,
+              ...(en ? { color: cur ? P.ink : P.muted, set: "lists" } : {}),
+            }),
           );
           if (i >= 2)
             beats(t, at4(i)[0], at4(i)[1] + PAGE.h / 2, 70, [Math.max(guidelines, arriveAt(lists[i]) + 0.4)], {
@@ -197,13 +224,7 @@ export function secondShots(s, t, edge) {
         });
       },
       shots = en
-        ? [
-            [edge(3), lists[0], ["page"]],
-            [lists[0], lists[1], ["page", "p0"]],
-            [lists[1], lists[2], ["p1"]],
-            [lists[2], lists[3], ["p2"]],
-            [lists[3], edge(4), ["p3"]],
-          ]
+        ? [[edge(3), edge(4), ["page", "p0", "p1", "p2", "p3"]]]
         : [
             [edge(3), lists[0], ["page"]],
             [lists[0], lists[1], ["page", "p0"]],

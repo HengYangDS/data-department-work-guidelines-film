@@ -425,29 +425,30 @@ scenes["02"] = function (s, t) {
       nameText(text, 960 - width / 2 + 50, 306, { align: "left", alpha: lead });
     }
     const lit = 0,
-      litWave = en ? 0 : 1,
       litAt = ramp(t, arriveAt(nextPage), 0.45);
-    for (const [k, lo, hi] of en
-      ? [
-          [0, 0, 3],
-          [1, 3, 6],
-          [2, 6, 8],
-        ]
-      : [
-          [0, 3, 6],
-          [1, 0, 3],
-          [2, 6, 8],
-        ]) {
-      g = shot(t, W[k], k < 2 ? W[k + 1] : edge(9));
-      if (g <= 0) continue;
-      const a = g * arrive(t, W[k]);
-      tiles(
-        (i) => (i >= lo && i < hi ? a : 0),
-        (i) => (i >= lo && i < hi ? a : 0),
-        lit,
-        k === litWave ? litAt : 0,
-      );
-    }
+    // In English the eight pages stand as one grid from the first wave to the sentence's cut.
+    if (en) {
+      g = shot(t, W[0], edge(9));
+      if (g > 0) {
+        const a = g * arrive(t, W[0]);
+        tiles(() => a, () => a, lit, litAt);
+      }
+    } else
+      for (const [k, lo, hi] of [
+        [0, 3, 6],
+        [1, 0, 3],
+        [2, 6, 8],
+      ]) {
+        g = shot(t, W[k], k < 2 ? W[k + 1] : edge(9));
+        if (g <= 0) continue;
+        const a = g * arrive(t, W[k]);
+        tiles(
+          (i) => (i >= lo && i < hi ? a : 0),
+          (i) => (i >= lo && i < hi ? a : 0),
+          lit,
+          k === 1 ? litAt : 0,
+        );
+      }
   }
 
   // S9 — the film is an entry; the guidelines' own text governs.

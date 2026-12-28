@@ -1,7 +1,8 @@
 /* Scene 12, sentences 4 to 6: a missing fact apart from an established timing defect; commitments within the
  * evidence, with confidence, alternative explanations and the conclusions the data cannot support; the smallest test,
  * its strong result, the snapshots compared, each value's availability time and the correction history. Each sentence
- * is one shot; sub-shots cut on a word of the sentence, and names stay in a window of three with one role colour. */
+ * is one shot; sub-shots cut on a word of the sentence, and Chinese names stay in a window of three with one role
+ * colour while English keeps the compared items to the sentence's cut. */
 
 import {
   WEIGHT,
@@ -249,7 +250,11 @@ export function secondShots(s, t, edge) {
             draw: { t, at: compare },
             end: false,
           });
-          nameText(L("比对", "Compare"), 960, SNAP_TOP + 40, { alpha: a, size: NOTE });
+          nameText(L("比对", "Compare"), 960, SNAP_TOP + 40, {
+            alpha: a,
+            size: NOTE,
+            ...(en && { color: t < earlier ? P.ink : P.muted, set: "compare" }),
+          });
         }
         ["E", "V"].forEach((k, i) => {
           if (!has(k)) return;
@@ -268,6 +273,11 @@ export function secondShots(s, t, edge) {
           else correction(c, a, { published: 0.62 });
           nameText([L("更正前", "Earlier"), L("更正后", "Revised")][i], c.x0 + 130, SNAP_TOP + 148, {
             alpha: a,
+            ...(en && {
+              color:
+                t >= when && (i === 0 ? t < revised : t < each) ? P.ink : P.muted,
+              set: "compare",
+            }),
           });
         });
         if (has("T")) {
@@ -285,7 +295,10 @@ export function secondShots(s, t, edge) {
             L("每个数值的可得时间", "Each value’s availability time"),
             (TIME.left + TIME.right) / 2,
             TIME.y + 44,
-            { alpha: a },
+            {
+              alpha: a,
+              ...(en && { color: t < history ? P.ink : P.muted, set: "compare" }),
+            },
           );
         }
         if (has("H")) {
@@ -294,6 +307,7 @@ export function secondShots(s, t, edge) {
           nameText(L("更正记录", "The correction history"), RECORD_X + 120, TIME.y, {
             align: "left",
             alpha: a,
+            ...(en && { color: P.ink, set: "compare" }),
           });
         }
       };
@@ -304,9 +318,13 @@ export function secondShots(s, t, edge) {
       if (g <= 0) return;
       const vis =
         it.k === "T"
-          ? ["T"]
+          ? en
+            ? ["C", "E", "V", "T"]
+            : ["T"]
           : it.k === "H"
-            ? ["T", "H"]
+            ? en
+              ? ["C", "E", "V", "T", "H"]
+              : ["T", "H"]
             : items
                 .slice(Math.max(0, i - 2), i + 1)
                 .map((v) => v.k);

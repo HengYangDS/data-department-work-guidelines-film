@@ -141,7 +141,13 @@ export function secondShots(s, t, edge) {
           if (!has(pKeys[i])) return;
           const a = g * arrive(t, joins[i]);
           documentMark(PRACTICE.x - 28, PRACTICE.y[i], 56, 72, { alpha: a, rows: 0 });
-          nameText(name, PRACTICE.x, PRACTICE.y[i] + 98, { alpha: a, size: NOTE });
+          nameText(name, PRACTICE.x, PRACTICE.y[i] + 98, {
+            alpha: a,
+            size: NOTE,
+            ...(en
+              ? { color: curPractice(i) ? P.ink : P.muted, set: "practices" }
+              : {}),
+          });
         });
         if (has("three")) {
           documentMark(READY.x, READY.y, READY.w, READY.h, { alpha: g * arrive(t, readiness), rows: 0 });
@@ -154,10 +160,24 @@ export function secondShots(s, t, edge) {
         }
         states.forEach((name, k) => {
           if (!has("s" + k)) return;
-          const a = g * later(t, readiness, 0.35 * (k + 1)),
+          const r = later(t, readiness, 0.35 * (k + 1)),
+            a = g * r,
             y = READY.y + 34 + k * 40;
           line(READY.x + 16, y, READY.x + 56, y, { color: P.ink, width: WEIGHT, alpha: a });
-          nameText(name, READY.x + READY.w + 24, y, { align: "left", alpha: a, size: NOTE });
+          nameText(name, READY.x + READY.w + 24, y, {
+            align: "left",
+            alpha: a,
+            size: NOTE,
+            ...(en
+              ? {
+                  color:
+                    r > 0 && (k === 2 || later(t, readiness, 0.35 * (k + 2)) <= 0) && t < sending
+                      ? P.ink
+                      : P.muted,
+                  set: "states",
+                }
+              : {}),
+          });
         });
         if (has("analysis"))
           tile(L("分析与决定", "Analysis and Decisions"), ANALYSIS_X, 300, L(200, 340), g * arrive(t, en ? readiness : pages), {
@@ -173,6 +193,10 @@ export function secondShots(s, t, edge) {
       s0 = readiness + 0.35,
       s1 = readiness + 0.7,
       s2 = readiness + 1.05,
+      // The en sentence holds the practices and the states from their words to the cut where the closing line arrives,
+      // each list's one being spoken in ink and the rest in muted ink.
+      curPractice = (i) =>
+        t >= joins[i] && t < (i === 0 ? joins[1] : i === 1 ? readiness : required),
       shots = en
         ? [
             [edge(4), checkable, ["vague"]],
@@ -180,10 +204,8 @@ export function secondShots(s, t, edge) {
             [page, enter[0], ["check", "tile"]],
             [enter[0], documents, ["tile", "meet"]],
             [documents, readiness, ["meet", "doc"]],
-            [readiness, s1, ["three"]],
-            [s1, s2, ["s0", "s1"]],
-            [s2, sending, ["s0", "s1", "s2"]],
-            [sending, required, ["s1", "s2", "send"]],
+            [readiness, sending, ["meet", "doc", "three", "s0", "s1", "s2"]],
+            [sending, required, ["meet", "doc", "three", "s0", "s1", "s2", "send"]],
             [required, null, ["tile", "analysis", "required"]],
           ]
         : [

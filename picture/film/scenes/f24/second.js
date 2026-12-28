@@ -169,13 +169,13 @@ export function secondShots(s, t, edge) {
   }
 
   // S6 — the aim of learning, the next failure and its three aims. The three aims stand as one row of three tiles,
-  // each on its own words: the row is the final sub-shot (three names beside the running head), the title and the
-  // next failure stand with the first two aims, up to four names a frame.
+  // each on its own words; in en the aims, the title and the next failure all stand to the sentence's cut.
   {
     const [purpose, next] = ats(s, ["purpose", "next"]),
       aims = ats(s, ["earlier", "easier", "less-rescue"]),
       nx = 470,
       rule = [nx - 30, AIM_X[2] + AIM_W / 2],
+      cur = (i) => t >= aims[i] && (i < 2 ? t < aims[i + 1] : true),
       pieces = en
         ? ["Earlier", "Judge it more easily", "Need less manual rescue"]
         : ["更早被发现", "更容易判断", "更少依赖人工补救"],
@@ -189,7 +189,10 @@ export function secondShots(s, t, edge) {
         if (has("next")) {
           const n = g * arrive(t, next);
           box(nx - 30, LY + 440, 60, 60, { stroke: P.unknown, width: WEIGHT, alpha: n, radius: 30 });
-          nameText(L("下一次失败", "The next failure"), nx, LY + 540, { alpha: n });
+          nameText(L("下一次失败", "The next failure"), nx, LY + 540, {
+            alpha: n,
+            ...(en ? { color: t >= next && t < aims[0] ? P.ink : P.muted } : {}),
+          });
           // The spine and the ring's way join the ring to the title's rule: both stand only while all three do,
           // so no line hangs from a rule that has left or ends with no ring.
           if (has("title") && has("a0")) {
@@ -210,16 +213,28 @@ export function secondShots(s, t, edge) {
           if (!has(k)) return;
           const a = g * arrive(t, aims[i]);
           tile([], AIM_X[i], LY + 470, AIM_W, a, { edge: P.ink });
-          nameText(pieces[i], AIM_X[i], LY + 470, { alpha: a, size: NOTE });
+          nameText(pieces[i], AIM_X[i], LY + 470, {
+            alpha: a,
+            size: NOTE,
+            ...(en ? { color: cur(i) ? P.ink : P.muted, set: "aims" } : {}),
+          });
         });
       },
-      shots = [
-        [edge(6), next, ["title"]],
-        [next, aims[0], ["title", "next"]],
-        [aims[0], aims[1], ["title", "next", "a0"]],
-        [aims[1], aims[2], ["title", "a0", "a1"]],
-        [aims[2], edge(7), ["a0", "a1", "a2"]],
-      ];
+      shots = en
+        ? [
+            [edge(6), next, ["title"]],
+            [next, aims[0], ["title", "next"]],
+            [aims[0], aims[1], ["title", "next", "a0"]],
+            [aims[1], aims[2], ["title", "next", "a0", "a1"]],
+            [aims[2], edge(7), ["title", "next", "a0", "a1", "a2"]],
+          ]
+        : [
+            [edge(6), next, ["title"]],
+            [next, aims[0], ["title", "next"]],
+            [aims[0], aims[1], ["title", "next", "a0"]],
+            [aims[1], aims[2], ["title", "a0", "a1"]],
+            [aims[2], edge(7), ["a0", "a1", "a2"]],
+          ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);
       if (g > 0) draw(g, keys);

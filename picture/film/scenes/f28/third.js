@@ -254,13 +254,19 @@ export function thirdShots(s, t, edge) {
             alpha: m,
             size: NOTE,
             valign: "top",
+            ...(en ? { color: t >= adopted && t < holds ? P.ink : P.muted, set: "evidence" } : {}),
           });
         if (has("ex2"))
           nameText(
             L("本人不在时仍然有效的标准", ["A standard that holds", "without the member there"]),
             right,
             HELD.names,
-            { alpha: h, size: NOTE, valign: "top" },
+            {
+              alpha: h,
+              size: NOTE,
+              valign: "top",
+              ...(en ? { color: t >= holds && t < keeps ? P.ink : P.muted, set: "evidence" } : {}),
+            },
           );
         if (has("keep")) {
           personMark(KEEP.person[0], KEEP.person[1], { alpha: ka });
@@ -288,14 +294,23 @@ export function thirdShots(s, t, edge) {
           });
         }
       },
-      shots = [
-        [edge(7), further, ["g0", "g1", "need"]],
-        [further, adopted, ["title"]],
-        [adopted, holds, ["title", "ex1"]],
-        [holds, keeps, ["title", "ex2"]],
-        [keeps, noProof, ["title", "keep"]],
-        [noProof, edge(8), ["keep", "absent"]],
-      ];
+      shots = en
+        ? [
+            [edge(7), further, ["g0", "g1", "need"]],
+            [further, adopted, ["title"]],
+            [adopted, holds, ["title", "ex1"]],
+            [holds, keeps, ["title", "ex1", "ex2"]],
+            [keeps, noProof, ["title", "keep"]],
+            [noProof, edge(8), ["keep", "absent"]],
+          ]
+        : [
+            [edge(7), further, ["g0", "g1", "need"]],
+            [further, adopted, ["title"]],
+            [adopted, holds, ["title", "ex1"]],
+            [holds, keeps, ["title", "ex2"]],
+            [keeps, noProof, ["title", "keep"]],
+            [noProof, edge(8), ["keep", "absent"]],
+          ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);
       if (g > 0) draw(g, keys);

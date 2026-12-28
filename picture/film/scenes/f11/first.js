@@ -23,7 +23,7 @@ import { check, cross } from "../../drawing/symbols.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L } from "filmkit/timeline.js";
+import { L, en } from "filmkit/timeline.js";
 import { at } from "../../timing/anchors.js";
 import { shot } from "../../timing/shots.js";
 import { alpha, ats, widest } from "./parts.js";
@@ -74,7 +74,7 @@ export function firstShots(s, t, edge) {
   }
 
   // S1 — the three appearances and the four open places fitness needs: the appearances gathered and refused, then the
-  // needs one after another, three at most in a frame.
+  // needs one after another, three at most in a frame in Chinese and all four to the sentence's cut in English.
   {
     const SHOW_Y = [600, 684, 768],
       NEED_Y = [596, 652, 708, 764],
@@ -161,11 +161,17 @@ export function firstShots(s, t, edge) {
         width: WEIGHT,
         alpha: g * alpha(t, needs[0]),
       });
-      const vis = [0, 1, 2, 3].filter((k) => k <= i).slice(-3);
+      // Chinese keeps a window of three; English keeps all four from their words to the sentence's cut.
+      const vis = [0, 1, 2, 3].filter((k) => k <= i && (en || k >= i - 2));
       for (const k of vis) {
-        const a = g * alpha(t, needs[k]);
+        const a = g * alpha(t, needs[k]),
+          cur = t >= needs[k] && (k < 3 ? t < needs[k + 1] : true);
         neededRing(NEED_X + 64, NEED_Y[k], { alpha: a });
-        nameText(needNames[k], NEED_X + 106, NEED_Y[k], { align: "left", alpha: a });
+        nameText(needNames[k], NEED_X + 106, NEED_Y[k], {
+          align: "left",
+          alpha: a,
+          ...(en && { color: cur ? P.ink : P.muted, set: "needs" }),
+        });
       }
     });
   }

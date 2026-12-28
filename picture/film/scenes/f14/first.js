@@ -99,6 +99,7 @@ export function firstShots(s, t, edge) {
             edge: P.ink,
             h: TILE_H,
             size: L(LABEL, NOTE),
+            ...(en ? { color: curItem(i) ? P.ink : P.muted, set: "items" } : {}),
           });
         });
         if (has("Fm")) {
@@ -143,6 +144,8 @@ export function firstShots(s, t, edge) {
         }
       },
       enter = en ? commitment : visible,
+      // The en list's one being spoken is in ink, the ones already named in muted ink.
+      curItem = (i) => t >= items[i] && (i < 2 ? t < items[i + 1] : t < visible),
       g0 = shot(t, null, enter);
     if (g0 > 0) {
       base(g0);
@@ -152,8 +155,8 @@ export function firstShots(s, t, edge) {
       ? [
           [enter, owner, ["C0"]],
           [owner, completion, ["C0", "C1"]],
-          [completion, visible, ["C1", "C2"]],
-          [visible, form, ["C2", "V"]],
+          [completion, visible, ["C0", "C1", "C2"]],
+          [visible, form, ["C0", "C1", "C2", "V"]],
           [form, shrink, ["V", "Fm"]],
           [shrink, chain, ["V", "Fm", "Sh"]],
           [chain, skip, ["Fm", "Sh", "Ch"]],

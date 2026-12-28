@@ -60,6 +60,8 @@ export function secondShots(s, t, edge) {
     const lines = Array.isArray(PAGE_NAMES[i]) ? PAGE_NAMES[i] : [PAGE_NAMES[i]];
     return { right, x, cy, lines };
   };
+  // The en collaboration page's first three lists stand together to the sentence cut, the one being spoken in ink.
+  const curList = (i) => t >= named[i] && (i === 2 || t < named[i + 1]);
   const drawLabel = (g, i, p) => {
     const lines = p.lines,
       ats2 = lines.map(() => (en ? named[i] : lists[i]));
@@ -67,6 +69,9 @@ export function secondShots(s, t, edge) {
       align: p.right ? "left" : "right",
       alpha: g,
       size: NOTE,
+      ...(en && i < 3
+        ? { color: curList(i) ? P.ink : P.muted, set: "lists" }
+        : {}),
     });
   };
   const spine = (g) => line(SPINE_X, SPINE.top, SPINE_X, SPINE.bottom, { color: P.line, width: WEIGHT, alpha: g * arrive(t, spineAt) });
@@ -93,7 +98,7 @@ export function secondShots(s, t, edge) {
           [edge(3), roles, ["title"]],
           [roles, named[1], ["title", "P0"]],
           [named[1], parallel, ["title", "P0", "P1"]],
-          [parallel, edge(4), ["title", "P2"]],
+          [parallel, edge(4), ["title", "P0", "P1", "P2"]],
         ]
       : [
           [roles, confirm, ["P0"]],

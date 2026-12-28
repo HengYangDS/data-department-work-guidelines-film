@@ -36,25 +36,34 @@ const ids = (s, names) => names.map((v) => at(s, v));
 /* A rank of the order of authority to act: its name in a card. The name is a line or authored lines, each with its
  * own arrival (`alpha` one number for all, or one per line), so a line its sentence says later joins on its words. */
 const RANK = { w: 860, y: 450, h: 96 };
-function rankShot(t, name, alpha) {
-  const lines = Array.isArray(name) ? name : wrapName(name, RANK.w - 60, LABEL),
+function rankShot(t, name, alpha, o = {}) {
+  const {
+      x = 960 - RANK.w / 2,
+      y = RANK.y,
+      w = RANK.w,
+      h = RANK.h,
+      color = P.muted,
+      set = null,
+    } = o,
+    lines = Array.isArray(name) ? name : wrapName(name, w - 60, LABEL),
     at = (k) => (Array.isArray(alpha) ? alpha[Math.min(k, alpha.length - 1)] : alpha),
     em = labelSize(LABEL),
     step = em * LEADING,
-    top = RANK.y + RANK.h / 2 - (step * (lines.length - 1)) / 2,
+    top = y + h / 2 - (step * (lines.length - 1)) / 2,
     whole = wholeOf(lines);
-  box(960 - RANK.w / 2, RANK.y, RANK.w, RANK.h, {
+  box(x, y, w, h, {
     fill: P.row,
     stroke: P.line,
     width: WEIGHT,
     alpha: at(0),
   });
   lines.forEach((line, k) =>
-    text(line, 960 + hangOf(line, "center", LABEL), top + k * step, LABEL, {
+    text(line, x + w / 2 + hangOf(line, "center", LABEL), top + k * step, LABEL, {
       align: "center",
-      color: P.muted,
+      color,
       alpha: at(k),
       whole,
+      ...(set ? { set } : {}),
     }),
   );
 }
@@ -147,6 +156,64 @@ scenes["03"] = function (s, t) {
       facts: 0,
       what: 0,
     });
+  if (en) {
+    /* en — the four ranks stand in one centred column of four cards from their words to the sentence cut, the rank
+     * being spoken in ink; each card is under the frame audit's container size (height under 100 px), and each line
+     * arrives on its own words. */
+    if (shot(t, shots[2].from, edge(4))) {
+      ruleRow(L("必须遵循的次序", "An order that must be applied"), 960, 340, arrive(t, shots[2].from), {
+        size: 26,
+      });
+      const ranks = [
+          [
+            "law",
+            L(
+              "法律、法规、安全要求和公司的强制政策",
+              ["Law, regulation, security requirements", "and mandatory company policy"],
+            ),
+          ],
+          [
+            "owner",
+            L(
+              "经授权的负责人对当前事项的明确决定",
+              ["The explicit decision of the authorized", "owner for the current matter"],
+            ),
+          ],
+          [
+            "contracts",
+            L(
+              "有效的契约、政策、规范和决策记录",
+              ["Effective contracts, policies,", "specifications and decision records"],
+            ),
+          ],
+          [
+            "plans",
+            L(
+              "工作计划、临时约定和个人偏好",
+              ["Work plans, provisional agreements", "and personal preferences"],
+            ),
+          ],
+        ],
+        ys = [400, 510, 620, 730],
+        w = 860,
+        h = 88,
+        whens = ranks.map(([id, name]) =>
+          partTimes(s, id, Array.isArray(name) ? name : wrapName(name, w - 60, LABEL)),
+        );
+      ranks.forEach(([, name], k) => {
+        const when = whens[k],
+          cur = t >= when[0] && (k === 3 || t < whens[k + 1][0]);
+        rankShot(t, name, when.map((v) => arrive(t, v)), {
+          x: 960 - w / 2,
+          y: ys[k],
+          w,
+          h,
+          color: cur ? P.ink : P.muted,
+          set: "ranks",
+        });
+      });
+    }
+  } else {
   /* S2 · 它有一个必须遵循的次序：首先是法律、法规、安全要求和公司的强制政策；在这些范围之内，是经授权的负责人对当前事项的明确决定。 */
   if (shot(t, shots[2].from, owner)) {
     ruleRow(
@@ -205,6 +272,7 @@ scenes["03"] = function (s, t) {
       ),
       arrive(t, plans),
     );
+  }
   /* S4 · 项目可以细化这个次序，但细化不授予豁免义务的权限。 The project's clarification, and its authority refused. */
   if (shot(t, shots[4].from, edge(5))) {
     const clarify = L("细化这个次序", "Clarify this order"),
