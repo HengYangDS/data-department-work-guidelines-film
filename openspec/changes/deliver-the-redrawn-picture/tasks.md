@@ -2,13 +2,16 @@
 
 ## 1. Build on filmkit 0.53.0
 
-- [ ] 1.1 `content/source-manifest.json` names commit `0e8b96e30bff7219e57fc9e31cbaf677d24c8508`
+- [x] 1.1 `content/source-manifest.json` names commit `0e8b96e30bff7219e57fc9e31cbaf677d24c8508`
       (the rewritten-history counterpart of `019e53b92b…`) with the nine member digests unchanged;
       `filmkit supply` installs the pinned source, browser build and the speech models below the
       lane's `build/runtime/tool-cache/` (host ticket). Done when every part checks against its
-      pinned SHA-256 and the nine supplied documents hash to the manifest's digests.
-- [ ] 1.2 The lane's `build/evidence/editions` is seeded from the canonical checkout's landed
+      pinned SHA-256 and the nine supplied documents hash to the manifest's digests. (2026-12-28:
+      `supply` browser/dictionary/tokenizer/fonts/models passed on ticket 95213; `supply source`
+      placed `0e8b96e3…` on ticket 44942; `filmkit build check` passed with no source finding.)
+- [x] 1.2 The lane's `build/evidence/editions` is seeded from the canonical checkout's landed
       takes. Done when both editions' recordings are present and identical to the canonical copy.
+      (2026-12-27: seeded before this session took over, 3.7G.)
 - [ ] 1.3 `filmkit narrate --edition all` restates both editions from the landed takes (host
       ticket). Done when the run reports `takes_generated` 0 and every thought settled on its
       landed take.
