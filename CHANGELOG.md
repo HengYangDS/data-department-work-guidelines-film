@@ -6,6 +6,8 @@ All notable changes to the DDWG introduction films and their build are recorded 
 
 ### Changed
 
+- Lock ETHOS `0.3.0-beta.3` instead of `0.3.0-beta.2` and rebind the hook runtime to it. No
+  specification requirement changes (`skip_specs`).
 - Lock ETHOS `0.3.0-beta.2` instead of `0.3.0-beta.1` and rebind the hook runtime to it. No
   specification requirement changes (`skip_specs`).
 - **The ETHOS pin is 0.3.0-beta.1** (OpenSpec Change `rebind-ethos-0-3-0-beta-1`). The toolchain moves to node 26.15.1, uv 0.14.0 and Vale 3.33.1, `uv.lock` and `package-lock.json` (including `puppeteer-core` 26.3.0) move to the latest stable releases, and `openspec/config.yaml` carries the new shared design rule on derived measures.
