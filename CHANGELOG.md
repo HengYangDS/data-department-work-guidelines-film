@@ -6,6 +6,10 @@ All notable changes to the DDWG introduction films and their build are recorded 
 
 ### Changed
 
+- **The guidelines source pin moves to the rewritten history** (OpenSpec Change
+  `deliver-the-redrawn-picture`). `content/source-manifest.json` names commit
+  `0e8b96e3…` instead of `019e53b92b…`; the nine documents the films explain are byte-identical
+  and their SHA-256 digests are unchanged.
 - Lock ETHOS `0.3.0-beta.3` instead of `0.3.0-beta.2` and rebind the hook runtime to it. No
   specification requirement changes (`skip_specs`).
 - Lock ETHOS `0.3.0-beta.2` instead of `0.3.0-beta.1` and rebind the hook runtime to it. No

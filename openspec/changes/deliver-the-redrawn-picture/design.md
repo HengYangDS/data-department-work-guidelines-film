@@ -8,6 +8,12 @@
   bind the earlier picture.
 - The landed narration takes are in the canonical checkout's `build/evidence/editions`
   (`*/ear-first/recordings`, 3.7G); they are the bytes both editions restate from.
+- The guidelines repository is republished from its rewritten history into new forge projects
+  (guidelines DR-0013, Change `remove-generated-line-from-history`). Its new GitHub project has
+  `refs/heads/dev` since 2026-12-28 13:32 CST; `content/source-manifest.json` pins
+  `019e53b92b…`, which answers `not our ref`. Its counterpart in the rewrite,
+  `0e8b96e30bff7219e57fc9e31cbaf677d24c8508`, fetches, and its nine member documents hash to the
+  manifest's nine SHA-256 digests.
 - filmkit 0.53.0 is the engine the film pins (`pyproject.toml`, `uv.lock`). `filmkit plan` in a
   fresh lane reports all 38 nodes stale: a lane's `build/` holds no stage record and no tool cache.
 - A sibling lane (`rebind-ethos-0-3-0-beta-2`) moves the ETHOS pin and the `Unreleased` changelog
@@ -38,7 +44,11 @@ another engine release; the ETHOS pin; the narration text, cast and timing.
    review binds the `v2.1.0` media and does not cover the new picture. Reviewers run on Opus as the
    owner set for film reviewers; `filmkit review record` qualifies only with every dimension at
    least 95, mean at least 95, every level passing and no material finding.
-5. **Delivery order.** `filmkit deliver` to `~/Movies/ddwg-introduction-film` → `filmkit release`
+5. **Move the source pin with this Change.** `content/source-manifest.json` changes only its
+   `commit` to `0e8b96e3…`; the nine documents the films explain are byte-identical. A second
+   active Change in the same lane would make the commit's active Change ambiguous, and the pin
+   move is needed before the build can run.
+6. **Delivery order.** `filmkit deliver` to `~/Movies/ddwg-introduction-film` → `filmkit release`
    writes `content/release.json` and stages assets under `build/artifacts/release/` → commit →
    `mise run check` and full proof at the archive head → land and close out → the signed tag
    `v2.2.0` cut by `ethos land --release` → `ethos publish` sends branches and tag to GitHub →

@@ -10,6 +10,10 @@ review binds the `v2.1.0` media and composition. The film cannot be released as 
 
 ## What Changes
 
+- `content/source-manifest.json` moves its commit from `019e53b92b…` to its counterpart
+  `0e8b96e30bff7219e57fc9e31cbaf677d24c8508` in the guidelines repository's rewritten history
+  (guidelines DR-0013); the nine documents are byte-identical and their SHA-256 digests are
+  unchanged. The old commit answers `not our ref`, so `filmkit supply` cannot fetch it.
 - Both editions are rebuilt on filmkit 0.53.0 from the landed narration takes (no new synthesis):
   narration restated, assembly, captions, picture, picture gates, renders, validation, comparison,
   packaging and scanning; `mise run check` and a full proof pass on the lane's head.
@@ -36,7 +40,8 @@ No spec delta: the film's contracts (`film-production`, `film-publication`, `fil
 
 ## Impact
 
-- `VERSION`, `CHANGELOG.md`, `README.md`, `content/release.json` (written by `filmkit release`).
+- `VERSION`, `CHANGELOG.md`, `README.md`, `content/release.json` (written by `filmkit release`),
+  `content/source-manifest.json` (the commit pin only).
 - Generated output under `build/` only; the tracked tree holds sources and the release record.
 - Out of scope: any change to the script, voice, declared chapters or picture sources; another
   engine release; the ETHOS pin, which the Change `rebind-ethos-0-3-0-beta-2` carries.
