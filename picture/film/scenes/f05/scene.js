@@ -1,7 +1,8 @@
 /* 05 the four boundaries. Each spoken sentence is its own shot (design.md, Decision 1): the four boundaries'
  * heading and the colleagues who rely on one another, then each boundary with what it forbids, the welcome within
  * them, and the two cases — a boundary about to be crossed and a breach — with what must happen. Every mark and name
- * arrives on a word of its sentence and leaves with the sentence's shot. */
+ * arrives on a word of its sentence and leaves with the sentence's shot, but the four boundaries' names: each stands
+ * in one row from its word to the fourth boundary's cut, the one being spoken in ink. */
 
 import {
   WEIGHT,
@@ -25,18 +26,29 @@ import { flowingSince } from "../f26/marks.js";
 
 const ids = (s, names) => names.map((v) => at(s, v));
 
-/* A heading and its text, centred: the four boundaries' names and what each forbids. */
-function titleShot(t, s, heading, block, from, leave, headingAt, anchors) {
-  if (!shot(t, from, leave)) return;
-  nameText(heading, 960, 400, {
-    alpha: arrive(t, headingAt),
-    color: P.ink,
-    size: LABEL,
-  });
-  anchors.forEach((anchor, k) => {
-    const text = block[k],
+/* The four boundaries' names, in one row: each arrives on its word and stays to the fourth's cut, the one being
+ * spoken in ink. */
+const BOUND_X = [420, 780, 1140, 1500],
+  BOUND_Y = 400;
+function boundaries(t, g, cur, names) {
+  names.forEach(([name, when], i) =>
+    nameText(name, BOUND_X[i], BOUND_Y, {
+      alpha: g * arrive(t, when),
+      color: i === cur ? P.ink : P.muted,
+      size: LABEL,
+      set: "bounds",
+    }),
+  );
+}
+/* One boundary's shot: the four in their row, and under them what this boundary forbids. */
+function titleShot(t, s, k, names, block, from, leave, anchors) {
+  const g = shot(t, from, leave);
+  if (g <= 0) return;
+  boundaries(t, g, k, names);
+  anchors.forEach((anchor, j) => {
+    const text = block[j],
       lines = Array.isArray(text) ? text : wrapName(text, 1100, LABEL);
-    nameText(text, 960, 490 + k * (LABEL * 1.3 + 20), {
+    nameText(text, 960, 490 + j * (LABEL * 1.3 + 20), {
       alpha: partTimes(s, anchor, lines).map((v) => arrive(t, v)),
       width: 1100,
       size: LABEL,
@@ -119,13 +131,16 @@ scenes["05"] = function (s, t) {
       color: P.muted,
     });
   }
+  const names = [
+    [L("说真话", "Tell the truth"), first],
+    [L("守边界", "Stay in bounds"), second],
+    [L("点明负责人", "Name the owner"), third],
+    [L("不虚报完成", "Do not claim false completion"), fourth],
+  ];
   /* S0 c · 第一，说真话：不捏造、不隐瞒、不选择性地呈现事实，也不把不确定说成确定。 */
-  if (shot(t, first, en ? second : edge(1))) {
-    nameText(L("说真话", "Tell the truth"), 960, 400, {
-      alpha: arrive(t, first),
-      color: P.ink,
-      size: LABEL,
-    });
+  const g = shot(t, first, en ? second : edge(1));
+  if (g > 0) {
+    boundaries(t, g, 0, names);
     nameText(
       L(
         "不捏造、不隐瞒、不选择性地呈现事实，",
@@ -150,7 +165,8 @@ scenes["05"] = function (s, t) {
   titleShot(
     t,
     s,
-    L("守边界", "Stay in bounds"),
+    1,
+    names,
     [
       L(
         "不越过对象、时间、专业能力、权限、数据、安全、合规和行动的限度",
@@ -159,14 +175,14 @@ scenes["05"] = function (s, t) {
     ],
     en ? second : shots[1].from,
     en ? edge(2) : third,
-    second,
     ["second-q"],
   );
   /* S2 · 第三，点明负责人：判断、决定、改动和验收，都必须有负责的人。 */
   titleShot(
     t,
     s,
-    L("点明负责人", "Name the owner"),
+    2,
+    names,
     [
       L(
         "判断、决定、改动和验收，都必须有负责的人",
@@ -175,14 +191,14 @@ scenes["05"] = function (s, t) {
     ],
     en ? shots[2].from : third,
     en ? edge(3) : fourth,
-    third,
     ["third-q"],
   );
   /* S3 · 第四，不虚报完成：没有与说法相符的当前证据，不能说结果已经完成、正确、可用，或者已被采用。 */
   titleShot(
     t,
     s,
-    L("不虚报完成", "Do not claim false completion"),
+    3,
+    names,
     [
       L(
         "没有与说法相符的当前证据，不能说结果已经完成、正确、可用，或者已被采用",
@@ -191,7 +207,6 @@ scenes["05"] = function (s, t) {
     ],
     en ? shots[3].from : fourth,
     edge(4),
-    fourth,
     ["fourth-q"],
   );
   /* S4 · 在这四条底线之内，欢迎自主、探索和创造。 The boundaries stand as two rails, the welcome inside them. */

@@ -137,6 +137,7 @@ export function fourthShots(s, t, edge) {
       ]),
       bands = [tools, craft, method, direction],
       w = (BAND.right - BAND.left) / 4,
+      curBand = t < craft ? 0 : t < method ? 1 : t < direction ? 2 : 3,
       step = (k) => {
         const at = k < 2 ? eight : bands[k >> 1];
         return k % 2 ? ramp(t, arriveAt(at) + L(0.22, 0.14), 0.4) : arrive(t, at);
@@ -154,18 +155,25 @@ export function fourthShots(s, t, edge) {
           },
           { color: P.line, width: WEIGHT, alpha: lead },
         );
-        // A step stands only in the sub-shot that names it: its name and its mark leave together.
+        // A step stands with its name from the word that names it to the sentence's cut.
         gradeSteps(GRADE_X, 606, 16, 104, {
           shown: GRADE_X.map((_, k) => (shownBand(k >> 1) ? g * step(k) : 0)),
         });
         bands.forEach((at, i) => {
-          if (has("b" + i)) nameText(BANDS[i], BAND.left + w * (i + 0.5), 384, { alpha: g * arrive(t, at) });
+          if (has("b" + i))
+            nameText(BANDS[i], BAND.left + w * (i + 0.5), 384, {
+              alpha: g * arrive(t, at),
+              color: curBand === i ? P.ink : P.muted,
+              set: "grades",
+            });
           if (shownBand(i))
             [0, 1].forEach((j) => {
               const k = i * 2 + j;
               nameText(GRADES[k], GRADE_X[k] + (en && k === 3 ? -12 : 0), 664, {
                 alpha: g * step(k),
                 size: NOTE,
+                color: curBand === i ? P.ink : P.muted,
+                set: "grades",
               });
             });
         });
@@ -173,9 +181,9 @@ export function fourthShots(s, t, edge) {
       shots = [
         [edge(12), tools, ["g0"]],
         [tools, craft, ["b0"]],
-        [craft, method, ["b1"]],
-        [method, direction, ["b2"]],
-        [direction, edge(13), ["b3"]],
+        [craft, method, ["b0", "b1"]],
+        [method, direction, ["b0", "b1", "b2"]],
+        [direction, edge(13), ["b0", "b1", "b2", "b3"]],
       ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);

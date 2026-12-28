@@ -144,7 +144,8 @@ export function secondShots(s, t, edge) {
     });
   }
 
-  // S5 — the tier is D when any of three conditions holds, whatever the other records show.
+  // S5 — the tier is D when any of three conditions holds, whatever the other records show. The three conditions stand
+  // from their words to the sentence's cut, the one being spoken in ink and the rest in muted ink.
   {
     const [any, whatever, isD, requirement, improvement, unmet, crossed] = ats(s, [
         "any",
@@ -182,116 +183,90 @@ export function secondShots(s, t, edge) {
         saidAt(s, "improvement", en ? "with a requirement it named still not met" : "仍有它列明的要求未达到"),
         saidAt(s, "crossed", en ? "boundary twice or more" : "越过同一条底线"),
       ],
-      draw = (g, keys) => {
-        const has = (k) => keys.includes(k),
-          c1 = g * arrive(t, requirement),
-          c2 = g * arrive(t, improvement),
-          c3 = g * arrive(t, crossed),
-          w = g * arrive(t, any);
-        if (has("period")) {
-          const p = g * arrive(t, start);
-          line(420, 400, 1500, 400, { color: P.line, width: WEIGHT, alpha: p });
-          periodTicks(760, 1160, 400, { alpha: p });
-          nameText(L("被评定的时期", "The period"), 960, 450, { alpha: p });
-        }
-        if (has("c1"))
-          stroke(() => ctx.arc(COND_X[0], 330, 20, 0, Math.PI * 2), {
-            color: P.ink,
-            width: WEIGHT,
-            alpha: c1,
-          });
-        if (has("c2")) {
-          path(
-            [
-              [COND_X[1] - 34, 316],
-              [COND_X[1] - 34, 344],
-              [COND_X[1] - 34, 330],
-              [COND_X[1] + 34, 330],
-              [COND_X[1] + 34, 316],
-              [COND_X[1] + 34, 344],
-            ],
-            { color: P.ink, width: WEIGHT, alpha: c2 },
-          );
-          dot(COND_X[1] + 34, 300, 8, { color: P.unknown, alpha: g * arrive(t, unmet) });
-        }
-        if (has("c3")) {
-          line(COND_X[2], 296, COND_X[2], 364, { color: P.ink, width: WEIGHT, alpha: c3 });
-          line(COND_X[2] - 22, 318, COND_X[2] + 22, 318, { color: P.unknown, width: WEIGHT, alpha: c3 });
-          line(COND_X[2] - 22, 342, COND_X[2] + 22, 342, {
-            color: P.unknown,
-            width: WEIGHT,
-            alpha: g * (en ? arrive(t, saidAt(s, "crossed", "twice")) : later(t, crossed, 0.3)),
-          });
-        }
-        cond.forEach(([lines, when], i) => {
-          if (!has("c" + (i + 1))) return;
-          const a = g * arrive(t, when);
-          line(COND_X[i], L(516, 520), COND_X[i], 600, { color: P.ink, width: WEIGHT, alpha: Math.min(a, w) });
-          nameText(lines, COND_X[i], colY, {
-            alpha: [a, g * arrive(t, secondAt[i])],
-            size: NOTE,
-            valign: "top",
-          });
+      g = shot(t, edge(5), edge(6));
+    if (g > 0) {
+      const c1 = g * arrive(t, requirement),
+        c2 = g * arrive(t, improvement),
+        c3 = g * arrive(t, crossed),
+        w = g * arrive(t, any),
+        o = g * arrive(t, whatever),
+        dd = g * arrive(t, isD),
+        p = g * arrive(t, start),
+        // The rule under the three conditions arrives with the first condition's name, so it never waits for one.
+        rule = Math.min(w, c1);
+      // The period's rule stands under the D tile, clear of the condition names that now stay above it all sentence.
+      if (!en) {
+        line(420, 760, 1500, 760, { color: P.line, width: WEIGHT, alpha: p });
+        periodTicks(760, 1160, 760, { alpha: p });
+        nameText(L("被评定的时期", "The period"), 960, 808, { alpha: p });
+      }
+      stroke(() => ctx.arc(COND_X[0], 330, 20, 0, Math.PI * 2), {
+        color: P.ink,
+        width: WEIGHT,
+        alpha: c1,
+      });
+      path(
+        [
+          [COND_X[1] - 34, 316],
+          [COND_X[1] - 34, 344],
+          [COND_X[1] - 34, 330],
+          [COND_X[1] + 34, 330],
+          [COND_X[1] + 34, 316],
+          [COND_X[1] + 34, 344],
+        ],
+        { color: P.ink, width: WEIGHT, alpha: c2 },
+      );
+      dot(COND_X[1] + 34, 300, 8, { color: P.unknown, alpha: g * arrive(t, unmet) });
+      line(COND_X[2], 296, COND_X[2], 364, { color: P.ink, width: WEIGHT, alpha: c3 });
+      line(COND_X[2] - 22, 318, COND_X[2] + 22, 318, { color: P.unknown, width: WEIGHT, alpha: c3 });
+      line(COND_X[2] - 22, 342, COND_X[2] + 22, 342, {
+        color: P.unknown,
+        width: WEIGHT,
+        alpha: g * (en ? arrive(t, saidAt(s, "crossed", "twice")) : later(t, crossed, 0.3)),
+      });
+      cond.forEach(([lines, when], i) => {
+        const a = g * arrive(t, when),
+          cur = t >= when && (i < 2 ? t < cond[i + 1][1] : true);
+        // The rule starts close under the first line's ink (57 px), so the name reaches it when its first line arrives.
+        line(COND_X[i], 466, COND_X[i], 600, { color: P.ink, width: WEIGHT, alpha: Math.min(a, w) });
+        nameText(lines, COND_X[i], colY, {
+          alpha: [a, g * arrive(t, secondAt[i])],
+          color: cur ? P.ink : P.muted,
+          size: NOTE,
+          valign: "top",
+          set: "dconds",
         });
-        if (has("c1") || has("c2") || has("c3") || has("D")) {
-          line(Math.min(...COND_X), 600, Math.max(...COND_X), 600, { color: P.line, width: WEIGHT, alpha: w });
-          link(D_TILE.x, 600, D_TILE.x, D_TILE.y - 42, {
-            width: WEIGHT,
-            alpha: w,
-            draw: { t, at: any },
-            end: false,
-          });
-        }
-        if (has("any")) {
-          if (en)
-            nameText("Any of three conditions holds", D_TILE.x, D_TILE.y + 52, {
-              alpha: w,
-              size: NOTE,
-              valign: "top",
-            });
-          else nameText("任一情形成立", D_TILE.x - 60, 626, { align: "right", alpha: w, size: NOTE });
-        }
-        if (has("whatever")) {
-          const o = g * arrive(t, whatever);
-          pileMark(D_TILE.x + L(10, 70), 228, 48, 36, 3, { alpha: o, color: P.ink });
-          nameText(L("其他记录", "The other records"), D_TILE.x + L(-6, 54), 240, {
-            align: "right",
-            alpha: o,
-            size: NOTE,
-            color: P.muted,
-          });
-        }
-        if (has("D")) {
-          const dd = g * arrive(t, isD);
-          box(D_TILE.x - 50, D_TILE.y - 38, 100, 76, {
-            fill: P.row,
-            stroke: P.unknown,
-            width: WEIGHT,
-            alpha: dd,
-            radius: 8,
-          });
-          nameText("D", D_TILE.x, D_TILE.y, { alpha: dd });
-        }
-      },
-      shots = en
-        ? [
-            [edge(5), isD, ["whatever"]],
-            [isD, requirement, ["D", "any", "whatever"]],
-            [requirement, improvement, ["c1", "D"]],
-            [improvement, crossed, ["c2", "D"]],
-            [crossed, edge(6), ["c3", "D"]],
-          ]
-        : [
-            [edge(5), any, ["period"]],
-            [any, requirement, ["any", "whatever", "D"]],
-            [requirement, improvement, ["c1", "D"]],
-            [improvement, crossed, ["c2", "D"]],
-            [crossed, edge(6), ["c3", "D"]],
-          ];
-    shots.forEach(([from, to, keys]) => {
-      const g = shot(t, from, to);
-      if (g > 0) draw(g, keys);
-    });
+      });
+      line(Math.min(...COND_X), 600, Math.max(...COND_X), 600, { color: P.line, width: WEIGHT, alpha: rule });
+      link(D_TILE.x, 600, D_TILE.x, D_TILE.y - 42, {
+        width: WEIGHT,
+        alpha: rule,
+        draw: { t, at: requirement },
+        end: false,
+      });
+      if (en)
+        nameText("Any of three conditions holds", D_TILE.x, D_TILE.y + 52, {
+          alpha: w,
+          size: NOTE,
+          valign: "top",
+        });
+      else nameText("任一情形成立", D_TILE.x - 60, 626, { align: "right", alpha: w, size: NOTE });
+      pileMark(D_TILE.x + L(10, 70), 228, 48, 36, 3, { alpha: o, color: P.ink });
+      nameText(L("其他记录", "The other records"), D_TILE.x + L(-6, 54), 240, {
+        align: "right",
+        alpha: o,
+        size: NOTE,
+        color: P.muted,
+      });
+      box(D_TILE.x - 50, D_TILE.y - 38, 100, 76, {
+        fill: P.row,
+        stroke: P.unknown,
+        width: WEIGHT,
+        alpha: dd,
+        radius: 8,
+      });
+      nameText("D", D_TILE.x, D_TILE.y, { alpha: dd });
+    }
   }
 
   // S6 — adjacent tiers differ in kind, not in amount; above D each tier answers one yes-or-no question.
@@ -385,77 +360,66 @@ export function secondShots(s, t, edge) {
   }
 
   // S7 — within the member's grade: C for accepted and used results; B for the key judgment being the member's own.
-  // Each row — its letter, question box, slot boxes, checks and name — stands only while its question is named
-  // (round-7 judge: the C row's checks and the B letter outlived their names).
+  // Both rows stand from their words to the sentence's cut, the row being asked in ink and the row already named in
+  // muted ink.
   {
     const [within, everyReq, ownJudgment] = ats(s, ["within", "every-req", "own-judgment"]),
       cName = L(
         ["每项要求是否都有", "被验收并使用的结果"],
         ["Every requirement has a result", "that was accepted and used"],
       ),
-      draw = (g, keys) => {
-        const has = (k) => keys.includes(k),
-          lead = g * arrive(t, within),
-          c = g * arrive(t, everyReq),
-          b = g * arrive(t, ownJudgment);
-        if (has("head")) {
-          nameText(L("在本职级之内", "Within the member’s grade"), 1060, ROW.c - L(104, 95), { alpha: lead });
-          line(860, ROW.c - L(74, 49), 1260, ROW.c - L(74, 49), { color: P.ink, width: WEIGHT, alpha: lead });
-        }
-        for (const [y, a] of [
-          [ROW.c, has("cname") ? c : 0],
-          [ROW.b, has("own") ? b : 0],
-        ]) {
-          if (a <= 0) continue;
-          stroke(
-            () => {
-              for (const x of SLOT_X) ctx.roundRect(x - 26, y - 26, 52, 52, 4);
-            },
-            { color: P.ink, width: WEIGHT, alpha: a },
-          );
-          stroke(
-            () => {
-              for (const x of SLOT_X) {
-                ctx.moveTo(x - 15, y + 2);
-                ctx.lineTo(x - 3.6, y + 2 + 11.4);
-                ctx.lineTo(x + 16.5, y + 2 - 12.6);
-              }
-            },
-            { color: P.evidence, width: WEIGHT, alpha: a },
-          );
-        }
-        if (has("cname")) {
-          nameText("C", ASK_X, ROW.c, { alpha: c });
-          questionBox(ASK_X + 52, ROW.c, { alpha: c });
-          nameText(cName, 1060, ROW.c + 58, {
-            alpha: [c, g * arrive(t, saidAt(s, "every-req", en ? "that was accepted and used" : "被验收并使用的结果"))],
-            size: NOTE,
-            valign: "top",
-            align: "center",
-          });
-        }
-        if (has("own")) {
-          nameText("B", ASK_X, ROW.b, { alpha: b });
-          questionBox(ASK_X + 52, ROW.b, { alpha: b });
-          SLOT_X.forEach((x, i) =>
-            personMark(x + 62, ROW.b - 6, { alpha: g * later(t, ownJudgment, 0.15 * i), size: 0.55 }),
-          );
-          nameText(
-            L("关键判断出自本人", ["The key judgment", "is the member’s own"]),
-            L(704, SLOT_X[0] - 116),
-            ROW.b + L(46, 60),
-            { align: "right", alpha: b, size: NOTE, valign: "top" },
-          );
-        }
-      },
-      shots = [
-        [edge(7), everyReq, ["head"]],
-        [everyReq, ownJudgment, ["cname"]],
-        [ownJudgment, edge(8), ["own"]],
-      ];
-    shots.forEach(([from, to, keys]) => {
-      const g = shot(t, from, to);
-      if (g > 0) draw(g, keys);
-    });
+      g = shot(t, edge(7), edge(8));
+    if (g > 0) {
+      const lead = g * arrive(t, within),
+        c = g * arrive(t, everyReq),
+        b = g * arrive(t, ownJudgment),
+        cCur = t >= everyReq && t < ownJudgment,
+        bCur = t >= ownJudgment;
+      nameText(L("在本职级之内", "Within the member’s grade"), 1060, ROW.c - L(104, 95), { alpha: lead });
+      line(860, ROW.c - L(74, 49), 1260, ROW.c - L(74, 49), { color: P.ink, width: WEIGHT, alpha: lead });
+      for (const [y, a] of [
+        [ROW.c, c],
+        [ROW.b, b],
+      ]) {
+        if (a <= 0) continue;
+        stroke(
+          () => {
+            for (const x of SLOT_X) ctx.roundRect(x - 26, y - 26, 52, 52, 4);
+          },
+          { color: P.ink, width: WEIGHT, alpha: a },
+        );
+        stroke(
+          () => {
+            for (const x of SLOT_X) {
+              ctx.moveTo(x - 15, y + 2);
+              ctx.lineTo(x - 3.6, y + 2 + 11.4);
+              ctx.lineTo(x + 16.5, y + 2 - 12.6);
+            }
+          },
+          { color: P.evidence, width: WEIGHT, alpha: a },
+        );
+      }
+      nameText("C", ASK_X, ROW.c, { alpha: c, color: cCur ? P.ink : P.muted, set: "rows" });
+      questionBox(ASK_X + 52, ROW.c, { alpha: c });
+      nameText(cName, 1060, ROW.c + 58, {
+        alpha: [c, g * arrive(t, saidAt(s, "every-req", en ? "that was accepted and used" : "被验收并使用的结果"))],
+        color: cCur ? P.ink : P.muted,
+        size: NOTE,
+        valign: "top",
+        align: "center",
+        set: "rows",
+      });
+      nameText("B", ASK_X, ROW.b, { alpha: b, color: bCur ? P.ink : P.muted, set: "rows" });
+      questionBox(ASK_X + 52, ROW.b, { alpha: b });
+      SLOT_X.forEach((x, i) =>
+        personMark(x + 62, ROW.b - 6, { alpha: g * later(t, ownJudgment, 0.15 * i), size: 0.55 }),
+      );
+      nameText(
+        L("关键判断出自本人", ["The key judgment", "is the member’s own"]),
+        L(704, SLOT_X[0] - 116),
+        ROW.b + L(46, 60),
+        { align: "right", alpha: b, color: bCur ? P.ink : P.muted, size: NOTE, valign: "top", set: "rows" },
+      );
+    }
   }
 }

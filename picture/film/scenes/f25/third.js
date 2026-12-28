@@ -269,6 +269,7 @@ export function thirdShots(s, t, edge) {
         [y + 130, y + 184, y + 240, y + 284, y + 328],
       ),
       last = rows[4],
+      cur = (i) => t >= items[i] && t < (items[i + 1] ?? Infinity),
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
           lead = g * arrive(t, managers),
@@ -302,6 +303,8 @@ export function thirdShots(s, t, edge) {
             align: "left",
             alpha: g * arrive(t, items[i]),
             size: NOTE,
+            color: cur(i) ? P.ink : P.muted,
+            set: "prohibitions",
           });
         });
       },
@@ -312,10 +315,10 @@ export function thirdShots(s, t, edge) {
             [exposers, mustNot, ["mgrs", "expo"]],
             [mustNot, items[0], ["expo", "not"]],
             [items[0], items[1], ["not", "i0"]],
-            [items[1], items[2], ["not", "i1"]],
-            [items[2], items[3], ["not", "i2"]],
-            [items[3], items[4], ["not", "i2", "i3"]],
-            [items[4], edge(10), ["not", "i3", "i4"]],
+            [items[1], items[2], ["not", "i0", "i1"]],
+            [items[2], items[3], ["not", "i0", "i1", "i2"]],
+            [items[3], items[4], ["not", "i0", "i1", "i2", "i3"]],
+            [items[4], edge(10), ["not", "i0", "i1", "i2", "i3", "i4"]],
           ]
         : [
             [edge(9), protect, ["mgrs"]],
@@ -324,9 +327,9 @@ export function thirdShots(s, t, edge) {
             [mustNot, items[0], ["mgrs", "expo", "not"]],
             [items[0], items[1], ["expo", "not", "i0"]],
             [items[1], items[2], ["not", "i0", "i1"]],
-            [items[2], items[3], ["not", "i1", "i2"]],
-            [items[3], items[4], ["not", "i2", "i3"]],
-            [items[4], edge(10), ["not", "i3", "i4"]],
+            [items[2], items[3], ["not", "i0", "i1", "i2"]],
+            [items[3], items[4], ["not", "i0", "i1", "i2", "i3"]],
+            [items[4], edge(10), ["not", "i0", "i1", "i2", "i3", "i4"]],
           ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);

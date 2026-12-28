@@ -59,6 +59,12 @@ export function thirdShots(s, t, edge) {
         L("负责人", "A responsible owner"),
         L("净收益的证据", "Evidence of net benefit"),
       ],
+      order = ["g0", "g1", "g2", "n0", "n1", "n2"],
+      when = { g0: grounds[0], g1: grounds[1], g2: grounds[2], n0: needs[0], n1: needs[1], n2: needs[2] },
+      cur = (k) => {
+        const i = order.indexOf(k);
+        return t >= when[k] && t < (i < order.length - 1 ? when[order[i + 1]] : Infinity);
+      },
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
           lead = g * arrive(t, kinds);
@@ -92,6 +98,8 @@ export function thirdShots(s, t, edge) {
             nameText(groundNames[i], list, GROUND_Y[i], {
               align: "left",
               alpha: g * arrive(t, grounds[i]),
+              color: cur(k) ? P.ink : P.muted,
+              set: "terms",
             });
         });
         if (has("n0") || has("n1") || has("n2"))
@@ -105,6 +113,8 @@ export function thirdShots(s, t, edge) {
             nameText(needNames[i], list, NEED_Y[i], {
               align: "left",
               alpha: g * arrive(t, needs[i]),
+              color: cur(k) ? P.ink : P.muted,
+              set: "terms",
             });
         });
         if (has("g1") && gateOn)
@@ -150,10 +160,10 @@ export function thirdShots(s, t, edge) {
             [establish, grounds[0], ["practice", "est"]],
             [grounds[0], grounds[1], ["est", "g0"]],
             [grounds[1], grounds[2], ["est", "g0", "g1"]],
-            [grounds[2], needs[0], ["est", "g1", "g2"]],
-            [needs[0], needs[2], ["n0", "n1"]],
-            [needs[2], require, ["n1", "n2"]],
-            [require, edge(9), ["req", "n2", "details"]],
+            [grounds[2], needs[0], ["est", "g0", "g1", "g2"]],
+            [needs[0], needs[2], ["g0", "g1", "g2", "n0", "n1"]],
+            [needs[2], require, ["g0", "g1", "g2", "n0", "n1", "n2"]],
+            [require, edge(9), ["req", "g0", "g1", "g2", "n0", "n1", "n2", "details"]],
           ]
         : [
             [edge(8), practice, ["kinds"]],
@@ -161,10 +171,10 @@ export function thirdShots(s, t, edge) {
             [establish, grounds[0], ["practice", "est"]],
             [grounds[0], grounds[1], ["est", "g0"]],
             [grounds[1], grounds[2], ["est", "g0", "g1"]],
-            [grounds[2], require, ["est", "g1", "g2"]],
-            [require, needs[2], ["req", "n0", "n1"]],
-            [needs[2], details, ["req", "n1", "n2"]],
-            [details, edge(9), ["req", "n2", "details"]],
+            [grounds[2], require, ["est", "g0", "g1", "g2"]],
+            [require, needs[2], ["req", "g0", "g1", "g2", "n0", "n1"]],
+            [needs[2], details, ["req", "g0", "g1", "g2", "n0", "n1", "n2"]],
+            [details, edge(9), ["req", "g0", "g1", "g2", "n0", "n1", "n2", "details"]],
           ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);

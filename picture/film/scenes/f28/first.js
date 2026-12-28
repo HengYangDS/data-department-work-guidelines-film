@@ -29,6 +29,7 @@ const PUB = { line: 640, start: 1200, page: 760 },
 
 export function firstShots(s, t, edge) {
   // S0 — before a period starts, its length, requirements, definitions, evidence rules and procedure must be published.
+  // The five stand from their words to the sentence's cut, the one being spoken in ink and the rest in muted ink.
   {
     const [beforePeriod, publish, ...items] = ats(s, [
         "before-period",
@@ -43,72 +44,43 @@ export function firstShots(s, t, edge) {
         ["时期的长短", "各职级的要求", "评定等级的定义", "证据规则", "评定程序"],
         ["Its length", "Each grade’s requirements", "The tier definitions", "The evidence rules", "The procedure"],
       ),
-      draw = (g, keys) => {
-        const has = (k) => keys.includes(k),
-          lead = g * arrive(t, beforePeriod),
-          p = g * arrive(t, publish),
-          shown = items.some((_, i) => has("i" + i)),
-          pd = Math.max(p, g * arrive(t, items[0])),
-          page = has("must") || shown;
-        if (has("before")) {
-          line(420, PUB.line, 1500, PUB.line, { color: P.line, width: WEIGHT, alpha: lead });
-          periodTicks(PUB.start, 1480, PUB.line, { alpha: lead });
-        }
-        if (page) documentMark(PUB.page - 60, 300, 120, 170, { alpha: pd, rows: 5 });
-        if (has("before") && page) {
-          link(PUB.page, 478, PUB.page, PUB.line - 6, {
-            width: WEIGHT,
-            alpha: pd,
-            draw: { t, at: Math.min(publish, items[0]) },
-            end: false,
-          });
-          line(PUB.page, PUB.line - 16, PUB.page, PUB.line + 16, { color: P.ink, width: WEIGHT, alpha: pd });
-        }
-        if (has("before"))
-          nameText(L("每个时期开始之前", "Before a period starts"), 900, PUB.line + 46, {
-            alpha: lead,
-            size: NOTE,
-          });
-        if (has("must")) {
-          force("must", PUB.page + 24, 560, 36, p);
-          nameText(L("必须先公布", "Must be published"), PUB.page + 44, 560, {
-            align: "left",
-            alpha: p,
-            size: NOTE,
-          });
-        }
-        items.forEach((when, i) => {
-          if (!has("i" + i)) return;
-          nameText(names[i], PUB.page + 100, 310 + i * 40, {
-            align: "left",
-            alpha: g * arrive(t, when),
-            size: NOTE,
-          });
+      g = shot(t, edge(0), edge(1));
+    if (g > 0) {
+      const lead = g * arrive(t, beforePeriod),
+        p = g * arrive(t, publish),
+        pd = Math.max(p, g * arrive(t, items[0]));
+      line(420, PUB.line, 1500, PUB.line, { color: P.line, width: WEIGHT, alpha: lead });
+      periodTicks(PUB.start, 1480, PUB.line, { alpha: lead });
+      documentMark(PUB.page - 60, 300, 120, 170, { alpha: pd, rows: 5 });
+      link(PUB.page, 478, PUB.page, PUB.line - 6, {
+        width: WEIGHT,
+        alpha: pd,
+        draw: { t, at: Math.min(publish, items[0]) },
+        end: false,
+      });
+      line(PUB.page, PUB.line - 16, PUB.page, PUB.line + 16, { color: P.ink, width: WEIGHT, alpha: pd });
+      nameText(L("每个时期开始之前", "Before a period starts"), 900, PUB.line + 46, {
+        alpha: lead,
+        size: NOTE,
+      });
+      force("must", PUB.page + 24, 560, 36, p);
+      nameText(L("必须先公布", "Must be published"), PUB.page + 44, 560, {
+        align: "left",
+        alpha: p,
+        size: NOTE,
+      });
+      items.forEach((when, i) => {
+        const a = g * arrive(t, when),
+          cur = t >= when && (i < 4 ? t < items[i + 1] : true);
+        nameText(names[i], PUB.page + 100, 310 + i * 40, {
+          align: "left",
+          alpha: a,
+          color: cur ? P.ink : P.muted,
+          size: NOTE,
+          set: "publish",
         });
-      },
-      shots = en
-        ? [
-            [edge(0), items[0], ["before"]],
-            [items[0], items[1], ["before", "i0"]],
-            [items[1], items[2], ["before", "i0", "i1"]],
-            [items[2], items[3], ["before", "i1", "i2"]],
-            [items[3], items[4], ["before", "i2", "i3"]],
-            [items[4], publish, ["before", "i3", "i4"]],
-            [publish, edge(1), ["must", "i4"]],
-          ]
-        : [
-            [edge(0), publish, ["before"]],
-            [publish, items[0], ["before", "must"]],
-            [items[0], items[1], ["before", "must", "i0"]],
-            [items[1], items[2], ["before", "must", "i1"]],
-            [items[2], items[3], ["must", "i1", "i2"]],
-            [items[3], items[4], ["must", "i2", "i3"]],
-            [items[4], edge(1), ["must", "i3", "i4"]],
-          ];
-    shots.forEach(([from, to, keys]) => {
-      const g = shot(t, from, to);
-      if (g > 0) draw(g, keys);
-    });
+      });
+    }
   }
 
   // S1 — the decision owner chooses two assessors who know the work, neither of them the member.

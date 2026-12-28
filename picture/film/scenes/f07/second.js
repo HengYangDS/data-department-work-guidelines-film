@@ -310,7 +310,8 @@ export function secondShots(s, t, edge) {
     }
   }
 
-  // S10 — six boundaries and four checkpoints.
+  // S10 — six boundaries and four checkpoints: each sub-shot keeps its cut, and every name named so far stands in
+  // each later sub-shot to the scene's end, the checkpoint being spoken in ink.
   {
     const [six, align, recheck, verifyEnd, handoff] = ats(s, [
       "six",
@@ -321,7 +322,49 @@ export function secondShots(s, t, edge) {
     ]);
     const B = L(397.3, 378.2),
       l1l2 = saidAt(s, "l1l2", L("标准档", "standard")),
-      l1l2High = saidAt(s, "l1l2", L("高风险档", "high risk"));
+      l1l2High = saidAt(s, "l1l2", L("高风险档", "high risk")),
+      checks = [
+        [
+          L(
+            ["在开始时对齐", "对象和成功条件"],
+            ["align its subject", "and success condition at the start"],
+          ),
+          align,
+        ],
+        [
+          L(
+            ["在重大决定或风险变化时", "重新核对事实、方案和权限"],
+            [
+              "recheck facts, options and authority",
+              "at material decisions or changed risk",
+            ],
+          ),
+          recheck,
+        ],
+        [L("结束时核验", "verify at the end"), verifyEnd],
+        [L("中断时留下交接", ["leave a handoff", "when interrupted"]), handoff],
+      ],
+      // From the first checkpoint on: the six grid, the rail with its point at the checkpoint being spoken, and every
+      // checkpoint named so far.
+      rail = (gg, upto) => {
+        sixGrid(t, gg, {
+          0: align,
+          1: B,
+          2: B,
+          3: B,
+          4: verifyEnd,
+          5: verifyEnd,
+        });
+        railPoints(t, gg * alpha(t, align), upto + 1, gg * alpha(t, checks[upto][1]));
+        for (let i = 0; i <= upto; i++)
+          nameText(checks[i][0], POINT_X[i], 660, {
+            alpha: gg * alpha(t, checks[i][1]),
+            size: NOTE,
+            color: i === upto ? P.ink : P.muted,
+            valign: "top",
+            set: "checks",
+          });
+      };
     let g = shot(t, edge(10), six);
     if (g > 0) {
       for (const [name, atWord] of [
@@ -347,78 +390,13 @@ export function secondShots(s, t, edge) {
     }
     g = shot(t, B, align);
     if (g > 0) sixGrid(t, g, { 1: B, 2: B, 3: B });
-    {
-      const gg = shot(t, align, recheck);
-      if (gg > 0) {
-        sixGrid(t, gg, { 0: align });
-        railPoints(t, gg * alpha(t, align), 1);
-        nameText(
-          L(
-            ["在开始时对齐", "对象和成功条件"],
-            ["align its subject", "and success condition at the start"],
-          ),
-          POINT_X[0],
-          660,
-          {
-            alpha: gg * alpha(t, align),
-            size: NOTE,
-            valign: "top",
-          },
-        );
-      }
-    }
-    {
-      const gg = shot(t, recheck, verifyEnd);
-      if (gg > 0) {
-        railPoints(t, gg * alpha(t, recheck), 2);
-        nameText(
-          L(
-            ["在重大决定或风险变化时", "重新核对事实、方案和权限"],
-            [
-              "recheck facts, options and authority",
-              "at material decisions or changed risk",
-            ],
-          ),
-          POINT_X[1],
-          660,
-          {
-            alpha: gg * alpha(t, recheck),
-            size: NOTE,
-            color: P.muted,
-            valign: "top",
-          },
-        );
-      }
-    }
-    {
-      const gg = shot(t, verifyEnd, handoff);
-      if (gg > 0) {
-        sixGrid(t, gg, { 4: verifyEnd, 5: verifyEnd });
-        railPoints(t, gg * alpha(t, verifyEnd), 3);
-        nameText(L("结束时核验", "verify at the end"), POINT_X[2], 660, {
-          alpha: gg * alpha(t, verifyEnd),
-          size: NOTE,
-          color: P.muted,
-          valign: "top",
-        });
-      }
-    }
-    {
-      const gg = shot(t, handoff, null);
-      if (gg > 0) {
-        railPoints(t, gg * alpha(t, handoff), 4);
-        nameText(
-          L("中断时留下交接", ["leave a handoff", "when interrupted"]),
-          POINT_X[3],
-          660,
-          {
-            alpha: gg * alpha(t, handoff),
-            size: NOTE,
-            color: P.muted,
-            valign: "top",
-          },
-        );
-      }
-    }
+    g = shot(t, align, recheck);
+    if (g > 0) rail(g, 0);
+    g = shot(t, recheck, verifyEnd);
+    if (g > 0) rail(g, 1);
+    g = shot(t, verifyEnd, handoff);
+    if (g > 0) rail(g, 2);
+    g = shot(t, handoff, null);
+    if (g > 0) rail(g, 3);
   }
 }

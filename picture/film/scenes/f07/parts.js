@@ -64,8 +64,13 @@ export function levels(t, g) {
     { color: P.line, width: WEIGHT, alpha: g },
   );
 }
-export function levelName(t, g, i, name, when) {
-  nameText(name, NAME_X, mid(i), { align: "left", alpha: g * alpha(t, when) });
+export function levelName(t, g, i, name, when, color = P.muted, set = null) {
+  nameText(name, NAME_X, mid(i), {
+    align: "left",
+    alpha: g * alpha(t, when),
+    color,
+    set,
+  });
 }
 export function levelNote(t, s, g, kind, i, text, id, width = noteW(kind)) {
   const lines = Array.isArray(text) ? text : wrapName(text, width, NOTE),
@@ -142,10 +147,11 @@ export function sixGrid(t, g, names = {}) {
       alpha: a,
       radius: 8,
     });
-    nameText(name, x, y, { alpha: a, size: NOTE });
+    nameText(name, x, y, { alpha: a, size: NOTE, set: "six" });
   });
 }
-export function railPoints(t, a, reach) {
+/* `dot` is the newest checkpoint's own arrival: a sub-shot cut that keeps the stage must not bring it in at full ink. */
+export function railPoints(t, a, reach, dot = a) {
   stroke(
     () => {
       ctx.moveTo(POINT_X[0] - 60, 620);
@@ -154,5 +160,5 @@ export function railPoints(t, a, reach) {
     { color: P.line, width: WEIGHT, alpha: a },
   );
   force("must", POINT_X[0] - 76, 620, 44, a);
-  fill(() => ctx.arc(POINT_X[reach - 1], 620, 13, 0, Math.PI * 2), { color: P.ink, alpha: a });
+  fill(() => ctx.arc(POINT_X[reach - 1], 620, 13, 0, Math.PI * 2), { color: P.ink, alpha: dot });
 }

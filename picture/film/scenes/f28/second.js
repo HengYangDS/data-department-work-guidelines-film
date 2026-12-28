@@ -88,7 +88,8 @@ export function secondShots(s, t, edge) {
     });
   }
 
-  // S4 — the tier is seen by three only, cited with its period, scope and record, and three uses are refused.
+  // S4 — the tier is seen by three only, cited with its period, scope and record, and three uses are refused. Every
+  // name stands from its word to the sentence's cut, the one being spoken in ink and the rest in muted ink.
   {
     const [onlySee, withName, agentFile, auto, cite, ...tags] = ats(s, [
         "only-see",
@@ -109,87 +110,88 @@ export function secondShots(s, t, edge) {
       leftRefusal = 700,
       middleRefusal = L(960, 1015),
       rightRefusal = L(1250, 1300),
-      draw = (g, keys) => {
-        const has = (k) => keys.includes(k),
-          n = g * arrive(t, withName),
-          f = g * arrive(t, agentFile),
-          g2 = g * arrive(t, auto),
-          c = g * arrive(t, cite);
-        if (keys.some((k) => k.startsWith("p")))
-          who.forEach((v, i) => {
-            const a = g * (i || en ? later(t, onlySee, 0.25 * i) : arrive(t, onlySee)),
-              x = SEE_X[i];
-            personMark(x, 377, { alpha: a, color: i === 2 ? P.authority : P.ink });
-            nameText(v, x, 431, { alpha: a, size: NOTE });
-            link(x, 459, 960, 493, {
-              width: WEIGHT,
-              alpha: a,
-              draw: { t, at: i || en ? onlySee + 0.25 * i : onlySee },
-              route: "vhv",
-              mid: 476,
-              end: false,
-            });
-          });
-        if (has("ref1")) {
-          box(leftRefusal - 55, 655, 110, 60, { stroke: P.ink, width: WEIGHT, alpha: n, radius: 4 });
-          line(leftRefusal - 37, 675, leftRefusal + 37, 675, { color: P.ink, width: WEIGHT, alpha: n });
-          line(leftRefusal - 37, 695, leftRefusal + 11, 695, { color: P.ink, width: WEIGHT, alpha: n });
-          refusedInk(L("连同姓名公布", "Published with a name"), leftRefusal, 755, { alpha: n, size: NOTE });
-        }
-        if (has("ref2")) {
-          inkRecord(L(1220, 1270), L(636, 614), 52, 64, { alpha: f, rows: 2 });
-          const ax = L(1290, 1340), ay = L(676, 654), ar = 12;
-          path(
-            [
-              [ax, ay - ar],
-              [ax + ar, ay],
-              [ax, ay + ar],
-              [ax - ar, ay],
-              [ax, ay - ar],
-            ],
-            { color: P.ink, width: WEIGHT, alpha: f },
-          );
-          dot(ax, ay, 4, { color: P.ink, alpha: f });
-          refusedInk(
-            L("放进智能体读取的文件", ["Placed in a file", "an Agent reads"]),
-            rightRefusal,
-            L(755, 739),
-            { alpha: f, size: NOTE },
-          );
-        }
-        if (has("ref3")) {
-          gearMark(middleRefusal, 685, 24, { alpha: g2, turn: turning(t, auto) });
-          refusedInk(L("自动计算", "Computed automatically"), middleRefusal, 755, { alpha: g2, size: NOTE });
-        }
-        if (has("cite")) {
-          force("must", 1016, 515, 26, c);
-          nameText(L("引用时，必须连同", "Must be cited with"), 1036, 515, {
-            align: "left",
-            alpha: c,
-            size: NOTE,
-          });
-        }
-        tagNames.forEach((v, i) => {
-          if (!has("t" + i)) return;
-          const a = g * arrive(t, tags[i]);
-          line(990, 553 + i * 30, 1022, 553 + i * 30, { color: P.line, width: WEIGHT, alpha: a });
-          nameText(v, 1036, 553 + i * 30, { align: "left", alpha: a, size: NOTE });
+      g = shot(t, edge(4), edge(5));
+    if (g > 0) {
+      const n = g * arrive(t, withName),
+        f = g * arrive(t, agentFile),
+        g2 = g * arrive(t, auto),
+        c = g * arrive(t, cite),
+        readers = who.map((_, i) => (i || en ? later(t, onlySee, 0.25 * i) : arrive(t, onlySee))),
+        curRef1 = t >= withName && t < agentFile,
+        curRef2 = t >= agentFile && t < auto,
+        curRef3 = t >= auto && t < cite;
+      who.forEach((v, i) => {
+        const ra = readers[i],
+          a = g * ra,
+          x = SEE_X[i],
+          cur = ra > 0 && (i === 2 || readers[i + 1] <= 0) && t < withName;
+        personMark(x, 377, { alpha: a, color: i === 2 ? P.authority : P.ink });
+        nameText(v, x, 431, { alpha: a, color: cur ? P.ink : P.muted, size: NOTE, set: "seers" });
+        link(x, 459, 960, 493, {
+          width: WEIGHT,
+          alpha: a,
+          draw: { t, at: i || en ? onlySee + 0.25 * i : onlySee },
+          route: "vhv",
+          mid: 476,
+          end: false,
         });
-      },
-      shots = [
-        [onlySee, withName, ["p0", "p1", "p2"]],
-        [withName, agentFile, ["ref1"]],
-        [agentFile, auto, ["ref2"]],
-        [auto, cite, ["ref3"]],
-        [cite, tags[0], ["cite"]],
-        [tags[0], tags[1], ["cite", "t0"]],
-        [tags[1], tags[2], ["cite", "t1"]],
-        [tags[2], edge(5), ["cite", "t2"]],
-      ];
-    shots.forEach(([from, to, keys]) => {
-      const g = shot(t, from, to);
-      if (g > 0) draw(g, keys);
-    });
+      });
+      box(leftRefusal - 55, 655, 110, 60, { stroke: P.ink, width: WEIGHT, alpha: n, radius: 4 });
+      line(leftRefusal - 37, 675, leftRefusal + 37, 675, { color: P.ink, width: WEIGHT, alpha: n });
+      line(leftRefusal - 37, 695, leftRefusal + 11, 695, { color: P.ink, width: WEIGHT, alpha: n });
+      refusedInk(L("连同姓名公布", "Published with a name"), leftRefusal, 755, {
+        alpha: n,
+        size: NOTE,
+        color: curRef1 ? P.ink : P.muted,
+        set: "refusals",
+      });
+      inkRecord(L(1220, 1270), L(636, 614), 52, 64, { alpha: f, rows: 2 });
+      {
+        const ax = L(1290, 1340), ay = L(676, 654), ar = 12;
+        path(
+          [
+            [ax, ay - ar],
+            [ax + ar, ay],
+            [ax, ay + ar],
+            [ax - ar, ay],
+            [ax, ay - ar],
+          ],
+          { color: P.ink, width: WEIGHT, alpha: f },
+        );
+        dot(ax, ay, 4, { color: P.ink, alpha: f });
+      }
+      refusedInk(
+        L("放进智能体读取的文件", ["Placed in a file", "an Agent reads"]),
+        rightRefusal,
+        L(755, 739),
+        { alpha: f, size: NOTE, color: curRef2 ? P.ink : P.muted, set: "refusals" },
+      );
+      gearMark(middleRefusal, 685, 24, { alpha: g2, turn: turning(t, auto) });
+      refusedInk(L("自动计算", "Computed automatically"), middleRefusal, 755, {
+        alpha: g2,
+        size: NOTE,
+        color: curRef3 ? P.ink : P.muted,
+        set: "refusals",
+      });
+      force("must", 1016, 515, 26, c);
+      nameText(L("引用时，必须连同", "Must be cited with"), 1036, 515, {
+        align: "left",
+        alpha: c,
+        size: NOTE,
+      });
+      tagNames.forEach((v, i) => {
+        const a = g * arrive(t, tags[i]),
+          cur = t >= tags[i] && (i < 2 ? t < tags[i + 1] : true);
+        line(990, 553 + i * 30, 1022, 553 + i * 30, { color: P.line, width: WEIGHT, alpha: a });
+        nameText(v, 1036, 553 + i * 30, {
+          align: "left",
+          alpha: a,
+          color: cur ? P.ink : P.muted,
+          size: NOTE,
+          set: "tags",
+        });
+      });
+    }
   }
 
   // S5 — an anomaly in a metric must be investigated through cases and mechanisms, not equated directly with individual performance.

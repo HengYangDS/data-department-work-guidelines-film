@@ -55,7 +55,9 @@ function board(t, alpha, names) {
     if (!names[i]) return;
     nameText(names[i][0], x, y, {
       alpha: names[i][1](),
+      color: names[i][2] ?? P.muted,
       size: NOTE,
+      set: "clear",
     });
   });
 }
@@ -135,29 +137,24 @@ scenes["06"] = function (s, t) {
       ],
       [px, sx] = L([540, 1115], [440, 1100]),
       outY = 620 + LOW;
-    let g = shot(t, null, unclear);
+    // The four things stand on the board from their words to the cut at 成员, the one being spoken in ink; then the
+    // open places and the words that name them.
+    const when = [target, ownerQ, critical, consequences];
+    let g = shot(t, null, members);
     if (g > 0) {
       const lead =
           g * ramp(t, Math.max(s.voice_start - 0.45, target - 0.15), 0.4),
-        first =
-          g *
-          ramp(t, target - 0.15, 0.4) *
-          (1 - ramp(t, consequences - 0.55, 0.35));
-      board(t, lead, [
-        [labels[0], () => first],
-        [labels[1], () => g * ramp(t, ownerQ - 0.15, 0.4)],
-        [labels[2], () => g * ramp(t, critical - 0.15, 0.4)],
-        [labels[3], () => g * ramp(t, consequences - 0.15, 0.4)],
-      ]);
-    }
-    // Unclear: the open places stand on the board, and the words that name them.
-    g = shot(t, unclear, members);
-    if (g > 0) {
-      const open = g * ramp(t, unclear - 0.15, 0.4);
-      board(t, g, [
-        [labels[2], () => g],
-        [labels[3], () => g],
-      ]);
+        open = g * ramp(t, unclear - 0.15, 0.4),
+        cur = when.findLastIndex((w) => t >= w);
+      board(
+        t,
+        lead,
+        labels.map((text, i) => [
+          text,
+          () => g * ramp(t, when[i] - 0.15, 0.4),
+          i === cur ? P.ink : P.muted,
+        ]),
+      );
       nameText(L("只要有一项不清楚", "Unclear"), 960, 552 + BOARD_DY, {
         color: P.evidence,
         alpha: open,

@@ -1,7 +1,8 @@
 /* Scene 17, sentences 5 to 7: the release proceeding with hindsight not presented as point-in-time evidence, or the
  * result rescheduled; the decision owner who must choose before the release window, evidence gathering continuing and
- * the use staying pending; and the guidelines' four parts of an escalation, each named with its force. Each sentence is
- * one shot; sub-shots cut on a word of the sentence, and names stay in a window of three rows with one role colour. */
+ * the use staying pending; and the guidelines' four parts of an escalation, each named with its force and kept to the
+ * scene's end. Each sentence is one shot; the sub-shots of sentences 5 and 6 cut on a word of the sentence, and names
+ * stay in a window of three rows with one role colour. */
 
 import {
   WEIGHT,
@@ -179,7 +180,8 @@ export function secondShots(s, t, edge) {
     });
   }
 
-  // S6 — the guidelines' four parts of an escalation, each named with its force.
+  // S6 — the guidelines' four parts of an escalation, each named with its force; all stay to the scene's end, the one
+  // being spoken in ink and those already named in muted ink.
   {
     const [risk, impact, containment, options, should, decides] = ats(s, [
         "risk",
@@ -194,55 +196,42 @@ export function secondShots(s, t, edge) {
       edges = [BOARD.top, ...cuts, BOARD.bottom],
       parts = edges.slice(0, -1).map((y, i) => [y, edges[i + 1]]),
       PART_MID = parts.map(([y0, y1]) => (y0 + y1) / 2),
-      draw = (g, keys) => {
-        const has = (k) => keys.includes(k),
-          lead = g,
-          mid = (i) => PART_MID[i],
-          shouldBar = g * arrive(t, should),
-          rows = [
-            ["risk", L("风险", "The risk"), mid(0), risk, "must"],
-            ["impact", L("影响", "The impact"), mid(1), impact, "should"],
-            ["contain", L("已做的控制", "The containment attempted"), mid(2), containment, "should"],
-            ["options", L("方案和建议", "The options and the recommendation"), mid(3) - 26, options, "should"],
-            ["decides", L("由谁在何时之前决定", "Who must decide, by when"), mid(3) + 26, decides, "must"],
-          ],
-          rowKeys = [["risk"], ["impact"], ["contain"], ["options", "decides"]];
-        if (has("head")) {
-          openBoard(BOARD.left, BOARD.right, BOARD.top, BOARD.bottom, lead, cuts);
-          nameText(
-            L("指南给上报定的四个部分", "The four parts the guidelines set for an escalation"),
-            960,
-            212,
-            { alpha: lead },
-          );
+      rows = [
+        ["risk", L("风险", "The risk"), PART_MID[0], risk, "must"],
+        ["impact", L("影响", "The impact"), PART_MID[1], impact, "should"],
+        ["contain", L("已做的控制", "The containment attempted"), PART_MID[2], containment, "should"],
+        ["options", L("方案和建议", "The options and the recommendation"), PART_MID[3] - 26, options, "should"],
+        ["decides", L("由谁在何时之前决定", "Who must decide, by when"), PART_MID[3] + 26, decides, "must"],
+      ],
+      g = shot(t, edge(6), null);
+    if (g > 0) {
+      const shouldBar = g * arrive(t, should);
+      openBoard(BOARD.left, BOARD.right, BOARD.top, BOARD.bottom, g, cuts);
+      nameText(
+        L("指南给上报定的四个部分", "The four parts the guidelines set for an escalation"),
+        960,
+        212,
+        { alpha: g },
+      );
+      parts.forEach(([y0, y1], k) => {
+        const n = ROWS[k],
+          a = g * arrive(t, [risk, impact, containment, options][k]);
+        for (let r = 0; r < n; r++) {
+          const ry = (y0 + y1) / 2 + (r - (n - 1) / 2) * 40;
+          line(1040, ry, r % 2 ? 1320 : 1460, ry, { color: P.ink, width: WEIGHT, alpha: a * 0.3 });
         }
-        parts.forEach(([y0, y1], k) => {
-          if (!rowKeys[k].some(has)) return;
-          const n = ROWS[k],
-            a = g * arrive(t, [risk, impact, containment, options][k]);
-          for (let r = 0; r < n; r++) {
-            const ry = (y0 + y1) / 2 + (r - (n - 1) / 2) * 40;
-            line(1040, ry, r % 2 ? 1320 : 1460, ry, { color: P.ink, width: WEIGHT, alpha: a * 0.3 });
-          }
+      });
+      rows.forEach(([, name, y, word, kind], i) => {
+        const a = g * arrive(t, word),
+          cur = t >= word && (i < rows.length - 1 ? t < rows[i + 1][3] : true);
+        force(kind, BOARD.left + 96, y, 30, kind === "must" ? a : Math.min(a, shouldBar));
+        nameText(name, BOARD.left + 120, y, {
+          align: "left",
+          color: cur ? P.ink : P.muted,
+          alpha: a,
+          set: "escalation",
         });
-        for (const [key, name, y, word, kind] of rows) {
-          if (!has(key)) continue;
-          const a = g * arrive(t, word);
-          force(kind, BOARD.left + 96, y, 30, kind === "must" ? a : Math.min(a, shouldBar));
-          nameText(name, BOARD.left + 120, y, { align: "left", alpha: a });
-        }
-      },
-      shots = [
-        [edge(6), risk, ["head"]],
-        [risk, impact, ["head", "risk"]],
-        [impact, containment, ["head", "risk", "impact"]],
-        [containment, options, ["risk", "impact", "contain"]],
-        [options, decides, ["impact", "contain", "options"]],
-        [decides, null, ["contain", "options", "decides"]],
-      ];
-    shots.forEach(([from, to, keys]) => {
-      const g = shot(t, from, to);
-      if (g > 0) draw(g, keys);
-    });
+      });
+    }
   }
 }

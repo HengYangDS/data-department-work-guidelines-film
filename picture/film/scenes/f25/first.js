@@ -57,8 +57,9 @@ export function firstShots(s, t, edge) {
       heads = [four, three, eight],
       musts = [leave, keep, null],
       joins1 = en ? [three] : [keep, saidAt(s, "keep", "各自的目的都必须保留")],
-      offs = L("表述再流畅、付出再多、智能体的效率再高", "Fluency, effort or Agent efficiency"),
+      offs = L(["表述再流畅、付出再多、", "智能体的效率再高"], "Fluency, effort or Agent efficiency"),
       offAt = saidAt(s, "eight", L("表述再流畅、", "Fluency, ")),
+      off2At = en ? offAt : saidAt(s, "eight", "智能体的效率再高"),
       crossAt = saidAt(s, "eight", L("抵消", "offset")),
       names = en
         ? [["Four conditions"], ["Three periodic reviews"], ["Eight hard risks"]]
@@ -67,7 +68,8 @@ export function firstShots(s, t, edge) {
       ny = LIST_Y + 110,
       nyTop = LIST_Y + 110 + labelSize(NOTE) / 2 + 20,
       size = Math.min(26, labelSize(NOTE) * 0.9),
-      offW = measure(offs, NOTE),
+      offW = Math.max(...[offs].flat().map((v) => measure(v, NOTE))),
+      cur = (i) => t >= heads[i] && t < (heads[i + 1] ?? Infinity),
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
           lead = g * arrive(t, page);
@@ -99,6 +101,8 @@ export function firstShots(s, t, edge) {
               nameText(v, x, ny + j * step, {
                 alpha: g * arrive(t, join[Math.min(j, join.length - 1)]),
                 size: NOTE,
+                color: cur(i) ? P.ink : P.muted,
+                set: "lists",
               }),
             );
             if (musts[i] !== null && has("m" + i)) {
@@ -125,8 +129,13 @@ export function firstShots(s, t, edge) {
             });
         }
         if (has("offs")) {
-          const a = g * arrive(t, offAt);
-          nameText(offs, LIST_X[2], nyTop, { alpha: a, size: NOTE, color: P.muted, valign: "top" });
+          // Two lines in Chinese, so the three columns' companion clauses stand side by side without touching.
+          nameText(offs, LIST_X[2], nyTop, {
+            alpha: [g * arrive(t, offAt), g * arrive(t, off2At)],
+            size: NOTE,
+            color: P.muted,
+            valign: "top",
+          });
           cross(LIST_X[2] + offW / 2 + 16 + size / 2, nyTop + labelSize(NOTE) * 0.5, size, {
             alpha: g * arrive(t, crossAt),
             width: WEIGHT,
@@ -138,12 +147,12 @@ export function firstShots(s, t, edge) {
         ? [
             [edge(0), four, ["page"]],
             [four, condition, ["page", "bar", "l0", "n0"]],
-            [condition, leave, ["page", "bar", "l0", "cond"]],
-            [leave, three, ["page", "bar", "l0", "cond", "m0"]],
-            [three, keep, ["page", "bar", "l0", "l1", "m0", "n1"]],
-            [keep, eight, ["page", "bar", "l0", "l1", "n1", "m1"]],
-            [eight, offAt, ["page", "bar", "l2", "n2", "m1"]],
-            [offAt, edge(1), ["page", "bar", "l2", "n2", "offs"]],
+            [condition, leave, ["page", "bar", "l0", "n0", "cond"]],
+            [leave, three, ["page", "bar", "l0", "n0", "cond", "m0"]],
+            [three, keep, ["page", "bar", "l0", "n0", "cond", "m0", "l1", "n1"]],
+            [keep, eight, ["page", "bar", "l0", "n0", "cond", "m0", "l1", "n1", "m1"]],
+            [eight, offAt, ["page", "bar", "l0", "n0", "cond", "m0", "l1", "n1", "m1", "l2", "n2"]],
+            [offAt, edge(1), ["page", "bar", "l0", "n0", "cond", "m0", "l1", "n1", "m1", "l2", "n2", "offs"]],
           ]
         : [
             [edge(0), bar, ["page"]],
@@ -151,11 +160,11 @@ export function firstShots(s, t, edge) {
             [four, condition, ["page", "bar", "l0", "n0"]],
             [condition, leave, ["page", "bar", "l0", "n0", "cond"]],
             [leave, three, ["page", "bar", "l0", "n0", "cond", "m0"]],
-            [three, keep, ["page", "bar", "l0", "l1", "cond", "m0"]],
-            [keep, joins1[1], ["page", "bar", "l1", "n1", "m1"]],
-            [joins1[1], eight, ["page", "bar", "l1", "n1", "m1"]],
-            [eight, offAt, ["page", "bar", "l2", "n2", "m1"]],
-            [offAt, edge(1), ["page", "bar", "l2", "n2", "offs"]],
+            [three, keep, ["page", "bar", "l0", "n0", "cond", "m0", "l1"]],
+            [keep, joins1[1], ["page", "bar", "l0", "n0", "cond", "m0", "l1", "n1", "m1"]],
+            [joins1[1], eight, ["page", "bar", "l0", "n0", "cond", "m0", "l1", "n1", "m1"]],
+            [eight, offAt, ["page", "bar", "l0", "n0", "cond", "m0", "l1", "n1", "m1", "l2", "n2"]],
+            [offAt, edge(1), ["page", "bar", "l0", "n0", "cond", "m0", "l1", "n1", "m1", "l2", "n2", "offs"]],
           ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);

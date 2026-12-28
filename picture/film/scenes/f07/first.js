@@ -38,22 +38,60 @@ export function firstShots(s, t, edge) {
       ],
     ],
     atItem = partTimes(s, "high-must", highItems.flat());
-  // S0 — the three weights of the guidelines' words.
+  // S0 — the three weights of the guidelines' words: each row stands from its words to the sentence's cut, the row
+  // being spoken in ink.
   {
     const [words, weights, must, should, def, shouldQ, may, mayQ] = ats(s, [
-      "guide-words",
-      "weights",
-      "must",
-      "should",
-      "default",
-      "should-q",
-      "may",
-      "may-q",
-    ]);
-    let g = shot(t, null, must);
+        "guide-words",
+        "weights",
+        "must",
+        "should",
+        "default",
+        "should-q",
+        "may",
+        "may-q",
+      ]),
+      rows = [
+        [
+          WEIGHT_Y[0],
+          "must",
+          L("必须和不得", "Must and must not"),
+          must,
+          [[L("不容偏离", "Allow no departure"), at(s, "must-q"), 0]],
+        ],
+        [
+          WEIGHT_Y[1],
+          "should",
+          L("应当和不应当", "Should and should not"),
+          should,
+          [
+            [L("默认做法", "Set the default"), def, -18],
+            [
+              L("讲明理由可以偏离", "A stated reason allows departure"),
+              shouldQ,
+              18,
+            ],
+          ],
+        ],
+        [
+          WEIGHT_Y[2],
+          "may",
+          L("可以", "May"),
+          may,
+          [
+            [
+              L("把选择留给负责的人", "Leaves the choice to the responsible person"),
+              mayQ,
+              0,
+            ],
+          ],
+        ],
+      ],
+      g = shot(t, null, edge(1));
     if (g > 0) {
       const lead =
-        g * Math.max(ramp(t, s.words[0].start - 0.45, 0.4), alpha(t, words));
+          g * Math.max(ramp(t, s.words[0].start - 0.45, 0.4), alpha(t, words)),
+        cur = rows.findLastIndex(([, , , when]) => t >= when);
       nameText(L("指南的用语", "The guidelines’ words"), 960, 250, {
         alpha: g * alpha(t, words),
       });
@@ -63,54 +101,24 @@ export function firstShots(s, t, edge) {
         size: NOTE,
       });
       weightBack(t, lead);
-    }
-    const weightRow = (from, to, y, kind, name, nameAt, notes) => {
-      g = shot(t, from, to);
-      if (g <= 0) return;
-      weightBack(t, g);
-      const a = g * alpha(t, nameAt);
-      if (kind !== "may") force(kind, WEIGHT_X - 30, y, 44, a);
-      nameText(name, WEIGHT_X, y, { align: "left", alpha: a });
-      for (const [text, when, dy] of notes)
-        nameText(text, NOTE_X, y + dy, {
+      rows.forEach(([y, kind, name, when, notes], i) => {
+        const a = g * alpha(t, when);
+        if (kind !== "may") force(kind, WEIGHT_X - 30, y, 44, a);
+        nameText(name, WEIGHT_X, y, {
           align: "left",
-          color: P.muted,
-          size: NOTE,
-          alpha: g * alpha(t, when),
+          color: i === cur ? P.ink : P.muted,
+          alpha: a,
+          set: "weights",
         });
-    };
-    weightRow(
-      must,
-      should,
-      WEIGHT_Y[0],
-      "must",
-      L("必须和不得", "Must and must not"),
-      must,
-      [[L("不容偏离", "Allow no departure"), at(s, "must-q"), 0]],
-    );
-    weightRow(
-      should,
-      may,
-      WEIGHT_Y[1],
-      "should",
-      L("应当和不应当", "Should and should not"),
-      should,
-      [
-        [L("默认做法", "Set the default"), def, -18],
-        [
-          L("讲明理由可以偏离", "A stated reason allows departure"),
-          shouldQ,
-          18,
-        ],
-      ],
-    );
-    weightRow(may, edge(1), WEIGHT_Y[2], "may", L("可以", "May"), may, [
-      [
-        L("把选择留给负责的人", "Leaves the choice to the responsible person"),
-        mayQ,
-        0,
-      ],
-    ]);
+        for (const [text, atWhen, dy] of notes)
+          nameText(text, NOTE_X, y + dy, {
+            align: "left",
+            color: P.muted,
+            size: NOTE,
+            alpha: g * alpha(t, atWhen),
+          });
+      });
+    }
   }
 
   // S1 — risk determines the form, not whether the duty exists.
@@ -132,24 +140,31 @@ export function firstShots(s, t, edge) {
     }
   }
 
-  // S2 — three levels, and low risk.
+  // S2–S4 — the three levels of risk: the table stands from the first word to the high level's last word, each level
+  // named in its row with what it involves and what it must have, the level being spoken in ink.
   {
-    const [levelsAt, low, lowMust] = ats(s, [
-      "levels",
-      "low",
-      "low-must",
-    ]);
-    let g = shot(t, edge(2), low);
+    const [levelsAt, low, standard, high] = ats(s, [
+        "levels",
+        "low",
+        "standard",
+        "high",
+      ]),
+      named = [
+        [0, L("低风险档", "Low risk"), low],
+        [1, L("标准档", "Standard"), standard],
+        [2, L("高风险档", "High risk"), high],
+      ],
+      g = shot(t, edge(2), atItem[0]);
     if (g > 0) {
       levels(t, g);
       nameText(L("三档", "Three levels"), 960, 230, {
         alpha: g * alpha(t, levelsAt),
+        set: "levels",
       });
-    }
-    g = shot(t, low, lowMust);
-    if (g > 0) {
-      levels(t, g);
-      levelName(t, g, 0, L("低风险档", "Low risk"), low);
+      const cur = named.findLastIndex(([, , when]) => t >= when);
+      named.forEach(([i, name, when], k) =>
+        levelName(t, g, i, name, when, k === cur ? P.ink : P.muted, "levels"),
+      );
       levelNote(
         t,
         s,
@@ -162,11 +177,6 @@ export function firstShots(s, t, edge) {
         ),
         "low-what",
       );
-    }
-    g = shot(t, lowMust, edge(3));
-    if (g > 0) {
-      levels(t, g);
-      levelName(t, g, 0, L("低风险档", "Low risk"), low);
       levelNote(
         t,
         s,
@@ -179,19 +189,6 @@ export function firstShots(s, t, edge) {
         ]),
         "low-must",
       );
-    }
-  }
-
-  // S3 — standard.
-  {
-    const [standard, stdMust] = ats(s, [
-      "standard",
-      "std-must",
-    ]);
-    let g = shot(t, edge(3), stdMust);
-    if (g > 0) {
-      levels(t, g);
-      levelName(t, g, 1, L("标准档", "Standard"), standard);
       levelNote(
         t,
         s,
@@ -207,11 +204,6 @@ export function firstShots(s, t, edge) {
         ),
         "std-what",
       );
-    }
-    g = shot(t, stdMust, edge(4));
-    if (g > 0) {
-      levels(t, g);
-      if (!en) levelName(t, g, 1, L("标准档", "Standard"), standard);
       levelNote(
         t,
         s,
@@ -228,21 +220,6 @@ export function firstShots(s, t, edge) {
         ),
         "std-must",
       );
-    }
-  }
-
-  // S4 — high risk and what it involves.
-  {
-    const [high, highWhat] = ats(s, ["high", "high-what"]);
-    let g = shot(t, edge(4), highWhat);
-    if (g > 0) {
-      levels(t, g);
-      levelName(t, g, 2, L("高风险档", "High risk"), high);
-    }
-    g = shot(t, highWhat, atItem[0]);
-    if (g > 0) {
-      levels(t, g);
-      levelName(t, g, 2, L("高风险档", "High risk"), high);
       levelNote(
         t,
         s,

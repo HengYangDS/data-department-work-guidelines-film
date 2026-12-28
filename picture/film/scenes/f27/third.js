@@ -16,7 +16,7 @@ import { link } from "../../drawing/links.js";
 import { check } from "../../drawing/symbols.js";
 import { box, labelSize, line } from "filmkit/drawing/strokes.js";
 import { beats } from "../../naming/lists.js";
-import { LEADING, nameText } from "../../naming/names.js";
+import { LEADING, nameText, wholeOf } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
 import { L, en } from "filmkit/timeline.js";
@@ -236,7 +236,8 @@ export function thirdShots(s, t, edge) {
   }
 
   // S10 — what A and S rest on: for A three independent pieces of evidence from two pieces of work; for S the delegation
-  // record and the full-cycle record; both on the value the users recorded.
+  // record and the full-cycle record; both on the value the users recorded. The five stand from their words to the
+  // sentence's cut, the one being spoken in ink and the rest in muted ink.
   {
     const [aMust, three, twoWorks, sMust, delegationRecord, cycleRecord, value] = ats(s, [
         "a-must",
@@ -249,128 +250,129 @@ export function thirdShots(s, t, edge) {
       ]),
       start = edge(10),
       evidence = en ? three : saidAt(s, "three-evidence", "独立的证据"),
-      aLines = L(
-        ["至少三件", "独立的证据，", "来自至少两件不同的工作"],
-        ["At least three independent", "pieces of evidence"],
-      ),
+      // The first requirement is one line in Chinese (the two authored lines set as one) and two lines in English.
+      aFirst = L(["至少三件独立的证据，"], ["At least three independent", "pieces of evidence"]),
+      aSecond = L("来自至少两件不同的工作", "From at least two different pieces of work"),
+      aWhole = wholeOf(aFirst),
       step = labelSize(NOTE) * LEADING,
-      dd = L(-20, -17),
+      dd = L(1, -17),
       dc = L(72, 17),
       sy = TH.top + L(210, 206),
       VX = L(1015, 1090),
       VY = TH.top + L(380, 368),
-      draw = (g, keys) => {
-        const has = (k) => keys.includes(k),
-          lead = g * arrive(t, start),
-          s = g * arrive(t, sMust - 0.15),
-          e = g * arrive(t, evidence),
-          w = g * arrive(t, twoWorks),
-          dr = g * arrive(t, delegationRecord),
-          cr = g * arrive(t, cycleRecord),
-          v = g * arrive(t, value);
-        line(440, 835, 1480, 835, { color: P.ink, width: WEIGHT, alpha: lead });
-        if (has("grade"))
-          nameText(L("本职级", "The member’s grade"), 1480, 810, { align: "right", alpha: lead, size: NOTE });
-        if (has("A")) {
-          letterTile("A", TH.a, TH.tile, lead);
-          force("must", TH.a - 48, TH.tile, 44, lead);
-          beats(t, TH.a, TH.tile, 46, [aMust], { alpha: lead });
-        }
-        if (has("S")) {
-          letterTile("S", TH.s, TH.tile, s);
-          force("must", TH.s - 48, TH.tile, 44, s);
-          beats(t, TH.s, TH.tile, 46, [sMust], { alpha: s });
-        }
-        link(TH.a + 36, TH.tile, TH.ga, TH.top + 50, {
-          width: WEIGHT,
+      g = shot(t, edge(10), edge(11));
+    if (g > 0) {
+      const lead = g * arrive(t, start),
+        s = g * arrive(t, sMust - 0.15),
+        e = g * arrive(t, evidence),
+        w = g * arrive(t, twoWorks),
+        dr = g * arrive(t, delegationRecord),
+        cr = g * arrive(t, cycleRecord),
+        v = g * arrive(t, value),
+        cur1 = t >= evidence && t < twoWorks,
+        cur2 = t >= twoWorks && t < delegationRecord,
+        cur3 = t >= delegationRecord && t < cycleRecord,
+        cur4 = t >= cycleRecord && t < value,
+        cur5 = t >= value;
+      line(440, 835, 1480, 835, { color: P.ink, width: WEIGHT, alpha: lead });
+      nameText(L("本职级", "The member’s grade"), 1480, 810, { align: "right", alpha: lead, size: NOTE });
+      letterTile("A", TH.a, TH.tile, lead);
+      force("must", TH.a - 48, TH.tile, 44, lead);
+      beats(t, TH.a, TH.tile, 46, [aMust], { alpha: lead });
+      letterTile("S", TH.s, TH.tile, s);
+      force("must", TH.s - 48, TH.tile, 44, s);
+      beats(t, TH.s, TH.tile, 46, [sMust], { alpha: s });
+      link(TH.a + 36, TH.tile, TH.ga, TH.top + 50, {
+        width: WEIGHT,
+        alpha: e,
+        draw: { t, at: evidence },
+        route: "hv",
+        end: false,
+      });
+      [TH.ga - 40, TH.ga, TH.ga + 40].forEach((x) =>
+        inkRecord(x - 24, TH.top + 56, 48, 60, { alpha: e, rows: 1 }),
+      );
+      aFirst.forEach((lineText, k) =>
+        nameText(lineText, TH.ga, (en ? TH.top + 134 : sy - step) + k * step, {
           alpha: e,
-          draw: { t, at: evidence },
-          route: "hv",
-          end: false,
-        });
-        [TH.ga - 40, TH.ga, TH.ga + 40].forEach((x) =>
-          inkRecord(x - 24, TH.top + 56, 48, 60, { alpha: e, rows: 1 }),
-        );
-        aLines.forEach((lineText, k) => {
-          if (!has("t" + k)) return;
-          nameText(lineText, TH.ga, TH.top + 134 + k * step, {
-            alpha: e,
-            size: NOTE,
-            valign: "top",
-          });
-        });
-        link(TH.ga, TH.top + L(236, 204), TH.ga, TH.top + L(254, 236), {
-          width: WEIGHT,
+          color: cur1 ? P.ink : P.muted,
+          size: NOTE,
+          valign: "top",
+          whole: aWhole,
+          set: "asreqs",
+        }),
+      );
+      link(TH.ga, TH.top + L(244, 204), TH.ga, TH.top + L(262, 236), {
+        width: WEIGHT,
+        alpha: w,
+        draw: { t, at: twoWorks },
+        end: false,
+      });
+      documentMark(TH.ga - 44, TH.top + L(268, 242), 44, 52, { alpha: w, rows: 2 });
+      documentMark(TH.ga, TH.top + L(268, 242), 44, 52, { alpha: w, rows: 2 });
+      if (en)
+        nameText(aSecond, TH.ga + 44, TH.top + 308, {
+          align: "right",
           alpha: w,
-          draw: { t, at: twoWorks },
-          end: false,
+          color: cur2 ? P.ink : P.muted,
+          size: NOTE,
+          valign: "top",
+          set: "asreqs",
         });
-        documentMark(TH.ga - 44, TH.top + L(260, 242), 44, 52, { alpha: w, rows: 2 });
-        documentMark(TH.ga, TH.top + L(260, 242), 44, 52, { alpha: w, rows: 2 });
-        if (en && has("tw"))
-          nameText("From at least two different pieces of work", TH.ga + 44, TH.top + 308, {
-            align: "right",
-            alpha: w,
-            size: NOTE,
-            valign: "top",
-          });
-        inkRecord(TH.gs - 130 + dd, TH.top + 56, 100, 120, { alpha: dr, rows: 3 });
-        if (has("drec"))
-          nameText(L("委托记录", ["Delegation", "record"]), TH.gs - 80 + dd, sy, {
-            alpha: dr,
-            size: NOTE,
-            valign: "top",
-          });
-        inkRecord(TH.gs + 30 + dc, TH.top + 56, 100, 120, { alpha: cr, rows: 3 });
-        cycleRing(TH.gs + 80 + dc, TH.top + 116, 74, { alpha: cr });
-        if (has("crec"))
-          nameText(
-            L("这项责任一个完整周期的记录", ["Full-cycle record", "of the responsibility"]),
-            TH.gs + L(100, 80) + dc,
-            sy,
-            { alpha: cr, size: NOTE, valign: "top" },
-          );
-        personMark(VX - 30, VY, { alpha: v });
-        inkRecord(VX + 6, VY - 34, 52, 66, { alpha: v, rows: 2 });
-        if (en)
-          link(VX - 30, VY - 38, TH.ga + 56, TH.top + 280, {
-            width: WEIGHT,
-            alpha: v,
-            draw: { t, at: value },
-            route: "vh",
-          });
-        else
-          link(VX - 60, VY, TH.ga + 56, TH.top + 282, {
-            width: WEIGHT,
-            alpha: v,
-            draw: { t, at: value },
-            route: "hv",
-          });
-        link(VX + 68, VY, TH.gs + 80 + dc, TH.top + L(300, 330), {
+      else
+        // On the baseline of the two records' names, so the two requirements read as one row.
+        nameText(aSecond, TH.ga, sy, {
+          alpha: w,
+          color: cur2 ? P.ink : P.muted,
+          size: NOTE,
+          valign: "top",
+          set: "asreqs",
+        });
+      inkRecord(TH.gs - 130 + dd, TH.top + 56, 100, 120, { alpha: dr, rows: 3 });
+      nameText(L("委托记录", ["Delegation", "record"]), TH.gs - 80 + dd, sy, {
+        alpha: dr,
+        color: cur3 ? P.ink : P.muted,
+        size: NOTE,
+        valign: "top",
+        set: "asreqs",
+      });
+      inkRecord(TH.gs + 30 + dc, TH.top + 56, 100, 120, { alpha: cr, rows: 3 });
+      cycleRing(TH.gs + 80 + dc, TH.top + 116, 74, { alpha: cr });
+      nameText(
+        L("这项责任一个完整周期的记录", ["Full-cycle record", "of the responsibility"]),
+        TH.gs + L(100, 80) + dc,
+        sy,
+        { alpha: cr, color: cur4 ? P.ink : P.muted, size: NOTE, valign: "top", set: "asreqs" },
+      );
+      personMark(VX - 30, VY, { alpha: v });
+      inkRecord(VX + 6, VY - 34, 52, 66, { alpha: v, rows: 2 });
+      if (en)
+        link(VX - 30, VY - 38, TH.ga + 56, TH.top + 280, {
+          width: WEIGHT,
+          alpha: v,
+          draw: { t, at: value },
+          route: "vh",
+        });
+      else
+        link(VX - 60, VY, TH.ga + 56, TH.top + 282, {
           width: WEIGHT,
           alpha: v,
           draw: { t, at: value },
           route: "hv",
         });
-        if (has("value"))
-          nameText(L("使用者记下的价值", ["The users of the result", "must record its value"]), VX, VY + 50, {
-            alpha: v,
-            size: NOTE,
-            valign: "top",
-          });
-      },
-      shots = [
-        [edge(10), three, ["A", "grade"]],
-        [three, twoWorks, ["A", "t0", "t1"]],
-        [twoWorks, sMust, en ? ["tw", "S"] : ["t2", "S"]],
-        [sMust, delegationRecord, ["S"]],
-        [delegationRecord, cycleRecord, ["S", "drec"]],
-        [cycleRecord, value, ["S", "crec"]],
-        [value, edge(11), ["S", "value"]],
-      ];
-    shots.forEach(([from, to, keys]) => {
-      const g = shot(t, from, to);
-      if (g > 0) draw(g, keys);
-    });
+      link(VX + 68, VY, TH.gs + 80 + dc, TH.top + L(300, 330), {
+        width: WEIGHT,
+        alpha: v,
+        draw: { t, at: value },
+        route: "hv",
+      });
+      nameText(L("使用者记下的价值", ["The users of the result", "must record its value"]), VX, VY + 50, {
+        alpha: v,
+        color: cur5 ? P.ink : P.muted,
+        size: NOTE,
+        valign: "top",
+        set: "asreqs",
+      });
+    }
   }
 }

@@ -17,8 +17,8 @@ import { shot } from "../../timing/shots.js";
 import { alpha, ats, inkFact, inkRecord, widest } from "./parts.js";
 
 export function firstShots(s, t, edge) {
-  // S0 — the data and the lasting work system; the eight conditions named under their heading in three waves of
-  // three, the must bar over them.
+  // S0 — the data and the lasting work system; the eight conditions arrive in pairs under their heading and all stay
+  // to the sentence's cut, the must bar over them.
   {
     const CONDITIONS = L(
         [
@@ -51,11 +51,9 @@ export function firstShots(s, t, edge) {
       SYSTEM_X = 1260,
       [data, system, eight, hold] = ats(s, ["data", "system", "eight", "hold"]),
       end = edge(1),
-      span = end - eight,
       heading = L("八项条件", "All eight conditions"),
-      draw = (g, keys, from) => {
-        const row = g * alpha(t, from),
-          l = g * alpha(t, data);
+      draw = (g, keys) => {
+        const l = g * alpha(t, data);
         if (keys.includes("data") || keys.includes("system")) {
           tableMark(DATA.left, DATA.top, DATA.w, DATA.h, { alpha: l });
           nameText(L("数据", "Data"), DATA.left + DATA.w / 2, DATA.top + DATA.h + 28, { alpha: l });
@@ -71,35 +69,35 @@ export function firstShots(s, t, edge) {
             edge: P.ink,
           });
         }
-        if (keys.some((k) => typeof k === "number")) {
-          const h = g * alpha(t, eight);
-          nameText(heading, 960, COND_HEAD_Y, { alpha: h });
-          force("must", 960 - widest(heading) / 2 - 24, COND_HEAD_Y, 32, g * alpha(t, hold));
-          keys.forEach((k) => {
-            if (typeof k !== "number") return;
-            tile(CONDITIONS[k], COND_X[k % 4], COND_Y[Math.floor(k / 4)], 330, row, {
-              size: NOTE,
-              h: COND_H,
-            });
-          });
-        }
       };
     [
       [null, system, ["data"]],
       [system, eight, ["data", "system"]],
-      ...[0, 1, 2, 3].map((k) => [
-        eight + (span * k) / 4,
-        k < 3 ? eight + (span * (k + 1)) / 4 : en ? end : at(s, "labelled"),
-        [2 * k, 2 * k + 1],
-      ]),
     ].forEach(([from, to, keys]) => {
       const g = shot(t, from, to);
-      if (g > 0) draw(g, keys, from ?? eight);
+      if (g > 0) draw(g, keys);
     });
+    // The pairs arrive on a pace that completes with the sentence's words, and all eight stay to the list's cut.
+    const g = shot(t, eight, en ? end : at(s, "labelled"));
+    if (g > 0) {
+      const step = Math.min(0.5, (end - eight) / 4);
+      nameText(heading, 960, COND_HEAD_Y, { alpha: g * alpha(t, eight) });
+      force("must", 960 - widest(heading) / 2 - 24, COND_HEAD_Y, 32, g * alpha(t, hold));
+      CONDITIONS.forEach((v, k) =>
+        tile(
+          v,
+          COND_X[k % 4],
+          COND_Y[Math.floor(k / 4)],
+          330,
+          g * alpha(t, eight + step * Math.floor(k / 2)),
+          { size: NOTE, h: COND_H, set: "conditions" },
+        ),
+      );
+    }
   }
 
   // S1 — an unmet condition labels the data: exploratory, temporary, limited-use or awaiting verification, and a
-  // limited use needs its own evidence and permission. Names stand in a moving window of three.
+  // limited use needs its own evidence and permission. The four labels join in one card and all stay to the cut.
   {
     const LABELS = L(
         ["探索性的", "临时的", "限定用途的", "有待核验"],
@@ -119,59 +117,48 @@ export function firstShots(s, t, edge) {
       own = cue(s, "自己的证据", "its own evidence"),
       pos = [],
       words = [exploratory, temporary, limited, awaiting],
-      tagAt = words[0];
+      // The labels card is centred on the frame, so the stage's mass stays on the content centre beside the data mark.
+      cardX =
+        960 - (LABELS.reduce((w, v) => w + measure(v, NOTE), 0) + gap * (LABELS.length - 1) + 40) / 2;
     {
-      let acc = DATA.left;
+      let acc = cardX + 20;
       LABELS.forEach((v) => {
         pos.push(acc);
         acc += measure(v, NOTE) + gap;
       });
     }
-    const draw = (g, keys, from) => {
-        if (keys.includes("data")) {
-          const l = g * alpha(t, any);
-          tableMark(DATA.left, DATA.top, DATA.w, DATA.h, { alpha: l });
-          nameText(L("数据", "Data"), DATA.left + DATA.w / 2, DATA.top + DATA.h + 28, { alpha: l });
-        }
-        const idx = keys.filter((k) => typeof k === "number");
-        if (idx.length) {
-          const tag = g * alpha(t, Math.max(tagAt, from)),
-            bx = pos[idx[0]] - 20,
-            bw = pos[idx.at(-1)] + measure(LABELS[idx.at(-1)], NOTE) + 20 - bx;
-          box(bx, tagTop, bw, 52, {
-            fill: P.row,
-            stroke: P.line,
-            width: WEIGHT,
-            alpha: tag,
-            radius: 6,
-          });
-          LABELS.forEach((v, i) => {
-            text(v, pos[i], tagTop + 26, NOTE, {
-              align: "left",
-              alpha: keys.includes(i) ? g * alpha(t, words[i]) : 0,
-              whole: v,
-            });
-          });
-        }
-        if (keys.includes("own"))
-          nameText(L("自己的证据和权限", "Its own evidence and permission"), DATA.left + 24, tagTop + 92, {
-            align: "left",
-            alpha: g * alpha(t, own),
-            size: NOTE,
-            color: P.muted,
-          });
-      };
-    [
-      [en ? edge(1) : labelled, tagAt, ["data"]],
-      [exploratory, temporary, ["data", 0]],
-      [temporary, limited, ["data", 0, 1]],
-      [limited, awaiting, [0, 1, 2]],
-      [awaiting, own, [1, 2, 3]],
-      [own, edge(2), [2, 3, "own"]],
-    ].forEach(([from, to, keys]) => {
-      const g = shot(t, from, to);
-      if (g > 0) draw(g, keys, from);
-    });
+    const g = shot(t, en ? edge(1) : labelled, edge(2));
+    if (g > 0) {
+      const l = g * alpha(t, any);
+      tableMark(DATA.left, DATA.top, DATA.w, DATA.h, { alpha: l });
+      nameText(L("数据", "Data"), DATA.left + DATA.w / 2, DATA.top + DATA.h + 28, { alpha: l });
+      const shown = words.filter((w) => t >= w - 0.15).length;
+      if (shown > 0) {
+        const bx = pos[0] - 20,
+          bw = pos[shown - 1] + measure(LABELS[shown - 1], NOTE) + 20 - bx;
+        box(bx, tagTop, bw, 52, {
+          fill: P.row,
+          stroke: P.line,
+          width: WEIGHT,
+          alpha: g * alpha(t, exploratory),
+          radius: 6,
+        });
+      }
+      LABELS.forEach((v, i) =>
+        text(v, pos[i], tagTop + 26, NOTE, {
+          align: "left",
+          alpha: g * alpha(t, words[i]),
+          set: "labels",
+          whole: v,
+        }),
+      );
+      nameText(L("自己的证据和权限", "Its own evidence and permission"), cardX + 24, tagTop + 92, {
+        align: "left",
+        alpha: g * alpha(t, own),
+        size: NOTE,
+        color: P.muted,
+      });
+    }
   }
 
   // S2 — permission for the intended use before the use begins, and what deployment and feedback do not authorize;

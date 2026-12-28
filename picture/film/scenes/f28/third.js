@@ -303,73 +303,56 @@ export function thirdShots(s, t, edge) {
   }
 
   // S8 — the grades page lists the steps of assessment, each grade's requirements, the five tiers and the hiring bar.
+  // The four stand from their words to the scene's end, the one being spoken in ink and the rest in muted ink.
   {
     const [steps, ...lists] = ats(s, ["steps", "grade-reqs", "five-tiers", "hiring"]),
       [guidelines] = ats(s, ["in-guidelines"]),
       open = Math.min(steps, guidelines),
+      whens = [steps, ...lists],
       names = L(
         [["评定的步骤"], ["各职级的要求"], ["五个评定等级的定义"], ["招聘的标准"]],
         [["The steps of assessment"], ["Each grade’s requirements"], ["The five tiers"], ["The hiring bar"]],
       ),
       stepSize = labelSize(NOTE) * 1.3,
-      draw = (g, keys) => {
-        const has = (k) => keys.includes(k),
-          p = g * arrive(t, open);
-        if (has("tile"))
-          tile(L("职级、评定等级与成长", "Grades, Tiers, and Growth"), 960, 300, 384, p, {
-            edge: P.authority,
-            h: 72,
+      g = shot(t, edge(8), null);
+    if (g > 0) {
+      const p = g * arrive(t, open);
+      tile(L("职级、评定等级与成长", "Grades, Tiers, and Growth"), 960, 300, 384, p, {
+        edge: P.authority,
+        h: 72,
+      });
+      link(TRUNK.x, 338, TRUNK.x, TRUNK.bar, { width: WEIGHT, alpha: p, draw: { t, at: open }, end: false });
+      line(COL_X[0], TRUNK.bar, COL_X[1], TRUNK.bar, { color: P.line, width: WEIGHT, alpha: p });
+      line(TRUNK.x, TRUNK.bar, TRUNK.x, TRUNK.low, { color: P.line, width: WEIGHT, alpha: p });
+      whens.forEach((when, i) => {
+        const a = g * arrive(t, when),
+          cur = t >= when && (i < 3 ? t < whens[i + 1] : true),
+          [cx, y] = at4(i),
+          x = cx - PAGE.w / 2;
+        if (i < 2) line(cx, TRUNK.bar, cx, y - 4, { color: P.line, width: WEIGHT, alpha: Math.min(a, p) });
+        else
+          line(TRUNK.x, TRUNK.low, i % 2 ? x - 4 : x + PAGE.w + 4, TRUNK.low, {
+            color: P.line,
+            width: WEIGHT,
+            alpha: Math.min(a, p),
           });
-        link(TRUNK.x, 338, TRUNK.x, TRUNK.bar, { width: WEIGHT, alpha: p, draw: { t, at: open }, end: false });
-        line(COL_X[0], TRUNK.bar, COL_X[1], TRUNK.bar, { color: P.line, width: WEIGHT, alpha: p });
-        line(TRUNK.x, TRUNK.bar, TRUNK.x, TRUNK.low, { color: P.line, width: WEIGHT, alpha: p });
-        [steps, ...lists].forEach((when, i) => {
-          if (!has("s" + i)) return;
-          const a = g * arrive(t, when),
-            [cx, y] = at4(i),
-            x = cx - PAGE.w / 2;
-          if (i < 2) line(cx, TRUNK.bar, cx, y - 4, { color: P.line, width: WEIGHT, alpha: Math.min(a, p) });
-          else
-            line(TRUNK.x, TRUNK.low, i % 2 ? x - 4 : x + PAGE.w + 4, TRUNK.low, {
-              color: P.line,
-              width: WEIGHT,
-              alpha: Math.min(a, p),
-            });
-          documentMark(x, y, PAGE.w, PAGE.h, { alpha: a, rows: ROWS[i] ? 0 : 3 });
-          for (let k = 0; k < ROWS[i]; k++) {
-            const ry = y + 26 + (k * 82) / ROWS[i];
-            line(x + 16, ry, x + (k % 2 ? 54 : 72), ry, { color: P.ink, width: WEIGHT, alpha: a });
-          }
-          if (has("s" + i)) {
-            const whole = names[i].join(L("", " "));
-            names[i].forEach((v, k) =>
-              text(v, cx, y + PAGE.h + 36 + k * stepSize, NOTE, {
-                align: "center",
-                alpha: a,
-                whole,
-              }),
-            );
-          }
-          beats(t, cx, y + PAGE.h / 2, 70, [Math.max(guidelines, arriveAt(when) + 0.4)], { alpha: a });
-        });
-      },
-      shots = en
-        ? [
-            [edge(8), steps, ["tile"]],
-            [steps, lists[0], ["tile", "s0"]],
-            [lists[0], lists[1], ["tile", "s1"]],
-            [lists[1], lists[2], ["tile", "s2"]],
-            [lists[2], null, ["tile", "s3"]],
-          ]
-        : [
-            [edge(8), lists[0], ["tile", "s0"]],
-            [lists[0], lists[1], ["tile", "s1"]],
-            [lists[1], lists[2], ["tile", "s2"]],
-            [lists[2], null, ["tile", "s3"]],
-          ];
-    shots.forEach(([from, to, keys]) => {
-      const g = shot(t, from, to);
-      if (g > 0) draw(g, keys);
-    });
+        documentMark(x, y, PAGE.w, PAGE.h, { alpha: a, rows: ROWS[i] ? 0 : 3 });
+        for (let k = 0; k < ROWS[i]; k++) {
+          const ry = y + 26 + (k * 82) / ROWS[i];
+          line(x + 16, ry, x + (k % 2 ? 54 : 72), ry, { color: P.ink, width: WEIGHT, alpha: a });
+        }
+        const whole = names[i].join(L("", " "));
+        names[i].forEach((v, k) =>
+          text(v, cx, y + PAGE.h + 36 + k * stepSize, NOTE, {
+            align: "center",
+            alpha: a,
+            color: cur ? P.ink : P.muted,
+            whole,
+            set: "lists",
+          }),
+        );
+        beats(t, cx, y + PAGE.h / 2, 70, [Math.max(guidelines, arriveAt(when) + 0.4)], { alpha: a });
+      });
+    }
   }
 }

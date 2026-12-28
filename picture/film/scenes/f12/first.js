@@ -178,8 +178,8 @@ export function firstShots(s, t, edge) {
     });
   }
 
-  // S2 — the revisions, the four sources of bias and the effects. Names stand in a window of three; the two must bars
-  // are the frame's one role colour.
+  // S2 — the revisions, the four sources of bias and the effects. The four sources of bias arrive one after another
+  // and all stay to the sentence's cut; the two must bars are the frame's one role colour.
   {
     const c = chartOf({ x0: 660, x1: 1300, axis: 524, cy: 428, sy: 0.52 }),
       BIAS = [
@@ -219,47 +219,42 @@ export function firstShots(s, t, edge) {
           nameText(revName, 960, 562, { alpha: rn });
           force("must", 960 - widest(revName) / 2 - 24, 562, 36, bar);
         }
-        if (keys.includes("F")) {
-          const h = g * alpha(t, four);
-          nameText(L("四种偏差", "Four sources of bias"), 960, BIAS_Y - 60, { alpha: h });
-        }
-        if (en && keys.includes("P")) {
-          const h = g * alpha(t, four),
-            px = 960 + widest(L("四种偏差", "Four sources of bias")) / 2 + 40;
-          documentMark(px, BIAS_Y - 76, 24, 32, { alpha: h, rows: 2 });
-          nameText(PAGES[2][1], px + 40, BIAS_Y - 60, { align: "left", alpha: h, size: NOTE });
-        }
-        BIAS.forEach((name, k) => {
-          if (!keys.includes("B" + k)) return;
-          tile(name, BIAS_X[k], BIAS_Y, 260, g * alpha(t, biasAt[k]), { size: NOTE });
-        });
         if (keys.includes("E")) {
           const l = g * alpha(t, effects),
             r = g * alpha(t, Math.max(effects, explain));
           nameText(effName, 960, 690, { alpha: l });
           force("must", 960 - widest(effName) / 2 - 24, 690, 36, r);
         }
-      },
-      shots = en
-        ? [
-            [edge(2), ["R"]],
-            [four, ["F", "P"]],
-            [biasAt[1], ["F", "P", "B0"]],
-            [biasAt[2], ["B0", "B1", "B2"]],
-            [check, ["R", "B2", "B3"]],
-            [effects, ["E"]],
-          ]
-        : [
-            [edge(2), ["R"]],
-            [four, ["R", "F", "B0"]],
-            [biasAt[1], ["F", "B0", "B1"]],
-            [biasAt[2], ["B0", "B1", "B2"]],
-            [biasAt[3], ["B1", "B2", "B3"]],
-            [effects, ["E", "B2", "B3"]],
-          ];
-    shots.forEach(([from, keys], i) => {
-      const g = shot(t, from, i + 1 < shots.length ? shots[i + 1][0] : edge(3));
+      };
+    // The four sources of bias: heading, the page note in English, and the four tiles, all to the sentence's cut.
+    {
+      const g = shot(t, four, edge(3));
+      if (g > 0) {
+        const h = g * alpha(t, four);
+        nameText(L("四种偏差", "Four sources of bias"), 960, BIAS_Y - 60, { alpha: h });
+        if (en) {
+          const px = 960 + widest(L("四种偏差", "Four sources of bias")) / 2 + 40;
+          documentMark(px, BIAS_Y - 76, 24, 32, { alpha: h, rows: 2 });
+          nameText(PAGES[2][1], px + 40, BIAS_Y - 60, { align: "left", alpha: h, size: NOTE });
+        }
+        BIAS.forEach((name, k) =>
+          tile(name, BIAS_X[k], BIAS_Y, 260, g * alpha(t, biasAt[k]), { size: NOTE, set: "biases" }),
+        );
+      }
+    }
+    (en
+      ? [
+          [edge(2), four, ["R"]],
+          [check, effects, ["R"]],
+        ]
+      : [[edge(2), biasAt[1], ["R"]]]
+    ).forEach(([from, to, keys]) => {
+      const g = shot(t, from, to);
       if (g > 0) draw(g, keys);
     });
+    {
+      const g = shot(t, effects, edge(3));
+      if (g > 0) draw(g, ["E"]);
+    }
   }
 }

@@ -153,8 +153,8 @@ export function secondShots(s, t, edge) {
   }
 
   // S5 — the five high-risk acts, the authorized decision owner's approval under its must bar, the Agent's part within
-  // its scope and its way to approval refused. Names stand in a moving window of three; the Agent's mark is ink so the
-  // refusal is the frame's one role colour.
+  // its scope and its way to approval refused. All five acts stand from their words to the list's cut, when the
+  // approval takes the stage; the Agent's mark is ink so the refusal is the frame's one role colour.
   {
     const ACTS = L(
         ["用途准入", "权限变更", "生产发布", "删除或覆盖", "不可逆的操作"],
@@ -173,9 +173,8 @@ export function secondShots(s, t, edge) {
       APPROVE_Y = LINE_Y + 90,
       OWNER_X = 650,
       AGENT_X = L(1240, 1190),
-      [highRisk, admission, permissionChanges, releases, deleteAct, irreversible] = ats(s, [
+      [highRisk, permissionChanges, releases, deleteAct, irreversible] = ats(s, [
         "high-risk",
-        "admission",
         "permission-changes",
         "releases",
         "delete",
@@ -192,29 +191,16 @@ export function secondShots(s, t, edge) {
       rowWidth = (row) => row.reduce((w, i) => w + widths[i], 0) + ACT_GAP * (row.length - 1),
       span = Math.max(...ACT_ROWS.map(rowWidth), 900),
       approval = L("批准", "Approve"),
+      actAt = [highRisk, permissionChanges, releases, deleteAct, irreversible],
+      listCut = en ? approve : owner,
       draw = (g, keys) => {
         const has = (k) => keys.includes(k);
-        if (keys.includes("line")) {
-          const lead = g * alpha(t, highRisk);
-          ACT_ROWS.forEach((row, r) => {
-            let x = 960 + ACT_DX - rowWidth(row) / 2;
-            for (const i of row) {
-              if (has("A" + i))
-                nameText(ACTS[i], x, ACT_Y[r], {
-                  align: "left",
-                  alpha: g * alpha(t, [highRisk, permissionChanges, releases, deleteAct, irreversible][i] ?? admission),
-                  size: ACT_SIZE,
-                });
-              x += widths[i] + ACT_GAP;
-            }
-          });
-          if (has("H")) nameText(L("高风险", "High risk"), 960, HEAD_Y, { alpha: lead });
+        if (has("line"))
           line(960 - span / 2, LINE_Y, 960 + span / 2, LINE_Y, {
             color: P.line,
             width: WEIGHT,
-            alpha: lead,
+            alpha: g * alpha(t, highRisk),
           });
-        }
         if (has("Approve")) {
           const ap = g * alpha(t, approve);
           link(960, LINE_Y, 960, APPROVE_Y - 44, { width: WEIGHT, alpha: ap, draw: { t, at: approve } });
@@ -261,35 +247,47 @@ export function secondShots(s, t, edge) {
             width: WEIGHT,
           });
         }
-      },
-      shots = en
-        ? [
-            [edge(5), admission, ["line", "H", "A0"]],
-            [admission, permissionChanges, ["line", "H", "A0", "A1"]],
-            [permissionChanges, releases, ["line", "A0", "A1", "A2"]],
-            [releases, deleteAct, ["line", "A1", "A2", "A3"]],
-            [deleteAct, irreversible, ["line", "A2", "A3", "A4"]],
-            [irreversible, approve, ["line", "A2", "A3", "A4"]],
-            [approve, owner, ["line", "Approve"]],
-            [owner, agent, ["line", "Approve", "Owner"]],
-            [agent, implement, ["line", "Approve", "Owner", "Agent"]],
-            [implement, notApprove, ["line", "Approve", "Agent", "Impl"]],
-            [notApprove, edge(6), ["line", "Approve", "Agent", "Impl", "Refuse"]],
-          ]
-        : [
-            [edge(5), admission, ["line", "H"]],
-            [admission, permissionChanges, ["line", "H", "A0"]],
-            [permissionChanges, releases, ["line", "H", "A0", "A1"]],
-            [releases, deleteAct, ["line", "A0", "A1", "A2"]],
-            [deleteAct, irreversible, ["line", "A1", "A2", "A3"]],
-            [irreversible, owner, ["line", "A2", "A3", "A4"]],
-            [owner, approve, ["line", "Owner"]],
-            [approve, agent, ["line", "Owner", "Approve"]],
-            [agent, implement, ["line", "Owner", "Approve", "Agent"]],
-            [implement, notApprove, ["line", "Approve", "Agent", "Impl"]],
-            [notApprove, edge(6), ["line", "Approve", "Agent", "Impl", "Refuse"]],
-          ];
-    shots.forEach(([from, to, keys]) => {
+      };
+    {
+      const g = shot(t, edge(5), listCut);
+      if (g > 0) {
+        const lead = g * alpha(t, highRisk);
+        ACT_ROWS.forEach((row, r) => {
+          let x = 960 + ACT_DX - rowWidth(row) / 2;
+          for (const i of row) {
+            nameText(ACTS[i], x, ACT_Y[r], {
+              align: "left",
+              alpha: g * alpha(t, actAt[i]),
+              size: ACT_SIZE,
+              set: "acts",
+            });
+            x += widths[i] + ACT_GAP;
+          }
+        });
+        nameText(L("高风险", "High risk"), 960, HEAD_Y, { alpha: lead });
+        line(960 - span / 2, LINE_Y, 960 + span / 2, LINE_Y, {
+          color: P.line,
+          width: WEIGHT,
+          alpha: lead,
+        });
+      }
+    }
+    (en
+      ? [
+          [approve, owner, ["line", "Approve"]],
+          [owner, agent, ["line", "Approve", "Owner"]],
+          [agent, implement, ["line", "Approve", "Owner", "Agent"]],
+          [implement, notApprove, ["line", "Approve", "Agent", "Impl"]],
+          [notApprove, edge(6), ["line", "Approve", "Agent", "Impl", "Refuse"]],
+        ]
+      : [
+          [owner, approve, ["line", "Owner"]],
+          [approve, agent, ["line", "Owner", "Approve"]],
+          [agent, implement, ["line", "Owner", "Approve", "Agent"]],
+          [implement, notApprove, ["line", "Approve", "Agent", "Impl"]],
+          [notApprove, edge(6), ["line", "Approve", "Agent", "Impl", "Refuse"]],
+        ]
+    ).forEach(([from, to, keys]) => {
       const g = shot(t, from, to);
       if (g > 0) draw(g, keys);
     });
@@ -397,7 +395,8 @@ export function secondShots(s, t, edge) {
     });
   }
 
-  // S7 — the data page's five more lists with required items, each page drawn on its own with its rows.
+  // S7 — the data page's five more lists with required items, each page drawn on its own with its rows; the five
+  // lists arrive on a pace and all stand to the segment's end.
   {
     const LIST_X = [636, 816, 996, 1176, 1356],
       LIST_PITCH = 355,
@@ -424,62 +423,49 @@ export function secondShots(s, t, edge) {
       pageStart = sixFirst,
       last = s.words.at(-1).end,
       step = en
-        ? Math.max(0.3, (last - 0.4 - pageStart) / LISTS.length)
+        ? Math.max(0.3, Math.min(0.5, (last - 0.4 - pageStart) / LISTS.length))
         : Math.max(0.3, (seven - pageStart) / (LISTS.length - 1)),
       rowStep = Math.max(0, Math.min(0.3, (last - 0.4 - arriveAt(each)) / (LISTS.length - 1))),
       named = LISTS.map((name) => wrapName(name, L(Infinity, 300), NOTE)),
-      xs = LIST_X ?? LISTS.map((_, i) => 960 + (i - 2) * LIST_PITCH),
+      // English names stand 262 px apart, clearing the row floor (1.5 em) between every neighbouring pair; Chinese
+      // names keep the 180 px columns they fit.
+      xs = en ? [436, 698, 960, 1222, 1484] : LIST_X,
       heading = L("五张带有必须条目的清单", "Five more lists with required items"),
-      draw = (g, keys) => {
-        const has = (k) => keys.includes(k);
-        if (has("tile"))
-          tile(L("数据质量与采用", "Data Quality and Adoption"), 960, y0 - 160, 384, g * alpha(t, page), {
-            edge: P.authority,
-            h: 96,
+      g = shot(t, edge(7));
+    if (g > 0) {
+      tile(L("数据质量与采用", "Data Quality and Adoption"), 960, y0 - 160, 384, g * alpha(t, page), {
+        edge: P.authority,
+        h: 96,
+      });
+      const h = g * alpha(t, headAt);
+      link(960, y0 - 112, 960, y0 - 80, { width: WEIGHT, alpha: h, end: false });
+      force("must", 960 - widest(heading) / 2 - 24, y0 - 48, 36, h);
+      nameText(heading, 960, y0 - 48, { alpha: h });
+      LISTS.forEach((_, i) => {
+        const start = pageStart + i * step,
+          a = g * alpha(t, start),
+          x = xs[i] - 45;
+        documentMark(x, y0, 90, 124, { alpha: a, rows: 0 });
+        for (let k = 0; k < ROWS[i]; k++) {
+          const ry = y0 + 34 + (k * 80) / ROWS[i];
+          line(x + 16, ry, x + (k % 2 ? 54 : 72), ry, {
+            color: P.ink,
+            width: WEIGHT,
+            alpha: a * mix(SECOND, 1, completes(t, each, rowStep * i)),
           });
-        if (has("head")) {
-          const h = g * alpha(t, headAt);
-          link(960, y0 - 112, 960, y0 - 80, { width: WEIGHT, alpha: h, end: false });
-          force("must", 960 - widest(heading) / 2 - 24, y0 - 48, 36, h);
-          nameText(heading, 960, y0 - 48, { alpha: h });
         }
-        LISTS.forEach((_, i) => {
-          if (!has("P" + i)) return;
-          const start = pageStart + i * step,
-            a = g * alpha(t, start),
-            x = xs[i] - 45;
-          documentMark(x, y0, 90, 124, { alpha: a, rows: 0 });
-          for (let k = 0; k < ROWS[i]; k++) {
-            const ry = y0 + 34 + (k * 80) / ROWS[i];
-            line(x + 16, ry, x + (k % 2 ? 54 : 72), ry, {
-              color: P.ink,
-              width: WEIGHT,
-              alpha: a * mix(SECOND, 1, completes(t, each, rowStep * i)),
-            });
-          }
-          const lines = named[i],
-            whole = lines.join(L("", " ")),
-            lineStep = labelSize(NOTE) * 1.3;
-          lines.forEach((v, k) =>
-            text(v, xs[i], y0 + 180 + k * lineStep, NOTE, {
-              align: "center",
-              alpha: a,
-              whole,
-            }),
-          );
-        });
-      };
-    [
-      [edge(7), headAt, ["tile"]],
-      [headAt, pageStart, ["tile", "head"]],
-      ...LISTS.map((_, i) => [
-        pageStart + i * step,
-        i + 1 < LISTS.length ? pageStart + (i + 1) * step : null,
-        ["P" + i],
-      ]),
-    ].forEach(([from, to, keys]) => {
-      const g = shot(t, from, to);
-      if (g > 0) draw(g, keys);
-    });
+        const lines = named[i],
+          whole = lines.join(L("", " ")),
+          lineStep = labelSize(NOTE) * 1.3;
+        lines.forEach((v, k) =>
+          text(v, xs[i], y0 + 180 + k * lineStep, NOTE, {
+            align: "center",
+            alpha: a,
+            set: "lists",
+            whole,
+          }),
+        );
+      });
+    }
   }
 }

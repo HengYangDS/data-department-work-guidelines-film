@@ -26,7 +26,6 @@ import { NOTE } from "filmkit/naming/names.js";
 import { LABEL, P } from "../../palette.js";
 import { L, en } from "filmkit/timeline.js";
 import { at } from "../../timing/anchors.js";
-import { ramp } from "filmkit/timing/easing.js";
 import { ahead } from "../f26/marks.js";
 import { sentenceShots, shot } from "../../timing/shots.js";
 import { scenes } from "filmkit/scenes/registry.js";
@@ -90,7 +89,9 @@ scenes["09"] = function (s, t) {
     }
   }
 
-  // S1 — the four groups of questions in the existing record, each with its items.
+  // S1 — the four groups of questions in the existing record, two by two between rails. Each group stands on its
+  // word with its items under it to the sentence's cut; the group being spoken is in ink and the rest in muted ink.
+  // Each cell's lines carry one `whole`, so the cell counts as one name.
   {
     const [record, groups, who, problem, known, ownership] = ats(s, [
       "record",
@@ -100,8 +101,8 @@ scenes["09"] = function (s, t) {
       "known",
       "ownership",
     ]);
-    const framesAt = Math.min(record, groups);
-    let g = shot(t, framesAt, who);
+    const framesAt = Math.min(record, groups),
+      g = shot(t, framesAt, edge(2));
     if (g > 0) {
       const heading = L("四组问题", "Four groups of questions"),
         recordName = L("现有的记录", "The existing record"),
@@ -112,8 +113,23 @@ scenes["09"] = function (s, t) {
         keptAt = ahead(s, "record", 1.45),
         head = g * arrive(t, L(groups, framesAt)),
         kept = g * arrive(t, keptAt),
-        keptName = g * arrive(t, keptAt);
-      grid(t, kept);
+        P0 = problem,
+        step = labelSize(NOTE) * LEADING;
+      // Each rule arrives with a name within reach of it: the heading names the inner rail, the problem's first
+      // items the outer rails, and the first bottom-row name the middle rule.
+      rails(240, 1680, 340, 790, g * arrive(t, P0));
+      stroke(
+        () => {
+          ctx.moveTo(960, 340);
+          ctx.lineTo(960, 790);
+        },
+        { color: P.line, width: WEIGHT, alpha: head },
+      );
+      line(240, 574, 1680, 574, {
+        color: P.line,
+        width: WEIGHT,
+        alpha: g * arrive(t, known),
+      });
       force("must", x0, 306, 36, head);
       nameText(heading, x0 + 24, 306, { align: "left", alpha: head });
       if (en)
@@ -139,114 +155,95 @@ scenes["09"] = function (s, t) {
       }
       nameText(recordName, x0 + 24 + hw + 48 + 50, 306, {
         align: "left",
-        alpha: keptName,
+        alpha: kept,
         size: NOTE,
       });
-    }
-    g = shot(t, who, problem);
-    if (g > 0) {
-      grid(t, g);
-      nameText(
-        L("谁在何时之前决定什么", "Who decides what and by when"),
-        600,
-        400,
-        {
+      const items = {
+        problem: L(
+          ["对象", "受影响的人", "现状", "比较基准", "目标", "成功标准", "不做的事"],
+          [
+            "Subject",
+            "Who is affected",
+            "Present state",
+            "Comparison baseline",
+            "Target",
+            "Success criteria",
+            "Non-goals",
+          ],
+        ),
+        known: L(
+          ["哪些事实已知", "哪些未知会影响决定"],
+          ["Which facts are known", "Which unknowns matter"],
+        ),
+        roles: L(
+          ["任务负责人", "决策负责人", "验收人"],
+          ["Task lead", "Decision owner", "Acceptor"],
+        ),
+      };
+      // One group: its name at the top of its cell, and its items in one column (or two, at x ± 140) under it.
+      const group = (name, x, y, when, cols, cur) => {
+        const whole = [name, ...cols.flat().map((v) => v[0])].flat().join(" · ");
+        const named = nameText(name, x, y, {
           valign: "top",
-          alpha: g * ramp(t, who, 0.35),
-        },
+          color: cur ? P.ink : P.muted,
+          alpha: g * arrive(t, when),
+          set: "groups",
+          whole,
+        });
+        cols.forEach((list, c) =>
+          list.forEach(([v, at], k) =>
+            nameText(
+              v,
+              x + (cols.length > 1 ? (c ? 140 : -140) : 0),
+              named.bottom + 18 + k * step,
+              {
+                valign: "top",
+                color: P.muted,
+                alpha: g * arrive(t, at),
+                size: NOTE,
+                set: "groups",
+                whole,
+              },
+            ),
+          ),
+        );
+      };
+      group(
+        L("谁在何时之前决定什么", "Who decides what and by when"),
+        630,
+        366,
+        who,
+        [],
+        t >= who && t < problem,
+      );
+      group(
+        L("问题本身", "The problem itself"),
+        1300,
+        366,
+        problem,
+        [
+          items.problem.slice(0, 4).map((v, k) => [v, k < 2 ? P0 : P0 + 0.55]),
+          items.problem.slice(4).map((v, k) => [v, k === 0 ? P0 + 0.55 : P0 + 1.1]),
+        ],
+        t >= problem && t < known,
+      );
+      group(
+        L("已知和未知", ["What is known", "and unknown"]),
+        630,
+        590,
+        known,
+        [items.known.map((v) => [v, P0 + 2.2])],
+        t >= known && t < ownership,
+      );
+      group(
+        L("归属", "Ownership"),
+        1300,
+        590,
+        ownership,
+        [items.roles.map((v, k) => [v, k < 2 ? P0 + 2.75 : P0 + 3.3])],
+        t >= ownership,
       );
     }
-    const P0 = problem;
-    // Each item of a list is a name of its own, one to a line, so no item is read as a broken phrase.
-    const stack = (lines, x, y, o) => {
-      const step = labelSize(NOTE) * LEADING;
-      lines.forEach((line, k) => nameText(line, x, y + k * step, o));
-    };
-    const wave = (from, to, lines, x = 600, y = 470) => {
-      const gg = shot(t, from, to);
-      if (gg <= 0) return;
-      grid(t, gg);
-      stack(lines, x, y, {
-        valign: "top",
-        color: P.muted,
-        alpha: gg * ramp(t, from, 0.35),
-        size: NOTE,
-      });
-    };
-    const items = {
-      problem: L(
-        [
-          "对象",
-          "受影响的人",
-          "现状",
-          "比较基准",
-          "目标",
-          "成功标准",
-          "不做的事",
-        ],
-        [
-          "Subject",
-          "Who is affected",
-          "Present state",
-          "Comparison baseline",
-          "Target",
-          "Success criteria",
-          "Non-goals",
-        ],
-      ),
-      known: L(
-        ["哪些事实已知", "哪些未知会影响决定"],
-        ["Which facts are known", "Which unknowns matter"],
-      ),
-      roles: L(
-        ["任务负责人", "决策负责人", "验收人"],
-        ["Task lead", "Decision owner", "Acceptor"],
-      ),
-    };
-    // The problem itself, its name with the first two items, then the rest two or three at a time.
-    g = shot(t, P0, P0 + 0.55);
-    if (g > 0) {
-      grid(t, g);
-      nameText(L("问题本身", "The problem itself"), 600, 400, {
-        valign: "top",
-        alpha: g * ramp(t, P0, 0.35),
-      });
-      stack(items.problem.slice(0, 2), 600, 470, {
-        valign: "top",
-        color: P.muted,
-        alpha: g * ramp(t, P0, 0.35),
-        size: NOTE,
-      });
-    }
-    wave(P0 + 0.55, P0 + 1.1, items.problem.slice(2, 5));
-    wave(P0 + 1.1, P0 + 1.65, items.problem.slice(5, 7));
-    // What is known and unknown, then its two items.
-    g = shot(t, P0 + 1.65, P0 + 2.2);
-    if (g > 0) {
-      grid(t, g);
-      nameText(L("已知和未知", ["What is known", "and unknown"]), 600, 400, {
-        valign: "top",
-        alpha: g * ramp(t, P0 + 1.65, 0.35),
-      });
-    }
-    wave(P0 + 2.2, P0 + 2.75, items.known);
-    // Ownership, with the three roles named one after another.
-    g = shot(t, P0 + 2.75, P0 + 3.3);
-    if (g > 0) {
-      grid(t, g);
-      nameText(L("归属", "Ownership"), 600, 400, {
-        valign: "top",
-        alpha: g * ramp(t, P0 + 2.75, 0.35),
-      });
-      stack(items.roles.slice(0, 2), 600, 470, {
-        valign: "top",
-        color: P.muted,
-        alpha: g * ramp(t, P0 + 2.75, 0.35),
-        size: NOTE,
-      });
-    }
-    wave(P0 + 3.3, edge(2), items.roles.slice(2));
-    void [known, ownership];
   }
 
   // S2 — constraints must also be named; collecting information is not the goal, and what judgment it could change.

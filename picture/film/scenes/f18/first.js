@@ -145,7 +145,8 @@ export function firstShots(s, t, edge) {
   }
 
   // S2 — an important update in four parts: the conclusion or present state with the should bar; the other three with
-  // the must bars as "must be given" is said.
+  // the must bars as "must be given" is said; all four stay to the sentence's cut, the one being spoken in ink and
+  // those already named in muted ink.
   {
     const [update, lead_, basis, needed, next, given] = ats(s, [
         "update",
@@ -175,43 +176,28 @@ export function firstShots(s, t, edge) {
         ],
       ].map(([key, v, word, kind]) => ({ key, lines: Array.isArray(v) ? v : [v], word, kind })),
       rowsLeft = 960 - (24 + Math.max(...rows.map((r) => widest(r.lines)))) / 2,
-      draw = (g, keys) => {
-        const has = (k) => keys.includes(k),
-          lead = g * arrive(t, update);
-        if (has("head")) {
-          documentMark(left, 230, 36, 46, { alpha: lead, rows: 2 });
-          nameText(name, left + 56, 254, { align: "left", alpha: lead });
-          openBoard(UPDATE.left, UPDATE.right, UPDATE.top, UPDATE.bottom, lead, edges.slice(1, 4));
-        }
-        const mustBars = g * arrive(t, given);
-        rows.forEach((row, k) => {
-          if (!has(row.key)) return;
-          const a = g * arrive(t, row.word),
-            joins = row.key === "next" ? row.lines.map((v, j) => (j ? saidAt(s, "next", v) : row.word)) : [row.word],
-            bar = row.kind === "must" ? Math.min(a, mustBars) : a,
-            y = (parts[k][0] + parts[k][1]) / 2;
-          force(row.kind, rowsLeft, y, rowBar(LABEL, row.lines.length - 1), bar);
-          builtLabel(t, row.lines, joins, rowsLeft + 24, y, { align: "left", alpha: g, size: LABEL });
+      g = shot(t, edge(2), edge(3));
+    if (g > 0) {
+      const lead = g * arrive(t, update),
+        mustBars = g * arrive(t, given);
+      documentMark(left, 230, 36, 46, { alpha: lead, rows: 2 });
+      nameText(name, left + 56, 254, { align: "left", alpha: lead });
+      openBoard(UPDATE.left, UPDATE.right, UPDATE.top, UPDATE.bottom, lead, edges.slice(1, 4));
+      rows.forEach((row, k) => {
+        const a = g * arrive(t, row.word),
+          joins = row.key === "next" ? row.lines.map((v, j) => (j ? saidAt(s, "next", v) : row.word)) : [row.word],
+          bar = row.kind === "must" ? Math.min(a, mustBars) : a,
+          y = (parts[k][0] + parts[k][1]) / 2,
+          cur = t >= row.word && (k < rows.length - 1 ? t < rows[k + 1].word : true);
+        force(row.kind, rowsLeft, y, rowBar(LABEL, row.lines.length - 1), bar);
+        builtLabel(t, row.lines, joins, rowsLeft + 24, y, {
+          align: "left",
+          color: cur ? P.ink : P.muted,
+          alpha: g,
+          size: LABEL,
+          set: "update",
         });
-      },
-      shots = en
-        ? [
-            [edge(2), lead_, ["head"]],
-            [lead_, basis, ["head", "concl"]],
-            [basis, needed, ["head", "concl", "basis"]],
-            [needed, next, ["concl", "basis", "needed"]],
-            [next, edge(3), ["needed", "next"]],
-          ]
-        : [
-            [edge(2), lead_, ["head"]],
-            [lead_, basis, ["head", "concl"]],
-            [basis, needed, ["head", "concl", "basis"]],
-            [needed, next, ["concl", "basis", "needed"]],
-            [next, edge(3), ["basis", "needed", "next"]],
-          ];
-    shots.forEach(([from, to, keys]) => {
-      const g = shot(t, from, to);
-      if (g > 0) draw(g, keys);
-    });
+      });
+    }
   }
 }

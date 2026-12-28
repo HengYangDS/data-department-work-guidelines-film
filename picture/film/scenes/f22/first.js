@@ -45,7 +45,8 @@ const DOC = { x: 960, y: 380, w: 120, h: 125 },
   MIDX = (GAP[0] + GAP[1]) / 2;
 
 export function firstShots(s, t, edge) {
-  // S0 — every completion claim answers seven questions, the last in rust's ink for what is left unproved.
+  // S0 — every completion claim answers seven questions, the last in rust's ink for what is left unproved; all seven
+  // stay to the sentence's cut, the one being spoken in ink and those already named in muted ink.
   {
     const [claim, ...asked] = ats(s, [
         "claim",
@@ -71,72 +72,50 @@ export function firstShots(s, t, edge) {
           "Leaving what unproved",
         ],
       ),
-      keys0 = ["i0", "i1", "i2", "i3", "i4", "i5", "i6"],
-      draw = (g, keys) => {
-        const has = (k) => keys.includes(k),
-          lead = g * arrive(t, claim),
-          spine = g * arrive(t, answer),
-          side = DOC.x + DOC.w / 2 + 4;
-        if (has("title")) {
-          documentMark(DOC.x - DOC.w / 2, DOC.y, DOC.w, DOC.h, { alpha: lead, rows: 4 });
-          force("must", DOC.x - widest(title) / 2 - 24, DOC.y + DOC.h + 40, 32, lead);
-          nameText(title, DOC.x, DOC.y + DOC.h + 40, { alpha: lead });
-          link(side, DOC.y + DOC.h / 2, WAY_X, BAR_Y[0], {
-            route: "hv",
-            width: WEIGHT,
-            alpha: spine,
-            draw: { t, at: answer },
-            end: false,
-          });
-        }
-        const top = ["i0", "i1", "i2", "i3"].some(has),
-          low = ["i4", "i5", "i6"].some(has);
-        // Each bar arrives on the cut twice over (its own word's ramp squared), so it rises from the cut without a pop.
-        if (top)
-          line(ITEM_X[0][0], BAR_Y[0], ITEM_X[0][3], BAR_Y[0], {
-            color: P.line,
-            width: WEIGHT,
-            alpha: spine * arrive(t, asked[0]),
-          });
-        if (top && low)
-          line(ITEM_X[1][1], BAR_Y[0], ITEM_X[1][1], BAR_Y[1], {
-            color: P.line,
-            width: WEIGHT,
-            alpha: spine * arrive(t, asked[4]),
-          });
-        if (low)
-          line(ITEM_X[1][0], BAR_Y[1], ITEM_X[1][2], BAR_Y[1], {
-            color: P.line,
-            width: WEIGHT,
-            alpha: spine * arrive(t, asked[4]),
-          });
-        names.forEach((name, k) => {
-          if (!has("i" + k)) return;
-          const a = g * arrive(t, asked[k]),
-            [x, y] = at7(k);
-          link(x, y, x, y + 10, { width: WEIGHT, alpha: a, end: false });
-          nameText(name, x, y + 40, {
-            alpha: a,
-            color: k === 6 ? P.unknown : P.ink,
-            size: L(LABEL, NOTE),
-          });
+      g = shot(t, edge(0), edge(1));
+    if (g > 0) {
+      const lead = g * arrive(t, claim),
+        spine = g * arrive(t, answer),
+        side = DOC.x + DOC.w / 2 + 4;
+      documentMark(DOC.x - DOC.w / 2, DOC.y, DOC.w, DOC.h, { alpha: lead, rows: 4 });
+      force("must", DOC.x - widest(title) / 2 - 24, DOC.y + DOC.h + 40, 32, lead);
+      nameText(title, DOC.x, DOC.y + DOC.h + 40, { alpha: lead });
+      link(side, DOC.y + DOC.h / 2, WAY_X, BAR_Y[0], {
+        route: "hv",
+        width: WEIGHT,
+        alpha: spine,
+        draw: { t, at: answer },
+        end: false,
+      });
+      // Each bar arrives on its own word's ramp, so it rises from the word without a pop.
+      line(ITEM_X[0][0], BAR_Y[0], ITEM_X[0][3], BAR_Y[0], {
+        color: P.line,
+        width: WEIGHT,
+        alpha: spine * arrive(t, asked[0]),
+      });
+      line(ITEM_X[1][1], BAR_Y[0], ITEM_X[1][1], BAR_Y[1], {
+        color: P.line,
+        width: WEIGHT,
+        alpha: spine * arrive(t, asked[4]),
+      });
+      line(ITEM_X[1][0], BAR_Y[1], ITEM_X[1][2], BAR_Y[1], {
+        color: P.line,
+        width: WEIGHT,
+        alpha: spine * arrive(t, asked[4]),
+      });
+      names.forEach((name, k) => {
+        const a = g * arrive(t, asked[k]),
+          cur = t >= asked[k] && (k < names.length - 1 ? t < asked[k + 1] : true),
+          [x, y] = at7(k);
+        link(x, y, x, y + 10, { width: WEIGHT, alpha: a, end: false });
+        nameText(name, x, y + 40, {
+          alpha: a,
+          color: cur ? (k === 6 ? P.unknown : P.ink) : P.muted,
+          size: L(LABEL, NOTE),
+          set: "claim",
         });
-      },
-      shots = [
-        [edge(0), asked[0], ["title"]],
-        [asked[0], asked[1], ["title", "i0"]],
-        [asked[1], asked[2], ["title", "i0", "i1"]],
-        [asked[2], asked[3], ["i0", "i1", "i2"]],
-        [asked[3], asked[4], ["i1", "i2", "i3"]],
-        [asked[4], asked[5], ["i2", "i3", "i4"]],
-        [asked[5], asked[6], ["i3", "i4", "i5"]],
-        [asked[6], edge(1), ["i4", "i5", "i6"]],
-      ];
-    void keys0;
-    shots.forEach(([from, to, keys]) => {
-      const g = shot(t, from, to);
-      if (g > 0) draw(g, keys);
-    });
+      });
+    }
   }
 
   // S1 — evidence missing: the band under the gap of the series; the claim must be narrowed on the two stretches the

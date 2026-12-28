@@ -1,7 +1,7 @@
 /* 02 purpose: what the guidelines guard against and how they are used. Where value does not lie, the contract and its
  * four failures, the nine functions it binds and who it binds, the work's six moves, and the map of the eight pages
- * that a reader opens from the question at hand. Each spoken sentence is its own shot; sub-shots cut on a word of the
- * same sentence, and no frame holds more than three of the scene's own names beside the running head. */
+ * that a reader opens from the question at hand. Each spoken sentence is its own shot; a spoken list keeps every named
+ * item to the sentence's cut, the item being spoken in ink, and no frame holds more than twelve names. */
 
 import { ctx } from "../../canvas.js";
 import {
@@ -30,7 +30,6 @@ import { ramp } from "filmkit/timing/easing.js";
 import { sentenceShots, shot } from "../../timing/shots.js";
 import { scenes } from "filmkit/scenes/registry.js";
 import {
-  COLUMN_MID,
   GRID,
   MAP_Y,
   MOVES,
@@ -38,6 +37,7 @@ import {
   RING,
   SIX,
   SIX_SIZE,
+  THREE,
   WAVES,
   angle,
   bands,
@@ -69,7 +69,8 @@ scenes["02"] = function (s, t) {
   const S = sentenceShots(s),
     edge = (i) => (i < S.length ? S[i].from : null);
 
-  // S0 — the value of data work is not a file, a table, a report or a process started.
+  // S0 — the value of data work is not a file, a table, a report or a process started: the four refused names stand
+  // together from their words to the sentence's cut.
   {
     const g = shot(t, null, edge(1));
     if (g > 0) {
@@ -82,23 +83,15 @@ scenes["02"] = function (s, t) {
         ]),
         heading = L("数据工作的价值", "The value of data work"),
         half = measure(heading) / 2 + 24,
-        head =
-          g *
-          ramp(t, arriveAt(value), 0.4) *
-          (1 - ramp(t, report - 0.55, 0.35)),
+        head = g * ramp(t, arriveAt(value), 0.4),
         rail = { color: P.line, width: WEIGHT, alpha: head };
       nameText(heading, H.cx, H.cy, { alpha: head });
       line(H.left, H.cy, H.cx - half, H.cy, rail);
       line(H.cx + half, H.cy, H.right, H.cy, rail);
       for (const x of [H.left, H.right]) line(x, H.top, x, H.cy, rail);
-      const alphas = [
-          g *
-            ramp(t, arriveAt(file), 0.4) *
-            (1 - ramp(t, started - 0.55, 0.35)),
-          g * ramp(t, arriveAt(table), 0.4),
-          g * ramp(t, arriveAt(report), 0.4),
-          g * ramp(t, arriveAt(started), 0.4),
-        ],
+      const alphas = [file, table, report, started].map(
+          (when) => g * ramp(t, arriveAt(when), 0.4),
+        ),
         names = [
           L("一个文件", "A file"),
           L("一张表", "A table"),
@@ -130,7 +123,7 @@ scenes["02"] = function (s, t) {
           for (const dx of [-60, 0, 60])
             dot(x + dx, my, 12, { color: P.ink, alpha: a });
         }
-        refusedName(name, x, my + side * 72, { alpha: a });
+        refusedName(name, x, my + side * 72, { alpha: a, set: "places" });
       });
     }
   }
@@ -183,107 +176,114 @@ scenes["02"] = function (s, t) {
     }
   }
 
-  // S2 — the first failure (disordered reasoning) and the second (a quick fix).
+  // S2 — the first failure (disordered reasoning) and the second (a quick fix) stand one above the other, centred on
+  // the frame's middle, to the sentence's cut, the one being spoken in ink.
   {
-    const patch = at(s, "patch");
-    let g = shot(t, edge(2), patch);
-    if (g > 0)
-      card(
-        t,
-        g,
-        L("推理混乱", "Disordered reasoning"),
-        at(s, "reasoning"),
-        L("把事实和选择混为一谈", "confuses facts with choices"),
-        at(s, "reasoning-q"),
+    const patch = at(s, "patch"),
+      g = shot(t, edge(2), edge(3));
+    if (g > 0) {
+      const failures = [
+          [
+            L("推理混乱", "Disordered reasoning"),
+            at(s, "reasoning"),
+            L("把事实和选择混为一谈", "confuses facts with choices"),
+            at(s, "reasoning-q"),
+          ],
+          [
+            L("临时修补", "A quick fix"),
+            patch,
+            L("背后的机制原封不动", "leaves the underlying mechanism untouched"),
+            at(s, "patch-q"),
+          ],
+        ],
+        current = (k) => (k === 0 ? t < patch : t >= patch);
+      failures.forEach(([name, nameAt, note, noteAt], k) =>
+        card(t, g, name, nameAt, note, noteAt, {
+          y: k ? 605 : 415,
+          color: current(k) ? P.ink : P.muted,
+          set: "failures-1",
+        }),
       );
-    g = shot(t, patch, edge(3));
-    if (g > 0)
-      card(
-        t,
-        g,
-        L("临时修补", "A quick fix"),
-        patch,
-        L("背后的机制原封不动", "leaves the underlying mechanism untouched"),
-        at(s, "patch-q"),
-      );
+    }
   }
 
-  // S3 — the third failure (communication) and the fourth (AI).
+  // S3 — the third failure (communication) and the fourth (AI) stand one above the other, centred on the frame's
+  // middle, to the sentence's cut.
   {
-    const ai = at(s, "ai");
-    let g = shot(t, edge(3), ai);
-    if (g > 0)
-      card(
-        t,
-        g,
-        L("沟通", "Communication"),
-        at(s, "communication"),
-        L("没有人能够决定或行动", "leaves no one able to decide or act"),
-        at(s, "no-one"),
+    const ai = at(s, "ai"),
+      g = shot(t, edge(3), edge(4));
+    if (g > 0) {
+      const failures = [
+          [
+            L("沟通", "Communication"),
+            at(s, "communication"),
+            L("没有人能够决定或行动", "leaves no one able to decide or act"),
+            at(s, "no-one"),
+          ],
+          [
+            L("人工智能", "AI"),
+            ai,
+            L(
+              "只增加材料，判断和结果并没有因此更可靠",
+              ["produces more material without making", "judgment or outcomes more reliable"],
+            ),
+            en
+              ? [
+                  at(s, "material"),
+                  partTimes(s, "material-q", ["judgment or outcomes more reliable"])[0],
+                ]
+              : at(s, "material"),
+          ],
+        ],
+        current = (k) => (k === 0 ? t < ai : t >= ai);
+      failures.forEach(([name, nameAt, note, noteAt], k) =>
+        card(t, g, name, nameAt, note, noteAt, {
+          y: k ? 605 : 415,
+          color: current(k) ? P.ink : P.muted,
+          set: "failures-2",
+        }),
       );
-    g = shot(t, ai, edge(4));
-    if (g > 0)
-      card(
-        t,
-        g,
-        L("人工智能", "AI"),
-        ai,
-        L(
-          "只增加材料，判断和结果并没有因此更可靠",
-          ["produces more material without making", "judgment or outcomes more reliable"],
-        ),
-        en
-          ? [
-              at(s, "material"),
-              partTimes(s, "material-q", ["judgment or outcomes more reliable"])[0],
-            ]
-          : at(s, "material"),
-      );
+    }
   }
 
-  // S4 — the nine functions: the count, the six columns in two waves, the three bands, the owner's line.
+  // S4 — the nine functions: the count, the six columns in two waves, the three bands and the owner's line, all kept
+  // to the sentence's cut, the function being spoken in ink.
   {
     const six = at(s, "six"),
       three = at(s, "three"),
       methods = at(s, "methods"),
-      tradeoffs = at(s, "tradeoffs");
-    let g = shot(t, edge(4), six);
+      tradeoffs = at(s, "tradeoffs"),
+      g = shot(t, edge(4), at(s, "members"));
     if (g > 0) {
       const head = g * arrive(t, at(s, "this-contract"));
       nameText(L("全部九类职能", "The department’s functions"), 960, 292, {
         alpha: head,
+        size: NOTE,
+        set: "functions",
       });
       pips(960, 334, 9, [], { alpha: head });
-    }
-    g = shot(t, six, COLUMN_MID);
-    if (g > 0) {
-      // Each column rises with its own name and the boundary at its right edge with the name on its left; no column
-      // stands before its name (round-7 engine: three columns waited 3 s for theirs).
-      const at = (k) => g * ramp(t, colAt(k, six), 0.4);
-      SIX.slice(0, 3).forEach((name, k) => {
-        columns(at(k), k, k);
-        nameText(name, GRID.left + (k + 0.5) * PITCH, GRID.names, { alpha: at(k), size: SIX_SIZE });
+      const cols = SIX.map((_, k) => colAt(k, six)),
+        bandsAt = THREE.map((_, k) => arriveAt(three) + 0.15 + 0.25 * k),
+        when = [...cols, ...bandsAt],
+        current = (k) => t >= when[k] && t < (when[k + 1] ?? Infinity),
+        colA = (k) => g * ramp(t, cols[k], 0.4);
+      SIX.forEach((name, k) => {
+        columns(colA(k), k, k);
+        nameText(name, GRID.left + k * PITCH + 14, GRID.names, {
+          align: "left",
+          alpha: colA(k),
+          size: SIX_SIZE,
+          color: current(k) ? P.ink : P.muted,
+          set: "functions",
+        });
       });
-      columns(at(2), 3, 3);
-    }
-    g = shot(t, COLUMN_MID, three);
-    if (g > 0) {
-      const at = (k) => g * ramp(t, colAt(k, six), 0.4);
-      SIX.slice(3).forEach((name, j) => {
-        const k = j + 3;
-        columns(at(k), k, k);
-        nameText(name, GRID.left + (k + 0.5) * PITCH, GRID.names, { alpha: at(k), size: SIX_SIZE });
+      // The boundary at each wave's right edge stands with the name on its left, as no column stands before its name.
+      columns(colA(2), 3, 3);
+      columns(colA(5), 6, 6);
+      bands(g, ramp(t, arriveAt(methods), 0.4), true, t, three, {
+        set: "functions",
+        nameColor: (k) => (current(6 + k) ? P.ink : P.muted),
       });
-      columns(at(5), 6, 6);
-    }
-    g = shot(t, three, tradeoffs);
-    if (g > 0) {
-      // The columns leave with the six column names; the bands stand alone under their own names.
-      bands(g, ramp(t, arriveAt(methods), 0.4), true, t, three);
-    }
-    g = shot(t, tradeoffs, at(s, "members"));
-    if (g > 0) {
-      bands(g, 1, false, t, three);
       link(GRID.left, GRID.base, GRID.right, GRID.base, {
         width: WEIGHT,
         alpha: g * arrive(t, tradeoffs),
@@ -297,7 +297,7 @@ scenes["02"] = function (s, t) {
         ),
         960,
         687,
-        { color: P.muted, alpha: g * arrive(t, tradeoffs), size: NOTE },
+        { color: P.muted, alpha: g * arrive(t, tradeoffs), size: NOTE, set: "functions" },
       );
     }
   }
@@ -330,45 +330,26 @@ scenes["02"] = function (s, t) {
     }
   }
 
-  // S6 — one piece of work through six moves, each dot and its name arriving together, named in pairs.
+  // S6 — one piece of work through six moves: the ring and its six dots and names, each arriving on its word and kept
+  // to the sentence's cut, the move being spoken in ink.
   {
-    const frame = at(s, "frame"),
-      decide = at(s, "decide"),
-      verify = at(s, "verify"),
-      moveDot = (i, alpha) =>
-        dot(
-          RING.x + RING.r * Math.cos(angle(i)),
-          RING.y + RING.r * Math.sin(angle(i)),
-          14,
-          {
-            color: P.ink,
-            alpha,
-          },
-        );
-    let g = shot(t, edge(6), frame);
+    const moves = ats(s, MOVES.map((m) => m[0])),
+      g = shot(t, edge(6), edge(7));
     if (g > 0) {
       ring(g);
       nameText(L("一项工作", "One piece of work"), RING.x - 10, RING.y + 58, {
         alpha: g,
       });
-    }
-    for (const [from, to, first] of [
-      [frame, decide, 0],
-      [decide, verify, 2],
-      [verify, edge(7), 4],
-    ]) {
-      g = shot(t, from, to);
-      if (g <= 0) continue;
-      ring(g);
-      nameText(L("一项工作", "One piece of work"), RING.x - 10, RING.y + 58, {
-        alpha: g,
-      });
       for (let i = 0; i < 6; i++) {
-        const j = i - first;
-        if (j !== 0 && j !== 1) continue;
-        const a = g * ramp(t, arriveAt(j === 0 ? from : at(s, MOVES[i][0])), 0.4);
-        moveDot(i, a);
-        moveName(i, a);
+        const a = g * ramp(t, arriveAt(moves[i]), 0.4),
+          current = t >= moves[i] && (i === 5 || t < moves[i + 1]);
+        dot(
+          RING.x + RING.r * Math.cos(angle(i)),
+          RING.y + RING.r * Math.sin(angle(i)),
+          14,
+          { color: P.ink, alpha: a },
+        );
+        moveName(i, a, current ? P.ink : P.muted, "moves");
       }
     }
   }

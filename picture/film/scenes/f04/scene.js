@@ -10,7 +10,6 @@ import {
   authorityColumns,
   backtestCard,
   documentMark,
-  listArrive,
   neededRing,
   recordMark,
   ruleRow,
@@ -139,8 +138,8 @@ function analysisShot(s, t, enter, leave) {
   );
 }
 
-/* S3 · 转述、缓存、派生视图、智能体的输出和记忆，都是线索，不是核实过的事实。 The five sources named on their words,
- * three then two, then leads refused as verified facts. */
+/* S3 · 转述、缓存、派生视图、智能体的输出和记忆，都是线索，不是核实过的事实。 The five sources stand in their rows from
+ * their words to the sentence's cut, the one being spoken in ink; leads, and verified facts refused, stand under them. */
 const LEAD = { x: 960, w: 360, h: 56, top: 350, pitch: 66 },
   LEADS = [
     L("转述", "Secondhand accounts"),
@@ -150,37 +149,34 @@ const LEAD = { x: 960, w: 360, h: 56, top: 350, pitch: 66 },
     L("记忆", "Memory"),
   ];
 function leadsShot(s, t, from, to) {
+  if (!shot(t, from, to)) return;
   const items = ids(s, ["account", "cache", "views", "agent-output", "memory"]),
     [lead, notVerified] = ids(s, ["lead", "not-verified"]),
-    y = (i) => LEAD.top + i * LEAD.pitch,
-    row = (i) => {
-      const a = listArrive(t, items, i);
-      box(LEAD.x - LEAD.w / 2, y(i) - LEAD.h / 2, LEAD.w, LEAD.h, {
-        fill: P.row,
-        stroke: P.line,
-        width: WEIGHT,
-        alpha: a,
-      });
-      nameText(LEADS[i], LEAD.x, y(i), { alpha: a, size: NOTE });
-    };
-  if (shot(t, from, items[3])) [0, 1, 2].forEach(row);
-  if (shot(t, items[3], lead)) [3, 4].forEach(row);
-  if (shot(t, lead, to)) {
-    nameText(L("线索", "Leads"), 960, 420, {
-      alpha: arrive(t, lead),
-      size: LABEL,
+    y = (i) => LEAD.top + i * LEAD.pitch;
+  items.forEach((when, i) => {
+    const a = arrive(t, when),
+      current = t >= when && (i === 4 || t < items[i + 1]);
+    box(LEAD.x - LEAD.w / 2, y(i) - LEAD.h / 2, LEAD.w, LEAD.h, {
+      fill: P.row,
+      stroke: P.line,
+      width: WEIGHT,
+      alpha: a,
     });
-    ruleRow(
-      L("核实过的事实", "Verified facts"),
-      960,
-      540,
-      arrive(t, notVerified),
-      {
-        kind: "refused",
-        size: 26,
-      },
-    );
-  }
+    nameText(LEADS[i], LEAD.x, y(i), {
+      alpha: a,
+      size: NOTE,
+      color: current ? P.ink : P.muted,
+      set: "leads",
+    });
+  });
+  nameText(L("线索", "Leads"), 960, 686, {
+    alpha: arrive(t, lead),
+    size: LABEL,
+  });
+  ruleRow(L("核实过的事实", "Verified facts"), 960, 754, arrive(t, notVerified), {
+    kind: "refused",
+    size: 26,
+  });
 }
 
 /* S4 · 行动依据不能让错误的事实变成真的；事实证据本身，也不授予行动的权限。 The act's column, then the two things

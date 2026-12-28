@@ -73,89 +73,58 @@ export function firstShots(s, t, edge) {
       size = L(LABEL, NOTE),
       widths = keepNames.map((v) => widest(v, size)),
       total = widths.reduce((a, b) => a + b, 0) + KEEP_GAP * (keepNames.length - 1),
-      lead = (g) => g * arrive(t, agent),
-      draw = (g, keys) => {
-        const has = (k) => keys.includes(k);
-        illustrative(lead(g));
-        if (has("A") && has("B"))
-          boundaryFrame(BOUND.left, BOUND.top, BOUND.right, BOUND.bottom, {
-            alpha: g * arrive(t, boundary),
-          });
-        if (has("A")) {
-          inkAgent(960, 410, { alpha: lead(g), size: 1.2 });
-          nameText(L("智能体", "Agents"), 960, 486, { alpha: lead(g) });
-        }
-        if (has("B"))
-          nameText(L("委托的边界", "A delegated boundary"), 960, BOUND.top - 38, {
-            alpha: g * arrive(t, boundary),
-          });
-        capNames.forEach((name, i) => {
-          if (has("C" + i))
-            tile(name, capX[i], CAP_Y, capW[i], g * arrive(t, capacities[i]), { h: CAP_H });
+      g = shot(t, null, edge(1));
+    if (g > 0) {
+      const lead = g * arrive(t, agent),
+        p = g * arrive(t, people),
+        afterCaps = en ? boundary : kept[0],
+        curCap = (i) => t >= capacities[i] && t < (i < 2 ? capacities[i + 1] : afterCaps),
+        curKeep = (i) => t >= kept[i] && (i < 3 ? t < kept[i + 1] : true);
+      illustrative(lead);
+      boundaryFrame(BOUND.left, BOUND.top, BOUND.right, BOUND.bottom, {
+        alpha: g * arrive(t, boundary),
+      });
+      inkAgent(960, 410, { alpha: lead, size: 1.2 });
+      nameText(L("智能体", "Agents"), 960, 486, { alpha: lead });
+      nameText(L("委托的边界", "A delegated boundary"), 960, BOUND.top - 38, {
+        alpha: g * arrive(t, boundary),
+      });
+      // The three capacities and the four things people retain each stand from their words to the sentence's cut,
+      // the one being spoken in ink and the rest in muted ink.
+      capNames.forEach((name, i) =>
+        tile(name, capX[i], CAP_Y, capW[i], g * arrive(t, capacities[i]), {
+          h: CAP_H,
+          color: curCap(i) ? P.ink : P.muted,
+          set: "abilities",
+        }),
+      );
+      personMark(960, PERSON_Y, { alpha: p });
+      nameText(L("人", "People"), 924, PERSON_Y, { align: "right", alpha: p });
+      line(960 - total / 2, KEEP_Y - 32, 960 + total / 2, KEEP_Y - 32, {
+        color: P.ink,
+        width: WEIGHT,
+        alpha: g * arrive(t, kept[0]),
+      });
+      let x = 960 - total / 2;
+      keepNames.forEach((name, i) => {
+        nameText(name, x, KEEP_Y, {
+          align: "left",
+          size,
+          alpha: g * arrive(t, kept[i]),
+          color: curKeep(i) ? P.ink : P.muted,
+          set: "keeps",
         });
-        if (has("P")) {
-          const p = g * arrive(t, people);
-          personMark(960, PERSON_Y, { alpha: p });
-          nameText(L("人", "People"), 924, PERSON_Y, { align: "right", alpha: p });
-        }
-        if (keepNames.some((_, i) => has("K" + i))) {
-          line(960 - total / 2, KEEP_Y - 32, 960 + total / 2, KEEP_Y - 32, {
-            color: P.ink,
-            width: WEIGHT,
-            alpha: g * arrive(t, kept[0]),
-          });
-          let x = 960 - total / 2;
-          keepNames.forEach((name, i) => {
-            if (has("K" + i))
-              nameText(name, x, KEEP_Y, {
-                align: "left",
-                size,
-                alpha: g * arrive(t, kept[i]),
-              });
-            x += widths[i] + KEEP_GAP;
-          });
-          const keptLinkAt = Math.max(retain, kept[0]);
-          if (has("P"))
-            link(960, KEEP_Y - 32, 960, PERSON_Y + 28, {
-              color: P.ink,
-              width: WEIGHT,
-              alpha: g * arrive(t, keptLinkAt),
-              draw: { t, at: keptLinkAt },
-              end: false,
-            });
-        }
-      },
-      shots = en
-        ? [
-            [null, agent, []],
-            [agent, people, ["A"]],
-            [people, capacities[0], ["A", "P"]],
-            [capacities[0], capacities[1], ["P", "C0"]],
-            [capacities[1], capacities[2], ["P", "C0", "C1"]],
-            [capacities[2], boundary, ["P", "C1", "C2"]],
-            [boundary, kept[0], ["A", "B", "P"]],
-            [kept[0], kept[1], ["P", "K0"]],
-            [kept[1], kept[2], ["P", "K0", "K1"]],
-            [kept[2], kept[3], ["P", "K1", "K2"]],
-            [kept[3], edge(1), ["P", "K2", "K3"]],
-          ]
-        : [
-            [null, agent, []],
-            [agent, boundary, ["A"]],
-            [boundary, people, ["A", "B"]],
-            [people, capacities[0], ["A", "B", "P"]],
-            [capacities[0], capacities[1], ["P", "C0"]],
-            [capacities[1], capacities[2], ["P", "C0", "C1"]],
-            [capacities[2], kept[0], ["P", "C1", "C2"]],
-            [kept[0], kept[1], ["P", "K0"]],
-            [kept[1], kept[2], ["P", "K0", "K1"]],
-            [kept[2], kept[3], ["P", "K1", "K2"]],
-            [kept[3], edge(1), ["P", "K2", "K3"]],
-          ];
-    shots.forEach(([from, to, keys]) => {
-      const g = shot(t, from, to);
-      if (g > 0) draw(g, keys);
-    });
+        x += widths[i] + KEEP_GAP;
+      });
+      const keptLinkAt = Math.max(retain, kept[0]);
+      link(960, KEEP_Y - 32, 960, PERSON_Y + 28, {
+        color: P.ink,
+        width: WEIGHT,
+        alpha: g * arrive(t, keptLinkAt),
+        draw: { t, at: keptLinkAt },
+        end: false,
+      });
+    }
   }
 
   // S1 — the earlier snapshots over the vendor's past deliveries and the research team's archive of them.

@@ -204,78 +204,43 @@ export function firstShots(s, t, edge) {
       headLeft = 960 - (widest(head) + 64 + widest(mustName)) / 2,
       itemW = names.map((v) => 40 + measure(v, NOTE)),
       rowW = (row) => row.reduce((w, i) => w + itemW[i], 0) + CHECK_GAP * (row.length - 1),
-      draw = (g, keys) => {
-        const has = (k) => keys.includes(k);
-        const lead = g * alpha(t, change);
-        // The critical path stands with the blocker that crosses it and the name that says so.
-        if (has("Blk"))
-          line(PATH.left, PATH.y, PATH.right, PATH.y, {
-            color: P.line,
+      g = shot(t, edge(2), edge(3));
+    if (g > 0) {
+      const lead = g * alpha(t, change),
+        must = g * alpha(t, checked),
+        b = g * alpha(t, blocker),
+        e = g * alpha(t, exposed),
+        // The one being spoken is in ink, the ones already named in muted ink; the six stay to the sentence's cut.
+        cur = (i) => t >= items[i] && t < (i < 5 ? items[i + 1] : Math.max(checked, items[5]));
+      nameText(head, headLeft, HEAD_Y, { align: "left", alpha: lead });
+      force("must", headLeft + widest(head) + 40, HEAD_Y, 36, must);
+      nameText(mustName, headLeft + widest(head) + 64, HEAD_Y, { align: "left", alpha: must });
+      CHECK_ROWS.forEach((row, r) => {
+        let x = 960 - rowW(row) / 2;
+        for (const i of row) {
+          const a = g * alpha(t, items[i]);
+          check(x + 13, CHECK_Y[r], 26, {
+            color: P.ink,
+            alpha: a,
+            draw: { t, at: items[i] },
             width: WEIGHT,
-            alpha: g * alpha(t, blocker),
           });
-        if (has("head")) nameText(head, headLeft, HEAD_Y, { align: "left", alpha: lead });
-        if (has("checked")) {
-          const must = g * alpha(t, checked);
-          force("must", headLeft + widest(head) + 40, HEAD_Y, 36, must);
-          nameText(mustName, headLeft + widest(head) + 64, HEAD_Y, { align: "left", alpha: must });
+          nameText(names[i], x + 40, CHECK_Y[r], {
+            align: "left",
+            alpha: a,
+            size: NOTE,
+            color: cur(i) ? P.ink : P.muted,
+            set: "checks",
+          });
+          x += itemW[i] + CHECK_GAP;
         }
-        CHECK_ROWS.forEach((row, r) => {
-          let x = 960 - rowW(row) / 2;
-          for (const i of row) {
-            if (has("I" + i)) {
-              const a = g * alpha(t, items[i]);
-              check(x + 13, CHECK_Y[r], 26, {
-                color: P.ink,
-                alpha: a,
-                draw: { t, at: items[i] },
-                width: WEIGHT,
-              });
-              nameText(names[i], x + 40, CHECK_Y[r], { align: "left", alpha: a, size: NOTE });
-            }
-            x += itemW[i] + CHECK_GAP;
-          }
-        });
-        if (has("Blk")) {
-          const b = g * alpha(t, blocker);
-          box(BLOCK_X - 6, PATH.y - 36, 12, 72, { fill: P.unknown, alpha: b, radius: 3 });
-          beats(t, BLOCK_X, PATH.y, 52, [exposed], { alpha: b, color: P.unknown });
-          nameText(L("关键路径上的阻碍", "A critical-path blocker"), BLOCK_X, PATH.y + 86, { alpha: b });
-        }
-        if (has("Exp")) {
-          const e = g * alpha(t, exposed);
-          force("must", BLOCK_X - widest(said) / 2 - 24, PATH.y + 136, 36, e);
-          nameText(said, BLOCK_X, PATH.y + 136, { alpha: e });
-        }
-      },
-      shots = en
-        ? [
-            [edge(2), items[0], ["head"]],
-            [items[0], items[1], ["head", "I0"]],
-            [items[1], items[2], ["head", "I0", "I1"]],
-            [items[2], items[3], ["I0", "I1", "I2"]],
-            [items[3], items[4], ["I1", "I2", "I3"]],
-            [items[4], items[5], ["I2", "I3", "I4"]],
-            [items[5], checked, ["I3", "I4", "I5"]],
-            [checked, blocker, ["I4", "I5", "checked"]],
-            [blocker, exposed, ["I4", "I5", "Blk"]],
-            [exposed, edge(3), ["I4", "I5", "Exp"]],
-          ]
-        : [
-            [edge(2), checked, ["head"]],
-            [checked, items[0], ["head", "checked"]],
-            [items[0], items[1], ["head", "checked", "I0"]],
-            [items[1], items[2], ["checked", "I0", "I1"]],
-            [items[2], items[3], ["I0", "I1", "I2"]],
-            [items[3], items[4], ["I1", "I2", "I3"]],
-            [items[4], items[5], ["I2", "I3", "I4"]],
-            [items[5], blocker, ["I3", "I4", "I5"]],
-            [blocker, exposed, ["I4", "I5", "Blk"]],
-            [exposed, edge(3), ["I4", "I5", "Exp"]],
-          ];
-    shots.forEach(([from, to, keys]) => {
-      const g = shot(t, from, to);
-      if (g > 0) draw(g, keys);
-    });
+      });
+      line(PATH.left, PATH.y, PATH.right, PATH.y, { color: P.line, width: WEIGHT, alpha: b });
+      box(BLOCK_X - 6, PATH.y - 36, 12, 72, { fill: P.unknown, alpha: b, radius: 3 });
+      beats(t, BLOCK_X, PATH.y, 52, [exposed], { alpha: b, color: P.unknown });
+      nameText(L("关键路径上的阻碍", "A critical-path blocker"), BLOCK_X, PATH.y + 86, { alpha: b });
+      force("must", BLOCK_X - widest(said) / 2 - 24, PATH.y + 136, 36, e);
+      nameText(said, BLOCK_X, PATH.y + 136, { alpha: e });
+    }
   }
 }

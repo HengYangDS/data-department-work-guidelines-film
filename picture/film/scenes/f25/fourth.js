@@ -55,7 +55,8 @@ export function fourthShots(s, t, edge) {
         caseNames.forEach((name, i) => {
           const x = CASE.x[i],
             y = CASE.y[i],
-            a = g * arrive(t, named[i]);
+            a = g * arrive(t, named[i]),
+            cur = t >= named[i] && t < (named[i + 1] ?? Infinity);
           if (has("c" + i)) {
             box(x - CASE.w / 2, y - CASE_H / 2, CASE.w, CASE_H, {
               stroke: P.ink,
@@ -63,7 +64,12 @@ export function fourthShots(s, t, edge) {
               alpha: g * PLACE * (1 - a),
               radius: 8,
             });
-            tile(name, x, y, CASE.w, a, { edge: P.ink, h: CASE_H });
+            tile(name, x, y, CASE.w, a, {
+              edge: P.ink,
+              h: CASE_H,
+              color: cur ? P.ink : P.muted,
+              set: "cases",
+            });
           } else if (has("ph"))
             box(x - CASE.w / 2, y - CASE_H / 2, CASE.w, CASE_H, {
               stroke: P.ink,
@@ -155,8 +161,8 @@ export function fourthShots(s, t, edge) {
         [conflict, at(s, "drift"), ["rule1", "rule2", "c0", "should"]],
         [at(s, "drift"), short, ["rule1", "c0", "c1", "should"]],
         [short, stall, ["c0", "c1", "c2"]],
-        [stall, at(s, "mislead"), ["c1", "c2", "c3"]],
-        [at(s, "mislead"), null, ["c2", "c3", "c4"]],
+        [stall, at(s, "mislead"), ["c0", "c1", "c2", "c3"]],
+        [at(s, "mislead"), null, ["c0", "c1", "c2", "c3", "c4"]],
       ]
     : [
         [conflict, short, ["c0"]],

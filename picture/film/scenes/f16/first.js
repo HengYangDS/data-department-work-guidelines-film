@@ -130,76 +130,52 @@ export function firstShots(s, t, edge) {
     const [caller, owns] = ats(s, ["caller", "owns"]),
       four = ats(s, ["context", "permissions", "verification", "result"]),
       owned = [L("背景", "Context"), L("权限", "Permissions"), L("核验", "Verification"), L("结果", "Result")],
-      draw = (g, keys) => {
-        const has = (k) => keys.includes(k),
-          lead = g * arrive(t, caller);
-        if (has("caller")) {
-          personMark(CALLER_X, CALL_Y, { alpha: lead });
-          nameText(L("调用智能体的人", "The person who calls an Agent"), CALLER_X, CALL_Y + 66, {
-            alpha: lead,
-          });
-        }
-        if (has("caller") && has("agent"))
-          link(CALLER_X + 40, CALL_Y, CALLED_X - 40, CALL_Y, {
-            color: P.ink,
-            width: WEIGHT,
-            alpha: lead,
-            draw: { t, at: caller },
-          });
-        if (has("agent")) {
-          inkAgent(CALLED_X, CALL_Y, { alpha: lead });
-          nameText(L("智能体", "Agent"), CALLED_X, CALL_Y + 66, { alpha: lead });
-        }
-        const gathered = g * arrive(t, four[0]);
-        line(OWN_X[0] - 100, OWN_Y + 64, OWN_X[3] + 40, OWN_Y + 64, {
-          color: P.line,
-          width: WEIGHT,
-          alpha: gathered,
+      g = shot(t, edge(1), edge(2));
+    if (g > 0) {
+      const lead = g * arrive(t, caller),
+        o = g * arrive(t, owns),
+        // The four stand from their words to the sentence's cut, the one being spoken in ink and the rest in muted ink.
+        cur = (i) => t >= four[i] && (i < 3 ? t < four[i + 1] : t < Math.max(owns, four[3]));
+      personMark(CALLER_X, CALL_Y, { alpha: lead });
+      nameText(L("调用智能体的人", "The person who calls an Agent"), CALLER_X, CALL_Y + 66, {
+        alpha: lead,
+      });
+      link(CALLER_X + 40, CALL_Y, CALLED_X - 40, CALL_Y, {
+        color: P.ink,
+        width: WEIGHT,
+        alpha: lead,
+        draw: { t, at: caller },
+      });
+      inkAgent(CALLED_X, CALL_Y, { alpha: lead });
+      nameText(L("智能体", "Agent"), CALLED_X, CALL_Y + 66, { alpha: lead });
+      line(OWN_X[0] - 100, OWN_Y + 64, OWN_X[3] + 40, OWN_Y + 64, {
+        color: P.line,
+        width: WEIGHT,
+        alpha: g * arrive(t, four[0]),
+      });
+      owned.forEach((name, i) => {
+        const a = g * arrive(t, four[i]);
+        link(OWN_X[i], OWN_Y + 32, OWN_X[i], OWN_Y + 64, { color: P.ink, width: WEIGHT, alpha: a, end: false });
+        tile(name, OWN_X[i], OWN_Y, 200, a, {
+          edge: P.ink,
+          color: cur(i) ? P.ink : P.muted,
+          set: "owned",
         });
-        owned.forEach((name, i) => {
-          if (!has("O" + i)) return;
-          const a = g * arrive(t, four[i]);
-          link(OWN_X[i], OWN_Y + 32, OWN_X[i], OWN_Y + 64, { color: P.ink, width: WEIGHT, alpha: a, end: false });
-          tile(name, OWN_X[i], OWN_Y, 200, a, { edge: P.ink });
-        });
-        if (has("owns") && has("caller")) {
-          const o = g * arrive(t, owns);
-          link(OWN_X[0] - 100, OWN_Y + 64, CALLER_X - 40, CALL_Y, {
-            route: "hvh",
-            mid: CALLER_X - 250,
-            color: P.authority,
-            width: WEIGHT,
-            alpha: o,
-            draw: en ? { t, at: owns } : null,
-          });
-          nameText(L("负责", "Owns"), CALLER_X - 266, CALL_Y + 66, {
-            align: "right",
-            color: P.authority,
-            alpha: o,
-          });
-        }
-      },
-      shots = en
-        ? [
-            [edge(1), owns, ["caller", "agent"]],
-            [owns, four[0], ["caller", "agent", "owns"]],
-            [four[0], four[1], ["caller", "owns", "O0"]],
-            [four[1], four[2], ["caller", "owns", "O1"]],
-            [four[2], four[3], ["caller", "owns", "O2"]],
-            [four[3], edge(2), ["caller", "owns", "O3"]],
-          ]
-        : [
-            [edge(1), four[0], ["caller", "agent"]],
-            [four[0], four[1], ["caller", "agent", "O0"]],
-            [four[1], four[2], ["caller", "O0", "O1"]],
-            [four[2], four[3], ["caller", "O1", "O2"]],
-            [four[3], owns, ["caller", "O2", "O3"]],
-            [owns, edge(2), ["caller", "O3", "owns"]],
-          ];
-    shots.forEach(([from, to, keys]) => {
-      const g = shot(t, from, to);
-      if (g > 0) draw(g, keys);
-    });
+      });
+      link(OWN_X[0] - 100, OWN_Y + 64, CALLER_X - 40, CALL_Y, {
+        route: "hvh",
+        mid: CALLER_X - 250,
+        color: P.authority,
+        width: WEIGHT,
+        alpha: o,
+        draw: en ? { t, at: owns } : null,
+      });
+      nameText(L("负责", "Owns"), CALLER_X - 266, CALL_Y + 66, {
+        align: "right",
+        color: P.authority,
+        alpha: o,
+      });
+    }
   }
 
   // S2 — submitting Agent-assisted work: the work with the Agent under it, the member, the check, and responsibility

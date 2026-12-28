@@ -175,7 +175,7 @@ export function firstShots(s, t, edge) {
   }
 
   // S2 — the decision record: the existing work record's ruled page with the must bar; its fields on two columns, each
-  // on its words, the left the decision and the right the first action.
+  // on its words and all kept to the sentence's cut, the one being spoken in ink and those already named in muted ink.
   {
     const [made, record, what, who, date, why, revisit, firstAction, actionOwner, done] = ats(s, [
         "made",
@@ -203,55 +203,33 @@ export function firstShots(s, t, edge) {
         ["action-owner", L("它的负责人", "Its owner"), actionOwner],
         ["done", L("完成条件", "Its completion condition"), done],
       ],
-      field = (name, x, y, alpha) => {
+      fields = [...decided, ...action],
+      field = (name, x, y, alpha, color) => {
         line(x, y, x + 24, y, { color: P.ink, width: WEIGHT, alpha });
-        nameText(name, x + 44, y, { align: "left", alpha });
+        nameText(name, x + 44, y, { align: "left", color, alpha, set: "record" });
       },
-      draw = (g, keys) => {
-        const has = (k) => keys.includes(k),
-          lead = g * arrive(t, made);
-        if (has("head")) {
-          rails(FIELDS.left, FIELDS.right, FIELDS.top, FIELDS.bottom, lead);
-          line(FIELDS.mid, FIELDS.top, FIELDS.mid, FIELDS.bottom, {
-            color: P.line,
-            width: WEIGHT,
-            alpha: lead,
-          });
-        }
-        if (has("made"))
-          nameText(L("决定作出后", "Once a choice is made"), 960, 252, {
-            alpha: lead,
-            size: NOTE,
-            color: P.muted,
-          });
-        if (has("head")) {
-          const r = g * arrive(t, record);
-          inkRecord(left, 270, 56, 72, { alpha: r, rows: 3 });
-          force("must", left + 80, 306, 34, r);
-          nameText(head, left + 104, 306, { align: "left", alpha: r });
-        }
-        decided.forEach(([key, name, word], i) => {
-          if (has(key)) field(name, FIELDS.left + FIELDS.inset, FIELD_Y[i], g * arrive(t, word));
-        });
-        action.forEach(([key, name, word], i) => {
-          if (has(key)) field(name, FIELDS.mid + FIELDS.inset, FIELD_Y[i], g * arrive(t, word));
-        });
-      },
-      shots = [
-        [edge(2), record, ["made"]],
-        [record, what, ["made", "head"]],
-        [what, who, ["made", "head", "what"]],
-        [who, date, ["head", "what", "who"]],
-        [date, why, ["what", "who", "date"]],
-        [why, revisit, ["who", "date", "why"]],
-        [revisit, firstAction, ["date", "why", "revisit"]],
-        [firstAction, actionOwner, ["why", "revisit", "first-action"]],
-        [actionOwner, done, ["revisit", "first-action", "action-owner"]],
-        [done, edge(3), ["first-action", "action-owner", "done"]],
-      ];
-    shots.forEach(([from, to, keys]) => {
-      const g = shot(t, from, to);
-      if (g > 0) draw(g, keys);
-    });
+      g = shot(t, edge(2), edge(3));
+    if (g > 0) {
+      // The page and its rule arrive with the heading on "record", so they never wait for the name that names them.
+      const lead = g * arrive(t, made),
+        r = g * arrive(t, record);
+      rails(FIELDS.left, FIELDS.right, FIELDS.top, FIELDS.bottom, r);
+      line(FIELDS.mid, FIELDS.top, FIELDS.mid, FIELDS.bottom, { color: P.line, width: WEIGHT, alpha: r });
+      nameText(L("决定作出后", "Once a choice is made"), 960, 252, { alpha: lead, size: NOTE, color: P.muted });
+      inkRecord(left, 270, 56, 72, { alpha: r, rows: 3 });
+      force("must", left + 80, 306, 34, r);
+      nameText(head, left + 104, 306, { align: "left", alpha: r });
+      fields.forEach(([, name, word], k) => {
+        const cur = t >= word && (k < fields.length - 1 ? t < fields[k + 1][2] : true),
+          leftColumn = k < decided.length;
+        field(
+          name,
+          (leftColumn ? FIELDS.left : FIELDS.mid) + FIELDS.inset,
+          FIELD_Y[leftColumn ? k : k - decided.length],
+          g * arrive(t, word),
+          cur ? P.ink : P.muted,
+        );
+      });
+    }
   }
 }

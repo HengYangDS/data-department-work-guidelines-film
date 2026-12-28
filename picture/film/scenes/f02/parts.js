@@ -19,24 +19,37 @@ import { ramp } from "filmkit/timing/easing.js";
 
 /* A failure card: the failing thing named on its word, what goes wrong under it on the next. Under 60,000 px², the
  * frame audit's size for a container whose contents must fill it; the card holds a name and its note. The note takes
- * one arrival time for its whole, or one per line, so a line spoken later joins on its own words. */
+ * one arrival time for its whole, or one per line, so a line spoken later joins on its own words. The card arrives
+ * with its name, so its box never stands before the words it holds; `x` and `y` place it, `color` sets its name's ink,
+ * and `set` names the list its name belongs to (the note is the card's second line, not a list item: a set holding both
+ * would mix cases and stand a two-baseline rail under the review's 48 px). */
 const CARD = { w: 520, h: 115, cx: 960, cy: 500 };
-export function card(t, alpha, name, nameAt, note, noteAt) {
-  const { w, h, cx, cy } = CARD,
+export function card(
+  t,
+  alpha,
+  name,
+  nameAt,
+  note,
+  noteAt,
+  { x = CARD.cx, y = CARD.cy, color = P.ink, set = null } = {},
+) {
+  const { w, h } = CARD,
     lines = Array.isArray(note) ? note : [note],
-    ats = Array.isArray(noteAt) ? noteAt : lines.map(() => noteAt);
-  box(cx - w / 2, cy - h / 2, w, h, {
+    ats = Array.isArray(noteAt) ? noteAt : lines.map(() => noteAt),
+    named = alpha * arrive(t, nameAt);
+  box(x - w / 2, y - h / 2, w, h, {
     fill: P.row,
     stroke: P.line,
     width: WEIGHT,
-    alpha,
+    alpha: named,
   });
-  nameText(name, cx, cy - 34, {
-    alpha: alpha * arrive(t, nameAt),
+  nameText(name, x, y - 34, {
+    alpha: named,
     size: LABEL,
-    color: P.ink,
+    color,
+    set,
   });
-  nameText(lines, cx, cy - 8, {
+  nameText(lines, x, y - 8, {
     alpha: lines.map((_, k) => alpha * arrive(t, ats[k])),
     width: w - 40,
     size: NOTE,
@@ -72,9 +85,9 @@ export const GRID = {
   },
   PITCH = (GRID.right - GRID.left) / 6,
   // English's two long names stand at 18 px so each stays inside its own 300 px column.
-  SIX_SIZE = en ? 18 : NOTE,
-  // The six names stand in two waves of three, so the grid never holds more than three of them.
-  COLUMN_MID = L(80.3, 74.0);
+  SIX_SIZE = en ? 18 : NOTE;
+// The six columns are named in two waves of three; all six stand together to the sentence's cut.
+const COLUMN_MID = L(80.3, 74.0);
 export const colAt = (k, six) =>
   arriveAt(k < 3 ? six : COLUMN_MID) + 0.15 + 0.25 * (k % 3);
 
@@ -90,15 +103,16 @@ export function columns(alpha, from = 0, to = 6) {
       { color: P.line, width: WEIGHT, alpha },
     );
 }
-export function bands(alpha, wide, named, t, three) {
+export function bands(alpha, wide, named, t, three, { set = null, nameColor = () => P.muted } = {}) {
   THREE.forEach((name, k) => {
     const y = GRID.bandTop + k * GRID.pitch,
       a = named
         ? alpha * ramp(t, arriveAt(three) + 0.15 + 0.25 * k, 0.4)
         : alpha;
+    // The band arrives with its name, so its box never stands before the words it holds.
     box(GRID.left, y, GRID.right - GRID.left, GRID.band, {
       fill: P.row,
-      alpha: named ? alpha : a,
+      alpha: a,
       radius: 6,
     });
     for (const [color, share] of [
@@ -116,6 +130,8 @@ export function bands(alpha, wide, named, t, three) {
       nameText(name, 960, y + GRID.band / 2, {
         alpha: a,
         size: NOTE,
+        color: nameColor(k),
+        set,
       });
   });
 }
@@ -160,7 +176,7 @@ export function ring(alpha) {
     rise: 50,
   });
 }
-export function moveName(i, alpha) {
+export function moveName(i, alpha, color = P.muted, set = null) {
   const x = RING.x + RING.r * Math.cos(angle(i)),
     y = RING.y + RING.r * Math.sin(angle(i)),
     c = Math.cos(angle(i)),
@@ -174,6 +190,8 @@ export function moveName(i, alpha) {
       size: NOTE,
       align: side,
       valign: side === "center" ? (y < RING.y ? "top" : "bottom") : "middle",
+      color,
+      set,
     },
   );
 }

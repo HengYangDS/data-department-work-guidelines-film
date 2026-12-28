@@ -63,6 +63,8 @@ export function firstShots(s, t, edge) {
       homeName = L("现有的责任体系", ["The existing system", "of responsibility"]),
       sw = Math.max(...[homeName].flat().map((v) => measure(v, LABEL))),
       hy = ITEM_Y + L(136, 150),
+      itemTimes = [test, monitor, ruleAsset, recovery],
+      cur = (i) => t >= itemTimes[i] && t < (itemTimes[i + 1] ?? Infinity),
       draw = (g, keys) => {
         const has = (k) => keys.includes(k);
         [standard, high, repeated].forEach((when, i) => {
@@ -80,7 +82,12 @@ export function firstShots(s, t, edge) {
         if (has("i0")) {
           const a = g * arrive(t, test);
           check(ITEM_X[0], ITEM_Y, 30, { alpha: a, draw: { t, at: test }, width: WEIGHT });
-          nameText(itemNames[0], ITEM_X[0], ITEM_Y + 60, { alpha: a, size: NOTE });
+          nameText(itemNames[0], ITEM_X[0], ITEM_Y + 60, {
+            alpha: a,
+            size: NOTE,
+            color: cur(0) ? P.ink : P.muted,
+            set: "items",
+          });
         }
         if (has("i1")) {
           const a = g * arrive(t, monitor);
@@ -88,12 +95,22 @@ export function firstShots(s, t, edge) {
             alpha: a,
             turn: clamp((voiceTime(t) - voiceTime(arriveAt(monitor))) / 3) * (Math.PI / 2),
           });
-          nameText(itemNames[1], ITEM_X[1], ITEM_Y + 60, { alpha: a, size: NOTE });
+          nameText(itemNames[1], ITEM_X[1], ITEM_Y + 60, {
+            alpha: a,
+            size: NOTE,
+            color: cur(1) ? P.ink : P.muted,
+            set: "items",
+          });
         }
         if (has("i2")) {
           const a = g * arrive(t, ruleAsset);
           documentMark(ITEM_X[2] - 22, ITEM_Y - 28, 44, 56, { alpha: a, rows: 2 });
-          nameText(itemNames[2], ITEM_X[2], ITEM_Y + 60, { alpha: a, size: NOTE });
+          nameText(itemNames[2], ITEM_X[2], ITEM_Y + 60, {
+            alpha: a,
+            size: NOTE,
+            color: cur(2) ? P.ink : P.muted,
+            set: "items",
+          });
         }
         if (has("i3")) {
           const a = g * arrive(t, recovery);
@@ -103,7 +120,12 @@ export function firstShots(s, t, edge) {
             alpha: a,
             draw: { t, at: recovery },
           });
-          nameText(itemNames[3], ITEM_X[3], ITEM_Y + 60, { alpha: a, size: NOTE });
+          nameText(itemNames[3], ITEM_X[3], ITEM_Y + 60, {
+            alpha: a,
+            size: NOTE,
+            color: cur(3) ? P.ink : P.muted,
+            set: "items",
+          });
         }
         if (has("c0")) {
           const a = g * arrive(t, beforeComplete);
@@ -136,10 +158,10 @@ export function firstShots(s, t, edge) {
             [beforeComplete, test, ["c0"]],
             [test, monitor, ["i0"]],
             [monitor, ruleAsset, ["i0", "i1"]],
-            [ruleAsset, recovery, ["i1", "i2"]],
-            [recovery, mustLeave, ["i2", "i3"]],
-            [mustLeave, system, ["i3"]],
-            [system, edge(1), ["sys"]],
+            [ruleAsset, recovery, ["i0", "i1", "i2"]],
+            [recovery, mustLeave, ["i0", "i1", "i2", "i3"]],
+            [mustLeave, system, ["i0", "i1", "i2", "i3"]],
+            [system, edge(1), ["i0", "i1", "i2", "i3", "sys"]],
           ]
         : [
             [edge(0), high, ["k0"]],
@@ -147,10 +169,10 @@ export function firstShots(s, t, edge) {
             [repeated, beforeComplete, ["k0", "k1", "k2", "flow"]],
             [beforeComplete, mustLeave, ["c0"]],
             [mustLeave, test, ["k0", "k1", "k2", "flow"]],
-            [test, monitor, ["i0", "i1"]],
-            [monitor, ruleAsset, ["i1", "i2"]],
-            [ruleAsset, system, ["i2", "i3"]],
-            [system, edge(1), ["sys"]],
+            [test, monitor, ["i0"]],
+            [monitor, ruleAsset, ["i0", "i1"]],
+            [ruleAsset, system, ["i0", "i1", "i2", "i3"]],
+            [system, edge(1), ["i0", "i1", "i2", "i3", "sys"]],
           ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);
@@ -165,6 +187,7 @@ export function firstShots(s, t, edge) {
       fieldNames = [L("对象", "Subject"), L("版本", "Version"), L("环境", "Environment"), L("覆盖的日期", "Covered dates")],
       cx = 560,
       pAt = Math.max(rerun, passes - 1.4),
+      cur = (i) => t >= fields[i] && t < (fields[i + 1] ?? Infinity),
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
           lead = g * arrive(t, rerun),
@@ -194,7 +217,12 @@ export function firstShots(s, t, edge) {
           if (!has(k)) return;
           const a = g * arrive(t, fields[i]);
           line(1130, FIELD_Y[i], 1210, FIELD_Y[i], { color: P.evidence, width: WEIGHT, alpha: a });
-          nameText(fieldNames[i], 1086, FIELD_Y[i], { align: "right", alpha: a });
+          nameText(fieldNames[i], 1086, FIELD_Y[i], {
+            align: "right",
+            alpha: a,
+            color: cur(i) ? P.ink : P.muted,
+            set: "fields",
+          });
         });
         if (has("recorded"))
           nameText(L("都有记录", "Recorded"), 1170, 802, { alpha: g * arrive(t, recorded), color: P.evidence });
@@ -205,9 +233,9 @@ export function firstShots(s, t, edge) {
         [passes, fields[0], ["card", "checks"]],
         [fields[0], fields[1], ["card", "f0"]],
         [fields[1], fields[2], ["card", "f0", "f1"]],
-        [fields[2], fields[3], ["card", "f1", "f2"]],
-        [fields[3], recorded, ["card", "f2", "f3"]],
-        [recorded, edge(2), ["card", "f3", "recorded"]],
+        [fields[2], fields[3], ["card", "f0", "f1", "f2"]],
+        [fields[3], recorded, ["card", "f0", "f1", "f2", "f3"]],
+        [recorded, edge(2), ["card", "f0", "f1", "f2", "f3", "recorded"]],
       ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);
@@ -232,6 +260,7 @@ export function firstShots(s, t, edge) {
         L("每项完成标准都满足", "Every completion criterion is met"),
         L("与说法相符的当前核验已经运行并通过", "Current verification matching the claim has run and passed"),
       ],
+      cur = (i) => t >= conds[i] && t < conds[i + 1],
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
           lead = g * arrive(t, complete);
@@ -250,6 +279,8 @@ export function firstShots(s, t, edge) {
             align: "left",
             alpha: g * arrive(t, conds[i]),
             size: NOTE,
+            color: cur(i) ? P.ink : P.muted,
+            set: "conditions",
           });
         });
       },
@@ -257,8 +288,8 @@ export function firstShots(s, t, edge) {
         [edge(2), allHold, ["head"]],
         [allHold, conds[0], ["head", "rule"]],
         [conds[0], conds[1], ["head", "c0"]],
-        [conds[1], conds[2], ["head", "c1"]],
-        [conds[2], edge(3), ["head", "c2"]],
+        [conds[1], conds[2], ["head", "c0", "c1"]],
+        [conds[2], edge(3), ["head", "c0", "c1", "c2"]],
       ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);
@@ -280,18 +311,27 @@ export function firstShots(s, t, edge) {
       qAt = cue(s, "需要人验收时", "where human acceptance is required"),
       x0 = COND.x0,
       w = COND.w,
+      ink = (from, to) => (t >= from && t < to ? P.ink : P.muted),
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
           lead = g * arrive(t, recorded);
         line(x0, 304, x0, 740, { color: P.line, width: WEIGHT, alpha: lead });
         line(x0, 304, x0 + w, 304, { color: P.line, width: WEIGHT, alpha: lead });
         if (has("c4"))
-          nameText(c4, x0 + 70, COND_Y[3], { align: "left", alpha: g * arrive(t, p[0]), size: NOTE });
+          nameText(c4, x0 + 70, COND_Y[3], {
+            align: "left",
+            alpha: g * arrive(t, p[0]),
+            size: NOTE,
+            color: ink(p[0], lifecycle),
+            set: "closing",
+          });
         if (has("c5"))
           nameText(L("达到了约定的生命周期状态", "The agreed lifecycle state is reached"), x0 + 70, COND_Y[4], {
             align: "left",
             alpha: g * arrive(t, lifecycle),
             size: NOTE,
+            color: ink(lifecycle, humanAccepted),
+            set: "closing",
           });
         if (has("c6q"))
           nameText(L("需要人验收时", "Where human acceptance is required"), x0 + 70, COND_Y[5] - 40, {
@@ -305,6 +345,8 @@ export function firstShots(s, t, edge) {
             align: "left",
             alpha: g * arrive(t, humanAccepted),
             size: NOTE,
+            color: ink(humanAccepted, Infinity),
+            set: "closing",
           });
         [3, 4, 5].forEach((i) => {
           if (!((i === 3 && has("c4")) || (i === 4 && has("c5")) || (i === 5 && has("c6")))) return;
@@ -318,8 +360,8 @@ export function firstShots(s, t, edge) {
       shots = [
         [edge(3), lifecycle, ["c4"]],
         [lifecycle, qAt, ["c4", "c5"]],
-        [qAt, humanAccepted, ["c5", "c6q"]],
-        [humanAccepted, edge(4), ["c5", "c6q", "c6"]],
+        [qAt, humanAccepted, ["c4", "c5", "c6q"]],
+        [humanAccepted, edge(4), ["c4", "c5", "c6q", "c6"]],
       ];
     shots.forEach(([from, to, keys]) => {
       const g = shot(t, from, to);
