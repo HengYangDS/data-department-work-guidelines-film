@@ -16,20 +16,22 @@
       ticket). Done when the run reports `takes_generated` 0 and every thought settled on its
       landed take. (2026-12-28: ticket 70181 exit 0; zh and en `takes_generated` 0, every thought
       settled on the first take.)
-- [ ] 1.4 Light stages run fresh: `compose-picture`, `check`, `select`, `assemble`, `check-sound`,
+- [x] 1.4 Light stages run fresh: `compose-picture`, `check`, `select`, `assemble`, `check-sound`,
       `stage-picture`, `stage-picture-uncaptioned`, `prove-captions`, `entry`, `player-check-cover`,
-      `validate-picture`, `validate-picture-uncaptioned`, both editions. Done when each ends 0.
+      both editions. Done when each ends 0. (2026-12-28: on commit `68dc817` after refreshing the
+      base to `303303d`; `filmkit plan` reports every light node fresh; the stages last re-ran on
+      the scene-26 arc fix.)
 - [ ] 1.5 Heavy stages run fresh under host tickets: `narrate`, `geometry-check`, `check-picture`,
-      `render-picture` (captioned and uncaptioned, both editions), `qualify-renderer`,
-      `compare-pictures`, `package-film`, `scan-film`. Done when `filmkit verify` reports every
-      node fresh and passed and every byte accounted for.
-- [ ] 1.6 The 13 `faint_during_speech` spots the geometry-check reported are fixed in the picture
+      `render-picture` (captioned and uncaptioned, both editions), `validate-picture`,
+      `validate-picture-uncaptioned`, `qualify-renderer`, `compare-pictures`, `package-film`,
+      `scan-film`. Done when `filmkit verify` reports every node fresh and passed and every byte
+      accounted for.
+- [x] 1.6 The 13 `faint_during_speech` spots the geometry-check reported are fixed in the picture
       sources' shot timing only (owner approved 2026-12-28 14:31; design Decision 7). Done when
       geometry-check reports 0 findings in both editions and check-picture passes. (2026-12-28:
-      eleven scene files edited; geometry-check 0 findings, zh 52290 frames, en 49260 frames; the
-      first check-picture refused scene 26's sync seats and racing tip, the widest arc's draw cue
-      is fixed, light stages recomposed, short frame-audit seats 0 and arc pace 820/869 px/s;
-      geometry-check and check-picture re-queued.)
+      eleven scene files in commit `68dc817`; geometry-check ticket 1725 exit 0, zh 52290 frames,
+      en 49260 frames, 0 findings; check-picture ticket 4971 exit 0, zh 52291 frames pass, en 49261
+      frames pass.)
 
 ## 2. Review
 
