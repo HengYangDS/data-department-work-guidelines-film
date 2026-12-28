@@ -68,6 +68,16 @@ layout; adopting another engine release; the ETHOS pin; the narration text, cast
    tip draws at 820 px/s (zh) and 869 px/s (en), under the 900 px/s line at which a mark races,
    and the arcs are named within 0.6 s of becoming firm. Verified by the geometry-check (0
    findings in both editions) and by check-picture (0 gated findings).
+8. **Spoken lists keep every named item (owner approved 2026-12-28, "修列表并重跑").** Round 0's
+   reviewers found the redrawn sentence-shot grammar replaced list items: each name left on the
+   next word, so a spoken list was never whole (zh 39 material findings F01–F39, en EN-01 and
+   EN-02). `content/review/prompt.md` rejects such a list and the `film-production` requirement
+   "Every text at rest stays legible" holds the items already named. The picture sources now keep
+   every item of a spoken list at full contrast from the word that names it until the list's stage
+   cut, when the list leaves whole; the item being spoken is set apart by its own colour, not by
+   dimming the others; a list longer than a frame's names hold is cut at a thought boundary into
+   stages that each leave whole; each list's names declare `set`, so filmkit's list gate measures
+   them. No script, voice, mark or name changes.
 
 ## Risks / Trade-offs
 

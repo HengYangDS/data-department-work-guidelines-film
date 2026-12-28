@@ -21,6 +21,10 @@ review binds the `v2.1.0` media and composition. The film cannot be released as 
   17, 26, 27, 28, with 05 twice; en: scenes 02, 05, 14, 17) are fixed in the picture sources' shot
   timing only: each affected shot cuts, or its first bright mark arrives, on the word that names
   it. The owner approved the fix on 2026-12-28 14:31. No script, voice, mark or name changes.
+- Round 0's independent review found the redrawn picture replaced the items of a spoken list (zh
+  39 material findings, en 2). The picture sources are fixed so a spoken list keeps every named
+  item at full contrast until its stage cut and leaves whole, and declares its `set` for filmkit's
+  list gate; the owner approved the fix on 2026-12-28. No script, voice, mark or name changes.
 - A new review round binds the rebuilt media and the redrawn composition, and the film-media gate
   verifies it.
 - The edition is delivered (`filmkit deliver`) to `~/Movies/ddwg-introduction-film`, its release
@@ -45,8 +49,10 @@ No spec delta: the film's contracts (`film-production`, `film-publication`, `fil
 ## Impact
 
 - `VERSION`, `CHANGELOG.md`, `README.md`, `content/release.json` (written by `filmkit release`),
-  `content/source-manifest.json` (the commit pin only), and the eleven picture scene files whose
-  shot timing moves (scenes 02, 03, 05, 07, 09, 14, 17, 26, 27, 28).
+  `content/source-manifest.json` (the commit pin only), the eleven picture scene files whose
+  shot timing moved (scenes 02, 03, 05, 07, 09, 14, 17, 26, 27, 28), and the picture scene files
+  whose spoken lists change.
 - Generated output under `build/` only; the tracked tree holds sources and the release record.
-- Out of scope: any change to the script, voice, declared chapters or the picture's marks, names
-  and layout; another engine release; the ETHOS pin, which the rebind Changes carry.
+- Out of scope: any change to the script, voice, declared chapters or the picture's marks and
+  names (their placement follows the list fix where a list must show its items together); another
+  engine release; the ETHOS pin, which the rebind Changes carry.
