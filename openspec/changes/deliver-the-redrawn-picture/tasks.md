@@ -45,7 +45,9 @@
       ticket 43819 exit 0, zh 52291 frames pass, en 49261 frames pass, both list gates empty;
       geometry-check 0 findings; render-picture ticket 35654, render-picture-uncaptioned 76338,
       qualify-renderer 72798, package-film 7286, scan-film 58412 all exit 0; verify pass 17,718
-      hashed; plan all fresh.)
+      hashed; plan all fresh. Round 1 en: the same repair on the en paths of 16 more sentence
+      lists, commit `ebb6281`, check-picture ticket 27062 exit 0, both list gates empty; the heavy
+      stages await the rebuild.)
 
 ## 2. Review
 
