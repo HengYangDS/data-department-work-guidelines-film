@@ -22,7 +22,7 @@ import { ramp } from "filmkit/timing/easing.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, L, word, wordLines } from "../../wording.js";
 import { illustrative } from "../../framing/chapters.js";
 import { shot } from "../../timing/shots.js";
 import { flowingSince, periodTicks, scaleMark } from "./marks.js";
@@ -50,14 +50,14 @@ export function firstShots(s, t, edge) {
         if (has("period")) {
           line(420, PERIOD.y, 1500, PERIOD.y, { color: P.line, width: WEIGHT, alpha: lead });
           periodTicks(PERIOD.from, PERIOD.to, PERIOD.y, { alpha: lead });
-          nameText(L("这一时期", "The period"), (PERIOD.from + PERIOD.to) / 2, 648, { alpha: lead });
+          nameText(word("scenes.f26.first.01"), (PERIOD.from + PERIOD.to) / 2, 648, { alpha: lead });
         }
         if (has("work")) {
           const r = g * arrive(t, researcher);
           personMark(560, 430, { alpha: r });
-          nameText(L("研究员", "The researcher"), 560, 498, { alpha: r });
+          nameText(word("scenes.f06.scene.01"), 560, 498, { alpha: r });
           [790, 860, 930, 1000].forEach((x) => documentMark(x - 24, 520, 48, 60, { alpha: r, rows: 2 }));
-          nameText(L("研究员的工作", "The researcher’s work"), 895, 482, { alpha: r });
+          nameText(word("scenes.f26.first.02"), 895, 482, { alpha: r });
         }
         if (has("assessed")) {
           const a = g * arrive(t, assessed);
@@ -69,7 +69,7 @@ export function firstShots(s, t, edge) {
             end: false,
           });
           balanceMark(1340, 450, { alpha: a });
-          nameText(L("接受评定", "Assessed"), 1340, 520, { alpha: a });
+          nameText(word("scenes.f26.first.03"), 1340, 520, { alpha: a });
           extensionTag(1460, 370, a);
         }
       },
@@ -87,20 +87,20 @@ export function firstShots(s, t, edge) {
   // S1 — grades (eight levels) and tiers (five) exist to help each member grow.
   {
     const [tierHelp] = ats(s, ["tier-help"]),
-      growAt = saidAt(s, "tier-help", L("成长", "grow")),
+      growAt = saidAt(s, "tier-help", word("scenes.f26.first.04")),
       draw = (g) => {
         const lead = g * arrive(t, tierHelp),
           span = GROW.bottom - GROW.top;
         scaleMark(GROW.grade, GROW.top, GROW.bottom, 8, { alpha: lead, tick: 14 });
         scaleMark(GROW.tier, GROW.top, GROW.bottom, 5, { alpha: lead, tick: 18 });
-        nameText(L("职级", "A grade"), GROW.grade, GROW.names, { alpha: lead, size: NOTE });
-        nameText(L("评定等级", "A tier"), GROW.tier, GROW.names, { alpha: lead, size: NOTE });
+        nameText(word("scenes.f26.first.05"), GROW.grade, GROW.names, { alpha: lead, size: NOTE });
+        nameText(word("scenes.f26.first.06"), GROW.tier, GROW.names, { alpha: lead, size: NOTE });
         [GROW.grade, GROW.tier].forEach((x, i) => {
           const qf = loopPhase(flowingSince(t, tierHelp) + i * 0.4, span);
           if (qf !== null)
             flowDot(x, GROW.bottom - qf * span, 6, qf, { color: P.evidence, alpha: lead }, span);
         });
-        nameText(L("帮助每位成员成长", "They help each member grow"), 960, 244, {
+        nameText(word("scenes.f26.first.07"), 960, 244, {
           alpha: g * arrive(t, growAt),
         });
       },
@@ -132,7 +132,7 @@ export function firstShots(s, t, edge) {
           draw: { t, at: i === 2 ? cut : reach + 0.3 * i },
         }),
       );
-      nameText(L("能够依靠其工作的范围", "The reach of work others can rely on"), REACH.x, REACH.whole, {
+      nameText(word("scenes.f26.first.08"), REACH.x, REACH.whole, {
         alpha: shown,
         size: NOTE,
         color: P.muted,
@@ -144,9 +144,9 @@ export function firstShots(s, t, edge) {
   {
     const [delivery, methods, growing] = ats(s, ["delivery", "methods", "growing"]),
       names = [
-        L("交付：可以依靠的结果", "Delivery"),
-        L("方法和机制：本人不在也能依靠", "Methods"),
-        L("培养别人：更多可依靠的人", "More people"),
+        word("scenes.f26.first.09"),
+        word("scenes.f26.first.10"),
+        word("scenes.f26.first.11"),
       ],
       g = shot(t, edge(3), edge(4));
     if (g > 0) {
@@ -177,17 +177,17 @@ export function firstShots(s, t, edge) {
           lead = g * arrive(t, sameQuestion),
           m = g * arrive(t, whoRelies);
         if (has("q"))
-          nameText(L("同一个问题", "One question"), 960, 330, { alpha: lead, size: NOTE, color: P.muted });
+          nameText(word("scenes.f26.first.12"), 960, 330, { alpha: lead, size: NOTE, color: P.muted });
         if (has("relies"))
-          nameText(L("现在谁能依靠这位成员做过的事", ["who can now rely on what the member did"]), 960, 404, {
+          nameText(en ? wordLines("scenes.f26.first.13") : word("scenes.f26.first.13"), 960, 404, {
             alpha: m,
           });
         if (has("member")) {
           personMark(760, 596, { alpha: m });
-          nameText(L("这位成员", "This member"), 760, 668, { alpha: m, size: NOTE });
+          nameText(word("scenes.f26.first.14"), 760, 668, { alpha: m, size: NOTE });
         }
         if (has("did"))
-          nameText(L("做过的事", "What the member did"), 1062, 668, { alpha: m, size: NOTE, color: P.muted });
+          nameText(word("scenes.f26.first.15"), 1062, 668, { alpha: m, size: NOTE, color: P.muted });
         if (has("member")) {
           pileMark(1010, 570, 104, 74, 3, { alpha: m });
           link(796, 560, 1010, 604, { width: WEIGHT, alpha: lead });

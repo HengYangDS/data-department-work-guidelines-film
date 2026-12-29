@@ -24,7 +24,7 @@ import { illustrative } from "../../framing/chapters.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, L, word } from "../../wording.js";
 import { mix, ramp } from "filmkit/timing/easing.js";
 import { shot } from "../../timing/shots.js";
 import { alpha, ats, widest } from "./parts.js";
@@ -42,10 +42,10 @@ export function firstShots(s, t, edge) {
       work = ats(s, ["research", "events", "validation", "cross-source"]),
       [distinguish, then, hindsight] = ats(s, ["distinguish", "then", "hindsight"]),
       workNames = [
-        L("历史研究", "Historical research"),
-        L("事件分析", "Event analysis"),
-        L("模型验证", "Model validation"),
-        L("跨来源比较", "Cross-source comparison"),
+        word("scenes.f12.first.01"),
+        word("scenes.f12.first.02"),
+        word("scenes.f12.first.03"),
+        word("scenes.f12.first.04"),
       ],
       x = THEN.decisions[1],
       [a, b] = LATER.window,
@@ -72,7 +72,7 @@ export function firstShots(s, t, edge) {
             draw: { t, at: distinguish },
             end: false,
           });
-          nameText(L("当时能够知道的", "What could have been known then"), (THEN.x0 + x) / 2, 252, {
+          nameText(word("scenes.f12.first.05"), (THEN.x0 + x) / 2, 252, {
             alpha: g * alpha(t, then),
           });
         }
@@ -94,7 +94,7 @@ export function firstShots(s, t, edge) {
             draw: { t, at: hindsight },
             end: false,
           });
-          nameText(L("事后才看得到的", "What is seen in hindsight"), peakX, nameY, {
+          nameText(word("scenes.f12.first.06"), peakX, nameY, {
             alpha: seen,
             color: P.unknown,
           });
@@ -145,19 +145,19 @@ export function firstShots(s, t, edge) {
         if (has("avail")) {
           const a = g * alpha(t, avail);
           line(1000, AXIS_Y - 18, 1000, AXIS_Y + 18, { color: P.evidence, width: WEIGHT, alpha: a });
-          nameText(L("可得时间", "Availability time"), 1000, AXIS_Y + 50, { alpha: a, color: P.evidence });
+          nameText(word("scenes.f12.first.07"), 1000, AXIS_Y + 50, { alpha: a, color: P.evidence });
         }
         if (has("value")) {
           const a = g * alpha(t, value);
           factMark(560, 420, { alpha: a });
-          nameText(L("一个数值", "A value"), 560, 350, { alpha: a });
+          nameText(word("scenes.f12.first.08"), 560, 350, { alpha: a });
         }
         if (has("relevant")) {
           const a = g * alpha(t, relevant);
           link(596, 420, 924, 420, { color: P.evidence, width: WEIGHT, alpha: a, draw: { t, at: relevant } });
           personMark(974, 430, { alpha: a });
           tableMark(1020, 398, 52, 40, { alpha: a, rows: 2, cols: 2 });
-          nameText(L("相关的人或系统", "The relevant user or system"), 1004, 350, { alpha: a });
+          nameText(word("scenes.f12.first.09"), 1004, 350, { alpha: a });
           link(1000, 470, 1000, AXIS_Y - 22, {
             color: P.evidence,
             width: WEIGHT,
@@ -170,7 +170,7 @@ export function firstShots(s, t, edge) {
           const a = g * alpha(t, queried);
           line(1440, AXIS_Y - 18, 1440, AXIS_Y + 18, { color: P.muted, width: WEIGHT, alpha: a });
           cross(1440, AXIS_Y - 52, 26, { alpha: g * later(t, queried, 0.4), width: WEIGHT });
-          nameText(L("后来有人查询它的时间", "When someone later queried it"), 1440, AXIS_Y + 50, {
+          nameText(word("scenes.f12.first.10"), 1440, AXIS_Y + 50, {
             alpha: a,
           });
         }
@@ -189,10 +189,10 @@ export function firstShots(s, t, edge) {
   {
     const c = chartOf({ x0: 660, x1: 1300, axis: 524, cy: 428, sy: 0.52 }),
       BIAS = [
-        L("样本选择", "Sample selection"),
-        L("主体变更", "Entity changes"),
-        L("交易日历", "Trading calendars"),
-        L("存续状态", "Survival status"),
+        word("scenes.f12.first.11"),
+        word("scenes.f12.first.12"),
+        word("scenes.f12.first.13"),
+        word("scenes.f12.first.14"),
       ],
       BIAS_X = [555, 825, 1095, 1365],
       BIAS_Y = 272,
@@ -204,11 +204,8 @@ export function firstShots(s, t, edge) {
         "explain",
       ]),
       biasAt = BIAS.map((_, k) => four + 0.4 * k),
-      revName = L("修订、回填和重述", "Revisions, backfills, restatements"),
-      effName = L(
-        "缺失、延迟、冲突和异常的影响",
-        "The effect of missingness, delay, conflict and anomalies",
-      ),
+      revName = word("scenes.f12.first.15"),
+      effName = word("scenes.f12.first.16"),
       [a, b] = c.window,
       draw = (g, keys) => {
         if (keys.includes("R")) {
@@ -237,9 +234,9 @@ export function firstShots(s, t, edge) {
       const g = shot(t, four, edge(3));
       if (g > 0) {
         const h = g * alpha(t, four);
-        nameText(L("四种偏差", "Four sources of bias"), 960, BIAS_Y - 60, { alpha: h });
+        nameText(word("scenes.f12.first.17"), 960, BIAS_Y - 60, { alpha: h });
         if (en) {
-          const px = 960 + widest(L("四种偏差", "Four sources of bias")) / 2 + 40;
+          const px = 960 + widest(word("scenes.f12.first.17")) / 2 + 40;
           documentMark(px, BIAS_Y - 76, 24, 32, { alpha: h, rows: 2 });
           nameText(PAGES[2][1], px + 40, BIAS_Y - 60, { align: "left", alpha: h, size: NOTE });
         }

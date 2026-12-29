@@ -22,7 +22,7 @@ import { box, labelSize, line } from "filmkit/drawing/strokes.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { LEADING, nameText } from "../../naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, word, wordLines } from "../../wording.js";
 import { at } from "../../timing/anchors.js";
 import { cue } from "../../timing/cues.js";
 import { scenes } from "filmkit/scenes/registry.js";
@@ -45,15 +45,12 @@ function factsShot(s, t, leave) {
 
 /* S1 · 应当优先采用原始记录和可以重复的观察，并带上来源、时间、对象和范围。 The force of the rule with the record's
  * name, then the record on its own, its tags two at a time on their rail as the sentence says them. */
-const PRIMARY = L(
-    "原始记录和可以重复的观察",
-    "Primary records and repeatable observations",
-  ),
+const PRIMARY = word("scenes.f04.scene.01"),
   TAGS = [
-    L("来源", "Source"),
-    L("时间", "Time"),
-    L("对象", "Subject"),
-    L("范围", "Scope"),
+    word("scenes.f04.scene.02"),
+    word("scenes.f04.scene.03"),
+    word("scenes.f04.scene.04"),
+    word("scenes.f04.scene.05"),
   ],
   TAG_X = [760, 1160],
   TAG_Y = 600,
@@ -143,11 +140,11 @@ function analysisShot(s, t, enter, leave) {
     a = arrive(t, analysis),
     b = arrive(t, trace);
   documentMark(760, 350, 80, 104, { alpha: a, rows: 2 });
-  nameText(L("分析和正式记录", "Analysis and formal records"), 800, 505, {
+  nameText(word("scenes.f04.scene.06"), 800, 505, {
     alpha: a,
   });
   tableMark(1160, 374, 90, 60, { alpha: b, rows: 2, cols: 3 });
-  nameText(L("原始依据", "Their original basis"), 1205, 505, { alpha: b });
+  nameText(word("scenes.f04.scene.07"), 1205, 505, { alpha: b });
   link(844, 402, 1156, 402, {
     color: P.line,
     width: WEIGHT,
@@ -155,7 +152,7 @@ function analysisShot(s, t, enter, leave) {
     draw: { t, at: trace },
   });
   ruleRow(
-    L("追溯到原始依据", "Trace back to their original basis"),
+    word("scenes.f04.scene.08"),
     960,
     600,
     b,
@@ -170,11 +167,11 @@ function analysisShot(s, t, enter, leave) {
  * their words to the sentence's cut, the one being spoken in ink; leads, and verified facts refused, stand under them. */
 const LEAD = { x: 960, w: 360, h: 56, top: 350, pitch: 66 },
   LEADS = [
-    L("转述", "Secondhand accounts"),
-    L("缓存", "Caches"),
-    L("派生视图", "Generated views"),
-    L("智能体的输出", "Agent output"),
-    L("记忆", "Memory"),
+    word("scenes.f04.scene.09"),
+    word("scenes.f04.scene.10"),
+    word("scenes.f04.scene.11"),
+    word("scenes.f04.scene.12"),
+    word("scenes.f04.scene.13"),
   ];
 function leadsShot(s, t, from, to) {
   if (!shot(t, from, to)) return;
@@ -197,11 +194,11 @@ function leadsShot(s, t, from, to) {
       set: "leads",
     });
   });
-  nameText(L("线索", "Leads"), 960, 686, {
+  nameText(word("scenes.f04.scene.14"), 960, 686, {
     alpha: arrive(t, lead),
     size: LABEL,
   });
-  ruleRow(L("核实过的事实", "Verified facts"), 960, 754, arrive(t, notVerified), {
+  ruleRow(word("scenes.f04.scene.15"), 960, 754, arrive(t, notVerified), {
     kind: "refused",
     size: 26,
   });
@@ -226,7 +223,7 @@ function authorityShot(s, t, from, to) {
     });
   if (shot(t, falseTrue, to)) {
     ruleRow(
-      L("让错误的事实变成真的", "Make a false fact true"),
+      word("scenes.f04.scene.16"),
       960,
       450,
       arrive(t, falseTrue),
@@ -236,7 +233,7 @@ function authorityShot(s, t, from, to) {
       },
     );
     ruleRow(
-      L("授予行动的权限", "Grant permission to act"),
+      word("scenes.f04.scene.17"),
       960,
       560,
       arrive(t, noPermission),
@@ -256,31 +253,31 @@ function conflictShot(s, t, from, to) {
       "no-alter",
       "no-silent",
     ]),
-    conflictAt = saidAt(s, "conflicts", L("冲突", "conflicts")),
-    factsAt = saidAt(s, "conflicts", L("核实过的事实", "verified facts"));
+    conflictAt = saidAt(s, "conflicts", word("scenes.f04.scene.18")),
+    factsAt = saidAt(s, "conflicts", word("scenes.f04.scene.19"));
   if (shot(t, from, report)) {
     tile(
-      L("经授权的要求", "An authorized request"),
+      word("scenes.f04.scene.20"),
       620,
       420,
       360,
       arrive(t, from),
     );
     tile(
-      L("核实过的事实", "Verified facts"),
+      word("scenes.f04.scene.15"),
       1300,
       420,
       360,
       arrive(t, factsAt),
     );
-    nameText(L("冲突", "Conflicts"), 960, 420, {
+    nameText(word("scenes.f04.scene.21"), 960, 420, {
       color: P.unknown,
       alpha: arrive(t, conflictAt),
     });
   }
   if (shot(t, report, noAlter))
     ruleRow(
-      L("报告冲突和它的影响", "The conflict and its impact must be reported"),
+      word("scenes.f04.scene.22"),
       960,
       470,
       arrive(t, report),
@@ -291,25 +288,22 @@ function conflictShot(s, t, from, to) {
     );
   if (shot(t, noAlter, noSilent))
     ruleRow(
-      L("改动记录", "The record must not be altered"),
+      word("scenes.f04.scene.23"),
       960,
       470,
       arrive(t, noAlter),
       {
-        kind: L("refused", "must"),
+        kind: word("scenes.f04.scene.24"),
         size: 26,
       },
     );
   if (shot(t, noSilent, to))
     ruleRow(
-      L("默默地当作一方压过了另一方", [
-        "No one may silently act as if either",
-        "authority had overridden the other",
-      ]),
+      en ? wordLines("scenes.f04.scene.25") : word("scenes.f04.scene.25"),
       960,
       470,
       arrive(t, noSilent),
-      { kind: L("refused", "must"), size: 26 },
+      { kind: word("scenes.f04.scene.24"), size: 26 },
     );
 }
 
@@ -320,9 +314,9 @@ const NEED_X = [620, 960, 1300],
   NEED_RAIL_Y = 728,
   NEED_NAME_Y = 766,
   NEEDS = [
-    L("更正之前的快照", "The earlier snapshot"),
-    L("它的可得时间", "Its availability time"),
-    L("更正记录", "The correction history"),
+    word("scenes.f04.scene.26"),
+    word("scenes.f04.scene.27"),
+    word("scenes.f04.scene.28"),
   ];
 function knowableShot(s, t, from, to) {
   const [cannot, needs, snapshot, avail, history] = ids(s, [
@@ -339,11 +333,11 @@ function knowableShot(s, t, from, to) {
       on: 1,
       dashed: 1,
     });
-    nameText(L("结果", "The result"), 1230, 560, { alpha: arrive(t, from) });
+    nameText(word("scenes.f04.scene.29"), 1230, 560, { alpha: arrive(t, from) });
   }
   if (shot(t, cannot, needs))
     ruleRow(
-      L("确立当时能够知道什么", "Establish what was knowable then"),
+      word("scenes.f04.scene.30"),
       960,
       470,
       arrive(t, cannot),
@@ -371,7 +365,7 @@ function knowableShot(s, t, from, to) {
     }
     if (gloss)
       nameText(
-        L("从何时起可以获得", "when it became accessible"),
+        word("scenes.f04.scene.31"),
         NEED_X[1],
         NEED_NAME_Y + labelSize(NOTE) * LEADING,
         { color: P.muted, alpha: arrive(t, avail), size: NOTE },

@@ -21,7 +21,7 @@ import { box, dot, line, measure } from "filmkit/drawing/strokes.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, L, word, wordLines } from "../../wording.js";
 import { shot } from "../../timing/shots.js";
 import { turning } from "../f26/marks.js";
 import { ats, inkRecord, refusedInk } from "./parts.js";
@@ -43,16 +43,16 @@ export function secondShots(s, t, edge) {
     const [confirms, told, together] = ats(s, ["confirms", "told", "together"]),
       at2 = (id, word) => saidAt(s, id, word),
       cards = [
-        [L("所依据的记录", "The records it rests on"), at2("told", L("记录", "records")), "rec"],
-        [L("评定等级", "The tier"), at2("confirms", L("评定等级", "the tier")), "tier"],
-        [L("下一步", "The next step"), at2("together", L("下一步", "next step")), "next"],
+        [word("scenes.f28.second.01"), at2("told", word("scenes.f28.second.02")), "rec"],
+        [word("scenes.f28.second.03"), at2("confirms", word("scenes.f28.second.04")), "tier"],
+        [word("scenes.f28.second.05"), at2("together", word("scenes.f28.second.06")), "next"],
       ],
       widths = cards.map(([name]) => measure(name, NOTE) + 2 * ROW.pad),
       total = widths.reduce((a, b) => a + b, 0) + ROW.gap * (cards.length - 1),
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
           o = g * arrive(t, confirms),
-          m = g * arrive(t, at2("told", L("本人", "member")));
+          m = g * arrive(t, at2("told", word("scenes.f28.second.07")));
         if (has("owner") && has("member"))
           link(TELL.owner, TELL.way, TELL.member, TELL.way, {
             color: P.authority,
@@ -62,11 +62,11 @@ export function secondShots(s, t, edge) {
           });
         if (has("owner")) {
           personMark(TELL.owner, TELL.row, { color: P.authority, alpha: o });
-          nameText(L("决策负责人", "The decision owner"), TELL.owner, TELL.names, { alpha: o });
+          nameText(word("scenes.f25.second.11"), TELL.owner, TELL.names, { alpha: o });
         }
         if (has("member")) {
           personMark(TELL.member, TELL.row, { alpha: m });
-          nameText(L("本人", "The member"), TELL.member, TELL.names, { alpha: m });
+          nameText(word("scenes.f28.second.08"), TELL.member, TELL.names, { alpha: m });
         }
         cards.reduce((x, [name, when, key], i) => {
           if (has(key))
@@ -102,11 +102,11 @@ export function secondShots(s, t, edge) {
         "record",
       ]),
       who = [
-        L("本人", "The member"),
-        L("评定人", "The assessors"),
-        L("决策负责人", "The decision owner"),
+        word("scenes.f28.second.08"),
+        word("scenes.f28.second.09"),
+        word("scenes.f25.second.11"),
       ],
-      tagNames = [L("时期", "Its period"), L("范围", "Scope"), L("记录", "Record")],
+      tagNames = [word("scenes.f28.second.10"), word("scenes.f04.scene.05"), word("scenes.f28.second.11")],
       leftRefusal = 700,
       middleRefusal = L(960, 1015),
       rightRefusal = L(1250, 1300),
@@ -139,7 +139,7 @@ export function secondShots(s, t, edge) {
       box(leftRefusal - 55, 655, 110, 60, { stroke: P.ink, width: WEIGHT, alpha: n, radius: 4 });
       line(leftRefusal - 37, 675, leftRefusal + 37, 675, { color: P.ink, width: WEIGHT, alpha: n });
       line(leftRefusal - 37, 695, leftRefusal + 11, 695, { color: P.ink, width: WEIGHT, alpha: n });
-      refusedInk(L("连同姓名公布", "Published with a name"), leftRefusal, 755, {
+      refusedInk(word("scenes.f28.second.12"), leftRefusal, 755, {
         alpha: n,
         size: NOTE,
         color: curRef1 ? P.ink : P.muted,
@@ -161,20 +161,20 @@ export function secondShots(s, t, edge) {
         dot(ax, ay, 4, { color: P.ink, alpha: f });
       }
       refusedInk(
-        L("放进智能体读取的文件", ["Placed in a file", "an Agent reads"]),
+        en ? wordLines("scenes.f28.second.13") : word("scenes.f28.second.13"),
         rightRefusal,
         L(755, 739),
         { alpha: f, size: NOTE, color: curRef2 ? P.ink : P.muted, set: "refusals" },
       );
       gearMark(middleRefusal, 685, 24, { alpha: g2, turn: turning(t, auto) });
-      refusedInk(L("自动计算", "Computed automatically"), middleRefusal, 755, {
+      refusedInk(word("scenes.f28.second.14"), middleRefusal, 755, {
         alpha: g2,
         size: NOTE,
         color: curRef3 ? P.ink : P.muted,
         set: "refusals",
       });
       force("must", 1016, 515, 26, c);
-      nameText(L("引用时，必须连同", "Must be cited with"), 1036, 515, {
+      nameText(word("scenes.f28.second.15"), 1036, 515, {
         align: "left",
         alpha: c,
         size: NOTE,
@@ -203,10 +203,10 @@ export function secondShots(s, t, edge) {
       gear = 1150,
       iy = Y - 120,
       mid = (page - 22 + gear + 26) / 2,
-      must = L("必须借助案例和机制调查", "Must be investigated"),
-      mAt = saidAt(s, "anomaly", L("必须", "must")),
-      cAt = saidAt(s, "anomaly", L("案例", "cases")),
-      gAt = saidAt(s, "anomaly", L("机制", "mechanisms")),
+      must = word("scenes.f28.second.16"),
+      mAt = saidAt(s, "anomaly", word("scenes.f28.second.17")),
+      cAt = saidAt(s, "anomaly", word("scenes.f28.second.18")),
+      gAt = saidAt(s, "anomaly", word("scenes.f28.second.19")),
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
           a = g * Math.max(arrive(t, anomaly), arrive(t, edge(5))),
@@ -217,12 +217,12 @@ export function secondShots(s, t, edge) {
         if (has("metric")) {
           line(510, Y, 1410, Y, { color: P.line, width: WEIGHT, alpha: a });
           for (const x of [510, 1410]) line(x, Y - 10, x, Y + 10, { color: P.line, width: WEIGHT, alpha: a });
-          nameText(L("指标", "A metric"), 1410, Y + 36, { align: "right", alpha: a, size: NOTE });
+          nameText(word("scenes.f28.second.20"), 1410, Y + 36, { align: "right", alpha: a, size: NOTE });
         }
         if (has("anomaly")) {
           line(AX, Y - 4, AX, Y - 106, { color: P.unknown, width: WEIGHT, alpha: a });
           dot(AX, Y - 120, 14, { color: P.unknown, alpha: a });
-          nameText(L("异常", "An anomaly"), AX, Y - 180, { alpha: a, size: NOTE });
+          nameText(word("scenes.f28.second.21"), AX, Y - 180, { alpha: a, size: NOTE });
         }
         if (has("must")) {
           link(AX + 18, iy, page - 30, iy, {
@@ -235,7 +235,7 @@ export function secondShots(s, t, edge) {
         }
         if (has("cases")) {
           documentMark(page - 22, iy - 28, 44, 56, { alpha: c, rows: 3 });
-          nameText(L("案例", "Cases"), page, iy + 60, { alpha: c, size: NOTE });
+          nameText(word("scenes.f28.second.22"), page, iy + 60, { alpha: c, size: NOTE });
         }
         if (has("mechs")) {
           gearMark(gear, iy, 26, {
@@ -243,11 +243,11 @@ export function secondShots(s, t, edge) {
             turn: turning(t, gAt, { from: Math.PI / 8, by: Math.PI / 4 }),
           });
           link(page + 30, iy, gear - 41, iy, { width: WEIGHT, alpha: gg, draw: { t, at: gAt } });
-          nameText(L("机制", "Mechanisms"), gear, iy + 60, { alpha: gg, size: NOTE });
+          nameText(word("scenes.f28.second.23"), gear, iy + 60, { alpha: gg, size: NOTE });
         }
         if (has("refused")) {
           link(AX, Y + 8, AX, Y + 100, { width: WEIGHT, alpha: e, draw: { t, at: equated } });
-          refusedInk(L("直接等同于个人表现", "Equated directly with individual performance"), AX, Y + 130, {
+          refusedInk(word("scenes.f28.second.24"), AX, Y + 130, {
             alpha: e,
             size: NOTE,
           });

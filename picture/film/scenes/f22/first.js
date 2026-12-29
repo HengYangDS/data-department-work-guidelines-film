@@ -19,7 +19,7 @@ import { line, measure } from "filmkit/drawing/strokes.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L } from "filmkit/timeline.js";
+import { L, word, wordLines } from "../../wording.js";
 import { cue } from "../../timing/cues.js";
 import { shot } from "../../timing/shots.js";
 import { CROSS_S, ats, bracket, widest } from "./parts.js";
@@ -59,19 +59,8 @@ export function firstShots(s, t, edge) {
         "unproved",
       ]),
       answer = cue(s, "都必须回答", "must answer"),
-      title = L("每个完成的说法", "Every completion claim"),
-      names = L(
-        ["说的是什么", "对象和版本", "何时", "由谁", "用什么方法", "覆盖了什么", "什么没有证明"],
-        [
-          "What is claimed",
-          "Subject and version",
-          "Verified when",
-          "By whom",
-          "By what method",
-          "Covering what",
-          "Leaving what unproved",
-        ],
-      ),
+      title = word("scenes.f22.first.01"),
+      names = wordLines("scenes.f22.first.02"),
       g = shot(t, edge(0), edge(1));
     if (g > 0) {
       const lead = g * arrive(t, claim),
@@ -122,8 +111,8 @@ export function firstShots(s, t, edge) {
   // evidence reaches, with the must bar; the wording inflated, a bracket refused in ink.
   {
     const [short, narrow, inflate] = ats(s, ["short", "narrow", "inflate"]),
-      rule = L("必须收窄说法", "The claim must be narrowed"),
-      inflated = L("抬高措辞", "The wording inflated"),
+      rule = word("scenes.f22.first.03"),
+      inflated = word("scenes.f22.first.04"),
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
           lead = g * arrive(t, short),
@@ -136,7 +125,7 @@ export function firstShots(s, t, edge) {
         extensionTag(D.x1, 286, lead);
         if (has("short")) {
           line(GAP[0], 484, GAP[1], 484, { color: P.ink, width: WEIGHT, alpha: lead });
-          nameText(L("证据不够", "Evidence is missing"), MIDX, 526, { color: P.unknown, alpha: lead });
+          nameText(word("scenes.f22.first.05"), MIDX, 526, { color: P.unknown, alpha: lead });
         }
         if (has("narrow")) {
           bracket(D.x0, GAP[0] - 12, 720, { color: P.ink, width: WEIGHT, alpha: n });

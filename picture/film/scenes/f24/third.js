@@ -21,7 +21,7 @@ import { box, line, measure } from "filmkit/drawing/strokes.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, L, word, wordLines } from "../../wording.js";
 import { cue } from "../../timing/cues.js";
 import { clamp, mix, ramp } from "filmkit/timing/easing.js";
 import { voiceTime } from "filmkit/timing/pauses.js";
@@ -45,19 +45,16 @@ export function thirdShots(s, t, edge) {
       details = en ? null : ats(s, ["details"])[0],
       y = ADM.y,
       { kx, gx, bw, list, bar, gate } = ADM,
-      kindsText = L(
-        "规则、模板、工具、智能体工作流或平台机制",
-        "A rule, template, tool, Agent workflow or platform mechanism",
-      ),
+      kindsText = word("scenes.f24.third.01"),
       groundNames = [
-        L("已观察到的问题", "An observed problem"),
-        L("有依据的实质风险", "A substantiated material risk"),
-        L("适用的义务", "An applicable obligation"),
+        word("scenes.f24.third.02"),
+        word("scenes.f24.third.03"),
+        word("scenes.f24.third.04"),
       ],
       needNames = [
-        L("有边界的试行", "A bounded trial"),
-        L("负责人", "A responsible owner"),
-        L("净收益的证据", "Evidence of net benefit"),
+        word("scenes.f24.third.05"),
+        word("scenes.f24.third.06"),
+        word("scenes.f24.third.07"),
       ],
       order = ["g0", "g1", "g2", "n0", "n1", "n2"],
       when = { g0: grounds[0], g1: grounds[1], g2: grounds[2], n0: needs[0], n1: needs[1], n2: needs[2] },
@@ -136,7 +133,7 @@ export function thirdShots(s, t, edge) {
         if (has("est")) {
           const a = g * arrive(t, establish);
           force("must", bar, GROUND_Y[1], 120, a);
-          nameText(L("必须先确立", "Only once established"), bar + 24, GROUND_Y[1], {
+          nameText(word("scenes.f24.third.08"), bar + 24, GROUND_Y[1], {
             align: "left",
             alpha: a,
             size: NOTE,
@@ -145,12 +142,12 @@ export function thirdShots(s, t, edge) {
         if (has("req")) {
           const a = g * arrive(t, require);
           force("must", bar, NEED_Y[1], 120, a);
-          nameText(L("并要求", "Also required"), bar + 24, NEED_Y[1], { align: "left", alpha: a, size: NOTE });
+          nameText(word("scenes.f24.third.09"), bar + 24, NEED_Y[1], { align: "left", alpha: a, size: NOTE });
         }
         if (has("details")) {
           const d = g * (en ? completes(t, require, 0.25) : arrive(t, details));
           documentMark(gx + L(140, 60), 640, 60, 76, { alpha: d, rows: 3 });
-          nameText(L("见原文", "Practice and Evolution"), gx + L(170, 90), 756, { alpha: d, size: NOTE });
+          nameText(word("scenes.f24.third.10"), gx + L(170, 90), 756, { alpha: d, size: NOTE });
         }
       },
       shots = en
@@ -201,7 +198,7 @@ export function thirdShots(s, t, edge) {
           lead = g * arrive(t, safeguards);
         if (has("guard")) {
           force("must", 770, gy, 64, lead);
-          tile(L("必要的防护", "Necessary safeguards"), 960, gy, 320, lead, { edge: P.ink });
+          tile(word("scenes.f24.third.11"), 960, gy, 320, lead, { edge: P.ink });
         }
         if (has("wait")) {
           const w = g * arrive(t, wait);
@@ -211,14 +208,14 @@ export function thirdShots(s, t, edge) {
           link(1120, gy, incident, ly - 20, { route: "hv", width: WEIGHT, alpha: w, draw: { t, at: wait } });
           cross(incident, (gy + ly - 20) / 2 + 10, 22, { alpha: g * later(t, wait, 0.4), width: WEIGHT });
           nameText(
-            L("等出了事或做法准入之后才加", "Wait for an incident or for practice admission"),
+            word("scenes.f24.third.12"),
             incident - 34,
             L(476, 482),
             { align: "right", alpha: w, size: NOTE, color: P.muted },
           );
         }
         if (has("authorityName"))
-          nameText(L("在现有权限内落实", "Within existing authority"), 960, ly + 34, {
+          nameText(word("scenes.f24.third.13"), 960, ly + 34, {
             alpha: g * arrive(t, authAt),
             size: NOTE,
             color: P.muted,
@@ -229,7 +226,7 @@ export function thirdShots(s, t, edge) {
             alpha: tr,
             turn: clamp((voiceTime(t) - voiceTime(arriveAt(trialUse))) / 3) * (Math.PI / 2),
           });
-          nameText(L("试行", "The trial"), gx, row + 70, { alpha: tr });
+          nameText(word("scenes.f24.third.14"), gx, row + 70, { alpha: tr });
         }
         if (has("impl")) {
           const im = g * arrive(t, implementation);
@@ -285,10 +282,10 @@ export function thirdShots(s, t, edge) {
     const [oldRule, retire] = ats(s, ["old-rule", "retire"]),
       four = ats(s, ["lost", "no-user", "duplicates", "costs"]),
       names = [
-        L("失去对象", "Has lost its subject"),
-        L("没有人用", "Has no user"),
-        L("与权威来源重复", "Duplicates a source of truth"),
-        L("得不偿失", ["Costs more", "than it returns"]),
+        word("scenes.f24.third.15"),
+        word("scenes.f24.third.16"),
+        word("scenes.f24.third.17"),
+        en ? wordLines("scenes.f24.third.18") : word("scenes.f24.third.18"),
       ],
       cur = (i) => t >= four[i] && (i < 3 ? t < four[i + 1] : t < retire),
       draw = (g, keys) => {
@@ -297,7 +294,7 @@ export function thirdShots(s, t, edge) {
           gone = ramp(t, arriveAt(retire), 0.6);
         if (has("rule")) {
           documentMark(920, 335, 80, 100, { alpha: lead * mix(1, 0.62, gone), rows: 3 });
-          nameText(L("一条规则", "A rule"), 896, 385, { align: "right", alpha: lead });
+          nameText(word("scenes.f24.third.19"), 896, 385, { align: "right", alpha: lead });
         }
         if (has("rule") && (has("r0") || has("r1") || has("r2") || has("r3")))
           link(960, 439, 960, RETIRE_Y[1], {
@@ -315,7 +312,7 @@ export function thirdShots(s, t, edge) {
         });
         if (has("retire")) {
           const r = g * arrive(t, retire),
-            retireName = L("就应当废止", "Should be retired");
+            retireName = word("scenes.f24.third.20");
           force("should", 960 - measure(retireName, LABEL) / 2 - 24, L(695, 715), 36, r);
           nameText(retireName, 960, L(695, 715), { alpha: r });
         }

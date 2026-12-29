@@ -25,7 +25,7 @@ import { box, line, stroke } from "filmkit/drawing/strokes.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, L, word } from "../../wording.js";
 import { at } from "../../timing/anchors.js";
 import { cue } from "../../timing/cues.js";
 import { shot } from "../../timing/shots.js";
@@ -41,7 +41,7 @@ const CARD = chartOf({ x0: 750, x1: 1170, axis: 570, cy: 500, sy: 0.32 }),
   NAME_GAP = L(60, 20),
   PILE_Y = (FRONT[1] - 2 * PAGE.step + FRONT[1] + PAGE.h) / 2,
   NAME_RIGHT = FRONT[0] - 2 * PAGE.step - NAME_GAP,
-  THREE_NAME = L("三组必查事项", "Three groups of required checks");
+  THREE_NAME = word("scenes.f20.first.01");
 
 /* The three groups, three pages as one stroke: the two behind step up and left and stay closed, the front one open
  * with its rows. */
@@ -94,12 +94,12 @@ export function firstShots(s, t, edge) {
           line(CARD.x0, CARD.axis, CARD.x1, CARD.axis, { color: P.line, width: WEIGHT, alpha: lead });
           correction(CARD, lead, { published: 0.62 });
           extensionTag(1200, 406, lead);
-          nameText(L("比对结果", "The comparison"), 960, 632, { alpha: g * arrive(t, returns) });
+          nameText(word("scenes.f20.first.02"), 960, 632, { alpha: g * arrive(t, returns) });
         }
         if (has("researcher")) {
           const r = g * arrive(t, researcher);
           personMark(960, 330, { alpha: r });
-          nameText(L("研究员", "The researcher"), 920, 330, { align: "right", alpha: r });
+          nameText(word("scenes.f06.scene.01"), 920, 330, { align: "right", alpha: r });
           link(960, 362, 960, 422, {
             width: WEIGHT,
             alpha: g * arrive(t, actual),
@@ -111,7 +111,7 @@ export function firstShots(s, t, edge) {
           documentMark(880, 670, 70, 88, { alpha: m, rows: 3 });
           inkAgent(1050, 714, { alpha: m });
           link(1028, 714, 958, 714, { width: WEIGHT, alpha: m, end: false });
-          nameText(L("智能体的摘要", "The Agent's summary"), 965, 790, { alpha: m });
+          nameText(word("scenes.f20.first.03"), 965, 790, { alpha: m });
         }
         if (has("three")) {
           groupsMark(lead);
@@ -149,9 +149,9 @@ export function firstShots(s, t, edge) {
       among = cue(s, "包括", "Among them"),
       items = [among, evidence, approval],
       names = [
-        L("核验在当前版本上运行", "Verification ran on the current version"),
-        L("说法是否超出证据", "The claim stays inside its evidence"),
-        L("决策负责人的明确批准", "The decision owner's explicit approval"),
+        word("scenes.f20.first.04"),
+        word("scenes.f20.first.05"),
+        word("scenes.f20.first.06"),
       ],
       place = (i) => [SPINE_X, ROW_Y[i]],
       drop = (i, alpha) =>
@@ -201,7 +201,7 @@ export function firstShots(s, t, edge) {
             [rx, ry] = place(3);
           if (has("check2")) drop(3, Math.min(r, wayA));
           documentMark(rx + 40, ry - 20, 32, 40, { alpha: r, rows: 2 });
-          nameText(L("细目见原文", "In the guidelines"), rx + 90, ry, {
+          nameText(word("scenes.f20.first.07"), rx + 90, ry, {
             align: "left",
             alpha: r,
             color: P.muted,

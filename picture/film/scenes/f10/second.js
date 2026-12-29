@@ -24,7 +24,7 @@ import { illustrative } from "../../framing/chapters.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, L, word, wordLines } from "../../wording.js";
 import { ramp } from "filmkit/timing/easing.js";
 import { shot } from "../../timing/shots.js";
 import { at } from "../../timing/anchors.js";
@@ -52,16 +52,16 @@ export function secondShots(s, t, edge) {
       changes = at(s, "changes"),
       said = at(s, "said"),
       names = [
-        L("对象", "Subject"),
-        L("定义", "Definition"),
-        L("比较标准", "Comparison criterion"),
-        L("截止时点", "Time cutoff"),
+        word("scenes.f04.scene.04"),
+        word("scenes.f10.second.01"),
+        word("scenes.f10.second.02"),
+        word("scenes.f10.second.03"),
       ],
-      rule = L("必须明说", "It must be said"),
+      rule = word("scenes.f10.second.04"),
       g = shot(t, edge(4), edge(5));
     if (g > 0) {
       changeFrame(t, g);
-      nameText(L("讨论中", "In discussion"), 960, 360, { alpha: g * alpha(t, discussion) });
+      nameText(word("scenes.f10.second.05"), 960, 360, { alpha: g * alpha(t, discussion) });
       const a = g * alpha(t, said);
       force("must", 960 - widest(rule, NOTE) / 2 - 24, 636, 36, a);
       nameText(rule, 960, 636, { alpha: a, size: NOTE });
@@ -89,9 +89,9 @@ export function secondShots(s, t, edge) {
         "would-refute",
         "work-record",
       ]),
-      who = L("研究员", "The researcher"),
-      hyp = L("这个假设", "The hypothesis"),
-      obs = L("能推翻它的观察", "The observation that would refute it"),
+      who = word("scenes.f06.scene.01"),
+      hyp = word("scenes.f10.second.06"),
+      obs = word("scenes.f10.second.07"),
       from = HYP_X + Math.max(widest(hyp), widest(obs)) + 16,
       timeline = (g, a, tick = false) => {
         line(380, LINE_Y, 1540, LINE_Y, { color: P.line, width: WEIGHT, alpha: a });
@@ -106,7 +106,7 @@ export function secondShots(s, t, edge) {
     if (g > 0) {
       const lead = g * alpha(t, before);
       timeline(g, lead, true);
-      nameText(L("比对开始之前", "Before any comparison"), 1440, LINE_Y + 58, {
+      nameText(word("scenes.f10.second.08"), 1440, LINE_Y + 58, {
         align: "right",
         alpha: lead,
       });
@@ -114,7 +114,7 @@ export function secondShots(s, t, edge) {
     g = shot(t, writer, hypothesis);
     if (g > 0) {
       timeline(g, g, true);
-      nameText(L("比对开始之前", "Before any comparison"), 1440, LINE_Y + 58, {
+      nameText(word("scenes.f10.second.08"), 1440, LINE_Y + 58, {
         align: "right",
         alpha: g,
       });
@@ -141,7 +141,7 @@ export function secondShots(s, t, edge) {
       recordMark(REC_X, 330, 160, 190, { alpha: kept, rows: 3 });
       extensionTag(REC_X + 160, 302, kept);
       illustrative(g);
-      nameText(L("工作记录", "The work record"), REC_X + 80, 560, { alpha: kept });
+      nameText(word("scenes.f10.second.09"), REC_X + 80, 560, { alpha: kept });
     }
   }
 
@@ -150,13 +150,13 @@ export function secondShots(s, t, edge) {
   {
     const parts = ats(s, ["supports", "confidence", "possible", "next", "would-change"]),
       bounded = at(s, "bounded"),
-      rule = L("结论必须有边界", "A conclusion must be bounded"),
+      rule = word("scenes.f10.second.10"),
       names = [
-        L("证据支持什么", "What the evidence supports"),
-        L("把握和限度", "The confidence and limits"),
-        L("还有哪些可能", "What remains possible"),
-        L("下一步核验什么", "The next verification"),
-        L("什么观察会改变判断", "What later observation would change the judgment"),
+        word("scenes.f10.second.11"),
+        word("scenes.f10.second.12"),
+        word("scenes.f10.second.13"),
+        word("scenes.f10.second.14"),
+        word("scenes.f10.second.15"),
       ],
       ys = [360, 450, 540, 630, 720],
       g = shot(t, edge(6), edge(7));
@@ -196,8 +196,8 @@ export function secondShots(s, t, edge) {
         );
       },
       note = (g, a) =>
-        nameText(L("分四步", "Has four steps"), 960, 272, { color: P.muted, alpha: g * a, size: NOTE }),
-      mustText = L("其中有必须遵守的", "Some of them required"),
+        nameText(word("scenes.f10.second.16"), 960, 272, { color: P.muted, alpha: g * a, size: NOTE }),
+      mustText = word("scenes.f10.second.17"),
       // The must bar stands beside its own name, as in S0 h, S4 e and S6 (round-7 judge: a bar beside one step
       // tile sat far from the name that named it).
       mustNote = (g, a) => {
@@ -208,7 +208,7 @@ export function secondShots(s, t, edge) {
     let g = shot(t, edge(7), steps);
     if (g > 0) {
       frame(g);
-      nameText(L("刚好够用的模型", "The smallest sufficient model"), 960, 226, {
+      nameText(word("scenes.f10.second.18"), 960, 226, {
         alpha: g * alpha(t, model),
       });
     }
@@ -268,7 +268,7 @@ export function secondShots(s, t, edge) {
       documentMark(640, 560, 100, 170, { alpha: a, rows: 7 });
       force("should", 784, 645, 44, a);
       nameText(
-        L("七种应当检查的推理错误", ["Seven reasoning errors", "should be checked"]),
+        en ? wordLines("scenes.f10.second.19") : word("scenes.f10.second.19"),
         806,
         645,
         { align: "left", alpha: a },

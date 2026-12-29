@@ -8,7 +8,7 @@ import { link } from "../../drawing/links.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, word } from "../../wording.js";
 import { ramp } from "filmkit/timing/easing.js";
 import { shot } from "../../timing/shots.js";
 import { cue } from "../../timing/cues.js";
@@ -36,7 +36,7 @@ export function firstShots(s, t, edge) {
   {
     const kinds = ats(s, ["fact", "hypothesis", "inference", "judgment", "decision", "action"]),
       distinct = at(s, "distinct"),
-      heading = L("六种说法", "Six kinds of statement"),
+      heading = word("scenes.f10.first.01"),
       top = (g) => {
         board(t, g);
         nameText(heading, 960, BOARD.top - 40, {
@@ -48,7 +48,7 @@ export function firstShots(s, t, edge) {
       top(g);
       const cur = (i) => t >= kinds[i] && t < (i < 5 ? kinds[i + 1] : distinct);
       kinds.forEach((when, i) => kind(t, g, i, cur(i) ? P.ink : P.muted, alpha(t, when)));
-      const apart = L("应当把它们分开", "Should keep them distinct"),
+      const apart = word("scenes.f10.first.02"),
         a = g * alpha(t, distinct);
       force("should", 960 - widest(apart, NOTE) / 2 - 24, BOARD.bottom + 33, 32, a);
       nameText(apart, 960, BOARD.bottom + 33, { color: P.muted, alpha: a, size: NOTE });
@@ -69,7 +69,7 @@ export function firstShots(s, t, edge) {
         alpha: g * alpha(t, isFact),
       });
       nameText(
-        L("供应商在哪一天重新发布了价格", "The date on which the vendor republished its prices"),
+        word("scenes.f10.first.03"),
         x,
         top + 100,
         { align: "center", color: P.ink, alpha: g * alpha(t, vendor), size: NOTE },
@@ -81,7 +81,7 @@ export function firstShots(s, t, edge) {
         draw: { t, at: factWith },
         end: false,
       });
-      nameText(L("来源、对象、时间和范围", "Source, subject, time and scope"), x, rule + 58, {
+      nameText(word("scenes.f10.first.04"), x, rule + 58, {
         align: "center",
         color: P.muted,
         alpha: g * alpha(t, factWith),
@@ -107,10 +107,7 @@ export function firstShots(s, t, edge) {
         alpha: g * alpha(t, isHypothesis),
       });
       nameText(
-        L(
-          "好结果来自事后才知道的数值",
-          "The strong result comes from values known only in hindsight",
-        ),
+        word("scenes.f10.first.05"),
         x,
         top + 100,
         { align: "center", color: P.ink, alpha: g * alpha(t, hindsight), size: NOTE },
@@ -122,7 +119,7 @@ export function firstShots(s, t, edge) {
         draw: { t, at: refute },
         end: false,
       });
-      nameText(L("什么观察能推翻它", "The observation that could refute it"), x, rule + 58, {
+      nameText(word("scenes.f10.first.06"), x, rule + 58, {
         align: "center",
         color: P.muted,
         alpha: g * alpha(t, refute),
@@ -139,7 +136,7 @@ export function firstShots(s, t, edge) {
       listed = cue(s, "各要带上什么", "what to state"),
       B = Math.max(listed, kinds2[3] + 0.55),
       pace = (edge(4) - B) / 4,
-      heading = L("要带上什么", "What to state"),
+      heading = word("scenes.f10.first.07"),
       headAt = en ? Math.max(edge(3), listed - 1.3) : listed,
       g = shot(t, edge(3), edge(4));
     if (g > 0) {

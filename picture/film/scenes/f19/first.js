@@ -22,7 +22,7 @@ import { line } from "filmkit/drawing/strokes.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, L, word } from "../../wording.js";
 import { shot } from "../../timing/shots.js";
 import { CARD, PAGE_X, releaseLine, releaseMark } from "../f17/case.js";
 import { ats, inkRecord, widest } from "./parts.js";
@@ -44,7 +44,7 @@ export function firstShots(s, t, edge) {
   // its link and goes ahead without the result, which stands apart.
   {
     const [head, owner, decides] = ats(s, ["head", "content-owner", "decides"]),
-      resultAt = saidAt(s, "decides", L("这项结果", "this result")),
+      resultAt = saidAt(s, "decides", word("scenes.f19.first.01")),
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
           lead = g * arrive(t, head);
@@ -53,11 +53,11 @@ export function firstShots(s, t, edge) {
         if (has("head")) {
           const a = g * arrive(t, head);
           personMark(HEAD_X, HEAD_Y, { alpha: a, color: P.authority });
-          nameText(L("研究负责人", "The head of research"), HEAD_X, HEAD_Y + 66, { alpha: a });
+          nameText(word("scenes.f06.scene.03"), HEAD_X, HEAD_Y + 66, { alpha: a });
         }
         if (has("owner"))
           nameText(
-            L("报告内容的决策负责人", "The decision owner of the report’s content"),
+            word("scenes.f19.first.02"),
             HEAD_X - L(0, 130),
             HEAD_Y + L(102, 116),
             { alpha: g * arrive(t, owner), size: NOTE, color: P.muted },
@@ -73,14 +73,14 @@ export function firstShots(s, t, edge) {
             draw: { t, at: decides },
           });
           extensionTag(PAGE_X + 50, 452, d, "left");
-          nameText(L("这次发布不含这项结果", "The release goes ahead without this result"), PAGE_X, 652, {
+          nameText(word("scenes.f10.parts.09"), PAGE_X, 652, {
             alpha: d,
           });
         }
         if (has("result")) {
           const r = g * arrive(t, resultAt);
           backtestCard(CARD.x, CARD.y, CARD.w, CARD.h, { alpha: r, name: 0, on: 0, rise: 44 });
-          nameText(L("这项结果", "This result"), CARD.x + CARD.w / 2, CARD.y + CARD.h + 36, { alpha: r });
+          nameText(word("scenes.f19.first.03"), CARD.x + CARD.w / 2, CARD.y + CARD.h + 36, { alpha: r });
         }
       },
       shots = en
@@ -123,7 +123,7 @@ export function firstShots(s, t, edge) {
         if (has("options")) {
           const lead = g * arrive(t, options);
           documentMark(O.x, O.y, 150, 190, { alpha: lead, rows: 0 });
-          nameText(L("方案", "Options"), O.x + 75, O.y - 40, { alpha: lead });
+          nameText(word("scenes.f19.first.04"), O.x + 75, O.y - 40, { alpha: lead });
           [0, 1, 2].forEach((k) =>
             line(O.x + 26, O.y + 56 + k * 46, O.x + 120, O.y + 56 + k * 46, {
               color: P.ink,
@@ -134,18 +134,18 @@ export function firstShots(s, t, edge) {
         }
         if (has("quo")) {
           force("should", O.x + 190, O.y + 56, 30, quo);
-          nameText(L("维持现状", "The status quo"), O.x + 214, O.y + 56, { align: "left", alpha: quo });
+          nameText(word("scenes.f19.first.05"), O.x + 214, O.y + 56, { align: "left", alpha: quo });
         }
         if (has("who")) {
           const who = g * arrive(t, authorized);
           personMark(WHO_X, 560, { alpha: who, color: P.authority });
-          nameText(L("由经授权的人决定", "Authorized person decides"), WHO_X, 626, { alpha: who });
+          nameText(word("scenes.f19.first.06"), WHO_X, 626, { alpha: who });
           sealMark(WHO_X, WAY_Y, 28, { alpha: who });
         }
         if (has("long")) {
           const long = g * arrive(t, analysis);
           documentMark(LONG.x, LONG.y, 90, 160, { alpha: long, rows: 6 });
-          nameText(L("再长的分析", "A long analysis"), LONG.x + 45, LONG.y + 198, { alpha: long });
+          nameText(word("scenes.f19.first.07"), LONG.x + 45, LONG.y + 198, { alpha: long });
         }
         if (has("stand")) {
           const refuse = g * arrive(t, standIn);
@@ -155,7 +155,7 @@ export function firstShots(s, t, edge) {
             draw: { t, at: standIn },
           });
           cross(crossX, WAY_Y, 26, { alpha: refuse, width: WEIGHT, color: P.ink });
-          nameText(L("代替授权", "Stand in for authorization"), crossX, WAY_Y + 44, {
+          nameText(word("scenes.f19.first.08"), crossX, WAY_Y + 44, {
             alpha: refuse,
             size: NOTE,
           });
@@ -189,19 +189,19 @@ export function firstShots(s, t, edge) {
         "action-owner",
         "done",
       ]),
-      head = L("必须在现有的工作记录里写明", "The existing work record must state"),
+      head = word("scenes.f19.first.09"),
       left = 960 - (widest(head) + 104) / 2,
       decided = [
-        ["what", L("决定了什么", "What was decided"), what],
-        ["who", L("由谁", "By whom"), who],
-        ["date", L("在哪一天", "On what date"), date],
-        ["why", L("为什么", "Why"), why],
-        ["revisit", L("重新审视的条件", "Its revisit trigger"), revisit],
+        ["what", word("scenes.f19.first.10"), what],
+        ["who", word("scenes.f19.first.11"), who],
+        ["date", word("scenes.f19.first.12"), date],
+        ["why", word("scenes.f19.first.13"), why],
+        ["revisit", word("scenes.f19.first.14"), revisit],
       ],
       action = [
-        ["first-action", L("第一项行动", "The first action"), firstAction],
-        ["action-owner", L("它的负责人", "Its owner"), actionOwner],
-        ["done", L("完成条件", "Its completion condition"), done],
+        ["first-action", word("scenes.f19.first.15"), firstAction],
+        ["action-owner", word("scenes.f19.first.16"), actionOwner],
+        ["done", word("scenes.f19.first.17"), done],
       ],
       fields = [...decided, ...action],
       field = (name, x, y, alpha, color) => {
@@ -215,7 +215,7 @@ export function firstShots(s, t, edge) {
         r = g * arrive(t, record);
       rails(FIELDS.left, FIELDS.right, FIELDS.top, FIELDS.bottom, r);
       line(FIELDS.mid, FIELDS.top, FIELDS.mid, FIELDS.bottom, { color: P.line, width: WEIGHT, alpha: r });
-      nameText(L("决定作出后", "Once a choice is made"), 960, 252, { alpha: lead, size: NOTE, color: P.muted });
+      nameText(word("scenes.f19.first.18"), 960, 252, { alpha: lead, size: NOTE, color: P.muted });
       inkRecord(left, 270, 56, 72, { alpha: r, rows: 3 });
       force("must", left + 80, 306, 34, r);
       nameText(head, left + 104, 306, { align: "left", alpha: r });

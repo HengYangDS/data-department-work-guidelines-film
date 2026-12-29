@@ -25,7 +25,7 @@ import { illustrative } from "../../framing/chapters.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, L, word } from "../../wording.js";
 import { shot } from "../../timing/shots.js";
 import { ats, ring, soon } from "./parts.js";
 
@@ -59,14 +59,14 @@ export function secondShots(s, t, edge) {
         if (has("acceptor")) {
           personMark(960, ACC.person, { color: P.authority, alpha: lead, outline: true });
           if (!has("card"))
-            nameText(L("模型复核负责人", "The model review lead"), 1000, ACC.person, {
+            nameText(word("scenes.f24.second.01"), 1000, ACC.person, {
               align: "left",
               alpha: lead,
             });
         }
         if (has("compares"))
           nameText(
-            L("对照这些条件", "Against them"),
+            word("scenes.f24.second.02"),
             L(936, 920),
             L(ACC.card + ACC.cardH + 44, ACC.person - 14),
             { align: "right", alpha: g * arrive(t, compares), size: NOTE, color: P.muted },
@@ -77,7 +77,7 @@ export function secondShots(s, t, edge) {
           extensionTag(ACC.cardX + 460, ACC.card + 30, c, "left");
         }
         if (has("narrowName"))
-          nameText(L("收窄后的回测", "The narrowed backtest"), ACC.cardX - 20, ACC.card + ACC.cardH / 2, {
+          nameText(word("scenes.f24.second.03"), ACC.cardX - 20, ACC.card + ACC.cardH / 2, {
             align: "right",
             alpha: g * arrive(t, narrowed),
           });
@@ -96,10 +96,10 @@ export function secondShots(s, t, edge) {
             width: WEIGHT,
           });
           nameText(
-            L("验收了", "Accepts it"),
+            word("scenes.f24.second.04"),
             L(984, 940),
             L(ACC.card + ACC.cardH + 44, (ACC.person - 52 + ACC.card + ACC.cardH + 8) / 2),
-            { align: L("left", "right"), alpha: ok, size: NOTE, color: P.authority },
+            { align: word("scenes.f24.second.05"), alpha: ok, size: NOTE, color: P.authority },
           );
         }
         if (has("covers") || has("unproved")) {
@@ -108,14 +108,14 @@ export function secondShots(s, t, edge) {
           line(DATES.x0, ACC.band, GAP[0] - 10, ACC.band, { color: P.ink, width: WEIGHT * 2, alpha: cov });
           line(GAP[0], ACC.band, GAP[1], ACC.band, { color: P.unknown, width: WEIGHT * 2, alpha: un });
           line(GAP[1] + 10, ACC.band, DATES.x1, ACC.band, { color: P.ink, width: WEIGHT * 2, alpha: cov });
-          nameText(L("覆盖哪些日期", "Which dates it covers"), DATES.x0 - 20, ACC.band, {
+          nameText(word("scenes.f24.second.06"), DATES.x0 - 20, ACC.band, {
             align: "right",
             alpha: cov,
             size: NOTE,
             color: P.evidence,
           });
           if (has("unproved"))
-            nameText(L("哪些仍未证明", "Which remain unproved"), DATES.x1 + 20, ACC.band, {
+            nameText(word("scenes.f24.second.07"), DATES.x1 + 20, ACC.band, {
               align: "left",
               alpha: un,
               size: NOTE,
@@ -125,18 +125,18 @@ export function secondShots(s, t, edge) {
         if (has("researcher")) {
           const r = g * arrive(t, researcher);
           personMark(700, ACC.way, { alpha: r });
-          nameText(L("研究员", "The researcher"), 666, ACC.way + 4, { align: "right", alpha: r });
+          nameText(word("scenes.f06.scene.01"), 666, ACC.way + 4, { align: "right", alpha: r });
         }
         if (has("vendor")) {
           const v = g * arrive(t, vendor);
           link(740, ACC.way, 1150, ACC.way, { width: WEIGHT, alpha: v, draw: { t, at: vendor } });
           documentMark(1160, ACC.way - 36, 58, 74, { alpha: v, rows: 2 });
-          nameText(L("供应商", "The vendor"), 1236, ACC.way + 4, { align: "left", alpha: v });
+          nameText(word("scenes.f21.second.08"), 1236, ACC.way + 4, { align: "left", alpha: v });
         }
         if (has("missing")) {
           const m = g * arrive(t, missing);
           neededRing(950, ACC.way - 42, { alpha: m });
-          nameText(L("缺失的快照", "The missing snapshots"), 950, ACC.way + 38, { alpha: m, size: NOTE });
+          nameText(word("scenes.f24.second.08"), 950, ACC.way + 38, { alpha: m, size: NOTE });
         }
       },
       shots = en
@@ -183,13 +183,13 @@ export function secondShots(s, t, edge) {
         const has = (k) => keys.includes(k),
           lead = g * arrive(t, purpose);
         if (has("title")) {
-          nameText(L("学习的目的", "The aim of learning"), (rule[0] + rule[1]) / 2, LY + 290, { alpha: lead });
+          nameText(word("scenes.f24.second.09"), (rule[0] + rule[1]) / 2, LY + 290, { alpha: lead });
           line(rule[0], LY + 330, rule[1], LY + 330, { color: P.line, width: WEIGHT, alpha: lead });
         }
         if (has("next")) {
           const n = g * arrive(t, next);
           box(nx - 30, LY + 440, 60, 60, { stroke: P.unknown, width: WEIGHT, alpha: n, radius: 30 });
-          nameText(L("下一次失败", "The next failure"), nx, LY + 540, {
+          nameText(word("scenes.f24.second.10"), nx, LY + 540, {
             alpha: n,
             ...(en ? { color: t >= next && t < aims[0] ? P.ink : P.muted } : {}),
           });
@@ -254,7 +254,7 @@ export function secondShots(s, t, edge) {
         "remedy",
       ]),
       looks = ats(s, ["pattern", "impact", "direction"]),
-      lookNames = [L("规律", "Pattern"), L("影响", "Impact"), L("走向", "Direction")],
+      lookNames = [word("scenes.f24.second.11"), word("scenes.f24.second.12"), word("scenes.f24.second.13")],
       tw = L(380, 460),
       ty = 530,
       ax = L(770, 730),
@@ -268,15 +268,15 @@ export function secondShots(s, t, edge) {
         illustrative(lead);
         if (has("someone")) {
           personMark(960, 390, { alpha: lead });
-          nameText(L("有人提议", "Someone proposes"), L(1000, 960), L(386, 330), {
-            align: L("left", "center"),
+          nameText(word("scenes.f13.second.01"), L(1000, 960), L(386, 330), {
+            align: word("scenes.f24.second.14"),
             alpha: lead,
           });
         }
         if (has("every")) {
           const e = g * arrive(t, every);
           link(960, 436, ax, ty - 40, { route: "vh", width: WEIGHT, alpha: e, draw: { t, at: every } });
-          tile(L("每次交付都存档", "The archiving of every delivery"), ax, ty, tw, e, { edge: P.ink });
+          tile(word("scenes.f24.second.15"), ax, ty, tw, e, { edge: P.ink });
         }
         if (has("rule")) {
           const r = g * arrive(t, deptRule);
@@ -289,24 +289,24 @@ export function secondShots(s, t, edge) {
             radius: 8,
             dash: [10, 8],
           });
-          nameText(L("部门的规则", "A department rule"), rx, ty, { alpha: r, size: NOTE });
+          nameText(word("scenes.f24.second.16"), rx, ty, { alpha: r, size: NOTE });
           extensionTag(rx + 170, ty - 66, r);
         }
         if (has("anomaly") || has("trend")) {
           const a = g * arrive(t, anomaly);
           line(300, ay, 1620, ay, { color: P.line, width: WEIGHT, alpha: a });
           box(418, ay - 12, 24, 24, { fill: P.unknown, alpha: a, radius: 12 });
-          nameText(L("一次异常", "One anomaly"), 430, ay - 40, { alpha: a });
+          nameText(word("scenes.f24.second.17"), 430, ay - 40, { alpha: a });
         }
         if (has("trend"))
-          refusedName(L("当作趋势", "A trend"), 560, ay - 64, {
+          refusedName(word("scenes.f24.second.18"), 560, ay - 64, {
             align: "left",
             alpha: g * arrive(t, trend),
             size: NOTE,
           });
         if (has("mustCheck")) {
           const m = g * arrive(t, mustCheck),
-            checkName = L("必须先看清", "Must be checked");
+            checkName = word("scenes.f24.second.19");
           force("must", 1020 - measure(checkName, NOTE) / 2 - 24, ry - 48, 30, m);
           nameText(checkName, 1020, ry - 48, { alpha: m, size: NOTE });
         }
@@ -321,7 +321,7 @@ export function secondShots(s, t, edge) {
           const r = g * arrive(t, remedy);
           link(1060 + pitch, ry, 1360, ry, { width: WEIGHT, alpha: r, draw: { t, at: remedy } });
           gearMark(1400, ry, 26, { alpha: r });
-          nameText(L("补救的办法", "A remedy"), 1460, ry, { align: "left", alpha: r });
+          nameText(word("scenes.f24.second.20"), 1460, ry, { align: "left", alpha: r });
         }
       },
       shots = en

@@ -27,7 +27,7 @@ import { illustrative } from "../../framing/chapters.js";
 import { nameText, wrapName } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, L, word, wordLines } from "../../wording.js";
 import { shot } from "../../timing/shots.js";
 import { mix } from "filmkit/timing/easing.js";
 import { alpha, ats, inkAgent, widest } from "./parts.js";
@@ -46,7 +46,7 @@ export function secondShots(s, t, edge) {
     const lead = g * Math.max(alpha(t, someone), alpha(t, edge(3)));
     illustrative(lead);
     personMark(PERSON.x, PERSON.y, { alpha: lead });
-    nameText(L("有人提议", "Someone proposes"), PERSON.x, PERSON.y + 58, {
+    nameText(word("scenes.f13.second.01"), PERSON.x, PERSON.y + 58, {
       alpha: lead,
     });
     const sv = g * alpha(t, series);
@@ -59,7 +59,7 @@ export function secondShots(s, t, edge) {
     });
     line(c.x0, c.axis, c.x1, c.axis, { color: P.line, width: WEIGHT, alpha: sv });
     correction(c, sv, { published: 0.62 });
-    nameText(L("更正后的序列", "The corrected series"), (CARD.left + CARD.right) / 2, CARD.bottom + 32, {
+    nameText(word("scenes.f01.scene.10"), (CARD.left + CARD.right) / 2, CARD.bottom + 32, {
       alpha: sv,
     });
     const f = g * alpha(t, feed);
@@ -68,7 +68,7 @@ export function secondShots(s, t, edge) {
       alpha: f,
       draw: { t, at: feed },
     });
-    tile(L("运行中的数据源", "An operational feed"), FEED_X, FEED_Y, 280, f, {
+    tile(word("scenes.f13.second.02"), FEED_X, FEED_Y, 280, f, {
       edge: P.ink,
       dashed: 1,
       size: NOTE,
@@ -85,12 +85,12 @@ export function secondShots(s, t, edge) {
       [separate, checks, apply, high] = ats(s, ["separate", "checks", "apply", "high"]),
       fAt = separate + L(0.5, 0.5),
       vAt = separate + L(0.95, 0.95),
-      feasibility = L("技术可行性", "Technical feasibility"),
+      feasibility = word("scenes.f13.second.03"),
       draw = (g, keys) => {
         const has = (k) => keys.includes(k);
         if (has("sep")) {
           const d = g * alpha(t, separate);
-          tile(L("另一项决定", "A separate decision"), FEED_X, DECIDE_Y, 280, d, {
+          tile(word("scenes.f13.second.04"), FEED_X, DECIDE_Y, 280, d, {
             edge: P.authority,
             size: NOTE,
           });
@@ -103,7 +103,7 @@ export function secondShots(s, t, edge) {
         if (has("V")) {
           const va = g * alpha(t, vAt);
           line(FEED_X, 726, FEED_X, 774, { color: P.line, width: WEIGHT, alpha: va });
-          nameText(L("业务价值", "Business value"), FEED_X + 20, 750, {
+          nameText(word("scenes.f13.second.05"), FEED_X + 20, 750, {
             align: "left",
             alpha: va,
             size: NOTE,
@@ -119,7 +119,7 @@ export function secondShots(s, t, edge) {
               width: WEIGHT,
             }),
           );
-          nameText(L("生产的检查", "The production checks"), CHECK_LEFT + 118, DECIDE_Y, {
+          nameText(word("scenes.f13.second.06"), CHECK_LEFT + 118, DECIDE_Y, {
             align: "left",
             alpha: k,
             size: NOTE,
@@ -137,7 +137,7 @@ export function secondShots(s, t, edge) {
             alpha: h,
             draw: { t, at: high },
           });
-          tile(L("高风险档", "High risk"), FEED_X + 250, DECIDE_Y, 160, h, { edge: P.ink });
+          tile(word("scenes.f07.first.18"), FEED_X + 250, DECIDE_Y, 160, h, { edge: P.ink });
         }
       };
     [
@@ -156,10 +156,7 @@ export function secondShots(s, t, edge) {
   // its scope and its way to approval refused. All five acts stand from their words to the list's cut, when the
   // approval takes the stage; the Agent's mark is ink so the refusal is the frame's one role colour.
   {
-    const ACTS = L(
-        ["用途准入", "权限变更", "生产发布", "删除或覆盖", "不可逆的操作"],
-        ["Use admission", "Permission changes", "Production releases", "Deletion or overwrite", "Irreversible actions"],
-      ),
+    const ACTS = wordLines("scenes.f13.second.07"),
       LINE_Y = 558,
       HEAD_Y = LINE_Y - 167,
       ACT_SIZE = NOTE,
@@ -190,7 +187,7 @@ export function secondShots(s, t, edge) {
       widths = ACTS.map((v) => measure(v, ACT_SIZE)),
       rowWidth = (row) => row.reduce((w, i) => w + widths[i], 0) + ACT_GAP * (row.length - 1),
       span = Math.max(...ACT_ROWS.map(rowWidth), 900),
-      approval = L("批准", "Approve"),
+      approval = word("scenes.f13.second.08"),
       actAt = [highRisk, permissionChanges, releases, deleteAct, irreversible],
       listCut = en ? approve : owner,
       draw = (g, keys) => {
@@ -211,7 +208,7 @@ export function secondShots(s, t, edge) {
         if (has("Owner")) {
           const o = g * alpha(t, owner);
           personMark(OWNER_X, APPROVE_Y + 4, { color: P.authority, alpha: o });
-          nameText(L("经授权的决策负责人", "Authorized decision owner"), OWNER_X, APPROVE_Y + 68, {
+          nameText(word("scenes.f13.second.09"), OWNER_X, APPROVE_Y + 68, {
             alpha: o,
           });
           link(OWNER_X + 40, APPROVE_Y, 918, APPROVE_Y, {
@@ -224,10 +221,10 @@ export function secondShots(s, t, edge) {
         if (has("Agent")) {
           const a = g * alpha(t, agent);
           inkAgent(AGENT_X, APPROVE_Y, { alpha: a });
-          nameText(L("智能体", "Agent"), AGENT_X, APPROVE_Y + 68, { alpha: a });
+          nameText(word("scenes.f03.scene.17"), AGENT_X, APPROVE_Y + 68, { alpha: a });
         }
         if (has("Impl"))
-          nameText(L("执行或协助核验", "Implement or help verify"), AGENT_X + 50, APPROVE_Y, {
+          nameText(word("scenes.f13.second.10"), AGENT_X + 50, APPROVE_Y, {
             align: "left",
             alpha: g * alpha(t, implement),
             size: NOTE,
@@ -264,7 +261,7 @@ export function secondShots(s, t, edge) {
             x += widths[i] + ACT_GAP;
           }
         });
-        nameText(L("高风险", "High risk"), 960, HEAD_Y, { alpha: lead });
+        nameText(word("scenes.f13.second.11"), 960, HEAD_Y, { alpha: lead });
         line(960 - span / 2, LINE_Y, 960 + span / 2, LINE_Y, {
           color: P.line,
           width: WEIGHT,
@@ -310,8 +307,8 @@ export function secondShots(s, t, edge) {
         "grant",
       ]),
       schemaAt = domainOwner + 0.7,
-      ownerName = L("经授权的领域负责人", "Authorized domain owners"),
-      grantName = L("授予业务或使用的权限", ["Grant business", "or use permission"]),
+      ownerName = word("scenes.f13.second.12"),
+      grantName = en ? wordLines("scenes.f13.second.13") : word("scenes.f13.second.13"),
       draw = (g, keys) => {
         const has = (k) => keys.includes(k);
         if (has("C")) {
@@ -327,7 +324,7 @@ export function secondShots(s, t, edge) {
             },
             { color: P.ink, width: WEIGHT, alpha: a },
           );
-          nameText(L("含义冲突", "Conflicting meanings"), CX, DOC_Y + 130, { alpha: a });
+          nameText(word("scenes.f13.second.14"), CX, DOC_Y + 130, { alpha: a });
         }
         if (has("O")) {
           const o = g * alpha(t, domainOwner);
@@ -344,7 +341,7 @@ export function secondShots(s, t, edge) {
         if (has("S")) {
           const sa = g * alpha(t, schemaAt);
           tableMark(SCHEMA_X - 55, 522, 110, 76, { alpha: sa });
-          nameText(L("图省事的表结构", "A convenient schema"), SCHEMA_X, 634, { alpha: sa });
+          nameText(word("scenes.f13.second.15"), SCHEMA_X, 634, { alpha: sa });
           link(SCHEMA_X, 516, CX - 123, DOC_Y + 45, {
             route: "vh",
             width: WEIGHT,
@@ -357,7 +354,7 @@ export function secondShots(s, t, edge) {
         }
         if (has("T")) {
           const ta = g * alpha(t, technical);
-          tile(L("技术决定", "Technical decision"), tx, TECH_Y, tw, ta, { edge: P.line, size: NOTE });
+          tile(word("scenes.f13.second.16"), tx, TECH_Y, tw, ta, { edge: P.line, size: NOTE });
           link(tx + tw / 2 + 2, TECH_Y, tx + tw / 2 + 150, TECH_Y, {
             width: WEIGHT,
             alpha: g * alpha(t, grant),
@@ -430,10 +427,10 @@ export function secondShots(s, t, edge) {
       // English names stand 262 px apart, clearing the row floor (1.5 em) between every neighbouring pair; Chinese
       // names keep the 180 px columns they fit.
       xs = en ? [436, 698, 960, 1222, 1484] : LIST_X,
-      heading = L("五张带有必须条目的清单", "Five more lists with required items"),
+      heading = word("scenes.f13.second.17"),
       g = shot(t, edge(7));
     if (g > 0) {
-      tile(L("数据质量与采用", "Data Quality and Adoption"), 960, y0 - 160, 384, g * alpha(t, page), {
+      tile(word("scenes.f13.second.18"), 960, y0 - 160, 384, g * alpha(t, page), {
         edge: P.authority,
         h: 96,
       });
@@ -455,7 +452,7 @@ export function secondShots(s, t, edge) {
           });
         }
         const lines = named[i],
-          whole = lines.join(L("", " ")),
+          whole = lines.join(word("scenes.f13.second.19")),
           lineStep = labelSize(NOTE) * 1.3;
         lines.forEach((v, k) =>
           text(v, xs[i], y0 + 180 + k * lineStep, NOTE, {

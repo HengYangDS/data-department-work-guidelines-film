@@ -23,7 +23,7 @@ import { illustrative } from "../../framing/chapters.js";
 import { LEADING, nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L } from "filmkit/timeline.js";
+import { en, L, word, wordLines } from "../../wording.js";
 import { voiceTime } from "filmkit/timing/pauses.js";
 import { shot } from "../../timing/shots.js";
 import { CARD, LINE_Y, PAGE_X, releaseLine, releaseMark, resultCard, windowMark } from "./case.js";
@@ -47,10 +47,10 @@ export function secondShots(s, t, edge) {
         "delays",
         "deadline",
       ]),
-      asEvidence = saidAt(s, "hindsight", L("当成当时的证据", "as point-in-time evidence")),
+      asEvidence = saidAt(s, "hindsight", word("scenes.f17.second.01")),
       crossX = (CARD.x + 140 + PAGE_X - 44) / 2,
       midX = (PAGE_X + LATER_X) / 2,
-      dLines = [L("代价是推迟，", "Delays it ").trim(), L("并要重新定期限", "and requires a new deadline")],
+      dLines = [word("scenes.f17.second.02").trim(), word("scenes.f17.second.03")],
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
           lead = g * arrive(t, proceeds);
@@ -58,12 +58,12 @@ export function secondShots(s, t, edge) {
         releaseLine(lead);
         if (has("proceeds")) {
           releaseMark(lead);
-          nameText(L("发布照常进行", "The release proceeds"), PAGE_X, 438, { alpha: lead });
+          nameText(word("scenes.f17.second.04"), PAGE_X, 438, { alpha: lead });
         }
         if (has("hindsight")) {
           const h = g * arrive(t, hindsight);
           resultCard(h);
-          nameText(L("事后的信息", "Hindsight"), CARD.x + CARD.w / 2, CARD.y - 30, { alpha: h, color: P.unknown });
+          nameText(word("scenes.f17.second.05"), CARD.x + CARD.w / 2, CARD.y - 30, { alpha: h, color: P.unknown });
         }
         if (has("asEv")) {
           const refused = g * arrive(t, asEvidence);
@@ -74,7 +74,7 @@ export function secondShots(s, t, edge) {
             draw: { t, at: asEvidence },
           });
           cross(crossX, 515, 26, { alpha: g * later(t, asEvidence, 0.4), width: WEIGHT });
-          nameText(L("当成当时的证据", "As point-in-time evidence"), crossX, 558, { alpha: refused, size: NOTE });
+          nameText(word("scenes.f17.second.06"), crossX, 558, { alpha: refused, size: NOTE });
         }
         if (has("resched")) {
           const r = g * arrive(t, reschedule);
@@ -84,7 +84,7 @@ export function secondShots(s, t, edge) {
             alpha: r,
             draw: { t, at: reschedule },
           });
-          nameText(L("这项结果改期发布", "Reschedule this result"), (CARD.x + CARD.w + LATER_X) / 2, CARD.y - 14, {
+          nameText(word("scenes.f17.second.07"), (CARD.x + CARD.w + LATER_X) / 2, CARD.y - 14, {
             alpha: r,
           });
         }
@@ -134,7 +134,7 @@ export function secondShots(s, t, edge) {
         releaseLine(c);
         if (has("owner")) {
           personMark(OWNER_X, 330, { alpha: lead, color: P.authority });
-          nameText(L("这项用途的决策负责人", "The decision owner for this use"), OWNER_X, 394, { alpha: lead });
+          nameText(word("scenes.f17.second.08"), OWNER_X, 394, { alpha: lead });
           link(OWNER_X, 432, OWNER_X, LINE_Y - 20, {
             color: P.authority,
             width: WEIGHT,
@@ -146,7 +146,7 @@ export function secondShots(s, t, edge) {
         }
         if (has("owner") || has("choose")) windowMark(WINDOW_2, c, { ends: false });
         if (has("choose"))
-          nameText(L("要在发布窗口之前选择", "Must choose before the release window"), L(OWNER_X - 4, OWNER_X + 16), 648, {
+          nameText(word("scenes.f17.second.09"), L(OWNER_X - 4, OWNER_X + 16), 648, {
             align: "left",
             alpha: c,
           });
@@ -156,7 +156,7 @@ export function secondShots(s, t, edge) {
           gearMark(GEAR_X, 520, 22, { alpha: g2, turn: running });
           link(GEAR_X, 544, GEAR_X, LINE_Y - 4, { color: P.ink, width: WEIGHT, alpha: g2, end: false });
           nameText(
-            L("证据收集在现有委托内继续", ["Evidence gathering continues", "within the existing delegation"]),
+            en ? wordLines("scenes.f17.second.10") : word("scenes.f17.second.10"),
             GEAR_X,
             648 - labelSize(LABEL) / 2,
             { alpha: g2, valign: "top" },
@@ -165,7 +165,7 @@ export function secondShots(s, t, edge) {
         if (has("pending")) {
           const p = g * arrive(t, pending);
           backtestCard(1360, 420, 160, 90, { alpha: p, name: 0, on: 0, rise: 36 });
-          nameText(L("保持待定", "The use stays pending"), 1440, 546, { alpha: p });
+          nameText(word("scenes.f17.second.11"), 1440, 546, { alpha: p });
         }
       },
       shots = [
@@ -197,18 +197,18 @@ export function secondShots(s, t, edge) {
       parts = edges.slice(0, -1).map((y, i) => [y, edges[i + 1]]),
       PART_MID = parts.map(([y0, y1]) => (y0 + y1) / 2),
       rows = [
-        ["risk", L("风险", "The risk"), PART_MID[0], risk, "must"],
-        ["impact", L("影响", "The impact"), PART_MID[1], impact, "should"],
-        ["contain", L("已做的控制", "The containment attempted"), PART_MID[2], containment, "should"],
-        ["options", L("方案和建议", "The options and the recommendation"), PART_MID[3] - 26, options, "should"],
-        ["decides", L("由谁在何时之前决定", "Who must decide, by when"), PART_MID[3] + 26, decides, "must"],
+        ["risk", word("scenes.f17.second.12"), PART_MID[0], risk, "must"],
+        ["impact", word("scenes.f17.second.13"), PART_MID[1], impact, "should"],
+        ["contain", word("scenes.f17.second.14"), PART_MID[2], containment, "should"],
+        ["options", word("scenes.f17.second.15"), PART_MID[3] - 26, options, "should"],
+        ["decides", word("scenes.f17.second.16"), PART_MID[3] + 26, decides, "must"],
       ],
       g = shot(t, edge(6), null);
     if (g > 0) {
       const shouldBar = g * arrive(t, should);
       openBoard(BOARD.left, BOARD.right, BOARD.top, BOARD.bottom, g, cuts);
       nameText(
-        L("指南给上报定的四个部分", "The four parts the guidelines set for an escalation"),
+        word("scenes.f17.second.17"),
         960,
         212,
         { alpha: g },

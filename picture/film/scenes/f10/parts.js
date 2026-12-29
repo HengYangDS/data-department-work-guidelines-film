@@ -6,7 +6,7 @@ import { WEIGHT, rails } from "../../case/objects.js";
 import { line, measure, stroke } from "filmkit/drawing/strokes.js";
 import { nameText } from "../../naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L } from "filmkit/timeline.js";
+import { L, word, wordLines } from "../../wording.js";
 import { at } from "../../timing/anchors.js";
 import { arrive } from "../../case/arrival.js";
 
@@ -21,12 +21,12 @@ export const BOARD = { left: 200, right: 1720, top: 200, bottom: 818 },
   ROW_TOP = [200, 406, 612],
   NAME_DY = 30;
 export const KINDS = [
-  L("事实", "Fact"),
-  L("假设", "Hypothesis"),
-  L("推论", "Inference"),
-  L("判断", "Judgment"),
-  L("决定", "Decision"),
-  L("行动", "Action"),
+  word("scenes.f10.parts.01"),
+  word("scenes.f10.parts.02"),
+  word("scenes.f10.parts.03"),
+  word("scenes.f10.parts.04"),
+  word("scenes.f02.parts.12"),
+  word("scenes.f01.scene.21"),
 ];
 export const place = (i) => [CELL_X[i % 2], ROW_TOP[Math.floor(i / 2)]];
 export function board(t, g) {
@@ -59,32 +59,20 @@ export function kind(t, g, i, colour, a, set = "kinds") {
 /* The other four kinds' case statements and what each is stated with. */
 export const OTHERS = [
   {
-    statement: L(
-      ["结果可能依赖模拟决策时还没有的信息"],
-      ["The result could depend on information", "unavailable at the simulated decision"],
-    ),
-    withIt: L(["推理和其他解释"], ["Reasoning and alternative explanations"]),
+    statement: wordLines("scenes.f10.parts.05"),
+    withIt: wordLines("scenes.f10.parts.06"),
   },
   {
-    statement: L(
-      ["这项结果当时的有效性仍未证明"],
-      ["The result’s point-in-time validity remains unproved"],
-    ),
-    withIt: L(["标准、把握和限度"], ["Criterion, confidence and limits"]),
+    statement: wordLines("scenes.f10.parts.07"),
+    withIt: wordLines("scenes.f10.parts.08"),
   },
   {
-    statement: L(["这次发布不含这项结果"], ["The release goes ahead without this result"]),
-    withIt: L(
-      ["决策负责人、取舍和重新审视的条件"],
-      ["Decision owner, trade-off and revisit condition"],
-    ),
+    statement: wordLines("scenes.f10.parts.09"),
+    withIt: wordLines("scenes.f10.parts.10"),
   },
   {
-    statement: L(
-      ["研究员在比对开始之前把假设写进工作记录"],
-      ["The researcher writes the hypothesis", "into the work record before any comparison"],
-    ),
-    withIt: L(["负责人、期限和完成条件"], ["Owner, deadline and completion condition"]),
+    statement: wordLines("scenes.f10.parts.11"),
+    withIt: wordLines("scenes.f10.parts.12"),
   },
 ];
 
@@ -113,8 +101,8 @@ export const LINE_Y = 640,
 /* The smallest sufficient model's four steps. */
 export const STEP_X = [400, 773, 1147, 1520];
 export const STEPS = [
-  [L("理清关系", "Model the relationships"), "must"],
-  [L("注明来源", "Bind the observations"), "should"],
-  [L("检验假设", "Test the hypotheses"), "should"],
-  [L("限定结论", "Bound the conclusion"), "must"],
+  [word("scenes.f10.parts.13"), "must"],
+  [word("scenes.f10.parts.14"), "should"],
+  [word("scenes.f10.parts.15"), "should"],
+  [word("scenes.f10.parts.16"), "must"],
 ];

@@ -29,7 +29,7 @@ import { illustrative } from "../../framing/chapters.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L } from "filmkit/timeline.js";
+import { en, L, word, wordLines } from "../../wording.js";
 import { at } from "../../timing/anchors.js";
 import { sentenceShots, shot } from "../../timing/shots.js";
 import { scenes } from "filmkit/scenes/registry.js";
@@ -74,11 +74,11 @@ scenes["08"] = function (s, t) {
       headingAt = Math.max(head, three - 1.4),
       reportAt = Math.max(
         L(result, goes),
-        saidAt(s, "goes", L("内部报告", "internal report")) - 1.4,
+        saidAt(s, "goes", word("scenes.f08.scene.01")) - 1.4,
       );
     let g = shot(t, null, result);
     if (g > 0) {
-      nameText(L("三个角色", "Three roles"), 960, ROLE.top, {
+      nameText(word("scenes.f08.scene.02"), 960, ROLE.top, {
         alpha: g * Math.max(opens(t, s), arrive(t, headingAt)),
       });
       personMark(ROLE.head, ROLE.top + 140, {
@@ -86,7 +86,7 @@ scenes["08"] = function (s, t) {
         alpha: g * Math.max(opens(t, s), arrive(t, head)),
       });
       nameText(
-        L("研究负责人", "The head of research"),
+        word("scenes.f06.scene.03"),
         ROLE.head,
         ROLE.top + 202,
         { alpha: g * arrive(t, head) },
@@ -104,13 +104,13 @@ scenes["08"] = function (s, t) {
         rise: 60,
       });
       extensionTag(cx + 340, cardY - 28, card);
-      nameText(L("这项结果", "The result"), cx, cardY - 30, {
+      nameText(word("scenes.f06.scene.13"), cx, cardY - 30, {
         align: "left",
         alpha: card,
       });
       link(cx + 340, wayY, rx - 8, wayY, { width: WEIGHT, alpha: report });
       documentMark(rx, wayY - 63, 100, 124, { alpha: report, rows: 4 });
-      nameText(L("内部报告", "The internal report"), rx + 50, wayY + 105, {
+      nameText(word("scenes.f08.scene.03"), rx + 50, wayY + 105, {
         alpha: report,
       });
     }
@@ -119,14 +119,14 @@ scenes["08"] = function (s, t) {
       const decided = g * arrive(t, own);
       personMark(ROLE.head, ROLE.top + 140, { color: P.authority, alpha: g });
       nameText(
-        L("研究负责人", "The head of research"),
+        word("scenes.f06.scene.03"),
         ROLE.head,
         ROLE.top + 202,
         { alpha: g },
       );
       link(cx + 340, wayY, rx - 8, wayY, { width: WEIGHT, alpha: g });
       documentMark(rx, wayY - 63, 100, 124, { alpha: g, rows: 4 });
-      nameText(L("内部报告", "The internal report"), rx + 50, wayY + 105, {
+      nameText(word("scenes.f08.scene.03"), rx + 50, wayY + 105, {
         alpha: g,
       });
       link(ROLE.head, ROLE.top + 232, ROLE.head, wayY - 23, {
@@ -139,7 +139,7 @@ scenes["08"] = function (s, t) {
         width: WEIGHT,
         alpha: decided,
       });
-      nameText(L("本人决定", "Own decision"), ROLE.head + 20, ROLE.top + 272, {
+      nameText(word("scenes.f08.scene.04"), ROLE.head + 20, ROLE.top + 272, {
         align: "left",
         alpha: decided,
         size: NOTE,
@@ -167,7 +167,7 @@ scenes["08"] = function (s, t) {
       });
       extensionTag(cx + 340, cardY - 28, g);
       nameText(
-        L("回测能否算作完成", "Whether the backtest is complete"),
+        word("scenes.f08.scene.05"),
         mid,
         cardY + L(159, 158),
         { alpha: g * arrive(t, complete), size: NOTE },
@@ -179,7 +179,7 @@ scenes["08"] = function (s, t) {
         outline: true,
         alpha: r,
       });
-      nameText(L("模型复核负责人", "Model review lead"), reviewer, low + 60, {
+      nameText(word("scenes.f08.scene.06"), reviewer, low + 60, {
         alpha: r,
       });
       link(reviewer, low - 44, cx + 348, wayY + 40, {
@@ -188,7 +188,7 @@ scenes["08"] = function (s, t) {
         alpha: a,
         draw: { t, at: accept },
       });
-      nameText(L("验收", "Accept"), (reviewer + cx + 348) / 2, wayY + 70, {
+      nameText(word("scenes.f08.scene.07"), (reviewer + cx + 348) / 2, wayY + 70, {
         alpha: a,
         size: NOTE,
       });
@@ -197,8 +197,8 @@ scenes["08"] = function (s, t) {
     if (g > 0) {
       const led = g * arrive(t, researcher);
       personMark(mid, low, { alpha: led });
-      nameText(L("研究员", "The researcher"), mid, low + 60, { alpha: led });
-      nameText(L("任务负责人", "Leads the task"), mid, low + 100, {
+      nameText(word("scenes.f06.scene.01"), mid, low + 60, { alpha: led });
+      nameText(word("scenes.f08.scene.08"), mid, low + 100, {
         color: P.muted,
         alpha: g * arrive(t, taskLead),
         size: NOTE,
@@ -214,7 +214,7 @@ scenes["08"] = function (s, t) {
         "high",
         "outside",
       ]),
-      resultAt = saidAt(s, "use", L("结果", "The result"));
+      resultAt = saidAt(s, "use", word("scenes.f04.scene.29"));
     let g = shot(t, edge(2), later);
     if (g > 0) {
       box(760 + USE_DX, 300, 400, 140, {
@@ -232,11 +232,11 @@ scenes["08"] = function (s, t) {
       });
       illustrative(g);
       link(960 + USE_DX, 422, 960 + USE_DX, 592, { width: WEIGHT, alpha: g });
-      nameText(L("结果", "The result"), 960 + USE_DX, 276, {
+      nameText(word("scenes.f04.scene.29"), 960 + USE_DX, 276, {
         alpha: g * arrive(t, resultAt),
       });
       nameText(
-        L("把结果用于投资决策", "Using the result for investment decisions"),
+        word("scenes.f08.scene.09"),
         984 + USE_DX,
         492,
         {
@@ -249,7 +249,7 @@ scenes["08"] = function (s, t) {
     g = shot(t, later, funds);
     if (g > 0) {
       tile(
-        L("以后另一项用途决定", ["A later, separate", "use decision"]),
+        en ? wordLines("scenes.f08.scene.10") : word("scenes.f08.scene.10"),
         960 + USE_DX,
         660,
         400,
@@ -266,7 +266,7 @@ scenes["08"] = function (s, t) {
     g = shot(t, funds, high);
     if (g > 0) {
       tile(
-        L("以后另一项用途决定", ["A later, separate", "use decision"]),
+        en ? wordLines("scenes.f08.scene.10") : word("scenes.f08.scene.10"),
         960 + USE_DX,
         660,
         400,
@@ -278,7 +278,7 @@ scenes["08"] = function (s, t) {
           edge: P.authority,
         },
       );
-      nameText(L("涉及资金", "Involves funds"), 736 + USE_DX, 660, {
+      nameText(word("scenes.f08.scene.11"), 736 + USE_DX, 660, {
         align: "right",
         color: P.muted,
         alpha: g * arrive(t, funds),
@@ -287,10 +287,10 @@ scenes["08"] = function (s, t) {
     }
     g = shot(t, high, outside);
     if (g > 0) {
-      tile(L("高风险档", "High risk"), 960 + USE_DX, 790, 240, g * arrive(t, high), {
+      tile(word("scenes.f07.first.18"), 960 + USE_DX, 790, 240, g * arrive(t, high), {
         edge: P.ink,
       });
-      nameText(L("涉及资金", "Involves funds"), 820 + USE_DX, 790, {
+      nameText(word("scenes.f08.scene.11"), 820 + USE_DX, 790, {
         align: "right",
         color: P.muted,
         alpha: g * arrive(t, funds),
@@ -313,9 +313,9 @@ scenes["08"] = function (s, t) {
         dashed: 1,
         rise: 40,
       });
-      tile(L("高风险档", "High risk"), 960 + USE_DX, 790, 240, g, { edge: P.ink });
-      nameText(L("这项任务", "This task"), 960 + USE_DX, 270, { alpha: frame });
-      nameText(L("结果", "The result"), 960 + USE_DX, 480, { alpha: frame });
+      tile(word("scenes.f07.first.18"), 960 + USE_DX, 790, 240, g, { edge: P.ink });
+      nameText(word("scenes.f07.second.12"), 960 + USE_DX, 270, { alpha: frame });
+      nameText(word("scenes.f04.scene.29"), 960 + USE_DX, 480, { alpha: frame });
     }
   }
 
@@ -333,9 +333,9 @@ scenes["08"] = function (s, t) {
     if (g > 0) {
       rails(360, 1560, 250, 860, g);
       [
-        [L("任务负责人", "Task lead"), P.ink, lead],
-        [L("决策负责人", "Decision owner"), P.authority, owner],
-        [L("验收人", "Acceptor"), P.authority, acceptor],
+        [word("scenes.f08.scene.12"), P.ink, lead],
+        [word("scenes.f08.scene.13"), P.authority, owner],
+        [word("scenes.f08.scene.14"), P.authority, acceptor],
       ].forEach(([name, colour, when], i) =>
         tile(name, ROLE_X[i], 450, 300, g * arrive(t, when), {
           edge: colour,
@@ -355,10 +355,10 @@ scenes["08"] = function (s, t) {
           alpha: one,
         });
       personMark(960, 650, { alpha: one });
-      nameText(L("可以是同一个人", "May be the same person"), 960, 712, {
+      nameText(word("scenes.f08.scene.15"), 960, 712, {
         alpha: one,
       });
-      nameText(L("在政策允许时", "Where policy permits"), 960, 754, {
+      nameText(word("scenes.f08.scene.16"), 960, 754, {
         color: P.muted,
         alpha: g * arrive(t, policy),
         size: NOTE,
@@ -366,7 +366,7 @@ scenes["08"] = function (s, t) {
     }
     g = shot(t, infer, edge(4));
     if (g > 0) {
-      const read = saidAt(s, "infer", L("推断出", "must not be inferred")),
+      const read = saidAt(s, "infer", word("scenes.f08.scene.17")),
         refused = g * arrive(t, read);
       rails(360, 1560, 250, 860, g);
       for (const x of ROLE_X) dot(x, 430, 12, { color: P.ink, alpha: g });
@@ -383,10 +383,7 @@ scenes["08"] = function (s, t) {
         cross((a + b) / 2, 386, 24, { alpha: refused, width: WEIGHT });
       }
       nameText(
-        L(
-          "不能从一个角色推断出另一个角色的权限",
-          "one role’s authority must not be inferred from another",
-        ),
+        word("scenes.f08.scene.18"),
         960,
         640,
         { alpha: refused, size: NOTE, color: P.muted },
@@ -416,7 +413,7 @@ scenes["08"] = function (s, t) {
         { color: P.line, width: WEIGHT, alpha: g },
       );
       gearMark(0, 540, 30, { alpha: g, xs: [580, 760, 1160, 1340] });
-      nameText(L("跨领域的任务", "Cross-domain work"), 470, 474, {
+      nameText(word("scenes.f08.scene.19"), 470, 474, {
         align: "left",
         alpha: g * arrive(t, crossing),
       });
@@ -424,7 +421,7 @@ scenes["08"] = function (s, t) {
     g = shot(t, accountable, interfaces);
     if (g > 0) {
       const owner = g * arrive(t, accountable),
-        ownerName = L("对整体结果负责的人", "Accountable owner");
+        ownerName = word("scenes.f08.scene.20");
       rails(140, 1780, 230, 850, g);
       personMark(960, 290, { color: P.authority, alpha: owner });
       nameText(ownerName, 960, 352, { alpha: owner });
@@ -433,7 +430,7 @@ scenes["08"] = function (s, t) {
     g = shot(t, interfaces, ends);
     if (g > 0) {
       const joint = g * arrive(t, interfaces),
-        jointName = L("各方的专业接口", "The professional interfaces");
+        jointName = word("scenes.f08.scene.21");
       rails(140, 1780, 230, 850, g);
       stroke(
         () => {
@@ -451,13 +448,13 @@ scenes["08"] = function (s, t) {
       );
       nameText(jointName, 960, 474, { alpha: joint });
       force("must", 960 - widest(jointName) / 2 - 24, 474, 32, joint);
-      nameText(L("各方需要什么", "What each side needs"), 960, 606, {
+      nameText(word("scenes.f08.scene.22"), 960, 606, {
         color: P.muted,
         alpha: joint,
         size: NOTE,
       });
       nameText(
-        L("交付附带哪些证据", "What evidence accompanies delivery"),
+        word("scenes.f08.scene.23"),
         960,
         640,
         {
@@ -478,14 +475,14 @@ scenes["08"] = function (s, t) {
         draw: { t, at: ends },
       });
       dot(470, 690, 9, { color: P.ink, alpha: whole });
-      nameText(L("端到端的责任", "End-to-end responsibility"), 960, 730, {
+      nameText(word("scenes.f08.scene.24"), 960, 730, {
         alpha: whole,
       });
     }
     g = shot(t, dissolve, null);
     if (g > 0) {
       rails(140, 1780, 230, 850, g);
-      refusedName(L("消散成人人有份", "Dissolve into everyone"), 960, 800, {
+      refusedName(word("scenes.f08.scene.25"), 960, 800, {
         alpha: g * arrive(t, dissolve),
         size: NOTE,
       });

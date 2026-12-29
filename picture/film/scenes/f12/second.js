@@ -23,7 +23,7 @@ import { beats } from "../../naming/lists.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, L, word, wordLines } from "../../wording.js";
 import { shot } from "../../timing/shots.js";
 import { alpha, ats, widest } from "./parts.js";
 
@@ -43,7 +43,7 @@ export function secondShots(s, t, edge) {
           alpha: a,
           dash: [8, 7],
         });
-        nameText(L("事实缺失", "A missing fact"), 740, TRAY.bottom - 36, { alpha: a });
+        nameText(word("scenes.f12.second.01"), 740, TRAY.bottom - 36, { alpha: a });
       },
       right = (g) => {
         const a = g * alpha(t, defect);
@@ -52,7 +52,7 @@ export function secondShots(s, t, edge) {
         line(1130, TRAY.top + 34, 1130, TRAY.top + 66, { color: P.ink, width: WEIGHT, alpha: a });
         line(1230, TRAY.top + 34, 1230, TRAY.top + 66, { color: P.ink, width: WEIGHT, alpha: a });
         nameText(
-          L("已经确立的时间缺陷", ["An established", "timing defect"]),
+          en ? wordLines("scenes.f12.second.02") : word("scenes.f12.second.02"),
           1180,
           TRAY.bottom - L(36, 48),
           { alpha: a },
@@ -94,9 +94,9 @@ export function secondShots(s, t, edge) {
       ),
       TOLD_Y = L([616, 658, 700], [600, 642, 698]),
       TOLD = [
-        L("把握", "Confidence"),
-        L("其他解释", "Alternative explanations"),
-        L("数据支持不了的结论", ["The conclusions the data", "cannot support"]),
+        word("scenes.f12.second.03"),
+        word("scenes.f12.second.04"),
+        en ? wordLines("scenes.f12.second.05") : word("scenes.f12.second.05"),
       ],
       [commitments, evidence, confidence, alternatives, unsupported, state] = ats(s, [
         "commitments",
@@ -116,7 +116,7 @@ export function secondShots(s, t, edge) {
           radius: 8,
         });
         nameText(
-          L("研究和业务上的承诺", "Research and business commitments"),
+          word("scenes.f12.second.06"),
           COMMIT.x + COMMIT.w / 2,
           656,
           { alpha: c },
@@ -131,7 +131,7 @@ export function secondShots(s, t, edge) {
           draw: { t, at: evidence },
           end: false,
         });
-        nameText(L("证据", "The evidence"), COMMIT.name, EVIDENCE_Y + 36, {
+        nameText(word("scenes.f11.first.12"), COMMIT.name, EVIDENCE_Y + 36, {
           align: "left",
           alpha: e,
           color: P.evidence,
@@ -218,8 +218,8 @@ export function secondShots(s, t, edge) {
         const has = (k) => vis.includes(k);
         if (has("S")) {
           const a = g * Math.max(alpha(t, smallest), floor),
-            testName = L("最小检验", "The smallest test"),
-            tagW = widest(L("延伸", "Extension"), NOTE) + 32,
+            testName = word("scenes.f12.second.07"),
+            tagW = widest(word("case.signs.02"), NOTE) + 32,
             block = widest(testName) + 16 + tagW,
             left = 960 - block / 2;
           illustrative(a);
@@ -228,7 +228,7 @@ export function secondShots(s, t, edge) {
         }
         if (has("R")) {
           const r = g * Math.max(alpha(t, strong), floor),
-            resultName = L("好结果", "The strong result"),
+            resultName = word("scenes.f12.second.08"),
             row = widest(resultName) + CARD_GAP + CARD.w,
             nameRight = 960 - row / 2 + widest(resultName),
             cardLeft = nameRight + CARD_GAP,
@@ -250,7 +250,7 @@ export function secondShots(s, t, edge) {
             draw: { t, at: compare },
             end: false,
           });
-          nameText(L("比对", "Compare"), 960, SNAP_TOP + 40, {
+          nameText(word("scenes.f12.second.09"), 960, SNAP_TOP + 40, {
             alpha: a,
             size: NOTE,
             ...(en && { color: t < earlier ? P.ink : P.muted, set: "compare" }),
@@ -271,7 +271,7 @@ export function secondShots(s, t, edge) {
           line(c.x0, c.axis, c.x1, c.axis, { color: P.line, width: WEIGHT, alpha: a });
           if (i === 0) trace(c.published(c.x0, c.x1), { alpha: a });
           else correction(c, a, { published: 0.62 });
-          nameText([L("更正前", "Earlier"), L("更正后", "Revised")][i], c.x0 + 130, SNAP_TOP + 148, {
+          nameText([word("scenes.f12.second.10"), word("scenes.f12.second.11")][i], c.x0 + 130, SNAP_TOP + 148, {
             alpha: a,
             ...(en && {
               color:
@@ -292,7 +292,7 @@ export function secondShots(s, t, edge) {
             });
           }
           nameText(
-            L("每个数值的可得时间", "Each value’s availability time"),
+            word("scenes.f12.second.12"),
             (TIME.left + TIME.right) / 2,
             TIME.y + 44,
             {
@@ -304,7 +304,7 @@ export function secondShots(s, t, edge) {
         if (has("H")) {
           const a = g * Math.max(alpha(t, history), floor);
           recordMark(RECORD_X, TIME.y - 60, 96, 120, { alpha: a });
-          nameText(L("更正记录", "The correction history"), RECORD_X + 120, TIME.y, {
+          nameText(word("scenes.f04.scene.28"), RECORD_X + 120, TIME.y, {
             align: "left",
             alpha: a,
             ...(en && { color: P.ink, set: "compare" }),

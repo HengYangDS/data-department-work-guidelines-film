@@ -9,7 +9,7 @@ import { dot, line, measure } from "filmkit/drawing/strokes.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L } from "filmkit/timeline.js";
+import { L, word, wordLines } from "../../wording.js";
 import { shot } from "../../timing/shots.js";
 import { ats, inkFact } from "./parts.js";
 
@@ -27,8 +27,8 @@ export function secondShots(s, t, edge) {
         "new-facts",
       ]),
       Y = 570,
-      why = L("依据证据推理", "Start from evidence"),
-      need = L(["作出可靠决定", "所需的最少结构"], ["The minimum structure", "a sound decision needs"]),
+      why = word("scenes.f29.second.01"),
+      need = wordLines("scenes.f29.second.02"),
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
           lead = g * arrive(t, reason),
@@ -62,17 +62,17 @@ export function secondShots(s, t, edge) {
         if (has("changed")) {
           inkFact(fx, 360, rv);
           line(fx - 34, 372, 1020, 414, { color: P.ink, width: WEIGHT, alpha: rv });
-          nameText(L("证据变了", "When the evidence changes"), fx + 50, 360, {
+          nameText(word("scenes.f29.second.03"), fx + 50, 360, {
             align: "left",
             alpha: rv,
             size: NOTE,
           });
-          nameText(L("修正", "Revised"), 1050, 450, { align: "left", alpha: rv, size: NOTE, color: P.muted });
+          nameText(word("scenes.f29.second.04"), 1050, 450, { align: "left", alpha: rv, size: NOTE, color: P.muted });
         }
         [
-          [L("旧的做法", "Old approaches"), old, "old"],
-          [L("工具", "Tools"), tools, "tools"],
-          [L("沉没成本", "Sunk costs"), sunk, "sunk"],
+          [word("scenes.f29.second.05"), old, "old"],
+          [word("scenes.f29.second.06"), tools, "tools"],
+          [word("scenes.f29.second.07"), sunk, "sunk"],
         ].forEach(([v, when, key], i) => {
           if (!has(key)) return;
           tile(v, L(660, 640) + i * L(210, 230), 695, L(190, 200), g * arrive(t, when), {
@@ -89,7 +89,7 @@ export function secondShots(s, t, edge) {
           });
           cross(L(1258, 1282), 695, 26, { alpha: o, width: WEIGHT });
           inkFact(L(1370, 1390), 695, f);
-          nameText(L("压过新的事实", "Outrank new facts"), L(1258, 1282), 755, { alpha: f, size: NOTE });
+          nameText(word("scenes.f29.second.08"), L(1258, 1282), 755, { alpha: f, size: NOTE });
         }
       },
       shots = [

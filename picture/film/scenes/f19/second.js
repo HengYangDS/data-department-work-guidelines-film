@@ -9,7 +9,7 @@ import { cross } from "../../drawing/symbols.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, L, word, wordLines } from "../../wording.js";
 import { partTimes } from "../../timing/anchors.js";
 import { shot } from "../../timing/shots.js";
 import { ats, sentence, widthOf } from "./parts.js";
@@ -37,13 +37,13 @@ export function secondShots(s, t, edge) {
       const lead = g * arrive(t, inPrinciple),
         n = g * arrive(t, notDecisions);
       [
-        [L("“原则上同意”", "‘Agreed in principle’"), NOTE_X[0], lead],
-        [L("“继续推进”", "‘Continue progressing’"), NOTE_X[1], g * arrive(t, progressing)],
+        [word("scenes.f19.second.01"), NOTE_X[0], lead],
+        [word("scenes.f19.second.02"), NOTE_X[1], g * arrive(t, progressing)],
       ].forEach(([name, x, a]) => {
         documentMark(x - 55, NOTE_Y - 70, 110, 140, { alpha: a, rows: 1 });
         nameText(name, x, NOTE_Y + 110, { alpha: a });
       });
-      tile(L("决定", "Decisions"), 960, TILE_Y, 260, n, { edge: P.authority, size: LABEL });
+      tile(word("scenes.f15.first.06"), 960, TILE_Y, 260, n, { edge: P.authority, size: LABEL });
       link(NOTE_X[0], NOTE_Y + 146, 900, TILE_Y - 36, {
         route: "vhv",
         mid: BEND,
@@ -81,42 +81,16 @@ export function secondShots(s, t, edge) {
         "prevails",
       ]),
       [xinBody, daBody, yaBody] = ats(s, ["xin-body", "da-body", "ya-body"]),
-      head = [L("写给人读的文字，", "Writing for a person "), L("必须做到信、达、雅。", "must have fidelity, clarity and elegance.")],
+      head = [word("scenes.f19.second.03"), word("scenes.f19.second.04")],
       start = 960 - widthOf(head) / 2 + 40,
-      oneTexts = L(["以信为根，", "达而后雅。"], ["Fidelity is the root; ", "clarity comes before elegance."]),
-      precTexts = L(
-        ["取舍：三者冲突时，", "信优先于达，达优先于雅。"],
-        ["When they conflict, fidelity prevails over clarity and clarity over elegance."],
-      ),
-      terms = L(["信，是忠实：", "达，是通达：", "雅，是有文采："], ["Fidelity:", "Clarity:", "Elegance:"]),
-      xinParts = L(
-        ["意思、", "事实、", "限定条件、", "由谁做、", "由谁负责、", "不确定之处，", "都不走样。"],
-        [
-          "meaning, ",
-          "facts, ",
-          "conditions and limits, ",
-          "who does the work ",
-          "and who is responsible, ",
-          "and what is uncertain ",
-          "all stay intact.",
-        ],
-      ),
+      oneTexts = wordLines("scenes.f19.second.05"),
+      precTexts = wordLines("scenes.f19.second.06"),
+      terms = wordLines("scenes.f19.second.07"),
+      xinParts = wordLines("scenes.f19.second.08"),
       xinLine2 = partTimes(s, "xin-body", xinParts)[4],
-      xinLines = L(
-        ["意思、事实、限定条件、由谁做、", "由谁负责、不确定之处，都不走样。"],
-        [
-          "meaning, facts, conditions and limits, who does the work",
-          "and who is responsible, and what is uncertain all stay intact.",
-        ],
-      ),
-      daLines = L(
-        ["读者读得懂，也能据此判断和行动。"],
-        ["the reader understands the text and can judge and act on it."],
-      ),
-      yaLines = L(
-        ["在信和达之上，让文字得体而有美感。"],
-        ["on top of fidelity and clarity, the writing is fitting and beautiful."],
-      ),
+      xinLines = wordLines("scenes.f19.second.09"),
+      daLines = wordLines("scenes.f19.second.10"),
+      yaLines = wordLines("scenes.f19.second.11"),
       draw = (g, keys) => {
         const has = (k) => keys.includes(k);
         if (has("writing") || has("rule")) {

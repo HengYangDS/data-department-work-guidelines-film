@@ -30,7 +30,7 @@ import { titleSignature } from "../../framing/titles.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { nameText } from "../../naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, word } from "../../wording.js";
 import { at } from "../../timing/anchors.js";
 import { mix, ramp } from "filmkit/timing/easing.js";
 import { scenes } from "filmkit/scenes/registry.js";
@@ -219,10 +219,10 @@ scenes["01"] = function (s, t) {
     const a = arrive(t, Math.min(researcher, s.voice_start - 0.1)),
       chartIn = arrive(t, prices - 0.4);
     personMark(300, 500, { color: P.authority, alpha: a, size: 1.15 });
-    nameText(L("研究员", "Researcher"), 300, 592, { alpha: a });
+    nameText(word("scenes.f01.scene.01"), 300, 592, { alpha: a });
     axes(PRICES, chartIn);
     trace(PRICES.published(), { alpha: chartIn });
-    nameText(L("历史价格", "Historical prices"), PRICES.x0 + 14, PRICES.top - 30, {
+    nameText(word("scenes.f01.scene.02"), PRICES.x0 + 14, PRICES.top - 30, {
       align: "left",
       alpha: arrive(t, prices),
     });
@@ -231,7 +231,7 @@ scenes["01"] = function (s, t) {
     const chartIn = arrive(t, prices - 0.55);
     axes(PRICES, chartIn);
     trace(PRICES.published(), { alpha: chartIn });
-    nameText(L("历史价格", "Historical prices"), PRICES.x0 + 14, PRICES.top - 30, {
+    nameText(word("scenes.f01.scene.02"), PRICES.x0 + 14, PRICES.top - 30, {
       align: "left",
       alpha: arrive(t, prices),
     });
@@ -240,14 +240,14 @@ scenes["01"] = function (s, t) {
       name: 1,
       on: 0,
     });
-    nameText(L("看上去很好", "Looks strong"), 1230, 560, {
+    nameText(word("scenes.f01.scene.03"), 1230, 560, {
       alpha: arrive(t, strong),
     });
   }
   /* S1 · 一家数据供应商不久前更正了这份价格数据，并重新发布。 The vendor's document, then the corrected series. */
   if (shot(t, shots[1].from, corrected)) {
     const a = arrive(t, shots[1].from),
-      name = L("数据供应商", "Data vendor"),
+      name = word("scenes.f01.scene.04"),
       w = measure(name, LABEL),
       left = 960 - (58 + 42 + w) / 2;
     documentMark(left, 450, 58, 74, { color: P.evidence, alpha: a, rows: 2 });
@@ -258,11 +258,11 @@ scenes["01"] = function (s, t) {
     axes(WIDE, a);
     correction(WIDE, a, { published: 0.62 });
     republication(WIDE, arrive(t, republished));
-    nameText(L("更正", "Corrected"), (wa + wb) / 2, stretchTop(WIDE) - 24, {
+    nameText(word("scenes.f01.scene.05"), (wa + wb) / 2, stretchTop(WIDE) - 24, {
       color: P.unknown,
       alpha: a,
     });
-    nameText(L("重新发布", "Republished"), WIDE.republished, 706, {
+    nameText(word("scenes.f01.scene.06"), WIDE.republished, 706, {
       color: P.unknown,
       alpha: arrive(t, republished),
     });
@@ -280,11 +280,11 @@ scenes["01"] = function (s, t) {
       width: WEIGHT,
       alpha: a,
     });
-    nameText(L("更正", "Corrected"), (ua + ub) / 2, stretchTop(USED) - 24, {
+    nameText(word("scenes.f01.scene.05"), (ua + ub) / 2, stretchTop(USED) - 24, {
       color: P.unknown,
       alpha: a,
     });
-    nameText(L("重新发布", "Republished"), USED.republished, 660, {
+    nameText(word("scenes.f01.scene.06"), USED.republished, 660, {
       color: P.unknown,
       alpha: a,
     });
@@ -306,12 +306,12 @@ scenes["01"] = function (s, t) {
    * then the open places above them. */
   if (shot(t, shots[4].from, eachTime)) {
     const a = arrive(t, shots[4].from),
-      decIn = arrive(t, saidAt(s, "decisions", L("决策", "decisions"))),
+      decIn = arrive(t, saidAt(s, "decisions", word("scenes.f01.scene.07"))),
       under = WIDE.axis + 26,
       bottom = under + 14;
     axes(WIDE, a);
     trace(WIDE.published(), { alpha: a });
-    nameText(L("历史价格", "Historical prices"), WIDE.x0 + 14, WIDE.top - 30, { align: "left", alpha: a });
+    nameText(word("scenes.f01.scene.02"), WIDE.x0 + 14, WIDE.top - 30, { align: "left", alpha: a });
     stroke(
       () => {
         for (const x of decX) {
@@ -323,7 +323,7 @@ scenes["01"] = function (s, t) {
       },
       { color: P.authority, width: WEIGHT, alpha: decIn },
     );
-    nameText(L("决策", "Decisions"), decX[1], bottom + 34, {
+    nameText(word("scenes.f01.scene.08"), decX[1], bottom + 34, {
       color: P.authority,
       alpha: decIn,
     });
@@ -334,7 +334,7 @@ scenes["01"] = function (s, t) {
       ringY = WIDE.top - 48 - 18;
     axes(WIDE, a);
     trace(WIDE.published(), { alpha: a });
-    nameText(L("历史价格", "Historical prices"), WIDE.x0 + 14, WIDE.top - 30, { align: "left", alpha: a });
+    nameText(word("scenes.f01.scene.02"), WIDE.x0 + 14, WIDE.top - 30, { align: "left", alpha: a });
     if (ringIn > 0)
       stroke(
         () => {
@@ -347,7 +347,7 @@ scenes["01"] = function (s, t) {
         },
         { color: P.evidence, width: WEIGHT, alpha: ringIn, dash: [8, 7] },
       );
-    nameText(L("当时可得", "Available then"), decX[1], ringY - 40, {
+    nameText(word("scenes.f01.scene.09"), decX[1], ringY - 40, {
       color: P.evidence,
       alpha: ringIn,
     });
@@ -358,13 +358,13 @@ scenes["01"] = function (s, t) {
     axes(WIDE, a);
     correction(WIDE, a, { published: 0.62 });
     republication(WIDE, a);
-    nameText(L("更正后的序列", "The corrected series"), 1440, 380, {
+    nameText(word("scenes.f01.scene.10"), 1440, 380, {
       alpha: arrive(t, today),
     });
   }
   if (shot(t, then, edge(6))) {
-    const leftName = L("更正后的序列", "The corrected series"),
-      rightName = L("当时可得", "Available then"),
+    const leftName = word("scenes.f01.scene.10"),
+      rightName = word("scenes.f01.scene.09"),
       l = arrive(t, today),
       r = arrive(t, then);
     nameText(leftName, 820, 480, { align: "right", alpha: l });
@@ -380,13 +380,13 @@ scenes["01"] = function (s, t) {
    * Clear limits), and the outputs hold their own sub-shots. */
   const qualities = (t) => {
     member(t, memberAt, checked, limits);
-    nameText(L("能够解释", "Explained"), 1060, 386, {
+    nameText(word("scenes.f01.scene.11"), 1060, 386, {
       alpha: arrive(t, explained),
     });
-    nameText(L("经得起核查", "Checked"), 1108, 512, {
+    nameText(word("scenes.f01.scene.12"), 1108, 512, {
       alpha: arrive(t, checked),
     });
-    nameText(L("明确的限度", "Clear limits"), 1292, 436, {
+    nameText(word("scenes.f01.scene.13"), 1292, 436, {
       align: "left",
       alpha: arrive(t, limits),
     });
@@ -394,10 +394,10 @@ scenes["01"] = function (s, t) {
   const outputs = (t, from, to, withBand, withAction) => {
     if (!shot(t, from, to)) return;
     member(t, memberAt, checked, limits, false);
-    nameText(L("判断", "Judgments"), 1060, 386, { alpha: arrive(t, judgments) });
+    nameText(word("scenes.f01.scene.14"), 1060, 386, { alpha: arrive(t, judgments) });
     if (withBand) {
       band(t, assets);
-      nameText(L("数据资产", "Data assets"), 1060, 592, { alpha: arrive(t, assets) });
+      nameText(word("scenes.f01.scene.15"), 1060, 592, { alpha: arrive(t, assets) });
     }
     if (withAction) {
       const actIn = arrive(t, actions);
@@ -408,11 +408,11 @@ scenes["01"] = function (s, t) {
         WORK.beamY,
         { color: P.line, width: 2.5, alpha: actIn },
       );
-      nameText(L("行动", "Actions"), 1425, 386, { alpha: arrive(t, actions) });
+      nameText(word("scenes.f01.scene.16"), 1425, 386, { alpha: arrive(t, actions) });
     }
   };
   if (shot(t, shots[6].from, signals))
-    nameText(L("数据部门的工作", "The Data Department's work"), 960, 480, {
+    nameText(word("scenes.f01.scene.17"), 960, 480, {
       alpha: arrive(t, shots[6].from),
       color: P.ink,
       size: LABEL,
@@ -420,19 +420,19 @@ scenes["01"] = function (s, t) {
   if (en) {
     if (shot(t, signals, judgments)) {
       readings(t, arrive(t, signals));
-      nameText(L("信号", "Signals"), 560, 610, {
+      nameText(word("scenes.f01.scene.18"), 560, 610, {
         alpha: arrive(t, signals),
         size: NOTE,
       });
     }
     if (shot(t, judgments, assets)) {
       readings(t, 1);
-      nameText(L("信号", "Signals"), 560, 610, { alpha: 1, size: NOTE });
+      nameText(word("scenes.f01.scene.18"), 560, 610, { alpha: 1, size: NOTE });
       outputs(t, judgments, assets, false, false);
     }
     if (shot(t, assets, actions)) {
       readings(t, 1);
-      nameText(L("信号", "Signals"), 560, 610, { alpha: 1, size: NOTE });
+      nameText(word("scenes.f01.scene.18"), 560, 610, { alpha: 1, size: NOTE });
       outputs(t, assets, actions, true, false);
     }
     if (shot(t, actions, explained)) outputs(t, actions, explained, true, true);
@@ -440,7 +440,7 @@ scenes["01"] = function (s, t) {
   } else {
     if (shot(t, signals, explained)) {
       readings(t, arrive(t, signals));
-      nameText(L("信号", "Signals"), 560, 610, {
+      nameText(word("scenes.f01.scene.18"), 560, 610, {
         alpha: arrive(t, signals),
         size: NOTE,
       });
@@ -467,7 +467,7 @@ scenes["01"] = function (s, t) {
       { color: P.ink, width: 22, alpha: a },
     );
     nameText(
-      L("数据部门工作指南", "Data Department Work Guidelines"),
+      word("framing.titles.01"),
       960,
       740,
       {
@@ -479,7 +479,7 @@ scenes["01"] = function (s, t) {
   if (shot(t, facts, edge(8))) {
     const xs = [420, 780, 1140, 1500];
     factMark(xs[0], 480, { alpha: arrive(t, facts), size: 1.3 });
-    nameText(L("事实", "Facts"), xs[0], 590, {
+    nameText(word("scenes.f01.scene.19"), xs[0], 590, {
       color: P.evidence,
       alpha: arrive(t, facts),
       set: "four",
@@ -489,7 +489,7 @@ scenes["01"] = function (s, t) {
       alpha: arrive(t, responsibility),
       size: 1.3,
     });
-    nameText(L("责任", "Responsibility"), xs[1], 590, {
+    nameText(word("scenes.f01.scene.20"), xs[1], 590, {
       color: P.authority,
       alpha: arrive(t, responsibility),
       set: "four",
@@ -501,9 +501,9 @@ scenes["01"] = function (s, t) {
       alpha: actIn,
       cap: "butt",
     });
-    nameText(L("行动", "Action"), xs[2], 590, { color: P.muted, alpha: actIn, set: "four" });
+    nameText(word("scenes.f01.scene.21"), xs[2], 590, { color: P.muted, alpha: actIn, set: "four" });
     recordMark(xs[3] - 45, 422, 90, 116, { alpha: arrive(t, evidence) });
-    nameText(L("证据", "Evidence"), xs[3], 590, {
+    nameText(word("scenes.f01.scene.22"), xs[3], 590, {
       color: P.evidence,
       alpha: arrive(t, evidence),
       set: "four",

@@ -22,7 +22,7 @@ import { beats } from "../../naming/lists.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, L, word, wordLines } from "../../wording.js";
 import { shot } from "../../timing/shots.js";
 import { alpha, ats, widest } from "./parts.js";
 
@@ -55,9 +55,9 @@ export function firstShots(s, t, edge) {
       ]),
       items = [commitment, owner, completion],
       ITEMS = [
-        L("承诺", "The commitment"),
-        L("负责人", "Owner"),
-        L("完成条件", ["Completion", "condition"]),
+        word("scenes.f14.first.01"),
+        word("scenes.f14.first.02"),
+        en ? wordLines("scenes.f14.first.03") : word("scenes.f14.first.03"),
       ],
       base = (g) => {
         const lead = g * Math.max(opens(t, s), alpha(t, comparison));
@@ -74,11 +74,11 @@ export function firstShots(s, t, edge) {
       draw = (g, keys) => {
         const has = (k) => keys.includes(k);
         if (has("start")) {
-          nameText(L("比对开始", "The comparison starts"), START_X, TIME_Y + 46, {
+          nameText(word("scenes.f14.first.04"), START_X, TIME_Y + 46, {
             alpha: g * alpha(t, comparison),
           });
           nameText(
-            L("几件事要先做到", "A few things come first"),
+            word("scenes.f14.first.05"),
             (TIME_LEFT + START_X - 40) / 2,
             TIME_Y + 46,
             { alpha: g * alpha(t, first) },
@@ -87,7 +87,7 @@ export function firstShots(s, t, edge) {
         if (has("V")) {
           const vis = g * alpha(t, visible);
           force("must", FIRST_LEFT + 26, MUST_Y, 32, vis);
-          nameText(L("必须先讲明", "Must be made visible"), FIRST_LEFT + 50, MUST_Y, {
+          nameText(word("scenes.f14.first.06"), FIRST_LEFT + 50, MUST_Y, {
             align: "left",
             alpha: vis,
           });
@@ -108,11 +108,11 @@ export function firstShots(s, t, edge) {
             w = 80 * k,
             h = 96 * k;
           documentMark(FIRST_LEFT + 60 - w / 2, FORM_FOOT - h, w, h, { alpha: f, rows: 3 });
-          nameText(L("形式", "The form"), FIRST_LEFT + 124, FORM_FOOT - 56, { align: "left", alpha: f });
+          nameText(word("scenes.f14.first.07"), FIRST_LEFT + 124, FORM_FOOT - 56, { align: "left", alpha: f });
         }
         if (has("Sh"))
           nameText(
-            L("可以随风险缩小", "May shrink with risk"),
+            word("scenes.f14.first.08"),
             FIRST_LEFT + 124,
             FORM_FOOT - 18,
             { align: "left", alpha: g * alpha(t, shrink), size: NOTE, color: P.muted },
@@ -120,7 +120,7 @@ export function firstShots(s, t, edge) {
         if (has("Ch")) {
           const c = g * alpha(t, chain);
           chainMark(CHAIN_X, CHAIN_Y, 20, { alpha: c });
-          nameText(L("信任链", "The chain of trust"), CHAIN_X[5] + 20, CHAIN_Y + 44, {
+          nameText(word("scenes.f14.first.09"), CHAIN_X[5] + 20, CHAIN_Y + 44, {
             align: "right",
             alpha: c,
           });
@@ -136,7 +136,7 @@ export function firstShots(s, t, edge) {
             end: false,
           });
           cross(CHAIN_X[1], CHAIN_Y - 48, 26, { alpha: g * alpha(t, skip), width: WEIGHT });
-          nameText(L("跳过任何一环", "Skip a link"), CHAIN_X[2] + 20, CHAIN_Y - 48, {
+          nameText(word("scenes.f14.first.10"), CHAIN_X[2] + 20, CHAIN_Y - 48, {
             align: "left",
             alpha: sk,
             size: NOTE,
@@ -194,16 +194,16 @@ export function firstShots(s, t, edge) {
       [change, checked, blocker, exposed] = ats(s, ["change", "checked", "blocker", "exposed"]),
       items = ats(s, ["location", "version", "environment", "state", "concurrent", "recovery"]),
       names = [
-        L("实际的目标位置", "The actual target location"),
-        L("版本", "Version"),
-        L("环境", "Environment"),
-        L("当前状态", "Current state"),
-        L("并行的工作", "Concurrent work"),
-        L("恢复路径", "Recovery path"),
+        word("scenes.f14.first.11"),
+        word("scenes.f14.first.12"),
+        word("scenes.f14.first.13"),
+        word("scenes.f14.first.14"),
+        word("scenes.f14.first.15"),
+        word("scenes.f14.first.16"),
       ],
-      head = L("改动之前", "Before a change"),
-      mustName = L("必须核对", "Must be checked"),
-      said = L("必须讲出来", "Must be exposed"),
+      head = word("scenes.f14.first.17"),
+      mustName = word("scenes.f14.first.18"),
+      said = word("scenes.f14.first.19"),
       headLeft = 960 - (widest(head) + 64 + widest(mustName)) / 2,
       itemW = names.map((v) => 40 + measure(v, NOTE)),
       rowW = (row) => row.reduce((w, i) => w + itemW[i], 0) + CHECK_GAP * (row.length - 1),
@@ -241,7 +241,7 @@ export function firstShots(s, t, edge) {
       line(PATH.left, PATH.y, PATH.right, PATH.y, { color: P.line, width: WEIGHT, alpha: b });
       box(BLOCK_X - 6, PATH.y - 36, 12, 72, { fill: P.unknown, alpha: b, radius: 3 });
       beats(t, BLOCK_X, PATH.y, 52, [exposed], { alpha: b, color: P.unknown });
-      nameText(L("关键路径上的阻碍", "A critical-path blocker"), BLOCK_X, PATH.y + 86, { alpha: b });
+      nameText(word("scenes.f14.first.20"), BLOCK_X, PATH.y + 86, { alpha: b });
       force("must", BLOCK_X - widest(said) / 2 - 24, PATH.y + 136, 36, e);
       nameText(said, BLOCK_X, PATH.y + 136, { alpha: e });
     }

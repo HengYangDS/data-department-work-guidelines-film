@@ -18,7 +18,7 @@ import { line } from "filmkit/drawing/strokes.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, L, word, wordLines } from "../../wording.js";
 import { partTimes } from "../../timing/anchors.js";
 import { shot } from "../../timing/shots.js";
 import { periodTicks, scaleMark } from "./marks.js";
@@ -51,12 +51,12 @@ export function secondShots(s, t, edge) {
         const has = (k) => keys.includes(k),
           lead = g * arrive(t, department);
         if (has("dept")) {
-          nameText(L("部门", "The department"), COL.divider, L(244, 218), { alpha: lead, size: NOTE });
+          nameText(word("scenes.f26.second.01"), COL.divider, L(244, 218), { alpha: lead, size: NOTE });
           balanceMark(COL.divider, L(300, 274), { alpha: lead });
           line(COL.divider, L(324, 298), COL.divider, 830, { color: P.line, width: WEIGHT, alpha: lead });
         }
         if (has("apart"))
-          nameText(L("分开评判", "Separately"), COL.divider + 16, 420, {
+          nameText(word("scenes.f26.second.02"), COL.divider + 16, 420, {
             align: "left",
             alpha: g * arrive(t, apart),
             size: NOTE,
@@ -65,7 +65,7 @@ export function secondShots(s, t, edge) {
         if (has("piece")) {
           const pc = g * arrive(t, piece);
           documentMark(COL.work - 28, 454, 56, 70, { alpha: pc, rows: 3 });
-          nameText(L("一件工作", "One piece of work"), COL.work, 556, { alpha: pc });
+          nameText(word("scenes.f26.second.03"), COL.work, 556, { alpha: pc });
         }
         if (has("member")) {
           const mp = g * arrive(t, memberPeriod);
@@ -91,7 +91,7 @@ export function secondShots(s, t, edge) {
           line(COL.work, 590, COL.work, 620, { color: P.line, width: WEIGHT, alpha: own });
           line(COL.member, 616, COL.member, 624, { color: P.line, width: WEIGHT, alpha: own });
           line(COL.tier, 624, COL.grade, 624, { color: P.line, width: WEIGHT, alpha: own });
-          nameText(L("各有各的标准", "Each by its own standard"), 960, 648, { alpha: own });
+          nameText(word("scenes.f26.second.04"), 960, 648, { alpha: own });
         }
       },
       shots = en
@@ -132,7 +132,7 @@ export function secondShots(s, t, edge) {
         if (has("score") || has("risk")) {
           const sc = g * Math.max(arrive(t, score), arrive(t, edge(6)));
           scaleMark(COL.work, RULER.top + 50, RULER.bottom + 30, 5, { alpha: sc });
-          if (has("score")) nameText(L("工作评分", "A work score"), COL.work, 756, { alpha: sc });
+          if (has("score")) nameText(word("scenes.f26.second.05"), COL.work, 756, { alpha: sc });
         }
         if (has("risk")) {
           if (en)
@@ -151,15 +151,15 @@ export function secondShots(s, t, edge) {
         if (has("tier")) {
           const tr = g * arrive(t, tier);
           scaleMark(COL.tier, RULER.top + 50, RULER.bottom + 30, 5, { alpha: tr });
-          nameText(L("评定等级", "A tier"), COL.tier, 756, { alpha: tr });
+          nameText(word("scenes.f26.first.06"), COL.tier, 756, { alpha: tr });
         }
         if (has("work"))
-          nameText(L("一个时期的工作", "One period’s work"), COL.tier, 794, {
+          nameText(word("scenes.f26.second.06"), COL.tier, 794, {
             alpha: g * arrive(t, periodWork),
             size: NOTE,
           });
         if (has("own"))
-          nameText(L("按成员本人的职级", "At the member’s own grade"), COL.tier, 814, {
+          nameText(word("scenes.f26.second.07"), COL.tier, 814, {
             alpha: g * arrive(t, ownGrade),
             size: NOTE,
             color: P.muted,
@@ -195,11 +195,11 @@ export function secondShots(s, t, edge) {
           gr = g * arrive(t, grade);
         if (has("grade")) {
           scaleMark(COL.grade, RULER.top + 50, RULER.bottom + 30, 8, { alpha: gr });
-          nameText(L("职级", "A grade"), COL.grade, 756, { alpha: gr });
+          nameText(word("scenes.f26.first.05"), COL.grade, 756, { alpha: gr });
         }
         if (has("carry"))
           nameText(
-            L(["已经证明能够", "可靠承担的责任"], ["The responsibility the member", "has shown they can reliably carry"]),
+            wordLines("scenes.f26.second.08"),
             COL.grade,
             782,
             { alpha: g * arrive(t, carry), size: NOTE, valign: "top" },
@@ -225,7 +225,7 @@ export function secondShots(s, t, edge) {
         if (has("all")) {
           REST_X.forEach((x, i) => scaleMark(x, 320, 382, levels[i], { alpha: lead }));
           line(REST_X[0], 382, REST_X[2], 382, { color: P.ink, width: WEIGHT, alpha: lead });
-          nameText(L("三者", "All three"), 960, 456, { alpha: lead, size: NOTE });
+          nameText(word("scenes.f26.second.09"), 960, 456, { alpha: lead, size: NOTE });
         }
         if (has("did")) {
           const d = g * arrive(t, did);
@@ -236,7 +236,7 @@ export function secondShots(s, t, edge) {
           pileMark(912, 570, 84, 62, 3, { alpha: lead });
         }
         if (has("work"))
-          nameText(L("成员做过的工作", "Work the member did"), 960, 670, { alpha: lead });
+          nameText(word("scenes.f26.second.10"), 960, 670, { alpha: lead });
       },
       shots = [
         [edge(8), did, ["all"]],

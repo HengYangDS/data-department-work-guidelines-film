@@ -24,7 +24,7 @@ import { box, line, measure } from "filmkit/drawing/strokes.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, L, word, wordLines } from "../../wording.js";
 import { cue } from "../../timing/cues.js";
 import { clamp } from "filmkit/timing/easing.js";
 import { voiceTime } from "filmkit/timing/pauses.js";
@@ -49,18 +49,15 @@ export function thirdShots(s, t, edge) {
       y = REC.line,
       gx = REC.gear,
       rx = REC.record,
-      first = L("必须先控制影响", "Containment"),
-      must = L("事后必须写明", "The record must then state"),
-      who = L("谁凭哪些事实和权限决定了什么", "Who decided what, on which facts and authority"),
+      first = word("scenes.f25.third.01"),
+      must = word("scenes.f25.third.02"),
+      who = word("scenes.f25.third.03"),
       whoLeft = rx - measure(who, LABEL) / 2,
       whoY = y + REC.row + 46,
       top = whoY + 56,
       head = L(32, 34),
       lx = whoLeft,
-      restNames = L(
-        ["措施的期限", "接手的负责人", "回滚的条件"],
-        ["The measure’s expiry", "Takeover owner", "Rollback condition"],
-      ),
+      restNames = wordLines("scenes.f25.third.04"),
       restX = [lx];
     restNames.forEach((v, i) => {
       if (i) restX.push(restX[i - 1] + measure(restNames[i - 1], NOTE) + 40);
@@ -76,7 +73,7 @@ export function thirdShots(s, t, edge) {
         line(520, y, 1400, y, { color: P.line, width: WEIGHT, alpha: lead });
         if (has("write") || has("who")) inkRecord(rx - 55, y - 58, 110, 116, { alpha: lead, rows: 2 });
         if (has("cond"))
-          nameText(L("先记录会拖慢应对时", "Recording first would delay the response"), 960, REC_TOP, {
+          nameText(word("scenes.f25.third.05"), 960, REC_TOP, {
             alpha: lead,
             color: P.muted,
             size: NOTE,
@@ -97,7 +94,7 @@ export function thirdShots(s, t, edge) {
         }
         if (has("who")) nameText(who, rx, whoY, { alpha: g * arrive(t, whoDecided) });
         if (has("head")) {
-          nameText(L("记录的其余内容", "What else the record must hold"), lx, top, {
+          nameText(word("scenes.f25.third.06"), lx, top, {
             align: "left",
             alpha: rr,
             size: NOTE,
@@ -155,18 +152,18 @@ export function thirdShots(s, t, edge) {
         "must-mech",
         "mechanism",
       ]),
-      ctl = L("风险控制住之后", "Once the risk is controlled"),
+      ctl = word("scenes.f25.third.07"),
       cw = 60 + 24 + measure(ctl, LABEL),
       TITLE = L(0, 70),
       cl = 960 - cw / 2 + TITLE,
       fAt = L(soon(s, fix, mustVerify), fix),
       tiles = [
-        [affected, L("受影响的数据", "Affected data"), L(790, 820)],
-        [downstream, L("下游使用", "Dependent uses"), L(1130, 1220)],
+        [affected, word("scenes.f25.third.08"), L(790, 820)],
+        [downstream, word("scenes.f25.third.09"), L(1130, 1220)],
       ],
       dx = L(0, -40),
       gx = 1130 + dx,
-      repeatName = L("同类的紧急例外反复出现", "Repeated emergency exceptions of one kind"),
+      repeatName = word("scenes.f25.third.10"),
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
           lead = g * arrive(t, controlled),
@@ -179,7 +176,7 @@ export function thirdShots(s, t, edge) {
           box(cl + 21, VER.top - 9, 18, 18, { fill: P.ink, alpha: lead, radius: 4 });
           nameText(ctl, cl + 84, VER.top, { align: "left", alpha: lead });
         }
-        if (has("fix")) nameText(L("核验修正", "The correction"), 960 + TITLE, VER.fix, { alpha: f });
+        if (has("fix")) nameText(word("scenes.f25.third.11"), 960 + TITLE, VER.fix, { alpha: f });
         if (has("bar"))
           force("must", L(600, 600), VER.tiles, 64, g * arrive(t, affected));
         ["t0", "t1"].forEach((k, i) => {
@@ -207,11 +204,11 @@ export function thirdShots(s, t, edge) {
         if (has("mechM")) {
           link(900 + dx, VER.mech, gx - 44, VER.mech, { width: WEIGHT, alpha: m, draw: { t, at: mustMech }, end: false });
           gearMark(gx, VER.mech, 26, { alpha: mech });
-          nameText(L("必须当作", "Must be handled"), gx + 84, VER.mech - 18, { align: "left", alpha: m, size: NOTE });
+          nameText(word("scenes.f25.third.12"), gx + 84, VER.mech - 18, { align: "left", alpha: m, size: NOTE });
           force("must", gx + 60, VER.mech - 18, 32, m);
         }
         if (has("mechN"))
-          nameText(L("机制问题", "A mechanism problem"), gx + 84, VER.mech + 22, { align: "left", alpha: mech });
+          nameText(word("scenes.f25.third.13"), gx + 84, VER.mech + 22, { align: "left", alpha: mech });
       },
       shots = en
         ? [
@@ -249,14 +246,14 @@ export function thirdShots(s, t, edge) {
       [mx, ex] = MGR.x,
       y = MGR.y,
       names = [
-        L("惩罚诚实的不确定", "Penalize honest uncertainty"),
-        L("让一个人的反复补救成为部门的常态", ["Make one person’s repeated rescue", "the department’s normal way of working"]),
-        L("把指南用来事后挑错", "Use these guidelines for retrospective fault-finding"),
-        L("做流于形式的评审", "Ceremonial review"),
-        L("事无巨细地管控", "Micromanagement"),
+        word("scenes.f25.third.14"),
+        en ? wordLines("scenes.f25.third.15") : word("scenes.f25.third.15"),
+        word("scenes.f25.third.16"),
+        word("scenes.f25.third.17"),
+        word("scenes.f25.third.18"),
       ],
       width = (v) => Math.max(...[v].flat().map((w) => measure(w, NOTE))),
-      head = L("不得", "Must not"),
+      head = word("scenes.f25.third.19"),
       wmax = Math.max(...names.map(width)),
       hw = measure(head, LABEL),
       whole = hw + 16 + 8 + 22 + wmax,
@@ -278,16 +275,16 @@ export function thirdShots(s, t, edge) {
           n = g * arrive(t, mustNot);
         if (has("mgrs")) {
           personMark(mx, y, { color: P.authority, alpha: lead, size: 1.33 });
-          nameText(L("管理者", "Managers"), mx, y + 50, { alpha: lead, valign: "top" });
+          nameText(word("scenes.f25.third.20"), mx, y + 50, { alpha: lead, valign: "top" });
         }
         if (has("prot")) {
           link(mx + 40, y, ex - 40, y, { color: P.authority, width: WEIGHT, alpha: p, draw: { t, at: protect }, end: false });
-          nameText(L("保护", "Protect"), (mx + ex) / 2, y - 56, { alpha: p, size: NOTE, color: P.authority });
+          nameText(word("scenes.f25.third.21"), (mx + ex) / 2, y - 56, { alpha: p, size: NOTE, color: P.authority });
         }
         if (has("expo")) {
           personMark(ex, y, { alpha: e, size: 1.33 });
           nameText(
-            L("如实暴露问题的人", ["People who honestly", "expose problems"]),
+            en ? wordLines("scenes.f25.third.22") : word("scenes.f25.third.22"),
             ex,
             y + 50,
             { alpha: e, valign: "top" },

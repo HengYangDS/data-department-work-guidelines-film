@@ -23,7 +23,7 @@ import { line, measure, stroke } from "filmkit/drawing/strokes.js";
 import { illustrative } from "../../framing/chapters.js";
 import { nameText } from "../../naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, L, word } from "../../wording.js";
 import { clamp } from "filmkit/timing/easing.js";
 import { voiceTime } from "filmkit/timing/pauses.js";
 import { shot } from "../../timing/shots.js";
@@ -91,13 +91,13 @@ export function secondShots(s, t, edge) {
         if (has("other")) {
           // The band under the gap is 另一部分日期, so it leaves with that name (round-7 judge: it outlived it).
           line(GAP[0], BAND_Y, GAP[1], BAND_Y, { color: P.ink, width: WEIGHT, alpha: lead });
-          nameText(L("另一部分日期", "Other dates"), GAP[1] + 36, BAND_Y, { align: "left", alpha: lead });
+          nameText(word("scenes.f21.second.01"), GAP[1] + 36, BAND_Y, { align: "left", alpha: lead });
         }
         if (has("none"))
-          nameText(L("没有存下当时的交付", "No delivery from that time"), MIDX, OVER_Y - 16, { alpha: gone });
+          nameText(word("scenes.f21.second.02"), MIDX, OVER_Y - 16, { alpha: gone });
         if (has("agent")) {
           inkAgent(380, 700, { alpha: a });
-          nameText(L("智能体", "The Agent"), 380, 648, { alpha: a });
+          nameText(word("scenes.f15.first.13"), 380, 648, { alpha: a });
         }
         if (has("stop")) {
           link(414, 700, GAP[0] - 34, 700, {
@@ -106,7 +106,7 @@ export function secondShots(s, t, edge) {
             draw: { t, at: stops },
           });
           stopMark(GAP[0], 700, 22, { alpha: halted });
-          nameText(L("在那里停下", "Stopped there"), GAP[0], 648, { alpha: halted });
+          nameText(word("scenes.f21.second.03"), GAP[0], 648, { alpha: halted });
         }
         if (has("rest")) {
           link(GAP[1] + 12, 700, 1560, 700, { width: WEIGHT, alpha: completed, draw: { t, at: goesOn } });
@@ -118,7 +118,7 @@ export function secondShots(s, t, edge) {
             },
             { color: P.ink, width: WEIGHT, alpha: ticked },
           );
-          nameText(L("其余的比对照常完成", "Completed the rest"), 1320, 648, { alpha: completed });
+          nameText(word("scenes.f21.second.04"), 1320, 648, { alpha: completed });
         }
       },
       shots = [
@@ -151,8 +151,8 @@ export function secondShots(s, t, edge) {
         "explore",
       ]),
       last = Math.min(limit, explore),
-      first = L("更正前的快照", "The earlier snapshot"),
-      secondName = L("更正记录", "Correction history"),
+      first = word("scenes.f21.first.02"),
+      secondName = word("scenes.f21.second.05"),
       rowVendor = L(ROW.vendor, 620),
       rowItems = L(ROW.items, 820),
       reach = rowItems + 68 + Math.max(measure(first, LABEL), measure(secondName, LABEL)) + 24,
@@ -182,18 +182,18 @@ export function secondShots(s, t, edge) {
         if (has("unknown")) {
           snapshot(lead, lead);
           extensionTag(G.x1, TAG_Y, lead);
-          nameText(L("可得时间不明", "Availability is unknown"), MIDX, OVER_Y, { alpha: lead });
+          nameText(word("scenes.f21.second.06"), MIDX, OVER_Y, { alpha: lead });
         }
         if (has("validity")) {
           line(GAP[0], BAND_Y, GAP[1], BAND_Y, { color: P.unknown, width: WEIGHT, alpha: unproved });
-          nameText(L("当时的有效性", "Point-in-time validity"), MIDX, L(608, 600), {
+          nameText(word("scenes.f21.second.07"), MIDX, L(608, 600), {
             color: P.unknown,
             alpha: unproved,
           });
         }
         if (has("vendor")) {
           documentMark(rowVendor - 28, 665, 56, 70, { alpha: on(vendor), rows: 2 });
-          nameText(L("供应商", "The vendor"), rowVendor, 786, { alpha: on(vendor) });
+          nameText(word("scenes.f21.second.08"), rowVendor, 786, { alpha: on(vendor) });
         }
         if (has("snap")) {
           documentMark(rowItems, top - 30, 48, 60, { alpha: on(snap), rows: 2 });
@@ -205,10 +205,10 @@ export function secondShots(s, t, edge) {
         }
         if (has("recheck")) {
           gearMark(ROW.gear, 700, 28, { alpha: on(recheck) });
-          nameText(L("重新核对可得时间", "Recheck availability"), ROW.gear, 786, { alpha: on(recheck) });
+          nameText(word("scenes.f21.second.09"), ROW.gear, 786, { alpha: on(recheck) });
         }
         if (has("admission"))
-          tile(L("用途准入", "Use admission"), ROW.tile, 700, 260, on(admission), { edge: P.ink });
+          tile(word("scenes.f21.first.11"), ROW.tile, 700, 260, on(admission), { edge: P.ink });
         const fork = rowVendor + 36,
           into = rowItems - 16;
         if (has("vendor") && has("snap")) way(fork, 700, into, top, (fork + into) / 2, vendor, snap);
@@ -228,15 +228,15 @@ export function secondShots(s, t, edge) {
         if (has("unknown")) {
           snapshot(lead, lead);
           extensionTag(G.x1, TAG_Y, lead);
-          nameText(L("可得时间不明", "Availability is unknown"), MIDX, OVER_Y, { alpha: lead });
+          nameText(word("scenes.f21.second.06"), MIDX, OVER_Y, { alpha: lead });
         }
         if (has("limit")) {
           boundaryFrame(800, 572, 1120, 740, { alpha: g * arrive(t, limit) });
-          nameText(L("在这个限度内", "Within that limit"), 960, 608, { alpha: g * arrive(t, limit) });
+          nameText(word("scenes.f21.second.10"), 960, 608, { alpha: g * arrive(t, limit) });
         }
         if (has("explore")) {
           gearMark(960, 685, 30, { alpha: g * arrive(t, explore), turn });
-          nameText(L("经过授权的探索性分析", "Authorized exploratory analysis"), 960, 776, {
+          nameText(word("scenes.f21.second.11"), 960, 776, {
             alpha: g * arrive(t, explore),
           });
         }

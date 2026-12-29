@@ -27,7 +27,7 @@ import { box, line, stroke } from "filmkit/drawing/strokes.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, L, word, wordLines } from "../../wording.js";
 import { cue } from "../../timing/cues.js";
 import { mix, ramp } from "filmkit/timing/easing.js";
 import { shot } from "../../timing/shots.js";
@@ -78,22 +78,22 @@ export function firstShots(s, t, edge) {
         line(C.x0, C.axis, C.x1, C.axis, { color: P.line, width: WEIGHT, alpha: lead });
         if (has("some")) {
           line(A, C.axis + 72, MID, C.axis + 72, { color: P.unknown, width: WEIGHT, alpha: lead });
-          nameText(L("一部分日期", "Some dates"), (A + MID) / 2, C.axis + 112, { alpha: lead });
+          nameText(word("scenes.f21.first.01"), (A + MID) / 2, C.axis + 112, { alpha: lead });
         }
         if (has("snap")) {
           trace(C.published(C.x0, A), { alpha: sn, draw: { t, at: snapshot } });
           trace(C.published(A, MID), { alpha: sn * mix(1, 0.62, cr), draw: { t, at: snapshot } });
-          nameText(L("更正前的快照", "The earlier snapshot"), A - L(46, 30), NAME_Y, {
+          nameText(word("scenes.f21.first.02"), A - L(46, 30), NAME_Y, {
             align: "right",
             alpha: sn,
           });
         }
         if (has("corr")) {
           trace(C.revised(A, MID), { color: P.unknown, alpha: cr, draw: { t, at: corrected } });
-          nameText(L("更正后的数值", "The corrected values"), L((A + MID) / 2, A + 30), NAME_Y, {
+          nameText(word("scenes.f21.first.03"), L((A + MID) / 2, A + 30), NAME_Y, {
             color: P.unknown,
             alpha: cr,
-            align: L("center", "left"),
+            align: word("scenes.f21.first.04"),
           });
         }
         if (has("dec")) {
@@ -108,7 +108,7 @@ export function firstShots(s, t, edge) {
             },
             { color: P.ink, width: WEIGHT, alpha: d },
           );
-          nameText(L("模拟决策", "Simulated decisions"), d0 - 24, C.axis + 32, {
+          nameText(word("scenes.f21.first.05"), d0 - 24, C.axis + 32, {
             align: "right",
             alpha: d,
           });
@@ -122,7 +122,7 @@ export function firstShots(s, t, edge) {
             end: false,
           });
           line(rep, C.axis - 18, rep, C.axis + 18, { color: P.ink, width: WEIGHT, alpha: av });
-          nameText(L("才可以获得", "Available only after"), rep, C.axis - 54, { alpha: av });
+          nameText(word("scenes.f21.first.06"), rep, C.axis - 54, { alpha: av });
         }
       },
       shots = en
@@ -158,7 +158,7 @@ export function firstShots(s, t, edge) {
       ]),
       info = cue(s, "不能当作", "cannot be used"),
       gearX = L(GEAR_X, GEAR_X + 60),
-      gname = L("替换或剔除", "Replaced or excluded"),
+      gname = word("scenes.f21.first.07"),
       [wa, wb] = M.window,
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
@@ -175,7 +175,7 @@ export function firstShots(s, t, edge) {
           });
           line(CARD_X - 130, M.axis, CARD_X + 130, M.axis, { color: P.line, width: WEIGHT, alpha: lead });
           trace(M.revised(wa, wb), { color: P.unknown, alpha: lead });
-          nameText(L("这些数值", "Those values"), CARD_X, 296 + TOP, { alpha: lead });
+          nameText(word("scenes.f21.first.08"), CARD_X, 296 + TOP, { alpha: lead });
         }
         if (has("info")) {
           // The crossed link runs from the values card, so it stands only while the card does (round-7 judge: a link
@@ -193,7 +193,7 @@ export function firstShots(s, t, edge) {
             });
           }
           ring(RING_X, 405 + TOP, { alpha: i, r: 28 });
-          nameText(L("当时可以获得的信息", ["Information", "available then"]), RING_X, TOP + L(348, 328), {
+          nameText(en ? wordLines("scenes.f21.first.09") : word("scenes.f21.first.09"), RING_X, TOP + L(348, 328), {
             alpha: i,
           });
         }
@@ -208,7 +208,7 @@ export function firstShots(s, t, edge) {
         if (has("rerun")) {
           link(gearX + 38, LOW, RERUN.x - 8, LOW, { width: WEIGHT, alpha: r, draw: { t, at: rerun } });
           backtestCard(RERUN.x, LOW - 85, RERUN.w, 150, { alpha: r, name: 0, rise: 70 });
-          nameText(L("重新运行受影响的结果", "The affected results rerun"), RERUN.x + RERUN.w / 2, LOW + 122, {
+          nameText(word("scenes.f21.first.10"), RERUN.x + RERUN.w / 2, LOW + 122, {
             alpha: r,
           });
         }
@@ -219,7 +219,7 @@ export function firstShots(s, t, edge) {
             alpha: a,
             draw: { t, at: admission },
           });
-          tile(L("用途准入", "Use admission"), RING_X, LOW, 260, a, { edge: P.authority });
+          tile(word("scenes.f21.first.11"), RING_X, LOW, 260, a, { edge: P.authority });
         }
       },
       shots = [
@@ -260,11 +260,11 @@ export function firstShots(s, t, edge) {
           boundaryFrame(SCOPE_X - 120 - grow, 540 + DROP, SCOPE_X + 120 + grow, 700 + DROP, { alpha: lead });
           gearMark(SCOPE_X, 620 + DROP, 34, { alpha: lead });
           extensionTag(SCOPE_X + 120 + grow, 508 + DROP, lead);
-          nameText(L("工作的范围", "The scope"), SCOPE_X, NAMES_Y, { alpha: lead });
+          nameText(word("scenes.f21.first.12"), SCOPE_X, NAMES_Y, { alpha: lead });
         }
         if (has("researcher")) {
           personMark(RESEARCHER_X, 360, { alpha: r });
-          nameText(L("研究员", "The researcher"), RESEARCHER_X, 426, { alpha: r });
+          nameText(word("scenes.f06.scene.01"), RESEARCHER_X, 426, { alpha: r });
         }
         if (has("headM") && has("head")) {
           personMark(HEAD_X, 360, { color: P.authority, alpha: h });
@@ -276,17 +276,17 @@ export function firstShots(s, t, edge) {
           });
         }
         if (has("head"))
-          nameText(L("研究负责人", "The head of research"), HEAD_X, 426, { alpha: h });
+          nameText(word("scenes.f06.scene.03"), HEAD_X, 426, { alpha: h });
         if (has("reframe"))
           nameText(
-            L("重新界定结论能说什么", "What the conclusion may claim"),
+            word("scenes.f21.first.13"),
             (RESEARCHER_X + HEAD_X) / 2,
             312,
             { alpha: g * arrive(t, reframe), size: NOTE },
           );
         if (has("rec")) {
           inkRecord(RESEARCHER_X - 55, 560 + DROP, 110, 140, { alpha: rec, rows: 3 });
-          nameText(L("改变和决定", "The change and the decision"), RESEARCHER_X, NAMES_Y, { alpha: rec });
+          nameText(word("scenes.f21.first.14"), RESEARCHER_X, NAMES_Y, { alpha: rec });
         }
         if (has("rcd"))
           link(HEAD_X, 456, RESEARCHER_X + 40, 552 + DROP, {

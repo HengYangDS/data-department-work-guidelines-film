@@ -22,7 +22,7 @@ import { line, stroke } from "filmkit/drawing/strokes.js";
 import { nameText, wrapName } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, L, word, wordLines } from "../../wording.js";
 import { cue } from "../../timing/cues.js";
 import { mix } from "filmkit/timing/easing.js";
 import { shot } from "../../timing/shots.js";
@@ -33,7 +33,7 @@ const WHAT_X = L(760, 780),
   RULE_X = L(1190, 1225),
   ROW_Y = [430, 700],
   ROW_W = L(Infinity, 600),
-  RULES = [L("必须说不知道", "Must be said plainly"), L("必须立即修正", "Must be revised at once")],
+  RULES = [word("scenes.f18.second.01"), word("scenes.f18.second.02")],
   rulesLeft = () => RULE_X - Math.max(...RULES.map((v) => widest(v))) / 2 - 24,
   PAIRS = { mid: 960, top: 350, bottom: 720, head: 410, rows: L(470, 490), pitch: 40 },
   VAGUE_X = L(862, 800),
@@ -62,17 +62,17 @@ export function secondShots(s, t, edge) {
           turned = later(t, overturned, 0.4, 1.2);
         if (has("unknown")) {
           ring(WHAT_X, ROW_Y[0], { alpha: lead, r: 50 });
-          nameText(L("不知道", "Something is not known"), WHAT_X, ROW_Y[0] - 84, { alpha: lead });
+          nameText(word("scenes.f18.second.03"), WHAT_X, ROW_Y[0] - 84, { alpha: lead });
         }
         if (has("rule1")) leftForced(t, RULES[0], rulesLeft(), ROW_Y[0], g, [said], "must");
         if (has("evidence")) {
           inkFact(fx, ROW_Y[1], { alpha: e });
-          nameText(L("新证据", "New evidence"), fx, ROW_Y[1] - 62, { alpha: e });
+          nameText(word("scenes.f18.second.04"), fx, ROW_Y[1] - 62, { alpha: e });
           link(fx + 36, ROW_Y[1], bx - 50, ROW_Y[1], { width: WEIGHT, alpha: e, draw: { t, at: evidence } });
         }
         if (has("pos")) {
           balanceMark(bx, ROW_Y[1] + 6, { alpha: o, tilt: mix(0, 0.38, turned) });
-          nameText(L("立场", "A position"), bx, ROW_Y[1] - 62, { alpha: o });
+          nameText(word("scenes.f18.second.05"), bx, ROW_Y[1] - 62, { alpha: o });
         }
         if (has("rule2")) leftForced(t, RULES[1], rulesLeft(), ROW_Y[1], g, [revised], "must");
       },
@@ -104,8 +104,8 @@ export function secondShots(s, t, edge) {
       enter = L(practice, [ahead(s, "meetings", 1.3), practice[1], ahead(s, "sending", 0.8)]),
       joins = en ? [enter[0], enter[1], sending] : enter,
       pKeys = ["meet", "doc", "send"],
-      pNames = [L("会议", "Meetings"), L("决定文件", "Decision documents"), L("发出之前的做法", "Review before sending")],
-      states = [L("就绪", "Ready"), L("受阻", "Blocked"), L("暂缓", "Deferred")],
+      pNames = [word("scenes.f18.second.06"), word("scenes.f18.second.07"), word("scenes.f18.second.08")],
+      states = [word("scenes.f18.second.09"), word("scenes.f18.second.10"), word("scenes.f18.second.11")],
       rowsOf = (a, b) => () => {
         for (let k = 0; k < 6; k++) {
           const y = PAIRS.rows + k * PAIRS.pitch;
@@ -123,17 +123,17 @@ export function secondShots(s, t, edge) {
           stroke(rowsOf(PAIRS.mid + 30, 1200), { color: P.ink, width: WEIGHT, alpha: c });
         }
         if (has("vague"))
-          nameText(L("含糊的保证", "Vague assurances"), VAGUE_X, PAIRS.head, { alpha: lead, color: P.muted });
+          nameText(word("scenes.f18.second.12"), VAGUE_X, PAIRS.head, { alpha: lead, color: P.muted });
         if (has("check"))
           forcedName(
-            L("别人能核对的说法", ["Statements another", "person can check"]),
+            en ? wordLines("scenes.f18.second.13") : word("scenes.f18.second.13"),
             CHECK_X,
             PAIRS.head + L(0, 16),
             c,
             "should",
           );
         if (has("tile"))
-          tile(L("沟通", "Communication"), PAIRS.mid, 300, 300, g * arrive(t, page), {
+          tile(word("scenes.f02.scene.12"), PAIRS.mid, 300, 300, g * arrive(t, page), {
             edge: P.authority,
             h: 72,
           });
@@ -152,7 +152,7 @@ export function secondShots(s, t, edge) {
         if (has("three")) {
           documentMark(READY.x, READY.y, READY.w, READY.h, { alpha: g * arrive(t, readiness), rows: 0 });
           nameText(
-            L("决定的三种就绪状态", ["Three states", "of readiness", "for a decision"]),
+            en ? wordLines("scenes.f18.second.14") : word("scenes.f18.second.14"),
             READY.x + READY.w / 2,
             L(582, 608),
             { alpha: g * arrive(t, readiness), size: NOTE },
@@ -180,12 +180,12 @@ export function secondShots(s, t, edge) {
           });
         });
         if (has("analysis"))
-          tile(L("分析与决定", "Analysis and Decisions"), ANALYSIS_X, 300, L(200, 340), g * arrive(t, en ? readiness : pages), {
+          tile(word("scenes.f18.second.15"), ANALYSIS_X, 300, L(200, 340), g * arrive(t, en ? readiness : pages), {
             edge: P.authority,
             h: 72,
           });
         if (has("required"))
-          ruleRow(L("其中有必须遵守的", "Parts of each required"), PAIRS.mid, 750, g * arrive(t, required), {
+          ruleRow(word("scenes.f18.second.16"), PAIRS.mid, 750, g * arrive(t, required), {
             kind: "must",
             size: LABEL,
           });

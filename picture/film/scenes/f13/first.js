@@ -10,7 +10,7 @@ import { check, cross } from "../../drawing/symbols.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, L, word, wordLines } from "../../wording.js";
 import { at } from "../../timing/anchors.js";
 import { cue } from "../../timing/cues.js";
 import { shot } from "../../timing/shots.js";
@@ -20,28 +20,7 @@ export function firstShots(s, t, edge) {
   // S0 — the data and the lasting work system; the eight conditions arrive in pairs under their heading and all stay
   // to the sentence's cut, the must bar over them.
   {
-    const CONDITIONS = L(
-        [
-          "含义可解释",
-          "来源可追溯",
-          "时间可识别",
-          "过程可复现",
-          "质量可核验",
-          "运行可观测",
-          "负责人明确",
-          "用途有边界",
-        ],
-        [
-          "Meaning explainable",
-          "Source traceable",
-          "Time identifiable",
-          "Process reproducible",
-          "Quality verifiable",
-          "Operation observable",
-          "Owner identifiable",
-          "Use bounded",
-        ],
-      ),
+    const CONDITIONS = wordLines("scenes.f13.first.01"),
       COND_X = [435, 785, 1135, 1485],
       COND_HEAD_Y = 252,
       COND_Y = [308, 386],
@@ -51,12 +30,12 @@ export function firstShots(s, t, edge) {
       SYSTEM_X = 1260,
       [data, system, eight, hold] = ats(s, ["data", "system", "eight", "hold"]),
       end = edge(1),
-      heading = L("八项条件", "All eight conditions"),
+      heading = word("scenes.f13.first.02"),
       draw = (g, keys) => {
         const l = g * alpha(t, data);
         if (keys.includes("data") || keys.includes("system")) {
           tableMark(DATA.left, DATA.top, DATA.w, DATA.h, { alpha: l });
-          nameText(L("数据", "Data"), DATA.left + DATA.w / 2, DATA.top + DATA.h + 28, { alpha: l });
+          nameText(word("scenes.f11.first.02"), DATA.left + DATA.w / 2, DATA.top + DATA.h + 28, { alpha: l });
         }
         if (keys.includes("system")) {
           const a = g * alpha(t, system);
@@ -65,7 +44,7 @@ export function firstShots(s, t, edge) {
             alpha: a,
             draw: { t, at: system },
           });
-          tile(L("长期使用的工作体系", "A lasting work system"), SYSTEM_X, WAY_Y, 380, a, {
+          tile(word("scenes.f13.first.03"), SYSTEM_X, WAY_Y, 380, a, {
             edge: P.ink,
           });
         }
@@ -99,10 +78,7 @@ export function firstShots(s, t, edge) {
   // S1 — an unmet condition labels the data: exploratory, temporary, limited-use or awaiting verification, and a
   // limited use needs its own evidence and permission. The four labels join in one card and all stay to the cut.
   {
-    const LABELS = L(
-        ["探索性的", "临时的", "限定用途的", "有待核验"],
-        ["Exploratory", "Temporary", "Limited-use", "Awaiting verification"],
-      ),
+    const LABELS = wordLines("scenes.f13.first.04"),
       DATA = { left: L(520, 580), top: 428, w: 116, h: 218 },
       gap = 38,
       tagTop = DATA.top + DATA.h + 68,
@@ -131,7 +107,7 @@ export function firstShots(s, t, edge) {
     if (g > 0) {
       const l = g * alpha(t, any);
       tableMark(DATA.left, DATA.top, DATA.w, DATA.h, { alpha: l });
-      nameText(L("数据", "Data"), DATA.left + DATA.w / 2, DATA.top + DATA.h + 28, { alpha: l });
+      nameText(word("scenes.f11.first.02"), DATA.left + DATA.w / 2, DATA.top + DATA.h + 28, { alpha: l });
       const shown = words.filter((w) => t >= w - 0.15).length;
       if (shown > 0) {
         const bx = pos[0] - 20,
@@ -152,7 +128,7 @@ export function firstShots(s, t, edge) {
           whole: v,
         }),
       );
-      nameText(L("自己的证据和权限", "Its own evidence and permission"), cardX + 24, tagTop + 92, {
+      nameText(word("scenes.f13.first.05"), cardX + 24, tagTop + 92, {
         align: "left",
         alpha: g * alpha(t, own),
         size: NOTE,
@@ -197,12 +173,12 @@ export function firstShots(s, t, edge) {
         if (has("B")) {
           const a = g * alpha(t, begins);
           line(BEGINS_X, Lx.y - 20, BEGINS_X, Lx.y + 20, { color: P.ink, width: WEIGHT, alpha: a });
-          nameText(L("用途开始", "The use begins"), BEGINS_X, Lx.y + 52, { alpha: a });
+          nameText(word("scenes.f13.first.06"), BEGINS_X, Lx.y + 52, { alpha: a });
         }
         if (has("PE")) {
           const a = g * alpha(t, evidence);
           inkRecord(832, 270, 96, 120, { alpha: a });
-          nameText(L("生产证据", "Production evidence"), 880, 430, { alpha: a });
+          nameText(word("scenes.f13.first.07"), 880, 430, { alpha: a });
           check(968, 316, 30, {
             color: P.ink,
             alpha: g * alpha(t, ready),
@@ -212,7 +188,7 @@ export function firstShots(s, t, edge) {
         }
         if (has("P")) {
           const a = g * alpha(t, obtain),
-            permit = L("这项用途的权限", "Permission for the intended use");
+            permit = word("scenes.f11.first.16");
           sealMark(680, 500, 32, { alpha: a });
           link(680, 534, 680, Lx.y - 8, {
             color: P.authority,
@@ -226,7 +202,7 @@ export function firstShots(s, t, edge) {
         if (has("DF")) {
           const a = g * alpha(t, deployment);
           gearMark(gx, gy, 26, { alpha: a });
-          nameText(L("部署和反馈", "Deployment and feedback"), gx, 430, { alpha: a });
+          nameText(word("scenes.f13.first.08"), gx, 430, { alpha: a });
         }
         if (has("OU")) {
           const a = g * alpha(t, other);
@@ -240,11 +216,11 @@ export function firstShots(s, t, edge) {
             alpha: g * later(t, other, 0.4),
             width: WEIGHT,
           });
-          tile(L("别的用途", "Other use"), gx + 230, gy, 160, a, { edge: P.line });
+          tile(word("scenes.f13.first.09"), gx + 230, gy, 160, a, { edge: P.line });
         }
         if (has("Ad")) {
           const a = g * alpha(t, adoption);
-          tile(L("采用", "Adoption"), ADOPT.x, ADOPT.y, ADOPT.w, a, { edge: P.ink });
+          tile(word("scenes.f13.first.10"), ADOPT.x, ADOPT.y, ADOPT.w, a, { edge: P.ink });
         }
         if (has("Ob")) {
           const a = g * alpha(t, observed);
@@ -255,7 +231,7 @@ export function firstShots(s, t, edge) {
             draw: { t, at: observed },
           });
           inkFact(OBSERVED_X, LOWER, { alpha: a });
-          nameText(L("观察到的使用", "Observed use"), OBSERVED_X, LOWER + 64, { alpha: a });
+          nameText(word("scenes.f13.first.11"), OBSERVED_X, LOWER + 64, { alpha: a });
         }
         if (has("Inf")) {
           const a = g * alpha(t, inferred);
@@ -270,7 +246,7 @@ export function firstShots(s, t, edge) {
             alpha: g * later(t, inferred, 0.4),
             width: WEIGHT,
           });
-          nameText(L("从部署推断", "Inferred from deployment"), DEPLOY_X, LOWER + 64, { alpha: a });
+          nameText(word("scenes.f13.first.12"), DEPLOY_X, LOWER + 64, { alpha: a });
         }
       },
       shots = en

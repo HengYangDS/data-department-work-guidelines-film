@@ -25,7 +25,7 @@ import { illustrative } from "../../framing/chapters.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, L, word, wordLines } from "../../wording.js";
 import { partTimes } from "../../timing/anchors.js";
 import { cue } from "../../timing/cues.js";
 import { clamp } from "filmkit/timing/easing.js";
@@ -41,9 +41,9 @@ const KIND = { x: [700, 1220, 960], y: [320, 320, 430], w: 300, h: 80 },
   COND = { x0: L(690, 590), w: L(612, 824) },
   RULE_GAP = 64,
   OPENING = [
-    L("交付物在约定的位置", "The deliverable is at the agreed location"),
-    L("每项完成标准都满足", "Every completion criterion is met"),
-    L("与说法相符的当前核验已经运行并通过", "Current verification matching the claim has run and passed"),
+    word("scenes.f24.first.01"),
+    word("scenes.f24.first.02"),
+    word("scenes.f24.first.03"),
   ];
 
 export function firstShots(s, t, edge) {
@@ -63,9 +63,9 @@ export function firstShots(s, t, edge) {
       ]),
       gy = KIND.y[2] + KIND.h / 2 + 24,
       ty = 770,
-      kindNames = [L("标准档", "Standard"), L("高风险档", "High-risk"), L("反复出现的工作", "Repeated work")],
-      itemNames = [L("测试", "Test"), L("监控", "Monitor"), L("规则", "Rule"), L("恢复路径", "Recovery path")],
-      homeName = L("现有的责任体系", ["The existing system", "of responsibility"]),
+      kindNames = [word("scenes.f07.first.17"), word("scenes.f24.first.04"), word("scenes.f24.first.05")],
+      itemNames = [word("scenes.f24.first.06"), word("scenes.f24.first.07"), word("scenes.f24.first.08"), word("scenes.f14.first.16")],
+      homeName = en ? wordLines("scenes.f24.first.09") : word("scenes.f24.first.09"),
       sw = Math.max(...[homeName].flat().map((v) => measure(v, LABEL))),
       hy = ITEM_Y + L(136, 150),
       itemTimes = [test, monitor, ruleAsset, recovery],
@@ -136,7 +136,7 @@ export function firstShots(s, t, edge) {
           const a = g * arrive(t, beforeComplete);
           line(300, ty, 1620, ty, { color: P.line, width: WEIGHT, alpha: a });
           line(1480, ty - 16, 1480, ty + 16, { color: P.ink, width: WEIGHT, alpha: a });
-          nameText(L("完成", "Complete"), 1480, ty + 46, { alpha: a });
+          nameText(word("scenes.f24.first.10"), 1480, ty + 46, { alpha: a });
         }
         if (has("sys")) {
           const a = g * arrive(t, system);
@@ -189,7 +189,7 @@ export function firstShots(s, t, edge) {
   {
     const [rerun, passes, recorded] = ats(s, ["rerun", "passes", "record"]),
       fields = ats(s, ["subject", "version", "environment", "dates"]),
-      fieldNames = [L("对象", "Subject"), L("版本", "Version"), L("环境", "Environment"), L("覆盖的日期", "Covered dates")],
+      fieldNames = [word("scenes.f04.scene.04"), word("scenes.f14.first.12"), word("scenes.f14.first.13"), word("scenes.f24.first.11")],
       cx = 560,
       pAt = Math.max(rerun, passes - 1.4),
       cur = (i) => t >= fields[i] && t < (fields[i + 1] ?? Infinity),
@@ -200,13 +200,13 @@ export function firstShots(s, t, edge) {
         illustrative(lead);
         if (has("card")) {
           backtestCard(cx, 340, 520, 240, { alpha: lead, name: 0, rise: 150 });
-          nameText(L("重新运行的回测", "The rerun"), cx + 260, FIELD_Y[0], { alpha: lead });
+          nameText(word("scenes.f23.first.01"), cx + 260, FIELD_Y[0], { alpha: lead });
         }
         if (has("checks")) {
           [1130, 1180, 1230].forEach((x, i) =>
             check(x, 410, 30, { alpha: ok, draw: { t, at: pAt + 0.15 * i }, width: WEIGHT }),
           );
-          nameText(L("通过了约定的检查", "Passes the agreed checks"), 1110, 470, {
+          nameText(word("scenes.f24.first.12"), 1110, 470, {
             align: "left",
             alpha: ok,
             size: NOTE,
@@ -230,7 +230,7 @@ export function firstShots(s, t, edge) {
           });
         });
         if (has("recorded"))
-          nameText(L("都有记录", "Recorded"), 1170, 802, { alpha: g * arrive(t, recorded), color: P.evidence });
+          nameText(word("scenes.f24.first.13"), 1170, 802, { alpha: g * arrive(t, recorded), color: P.evidence });
       },
       // The rerun's card and its name stand through the sentence; the checks leave as the record's rows begin.
       shots = [
@@ -253,8 +253,8 @@ export function firstShots(s, t, edge) {
   {
     const [complete, allHold] = ats(s, ["complete", "all-hold"]),
       conds = ats(s, ["deliverable", "criteria", "verified", "recorded", "lifecycle", "human-accepted"]),
-      head = L("完成", "Complete"),
-      holds = L("条件必须全部成立", "Every condition holds"),
+      head = word("scenes.f24.first.10"),
+      holds = word("scenes.f24.first.14"),
       headW = measure(head, LABEL),
       x0 = COND.x0,
       w = COND.w,
@@ -344,7 +344,7 @@ export function firstShots(s, t, edge) {
             set: en ? "conditions" : "closing",
           });
         if (has("c5"))
-          nameText(L("达到了约定的生命周期状态", "The agreed lifecycle state is reached"), x0 + 70, COND_Y[4], {
+          nameText(word("scenes.f24.first.15"), x0 + 70, COND_Y[4], {
             align: "left",
             alpha: g * arrive(t, lifecycle),
             size: NOTE,
@@ -352,14 +352,14 @@ export function firstShots(s, t, edge) {
             set: en ? "conditions" : "closing",
           });
         if (has("c6q"))
-          nameText(L("需要人验收时", "Where human acceptance is required"), x0 + 70, COND_Y[5] - 40, {
+          nameText(word("scenes.f24.first.16"), x0 + 70, COND_Y[5] - 40, {
             align: "left",
             alpha: g * arrive(t, qAt),
             color: P.muted,
             size: NOTE,
           });
         if (has("c6"))
-          nameText(L("经授权的人已经验收", "An authorized person has accepted the result"), x0 + 70, COND_Y[5], {
+          nameText(word("scenes.f24.first.17"), x0 + 70, COND_Y[5], {
             align: "left",
             alpha: g * arrive(t, humanAccepted),
             size: NOTE,
@@ -394,7 +394,7 @@ export function firstShots(s, t, edge) {
   // S4 — a nearby state or a planned check satisfies none of it.
   {
     const [near, planned] = ats(s, ["near", "planned"]),
-      refused = [L("接近的状态", "A nearby state"), L("计划中的检查", "A planned check")],
+      refused = [word("scenes.f24.first.18"), word("scenes.f24.first.19")],
       widths = refused.map((v) => measure(v, NOTE) + 40),
       gap = 80,
       x0 = COND.x0,

@@ -19,7 +19,7 @@ import { beats } from "../../naming/lists.js";
 import { LEADING, nameText, wholeOf } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, L, word, wordLines } from "../../wording.js";
 import { at } from "../../timing/anchors.js";
 import { cue } from "../../timing/cues.js";
 import { shot } from "../../timing/shots.js";
@@ -69,9 +69,9 @@ export function thirdShots(s, t, edge) {
         line(NEXT.from, OWN_Y, NEXT.to, OWN_Y, { color: P.ink, width: WEIGHT, alpha: lead });
         line(NEXT.from, NEXT.y, NEXT.to, NEXT.y, { color: P.ink, width: WEIGHT, alpha: n });
         if (has("own"))
-          nameText(L("本职级", "The member’s grade"), 960, OWN_Y + 52, { alpha: lead, size: NOTE });
+          nameText(word("scenes.f27.third.01"), 960, OWN_Y + 52, { alpha: lead, size: NOTE });
         if (has("next"))
-          nameText(L("上一职级", "The next grade"), 960, NEXT.y - 40, {
+          nameText(word("scenes.f27.third.02"), 960, NEXT.y - 40, {
             alpha: !en && from === forA ? g * ramp(t, sameItem - 0.15, 0.4) : n,
             size: NOTE,
           });
@@ -85,7 +85,7 @@ export function thirdShots(s, t, edge) {
           beats(t, S_X, 270, 46, [forS], { alpha: lead });
         }
         if (has("chief"))
-          nameText(L("首席看决策负责人写明的标准", "The chief grade"), 960, NEXT.y - 84, {
+          nameText(word("scenes.f27.third.03"), 960, NEXT.y - 84, {
             alpha: g * arrive(t, chiefAt),
             size: NOTE,
             color: P.muted,
@@ -102,7 +102,7 @@ export function thirdShots(s, t, edge) {
             alpha: item,
             radius: 2,
           });
-          nameText(L("同一项能力", "The same item of capability"), A_X, NEXT.y + 48, {
+          nameText(word("scenes.f27.third.04"), A_X, NEXT.y + 48, {
             alpha: item,
             size: NOTE,
           });
@@ -115,7 +115,7 @@ export function thirdShots(s, t, edge) {
             end: false,
           });
           [A_X - 26, A_X + 26].forEach((x) => documentMark(x - 26, 504, 52, 64, { alpha: two, rows: 2 }));
-          nameText(L("至少两件不同的工作", ["At least two different", "pieces of work"]), A_X, 604, {
+          nameText(en ? wordLines("scenes.f27.third.05") : word("scenes.f27.third.05"), A_X, 604, {
             alpha: two,
             size: NOTE,
             valign: "top",
@@ -166,13 +166,13 @@ export function thirdShots(s, t, edge) {
           beats(t, S_X, 270, 46, [forS], { alpha: g });
         }
         if (has("next"))
-          nameText(L("上一职级", "The next grade"), 960, NEXT.y - 40, {
+          nameText(word("scenes.f27.third.02"), 960, NEXT.y - 40, {
             alpha: en ? g : g * arrive(t, responsibility),
             size: NOTE,
           });
         if (has("resp")) {
           gearMark(S_X, NEXT.y, 18, { alpha: r });
-          nameText(L("一项责任", "A responsibility"), S_X, NEXT.y + 48, {
+          nameText(word("scenes.f27.third.06"), S_X, NEXT.y + 48, {
             alpha: from === fullCycle ? g * arrive(t, fullCycle) : r,
             size: NOTE,
           });
@@ -184,7 +184,7 @@ export function thirdShots(s, t, edge) {
             alpha: Math.min(d, r),
             draw: { t, at: Math.max(delegated, responsibility) },
           });
-          nameText(L("委托给本人", "Delegated"), S_X + 26, 470, {
+          nameText(word("scenes.f27.third.07"), S_X + 26, 470, {
             align: "left",
             alpha: d,
             size: NOTE,
@@ -194,7 +194,7 @@ export function thirdShots(s, t, edge) {
         }
         if (has("cycle")) {
           cycleRing(S_X, 548, 40, { alpha: c });
-          nameText(L("一个完整周期", "Carried it for a full cycle"), S_X, 604, {
+          nameText(word("scenes.f27.third.08"), S_X, 604, {
             alpha: c,
             size: NOTE,
             valign: "top",
@@ -202,12 +202,12 @@ export function thirdShots(s, t, edge) {
         }
         if (has("except"))
           nameText(
-            L("未到高级时带领团队，不计在内", ["Other than leading", "a team below senior"]),
+            en ? wordLines("scenes.f27.third.09") : word("scenes.f27.third.09"),
             L(S_X, S_X + 70),
             L(636, 548),
             {
-              align: L("center", "left"),
-              valign: L("top", "middle"),
+              align: word("scenes.f21.first.04"),
+              valign: word("scenes.f27.third.10"),
               alpha: g * arrive(t, except),
               size: NOTE,
               color: P.muted,
@@ -251,8 +251,8 @@ export function thirdShots(s, t, edge) {
       start = edge(10),
       evidence = en ? three : saidAt(s, "three-evidence", "独立的证据"),
       // The first requirement is one line in Chinese (the two authored lines set as one) and two lines in English.
-      aFirst = L(["至少三件独立的证据，"], ["At least three independent", "pieces of evidence"]),
-      aSecond = L("来自至少两件不同的工作", "From at least two different pieces of work"),
+      aFirst = wordLines("scenes.f27.third.11"),
+      aSecond = word("scenes.f27.third.12"),
       aWhole = wholeOf(aFirst),
       step = labelSize(NOTE) * LEADING,
       dd = L(1, -17),
@@ -275,7 +275,7 @@ export function thirdShots(s, t, edge) {
         cur4 = t >= cycleRecord && t < value,
         cur5 = t >= value;
       line(440, 835, 1480, 835, { color: P.ink, width: WEIGHT, alpha: lead });
-      nameText(L("本职级", "The member’s grade"), 1480, 810, { align: "right", alpha: lead, size: NOTE });
+      nameText(word("scenes.f27.third.01"), 1480, 810, { align: "right", alpha: lead, size: NOTE });
       letterTile("A", TH.a, TH.tile, lead);
       force("must", TH.a - 48, TH.tile, 44, lead);
       beats(t, TH.a, TH.tile, 46, [aMust], { alpha: lead });
@@ -329,7 +329,7 @@ export function thirdShots(s, t, edge) {
           set: "asreqs",
         });
       inkRecord(TH.gs - 130 + dd, TH.top + 56, 100, 120, { alpha: dr, rows: 3 });
-      nameText(L("委托记录", ["Delegation", "record"]), TH.gs - 80 + dd, sy, {
+      nameText(en ? wordLines("scenes.f27.third.13") : word("scenes.f27.third.13"), TH.gs - 80 + dd, sy, {
         alpha: dr,
         color: cur3 ? P.ink : P.muted,
         size: NOTE,
@@ -339,7 +339,7 @@ export function thirdShots(s, t, edge) {
       inkRecord(TH.gs + 30 + dc, TH.top + 56, 100, 120, { alpha: cr, rows: 3 });
       cycleRing(TH.gs + 80 + dc, TH.top + 116, 74, { alpha: cr });
       nameText(
-        L("这项责任一个完整周期的记录", ["Full-cycle record", "of the responsibility"]),
+        en ? wordLines("scenes.f27.third.14") : word("scenes.f27.third.14"),
         TH.gs + L(100, 80) + dc,
         sy,
         { alpha: cr, color: cur4 ? P.ink : P.muted, size: NOTE, valign: "top", set: "asreqs" },
@@ -366,7 +366,7 @@ export function thirdShots(s, t, edge) {
         draw: { t, at: value },
         route: "hv",
       });
-      nameText(L("使用者记下的价值", ["The users of the result", "must record its value"]), VX, VY + 50, {
+      nameText(en ? wordLines("scenes.f27.third.15") : word("scenes.f27.third.15"), VX, VY + 50, {
         alpha: v,
         color: cur5 ? P.ink : P.muted,
         size: NOTE,

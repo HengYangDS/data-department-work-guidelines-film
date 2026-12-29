@@ -22,7 +22,7 @@ import { beats } from "../../naming/lists.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, L, word } from "../../wording.js";
 import { shot } from "../../timing/shots.js";
 import { ats } from "./parts.js";
 
@@ -104,7 +104,7 @@ export function secondShots(s, t, edge) {
         published,
         used,
       ],
-      draw = (g, keys, word) => {
+      draw = (g, keys, wordAt) => {
         const has = (k) => keys.includes(k),
           lead = g * arrive(t, rerun);
         illustrative(lead);
@@ -116,11 +116,11 @@ export function secondShots(s, t, edge) {
           const m = g * arrive(t, rerun);
           backtestCard(CARD_X, CARD_Y, 240, 130, { alpha: m, name: 0, rise: 60 });
           extensionTag(CARD_X + 240, CARD_Y - 24, m);
-          nameText(L("重新运行的结果", "The rerun’s result"), CARD_X + 120, CARD_Y - 92, { alpha: m });
+          nameText(word("scenes.f22.second.01"), CARD_X + 120, CARD_Y - 92, { alpha: m });
         }
         STATES.forEach((name, i) => {
           if (!has("s" + i)) return;
-          const a = g * arrive(t, Array.isArray(word) ? word[i] : word);
+          const a = g * arrive(t, Array.isArray(wordAt) ? wordAt[i] : wordAt);
           ring(X(i), a);
           nameText(name, X(i), RAIL_Y + 36, { alpha: a, size: NOTE, valign: "top" });
         });
@@ -181,7 +181,7 @@ export function secondShots(s, t, edge) {
         const has = (k) => keys.includes(k),
           p = g * arrive(t, page);
         if (has("page"))
-          tile(L("执行与交付", "Execution and Delivery"), 960, 300, 384, p, {
+          tile(word("scenes.f14.second.08"), 960, 300, 384, p, {
             edge: P.authority,
             h: 72,
           });
@@ -206,7 +206,7 @@ export function secondShots(s, t, edge) {
             line(x + 16, ry, x + (k % 2 ? 54 : 72), ry, { color: P.ink, width: WEIGHT, alpha: a });
           }
           const lines = name,
-            whole = lines.join(L("", " ")),
+            whole = lines.join(word("scenes.f13.second.19")),
             step = labelSize(NOTE) * 1.3,
             cur = t >= lists[i] && (i < 3 ? t < lists[i + 1] : true);
           lines.forEach((v, k) =>
@@ -247,10 +247,10 @@ export function secondShots(s, t, edge) {
       const lead = g * arrive(t, grants),
         d = g * arrive(t, decisions);
       check(960, 410, 44, { alpha: lead, draw: { t, at: grants }, width: WEIGHT, color: P.ink });
-      nameText(L("通过检查", "Passing checks"), 960, 336, { alpha: lead });
+      nameText(word("scenes.f22.second.02"), 960, 336, { alpha: lead });
       link(960, 436, 960, 650, { width: WEIGHT, alpha: lead, draw: { t, at: grants } });
       cross(960, 549, 26, { alpha: g * later(t, decisions, 0.45), width: WEIGHT, color: P.ink });
-      tile(L("验收、准入或发布的决定", "Acceptance, admission or release"), 960, 690, 520, d, {
+      tile(word("scenes.f22.second.03"), 960, 690, 520, d, {
         edge: P.authority,
       });
     }

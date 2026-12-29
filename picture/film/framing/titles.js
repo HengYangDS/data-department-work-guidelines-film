@@ -2,7 +2,8 @@
 
 import { line, text } from "filmkit/drawing/strokes.js";
 import { P } from "../palette.js";
-import { L, en, film } from "filmkit/timeline.js";
+import { film } from "filmkit/timeline.js";
+import { en, word } from "../wording.js";
 import { ramp } from "filmkit/timing/easing.js";
 
 /* The title card's place, one for the opening and the cover: 107 px above the signature's drawn place, so its rule and
@@ -20,7 +21,7 @@ export function titleSignature(alpha, signed = alpha, dy = TITLE_DY) {
     role: "title",
   });
   line(260, 652 + dy, 1624, 652 + dy, { color: P.line, width: 2, alpha });
-  text(L("数据部门工作指南", "Data Department Work Guidelines"), 260, 724 + dy, en ? 42 : 50, {
+  text(word("framing.titles.01"), 260, 724 + dy, en ? 42 : 50, {
     alpha,
     role: "title",
   });
@@ -30,7 +31,7 @@ export function credits(t) {
   const start = film.duration - film.credits_duration;
   const a = ramp(t, start, 0.5);
   titleSignature(a, ramp(t, start + 0.2, 0.5), 0);
-  text(L("旁白为合成语音", "Narration: synthetic voice"), 1624, 902, 24, {
+  text(word("framing.titles.02"), 1624, 902, 24, {
     align: "right",
     color: P.muted,
     alpha: ramp(t, start + 0.1, 0.35),

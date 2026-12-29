@@ -19,7 +19,7 @@ import { dot, line, measure } from "filmkit/drawing/strokes.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, L, word, wordLines } from "../../wording.js";
 import { shot } from "../../timing/shots.js";
 import { flowingSince, scaleMark, scalesMark, turning } from "./marks.js";
 import { ats } from "./parts.js";
@@ -33,8 +33,8 @@ const FLOW = {
     grade: L(1334, 1359),
     top: L(306, 316),
   },
-  RECORDS_NAME = L("工作记录", "Work records"),
-  GRADE_NAME = L("职级的变化", "A change of grade"),
+  RECORDS_NAME = word("scenes.f26.third.01"),
+  GRADE_NAME = word("scenes.f26.third.02"),
   SH = FLOW.y + 190;
 
 export function thirdShots(s, t, edge) {
@@ -60,7 +60,7 @@ export function thirdShots(s, t, edge) {
           end: false,
         });
         if (has("head"))
-          nameText(L("证据只单向支撑", "Evidence flows one way"), head, FLOW.top, { alpha: lead });
+          nameText(word("scenes.f26.third.03"), head, FLOW.top, { alpha: lead });
         if (has("rec")) {
           const r = g * arrive(t, records);
           recordMark(FLOW.records - 32, FLOW.y - 40, 64, 80, { alpha: r, rows: 3 });
@@ -69,7 +69,7 @@ export function thirdShots(s, t, edge) {
         if (has("tier")) {
           const st = g * arrive(t, supportsTier);
           scaleMark(FLOW.tier, FLOW.y - 60, FLOW.y + 60, 5, { alpha: st, lit: 2 });
-          nameText(L("评定等级", "A tier"), FLOW.tier, FLOW.y + 96, { alpha: st });
+          nameText(word("scenes.f26.first.06"), FLOW.tier, FLOW.y + 96, { alpha: st });
         }
         if (has("periods")) {
           const p = g * arrive(t, periods);
@@ -79,10 +79,10 @@ export function thirdShots(s, t, edge) {
             width: WEIGHT,
             alpha: p,
           });
-          nameText(L("几个时期的评定等级", "Tiers over several periods"), FLOW.periods[1], L(FLOW.y + 100, FLOW.y + 50), {
+          nameText(word("scenes.f26.third.04"), FLOW.periods[1], L(FLOW.y + 100, FLOW.y + 50), {
             alpha: p,
             size: NOTE,
-            valign: L("middle", "top"),
+            valign: word("scenes.f26.third.05"),
           });
         }
         if (has("carried")) {
@@ -96,7 +96,7 @@ export function thirdShots(s, t, edge) {
           });
           builtLabel(
             t,
-            L(["实际承担的责任"], ["The responsibility", "actually carried"]),
+            wordLines("scenes.f26.third.06"),
             [carried, ...(en ? [saidAt(s, "carried", "actually carried")] : [])],
             FLOW.carried - 46,
             FLOW.y - 110,
@@ -145,12 +145,12 @@ export function thirdShots(s, t, edge) {
         if (has("tier")) {
           const tr = lead10;
           scaleMark(FLOW.tier, FLOW.y - 60, FLOW.y + 60, 5, { alpha: tr });
-          nameText(L("评定等级", "A tier"), FLOW.tier, FLOW.y + 96, { alpha: tr });
+          nameText(word("scenes.f26.first.06"), FLOW.tier, FLOW.y + 96, { alpha: tr });
         }
         if (has("piece")) {
           const one = g * arrive(t, onePiece);
           documentMark(FLOW.records - 22, SH - 28, 44, 56, { alpha: one, rows: 2 });
-          nameText(L("一件工作", "One piece of work"), FLOW.records - 40, SH, {
+          nameText(word("scenes.f26.second.03"), FLOW.records - 40, SH, {
             align: "right",
             alpha: one,
             size: NOTE,
@@ -164,7 +164,7 @@ export function thirdShots(s, t, edge) {
         }
         if (has("inPlace")) {
           cross(x1, SH, 26, { alpha: g * later(t, inPlace, 0.2), width: WEIGHT });
-          nameText(L("代替整个时期的记录", "In place of the period’s records"), x1, SH + 46, {
+          nameText(word("scenes.f26.third.07"), x1, SH + 46, {
             alpha: g * arrive(t, inPlace),
             size: NOTE,
             valign: "top",
@@ -173,12 +173,12 @@ export function thirdShots(s, t, edge) {
         if (has("grade")) {
           const gr = g * arrive(t, onePeriod);
           scaleMark(FLOW.grade, FLOW.y - 60, FLOW.y + 60, 8, { alpha: gr });
-          nameText(L("职级", "Grade"), FLOW.grade, FLOW.y + 96, { alpha: gr });
+          nameText(word("scenes.f26.third.08"), FLOW.grade, FLOW.y + 96, { alpha: gr });
         }
         if (has("op")) {
           const op = g * arrive(t, onePeriod);
           scaleMark(FLOW.periods[1], SH - 28, SH + 28, 5, { alpha: op, lit: 1, tick: 10 });
-          nameText(L("一个时期", "One period"), FLOW.periods[1], SH - 64, { alpha: op });
+          nameText(word("scenes.f26.third.09"), FLOW.periods[1], SH - 64, { alpha: op });
           link(FLOW.periods[1] + 24, SH, FLOW.grade, FLOW.y + 134, {
             width: WEIGHT,
             alpha: op,
@@ -186,7 +186,7 @@ export function thirdShots(s, t, edge) {
             route: "hv",
           });
           cross(x2, SH, 26, { alpha: g * later(t, onePeriod, 0.4), width: WEIGHT });
-          nameText(L("凭一个时期确定职级", "Grade from one period"), x2, SH + 46, {
+          nameText(word("scenes.f26.third.10"), x2, SH + 46, {
             alpha: op,
             size: NOTE,
             valign: "top",

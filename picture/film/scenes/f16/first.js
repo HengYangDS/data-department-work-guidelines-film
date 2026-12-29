@@ -25,7 +25,7 @@ import { illustrative } from "../../framing/chapters.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, L, word } from "../../wording.js";
 import { clamp } from "filmkit/timing/easing.js";
 import { voiceTime } from "filmkit/timing/pauses.js";
 import { shot } from "../../timing/shots.js";
@@ -51,9 +51,9 @@ export function firstShots(s, t, edge) {
       acts = ats(s, ["locate", "compare", "replay"]),
       cx = (FRAME.left + FRAME.right) / 2,
       actNames = [
-        L("查找快照", "Locate snapshots"),
-        L("比对修订", "Compare revisions"),
-        L("做重放检查", "Run replay checks"),
+        word("scenes.f16.first.01"),
+        word("scenes.f16.first.02"),
+        word("scenes.f16.first.03"),
       ],
       tw = L(340, 460),
       // The en list's one being spoken is in ink, the ones already named in muted ink.
@@ -67,10 +67,10 @@ export function firstShots(s, t, edge) {
         });
         if (has("agent")) {
           inkAgent(cx, 416, { alpha: lead, size: 1.2 });
-          nameText(L("智能体", "An Agent"), cx, 482, { alpha: lead });
+          nameText(word("scenes.f16.first.04"), cx, 482, { alpha: lead });
         }
         if (has("scope"))
-          nameText(L("委托范围", "Within its delegation"), cx, FRAME.bottom + 32, {
+          nameText(word("scenes.f16.first.05"), cx, FRAME.bottom + 32, {
             alpha: g * arrive(t, scope),
           });
         const hang = ACT_Y - 30;
@@ -105,7 +105,7 @@ export function firstShots(s, t, edge) {
           width: WEIGHT,
         });
         if (has("adm"))
-          tile(L("作出用途准入的决定", "Make the use-admission decision"), cx, 266, tw, d, {
+          tile(word("scenes.f16.first.06"), cx, 266, tw, d, {
             edge: P.authority,
           });
       },
@@ -136,7 +136,7 @@ export function firstShots(s, t, edge) {
   {
     const [caller, owns] = ats(s, ["caller", "owns"]),
       four = ats(s, ["context", "permissions", "verification", "result"]),
-      owned = [L("背景", "Context"), L("权限", "Permissions"), L("核验", "Verification"), L("结果", "Result")],
+      owned = [word("scenes.f16.first.07"), word("scenes.f16.first.08"), word("scenes.f02.parts.14"), word("scenes.f16.first.09")],
       g = shot(t, edge(1), edge(2));
     if (g > 0) {
       const lead = g * arrive(t, caller),
@@ -144,7 +144,7 @@ export function firstShots(s, t, edge) {
         // The four stand from their words to the sentence's cut, the one being spoken in ink and the rest in muted ink.
         cur = (i) => t >= four[i] && (i < 3 ? t < four[i + 1] : t < Math.max(owns, four[3]));
       personMark(CALLER_X, CALL_Y, { alpha: lead });
-      nameText(L("调用智能体的人", "The person who calls an Agent"), CALLER_X, CALL_Y + 66, {
+      nameText(word("scenes.f16.first.10"), CALLER_X, CALL_Y + 66, {
         alpha: lead,
       });
       link(CALLER_X + 40, CALL_Y, CALLED_X - 40, CALL_Y, {
@@ -154,7 +154,7 @@ export function firstShots(s, t, edge) {
         draw: { t, at: caller },
       });
       inkAgent(CALLED_X, CALL_Y, { alpha: lead });
-      nameText(L("智能体", "Agent"), CALLED_X, CALL_Y + 66, { alpha: lead });
+      nameText(word("scenes.f03.scene.17"), CALLED_X, CALL_Y + 66, { alpha: lead });
       line(OWN_X[0] - 100, OWN_Y + 64, OWN_X[3] + 40, OWN_Y + 64, {
         color: P.line,
         width: WEIGHT,
@@ -177,7 +177,7 @@ export function firstShots(s, t, edge) {
         alpha: o,
         draw: en ? { t, at: owns } : null,
       });
-      nameText(L("负责", "Owns"), CALLER_X - 266, CALL_Y + 66, {
+      nameText(word("scenes.f16.first.11"), CALLER_X - 266, CALL_Y + 66, {
         align: "right",
         color: P.authority,
         alpha: o,
@@ -189,30 +189,30 @@ export function firstShots(s, t, edge) {
   // staying with the member.
   {
     const [submit, member, checked, consequences] = ats(s, ["submit", "member", "checked", "consequences"]),
-      helperAt = saidAt(s, "submit", L("智能体", "Agent-assisted")),
+      helperAt = saidAt(s, "submit", word("scenes.f16.first.12")),
       memberAt = en ? member : early(s, "member", { start: true }),
       foot = 416 + 200 + 70,
-      memberLeft = MEMBER_X - widest(L("成员", "The member")) / 2,
+      memberLeft = MEMBER_X - widest(word("scenes.f16.first.13")) / 2,
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
           lead = g * arrive(t, submit);
         if (has("work")) {
           documentMark(WORK_X, 416, 100, 200, { alpha: lead, rows: 3 });
           inkAgent(WORK_X - 18, 416, { alpha: lead, size: 0.55 });
-          nameText(L("提交借助智能体完成的工作", "Submitting Agent-assisted work"), WORK_X + L(70, 20), 376, {
-            align: L("right", "left"),
+          nameText(word("scenes.f16.first.14"), WORK_X + L(70, 20), 376, {
+            align: word("scenes.f06.scene.14"),
             alpha: lead,
           });
         }
         const helper = g * arrive(t, helperAt);
         if (has("helper")) {
           inkAgent(WORK_X + 50, foot, { alpha: helper, size: 1.2 });
-          nameText(L("智能体", "Agent"), WORK_X + 92, foot, { align: "left", alpha: helper });
+          nameText(word("scenes.f03.scene.17"), WORK_X + 92, foot, { align: "left", alpha: helper });
         }
         if (has("checked")) {
           const ok = g * arrive(t, checked);
           check(WORK_X + 130, 545, 30, { color: P.ink, alpha: ok, draw: { t, at: checked }, width: WEIGHT });
-          nameText(L("理解并检查过结果", "Has understood and checked the result"), WORK_X + 166, 553, {
+          nameText(word("scenes.f16.first.15"), WORK_X + 166, 553, {
             align: "left",
             alpha: ok,
             size: NOTE,
@@ -221,7 +221,7 @@ export function firstShots(s, t, edge) {
         if (has("member")) {
           const m = g * arrive(t, memberAt);
           personMark(MEMBER_X, 505, { alpha: m });
-          nameText(L("成员", "The member"), MEMBER_X, 571, { alpha: m });
+          nameText(word("scenes.f16.first.13"), MEMBER_X, 571, { alpha: m });
         }
         if (has("member") && has("work"))
           link(MEMBER_X + 40, WAY_Y, WORK_X - 8, WAY_Y, {

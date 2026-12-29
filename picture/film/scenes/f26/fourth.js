@@ -26,7 +26,7 @@ import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
 import { ramp } from "filmkit/timing/easing.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, L, word, wordLines } from "../../wording.js";
 import { shot } from "../../timing/shots.js";
 import { gradeSteps, scaleMark, turning } from "./marks.js";
 import { ats } from "./parts.js";
@@ -34,11 +34,8 @@ import { ats } from "./parts.js";
 const AUTH = { grade: 960, carry: 840, seal: 1080, low: 620 },
   BAND = { left: 300, right: 1620, top: 330, bottom: 700 },
   GRADE_X = [...Array(8)].map((_, k) => BAND.left + ((BAND.right - BAND.left) / 8) * (k + 0.5)),
-  GRADES = L(
-    ["学徒", "专员", "初级", "中级", "高级", "资深", "专家", "首席"],
-    ["Apprentice", "Associate", "Junior", "Intermediate", "Senior", "Staff", "Expert", "Chief"],
-  ),
-  BANDS = L(["器", "术", "法", "道"], ["Tools", "Craft", "Method", "Direction"]),
+  GRADES = wordLines("scenes.f26.fourth.01"),
+  BANDS = wordLines("scenes.f26.fourth.02"),
   AG = { agent: L(740, 684), work: L(1140, 1084), member: L(940, 884), y: 435, low: 655 };
 
 export function fourthShots(s, t, edge) {
@@ -56,7 +53,7 @@ export function fourthShots(s, t, edge) {
           lead = g * arrive(t, gradeShows);
         if (has("grade")) {
           scaleMark(AUTH.grade, 280, 530, 8, { alpha: lead, lit: 4, tick: 22 });
-          nameText(L("职级", "A grade"), AUTH.grade, 242, { alpha: lead });
+          nameText(word("scenes.f26.first.05"), AUTH.grade, 242, { alpha: lead });
         }
         if (has("gear")) {
           const c = g * arrive(t, canCarry);
@@ -68,7 +65,7 @@ export function fourthShots(s, t, edge) {
           });
           gearMark(AUTH.carry, AUTH.low, 28, { alpha: c, turn: turning(t, canCarry) });
           nameText(
-            L("能够承担的责任", ["The responsibility", "a member can carry"]),
+            en ? wordLines("scenes.f26.fourth.03") : word("scenes.f26.fourth.03"),
             AUTH.carry - 40,
             AUTH.low + 50,
             { alpha: c, size: NOTE, valign: "top" },
@@ -79,7 +76,7 @@ export function fourthShots(s, t, edge) {
           sealMark(AUTH.seal, AUTH.low, 26, { alpha: a });
           builtLabel(
             t,
-            L(["经授权的负责人指派时"], ["The authorized", "owner assigns it"]),
+            wordLines("scenes.f26.fourth.04"),
             en
               ? [saidAt(s, "authorized", "the authorized"), saidAt(s, "authorized", "owner assigns it")]
               : [authorized],
@@ -104,7 +101,7 @@ export function fourthShots(s, t, edge) {
             mid: 1200,
           });
           cross(1110, 430, 26, { alpha: g * later(t, grants, 0.3), width: WEIGHT, color: P.ink });
-          nameText(L("授予权限", "Grant authority"), 1110, 390, { alpha: gr, size: NOTE });
+          nameText(word("scenes.f26.fourth.05"), 1110, 390, { alpha: gr, size: NOTE });
         }
       },
       shots = en
@@ -206,7 +203,7 @@ export function fourthShots(s, t, edge) {
           lead = g * arrive(t, withAgents);
         if (has("agents")) {
           agentMark(AG.agent, AG.y, { alpha: lead, size: 1.6 });
-          nameText(L("智能体", "Agents"), AG.agent, AG.y + 64, { alpha: lead, size: NOTE });
+          nameText(word("scenes.f02.scene.19"), AG.agent, AG.y + 64, { alpha: lead, size: NOTE });
         }
         if (has("work")) {
           link(AG.agent + 46, AG.y, AG.work - 50, AG.y, {
@@ -216,7 +213,7 @@ export function fourthShots(s, t, edge) {
           });
           documentMark(AG.work - 36, AG.y - 58, 72, 96, { alpha: lead, rows: 3 });
           agentMark(AG.work + 40, AG.y + 30, { alpha: lead, size: 0.6 });
-          nameText(L("完成的工作", "Work done with Agents"), AG.work, AG.y - 90, {
+          nameText(word("scenes.f26.fourth.06"), AG.work, AG.y - 90, {
             alpha: lead,
             size: NOTE,
           });
@@ -224,7 +221,7 @@ export function fourthShots(s, t, edge) {
         if (has("member")) {
           const m = g * arrive(t, memberAt);
           personMark(AG.member, AG.low, { alpha: m });
-          nameText(L("成员", "The member"), AG.member, AG.low + 70, { alpha: m });
+          nameText(word("scenes.f16.first.13"), AG.member, AG.low + 70, { alpha: m });
         }
         if (has("boundary")) {
           const b = g * arrive(t, boundary),
@@ -249,14 +246,14 @@ export function fourthShots(s, t, edge) {
             draw: { t, at: checked },
           });
           check(AG.work, AG.y + 160, 30, { alpha: c, draw: { t, at: checked }, width: WEIGHT });
-          nameText(L("检查了结果", "Checked what came back"), AG.work - 36, AG.y + 160, {
+          nameText(word("scenes.f26.fourth.07"), AG.work - 36, AG.y + 160, {
             align: "right",
             alpha: c,
             size: NOTE,
           });
         }
         if (has("answers"))
-          nameText(L("为它负责", "Answers for it"), AG.member, AG.low + 112, {
+          nameText(word("scenes.f26.fourth.08"), AG.member, AG.low + 112, {
             alpha: g * arrive(t, answers),
             color: P.authority,
             size: NOTE,
@@ -264,7 +261,7 @@ export function fourthShots(s, t, edge) {
         if (has("counts")) {
           const k = g * arrive(t, counts);
           pileMark(AG.work - 34, AG.low - 22, 56, 44, 3, { alpha: k });
-          nameText(L("成员的工作", "Counts as the member’s"), AG.work + 62, AG.low, {
+          nameText(word("scenes.f26.fourth.09"), AG.work + 62, AG.low, {
             align: "left",
             alpha: k,
             size: NOTE,

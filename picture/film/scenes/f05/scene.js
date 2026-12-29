@@ -18,7 +18,7 @@ import { dot, measure } from "filmkit/drawing/strokes.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { nameText, wrapName } from "../../naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, word } from "../../wording.js";
 import { at, partTimes } from "../../timing/anchors.js";
 import { scenes } from "filmkit/scenes/registry.js";
 import { sentenceShots, shot } from "../../timing/shots.js";
@@ -103,11 +103,11 @@ scenes["05"] = function (s, t) {
 
   /* S0 a · 有四条底线，不能越过：the heading and its qualifier. */
   if (shot(t, null, relyOn)) {
-    nameText(L("四条底线", "Four boundaries"), 960, 320, {
+    nameText(word("scenes.f05.scene.01"), 960, 320, {
       alpha: Math.max(opens(t, s), arrive(t, shots[0].from)),
       size: LABEL,
     });
-    nameText(L("不能越过", "Non-negotiable"), 960, 376, {
+    nameText(word("scenes.f05.scene.02"), 960, 376, {
       alpha: arrive(t, beyond),
       color: P.muted,
       size: NOTE,
@@ -125,33 +125,30 @@ scenes["05"] = function (s, t) {
       flowing: flowingSince(t, relyOn) + 0.4,
       end: false,
     });
-    nameText(L("同事", "Colleagues"), 960, y + 62, {
+    nameText(word("scenes.f05.scene.03"), 960, y + 62, {
       alpha: c,
       size: NOTE,
       color: P.muted,
     });
   }
   const names = [
-    [L("说真话", "Tell the truth"), first],
-    [L("守边界", "Stay in bounds"), second],
-    [L("点明负责人", "Name the owner"), third],
-    [L("不虚报完成", "Do not claim false completion"), fourth],
+    [word("scenes.f05.scene.04"), first],
+    [word("scenes.f05.scene.05"), second],
+    [word("scenes.f05.scene.06"), third],
+    [word("scenes.f05.scene.07"), fourth],
   ];
   /* S0 c · 第一，说真话：不捏造、不隐瞒、不选择性地呈现事实，也不把不确定说成确定。 */
   const g = shot(t, first, en ? second : edge(1));
   if (g > 0) {
     boundaries(t, g, 0, names);
     nameText(
-      L(
-        "不捏造、不隐瞒、不选择性地呈现事实，",
-        "no fabricating, hiding or selectively presenting facts,",
-      ),
+      word("scenes.f05.scene.08"),
       960,
       490,
       { alpha: arrive(t, firstQ), width: 1100, size: LABEL },
     );
     nameText(
-      L("也不把不确定说成确定", "and no uncertainty dressed as certainty"),
+      word("scenes.f05.scene.09"),
       960,
       560,
       {
@@ -168,10 +165,7 @@ scenes["05"] = function (s, t) {
     1,
     names,
     [
-      L(
-        "不越过对象、时间、专业能力、权限、数据、安全、合规和行动的限度",
-        "no crossing the limits of subject, time, professional competence, permission, data, security, compliance or action",
-      ),
+      word("scenes.f05.scene.10"),
     ],
     en ? second : shots[1].from,
     en ? edge(2) : third,
@@ -184,10 +178,7 @@ scenes["05"] = function (s, t) {
     2,
     names,
     [
-      L(
-        "判断、决定、改动和验收，都必须有负责的人",
-        "judgments, decisions, changes and acceptances must each have an accountable person",
-      ),
+      word("scenes.f05.scene.11"),
     ],
     en ? shots[2].from : third,
     en ? edge(3) : fourth,
@@ -200,10 +191,7 @@ scenes["05"] = function (s, t) {
     3,
     names,
     [
-      L(
-        "没有与说法相符的当前证据，不能说结果已经完成、正确、可用，或者已被采用",
-        "no result may be called complete, correct, usable or adopted without current evidence matching that claim",
-      ),
+      word("scenes.f05.scene.12"),
     ],
     en ? shots[3].from : fourth,
     edge(4),
@@ -213,16 +201,13 @@ scenes["05"] = function (s, t) {
   if (shot(t, shots[4].from, edge(5))) {
     const c = arrive(t, shots[4].from);
     rails(560, 1360, 420, 640, c);
-    nameText(L("四条底线", "These boundaries"), 960, 450, {
+    nameText(word("scenes.f05.scene.13"), 960, 450, {
       alpha: c,
       color: P.ink,
       size: LABEL,
     });
     nameText(
-      L(
-        "欢迎自主、探索和创造",
-        "autonomy, exploration and creative work are welcome",
-      ),
+      word("scenes.f05.scene.14"),
       960,
       530,
       {
@@ -237,13 +222,13 @@ scenes["05"] = function (s, t) {
   if (shot(t, shots[5].from, breached)) {
     caseShot(
       t,
-      L("将要越过底线", "A boundary would be crossed"),
+      word("scenes.f05.scene.15"),
       P.ink,
       false,
       crossing,
     );
     ruleRow(
-      L("停下、讲明并上报", "stop, make it visible and escalate"),
+      word("scenes.f05.scene.16"),
       960,
       480,
       arrive(t, stopEsc),
@@ -251,12 +236,9 @@ scenes["05"] = function (s, t) {
     );
   }
   if (shot(t, breached, duties))
-    caseShot(t, L("已经越过", "After a breach"), P.unknown, true, breached);
+    caseShot(t, word("scenes.f05.scene.17"), P.unknown, true, breached);
   if (shot(t, duties, edge(6))) {
-    const words = L(
-        "停止受影响的行动、如实披露、在权限内纠正，并按风险上报",
-        "the affected action must stop, and the breach must be disclosed, corrected within authority and escalated according to risk",
-      ),
+    const words = word("scenes.f05.scene.18"),
       lines = Array.isArray(words) ? words : wrapName(words, 800, LABEL);
     ruleRow(
       words,

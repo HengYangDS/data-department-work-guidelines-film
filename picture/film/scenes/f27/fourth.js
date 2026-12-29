@@ -19,7 +19,7 @@ import { box, dashed, fill, line, measure, stroke } from "filmkit/drawing/stroke
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, word } from "../../wording.js";
 import { shot } from "../../timing/shots.js";
 import { flowDot, loopPhase } from "../../drawing/flows.js";
 import { flowingSince, scaleMark, turning } from "../f26/marks.js";
@@ -53,14 +53,14 @@ export function fourthShots(s, t, edge) {
       ROWS = [410, 534],
       SPINE = 1046,
       reading = 636 + 2 * ((726 - 636) / 4),
-      must = L("必须得出同样的评定等级", "Must lead to the same tier"),
+      must = word("scenes.f27.fourth.01"),
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
           lead = g * arrive(t, same),
           sc = g * arrive(t, sameTier),
           st = g * arrive(t, sameTier);
         if (has("head"))
-          nameText(L("同样的职级和同样的证据", "The same grade and the same evidence"), 960, 320, { alpha: lead });
+          nameText(word("scenes.f27.fourth.02"), 960, 320, { alpha: lead });
         if (lead > 0) {
           fill(
             () => {
@@ -122,7 +122,7 @@ export function fourthShots(s, t, edge) {
           const qa = g * arrive(t, quota);
           box(560, 500, 240, 36, { stroke: P.ink, width: WEIGHT, alpha: qa, radius: 2 });
           for (const x of [584, 632, 728, 776]) line(x, 500, x, 536, { color: P.ink, width: WEIGHT, alpha: qa });
-          refusedName(L("设比例", "Quota"), 680, 582, { alpha: qa, size: NOTE });
+          refusedName(word("scenes.f27.fourth.03"), 680, 582, { alpha: qa, size: NOTE });
         }
         if (has("forced")) {
           const fd = g * arrive(t, forced),
@@ -133,7 +133,7 @@ export function fourthShots(s, t, edge) {
           }
           path(bell, { color: P.ink, alpha: fd, width: WEIGHT });
           line(1120, 540, 1360, 540, { color: P.line, width: WEIGHT, alpha: fd });
-          refusedName(L("强制分布", "Forced distribution"), 1240, 582, { alpha: fd, size: NOTE });
+          refusedName(word("scenes.f27.fourth.04"), 1240, 582, { alpha: fd, size: NOTE });
         }
       },
       shots = [
@@ -167,10 +167,10 @@ export function fourthShots(s, t, edge) {
             const x = x0 + (k * (x1 - x0)) / 4;
             line(x, y - 16, x, y + 16, { color: P.ink, width: WEIGHT, alpha: lead });
           }
-          nameText(L("评定等级", "Tiers"), 960, STEP.scaleName, { alpha: lead, size: NOTE });
+          nameText(word("scenes.f27.fourth.05"), 960, STEP.scaleName, { alpha: lead, size: NOTE });
         }
         if (has("head"))
-          nameText(L("每个评定等级，也指向下一步", "Each tier also points to a next step"), 960, STEP.head, {
+          nameText(word("scenes.f27.fourth.06"), 960, STEP.head, {
             alpha: lead,
             size: NOTE,
             color: P.muted,
@@ -184,8 +184,8 @@ export function fourthShots(s, t, edge) {
             at: fromBas,
             to: nextAdds,
             y: STEP.rows[0],
-            say: L("B、A 或 S", "B, A or S"),
-            note: L("上一职级多出的能力和责任", "What the next grade adds"),
+            say: word("scenes.f27.fourth.07"),
+            note: word("scenes.f27.fourth.08"),
             tileKey: "tileA",
             noteKey: "noteA",
           },
@@ -193,8 +193,8 @@ export function fourthShots(s, t, edge) {
             at: fromCd,
             to: goal,
             y: STEP.rows[1],
-            say: L("C 或 D", "C or D"),
-            note: L("目标、辅导和改进期", "A goal, coaching, an improvement period"),
+            say: word("scenes.f27.fourth.09"),
+            note: word("scenes.f27.fourth.10"),
             tileKey: "tileB",
             noteKey: "noteB",
           },
@@ -258,14 +258,14 @@ export function fourthShots(s, t, edge) {
         line(GIVE.line[0], GIVE.rail, GIVE.line[1], GIVE.rail, { color: P.line, width: WEIGHT, alpha: g });
         if (has("deleg") || has("ok")) gearMark(960, GIVE.rail, 26, { alpha: r, turn: turning(t, okDelegated) });
         if (has("subject"))
-          nameText(L("上一职级多出的责任", "A responsibility the next grade adds"), 960, GIVE.name, {
+          nameText(word("scenes.f27.fourth.11"), 960, GIVE.name, {
             alpha: g * arrive(t, edge(13)),
             size: NOTE,
           });
-        if (has("deleg")) nameText(L("委托", "Delegation"), 960, GIVE.name, { alpha: r, size: NOTE });
+        if (has("deleg")) nameText(word("scenes.f27.fourth.12"), 960, GIVE.name, { alpha: r, size: NOTE });
         if (has("ok")) {
           personMark(960, GIVE.person, { alpha: r, size: 1.05 });
-          nameText(L("已经表现出意愿和能力", "Has shown willingness and ability"), 960, GIVE.names[0], {
+          nameText(word("scenes.f27.fourth.13"), 960, GIVE.names[0], {
             alpha: r,
             size: NOTE,
             valign: "top",
@@ -281,20 +281,20 @@ export function fourthShots(s, t, edge) {
         dashed(960, GIVE.rail + 8, 960, GIVE.way, { color: P.unknown, width: WEIGHT, alpha: bad });
         if (has("bad")) {
           personMark(960, GIVE.person, { alpha: bad, size: 1.05 });
-          nameText(L("无力承担的成员", "A member who cannot carry it"), 960, GIVE.incoming, {
+          nameText(word("scenes.f27.fourth.14"), 960, GIVE.incoming, {
             alpha: bad,
             size: NOTE,
             valign: "top",
           });
         }
         if (has("hangs"))
-          nameText(L("这份责任就会悬空", "it hangs in the air"), 960, GIVE.reason[0], {
+          nameText(word("scenes.f27.fourth.15"), 960, GIVE.reason[0], {
             alpha: g * arrive(t, hangs),
             size: NOTE,
             color: P.unknown,
           });
         if (has("noRel"))
-          nameText(L("依靠它的人便无所依靠", "those who rely on it have nothing"), 960, GIVE.reason[1], {
+          nameText(word("scenes.f27.fourth.16"), 960, GIVE.reason[1], {
             alpha: g * arrive(t, noReliance),
             size: NOTE,
             color: P.unknown,

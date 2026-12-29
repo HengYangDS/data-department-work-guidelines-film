@@ -25,7 +25,7 @@ import { illustrative } from "../../framing/chapters.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, L, word, wordLines } from "../../wording.js";
 import { shot } from "../../timing/shots.js";
 import { ats, inkAgent, widest } from "./parts.js";
 
@@ -53,12 +53,12 @@ export function firstShots(s, t, edge) {
       ]),
       capacities = ats(s, ["investigate", "reason", "act"]),
       kept = ats(s, ["direction", "authorization", "decisions", "consequences"]),
-      capNames = [L("调查", "Investigate"), L("推理", "Reason"), L("行动能力", "Act")],
+      capNames = [word("scenes.f15.first.01"), word("scenes.f15.first.02"), word("scenes.f15.first.03")],
       keepNames = [
-        L("方向", "Direction"),
-        L("授权", "Authorization"),
-        L("决定", "Decisions"),
-        L("对后果的责任", "Responsibility for consequences"),
+        word("scenes.f15.first.04"),
+        word("scenes.f15.first.05"),
+        word("scenes.f15.first.06"),
+        word("scenes.f15.first.07"),
       ],
       capW = capNames.map((v) => 40 + measure(v, NOTE)),
       capTotal = capW.reduce((a, b) => a + b, 0) + CAP_GAP * (capNames.length - 1),
@@ -85,8 +85,8 @@ export function firstShots(s, t, edge) {
         alpha: g * arrive(t, boundary),
       });
       inkAgent(960, 410, { alpha: lead, size: 1.2 });
-      nameText(L("智能体", "Agents"), 960, 486, { alpha: lead });
-      nameText(L("委托的边界", "A delegated boundary"), 960, BOUND.top - 38, {
+      nameText(word("scenes.f02.scene.19"), 960, 486, { alpha: lead });
+      nameText(word("scenes.f15.first.08"), 960, BOUND.top - 38, {
         alpha: g * arrive(t, boundary),
       });
       // The three capacities and the four things people retain each stand from their words to the sentence's cut,
@@ -99,7 +99,7 @@ export function firstShots(s, t, edge) {
         }),
       );
       personMark(960, PERSON_Y, { alpha: p });
-      nameText(L("人", "People"), 924, PERSON_Y, { align: "right", alpha: p });
+      nameText(word("scenes.f15.first.09"), 924, PERSON_Y, { align: "right", alpha: p });
       line(960 - total / 2, KEEP_Y - 32, 960 + total / 2, KEEP_Y - 32, {
         color: P.ink,
         width: WEIGHT,
@@ -140,14 +140,14 @@ export function firstShots(s, t, edge) {
         line(c.x0, c.axis, c.x1, c.axis, { color: P.line, width: WEIGHT, alpha: snap });
         trace(c.published(c.x0, c.x1), { alpha: snap });
         if (has("earlier"))
-          nameText(L("更正之前的快照", "The earlier snapshots"), c.x0 - 30 + 180, L(436, 452), {
+          nameText(word("scenes.f15.first.10"), c.x0 - 30 + 180, L(436, 452), {
             alpha: snap,
           });
         const kept = g * arrive(t, archive);
         archiveMark(1080, 550, 160, 130, { alpha: kept });
         extensionTag(L(1270, 1285), 516, kept);
         if (has("archive"))
-          nameText(L("研究部存档", ["The research team", "archived them"]), 1160, L(740, 760), {
+          nameText(en ? wordLines("scenes.f15.first.11") : word("scenes.f15.first.11"), 1160, L(740, 760), {
             alpha: kept,
           });
         // The pile of past deliveries and its way to the archive stand only while this sub-shot names them: in
@@ -155,7 +155,7 @@ export function firstShots(s, t, edge) {
         if (has("deliveries")) {
           const d = g * arrive(t, deliveries);
           pileMark(744, 586, 96, 120, 4, { alpha: d });
-          nameText(L("供应商历次交付", ["The vendor’s", "past deliveries"]), 810, L(740, 760), {
+          nameText(en ? wordLines("scenes.f15.first.12") : word("scenes.f15.first.12"), 810, L(740, 760), {
             alpha: d,
           });
           link(880, 620, 1066, 620, {
@@ -203,7 +203,7 @@ export function firstShots(s, t, edge) {
           mid = (k) => (parts[k][0] + parts[k][1]) / 2;
         if (has("researcher")) {
           personMark(RESEARCHER_X, 500, { alpha: g * arrive(t, researcher) });
-          nameText(L("研究员", "The researcher"), RESEARCHER_X, 566, { alpha: g * arrive(t, researcher) });
+          nameText(word("scenes.f06.scene.01"), RESEARCHER_X, 566, { alpha: g * arrive(t, researcher) });
           link(RESEARCHER_X + 40, 500, CARD.left - 8, 500, {
             width: WEIGHT,
             alpha: card,
@@ -219,10 +219,10 @@ export function firstShots(s, t, edge) {
             end: false,
           });
           inkAgent(AGENT_X, 500, { alpha: card });
-          nameText(L("智能体", "The Agent"), AGENT_X, 566, { alpha: card });
+          nameText(word("scenes.f15.first.13"), AGENT_X, 566, { alpha: card });
         }
         if (has("cutoff"))
-          nameText(L("按研究截止时点", "For the research cutoff"), TEXT_X, mid(0) - L(28, 40), {
+          nameText(word("scenes.f15.first.14"), TEXT_X, mid(0) - L(28, 40), {
             align: "left",
             alpha: g * arrive(t, cutoff),
             size: NOTE,
@@ -230,7 +230,7 @@ export function firstShots(s, t, edge) {
         if (has("compare"))
           builtLabel(
             t,
-            L(["比对供应商更正前后的价格快照"], ["Earlier and revised", "price snapshots"]),
+            wordLines("scenes.f15.first.15"),
             [compare, ...(en ? [saidAt(s, "compare", "price snapshots")] : [])],
             TEXT_X,
             mid(0) + L(14, 16),
@@ -238,25 +238,25 @@ export function firstShots(s, t, edge) {
           );
         if (has("sourceTime"))
           nameText(
-            L("每个数值的来源和观察时间", "Each value’s source and observation time"),
+            word("scenes.f15.first.16"),
             TEXT_X,
             mid(1) - 40,
             { align: "left", alpha: g * arrive(t, sourceTime), size: NOTE },
           );
         if (has("differences"))
-          nameText(L("差异", "The differences"), TEXT_X, mid(1), {
+          nameText(word("scenes.f15.first.17"), TEXT_X, mid(1), {
             align: "left",
             alpha: g * arrive(t, differences),
             size: NOTE,
           });
         if (has("unverifiable"))
-          nameText(L("无法核实的部分", "What cannot be verified"), TEXT_X, mid(1) + 40, {
+          nameText(word("scenes.f15.first.18"), TEXT_X, mid(1) + 40, {
             align: "left",
             alpha: g * arrive(t, unverifiable),
             size: NOTE,
           });
         if (has("readOnly"))
-          nameText(L("只读", "Read-only"), TEXT_X, mid(2) - 26, {
+          nameText(word("scenes.f15.first.19"), TEXT_X, mid(2) - 26, {
             align: "left",
             alpha: g * arrive(t, readOnly),
           });

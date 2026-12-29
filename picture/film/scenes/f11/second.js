@@ -25,7 +25,7 @@ import { cross } from "../../drawing/symbols.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, L, word, wordLines } from "../../wording.js";
 import { at } from "../../timing/anchors.js";
 import { cue } from "../../timing/cues.js";
 import { saidAt } from "../../case/objects.js";
@@ -52,10 +52,10 @@ export function secondShots(s, t, edge) {
       scopeAt = at(s, "scope-2"),
       exploreAt = at(s, "explore-2"),
       needsAt = at(s, "needs"),
-      permAt = saidAt(s, "needs", L("权限", "Permission")),
+      permAt = saidAt(s, "needs", word("scenes.f11.first.10")),
       refuseAt = cue(s, "但不能", "but it must"),
       assetAt = at(s, "asset"),
-      names = [L("含义", "Meaning"), L("质量", "Quality"), L("历史可得性", "Historical availability")],
+      names = [word("scenes.f11.first.08"), word("scenes.f11.first.09"), word("scenes.f11.second.01")],
       midY = (FENCE.top + FENCE.bottom) / 2,
       sealY = FENCE.bottom + 22 + SEAL.r + 6,
       events = [...unknownAt, dataAt, scopeAt, exploreAt, needsAt, permAt, refuseAt, assetAt],
@@ -80,7 +80,7 @@ export function secondShots(s, t, edge) {
         if (v.data) {
           const a = g * alpha(t, dataAt);
           tableMark(TABLE.left, TABLE.top, TABLE.w, TABLE.h, { alpha: a });
-          nameText(L("数据", "Data"), TABLE.left - 20, ROW_Y, { align: "right", alpha: a });
+          nameText(word("scenes.f11.first.02"), TABLE.left - 20, ROW_Y, { align: "right", alpha: a });
           line(TABLE.left + TABLE.w + 8, ROW_Y, ROW_END, ROW_Y, {
             color: P.line,
             width: WEIGHT,
@@ -105,7 +105,7 @@ export function secondShots(s, t, edge) {
           radius: 10,
         });
         if (v.scope)
-          nameText(L("授权范围", "An authorized scope"), TABLE.left + TABLE.w + 30, FENCE.top - 28, {
+          nameText(word("scenes.f11.second.02"), TABLE.left + TABLE.w + 30, FENCE.top - 28, {
             align: "left",
             alpha: g * alpha(t, scopeAt),
           });
@@ -120,7 +120,7 @@ export function secondShots(s, t, edge) {
             alpha: a,
             turn: clamp((voiceTime(t) - voiceTime(arriveAt(exploreAt))) / 3) * (Math.PI / 4),
           });
-          nameText(L("探索", "May be explored"), GEAR_X + 46, midY + 4, {
+          nameText(word("scenes.f11.second.03"), GEAR_X + 46, midY + 4, {
             align: "left",
             alpha: a,
             size: NOTE,
@@ -135,7 +135,7 @@ export function secondShots(s, t, edge) {
             radius: 8,
           });
           agentMark(FENCE.left + 52, midY, { alpha: a });
-          nameText(L("委托范围", "Delegated scope"), FENCE.left + 52, FENCE.bottom + 30, {
+          nameText(word("scenes.f11.second.04"), FENCE.left + 52, FENCE.bottom + 30, {
             alpha: a,
             size: NOTE,
           });
@@ -150,9 +150,9 @@ export function secondShots(s, t, edge) {
             end: false,
           });
           sealMark(SEAL.x, sealY, SEAL.r, { alpha: a });
-          nameText(L("权限", "Permission"), SEAL.x + 46, sealY - 16, { align: "left", alpha: a });
+          nameText(word("scenes.f11.first.10"), SEAL.x + 46, sealY - 16, { align: "left", alpha: a });
           nameText(
-            L("采集、处理和这项用途", "Acquisition, processing and the intended use"),
+            word("scenes.f11.second.05"),
             SEAL.x + 46,
             sealY + 20,
             { align: "left", alpha: g * later(t, needsAt, 0.35), size: NOTE },
@@ -172,7 +172,7 @@ export function secondShots(s, t, edge) {
         }
         if (v.asset)
           tile(
-            L("长期可信的资产", "A durable trusted asset"),
+            word("scenes.f11.second.06"),
             FENCE.right + 72 + ASSET_W / 2,
             midY,
             ASSET_W,
@@ -202,15 +202,15 @@ export function secondShots(s, t, edge) {
       quickAt = at(s, "quickly"),
       fitAt = at(s, "fit-2"),
       pathAt = ats(s, ["shared", "production", "decision-path"]),
-      codeName = L("探索性的代码", "Exploratory code"),
-      tempName = L("临时数据", "Temporary data"),
+      codeName = word("scenes.f11.second.07"),
+      tempName = word("scenes.f11.second.08"),
       codeW = 116 + measure(codeName, LABEL),
       pairW = codeW + INPUT_GAP + 100 + measure(tempName, LABEL),
       codeX = 960 - pairW / 2,
       tempX = codeX + codeW + INPUT_GAP,
       reach = GEAR_R * 1.32 + 4,
-      pathNames = [L("共享", "Shared"), L("生产", "Production"), L("决策的链路", "Decision path")],
-      gateName = L("证明适合", "Shown fit for that use"),
+      pathNames = [word("scenes.f11.second.09"), word("scenes.f11.second.10"), word("scenes.f11.second.11")],
+      gateName = word("scenes.f11.second.12"),
       run = [
         [codeAt, "code"],
         [tempAt, "temp"],
@@ -252,7 +252,7 @@ export function secondShots(s, t, edge) {
             alpha: a,
             turn: clamp((voiceTime(t) - voiceTime(arriveAt(quickAt))) / 2) * Math.PI,
           });
-          nameText(L("快速推进", "Move quickly"), 960 - GEAR_R * 1.32 - 16, GEAR_Y, {
+          nameText(word("scenes.f11.second.13"), 960 - GEAR_R * 1.32 - 16, GEAR_Y, {
             align: "right",
             alpha: a,
           });
@@ -309,14 +309,14 @@ export function secondShots(s, t, edge) {
         "preserved",
       ]),
       kindNames = [
-        L("报告", "Reports"),
-        L("目录", "Catalogs"),
-        L("缓存", "Caches"),
-        L("智能体的摘要", "Agent summaries"),
+        word("scenes.f11.second.14"),
+        word("scenes.f11.second.15"),
+        word("scenes.f04.scene.10"),
+        word("scenes.f11.second.16"),
       ],
-      note = L("修订、回填和派生的历史", "The history of revisions, backfills and derivations"),
-      kindWords = L(["修订", "回填", "派生"], ["revisions", "backfills", "derivations"]),
-      keepName = L("应当保留", "Should be preserved"),
+      note = word("scenes.f11.second.17"),
+      kindWords = wordLines("scenes.f11.second.18"),
+      keepName = word("scenes.f11.second.19"),
       tickAt = kindWords.map((w) => saidAt(s, "history", w)),
       noteL = mid - measure(note, LABEL) / 2,
       run = [
@@ -350,7 +350,7 @@ export function secondShots(s, t, edge) {
             alpha: g,
           });
         if (has("projections"))
-          nameText(L("投影", "Projections"), GRID_RIGHT + 24 + dx, GRID_GATHER_Y, {
+          nameText(word("scenes.f11.second.20"), GRID_RIGHT + 24 + dx, GRID_GATHER_Y, {
             align: "left",
             alpha: g * alpha(t, projAt),
           });
@@ -363,7 +363,7 @@ export function secondShots(s, t, edge) {
           });
           sealMark(sx, GRID_SEAL_Y, 36, { alpha: a });
           nameText(
-            L("经过授权的明确指定", "An explicit, authorized designation"),
+            word("scenes.f11.second.21"),
             sx - 48,
             GRID_SEAL_Y,
             { align: "right", alpha: a, size: NOTE },
@@ -389,7 +389,7 @@ export function secondShots(s, t, edge) {
               alpha: a,
             });
           }
-          nameText(L("权威来源", "The source of truth"), sx + 298, GRID_SEAL_Y, {
+          nameText(word("scenes.f11.second.22"), sx + 298, GRID_SEAL_Y, {
             align: "left",
             alpha: a,
           });

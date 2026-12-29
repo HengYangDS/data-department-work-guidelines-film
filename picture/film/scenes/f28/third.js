@@ -22,7 +22,7 @@ import { beats } from "../../naming/lists.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, L, word, wordLines } from "../../wording.js";
 import { shot } from "../../timing/shots.js";
 import { turning } from "../f26/marks.js";
 import { ats, inkRecord } from "./parts.js";
@@ -68,7 +68,7 @@ export function thirdShots(s, t, edge) {
         const has = (k) => keys.includes(k),
           c = g * arrive(t, consecutive),
           sa = g * arrive(t, sOrA),
-          tier = g * arrive(t, saidAt(s, "s-or-a", L("S 或 A", "S or A"))),
+          tier = g * arrive(t, saidAt(s, "s-or-a", word("scenes.f28.third.01"))),
           r = g * arrive(t, carrying),
           a = g * arrive(t, actual),
           pr = g * arrive(t, promoted),
@@ -79,13 +79,13 @@ export function thirdShots(s, t, edge) {
           line(PERIODS[0] - 20, 500, 1310, 500, { color: P.line, width: WEIGHT, alpha: c });
           for (const x of PERIODS) line(x, 484, x, 516, { color: P.ink, width: WEIGHT, alpha: c });
           line(PERIODS[1] + 10, 540, PERIODS[3] - 10, 540, { color: P.ink, width: WEIGHT, alpha: c });
-          nameText(L("连续至少两个时期", "In at least two consecutive periods"), mid, 574, {
+          nameText(word("scenes.f28.third.02"), mid, 574, {
             alpha: c,
             size: NOTE,
           });
         }
         if (has("sa"))
-          nameText(L("在本职级评定为 S 或 A", "Reaching S or A at their grade"), mid, 376, {
+          nameText(word("scenes.f28.third.03"), mid, 376, {
             alpha: sa,
             size: NOTE,
           });
@@ -98,7 +98,7 @@ export function thirdShots(s, t, edge) {
               alpha: L(tier, sa),
               radius: 8,
             });
-            nameText(L("S 或 A", "S or A"), x, 443, { alpha: tier });
+            nameText(word("scenes.f28.third.01"), x, 443, { alpha: tier });
           }
         if (has("reply")) {
           line(800 + dx, 742, 1000 + dx, 742, { color: P.ink, width: WEIGHT, alpha: r });
@@ -108,7 +108,7 @@ export function thirdShots(s, t, edge) {
             : carrying;
           builtLabel(
             t,
-            L("承担上一职级的一项责任", ["Carrying a responsibility", "of the next grade"]),
+            en ? wordLines("scenes.f28.third.04") : word("scenes.f28.third.04"),
             en ? [carrying, ofAt] : [carrying],
             776 + dx,
             702,
@@ -116,7 +116,7 @@ export function thirdShots(s, t, edge) {
           );
         }
         if (has("actual"))
-          nameText(L("在实际工作中", "In actual work"), 776 + dx, L(652, 636), {
+          nameText(word("scenes.f28.third.05"), 776 + dx, L(652, 636), {
             align: "right",
             alpha: a,
             size: NOTE,
@@ -124,18 +124,18 @@ export function thirdShots(s, t, edge) {
           });
         if (has("except"))
           nameText(
-            L("未到高级时带领团队，不计在内", ["Other than leading", "a team below senior"]),
+            en ? wordLines("scenes.f27.third.09") : word("scenes.f27.third.09"),
             L(1035, 776) + dx,
             L(702, 770),
             {
-              align: L("left", "right"),
+              align: word("scenes.f24.second.05"),
               alpha: g * arrive(t, except),
               size: NOTE,
               color: P.muted,
             },
           );
         line(1020 + dx, 652, 1220 + dx, 652, { color: P.ink, width: WEIGHT, alpha: pr * (has("promoted") ? 1 : 0) });
-        if (has("promoted")) nameText(L("晋升", "May be promoted"), 1120 + dx, 624, { alpha: pr });
+        if (has("promoted")) nameText(word("scenes.f28.third.06"), 1120 + dx, 624, { alpha: pr });
         link(1010 + dx, 742, 1010 + dx, 652, {
           color: P.authority,
           width: WEIGHT,
@@ -222,14 +222,14 @@ export function thirdShots(s, t, edge) {
         }
         [4, 6].forEach((k, i) => {
           if (has("g" + i))
-            nameText(L(["高级", "专家"][i], ["Senior", "Expert"][i]), STEP_X[k], 680, {
+            nameText([word("scenes.f28.third.senior"), word("scenes.f28.third.expert")][i], STEP_X[k], 680, {
               alpha: named[i],
             });
         });
         if (has("need"))
-          nameText(L("另有证据要求", "Requires further evidence"), 960, 220, { alpha: named[0] });
+          nameText(word("scenes.f28.third.07"), 960, 220, { alpha: named[0] });
         if (has("title"))
-          nameText(L("交给别人后依然可用的工作", "Work that holds in others’ hands"), 960, HELD.name, {
+          nameText(word("scenes.f28.third.08"), 960, HELD.name, {
             alpha: a,
           });
         const [px, py, pw, ph] = HELD.pages;
@@ -250,7 +250,7 @@ export function thirdShots(s, t, edge) {
           box(right + 10, 548, 52, 80, { stroke: P.ink, width: WEIGHT, alpha: h, radius: 6, dash: [10, 8] });
         }
         if (has("ex1"))
-          nameText(L("别人已经采用的方法", "A method another person adopted"), left, HELD.names, {
+          nameText(word("scenes.f28.third.09"), left, HELD.names, {
             alpha: m,
             size: NOTE,
             valign: "top",
@@ -258,7 +258,7 @@ export function thirdShots(s, t, edge) {
           });
         if (has("ex2"))
           nameText(
-            L("本人不在时仍然有效的标准", ["A standard that holds", "without the member there"]),
+            en ? wordLines("scenes.f28.third.10") : word("scenes.f28.third.10"),
             right,
             HELD.names,
             {
@@ -272,7 +272,7 @@ export function thirdShots(s, t, edge) {
           personMark(KEEP.person[0], KEEP.person[1], { alpha: ka });
           const [rx, ry, rw, rh] = KEEP.record;
           inkRecord(rx, ry, rw, rh, { alpha: ka, rows: 2 });
-          nameText(L("不与人分享所知的人", "A member who keeps what they know"), KEEP.person[0], KEEP.name, {
+          nameText(word("scenes.f28.third.11"), KEEP.person[0], KEEP.name, {
             alpha: ka,
             size: NOTE,
             valign: "top",
@@ -324,15 +324,17 @@ export function thirdShots(s, t, edge) {
       [guidelines] = ats(s, ["in-guidelines"]),
       open = Math.min(steps, guidelines),
       whens = [steps, ...lists],
-      names = L(
-        [["评定的步骤"], ["各职级的要求"], ["五个评定等级的定义"], ["招聘的标准"]],
-        [["The steps of assessment"], ["Each grade’s requirements"], ["The five tiers"], ["The hiring bar"]],
-      ),
+      names = [
+        wordLines("scenes.f28.third.names-1"),
+        wordLines("scenes.f28.third.names-2"),
+        wordLines("scenes.f28.third.names-3"),
+        wordLines("scenes.f28.third.names-4"),
+      ],
       stepSize = labelSize(NOTE) * 1.3,
       g = shot(t, edge(8), null);
     if (g > 0) {
       const p = g * arrive(t, open);
-      tile(L("职级、评定等级与成长", "Grades, Tiers, and Growth"), 960, 300, 384, p, {
+      tile(word("scenes.f28.third.12"), 960, 300, 384, p, {
         edge: P.authority,
         h: 72,
       });
@@ -356,7 +358,7 @@ export function thirdShots(s, t, edge) {
           const ry = y + 26 + (k * 82) / ROWS[i];
           line(x + 16, ry, x + (k % 2 ? 54 : 72), ry, { color: P.ink, width: WEIGHT, alpha: a });
         }
-        const whole = names[i].join(L("", " "));
+        const whole = names[i].join(word("scenes.f13.second.19"));
         names[i].forEach((v, k) =>
           text(v, cx, y + PAGE.h + 36 + k * stepSize, NOTE, {
             align: "center",

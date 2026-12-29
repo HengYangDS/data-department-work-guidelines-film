@@ -10,7 +10,7 @@ import {
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, L, word, wordLines } from "../../wording.js";
 import { at, partTimes } from "../../timing/anchors.js";
 import { ramp } from "filmkit/timing/easing.js";
 import { shot } from "../../timing/shots.js";
@@ -29,12 +29,12 @@ import {
 export function firstShots(s, t, edge) {
   const highItems = [
       [
-        L("书面决定和明确授权、", "a written decision and explicit authorization,"),
-        L("回滚或降级的办法、", "a rollback or degradation path,"),
+        word("scenes.f07.first.01"),
+        word("scenes.f07.first.02"),
       ],
       [
-        L("独立评审，", "independent review,"),
-        L("以及人的验收", "and human acceptance"),
+        word("scenes.f07.first.03"),
+        word("scenes.f07.first.04"),
       ],
     ],
     atItem = partTimes(s, "high-must", highItems.flat());
@@ -55,19 +55,19 @@ export function firstShots(s, t, edge) {
         [
           WEIGHT_Y[0],
           "must",
-          L("必须和不得", "Must and must not"),
+          word("scenes.f07.first.05"),
           must,
-          [[L("不容偏离", "Allow no departure"), at(s, "must-q"), 0]],
+          [[word("scenes.f07.first.06"), at(s, "must-q"), 0]],
         ],
         [
           WEIGHT_Y[1],
           "should",
-          L("应当和不应当", "Should and should not"),
+          word("scenes.f07.first.07"),
           should,
           [
-            [L("默认做法", "Set the default"), def, -18],
+            [word("scenes.f07.first.08"), def, -18],
             [
-              L("讲明理由可以偏离", "A stated reason allows departure"),
+              word("scenes.f07.first.09"),
               shouldQ,
               18,
             ],
@@ -76,11 +76,11 @@ export function firstShots(s, t, edge) {
         [
           WEIGHT_Y[2],
           "may",
-          L("可以", "May"),
+          word("scenes.f07.first.10"),
           may,
           [
             [
-              L("把选择留给负责的人", "Leaves the choice to the responsible person"),
+              word("scenes.f07.first.11"),
               mayQ,
               0,
             ],
@@ -92,10 +92,10 @@ export function firstShots(s, t, edge) {
       const lead =
           g * Math.max(ramp(t, s.words[0].start - 0.45, 0.4), alpha(t, words)),
         cur = rows.findLastIndex(([, , , when]) => t >= when);
-      nameText(L("指南的用语", "The guidelines’ words"), 960, 250, {
+      nameText(word("scenes.f07.first.12"), 960, 250, {
         alpha: g * alpha(t, words),
       });
-      nameText(L("三种分量", "Three weights"), 960, 296, {
+      nameText(word("scenes.f07.first.13"), 960, 296, {
         color: P.muted,
         alpha: g * alpha(t, weights),
         size: NOTE,
@@ -126,11 +126,11 @@ export function firstShots(s, t, edge) {
     const g = shot(t, edge(1), edge(2));
     if (g > 0) {
       const lead = g * alpha(t, at(s, "form")),
-        duty = L("不决定义务是否存在", "not whether the duty exists");
+        duty = word("scenes.f07.first.14");
       documentMark(610, 440, 64, 80, { alpha: lead, rows: 2 });
       documentMark(900, 412, 84, 108, { alpha: lead, rows: 3 });
       documentMark(1190, 384, 104, 136, { alpha: lead, rows: 4 });
-      nameText(L("风险决定的是形式", "Risk determines the form"), 960, 580, {
+      nameText(word("scenes.f07.first.15"), 960, 580, {
         alpha: lead,
       });
       nameText(duty, 960, 632, {
@@ -150,14 +150,14 @@ export function firstShots(s, t, edge) {
         "high",
       ]),
       named = [
-        [0, L("低风险档", "Low risk"), low],
-        [1, L("标准档", "Standard"), standard],
-        [2, L("高风险档", "High risk"), high],
+        [0, word("scenes.f07.first.16"), low],
+        [1, word("scenes.f07.first.17"), standard],
+        [2, word("scenes.f07.first.18"), high],
       ],
       g = shot(t, edge(2), atItem[0]);
     if (g > 0) {
       levels(t, g);
-      nameText(L("三档", "Three levels"), 960, 230, {
+      nameText(word("scenes.f07.first.19"), 960, 230, {
         alpha: g * alpha(t, levelsAt),
         set: "levels",
       });
@@ -171,10 +171,7 @@ export function firstShots(s, t, edge) {
         g,
         "what",
         0,
-        L(
-          "局部、可逆、没有对外承诺的工作",
-          "local, reversible work without an external commitment",
-        ),
+        word("scenes.f07.first.20"),
         "low-what",
       );
       levelNote(
@@ -183,10 +180,7 @@ export function firstShots(s, t, edge) {
         g,
         "must",
         0,
-        L(["在一次清楚的交流里讲明", "结论、依据和行动"], [
-          "its conclusion, basis and action",
-          "must be stated in one clear exchange",
-        ]),
+        wordLines("scenes.f07.first.21"),
         "low-must",
       );
       levelNote(
@@ -195,13 +189,7 @@ export function firstShots(s, t, edge) {
         g,
         "what",
         1,
-        L(
-          ["跨角色或持续较久的工作、有相互竞争的", "方案，或者有实质的不确定"],
-          [
-            "cross-role or extended work, competing",
-            "options or material uncertainty",
-          ],
-        ),
+        wordLines("scenes.f07.first.22"),
         "std-what",
       );
       levelNote(
@@ -210,14 +198,7 @@ export function firstShots(s, t, edge) {
         g,
         "must",
         1,
-        L(
-          ["在现有的工作记录里写下问题、", "方案、执行路径和验收"],
-          [
-            "the problem, options, execution path",
-            "and acceptance must be recorded",
-            "in the existing work record",
-          ],
-        ),
+        wordLines("scenes.f07.first.23"),
         "std-must",
       );
       levelNote(
@@ -226,13 +207,7 @@ export function firstShots(s, t, edge) {
         g,
         "what",
         2,
-        L(
-          [
-            "生产、资金、敏感数据、安全或合规、",
-            "删除或覆盖、不可逆的操作，或者对外承诺",
-          ],
-          "production, funds, sensitive data, security or compliance, deletion or overwrite, irreversibility, or an external commitment",
-        ),
+        en ? word("scenes.f07.first.24") : wordLines("scenes.f07.first.24"),
         "high-what",
         en ? 800 : undefined,
       );

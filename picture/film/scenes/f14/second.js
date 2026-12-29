@@ -18,7 +18,7 @@ import { line } from "filmkit/drawing/strokes.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, L, word } from "../../wording.js";
 import { at } from "../../timing/anchors.js";
 import { shot } from "../../timing/shots.js";
 import { alpha, ats, inkRecord, widest } from "./parts.js";
@@ -39,8 +39,8 @@ export function secondShots(s, t, edge) {
         "resolves",
         "record",
       ]),
-      ownerName = L("经授权的决策负责人", "The authorized decision owner"),
-      decision = L("解决它的决定", "The decision that resolves it"),
+      ownerName = word("scenes.f14.second.01"),
+      decision = word("scenes.f14.second.02"),
       nameRight = OWNER.x - 40,
       rx = RECORD.left + RECORD.w / 2,
       draw = (g, keys) => {
@@ -55,10 +55,10 @@ export function secondShots(s, t, edge) {
           boundaryFrame(SCOPE.x - hw, SCOPE.y - hh, SCOPE.x + hw, SCOPE.y + hh, { alpha: a });
           gearMark(SCOPE.x, SCOPE.y, 24, { alpha: a });
           if (has("scope"))
-            nameText(L("范围或风险", "Scope or risk"), SCOPE.x, SCOPE.y - 122, { alpha: a });
+            nameText(word("scenes.f14.second.03"), SCOPE.x, SCOPE.y - 122, { alpha: a });
         }
         if (has("changes"))
-          nameText(L("实质改变", "Materially changes"), SCOPE.x, SCOPE.y + 126, {
+          nameText(word("scenes.f14.second.04"), SCOPE.x, SCOPE.y + 126, {
             alpha: g * alpha(t, changes),
             color: P.muted,
           });
@@ -78,7 +78,7 @@ export function secondShots(s, t, edge) {
           nameText(ownerName, nameRight, OWNER.y, { align: "right", alpha: o, size: NOTE });
         }
         if (has("theChange"))
-          nameText(L("改变", "The change"), rx - 14, SCOPE.y - 60, {
+          nameText(word("scenes.f14.second.05"), rx - 14, SCOPE.y - 60, {
             align: "right",
             alpha: g * alpha(t, theChange),
             size: NOTE,
@@ -103,7 +103,7 @@ export function secondShots(s, t, edge) {
             color: P.authority,
           });
           inkRecord(RECORD.left, RECORD.top, RECORD.w, RECORD.h, { alpha: rec });
-          nameText(L("现有的工作记录", "The existing work record"), rx, RECORD.top - L(28, 48), {
+          nameText(word("scenes.f14.second.06"), rx, RECORD.top - L(28, 48), {
             alpha: rec,
           });
         }
@@ -139,13 +139,13 @@ export function secondShots(s, t, edge) {
               alpha: g * later(t, five, 0.1 + 0.15 * k),
             });
           }
-          nameText(L("动手前要回答的五个问题", "Five questions before acting"), 960, 664, {
+          nameText(word("scenes.f14.second.07"), 960, 664, {
             alpha: g * alpha(t, five),
           });
         }
         if (has("tile")) {
           const p = g * alpha(t, tileAt);
-          tile(L("执行与交付", "Execution and Delivery"), 960, 300, 384, p, {
+          tile(word("scenes.f14.second.08"), 960, 300, 384, p, {
             edge: P.authority,
             h: 96,
           });

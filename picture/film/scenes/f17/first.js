@@ -28,7 +28,7 @@ import { beats } from "../../naming/lists.js";
 import { LEADING, nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, L, word, wordLines } from "../../wording.js";
 import { at, partTimes } from "../../timing/anchors.js";
 import { clamp, mix, ramp } from "filmkit/timing/easing.js";
 import { voiceTime } from "filmkit/timing/pauses.js";
@@ -61,14 +61,14 @@ export function firstShots(s, t, edge) {
       link(NOW_X, 506, NOW_X, LINE_Y - 18, { color: P.ink, width: WEIGHT, alpha: g0 * lead, end: false });
       line(NOW_X, LINE_Y - 16, NOW_X, LINE_Y + 16, { color: P.ink, width: WEIGHT, alpha: g0 * lead });
       extensionTag(NOW_X + 90, 420, g0 * lead);
-      nameText(L("比对还在进行", "Comparison is still running"), NOW_X, 652, {
+      nameText(word("scenes.f17.first.01"), NOW_X, 652, {
         alpha: g0 * arrive(t, comparison),
       });
       const w = g0 * arrive(t, window);
       line(WINDOW[0], LINE_Y, WINDOW[1], LINE_Y, { color: P.authority, width: WEIGHT * 2, alpha: w });
       line(WINDOW[0], LINE_Y - 18, WINDOW[0], LINE_Y + 18, { color: P.authority, width: WEIGHT, alpha: w });
       line(WINDOW[1], LINE_Y - 18, WINDOW[1], LINE_Y + 18, { color: P.authority, width: WEIGHT, alpha: w });
-      nameText(L("报告的发布窗口", "The report’s release window"), (WINDOW[0] + WINDOW[1]) / 2, 652, {
+      nameText(word("scenes.f09.scene.21"), (WINDOW[0] + WINDOW[1]) / 2, 652, {
         alpha: w,
       });
       const n = g0 * arrive(t, near);
@@ -79,22 +79,19 @@ export function firstShots(s, t, edge) {
         draw: { t, at: near },
         end: false,
       });
-      nameText(L("已经临近", "Near"), (NOW_X + WINDOW[0]) / 2, 562, { alpha: n, size: NOTE, color: P.muted });
+      nameText(word("scenes.f17.first.02"), (NOW_X + WINDOW[0]) / 2, 562, { alpha: n, size: NOTE, color: P.muted });
     }
   }
 
   // S1 — the escalation as written: the researcher's request, the vendor's correction and the unverified knowable time.
   {
     const [writes, vendor, knowable, unverified] = ats(s, ["writes", "vendor", "knowable", "unverified"]),
-      request = L(
-        ["这次历史模拟，", "暂不要准入", "修订后的价格历史"],
-        ["Do not admit ", "the revised price history ", "for this historical simulation yet"],
-      ),
+      request = wordLines("scenes.f17.first.03"),
       qt = partTimes(s, "not-yet", request),
       halt = qt[L(1, 0)],
-      who = L("研究员写道", "The researcher writes"),
+      who = word("scenes.f17.first.04"),
       left = 960 - (52 + widest(who)) / 2,
-      knowName = L("从何时起能够知道", "When they became knowable"),
+      knowName = word("scenes.f17.first.05"),
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
           lead = g * arrive(t, writes);
@@ -120,7 +117,7 @@ export function firstShots(s, t, edge) {
           trace(SERIES.published(a, b), { alpha: v * mix(1, 0.62, later(t, vendor, 0.3)) });
           trace(SERIES.published(b, SERIES.x1), { alpha: v });
           trace(SERIES.revised(a, b), { color: P.unknown, alpha: v, draw: { t, at: vendor + 0.3 } });
-          nameText(L(["供应商改动了", "以前的数值"], ["The vendor changed", "earlier values"]), (SERIES.x0 + SERIES.x1) / 2, 278, {
+          nameText(wordLines("scenes.f17.first.06"), (SERIES.x0 + SERIES.x1) / 2, 278, {
             alpha: v,
             size: NOTE,
           });
@@ -131,7 +128,7 @@ export function firstShots(s, t, edge) {
           nameText(knowName, TEXT_X, 396, { align: "left", alpha: k, size: NOTE });
         }
         if (has("unv"))
-          nameText(L("还没有核实", "Has not been verified"), TEXT_X + widest(knowName, NOTE) + 40, 396, {
+          nameText(word("scenes.f17.first.07"), TEXT_X + widest(knowName, NOTE) + 40, 396, {
             align: "left",
             alpha: g * arrive(t, unverified),
             size: NOTE,
@@ -157,7 +154,7 @@ export function firstShots(s, t, edge) {
   {
     const [todayFile, depend] = ats(s, ["today-file", "depend"]),
       dependent = at(s, "depend", { end: true }),
-      unavailable = saidAt(s, "depend", L("还没有的信息", "unavailable at the simulated decision")),
+      unavailable = saidAt(s, "depend", word("scenes.f17.first.08")),
       g = shot(t, s3Cut, edge(3));
     if (g > 0) {
       const lead = g * arrive(t, todayFile),
@@ -173,10 +170,7 @@ export function firstShots(s, t, edge) {
       beats(t, MARK_X, mid, 70, [unavailable], { alpha: g * arrive(t, label), color: P.unknown });
       builtLabel(
         t,
-        L(
-          ["结果可能依赖模拟决策时还没有的信息"],
-          ["Could make the result depend on information", "unavailable at the simulated decision"],
-        ),
+        wordLines("scenes.f17.first.09"),
         [label, unavailable],
         TEXT_X,
         mid,
@@ -196,22 +190,19 @@ export function firstShots(s, t, edge) {
         const e = g * arrive(t, exploratory);
         if (has("expl")) {
           documentMark(MARK_X - 24, mid - 31, 48, 62, { alpha: e, rows: 2 });
-          nameText(L("仍标为探索性的", "Kept exploratory"), TEXT_X, mid, { align: "left", alpha: e });
+          nameText(word("scenes.f17.first.10"), TEXT_X, mid, { align: "left", alpha: e });
         }
         if (has("rec")) {
           const advise = g * arrive(t, recommend);
           let adviseX = TEXT_X;
-          for (const piece of L(
-            ["建议这次发布", "不含这项历史结果"],
-            ["Leave this historical result out of the planned release"],
-          )) {
+          for (const piece of wordLines("scenes.f17.first.11")) {
             nameText(piece, adviseX, 668, { align: "left", alpha: advise });
             adviseX += measure(piece, LABEL);
           }
         }
         if (has("obt")) {
           const o = g * arrive(t, obtain);
-          nameText(L("取得更正前的快照和更正记录", "The earlier snapshot and correction history"), TEXT_X, 724, {
+          nameText(word("scenes.f17.first.12"), TEXT_X, 724, {
             align: "left",
             alpha: o,
             size: NOTE,
@@ -224,7 +215,7 @@ export function firstShots(s, t, edge) {
             alpha: rc,
             turn: clamp((voiceTime(t) - voiceTime(arriveAt(recheck))) / 3) * (Math.PI / 2),
           });
-          nameText(L("重新核对可得时间", "Availability rechecked"), TEXT_X, 764, {
+          nameText(word("scenes.f17.first.13"), TEXT_X, 764, {
             align: "left",
             alpha: rc,
             size: NOTE,

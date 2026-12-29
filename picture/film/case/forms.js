@@ -13,7 +13,7 @@ import {
 import { NAME_GAP, NOTE } from "filmkit/naming/names.js";
 import { LEADING, nameText, wrapName } from "../naming/names.js";
 import { LABEL, P } from "../palette.js";
-import { L } from "filmkit/timeline.js";
+import { L, word } from "../wording.js";
 import { clamp } from "filmkit/timing/easing.js";
 import { WEIGHT } from "./weight.js";
 import { factMark, personMark } from "./signs.js";
@@ -187,20 +187,20 @@ export function authorityColumns(cy, o) {
   const [act, facts] = o.xs ?? COLUMN_X,
     head = cy - 64,
     asked = head + labelSize(LABEL) * LEADING;
-  nameText(L("行动依据", "Authority to act"), act, head, {
+  nameText(word("case.forms.01"), act, head, {
     color: P.authority,
     alpha: o.act ?? 0,
   });
-  const who = nameText(L("谁可以决定", "Who may decide"), act, asked, {
+  const who = nameText(word("case.forms.02"), act, asked, {
     alpha: o.who ?? 0,
   });
-  nameText(L("事实依据", "Authority about facts"), facts, head, {
+  nameText(word("case.forms.03"), facts, head, {
     color: P.evidence,
     alpha: o.facts ?? 0,
   });
   // 「什么能够确立事实。」 is a whole Chinese caption cue, so the label keeps the question without its first word.
   const what = nameText(
-    L("能够确立事实", "What can establish a fact"),
+    word("case.forms.04"),
     facts,
     asked,
     {

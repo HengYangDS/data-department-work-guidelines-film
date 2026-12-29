@@ -17,7 +17,7 @@ import { line } from "filmkit/drawing/strokes.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, word, wordLines } from "../../wording.js";
 import { glide, glideTime } from "../../timing/pace.js";
 import { shot } from "../../timing/shots.js";
 import { periodTicks } from "../f26/marks.js";
@@ -40,10 +40,7 @@ export function firstShots(s, t, edge) {
         "evidence-rules",
         "procedure",
       ]),
-      names = L(
-        ["时期的长短", "各职级的要求", "评定等级的定义", "证据规则", "评定程序"],
-        ["Its length", "Each grade’s requirements", "The tier definitions", "The evidence rules", "The procedure"],
-      ),
+      names = wordLines("scenes.f28.first.01"),
       g = shot(t, edge(0), edge(1));
     if (g > 0) {
       const lead = g * arrive(t, beforePeriod),
@@ -59,12 +56,12 @@ export function firstShots(s, t, edge) {
         end: false,
       });
       line(PUB.page, PUB.line - 16, PUB.page, PUB.line + 16, { color: P.ink, width: WEIGHT, alpha: pd });
-      nameText(L("每个时期开始之前", "Before a period starts"), 900, PUB.line + 46, {
+      nameText(word("scenes.f28.first.02"), 900, PUB.line + 46, {
         alpha: lead,
         size: NOTE,
       });
       force("must", PUB.page + 24, 560, 36, p);
-      nameText(L("必须先公布", "Must be published"), PUB.page + 44, 560, {
+      nameText(word("scenes.f28.first.03"), PUB.page + 44, 560, {
         align: "left",
         alpha: p,
         size: NOTE,
@@ -93,7 +90,7 @@ export function firstShots(s, t, edge) {
           m = g * arrive(t, notMember);
         if (has("owner")) {
           personMark(960, 320, { color: P.authority, alpha: lead });
-          nameText(L("决策负责人", "The decision owner"), 960, 382, { alpha: lead });
+          nameText(word("scenes.f25.second.11"), 960, 382, { alpha: lead });
         }
         for (const x of ASSESS_X) {
           if (has("owner"))
@@ -107,7 +104,7 @@ export function firstShots(s, t, edge) {
             });
           if (has("assess")) {
             personMark(x, 590, { alpha: a });
-            nameText(L("了解这项工作的评定人", "Assessors who know the work"), x, 668, {
+            nameText(word("scenes.f28.first.04"), x, 668, {
               alpha: a,
               size: NOTE,
             });
@@ -115,7 +112,7 @@ export function firstShots(s, t, edge) {
         }
         if (has("member")) {
           personMark(960, 600, { alpha: m });
-          nameText(L("成员本人", "The member"), 960, 668, { alpha: m, size: NOTE });
+          nameText(word("scenes.f28.first.05"), 960, 668, { alpha: m, size: NOTE });
         }
       },
       shots = [
@@ -151,19 +148,19 @@ export function firstShots(s, t, edge) {
           if (has("each") || has("writing")) personMark(x, 360 + rise, { alpha: lead });
           if (has("writing")) {
             documentMark(x - 36, 450, 72, 96, { alpha: wr, rows: 3 });
-            nameText(L("书面评定", "In writing"), x, 574, { alpha: wr, size: NOTE });
+            nameText(word("scenes.f28.first.06"), x, 574, { alpha: wr, size: NOTE });
           }
         }
         if (has("each"))
-          nameText(L("两人各自", "Each judges separately"), 960, 250, { alpha: lead, size: NOTE });
+          nameText(word("scenes.f28.first.07"), 960, 250, { alpha: lead, size: NOTE });
         if (has("orig")) {
           inkRecord(910, 430, 100, 130, { alpha: o, rows: 4 });
-          nameText(L("原始记录", "The original records"), 960, 628, { alpha: o, size: NOTE });
+          nameText(word("scenes.f28.first.08"), 960, 628, { alpha: o, size: NOTE });
           link(902, 496, ASSESS_X[0] + 44, 496, { width: WEIGHT, alpha: o, draw: { t, at: original } });
           link(1018, 496, ASSESS_X[1] - 44, 496, { width: WEIGHT, alpha: o, draw: { t, at: original } });
         }
         if (has("sum"))
-          refusedInk(L("摘要", "Summaries"), 960, 360, { alpha: g * arrive(t, summaries), size: NOTE });
+          refusedInk(word("scenes.f28.first.09"), 960, 360, { alpha: g * arrive(t, summaries), size: NOTE });
         if (has("reconcile") && has("writing")) {
           link(ASSESS_X[0], 628, ASSESS_X[1], 628, {
             width: WEIGHT,
@@ -175,10 +172,10 @@ export function firstShots(s, t, edge) {
           });
         }
         if (has("reconcile"))
-          nameText(L("按证据协调", "Reconcile on evidence"), 960, 706, { alpha: r, size: NOTE });
-        if (has("avg")) refusedInk(L("取平均", "Average"), 620, 770, { alpha: g * arrive(t, average), size: NOTE });
+          nameText(word("scenes.f28.first.10"), 960, 706, { alpha: r, size: NOTE });
+        if (has("avg")) refusedInk(word("scenes.f28.first.11"), 620, 770, { alpha: g * arrive(t, average), size: NOTE });
         if (has("half"))
-          refusedInk(L("介于两个评定等级之间的结果", "Half tiers"), 1260, 770, {
+          refusedInk(word("scenes.f28.first.12"), 1260, 770, {
             alpha: g * arrive(t, half),
             size: NOTE,
           });

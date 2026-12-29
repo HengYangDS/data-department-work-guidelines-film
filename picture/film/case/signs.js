@@ -7,7 +7,7 @@ import { path } from "../drawing/strokes.js";
 import { nameText } from "../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../palette.js";
-import { L } from "filmkit/timeline.js";
+import { word } from "../wording.js";
 import { WEIGHT } from "./weight.js";
 
 /* The backtest: a card that holds a rising result curve, so a result that looks strong is seen before it is questioned;
@@ -35,7 +35,7 @@ export function backtestCard(
       radius: 10,
       dash: [10, 8],
     });
-  if (name > 0) nameText(L("回测", "Backtest"), x + w / 2, y + 40, { alpha: alpha * name });
+  if (name > 0) nameText(word("case.signs.01"), x + w / 2, y + 40, { alpha: alpha * name });
   const curve = [];
   for (let i = 0; i <= 40; i++) {
     const q = i / 40;
@@ -145,7 +145,7 @@ const TAG_LIFT = 12;
 export function extensionTag(x, y, alpha, align = "right") {
   if (alpha < 0.015) return;
   y -= TAG_LIFT;
-  const v = L("延伸", "Extension"),
+  const v = word("case.signs.02"),
     w = measure(v, NOTE) + 32,
     h = 44,
     left = align === "right" ? x - w : x;

@@ -24,7 +24,7 @@ import { dot, line, measure, stroke } from "filmkit/drawing/strokes.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, L, word, wordLines } from "../../wording.js";
 import { at, partTimes } from "../../timing/anchors.js";
 import { ramp } from "filmkit/timing/easing.js";
 import { sentenceShots, shot } from "../../timing/shots.js";
@@ -81,7 +81,7 @@ scenes["02"] = function (s, t) {
           "report",
           "process",
         ]),
-        heading = L("数据工作的价值", "The value of data work"),
+        heading = word("scenes.f02.scene.01"),
         half = measure(heading) / 2 + 24,
         head = g * ramp(t, arriveAt(value), 0.4),
         rail = { color: P.line, width: WEIGHT, alpha: head };
@@ -93,10 +93,10 @@ scenes["02"] = function (s, t) {
           (when) => g * ramp(t, arriveAt(when), 0.4),
         ),
         names = [
-          L("一个文件", "A file"),
-          L("一张表", "A table"),
-          L("一份报告", "A report"),
-          L("启动一个流程", "A process started"),
+          word("scenes.f02.scene.02"),
+          word("scenes.f02.scene.03"),
+          word("scenes.f02.scene.04"),
+          word("scenes.f02.scene.05"),
         ],
         lower = g * ramp(t, arriveAt(table), 0.4);
       for (const x of [H.left, H.right])
@@ -135,7 +135,7 @@ scenes["02"] = function (s, t) {
       const contract = at(s, "contract"),
         lead = g;
       documentMark(AXIS - 55, 199, 110, 140, { alpha: lead, rows: 5 });
-      nameText(L("工作质量契约", "Work-quality contract"), AXIS, 396, {
+      nameText(word("scenes.f02.scene.06"), AXIS, 396, {
         alpha: lead,
       });
       const names = ats(s, ["reasoning", "patch", "communication", "ai"]),
@@ -144,7 +144,7 @@ scenes["02"] = function (s, t) {
           ? Math.max(contract, four - 1.3)
           : partTimes(s, "four-failures", ["针对"])[0] - 0.25,
         head = g * arrive(t, countAt),
-        count = L("四种失败", "Four failures"),
+        count = word("scenes.f02.scene.07"),
         PIPS = { pitch: 34, n: 4 },
         group = measure(count) + 24 + (PIPS.n - 1) * PIPS.pitch + 18,
         from = AXIS - group / 2;
@@ -184,15 +184,15 @@ scenes["02"] = function (s, t) {
     if (g > 0) {
       const failures = [
           [
-            L("推理混乱", "Disordered reasoning"),
+            word("scenes.f02.scene.08"),
             at(s, "reasoning"),
-            L("把事实和选择混为一谈", "confuses facts with choices"),
+            word("scenes.f02.scene.09"),
             at(s, "reasoning-q"),
           ],
           [
-            L("临时修补", "A quick fix"),
+            word("scenes.f02.scene.10"),
             patch,
-            L("背后的机制原封不动", "leaves the underlying mechanism untouched"),
+            word("scenes.f02.scene.11"),
             at(s, "patch-q"),
           ],
         ],
@@ -215,18 +215,15 @@ scenes["02"] = function (s, t) {
     if (g > 0) {
       const failures = [
           [
-            L("沟通", "Communication"),
+            word("scenes.f02.scene.12"),
             at(s, "communication"),
-            L("没有人能够决定或行动", "leaves no one able to decide or act"),
+            word("scenes.f02.scene.13"),
             at(s, "no-one"),
           ],
           [
-            L("人工智能", "AI"),
+            word("scenes.f02.scene.14"),
             ai,
-            L(
-              "只增加材料，判断和结果并没有因此更可靠",
-              ["produces more material without making", "judgment or outcomes more reliable"],
-            ),
+            en ? wordLines("scenes.f02.scene.15") : word("scenes.f02.scene.15"),
             en
               ? [
                   at(s, "material"),
@@ -256,7 +253,7 @@ scenes["02"] = function (s, t) {
       g = shot(t, edge(4), at(s, "members"));
     if (g > 0) {
       const head = g * arrive(t, at(s, "this-contract"));
-      nameText(L("全部九类职能", "The department’s functions"), 960, 292, {
+      nameText(word("scenes.f02.scene.16"), 960, 292, {
         alpha: head,
         size: NOTE,
         set: "functions",
@@ -291,10 +288,7 @@ scenes["02"] = function (s, t) {
         end: false,
       });
       nameText(
-        L(
-          "责任领域，不是下设部门或组织架构图",
-          "Areas of responsibility, not departments or an organization chart",
-        ),
+        word("scenes.f02.scene.17"),
         960,
         687,
         { color: P.muted, alpha: g * arrive(t, tradeoffs), size: NOTE, set: "functions" },
@@ -324,9 +318,9 @@ scenes["02"] = function (s, t) {
       line(760, 734, 760, 742, { width: WEIGHT, alpha: member });
       line(1160, 734, 1160, 742, { width: WEIGHT, alpha: bound });
       personMark(760, 772, { alpha: member, size: 1.1 });
-      nameText(L("部门成员", "Members"), 760, 826, { alpha: member });
+      nameText(word("scenes.f02.scene.18"), 760, 826, { alpha: member });
       agentMark(1160, 770, { alpha: bound, size: 1.2 });
-      nameText(L("智能体", "Agents"), 1160, 826, { alpha: bound });
+      nameText(word("scenes.f02.scene.19"), 1160, 826, { alpha: bound });
     }
   }
 
@@ -337,7 +331,7 @@ scenes["02"] = function (s, t) {
       g = shot(t, edge(6), edge(7));
     if (g > 0) {
       ring(g);
-      nameText(L("一项工作", "One piece of work"), RING.x - 10, RING.y + 58, {
+      nameText(word("scenes.f02.scene.20"), RING.x - 10, RING.y + 58, {
         alpha: g,
       });
       for (let i = 0; i < 6; i++) {
@@ -372,7 +366,7 @@ scenes["02"] = function (s, t) {
             alpha: guide,
           },
         );
-      nameText(L("这些动作", "These actions"), RING.x - 10, RING.y + 58, {
+      nameText(word("scenes.f02.scene.21"), RING.x - 10, RING.y + 58, {
         alpha: guide,
       });
     }
@@ -382,14 +376,11 @@ scenes["02"] = function (s, t) {
         reviewed = g * ramp(t, arriveAt(review), 0.4);
       balanceMark(RING.x, 480, { alpha: judged * (1 - reviewed) });
       balanceMark(RING.x, 480, { alpha: reviewed, color: P.authority });
-      nameText(L("证据或风险变了", "Evidence or risk changes"), RING.x, 380, {
+      nameText(word("scenes.f02.scene.22"), RING.x, 380, {
         alpha: g * arrive(t, changes),
       });
       const shown = reviewed,
-        pieces = L(
-          ["受影响的判断", "必须重新审视"],
-          ["The affected judgment ", "must be reviewed"],
-        ),
+        pieces = wordLines("scenes.f02.scene.23"),
         whole = measure(pieces.join("")),
         left = RING.x - whole / 2;
       pieces.reduce((x, piece) => {
@@ -412,10 +403,10 @@ scenes["02"] = function (s, t) {
       question = at(s, "question");
     let g = shot(t, edge(8), W[0]);
     if (g > 0) {
-      nameText(L("使用指南", "Use the guidelines"), 960, 690, {
+      nameText(word("scenes.f02.scene.24"), 960, 690, {
         alpha: g * arrive(t, at(s, "use")),
       });
-      const text = L("手头的工作问题", "The work question at hand"),
+      const text = word("scenes.f02.scene.25"),
         width = 50 + measure(text),
         lead =
           g *
@@ -459,7 +450,7 @@ scenes["02"] = function (s, t) {
         door = g * arrive(t, at(s, "entry")),
         rule = g * arrive(t, at(s, "governs"));
       filmMark(560, MAP_Y + 210, { alpha: film });
-      nameText(L("本片", "The film"), 604, MAP_Y + 210, {
+      nameText(word("scenes.f02.scene.26"), 604, MAP_Y + 210, {
         align: "left",
         alpha: film,
       });
@@ -468,14 +459,14 @@ scenes["02"] = function (s, t) {
         alpha: door,
         draw: { t, at: at(s, "entry") },
       });
-      nameText(L("入口", "An entry point"), 580, MAP_Y + 148, {
+      nameText(word("scenes.f02.scene.27"), 580, MAP_Y + 148, {
         align: "left",
         alpha: door,
         size: NOTE,
       });
       sealMark(1120, MAP_Y + 210, 22, { alpha: rule });
       nameText(
-        L("以指南原文为准", "The guidelines’ text governs"),
+        word("scenes.f02.scene.28"),
         1160,
         MAP_Y + 210,
         {

@@ -19,7 +19,7 @@ import { beats } from "../../naming/lists.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L } from "filmkit/timeline.js";
+import { L, word } from "../../wording.js";
 import { shot } from "../../timing/shots.js";
 import { acceptedInk, ats } from "./parts.js";
 
@@ -47,8 +47,8 @@ export function thirdShots(s, t, edge) {
           documentMark(700, 290, 72, 92, { alpha: lead, rows: 3 });
           link(790, 336, 1150, 336, { width: WEIGHT, alpha: lead });
           balanceMark(1210, 340, { alpha: lead });
-          nameText(L("规则", "Rules"), 736, 412, { alpha: lead });
-          nameText(L("判断", "Judgment"), 1210, 412, { alpha: lead });
+          nameText(word("scenes.f29.third.01"), 736, 412, { alpha: lead });
+          nameText(word("scenes.f10.parts.04"), 1210, 412, { alpha: lead });
         }
         if (has("reading") || has("watching") || has("proves")) {
           for (let i = 0; i < 8; i++) {
@@ -56,23 +56,23 @@ export function thirdShots(s, t, edge) {
               y = 520 + Math.floor(i / 4) * 44;
             box(x, y, 52, 34, { fill: P.row, stroke: P.ink, width: WEIGHT, alpha: r, radius: 4 });
           }
-          if (has("reading")) nameText(L("读过指南", "The guidelines"), mapX + 122, 640, { alpha: r, size: NOTE });
+          if (has("reading")) nameText(word("scenes.f29.third.02"), mapX + 122, 640, { alpha: r, size: NOTE });
           filmMark(1360, 560, { alpha: w });
           if (has("watching"))
-            nameText(L("看过这部影片", "Watching this film"), 1360, 640, { alpha: w, size: NOTE });
+            nameText(word("scenes.f29.third.03"), 1360, 640, { alpha: w, size: NOTE });
           link(mapX + 225, 560, 940, 700, { width: WEIGHT, alpha: p, route: "hv" });
           link(1320, 560, 980, 700, { width: WEIGHT, alpha: p, route: "hv" });
           cross(960, 720, 26, { alpha: g * later(t, proves, 0.3), width: WEIGHT });
-          if (has("proves")) nameText(L("证明已经采用", "Adoption"), 960, 770, { alpha: p });
+          if (has("proves")) nameText(word("scenes.f29.third.04"), 960, 770, { alpha: p });
         }
         if (has("adoption") || has("real-work")) {
           illustrative(ad);
           personMark(680, 500, { alpha: ad });
           acceptedInk(800, 380, 400, 230, ad, { band: false });
           link(980, 380, 980, 324, { width: WEIGHT, alpha: ad, draw: { t, at: adoption } });
-          nameText(L("采用", "Adoption"), 980, 290, { alpha: ad });
+          nameText(word("scenes.f13.first.10"), 980, 290, { alpha: ad });
           if (has("real-work")) {
-            nameText(L("真实的工作", "Real work"), 980, 690, { alpha: rw });
+            nameText(word("scenes.f29.third.05"), 980, 690, { alpha: rw });
             beats(t, 1000, 495, 150, [realWork], { alpha: rw });
           }
         }

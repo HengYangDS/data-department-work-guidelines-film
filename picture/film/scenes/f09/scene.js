@@ -24,7 +24,7 @@ import { illustrative } from "../../framing/chapters.js";
 import { LEADING, nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, L, word, wordLines } from "../../wording.js";
 import { at } from "../../timing/anchors.js";
 import { ahead } from "../f26/marks.js";
 import { sentenceShots, shot } from "../../timing/shots.js";
@@ -65,11 +65,8 @@ scenes["09"] = function (s, t) {
     const g = shot(t, null, framesAt);
     if (g > 0) {
       const [first, depth] = ats(s, ["decide-first", "depth"]),
-        decisionName = L(
-          "分析要支持的决定",
-          "The decision an analysis supports",
-        ),
-        depthName = L("分析的深度", "Its depth"),
+        decisionName = word("scenes.f09.scene.01"),
+        depthName = word("scenes.f09.scene.02"),
         w1 = Math.max(480, widest(decisionName) + 64),
         w2 = widest(depthName) + 64,
         a1 = g * arrive(t, Math.min(first, s.words[0].start)),
@@ -104,8 +101,8 @@ scenes["09"] = function (s, t) {
     const framesAt = Math.min(record, groups),
       g = shot(t, framesAt, edge(2));
     if (g > 0) {
-      const heading = L("四组问题", "Four groups of questions"),
-        recordName = L("现有的记录", "The existing record"),
+      const heading = word("scenes.f09.scene.03"),
+        recordName = word("scenes.f09.scene.04"),
         hw = widest(heading),
         rw = widest(recordName, NOTE),
         row = 24 + hw + 48 + 36 + 14 + rw,
@@ -159,26 +156,9 @@ scenes["09"] = function (s, t) {
         size: NOTE,
       });
       const items = {
-        problem: L(
-          ["对象", "受影响的人", "现状", "比较基准", "目标", "成功标准", "不做的事"],
-          [
-            "Subject",
-            "Who is affected",
-            "Present state",
-            "Comparison baseline",
-            "Target",
-            "Success criteria",
-            "Non-goals",
-          ],
-        ),
-        known: L(
-          ["哪些事实已知", "哪些未知会影响决定"],
-          ["Which facts are known", "Which unknowns matter"],
-        ),
-        roles: L(
-          ["任务负责人", "决策负责人", "验收人"],
-          ["Task lead", "Decision owner", "Acceptor"],
-        ),
+        problem: wordLines("scenes.f09.scene.05"),
+        known: wordLines("scenes.f09.scene.06"),
+        roles: wordLines("scenes.f09.scene.07"),
       };
       // One group: its name at the top of its cell, and its items in one column (or two, at x ± 140) under it.
       const group = (name, x, y, when, cols, cur) => {
@@ -209,7 +189,7 @@ scenes["09"] = function (s, t) {
         );
       };
       group(
-        L("谁在何时之前决定什么", "Who decides what and by when"),
+        word("scenes.f09.scene.08"),
         630,
         366,
         who,
@@ -217,7 +197,7 @@ scenes["09"] = function (s, t) {
         t >= who && t < problem,
       );
       group(
-        L("问题本身", "The problem itself"),
+        word("scenes.f09.scene.09"),
         1300,
         366,
         problem,
@@ -228,7 +208,7 @@ scenes["09"] = function (s, t) {
         t >= problem && t < known,
       );
       group(
-        L("已知和未知", ["What is known", "and unknown"]),
+        en ? wordLines("scenes.f09.scene.10") : word("scenes.f09.scene.10"),
         630,
         590,
         known,
@@ -236,7 +216,7 @@ scenes["09"] = function (s, t) {
         t >= known && t < ownership,
       );
       group(
-        L("归属", "Ownership"),
+        word("scenes.f09.scene.11"),
         1300,
         590,
         ownership,
@@ -264,14 +244,11 @@ scenes["09"] = function (s, t) {
         alpha: g,
         radius: 8,
       });
-      nameText(L("约束", "Constraints"), 940, 326, {
+      nameText(word("scenes.f09.scene.12"), 940, 326, {
         alpha: g * arrive(t, constraints),
       });
       nameText(
-        L("时间、成本、合规、技术和资源", [
-          "Time, cost, compliance,",
-          "technical and resource",
-        ]),
+        en ? wordLines("scenes.f09.scene.13") : word("scenes.f09.scene.13"),
         940,
         L(380, 386),
         {
@@ -285,7 +262,7 @@ scenes["09"] = function (s, t) {
     if (g > 0) {
       rails(240, 1720, 270, 820, g);
       tableMark(630, 600, 120, 84, { alpha: g * arrive(t, collecting) });
-      nameText(L("收集信息", "Collecting information"), 690, 726, {
+      nameText(word("scenes.f09.scene.14"), 690, 726, {
         alpha: g * arrive(t, collecting),
       });
     }
@@ -293,8 +270,8 @@ scenes["09"] = function (s, t) {
     if (g > 0) {
       rails(240, 1720, 270, 820, g);
       tableMark(630, 600, 120, 84, { alpha: g });
-      nameText(L("收集信息", "Collecting information"), 690, 726, { alpha: g });
-      nameText(L("本身不是目的", "is not the goal"), 690, 768, {
+      nameText(word("scenes.f09.scene.14"), 690, 726, { alpha: g });
+      nameText(word("scenes.f09.scene.15"), 690, 768, {
         color: P.muted,
         alpha: g * arrive(t, notGoal),
         size: NOTE,
@@ -303,12 +280,12 @@ scenes["09"] = function (s, t) {
     g = shot(t, which, edge(3));
     if (g > 0) {
       const j = g * arrive(t, which),
-        name = L("能改变哪个判断", "Which judgment it could change"),
+        name = word("scenes.f09.scene.16"),
         jw = widest(name);
       rails(240, 1720, 270, 820, g);
       tableMark(630, 600, 120, 84, { alpha: g });
-      nameText(L("收集信息", "Collecting information"), 690, 726, { alpha: g });
-      nameText(L("本身不是目的", "is not the goal"), 690, 768, {
+      nameText(word("scenes.f09.scene.14"), 690, 726, { alpha: g });
+      nameText(word("scenes.f09.scene.15"), 690, 768, {
         color: P.muted,
         alpha: g,
         size: NOTE,
@@ -334,11 +311,8 @@ scenes["09"] = function (s, t) {
       "deadline",
       "window",
     ]);
-    const supportName = L("要支持的决定", "The decision to support"),
-      decisionName = L(
-        "结果能否写进内部报告",
-        "Whether the result goes into the internal report",
-      ),
+    const supportName = word("scenes.f09.scene.17"),
+      decisionName = word("scenes.f09.scene.18"),
       left = DECISION.x - DECISION.w / 2;
     const card = (g, alpha) =>
       backtestCard(CARD_X, 412, 360, 130, {
@@ -354,7 +328,7 @@ scenes["09"] = function (s, t) {
       card(g, lead);
       extensionTag(CARD_X + 360, 384, lead);
       illustrative(lead);
-      nameText(L("这项回测", "This backtest"), CARD_X + 180, 602, {
+      nameText(word("scenes.f09.scene.19"), CARD_X + 180, 602, {
         alpha: lead,
       });
     }
@@ -368,7 +342,7 @@ scenes["09"] = function (s, t) {
         width: WEIGHT,
         alpha: supports,
       });
-      nameText(L("这项回测", "This backtest"), CARD_X + 180, 602, { alpha: g });
+      nameText(word("scenes.f09.scene.19"), CARD_X + 180, 602, { alpha: g });
       nameText(supportName, DECISION.x, DECISION.y - 76, {
         color: P.muted,
         alpha: supports,
@@ -384,7 +358,7 @@ scenes["09"] = function (s, t) {
     if (g > 0) {
       const decision = g * arrive(t, goesInto);
       card(g, g);
-      nameText(L("这项回测", "This backtest"), CARD_X + 180, 602, { alpha: g });
+      nameText(word("scenes.f09.scene.19"), CARD_X + 180, 602, { alpha: g });
       tile("", DECISION.x, DECISION.y, DECISION.w, decision, {
         h: 96,
         size: LABEL,
@@ -408,7 +382,7 @@ scenes["09"] = function (s, t) {
         width: WEIGHT,
         alpha: g * arrive(t, deadline),
       });
-      nameText(L("期限", "Its deadline"), TIME_X[0] - 20, TIME_Y, {
+      nameText(word("scenes.f09.scene.20"), TIME_X[0] - 20, TIME_Y, {
         align: "right",
         alpha: g * arrive(t, deadline),
       });
@@ -442,7 +416,7 @@ scenes["09"] = function (s, t) {
         width: WEIGHT,
         alpha: due,
       });
-      nameText(L("期限", "Its deadline"), TIME_X[0] - 20, TIME_Y, {
+      nameText(word("scenes.f09.scene.20"), TIME_X[0] - 20, TIME_Y, {
         align: "right",
         alpha: due,
       });
@@ -464,7 +438,7 @@ scenes["09"] = function (s, t) {
         draw: { t, at: window },
       });
       nameText(
-        L("报告的发布窗口", "The report’s release window"),
+        word("scenes.f09.scene.21"),
         mid,
         TIME_Y + 54,
         { alpha: open },

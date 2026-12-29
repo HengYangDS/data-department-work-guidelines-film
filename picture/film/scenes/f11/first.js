@@ -23,7 +23,7 @@ import { check, cross } from "../../drawing/symbols.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, L, word } from "../../wording.js";
 import { at } from "../../timing/anchors.js";
 import { shot } from "../../timing/shots.js";
 import { alpha, ats, widest } from "./parts.js";
@@ -36,11 +36,11 @@ export function firstShots(s, t, edge) {
       CLAIM_Y = 450,
       FIT_X = (DATA_X + 128 + USE_X - 150) / 2,
       [data, use, fit, trusted] = ats(s, ["data", "use", "fit", "trusted"]),
-      fitName = L("证明适合", "Shown fit"),
+      fitName = word("scenes.f11.first.01"),
       stage = (g, withFit, withTrust) => {
         const d = g * Math.max(opens(t, s), alpha(t, data));
         tableMark(DATA_X, CLAIM_Y - 62, 116, 124, { alpha: d });
-        nameText(L("数据", "Data"), DATA_X + 58, CLAIM_Y + 94, { alpha: d });
+        nameText(word("scenes.f11.first.02"), DATA_X + 58, CLAIM_Y + 94, { alpha: d });
         line(DATA_X + 128, CLAIM_Y, USE_X - 152, CLAIM_Y, {
           color: P.line,
           width: WEIGHT,
@@ -51,7 +51,7 @@ export function firstShots(s, t, edge) {
           force("must", FIT_X - widest(fitName, NOTE) / 2 - 24, CLAIM_Y - 40, 32, f);
           nameText(fitName, FIT_X, CLAIM_Y - 40, { alpha: f, size: NOTE });
         }
-        tile(L("具体用途", "A specific use"), USE_X, CLAIM_Y, 300, g * alpha(t, use), {
+        tile(word("scenes.f11.first.03"), USE_X, CLAIM_Y, 300, g * alpha(t, use), {
           edge: P.ink,
           h: 96,
         });
@@ -62,7 +62,7 @@ export function firstShots(s, t, edge) {
             alpha: a,
             draw: { t, at: trusted },
           });
-          tile(L("可信的", "Trusted"), USE_X, CLAIM_Y - 120, 180, a, { edge: P.ink });
+          tile(word("scenes.f11.first.04"), USE_X, CLAIM_Y - 120, 180, a, { edge: P.ink });
         }
       };
     let g = shot(t, null, fit);
@@ -85,15 +85,15 @@ export function firstShots(s, t, edge) {
       establish = at(s, "establish"),
       needs = ats(s, ["meaning", "quality", "permission", "reproducibility"]),
       shown = [
-        L("文件能读", "A readable file"),
-        L("图表好看", "An attractive chart"),
-        L("模型信号有希望", "A promising model signal"),
+        word("scenes.f11.first.05"),
+        word("scenes.f11.first.06"),
+        word("scenes.f11.first.07"),
       ],
       needNames = [
-        L("含义", "Meaning"),
-        L("质量", "Quality"),
-        L("权限", "Permission"),
-        L("可复现性", "Reproducibility"),
+        word("scenes.f11.first.08"),
+        word("scenes.f11.first.09"),
+        word("scenes.f11.first.10"),
+        word("scenes.f11.first.11"),
       ];
     const marks = (g) => {
       const a = shows.map((v) => g * alpha(t, v)),
@@ -187,7 +187,7 @@ export function firstShots(s, t, edge) {
         mx = SBox.left + SBox.w / 2,
         ev = g * Math.max(alpha(t, evidence), alpha(t, edge(2)));
       neededRing(EV.x, EV.y, { alpha: ev, r: 26 });
-      nameText(L("证据", "The evidence"), EV.x, EV.y - 54, { alpha: ev });
+      nameText(word("scenes.f11.first.12"), EV.x, EV.y - 54, { alpha: ev });
       link(EV.x, EV.y + 36, EV.x, SBox.top - 4, {
         width: WEIGHT,
         end: false,
@@ -202,11 +202,11 @@ export function firstShots(s, t, edge) {
         alpha: g * alpha(t, scope),
         radius: 10,
       });
-      nameText(L("授权范围", "Authorized scope"), SBox.left + SBox.w - 24, SBox.top - 28, {
+      nameText(word("scenes.f11.first.13"), SBox.left + SBox.w - 24, SBox.top - 28, {
         align: "right",
         alpha: g * alpha(t, scope),
       });
-      tile(L("探索", "Exploratory"), mx, my, 240, g * alpha(t, explore), { edge: P.ink });
+      tile(word("scenes.f11.first.14"), mx, my, 240, g * alpha(t, explore), { edge: P.ink });
     }
   }
 
@@ -229,19 +229,19 @@ export function firstShots(s, t, edge) {
       ]),
       items = ats(s, ["findings", "reproducible", "use-permission"]),
       itemNames = [
-        L("关键发现", "Key findings"),
-        L("可复现性", "Reproducibility"),
-        L("这项用途的权限", "Permission for the intended use"),
+        word("scenes.f11.first.15"),
+        word("scenes.f11.first.11"),
+        word("scenes.f11.first.16"),
       ],
       fails = [
-        [unverified, L("含义或质量未经核实", "Meaning or quality is unverified")],
-        [insufficient, L("权限不够", "Permission is insufficient")],
+        [unverified, word("scenes.f11.first.17")],
+        [insufficient, word("scenes.f11.first.18")],
       ],
-      reName = L("重新核对", "Rechecked");
+      reName = word("scenes.f11.first.19");
     const phase1 = (g, vis, floor = 0) => {
       const has = (k) => vis.includes(k);
       if (has("result"))
-        tile(L("一项结果", "A result"), RESULT.x, RESULT.y, RESULT.w, g * Math.max(alpha(t, result), floor), {
+        tile(word("scenes.f11.first.20"), RESULT.x, RESULT.y, RESULT.w, g * Math.max(alpha(t, result), floor), {
           edge: P.ink,
         });
       if (has("recheck")) {
@@ -277,7 +277,7 @@ export function firstShots(s, t, edge) {
       });
       if (has("stop")) stopMark(980, STOP_Y, 24, { alpha: g * alpha(t, stop) });
       if (has("controlled"))
-        nameText(L("受控使用", "Controlled use"), 1020, STOP_Y, {
+        nameText(word("scenes.f11.first.21"), 1020, STOP_Y, {
           align: "left",
           alpha: g * alpha(t, controlled),
         });
@@ -290,7 +290,7 @@ export function firstShots(s, t, edge) {
           draw: { t, at: escalate },
         });
         personMark(1390, STOP_Y + 4, { color: P.authority, alpha: a });
-        nameText(L("上报", "Escalated"), 1390, STOP_Y + 54, { alpha: a });
+        nameText(word("scenes.f11.first.22"), 1390, STOP_Y + 54, { alpha: a });
       }
     };
     const run1 = [

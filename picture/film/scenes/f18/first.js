@@ -19,7 +19,7 @@ import { cross } from "../../drawing/symbols.js";
 import { dot, labelSize, line } from "filmkit/drawing/strokes.js";
 import { nameText } from "../../naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, L, word, wordLines } from "../../wording.js";
 import { cue } from "../../timing/cues.js";
 import { shot } from "../../timing/shots.js";
 import { ats, forcedName, ring, widest } from "./parts.js";
@@ -33,7 +33,7 @@ const ORDER_Y = 620,
   GAP_Y = [356, 456, 556, 706],
   BESIDE = 44,
   UPDATE = { left: 480, right: 1440, top: 300, bottom: 780 },
-  BASIS = L("依据、影响和当前的风险或阻碍", ["Its basis, impact and current risks or blockers"]),
+  BASIS = en ? wordLines("scenes.f18.first.01") : word("scenes.f18.first.01"),
   /* A station on an exchange's order: an ink point on its line. */
   dotStation = (x, y, alpha) => dot(x, y, 11, { color: P.ink, alpha });
 
@@ -44,14 +44,14 @@ export function firstShots(s, t, edge) {
     const [communication, answer, process, purpose] = ats(s, ["communication", "answer", "process", "purpose"]),
       purposeAt = L(cue(s, "这次交流的目的", "purpose"), purpose),
       rows = [
-        ["purpose", L("这次交流的目的", "The exchange’s purpose"), purposeAt, "must", purposeAt],
-        ["answer", L("回答对方的实际需要", "Answer the reader’s actual need"), communication, "should", answer],
-        ["process", L("再讲过程", "Recounting the process"), process, null, process],
+        ["purpose", word("scenes.f18.first.02"), purposeAt, "must", purposeAt],
+        ["answer", word("scenes.f18.first.03"), communication, "should", answer],
+        ["process", word("scenes.f18.first.04"), process, null, process],
       ],
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
           lead = g * arrive(t, communication);
-        if (has("head")) nameText(L("沟通", "Communication"), ORDER_LEFT, HEAD_Y, { alpha: lead });
+        if (has("head")) nameText(word("scenes.f02.scene.12"), ORDER_LEFT, HEAD_Y, { alpha: lead });
         line(ORDER_LEFT, HEAD_Y + 26, ORDER_LEFT, ORDER_Y + WEIGHT / 2, { color: P.line, width: WEIGHT, alpha: lead });
         line(ORDER_LEFT, ORDER_Y, ORDER_RIGHT, ORDER_Y, { color: P.line, width: WEIGHT, alpha: lead });
         rows.forEach(([key, name, word, kind, bar], i) => {
@@ -78,7 +78,7 @@ export function firstShots(s, t, edge) {
   // to act; asking for action beyond one's own authority refused in ink.
   {
     const [missing, gap, clarify, ask, beyond] = ats(s, ["missing", "gap", "clarify", "ask", "beyond"]),
-      refused = L("要求别人做超出自己权限的事", "Request action beyond their own authority"),
+      refused = word("scenes.f18.first.05"),
       s26 = Math.min(26, labelSize(LABEL) * 0.9),
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
@@ -97,13 +97,13 @@ export function firstShots(s, t, edge) {
           });
         if (has("missing")) {
           ring(GAP_X, GAP_Y[0], { alpha: lead, r: 24 });
-          nameText(L("决定性的事实或权限", "Decisive facts or authority"), GAP_X, GAP_Y[0] - 56, { alpha: lead });
+          nameText(word("scenes.f18.first.06"), GAP_X, GAP_Y[0] - 56, { alpha: lead });
         }
         if (has("gap")) {
           const g1 = g * arrive(t, gap);
           dotStation(GAP_X, GAP_Y[1], g1);
           force("must", GAP_X + BESIDE, GAP_Y[1], labelSize(LABEL) + 8, g1);
-          nameText(L("必须先讲明缺口", "The gap must be stated"), GAP_X + BESIDE + 24, GAP_Y[1], {
+          nameText(word("scenes.f18.first.07"), GAP_X + BESIDE + 24, GAP_Y[1], {
             align: "left",
             alpha: g1,
           });
@@ -111,7 +111,7 @@ export function firstShots(s, t, edge) {
         if (has("clarify")) {
           const c = g * arrive(t, clarify);
           dotStation(GAP_X, GAP_Y[2], c);
-          nameText(L("澄清或上报", "Clarified or escalated"), GAP_X - BESIDE, GAP_Y[2], {
+          nameText(word("scenes.f18.first.08"), GAP_X - BESIDE, GAP_Y[2], {
             align: "right",
             alpha: c,
           });
@@ -119,7 +119,7 @@ export function firstShots(s, t, edge) {
         if (has("ask")) {
           const a = g * arrive(t, ask);
           personMark(GAP_X, GAP_Y[3], { alpha: a });
-          nameText(L("请别人行动", "Anyone is asked to act"), GAP_X + BESIDE + 24, GAP_Y[3] - 6, {
+          nameText(word("scenes.f18.first.09"), GAP_X + BESIDE + 24, GAP_Y[3] - 6, {
             align: "left",
             alpha: a,
           });
@@ -156,21 +156,18 @@ export function firstShots(s, t, edge) {
         "next",
         "given",
       ]),
-      name = L("重要的更新", "An important update"),
+      name = word("scenes.f18.first.10"),
       left = 960 - (widest(name) + 56) / 2,
       h = (UPDATE.bottom - UPDATE.top) / 4,
       edges = [UPDATE.top, UPDATE.top + h, UPDATE.top + 2 * h, UPDATE.top + 3 * h, UPDATE.bottom],
       parts = edges.slice(0, 4).map((y, k) => [y, edges[k + 1]]),
       rows = [
-        ["concl", L("结论或现状", "The conclusion or present state"), lead_, "should"],
+        ["concl", word("scenes.f18.first.11"), lead_, "should"],
         ["basis", BASIS, basis, "must"],
-        ["needed", L("需要由谁在何时之前作出的决定", "Any decision needed from whom and by when"), needed, "must"],
+        ["needed", word("scenes.f18.first.12"), needed, "must"],
         [
           "next",
-          L(
-            "下一步的负责人、期限和完成条件",
-            ["The next action’s owner, due time", "and completion condition"],
-          ),
+          en ? wordLines("scenes.f18.first.13") : word("scenes.f18.first.13"),
           next,
           "must",
         ],

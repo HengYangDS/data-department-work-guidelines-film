@@ -15,7 +15,7 @@ import { illustrative } from "../../framing/chapters.js";
 import { nameText, wrapName } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, L, word } from "../../wording.js";
 import { at, partTimes } from "../../timing/anchors.js";
 
 export const ats = (s, names) => names.map((v) => at(s, v));
@@ -127,12 +127,12 @@ export const SIX_AT = [...Array(6)].map((_, i) => [
     410 + Math.floor(i / 3) * 76,
   ]),
   SIX_NAMES = [
-    L("对象", "Subject"),
-    L("范围", "Scope"),
-    L("时间", "Time"),
-    L("责任", "Responsibility"),
-    L("证据", "Evidence"),
-    L("行动", "Action"),
+    word("scenes.f04.scene.04"),
+    word("scenes.f04.scene.05"),
+    word("scenes.f04.scene.03"),
+    word("scenes.f01.scene.20"),
+    word("scenes.f01.scene.22"),
+    word("scenes.f01.scene.21"),
   ],
   POINT_X = L([580, 860, 1140, 1420], [408, 838, 1268, 1698]);
 export function sixGrid(t, g, names = {}) {

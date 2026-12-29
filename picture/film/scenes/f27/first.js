@@ -21,7 +21,7 @@ import { illustrative } from "../../framing/chapters.js";
 import { nameText } from "../../naming/names.js";
 import { LABEL, P } from "../../palette.js";
 import { NOTE } from "filmkit/naming/names.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, L, word, wordLines } from "../../wording.js";
 import { shot } from "../../timing/shots.js";
 import { ats } from "./parts.js";
 
@@ -37,11 +37,11 @@ export function firstShots(s, t, edge) {
       const lead = g * arrive(t, evidence),
         r = g * arrive(t, record),
         a = g * arrive(t, second);
-      nameText(L("证据", "Evidence"), 960 + dx, 312, { alpha: lead });
+      nameText(word("scenes.f01.scene.22"), 960 + dx, 312, { alpha: lead });
       recordMark(880 + dx, 350, 160, 290, { alpha: lead, rows: 4 });
-      nameText(L("能够打开的记录", "A record"), 960 + dx, 684, { alpha: r, size: NOTE });
+      nameText(word("scenes.f27.first.01"), 960 + dx, 684, { alpha: r, size: NOTE });
       personMark(1260 + dx, 490, { alpha: a });
-      nameText(L("第二位评定人", "A second assessor can open"), 1260 + dx, 560, {
+      nameText(word("scenes.f27.first.02"), 1260 + dx, 560, {
         alpha: a,
         size: NOTE,
         valign: "top",
@@ -87,11 +87,11 @@ export function firstShots(s, t, edge) {
           width: WEIGHT,
           alpha: named[k] ?? lead,
         });
-      nameText(L("九类这样的记录", "Nine kinds of such record"), page.x + page.w / 2, page.y + page.h + 40, {
+      nameText(word("scenes.f27.first.03"), page.x + page.w / 2, page.y + page.h + 40, {
         alpha: lead,
       });
       dot(page.x + page.w - 30, rowY(0), 6, { color: P.ink, alpha: d });
-      nameText(L("委托和验收记录", "Delegation and acceptance records"), page.x + page.w / 2, page.y - 36, {
+      nameText(word("scenes.f27.first.04"), page.x + page.w / 2, page.y - 36, {
         alpha: d,
         color: dCur ? P.ink : P.muted,
         size: NOTE,
@@ -103,7 +103,7 @@ export function firstShots(s, t, edge) {
         width: WEIGHT,
         alpha: st,
       });
-      nameText(L("交付状态", "Delivery states"), page.x + page.w + 64, rowY(1), {
+      nameText(word("scenes.f27.first.05"), page.x + page.w + 64, rowY(1), {
         align: "left",
         alpha: st,
         color: stCur ? P.ink : P.muted,
@@ -113,7 +113,7 @@ export function firstShots(s, t, edge) {
       dot(page.x + page.w - 56, rowY(3), 6, { color: P.ink, alpha: pr });
       line(page.x - 14, rowY(3), page.x - 50, rowY(3), { color: P.line, width: WEIGHT, alpha: pr });
       nameText(
-        L(["在结果出来之前", "记下的预测"], ["Predictions recorded", "before the result"]),
+        wordLines("scenes.f27.first.06"),
         page.x - 64,
         rowY(3),
         { align: "right", alpha: pr, color: prCur ? P.ink : P.muted, size: NOTE, set: "records" },
@@ -127,14 +127,11 @@ export function firstShots(s, t, edge) {
     const items = ats(s, ["self", "titles", "demos", "tool-lists", "unchecked"]),
       [leads, notEvidence] = ats(s, ["leads", "not-evidence"]),
       tiles = [
-        L("自我描述", "Self-description"),
-        L("头衔", "Titles"),
-        L("演示", "Demonstrations"),
-        L("工具清单", "Tool lists"),
-        L(
-          ["成员没有核实的事实", "或智能体的输出"],
-          ["Facts or Agent output", "the member did not check"],
-        ),
+        word("scenes.f27.first.07"),
+        word("scenes.f27.first.08"),
+        word("scenes.f27.first.09"),
+        word("scenes.f27.first.10"),
+        wordLines("scenes.f27.first.11"),
       ],
       w = Math.max(240, Math.max(...tiles.slice(0, 4).map((v) => widest([v], NOTE))) + 56),
       w5 = widest([tiles[4]], NOTE) + 56,
@@ -172,8 +169,8 @@ export function firstShots(s, t, edge) {
         nameText(v, xs[i], ys[i], { alpha: a, size: NOTE, color: cur ? P.ink : P.muted, set: "leads" });
       });
       link(spine, end, L(904, 896), end, { width: WEIGHT, alpha: l, draw: { t, at: leads }, end: false });
-      nameText(L("线索", "Leads"), 960, end, { alpha: l });
-      ruleRow(L("证据", "Evidence"), 960, 776, g * arrive(t, notEvidence), { kind: "refused", size: LABEL });
+      nameText(word("scenes.f04.scene.14"), 960, end, { alpha: l });
+      ruleRow(word("scenes.f01.scene.22"), 960, 776, g * arrive(t, notEvidence), { kind: "refused", size: LABEL });
     }
   }
 
@@ -193,17 +190,17 @@ export function firstShots(s, t, edge) {
       CARD = { w: 150, h: 140 },
       headY = L(510, 524),
       names = [
-        L("委托", "The delegation"),
-        L("决定记录", "The decision record"),
-        L("事先写下的假设", "Hypothesis written down in advance"),
-        L("提示历史数值改动的检查", "The check that flags changes to historical values"),
+        word("scenes.f27.first.12"),
+        word("scenes.f27.first.13"),
+        word("scenes.f27.first.14"),
+        word("scenes.f27.first.15"),
       ],
       anchors = [delegation, decision, hypothesis, check],
       g = shot(t, edge(3), ats(s, ["read-at"])[0]);
     if (g > 0) {
       illustrative(g * arrive(t, Math.min(delegation, leftBy)));
       const h = g * arrive(t, leftBy);
-      nameText(L("研究员这一时期留下的", "All left by this period’s work"), 900, headY, { alpha: h });
+      nameText(word("scenes.f27.first.16"), 900, headY, { alpha: h });
       extensionTag(L(1060, 1152), headY, h, "left");
       [0, 1, 2, 3].forEach((i) => {
         const a = g * arrive(t, anchors[i]),
@@ -267,7 +264,7 @@ export function firstShots(s, t, edge) {
         });
       });
       const k = g * arrive(t, such),
-        label = L("这样的记录", "Records of that kind"),
+        label = word("scenes.f27.first.17"),
         half = measure(label, LABEL) / 2 + 18,
         ly = L(784, 812);
       line(560, ly, 960 - half, ly, { color: P.evidence, width: WEIGHT, alpha: k });

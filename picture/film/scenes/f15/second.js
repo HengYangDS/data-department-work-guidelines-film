@@ -19,7 +19,7 @@ import { line } from "filmkit/drawing/strokes.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, L, word, wordLines } from "../../wording.js";
 import { cue } from "../../timing/cues.js";
 import { clamp } from "filmkit/timing/easing.js";
 import { voiceTime } from "filmkit/timing/pauses.js";
@@ -44,13 +44,13 @@ export function secondShots(s, t, edge) {
           parts = delegationCard(CARD.left, CARD.right, CARD.top, CARD.bottom, card, { strip: card }),
           mid = (k) => (parts[k][0] + parts[k][1]) / 2;
         if (has("missing"))
-          nameText(L("更正前的快照缺失", "The earlier snapshot is missing"), TEXT_X, mid(3) - 22, {
+          nameText(word("scenes.f15.second.01"), TEXT_X, mid(3) - 22, {
             align: "left",
             alpha: g * arrive(t, missing),
             size: NOTE,
           });
         if (has("write"))
-          nameText(L("需要写入生产", "A production write would be needed"), TEXT_X, mid(3) + 22, {
+          nameText(word("scenes.f15.second.02"), TEXT_X, mid(3) + 22, {
             align: "left",
             alpha: g * arrive(t, write),
             size: NOTE,
@@ -58,14 +58,14 @@ export function secondShots(s, t, edge) {
         if (has("stop")) {
           const at = TEXT_X + L(240, 490);
           stopMark(at, mid(3), 18, { alpha: g * arrive(t, stop) });
-          nameText(L("就停下", "Stop"), at + 30, mid(3), {
+          nameText(word("scenes.f15.second.03"), at + 30, mid(3), {
             align: "left",
             alpha: g * arrive(t, stop),
             size: NOTE,
           });
         }
         if (has("approve"))
-          refusedName(L("批准这份数据的使用", "Approve the data for use"), TEXT_X, mid(2) + 22, {
+          refusedName(word("scenes.f15.second.04"), TEXT_X, mid(2) + 22, {
             align: "left",
             alpha: g * arrive(t, approve),
             size: NOTE,
@@ -104,10 +104,10 @@ export function secondShots(s, t, edge) {
       ]),
       partAts = [purpose, deliverable, constraints, verification],
       partNames = [
-        L("目的和范围", "Purpose and scope"),
-        L("交付物", "The deliverable"),
-        L(["约束和权限"], "Constraints and permissions"),
-        L(["核验和交接"], ["Verification", "and handoff"]),
+        word("scenes.f15.second.05"),
+        word("scenes.f15.second.06"),
+        en ? word("scenes.f15.second.07") : wordLines("scenes.f15.second.07"),
+        wordLines("scenes.f15.second.08"),
       ],
       handoff = en
         ? ["The owner", "The recovery path", "Who approves irreversible actions"]
@@ -128,10 +128,10 @@ export function secondShots(s, t, edge) {
         // the one being spoken in ink and the rest in muted ink.
         curPart = (i) => t >= partAts[i] && t < (i < 3 ? partAts[i + 1] : Math.max(handoffAt[0], partAts[3])),
         curHand = (r) => t >= handoffAt[r] && (r < 2 ? t < handoffAt[r + 1] : true);
-      nameText(L("标准档和高风险档的委托", "A delegation of standard or high-risk work"), 960, 200, {
+      nameText(word("scenes.f15.second.09"), 960, 200, {
         alpha: lead,
       });
-      nameText(L("写明四个方面", "States four things"), 960, 238, {
+      nameText(word("scenes.f15.second.10"), 960, 238, {
         alpha: g * arrive(t, four),
         color: P.muted,
         size: NOTE,
@@ -183,13 +183,13 @@ export function secondShots(s, t, edge) {
       ]),
       five = ats(s, ["target", "fact-source", "person", "authority", "consequence"]),
       fiveNames = [
-        L("对象", "The target"),
-        L("事实依据", "Fact source"),
-        L("负责人", "Owner"),
-        L("权限", "Authority"),
-        L("后果", "Consequence"),
+        word("scenes.f15.second.11"),
+        word("scenes.f15.second.12"),
+        word("scenes.f14.first.02"),
+        word("scenes.f03.scene.22"),
+        word("scenes.f15.second.13"),
       ],
-      goName = L("带着讲明的合理假设继续", ["Continue on reasonable", "stated assumptions"]),
+      goName = en ? wordLines("scenes.f15.second.14") : word("scenes.f15.second.14"),
       g = shot(t, edge(5), null);
     if (g > 0) {
       const lead = g * arrive(t, missing),
@@ -199,15 +199,15 @@ export function secondShots(s, t, edge) {
       ring(960, GO_Y, { alpha: lead });
       line(WAY_ON.left, GO_Y, 936, GO_Y, { color: P.line, width: WEIGHT, alpha: lead });
       line(984, GO_Y, WAY_ON.right, GO_Y, { color: P.line, width: WEIGHT, alpha: lead });
-      nameText(L("缺少的背景", "Missing context"), 960, GO_Y - L(80, 70), { alpha: lead });
+      nameText(word("scenes.f15.second.15"), 960, GO_Y - L(80, 70), { alpha: lead });
       nameText(
-        L(["不实质影响方向、安全或权限"], ["Does not materially affect", "direction, safety or authority"]),
+        wordLines("scenes.f15.second.16"),
         960,
         GO_Y + L(64, 70),
         { alpha: g * arrive(t, notAffect), size: NOTE, color: P.muted },
       );
       inkAgent(ASK_AGENT_X, 590, { alpha: a });
-      nameText(L("智能体", "The Agent"), ASK_AGENT_X, 650, { alpha: a });
+      nameText(word("scenes.f15.first.13"), ASK_AGENT_X, 650, { alpha: a });
       link(ASK_AGENT_X, 564, WAY_ON.left, GO_Y, {
         route: "vh",
         width: WEIGHT,
@@ -248,12 +248,12 @@ export function secondShots(s, t, edge) {
         draw: { t, at: five[0] },
         end: false,
       });
-      nameText(L("无法确定", "Cannot be established"), OPEN_X[4] + 50, STOP_Y, {
+      nameText(word("scenes.f15.second.17"), OPEN_X[4] + 50, STOP_Y, {
         align: "left",
         alpha: g * arrive(t, undetermined),
       });
       stopMark(OPEN_X[4] + 130, STOP_Y + 70, 24, { alpha: halt });
-      nameText(L("必须停下来问", "Must stop and ask"), OPEN_X[4] + 194, STOP_Y + 70, {
+      nameText(word("scenes.f15.second.18"), OPEN_X[4] + 194, STOP_Y + 70, {
         align: "left",
         alpha: halt,
       });

@@ -19,7 +19,7 @@ import { link } from "../../drawing/links.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, L, word, wordLines } from "../../wording.js";
 import { at, partTimes } from "../../timing/anchors.js";
 import { ramp } from "filmkit/timing/easing.js";
 import { shot } from "../../timing/shots.js";
@@ -48,15 +48,12 @@ export function secondShots(s, t, edge) {
     let g = shot(t, edge(6), own);
     if (g > 0) {
       const lead = g * alpha(t, review),
-        title = L("独立评审", "Independent review");
+        title = word("scenes.f07.second.01");
       balanceMark(820, 330, { alpha: lead });
       nameText(title, 880, 334, { align: "left", alpha: lead });
       documentMark(620, 474, 40, 52, { alpha: g * alpha(t, actual), rows: 2 });
       nameText(
-        L(
-          "实际的事实、推理、改动和证据",
-          "the actual facts, reasoning, changes and evidence",
-        ),
+        word("scenes.f07.second.02"),
         690,
         500,
         {
@@ -70,7 +67,7 @@ export function secondShots(s, t, edge) {
     g = shot(t, own, edge(7));
     if (g > 0)
       refusedName(
-        L("作者或智能体自己的说法", "The author’s or Agent’s own account"),
+        word("scenes.f07.second.03"),
         960,
         520,
         {
@@ -92,11 +89,8 @@ export function secondShots(s, t, edge) {
     let g = shot(t, edge(7), authorNot);
     if (g > 0) {
       const required = g * alpha(t, policy),
-        policyName = L(
-          "政策或经授权的决定",
-          "Policy or an authorized decision",
-        ),
-        separateName = L("要求另设评审人", "Requires a separate reviewer"),
+        policyName = word("scenes.f07.second.04"),
+        separateName = word("scenes.f07.second.05"),
         widths = [measure(policyName, NOTE), measure(separateName, NOTE)],
         left = 960 - (40 + 28 + widths[0] + 40 + widths[1]) / 2;
       sealMark(left + 16, 500, 20, { alpha: required });
@@ -115,7 +109,7 @@ export function secondShots(s, t, edge) {
     g = shot(t, authorNot, checks);
     if (g > 0) {
       const a = g * alpha(t, authorNot),
-        name = L("作者不能兼任", "The author cannot fill that role"),
+        name = word("scenes.f07.second.06"),
         w = measure(name, NOTE);
       force("must", 960 - w / 2 - 30, 500, 36, a);
       nameText(name, 960, 500, { alpha: a, size: NOTE });
@@ -123,7 +117,7 @@ export function secondShots(s, t, edge) {
     g = shot(t, checks, edge(8));
     if (g > 0) {
       const a = g * alpha(t, checks),
-        name = L("技术检查支持评审", "Technical checks support review"),
+        name = word("scenes.f07.second.07"),
         w = measure(name, NOTE);
       check(960 - w / 2 - 16, 470, 30, {
         color: P.evidence,
@@ -136,10 +130,7 @@ export function secondShots(s, t, edge) {
         size: NOTE,
       });
       nameText(
-        L(
-          "不能取代判断、授权和人的验收",
-          "replace neither judgment, authorization nor human acceptance",
-        ),
+        word("scenes.f07.second.08"),
         960,
         560,
         {
@@ -164,7 +155,7 @@ export function secondShots(s, t, edge) {
     const record = (g, when, floor = 0) => {
       const skipped = g * Math.max(alpha(t, when), floor);
       recordMark(760, 330, 90, 110, { alpha: skipped, rows: 3 });
-      nameText(L("必要的记录", "A necessary record"), 805, 480, {
+      nameText(word("scenes.f07.second.09"), 805, 480, {
         alpha: skipped,
         size: NOTE,
       });
@@ -178,7 +169,7 @@ export function secondShots(s, t, edge) {
         alpha: a,
         radius: 8,
       });
-      refusedName(L("把任务说成低风险", "Called low risk"), 920, 384, {
+      refusedName(word("scenes.f07.second.10"), 920, 384, {
         alpha: a,
         size: NOTE,
       });
@@ -197,13 +188,7 @@ export function secondShots(s, t, edge) {
     }
     const g = shot(t, clear, edge(9));
     if (g > 0) {
-      const lines = L(
-          ["事实、范围、归属、证据", "和验收，都必须讲清楚"],
-          [
-            "facts, scope, ownership, evidence",
-            "and acceptance must remain clear",
-          ],
-        ),
+      const lines = wordLines("scenes.f07.second.11"),
         a = partTimes(s, "clear", lines).map((v) => g * arrive(t, v)),
         w = measure(lines[0], NOTE);
       force("must", 960 - w / 2 - 24, 520, 84, a[0]);
@@ -225,15 +210,15 @@ export function secondShots(s, t, edge) {
     let g = shot(t, edge(9), standard);
     if (g > 0) {
       caseCard(t, g);
-      nameText(L("这项任务", "This task"), CASE_X + CASE_W / 2, 614, {
+      nameText(word("scenes.f07.second.12"), CASE_X + CASE_W / 2, 614, {
         alpha: g * alpha(t, task),
       });
-      nameText(L("跨了角色", "Crosses roles"), STD.x, 404, {
+      nameText(word("scenes.f07.second.13"), STD.x, 404, {
         size: NOTE,
         alpha: g * alpha(t, crosses),
       });
       nameText(
-        L("有实质的不确定", "Carries material uncertainty"),
+        word("scenes.f07.second.14"),
         STD.x,
         442,
         { size: NOTE, alpha: g * alpha(t, uncertainty) },
@@ -242,17 +227,14 @@ export function secondShots(s, t, edge) {
     g = shot(t, standard, none);
     if (g > 0) {
       tierTile(
-        L("标准档", "Standard"),
+        word("scenes.f07.first.17"),
         STD,
         g * alpha(t, standard),
         ramp(t, arriveAt(standard) + 0.3, 0.4),
         0,
       );
       nameText(
-        L(
-          "只决定一份内部报告的内容",
-          "Decides only what an internal report contains",
-        ),
+        word("scenes.f07.second.15"),
         STD.x,
         500,
         {
@@ -260,7 +242,7 @@ export function secondShots(s, t, edge) {
           alpha: g * alpha(t, only),
         },
       );
-      nameText(L("不动用资金", "Moves no funds"), STD.x, 538, {
+      nameText(word("scenes.f07.second.16"), STD.x, 538, {
         size: NOTE,
         alpha: g * alpha(t, funds),
       });
@@ -268,12 +250,12 @@ export function secondShots(s, t, edge) {
     const hasTask = !en;
     g = shot(t, none, edge(10));
     if (g > 0) {
-      const highAt = saidAt(s, "none-other", L("高风险档", "high risk")),
+      const highAt = saidAt(s, "none-other", word("scenes.f07.second.17")),
         a = g * alpha(t, highAt);
-      tierTile(L("高风险档", "High risk"), HIGH, a, 0, 1);
+      tierTile(word("scenes.f07.first.18"), HIGH, a, 0, 1);
       if (hasTask) {
         caseCard(t, g);
-        nameText(L("这项任务", "This task"), CASE_X + CASE_W / 2, 614, {
+        nameText(word("scenes.f07.second.12"), CASE_X + CASE_W / 2, 614, {
           alpha: g * alpha(t, task),
         });
         link(CASE_X + CASE_W + 20, 500, HIGH.x - TIER.w / 2 - 12, HIGH.y, {
@@ -293,10 +275,7 @@ export function secondShots(s, t, edge) {
         );
       }
       nameText(
-        L(
-          "不触及高风险档列出的其他情形",
-          "Touches none of the other situations listed for high risk",
-        ),
+        word("scenes.f07.second.18"),
         NOT_HIGH.x,
         600,
         {
@@ -321,28 +300,19 @@ export function secondShots(s, t, edge) {
       "handoff",
     ]);
     const B = L(397.3, 378.2),
-      l1l2 = saidAt(s, "l1l2", L("标准档", "standard")),
-      l1l2High = saidAt(s, "l1l2", L("高风险档", "high risk")),
+      l1l2 = saidAt(s, "l1l2", word("scenes.f07.second.19")),
+      l1l2High = saidAt(s, "l1l2", word("scenes.f07.second.17")),
       checks = [
         [
-          L(
-            ["在开始时对齐", "对象和成功条件"],
-            ["align its subject", "and success condition at the start"],
-          ),
+          wordLines("scenes.f07.second.20"),
           align,
         ],
         [
-          L(
-            ["在重大决定或风险变化时", "重新核对事实、方案和权限"],
-            [
-              "recheck facts, options and authority",
-              "at material decisions or changed risk",
-            ],
-          ),
+          wordLines("scenes.f07.second.21"),
           recheck,
         ],
-        [L("结束时核验", "verify at the end"), verifyEnd],
-        [L("中断时留下交接", ["leave a handoff", "when interrupted"]), handoff],
+        [word("scenes.f07.second.22"), verifyEnd],
+        [en ? wordLines("scenes.f07.second.23") : word("scenes.f07.second.23"), handoff],
       ],
       // From the first checkpoint on: the six grid, the rail with its point at the checkpoint being spoken, and every
       // checkpoint named so far.
@@ -368,8 +338,8 @@ export function secondShots(s, t, edge) {
     let g = shot(t, edge(10), six);
     if (g > 0) {
       for (const [name, atWord] of [
-        [L("标准档", "Standard"), l1l2],
-        [L("高风险档", "High risk"), l1l2High],
+        [word("scenes.f07.first.17"), l1l2],
+        [word("scenes.f07.first.18"), l1l2High],
       ])
         tierTile(
           name,
@@ -383,7 +353,7 @@ export function secondShots(s, t, edge) {
     if (g > 0) {
       const head = g * alpha(t, six);
       force("should", L(860, 830), 330, 40, head);
-      nameText(L("六条边界", "Six boundaries"), L(890, 860), 330, {
+      nameText(word("scenes.f07.second.24"), L(890, 860), 330, {
         align: "left",
         alpha: head,
       });

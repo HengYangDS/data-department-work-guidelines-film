@@ -9,7 +9,7 @@ import { ahead } from "../f26/marks.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, L, word } from "../../wording.js";
 import { shot } from "../../timing/shots.js";
 import { ats, inkAgent, widest } from "./parts.js";
 
@@ -33,8 +33,8 @@ const SPINE_X = L(960, 970),
       ["Five kinds", "of situation"],
     ],
   ),
-  TITLE = L("人与人工智能的协作", "Human–AI Collaboration"),
-  RULE = L("必须停下受影响的行动并上报", "Must stop the affected action and escalate"),
+  TITLE = word("scenes.f16.second.01"),
+  RULE = word("scenes.f16.second.02"),
   ROWS = [5, 5, 0, 5];
 
 export function secondShots(s, t, edge) {
@@ -136,7 +136,7 @@ export function secondShots(s, t, edge) {
         const ag = g * arrive(t, agentAt);
         if (ag > 0 && (en ? has("rule") : true)) {
           inkAgent(420, 742, { alpha: ag });
-          nameText(L("智能体", "An Agent"), 420, 686, { alpha: ag });
+          nameText(word("scenes.f16.first.04"), 420, 686, { alpha: ag });
         }
       }
       if (has("rule")) {

@@ -197,6 +197,9 @@ caption_terms = [
 # software rasterizer, since its GPU rasterizer drew random one-frame faults into the glyphs of
 # the Chinese pictures (design § 16).
 [picture]
+# The chapter card stands at full opacity for this many seconds across the chapter pause; the designed pause
+# (2.4 s in both editions, voice_performance.designed_pauses.chapter) is at least this hold plus 1.35 s.
+chapter_hold = 1.0
 fonts = [
   "assets/fonts/NotoSansCJKsc-Regular.otf",
   "assets/fonts/NotoSansCJKsc-Bold.otf",

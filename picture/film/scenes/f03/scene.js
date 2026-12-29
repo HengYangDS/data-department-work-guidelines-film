@@ -26,7 +26,7 @@ import { cross } from "../../drawing/symbols.js";
 import { hangOf } from "filmkit/naming/names.js";
 import { LEADING, nameText, wholeOf, wrapName } from "../../naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, L, word, wordLines } from "../../wording.js";
 import { at, partTimes } from "../../timing/anchors.js";
 import { scenes } from "filmkit/scenes/registry.js";
 import { sentenceShots, shot } from "../../timing/shots.js";
@@ -121,25 +121,25 @@ scenes["03"] = function (s, t) {
   if (shot(t, null, two)) {
     const a = Math.max(opens(t, s), arrive(t, shots[0].from));
     backtestCard(1100, 360, 260, 170, { alpha: a, name: 0, on: 1, dashed: 1 });
-    nameText(L("看上去很好的结果", "The strong result"), 1230, 560, {
+    nameText(word("scenes.f03.scene.01"), 1230, 560, {
       alpha: arrive(t, result),
     });
   }
   /* S0 b · 先要分清两个问题：谁可以决定，什么能够确立事实。 The two questions as two tiles under their heading. */
   if (shot(t, two, edge(1))) {
-    nameText(L("两个问题", "Two questions"), 960, 390, {
+    nameText(word("scenes.f03.scene.02"), 960, 390, {
       alpha: arrive(t, two),
       size: LABEL,
     });
     tile(
-      L("谁可以决定", "Who may decide"),
+      word("case.forms.02"),
       660,
       490,
       400,
       arrive(t, at(s, "who")),
     );
     tile(
-      L("能够确立事实", "What can establish a fact"),
+      word("case.forms.04"),
       1260,
       490,
       400,
@@ -161,37 +161,25 @@ scenes["03"] = function (s, t) {
      * being spoken in ink; each card is under the frame audit's container size (height under 100 px), and each line
      * arrives on its own words. */
     if (shot(t, shots[2].from, edge(4))) {
-      ruleRow(L("必须遵循的次序", "An order that must be applied"), 960, 340, arrive(t, shots[2].from), {
+      ruleRow(word("scenes.f03.scene.03"), 960, 340, arrive(t, shots[2].from), {
         size: 26,
       });
       const ranks = [
           [
             "law",
-            L(
-              "法律、法规、安全要求和公司的强制政策",
-              ["Law, regulation, security requirements", "and mandatory company policy"],
-            ),
+            en ? wordLines("scenes.f03.scene.04") : word("scenes.f03.scene.04"),
           ],
           [
             "owner",
-            L(
-              "经授权的负责人对当前事项的明确决定",
-              ["The explicit decision of the authorized", "owner for the current matter"],
-            ),
+            en ? wordLines("scenes.f03.scene.05") : word("scenes.f03.scene.05"),
           ],
           [
             "contracts",
-            L(
-              "有效的契约、政策、规范和决策记录",
-              ["Effective contracts, policies,", "specifications and decision records"],
-            ),
+            en ? wordLines("scenes.f03.scene.06") : word("scenes.f03.scene.06"),
           ],
           [
             "plans",
-            L(
-              "工作计划、临时约定和个人偏好",
-              ["Work plans, provisional agreements", "and personal preferences"],
-            ),
+            en ? wordLines("scenes.f03.scene.07") : word("scenes.f03.scene.07"),
           ],
         ],
         ys = [400, 510, 620, 730],
@@ -217,7 +205,7 @@ scenes["03"] = function (s, t) {
   /* S2 · 它有一个必须遵循的次序：首先是法律、法规、安全要求和公司的强制政策；在这些范围之内，是经授权的负责人对当前事项的明确决定。 */
   if (shot(t, shots[2].from, owner)) {
     ruleRow(
-      L("必须遵循的次序", "An order that must be applied"),
+      word("scenes.f03.scene.03"),
       960,
       380,
       arrive(t, shots[2].from),
@@ -227,10 +215,7 @@ scenes["03"] = function (s, t) {
     );
     rankShot(
       t,
-      L(
-        "法律、法规、安全要求和公司的强制政策",
-        ["Law, regulation, security requirements", "and mandatory company policy"],
-      ),
+      en ? wordLines("scenes.f03.scene.04") : word("scenes.f03.scene.04"),
       en
         ? [
             arrive(t, law),
@@ -242,20 +227,14 @@ scenes["03"] = function (s, t) {
   if (shot(t, owner, contracts))
     rankShot(
       t,
-      L(
-        "经授权的负责人对当前事项的明确决定",
-        "The explicit decision of the authorized owner for the current matter",
-      ),
+      word("scenes.f03.scene.08"),
       arrive(t, owner),
     );
   /* S3 · 再往下，是有效的契约、政策、规范和决策记录；最后才是工作计划、临时约定和个人偏好。 */
   if (shot(t, contracts, plans))
     rankShot(
       t,
-      L(
-        "有效的契约、政策、规范和决策记录",
-        ["Effective contracts, policies,", "specifications and decision records"],
-      ),
+      en ? wordLines("scenes.f03.scene.06") : word("scenes.f03.scene.06"),
       en
         ? [
             arrive(t, contracts),
@@ -266,23 +245,20 @@ scenes["03"] = function (s, t) {
   if (shot(t, plans, edge(4)))
     rankShot(
       t,
-      L(
-        "工作计划、临时约定和个人偏好",
-        "Work plans, provisional agreements and personal preferences",
-      ),
+      word("scenes.f03.scene.09"),
       arrive(t, plans),
     );
   }
   /* S4 · 项目可以细化这个次序，但细化不授予豁免义务的权限。 The project's clarification, and its authority refused. */
   if (shot(t, shots[4].from, edge(5))) {
-    const clarify = L("细化这个次序", "Clarify this order"),
+    const clarify = word("scenes.f03.scene.10"),
       name = measure(clarify, LABEL),
       left = 960 - (40 + 20 + name) / 2,
       a = arrive(t, projects);
     documentMark(left, 430, 40, 52, { alpha: a, rows: 2 });
     nameText(clarify, left + 60, 456, { align: "left", alpha: a, size: LABEL });
     refusedName(
-      L("授予豁免义务的权限", ["Authority to waive", "an obligation"]),
+      en ? wordLines("scenes.f03.scene.11") : word("scenes.f03.scene.11"),
       960,
       552,
       {
@@ -293,16 +269,13 @@ scenes["03"] = function (s, t) {
   }
   /* S5 a · 要豁免一项义务，必须在行动之前确立这项权限，并解决所有冲突。 */
   if (shot(t, shots[5].from, conflictWhen)) {
-    nameText(L("豁免一项义务", "Waive an obligation"), 960, 410, {
+    nameText(word("scenes.f03.scene.12"), 960, 410, {
       alpha: Math.max(arrive(t, waive), arrive(t, shots[5].from)),
       color: P.unknown,
       size: LABEL,
     });
     ruleRow(
-      L("在行动之前确立这项权限，并解决所有冲突", [
-        "Established, and any conflict",
-        "resolved, before acting",
-      ]),
+      en ? wordLines("scenes.f03.scene.13") : word("scenes.f03.scene.13"),
       960,
       500,
       arrive(t, establish),
@@ -313,8 +286,8 @@ scenes["03"] = function (s, t) {
   if (shot(t, conflictWhen, decideFirst)) {
     const whenEnd = at(s, "conflict-when", { end: true }),
       conflictAt = L(whenEnd - 0.5, conflictWhen),
-      rulesName = L("项目规则", "Project rules"),
-      conflictName = L("冲突", "A conflict"),
+      rulesName = word("scenes.f03.scene.14"),
+      conflictName = word("scenes.f03.scene.15"),
       rw = measure(rulesName, LABEL),
       cw = measure(conflictName, LABEL),
       gap = L(45, 14),
@@ -344,10 +317,7 @@ scenes["03"] = function (s, t) {
   /* S5 c · 必须讲明冲突和它的影响，交给有权的人决定。 */
   if (shot(t, decideFirst, edge(6)))
     ruleRow(
-      L("讲明冲突和它的影响，交给有权的人决定", [
-        "Go, with its impact,",
-        "to an authorized decision",
-      ]),
+      en ? wordLines("scenes.f03.scene.16") : word("scenes.f03.scene.16"),
       960,
       480,
       arrive(t, decideFirst),
@@ -355,9 +325,9 @@ scenes["03"] = function (s, t) {
     );
   /* S6 a · 智能体、工具或仓库里的文件：the agent, the tool and the file. */
   if (shot(t, shots[6].from, selfGrant)) {
-    const agentName = L("智能体", "Agent"),
-      toolName = L("工具", "Tool"),
-      fileName = L("文件", "File"),
+    const agentName = word("scenes.f03.scene.17"),
+      toolName = word("scenes.f03.scene.18"),
+      fileName = word("scenes.f03.scene.19"),
       aw = measure(agentName, LABEL),
       tw = measure(toolName, LABEL),
       fw = measure(fileName, LABEL),
@@ -389,14 +359,14 @@ scenes["03"] = function (s, t) {
   /* S6 b · 都不能给自己授予组织权限：the refusal. */
   if (shot(t, selfGrant, edge(7)))
     refusedName(
-      L("给自己授予组织权限", ["Grant organizational", "authority to itself"]),
+      en ? wordLines("scenes.f03.scene.20") : word("scenes.f03.scene.20"),
       960,
       480,
       { alpha: arrive(t, selfGrant), size: LABEL },
     );
   /* S7 · 专业判断，属于具备相关能力、又能接触事实的人；但专业能力本身，不授予决定或行动的权限。 */
-  const judgment = L("专业判断", "Professional judgment"),
-    authorityName = L("权限", "Authority"),
+  const judgment = word("scenes.f03.scene.21"),
+    authorityName = word("scenes.f03.scene.22"),
     jw = measure(judgment, LABEL),
     aw2 = measure(authorityName, LABEL),
     left = 960 - (154 + jw + 84 + 190 + aw2) / 2,

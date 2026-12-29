@@ -19,7 +19,7 @@ import { box, dot, labelSize, line, measure, stroke } from "filmkit/drawing/stro
 import { LEADING, nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, L, word, wordLines } from "../../wording.js";
 import { shot } from "../../timing/shots.js";
 import { periodTicks, questionBox } from "../f26/marks.js";
 import { ats } from "./parts.js";
@@ -72,13 +72,13 @@ export function secondShots(s, t, edge) {
         LETTERS.forEach((_, i) => has("l" + i) && letter(OWN, i, lead, "tiers"));
         if (has("other")) rails(OTHER, g * arrive(t, different));
         if (has("grade"))
-          nameText(L("成员本人的职级", "The member’s own grade"), (OWN.left + OWN.right) / 2, 742, {
+          nameText(word("scenes.f27.second.01"), (OWN.left + OWN.right) / 2, 742, {
             alpha: g * arrive(t, readAt, 0.25),
             size: NOTE,
           });
         if (has("perf"))
           nameText(
-            L("本职级预期的表现", ["The performance", "the grade expects"]),
+            en ? wordLines("scenes.f27.second.02") : word("scenes.f27.second.02"),
             OWN.right + 34,
             OWN.rows[2],
             { align: "left", alpha: g * arrive(t, b), size: NOTE },
@@ -86,27 +86,27 @@ export function secondShots(s, t, edge) {
         if (has("pass")) {
           const p = g * arrive(t, c);
           line(OWN.left - 16, passY, OWN.right + 16, passY, { color: P.ink, width: WEIGHT, alpha: p });
-          nameText(L("及格线", "The passing line"), OWN.right + 34, passY - 14, {
+          nameText(word("scenes.f27.second.03"), OWN.right + 34, passY - 14, {
             align: "left",
             alpha: p,
             size: NOTE,
           });
         }
         if (has("below"))
-          nameText(L("低于及格线", "Falls below it"), OWN.right + 34, OWN.rows[4] + 10, {
+          nameText(word("scenes.f27.second.04"), OWN.right + 34, OWN.rows[4] + 10, {
             align: "left",
             alpha: g * arrive(t, d),
             size: NOTE,
             color: P.unknown,
           });
         if (has("diff"))
-          nameText(L("不同职级的评定等级", "Tiers at different grades"), (OTHER.left + OTHER.right) / 2, 662, {
+          nameText(word("scenes.f27.second.05"), (OTHER.left + OTHER.right) / 2, 662, {
             alpha: g * arrive(t, different),
             size: NOTE,
           });
         if (has("compared")) {
           const k = g * arrive(t, compared),
-            from = OWN.right + 34 + measure(L("本职级预期的表现", "the grade expects"), NOTE) + 14;
+            from = OWN.right + 34 + measure(word("scenes.f27.second.06"), NOTE) + 14;
           link(from, OWN.rows[2], OTHER.left - 14, OTHER.rows[2], {
             width: WEIGHT,
             alpha: k,
@@ -114,7 +114,7 @@ export function secondShots(s, t, edge) {
             route: "hvh",
             mid: 1160,
           });
-          refusedName(L("相比较", "Compared"), 1186, 460, {
+          refusedName(word("scenes.f27.second.07"), 1186, 460, {
             align: "left",
             alpha: g * arrive(t, compared),
             size: NOTE,
@@ -160,21 +160,15 @@ export function secondShots(s, t, edge) {
       colY = 384,
       cond = [
         [
-          L(
-            ["任务涉及的本职级要求至少有一项", "没有被验收并使用的结果"],
-            ["A requirement the period’s assignments touched", "has no result that was accepted and used"],
-          ),
+          wordLines("scenes.f27.second.08"),
           requirement,
         ],
         [
-          L(
-            ["约定的改进期结束时", "仍有它列明的要求未达到"],
-            ["An agreed improvement period ended", "with a requirement it named still not met"],
-          ),
+          wordLines("scenes.f27.second.09"),
           improvement,
         ],
         [
-          L(["两次或更多次", "越过同一条底线"], ["Crossed the same non-negotiable", "boundary twice or more"]),
+          wordLines("scenes.f27.second.10"),
           crossed,
         ],
       ],
@@ -198,7 +192,7 @@ export function secondShots(s, t, edge) {
       if (!en) {
         line(420, 760, 1500, 760, { color: P.line, width: WEIGHT, alpha: p });
         periodTicks(760, 1160, 760, { alpha: p });
-        nameText(L("被评定的时期", "The period"), 960, 808, { alpha: p });
+        nameText(word("scenes.f27.second.11"), 960, 808, { alpha: p });
       }
       stroke(() => ctx.arc(COND_X[0], 330, 20, 0, Math.PI * 2), {
         color: P.ink,
@@ -252,7 +246,7 @@ export function secondShots(s, t, edge) {
         });
       else nameText("任一情形成立", D_TILE.x - 60, 626, { align: "right", alpha: w, size: NOTE });
       pileMark(D_TILE.x + L(10, 70), 228, 48, 36, 3, { alpha: o, color: P.ink });
-      nameText(L("其他记录", "The other records"), D_TILE.x + L(-6, 54), 240, {
+      nameText(word("scenes.f27.second.12"), D_TILE.x + L(-6, 54), 240, {
         align: "right",
         alpha: o,
         size: NOTE,
@@ -291,18 +285,18 @@ export function secondShots(s, t, edge) {
         rails(KIND, lead);
         LETTERS.forEach((_, i) => has("l" + i) && letter(KIND, i, lead, "tiers"));
         if (has("adjacent"))
-          nameText(L("相邻的评定等级之间", "Adjacent tiers"), (KIND.left + KIND.right) / 2, 702, {
+          nameText(word("scenes.f27.second.13"), (KIND.left + KIND.right) / 2, 702, {
             alpha: g * arrive(t, adjacent, 0.25),
             size: NOTE,
           });
         if (has("kindName"))
-          nameText(L("区别在性质", "Differ in kind"), L(edgeX, 1180), 330, {
-            align: L("left", "center"),
+          nameText(word("scenes.f27.second.14"), L(edgeX, 1180), 330, {
+            align: word("scenes.f24.second.14"),
             alpha: g * arrive(t, kind),
           });
         if (has("amount"))
-          refusedName(L("数量", "Amount"), L(edgeX, 1180), L(630, 590), {
-            align: L("left", "center"),
+          refusedName(word("scenes.f27.second.15"), L(edgeX, 1180), L(630, 590), {
+            align: word("scenes.f24.second.14"),
             alpha: g * arrive(t, amount),
             size: NOTE,
           });
@@ -364,10 +358,7 @@ export function secondShots(s, t, edge) {
   // muted ink.
   {
     const [within, everyReq, ownJudgment] = ats(s, ["within", "every-req", "own-judgment"]),
-      cName = L(
-        ["每项要求是否都有", "被验收并使用的结果"],
-        ["Every requirement has a result", "that was accepted and used"],
-      ),
+      cName = wordLines("scenes.f27.second.16"),
       g = shot(t, edge(7), edge(8));
     if (g > 0) {
       const lead = g * arrive(t, within),
@@ -375,7 +366,7 @@ export function secondShots(s, t, edge) {
         b = g * arrive(t, ownJudgment),
         cCur = t >= everyReq && t < ownJudgment,
         bCur = t >= ownJudgment;
-      nameText(L("在本职级之内", "Within the member’s grade"), 1060, ROW.c - L(104, 95), { alpha: lead });
+      nameText(word("scenes.f27.second.17"), 1060, ROW.c - L(104, 95), { alpha: lead });
       line(860, ROW.c - L(74, 49), 1260, ROW.c - L(74, 49), { color: P.ink, width: WEIGHT, alpha: lead });
       for (const [y, a] of [
         [ROW.c, c],
@@ -415,7 +406,7 @@ export function secondShots(s, t, edge) {
         personMark(x + 62, ROW.b - 6, { alpha: g * later(t, ownJudgment, 0.15 * i), size: 0.55 }),
       );
       nameText(
-        L("关键判断出自本人", ["The key judgment", "is the member’s own"]),
+        en ? wordLines("scenes.f27.second.18") : word("scenes.f27.second.18"),
         L(704, SLOT_X[0] - 116),
         ROW.b + L(46, 60),
         { align: "right", alpha: b, color: bCur ? P.ink : P.muted, size: NOTE, valign: "top", set: "rows" },

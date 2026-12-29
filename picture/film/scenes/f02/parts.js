@@ -14,7 +14,7 @@ import { box, stroke } from "filmkit/drawing/strokes.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, L, word } from "../../wording.js";
 import { ramp } from "filmkit/timing/easing.js";
 
 /* A failure card: the failing thing named on its word, what goes wrong under it on the next. Under 60,000 px², the
@@ -60,17 +60,17 @@ export function card(
 
 /* The nine functions: six columns along the value chain, three bands across them. */
 export const SIX = [
-  L("信息采集", "Information acquisition"),
-  L("开发生产", "Development and production"),
-  L("分析建模", "Analysis and modeling"),
-  L("数据科学", "Data science"),
-  L("平台工程", "Platform engineering"),
-  L("基础设施", "Infrastructure"),
+  word("scenes.f02.parts.01"),
+  word("scenes.f02.parts.02"),
+  word("scenes.f02.parts.03"),
+  word("scenes.f02.parts.04"),
+  word("scenes.f02.parts.05"),
+  word("scenes.f02.parts.06"),
 ];
 export const THREE = [
-  L("范式研究", "Paradigm research"),
-  L("产品治理", "Product governance"),
-  L("运营交付", "Operations and delivery"),
+  word("scenes.f02.parts.07"),
+  word("scenes.f02.parts.08"),
+  word("scenes.f02.parts.09"),
 ];
 export const GRID = {
     left: L(240, 100),
@@ -138,12 +138,12 @@ export function bands(alpha, wide, named, t, three, { set = null, nameColor = ()
 
 /* The work's six moves: six open arcs, the backtest at the loop's centre. */
 export const MOVES = [
-  ["frame", L("界定", "Framing")],
-  ["analyse", L("分析", "Analysis")],
-  ["decide", L("决定", "Decision")],
-  ["execute", L("执行", "Execution")],
-  ["verify", L("核验", "Verification")],
-  ["learn", L("学习", "Learning")],
+  ["frame", word("scenes.f02.parts.10")],
+  ["analyse", word("scenes.f02.parts.11")],
+  ["decide", word("scenes.f02.parts.12")],
+  ["execute", word("scenes.f02.parts.13")],
+  ["verify", word("scenes.f02.parts.14")],
+  ["learn", word("scenes.f02.parts.15")],
 ];
 export const RING = { x: 960, y: 500, r: 240 },
   angle = (i) => -Math.PI / 2 + (i * Math.PI) / 3;

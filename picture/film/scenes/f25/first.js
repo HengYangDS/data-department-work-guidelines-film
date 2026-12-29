@@ -25,7 +25,7 @@ import { box, labelSize, line, measure } from "filmkit/drawing/strokes.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, L, word, wordLines } from "../../wording.js";
 import { clamp } from "filmkit/timing/easing.js";
 import { voiceTime } from "filmkit/timing/pauses.js";
 import { shot } from "../../timing/shots.js";
@@ -57,10 +57,10 @@ export function firstShots(s, t, edge) {
       heads = [four, three, eight],
       musts = [leave, keep, null],
       joins1 = en ? [three] : [keep, saidAt(s, "keep", "各自的目的都必须保留")],
-      offs = L(["表述再流畅、付出再多、", "智能体的效率再高"], "Fluency, effort or Agent efficiency"),
-      offAt = saidAt(s, "eight", L("表述再流畅、", "Fluency, ")),
+      offs = en ? word("scenes.f25.first.01") : wordLines("scenes.f25.first.01"),
+      offAt = saidAt(s, "eight", word("scenes.f25.first.02")),
       off2At = en ? offAt : saidAt(s, "eight", "智能体的效率再高"),
-      crossAt = saidAt(s, "eight", L("抵消", "offset")),
+      crossAt = saidAt(s, "eight", word("scenes.f25.first.03")),
       names = en
         ? [["Four conditions"], ["Three periodic reviews"], ["Eight hard risks"]]
         : [["四种情形"], ["三类定期复盘", "各自的目的都必须保留"], ["八种风险"]],
@@ -73,7 +73,7 @@ export function firstShots(s, t, edge) {
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
           lead = g * arrive(t, page);
-        tile(L("实践与演进", "Practice and Evolution"), GROUP_X, PAGE_Y, 384, lead, {
+        tile(word("scenes.f25.first.04"), GROUP_X, PAGE_Y, 384, lead, {
           edge: P.authority,
           h: 96,
         });
@@ -187,16 +187,16 @@ export function firstShots(s, t, edge) {
           lead = g * arrive(t, signal);
         line(280, 560, 1640, 560, { color: P.line, width: WEIGHT, alpha: lead });
         if (has("sig")) box(SX - 12, 548, 24, 24, { fill: P.unknown, alpha: lead, radius: 4 });
-        if (has("sigName")) nameText(L("高风险的苗头", "High-risk signals"), SX, 610, { alpha: lead });
+        if (has("sigName")) nameText(word("scenes.f25.first.05"), SX, 610, { alpha: lead });
         if (has("obs"))
-          nameText(L("一经发现", "When observed"), SX, 656, {
+          nameText(word("scenes.f25.first.06"), SX, 656, {
             alpha: g * arrive(t, observed),
             size: NOTE,
             color: P.evidence,
           });
         if (has("esc")) {
           const e = g * arrive(t, escalated),
-            up = L("必须上报", "Must be escalated");
+            up = word("scenes.f25.first.07");
           link(SX - 8, 546, 900, 340, { route: "vh", color: P.authority, width: WEIGHT, alpha: e, draw: { t, at: escalated } });
           personMark(940, 340, { color: P.authority, alpha: e });
           force("must", 990, 340, 36, e);
@@ -205,13 +205,13 @@ export function firstShots(s, t, edge) {
         if (has("cal")) {
           const c = g * arrive(t, calendar);
           line(1360, 540, 1360, 580, { color: P.ink, width: WEIGHT, alpha: c });
-          nameText(L("日程", "A calendar"), 1360, 616, { alpha: c });
+          nameText(word("scenes.f25.first.08"), 1360, 616, { alpha: c });
         }
         if (has("delay")) {
           const d = g * arrive(t, delay);
           link(SX + 20, 546, 1360, 534, { route: "vhv", mid: 480, width: WEIGHT, alpha: d, draw: { t, at: delay }, end: false });
           cross(1140, 480, 26, { alpha: g * later(t, delay, 0.4), width: WEIGHT, color: P.ink });
-          nameText(L("耽误控制影响或作出决定", "Delay containment or a decision"), 1140, 434, {
+          nameText(word("scenes.f25.first.09"), 1140, 434, {
             alpha: d,
             size: NOTE,
             color: P.muted,
@@ -281,7 +281,7 @@ export function firstShots(s, t, edge) {
       tAt = threats.map(([, said]) => saidAt(s, "threatens", said)),
       curF = (i) => t >= fAt[i] && (i < 2 ? t < fAt[i + 1] : t < threatens),
       curT = (i) => t >= tAt[i] && (i < 3 ? t < tAt[i + 1] : t < twoSteps),
-      twoName = L("责任分两步", "Responsibility falls in two steps"),
+      twoName = word("scenes.f25.first.10"),
       tw = measure(twoName, LABEL),
       left = 960 - (tw + 24 + 48 + 16 + 48) / 2,
       draw = (g, keys) => {
@@ -357,24 +357,24 @@ export function firstShots(s, t, edge) {
       py = (FIRST.top + FIRST.bottom) / 2,
       aAt = soon(s, authority, discoverer),
       cAt = soon(s, contain, discoverer),
-      ownerName = en ? ["The responsible data", "or production owner"] : L("负责的数据或生产负责人", ""),
+      ownerName = en ? ["The responsible data", "or production owner"] : word("scenes.f25.first.11"),
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
           lead = g * arrive(t, first);
         if (has("step")) {
           stepMark(FIRST.step, FIRST.stepY, 1, lead);
-          nameText(L("第一步", "First"), FIRST.step + 40, FIRST.stepY, { align: "left", alpha: lead });
+          nameText(word("scenes.f25.first.12"), FIRST.step + 40, FIRST.stepY, { align: "left", alpha: lead });
         }
         if (has("disc")) {
           const p = g * arrive(t, discoverer);
           personMark(FIRST.person, py, { alpha: p });
           link(FIRST.person + 40, py, fl - 8, py, { width: WEIGHT, alpha: p, draw: { t, at: discoverer }, end: false });
-          nameText(L("发现的人", "Whoever discovers it"), FIRST.person, py + 70, { alpha: p });
+          nameText(word("scenes.f25.first.13"), FIRST.person, py + 70, { alpha: p });
         }
         if (has("auth")) {
           const a = g * arrive(t, aAt);
           boundaryFrame(fl, FIRST.top, fr, FIRST.bottom, { alpha: a });
-          nameText(L("现有权限内", "Within their existing authority"), fx, L(FIRST.top + 26, FIRST.top - 30), {
+          nameText(word("scenes.f25.first.14"), fx, L(FIRST.top + 26, FIRST.top - 30), {
             alpha: a,
             size: NOTE,
           });
@@ -385,12 +385,12 @@ export function firstShots(s, t, edge) {
             alpha: c,
             turn: clamp((voiceTime(t) - voiceTime(arriveAt(cAt))) / 3) * (Math.PI / 2),
           });
-          nameText(L("先控制影响", "Containment steps"), fx, py + L(66, 52), { alpha: c, size: NOTE });
+          nameText(word("scenes.f25.first.15"), fx, py + L(66, 52), { alpha: c, size: NOTE });
         }
         if (has("notify")) {
           const n = g * arrive(t, notify);
           link(fx, FIRST.bottom, fx, FIRST.owner - 40, { color: P.authority, width: WEIGHT, alpha: n, draw: { t, at: notify } });
-          nameText(L("通知", "Notifies"), fx + 24, (FIRST.bottom + FIRST.owner - 40) / 2, {
+          nameText(word("scenes.f25.first.16"), fx + 24, (FIRST.bottom + FIRST.owner - 40) / 2, {
             align: "left",
             alpha: n,
             size: NOTE,

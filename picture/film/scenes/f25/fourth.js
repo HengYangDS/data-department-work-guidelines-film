@@ -9,7 +9,7 @@ import { box, line, measure } from "filmkit/drawing/strokes.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, L } from "../../wording.js";
 import { at } from "../../timing/anchors.js";
 import { shot } from "../../timing/shots.js";
 import { ats } from "./parts.js";

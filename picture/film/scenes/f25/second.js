@@ -22,7 +22,7 @@ import { beats } from "../../naming/lists.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, L, word } from "../../wording.js";
 import { clamp } from "filmkit/timing/easing.js";
 import { voiceTime } from "filmkit/timing/pauses.js";
 import { shot } from "../../timing/shots.js";
@@ -46,20 +46,20 @@ export function secondShots(s, t, edge) {
           lead = g * arrive(t, second);
         if (has("step")) {
           stepMark(sx, sy, 2, lead);
-          nameText(L("第二步", "Second"), sx + 40, sy, { align: "left", alpha: lead });
+          nameText(word("scenes.f25.second.01"), sx + 40, sy, { align: "left", alpha: lead });
         }
         if (has("person")) {
           const p = g * arrive(t, affected);
           personMark(px, py, { alpha: p });
           nameText(
-            L("受影响工作的负责人", "The person responsible for the affected work"),
+            word("scenes.f25.second.02"),
             px,
             L(py + 70, py + 86),
             { alpha: p },
           );
         }
         if (has("task"))
-          nameText(L("任务负责人", "The task lead"), px, L(py + 114, py + 142), {
+          nameText(word("scenes.f25.second.03"), px, L(py + 114, py + 142), {
             alpha: g * arrive(t, leadAt),
             size: NOTE,
             color: P.muted,
@@ -71,7 +71,7 @@ export function secondShots(s, t, edge) {
             alpha: r,
             turn: clamp((voiceTime(t) - voiceTime(arriveAt(rAt))) / 3) * (Math.PI / 2),
           });
-          nameText(L("应对和后续", "The response and the follow-through"), gx, L(py - 74, py - 74), {
+          nameText(word("scenes.f25.second.04"), gx, L(py - 74, py - 74), {
             alpha: r,
             size: NOTE,
           });
@@ -123,14 +123,14 @@ export function secondShots(s, t, edge) {
         }
         if (has("pname"))
           nameText(
-            L("受影响工作的负责人", "The person responsible for the affected work"),
+            word("scenes.f25.second.02"),
             px,
             L(py + 70, py + 86),
             { alpha: p },
           );
         if (has("keep")) {
           force("must", rx - 24, ry - 40, 32, p);
-          nameText(L("必须保留", "Must preserve"), rx, ry - 40, { align: "left", alpha: p, size: NOTE });
+          nameText(word("scenes.f25.second.05"), rx, ry - 40, { align: "left", alpha: p, size: NOTE });
         }
         if (has("in") || has("ver") || has("imp") || has("vcor")) {
           inkRecord(rx, ry, 110, 140, { alpha: p, rows: 0 });
@@ -143,18 +143,18 @@ export function secondShots(s, t, edge) {
           );
         }
         if (has("in"))
-          nameText(L("输入", "The inputs"), rx + 130, ry + 48, { align: "left", alpha: g * arrive(t, inputs) });
+          nameText(word("scenes.f25.second.06"), rx + 130, ry + 48, { align: "left", alpha: g * arrive(t, inputs) });
         if (has("ver"))
-          nameText(L("版本", "Versions"), rx + 130, ry + 94, { align: "left", alpha: g * arrive(t, versions) });
+          nameText(word("scenes.f25.second.07"), rx + 130, ry + 94, { align: "left", alpha: g * arrive(t, versions) });
         if (has("imp"))
-          nameText(L("确定影响、", "To establish the impact"), rx, ry + 180, {
+          nameText(word("scenes.f25.second.08"), rx, ry + 180, {
             align: "left",
             alpha: g * arrive(t, impact),
             size: NOTE,
             color: P.muted,
           });
         if (has("vcor"))
-          nameText(L("核验修正所需", "and verify a correction"), rx, ry + 214, {
+          nameText(word("scenes.f25.second.09"), rx, ry + 214, {
             align: "left",
             alpha: g * arrive(t, verifyCorrection),
             size: NOTE,
@@ -165,11 +165,11 @@ export function secondShots(s, t, edge) {
             o = g * arrive(t, owner);
           link(px, py - 40, px, oy + 32, { color: P.authority, width: WEIGHT, alpha: e, draw: { t, at: escalateUp }, end: false });
           force("must", side, wy, 32, e);
-          nameText(L("必须上报", "Must escalate"), side + 24, wy, { align: "left", alpha: e, size: NOTE });
+          nameText(word("scenes.f25.second.10"), side + 24, wy, { align: "left", alpha: e, size: NOTE });
           personMark(px, oy, { color: P.authority, alpha: o });
         }
         if (has("own"))
-          nameText(L("决策负责人", "The decision owner"), px - 40, oy, {
+          nameText(word("scenes.f25.second.11"), px - 40, oy, {
             align: "right",
             alpha: g * arrive(t, owner),
           });
@@ -241,20 +241,20 @@ export function secondShots(s, t, edge) {
           line(cx, cy, cx, cy - 26, { color: ink, width: WEIGHT, alpha: 1 });
           line(cx, cy, cx + 22, cy, { color: ink, width: WEIGHT, alpha: 1 });
         }
-        if (has("urgName")) nameText(L("紧急", "Urgency"), cx - 60, cy, { align: "right", alpha: 1 });
+        if (has("urgName")) nameText(word("scenes.f25.second.12"), cx - 60, cy, { align: "right", alpha: 1 });
         if (has("ringM")) box(ux - 30, uy - 30, 60, 60, { stroke: P.unknown, width: WEIGHT, alpha: u, radius: 30 });
-        if (has("uncName")) nameText(L("不确定的结果", "An uncertain result"), ux, uy + 78, { alpha: u });
+        if (has("uncName")) nameText(word("scenes.f25.second.13"), ux, uy + 78, { alpha: u });
         if (has("ringM") || has("rel")) link(cx, cy + 44, ux, uy - 38, { route: "vh", mid: null, width: WEIGHT, alpha: u, end: false });
         if (has("rel")) {
           link(ux + 40, uy, 1072 + dx, uy, { width: WEIGHT, alpha: r, draw: { t, at: reliable } });
           cross(980 + dx, uy, 26, { alpha: g * later(t, reliable, 0.4), width: WEIGHT, color: P.ink });
-          tile(L("变得可靠", "Reliable"), 1200 + dx, uy, 240, r, { edge: P.ink });
+          tile(word("scenes.f25.second.14"), 1200 + dx, uy, 240, r, { edge: P.ink });
         }
         if (has("grant")) {
           link(cx + 44, cy, sx - 38, cy, { width: WEIGHT, alpha: gr, draw: { t, at: grants } });
           cross(1080 + dx, cy, 26, { alpha: g * later(t, grants, 0.4), width: WEIGHT, color: P.ink });
           sealMark(sx, cy, 30, { alpha: gr });
-          nameText(L("授予行动的权限", "Authority to act"), sx, cy + 64, { alpha: gr, color: P.authority });
+          nameText(word("scenes.f25.second.15"), sx, cy + 64, { alpha: gr, color: P.authority });
         }
       },
       shots = [

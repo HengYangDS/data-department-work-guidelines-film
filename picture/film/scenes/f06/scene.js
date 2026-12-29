@@ -24,7 +24,7 @@ import { illustrative } from "../../framing/chapters.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L } from "filmkit/timeline.js";
+import { L, word } from "../../wording.js";
 import { at } from "../../timing/anchors.js";
 import { clamp, ramp } from "filmkit/timing/easing.js";
 import { voiceTime } from "filmkit/timing/pauses.js";
@@ -79,7 +79,7 @@ function caseCard(t, alpha) {
 }
 function topRow(t, alpha, asked, asks, linkAt) {
   personMark(CASE_LEFT, 282, { alpha });
-  nameText(L("研究员", "The researcher"), CASE_LEFT, 342, { alpha });
+  nameText(word("scenes.f06.scene.01"), CASE_LEFT, 342, { alpha });
   if (asks > 0)
     link(CASE_LEFT + 40, 282, CASE_RIGHT - 40, 282, {
       width: WEIGHT,
@@ -87,13 +87,13 @@ function topRow(t, alpha, asked, asks, linkAt) {
       draw: { t, at: linkAt },
     });
   neededRing(CASE_MID, 282, { alpha: asked });
-  nameText(L("由谁决定", "Who decides"), CASE_MID, 328, {
+  nameText(word("scenes.f06.scene.02"), CASE_MID, 328, {
     color: P.evidence,
     alpha: asked,
     size: NOTE,
   });
   personMark(CASE_RIGHT, 282, { color: P.authority, alpha: asks });
-  nameText(L("研究负责人", "The head of research"), CASE_RIGHT, 342, {
+  nameText(word("scenes.f06.scene.03"), CASE_RIGHT, 342, {
     alpha: asks,
   });
 }
@@ -130,10 +130,10 @@ scenes["06"] = function (s, t) {
       "escalate",
     ]);
     const labels = [
-        L("对象或目标", "The subject or target"),
-        L("权限或决策负责人", "The authority or decision owner"),
-        L("关键事实", "The critical facts"),
-        L("后果", "The consequences"),
+        word("scenes.f06.scene.04"),
+        word("scenes.f06.scene.05"),
+        word("scenes.f06.scene.06"),
+        word("scenes.f06.scene.07"),
       ],
       [px, sx] = L([540, 1115], [440, 1100]),
       outY = 620 + LOW;
@@ -155,7 +155,7 @@ scenes["06"] = function (s, t) {
           i === cur ? P.ink : P.muted,
         ]),
       );
-      nameText(L("只要有一项不清楚", "Unclear"), 960, 552 + BOARD_DY, {
+      nameText(word("scenes.f06.scene.08"), 960, 552 + BOARD_DY, {
         color: P.evidence,
         alpha: open,
         size: NOTE,
@@ -169,7 +169,7 @@ scenes["06"] = function (s, t) {
       personMark(px, 520 + LOW, { alpha: who });
       agentMark(px + 76, 524 + LOW, { alpha: who });
       nameText(
-        L("成员和智能体", "Members and their Agents"),
+        word("scenes.f06.scene.09"),
         px + 120,
         524 + LOW,
         {
@@ -184,7 +184,7 @@ scenes["06"] = function (s, t) {
       const halted = g * arrive(t, stop);
       stopMark(sx, 524 + LOW, 26, { alpha: halted });
       nameText(
-        L("停下受影响的行动", "Stop the affected action"),
+        word("scenes.f06.scene.10"),
         sx + 44,
         524 + LOW,
         {
@@ -205,7 +205,7 @@ scenes["06"] = function (s, t) {
       });
       personMark(720, outY, { color: P.authority, alpha: asked });
       nameText(
-        L("请有权的人决定", "Ask an authorized person to decide"),
+        word("scenes.f06.scene.11"),
         760,
         outY,
         {
@@ -226,7 +226,7 @@ scenes["06"] = function (s, t) {
       });
       personMark(720, outY, { color: P.authority, alpha: g });
       nameText(
-        L("请有权的人决定", "Ask an authorized person to decide"),
+        word("scenes.f06.scene.11"),
         760,
         outY,
         {
@@ -241,7 +241,7 @@ scenes["06"] = function (s, t) {
         alpha: up,
         draw: { t, at: escalate },
       });
-      nameText(L("上报", "Escalate"), sx + 220, outY, {
+      nameText(word("scenes.f06.scene.12"), sx + 220, outY, {
         alpha: up,
         size: NOTE,
       });
@@ -263,8 +263,8 @@ scenes["06"] = function (s, t) {
       const lead =
         g * ramp(t, Math.max(L(result, researcher), result - 1.4) - 0.15, 0.4);
       caseCard(t, lead);
-      nameText(L("这项结果", "The result"), L(740, 1220) + CASE_DX, 512, {
-        align: L("right", "left"),
+      nameText(word("scenes.f06.scene.13"), L(740, 1220) + CASE_DX, 512, {
+        align: word("scenes.f06.scene.14"),
         alpha: g * arrive(t, result),
       });
       topRow(t, g * arrive(t, researcher), g * arrive(t, cannotSay), 0, head);
@@ -272,7 +272,7 @@ scenes["06"] = function (s, t) {
     g = shot(t, held, head);
     if (g > 0) {
       personMark(CASE_LEFT, 282, { alpha: g });
-      nameText(L("研究员", "The researcher"), CASE_LEFT, 342, { alpha: g });
+      nameText(word("scenes.f06.scene.01"), CASE_LEFT, 342, { alpha: g });
       const back = g * arrive(t, held),
         named = g * arrive(t, report);
       link(980 + CASE_DX, 596, 980 + CASE_DX, 694, {
@@ -281,7 +281,7 @@ scenes["06"] = function (s, t) {
         draw: { t, at: held },
       });
       stopMark(980 + CASE_DX, 645, 18, { alpha: back });
-      nameText(L("暂不把它写进", "Held back"), 1010 + CASE_DX, 645, {
+      nameText(word("scenes.f06.scene.15"), 1010 + CASE_DX, 645, {
         align: "left",
         color: P.muted,
         alpha: back,
@@ -289,7 +289,7 @@ scenes["06"] = function (s, t) {
       });
       documentMark(930 + CASE_DX, 702, 100, 124, { alpha: named, rows: 4 });
       nameText(
-        L("部门内部的研究报告", "Internal research report"),
+        word("scenes.f06.scene.16"),
         1050 + CASE_DX,
         764,
         {
@@ -331,13 +331,13 @@ scenes["06"] = function (s, t) {
         xs: STEP_X.slice(1),
         turn: clamp((voiceTime(t) - voiceTime(carry)) / 2.5) * (Math.PI / 4),
       });
-      nameText(L("受影响的这一步", "The affected step"), STEP_X[0], 594, {
+      nameText(word("scenes.f06.scene.17"), STEP_X[0], 594, {
         alpha: lead,
       });
-      nameText(L("经过授权的其他工作", "Other authorized work"), 1120, 404, {
+      nameText(word("scenes.f06.scene.18"), 1120, 404, {
         alpha: named,
       });
-      nameText(L("可以继续", "May continue"), 1120, 446, {
+      nameText(word("scenes.f06.scene.19"), 1120, 446, {
         color: P.muted,
         alpha: going,
         size: NOTE,

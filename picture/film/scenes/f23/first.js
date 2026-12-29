@@ -25,7 +25,7 @@ import { box, line, measure } from "filmkit/drawing/strokes.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { LABEL, P } from "../../palette.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, L, word, wordLines } from "../../wording.js";
 import { shot } from "../../timing/shots.js";
 import { at } from "../../timing/anchors.js";
 import { ats, ring } from "./parts.js";
@@ -51,7 +51,7 @@ export function firstShots(s, t, edge) {
         illustrative(lead);
         if (has("card")) {
           backtestCard(ASK.x - ASK.w / 2, ASK.card, ASK.w, ASK.h, { alpha: lead, name: 0, rise: 150 });
-          nameText(L("重新运行的回测", "The rerun"), ASK.x, ASK.card + ASK.h + 32, {
+          nameText(word("scenes.f23.first.01"), ASK.x, ASK.card + ASK.h + 32, {
             alpha: g * arrive(t, rerun),
           });
         }
@@ -63,14 +63,14 @@ export function firstShots(s, t, edge) {
             draw: { t, at: awaiting },
             end: false,
           });
-          tile(L("等待核验", "Awaiting verification"), ASK.x, ASK.card + ASK.h + 116, 360, state, {
+          tile(word("scenes.f23.first.02"), ASK.x, ASK.card + ASK.h + 116, 360, state, {
             edge: P.unknown,
           });
         }
         if (has("researcher")) {
           const r = g * arrive(t, researcher);
           personMark(ASK.x, ASK.person, { alpha: r });
-          nameText(L("研究员", "The researcher"), ASK.x, ASK.person + 64, { alpha: r });
+          nameText(word("scenes.f06.scene.01"), ASK.x, ASK.person + 64, { alpha: r });
         }
         if (has("deliv")) {
           const a = g * arrive(t, deliveries),
@@ -82,14 +82,14 @@ export function firstShots(s, t, edge) {
             end: false,
           });
           ring(ASK.x - 200, y, { alpha: a });
-          nameText(L("那段时间的交付", "The deliveries of that period"), ASK.x - 244, y - 18, {
+          nameText(word("scenes.f23.first.03"), ASK.x - 244, y - 18, {
             align: "right",
             alpha: a,
           });
           extensionTag(L(1400, 1580), ASK.person - 76, a);
         }
         if (has("notarch"))
-          nameText(L("没有存档", "were not archived"), ASK.x - 244, ASK.person + 22, {
+          nameText(word("scenes.f23.first.04"), ASK.x - 244, ASK.person + 22, {
             align: "right",
             alpha: g * arrive(t, notArchived),
             size: NOTE,
@@ -105,13 +105,13 @@ export function firstShots(s, t, edge) {
             end: false,
           });
           ring(ASK.x + 200, y, { alpha: a });
-          nameText(L("供应商的修订", "The vendor’s revision"), ASK.x + 244, y - 18, {
+          nameText(word("scenes.f23.first.05"), ASK.x + 244, y - 18, {
             align: "left",
             alpha: a,
           });
         }
         if (has("notdet"))
-          nameText(L("没有被及时发现", "was not detected in time"), ASK.x + 244, ASK.person + 22, {
+          nameText(word("scenes.f23.first.06"), ASK.x + 244, ASK.person + 22, {
             align: "left",
             alpha: g * arrive(t, notDetected),
             size: NOTE,
@@ -149,11 +149,8 @@ export function firstShots(s, t, edge) {
       h = 64,
       fl = 960 - w / 2,
       fr = 960 + w / 2,
-      kinds = L(
-        "事故、异常、延迟、质量问题或反复的争议",
-        "An incident, anomaly, delay, quality problem or recurring dispute",
-      ),
-      mustName = L("必须既讲", "Must be explained"),
+      kinds = word("scenes.f23.first.07"),
+      mustName = word("scenes.f23.first.08"),
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
           lead = g * arrive(t, failure);
@@ -196,7 +193,7 @@ export function firstShots(s, t, edge) {
             draw: { t, at: directCause },
             end: false,
           });
-          nameText(L("直接原因", "The direct cause"), WHY.left, WHY.bar + 56, { alpha: a });
+          nameText(word("scenes.f23.first.09"), WHY.left, WHY.bar + 56, { alpha: a });
         }
         if (has("sys1") || has("sys2")) {
           const b = g * arrive(t, systemGap),
@@ -207,7 +204,7 @@ export function firstShots(s, t, edge) {
             draw: { t, at: systemGap },
             end: false,
           });
-          nameText(L("现有体系", "The existing system"), WHY.right, WHY.bar + 56, {
+          nameText(word("scenes.f23.first.10"), WHY.right, WHY.bar + 56, {
             alpha: b,
           });
           builtLabel(
@@ -216,7 +213,7 @@ export function firstShots(s, t, edge) {
               ? both
                 ? ["did not prevent", "or detect it in time"]
                 : ["did not prevent"]
-              : [L("没能及时防止或发现", "")],
+              : [word("scenes.f23.first.11")],
             en ? (both ? [systemGap, cut2] : [systemGap]) : [systemGap],
             WHY.right,
             WHY.bar + L(96, 110),
@@ -229,9 +226,9 @@ export function firstShots(s, t, edge) {
               ? g * arrive(t, explainEnd)
               : g * arrive(t, inGuidelines),
             pr = en ? fl - 8 : fl - 30,
-            guide = L("见原文", "Analysis and Decisions");
+            guide = word("scenes.f23.first.12");
           nameText(
-            L("保留症状、复现和复查的要求", "What to preserve, reproduce and recheck"),
+            word("scenes.f23.first.13"),
             pr,
             WHY.fy - 6,
             { align: "right", valign: "bottom", alpha: pv, size: NOTE, color: P.muted },
@@ -283,7 +280,7 @@ export function firstShots(s, t, edge) {
           box(WHY.left, WHY.bar - WEIGHT / 2, WHY.right - WHY.left, WEIGHT, { fill: P.line, alpha: 1, radius: 0 });
         if (has("direct")) {
           link(WHY.left, WHY.bar, WHY.left, WHY.bar + 26, { width: WEIGHT, alpha: 1, end: false });
-          nameText(L("直接原因", "The direct cause"), WHY.left, WHY.bar + 56, { alpha: 1 });
+          nameText(word("scenes.f23.first.09"), WHY.left, WHY.bar + 56, { alpha: 1 });
         }
         if (has("changed")) {
           const c = g * arrive(t, en ? saidAt(s, "changed", "values") : changed);
@@ -301,7 +298,7 @@ export function firstShots(s, t, edge) {
             alpha: g * later(t, changed, 0.6),
           });
           nameText(
-            L("供应商改动了历史数值", ["The vendor’s change", "to historical values"]),
+            en ? wordLines("scenes.f23.first.14") : word("scenes.f23.first.14"),
             WHY.left,
             WHY.bar + L(238, 246),
             { alpha: c },
@@ -315,7 +312,7 @@ export function firstShots(s, t, edge) {
             draw: { t, at: systemGap },
             end: false,
           });
-          nameText(L("现有体系", "The existing system"), WHY.right, WHY.bar + 56, {
+          nameText(word("scenes.f23.first.10"), WHY.right, WHY.bar + 56, {
             alpha: sys,
           });
           builtLabel(
@@ -324,7 +321,7 @@ export function firstShots(s, t, edge) {
               ? both
                 ? ["did not prevent it", "or notice it in time"]
                 : ["did not prevent it"]
-              : [L("没能及时防止或发现", "")],
+              : [word("scenes.f23.first.11")],
             en
               ? both
                 ? [systemGap, missed]
@@ -349,13 +346,13 @@ export function firstShots(s, t, edge) {
           line(xs[0], WHY.gap, xs[0], WHY.gap + 22, { color: P.line, width: WEIGHT, alpha: d2 });
           documentMark(xs[0] - 38, WHY.gap + 32, 52, 66, { alpha: d2, rows: 2 });
           documentMark(xs[0] - 14, WHY.gap + 24, 52, 66, { alpha: d2, rows: 2 });
-          nameText(L("那段时间的交付", "That period’s deliveries"), xs[0], WHY.name, {
+          nameText(word("scenes.f23.first.15"), xs[0], WHY.name, {
             alpha: d2,
             valign: "top",
           });
           line(xs[1], WHY.gap, xs[1], WHY.gap + 30, { color: P.line, width: WEIGHT, alpha: r });
           ring(xs[1], WHY.gap + 56, { alpha: r });
-          nameText(L("存档", "Archive"), xs[1], WHY.name, { alpha: r, valign: "top" });
+          nameText(word("scenes.f23.first.16"), xs[1], WHY.name, { alpha: r, valign: "top" });
           extensionTag(1290, WHY.gap - 40, d2);
         }
         if (has("deliv") || has("check"))
@@ -368,10 +365,10 @@ export function firstShots(s, t, edge) {
           const k = g * arrive(t, noCheck);
           line(xs[2], WHY.gap, xs[2], WHY.gap + 30, { color: P.line, width: WEIGHT, alpha: k });
           ring(xs[2], WHY.gap + 56, { alpha: k });
-          nameText(L("检查", "Check"), xs[2], WHY.name, { alpha: k, valign: "top" });
+          nameText(word("scenes.f23.first.17"), xs[2], WHY.name, { alpha: k, valign: "top" });
         }
         if (has("flag"))
-          nameText(L("历史数值被改动时提示", "flagged a change to history"), xs[2], WHY.name + L(56, 72), {
+          nameText(word("scenes.f23.first.18"), xs[2], WHY.name + L(56, 72), {
             valign: "top",
             alpha: g * later(t, noCheck, 0.5),
             size: NOTE,

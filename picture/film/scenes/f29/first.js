@@ -17,7 +17,7 @@ import { illustrative } from "../../framing/chapters.js";
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { L } from "filmkit/timeline.js";
+import { L, word } from "../../wording.js";
 import { shot } from "../../timing/shots.js";
 import { turning } from "../f26/marks.js";
 import { acceptedInk, ats } from "./parts.js";
@@ -34,7 +34,7 @@ export function firstShots(s, t, edge) {
       illustrative(lead);
       acceptedInk(CARD.x, CARD.y, CARD.w, CARD.h, lead);
       extensionTag(CARD.x + CARD.w, CARD.y - 46, lead);
-      nameText(L("这份回测", "The backtest"), 960, 690, { alpha: lead });
+      nameText(word("scenes.f29.first.01"), 960, 690, { alpha: lead });
     }
   }
 
@@ -46,7 +46,7 @@ export function firstShots(s, t, edge) {
       RES = L(330, 310),
       JUD = L(960, 760),
       SYS = L(1540, 1350),
-      resolveName = L("解决问题", "Resolve the problem"),
+      resolveName = word("scenes.f29.first.02"),
       draw = (g, keys) => {
         const has = (k) => keys.includes(k),
           sh = g * Math.max(arrive(t, should), arrive(t, edge(1))),
@@ -63,7 +63,7 @@ export function firstShots(s, t, edge) {
           line(JUD - 50, 470, JUD - 15, 470, { color: P.ink, width: WEIGHT, alpha: j });
           line(JUD - 11, 470, JUD + 11, 470, { color: P.muted, width: WEIGHT, alpha: j });
           line(JUD + 15, 470, JUD + 50, 470, { color: P.ink, width: WEIGHT, alpha: j });
-          nameText(L("检验判断及其限度", "The judgment and its limits"), JUD, 528, {
+          nameText(word("scenes.f29.first.03"), JUD, 528, {
             alpha: j,
             size: NOTE,
             valign: "top",
@@ -75,10 +75,7 @@ export function firstShots(s, t, edge) {
           line(SYS + 18, 416, SYS + 18, 462, { color: P.ink, width: WEIGHT, alpha: m });
           box(SYS + 18, 416, 26, 18, { fill: P.ink, alpha: m, radius: 2 });
           nameText(
-            L(
-              "让工作体系下次更能发现或应对同类情况",
-              "Leave the system better able to recognize or handle the next occurrence",
-            ),
+            word("scenes.f29.first.04"),
             SYS,
             L(528, 584),
             { alpha: m, size: NOTE, valign: "top" },

@@ -15,7 +15,7 @@ import {
 import { link } from "../../drawing/links.js";
 import { check } from "../../drawing/symbols.js";
 import { nameText } from "../../naming/names.js";
-import { L, en } from "filmkit/timeline.js";
+import { en, L, word } from "../../wording.js";
 import { cue } from "../../timing/cues.js";
 import { shot } from "../../timing/shots.js";
 import { ats } from "./parts.js";
@@ -44,17 +44,17 @@ export function secondShots(s, t, edge) {
         if (has("output")) {
           documentMark(X - 35, 305 + DY, 70, 90, { alpha: lead, rows: 3 });
           check(X - 57, 300 + DY, 26, { alpha: lead, draw: { t, at: output }, width: WEIGHT });
-          nameText(L("检查过的输出", "Checked output"), RIGHT, 350 + DY, { align: "left", alpha: lead });
+          nameText(word("scenes.f20.second.01"), RIGHT, 350 + DY, { align: "left", alpha: lead });
         }
         if (has("source")) {
           const src = g * arrive(t, srcAt);
           recordMark(X - 40, 430 + DY, 80, 100, { alpha: src, rows: 3 });
-          nameText(L("来源和限度", "Its source and limits"), LEFT, 480 + DY, { align: "right", alpha: src });
+          nameText(word("scenes.f20.second.02"), LEFT, 480 + DY, { align: "right", alpha: src });
         }
         if (has("system")) {
           const sys = g * arrive(t, sysAt);
           tableMark(X - 50, 570 + DY, 100, 80, { alpha: sys, rows: 3, cols: 3 });
-          nameText(L("这项工作的权威系统", "That work’s authoritative system"), RIGHT, 610 + DY, {
+          nameText(word("scenes.f20.second.03"), RIGHT, 610 + DY, {
             align: "left",
             alpha: sys,
           });
@@ -64,7 +64,7 @@ export function secondShots(s, t, edge) {
             solid = later(t, Math.max(source, entered), 0.25);
           neededRing(X, 730 + DY, { alpha: ring * (1 - solid), r: 30 });
           factMark(X, 730 + DY, { alpha: ring * solid });
-          nameText(L("长期作为团队的事实", "A durable team fact"), LEFT, 730 + DY, {
+          nameText(word("scenes.f20.second.04"), LEFT, 730 + DY, {
             align: "right",
             alpha: ring,
           });
