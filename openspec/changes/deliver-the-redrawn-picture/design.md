@@ -105,6 +105,23 @@ layout; adopting another engine release; the ETHOS pin; the narration text, cast
    film whose designed chapter pause is shorter than `chapter_hold + 1.35 s`; the release is
    expected to be 0.56.0. Both scripts' `voice_performance.designed_pauses.chapter` must then be
    at least 2.35 s (zh 2.0 now, limit 4.5; en 1.8 now, limit 9.0).
+   **Adopted 2026-12-29.** filmkit released 0.56.0 carrying `hold-the-chapter-card-readable`; this
+   lane moved its pin (commit `394616b`: `pyproject.toml`, `uv.lock`, `NOTICE`,
+   `package-lock.json` and `.config/mise/*`) and adopted 0.55.0's picture breaking change in the
+   same move: each edition's words and caption size now stand in `content/<code>/picture.json`,
+   `picture/film/wording.js` reads them, and 72 picture modules were rewritten mechanically
+   (commit `e31c172`; no drawn text changed). Both scripts' designed chapter pause is 2.4 s,
+   `[picture] chapter_hold` is 1.0 s, `filmkit check`'s chapter-pause gate passes, and the cards
+   stand at full opacity for 1.03–1.10 s on the round-2 media. The retimed assembly required two
+   picture fixes: zh scene 07's high-risk pair cuts on its own word again (commit `61c701f`,
+   closing a faint mark at 353.73 s) and the release line keeps a legible name within the seat
+   check's reach (commit `13ad16e`, closing a line that waited 0.97 s for its name at 839.97 s in
+   the en edition). All gates re-ran on the new pin: the light chain, check-picture for both
+   editions (tickets `01798538808164904000`, `01798539045173543000`,
+   `01798540800589603000`, `01798542735254897000`), geometry-check with no finding, and
+   `filmkit verify` (17,868 hashed, 0 refusals). Review round 2 then qualified both editions: zh
+   96.0 and en 98.0, every dimension at 96 or more, each of 信, 达 and 雅 passing, and no material
+   or minor finding.
 
 ## Risks / Trade-offs
 

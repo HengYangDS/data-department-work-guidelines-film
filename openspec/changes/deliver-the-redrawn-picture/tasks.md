@@ -1,6 +1,6 @@
 # Tasks: deliver the redrawn picture
 
-## 1. Build on filmkit 0.53.0
+## 1. Build on filmkit 0.56.0
 
 - [x] 1.1 `content/source-manifest.json` names commit `0e8b96e30bff7219e57fc9e31cbaf677d24c8508`
       (the rewritten-history counterpart of `019e53b92b…`) with the nine member digests unchanged;
@@ -29,7 +29,12 @@
       check-picture 4971; render-picture 15526; render-picture-uncaptioned 30598; qualify-renderer
       40798; compare-pictures 46197; package-film 47417; scan-film 51555; validate-picture and its
       uncaptioned pair ran light and passed; `filmkit verify` pass, 17,718 hashed, 0 refusals;
-      `filmkit plan` reports no node not fresh.)
+      `filmkit plan` reports no node not fresh.) (2026-12-29 on the filmkit 0.56.0 pin, commit
+      `13ad16e`: check-picture tickets `01798538808164904000` (both editions pass),
+      render-picture `01798539045173543000`, render-picture-uncaptioned `01798540800589603000`,
+      qualify-renderer and package-film and scan-film `01798542735254897000` (all exit 0);
+      validate-picture, validate-picture-uncaptioned and compare-pictures ran light and passed;
+      `filmkit verify` pass, 17,868 hashed, 0 refusals.)
 - [x] 1.6 The 13 `faint_during_speech` spots the geometry-check reported are fixed in the picture
       sources' shot timing only (owner approved 2026-12-28 14:31; design Decision 7). Done when
       geometry-check reports 0 findings in both editions and check-picture passes. (2026-12-28:
@@ -51,14 +56,23 @@
       (commit `c6c4c6c`), scene 02's en name "Use the guidelines", re-narrated on ticket 19096,
       cast in `4eeef85`, `VERSION` 2.2.0 in `f879418`; check-picture ticket 91641 exit 0, zh 52291
       and en 49261 frames pass; the heavy stages and the chapter-card hold await the filmkit
-      release.)
+      release.) (2026-12-29: filmkit 0.56.0 released and adopted in `394616b`; 0.55.0's picture
+      breaking change adopted with each edition's words in `content/<code>/picture.json`
+      (`e31c172`); both scripts' designed chapter pause 2.4 s and `[picture] chapter_hold` 1.0 s;
+      zh scene 07's pair cut on its own word (`61c701f`); the release line's name kept in the seat
+      check's reach (`13ad16e`); light chain fresh, check-picture both editions pass, geometry-check
+      0 findings, cards measured at full opacity for 1.03–1.10 s on the new trace.)
 
 ## 2. Review
 
-- [ ] 2.1 `filmkit review prepare` writes a round for the rebuilt media; reviewers on Opus score
+- [x] 2.1 `filmkit review prepare` writes a round for the rebuilt media; reviewers on Opus score
       both editions against the declared dimensions and levels; `filmkit review record` qualifies.
       Done when every dimension is at least 95, the mean at least 95, every level passes and no
-      material finding remains.
+      material finding remains. (2026-12-29: round 2 prepared with the repairs and a disposition
+      for each of round 1's 46 findings; two Opus 5.6 reviewers judged the round-2 media
+      independently; zh scored 96.0 and en 98.0, every dimension at 96 or more, all of 信, 达, 雅
+      passing, no material or minor finding (14 zh and 10 en notes); `filmkit review record`
+      qualified on the dry run and the record, exit 0.)
 
 ## 3. Delivery and release record
 

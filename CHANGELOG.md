@@ -4,8 +4,33 @@ All notable changes to the DDWG introduction films and their build are recorded 
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-29
+
 ### Changed
 
+- **The redrawn picture is delivered as v2.2.0** (OpenSpec Change
+  `deliver-the-redrawn-picture`). Both editions are rebuilt on the picture redrawn shot by shot in
+  `dev` (`redraw-the-picture-shot-by-shot`), restated from the landed takes with no new synthesis
+  and rendered again, and `filmkit verify` passes every node. The independent review round 2 scored
+  the Chinese edition 96.0 and the English edition 98.0, with every one of the
+  twelve dimensions at 96 or more in both editions, each of 信, 达 and 雅
+  passing, and no material or minor finding. Its 14 Chinese notes and 10 English notes are listed in the
+  published review records. The review scores the audio from automated evidence; human listening
+  is a separate acceptance.
+- **Chapter cards hold across the chapter pause** (OpenSpec Change
+  `deliver-the-redrawn-picture`). filmkit 0.56.0 adds `[picture] chapter_hold`, declared 1.0 s;
+  the designed chapter pause is 2.4 s in both editions (raised from 1.8 s en and 2.0 s zh), each
+  card stands at full opacity for 1.03–1.10 s on the media, and the first shot starts 0.1 s after
+  the card starts leaving.
+- **The picture sources read each edition's words from its own declaration** (OpenSpec Change
+  `deliver-the-redrawn-picture`). `content/<code>/picture.json` holds each edition's picture words
+  and caption size and `picture/film/wording.js` reads them; the drawn text is unchanged.
+- **The engine pin moves to filmkit 0.56.0** (OpenSpec Change
+  `deliver-the-redrawn-picture`). The ten runtime packages move to the versions 0.56.0 was
+  released on (transformers 5.27.1, mlx and mlx-metal 0.33.0, huggingface-hub 2.8.0, typer 0.29.5
+  and their companions in `pyproject.toml`), `puppeteer-core` moves to 26.3.0 with
+  `@puppeteer/browsers` 3.3.3, and Vale to 3.33.1, the version the engine's register states;
+  `NOTICE` and `uv.lock` follow.
 - **The guidelines source pin moves to the rewritten history** (OpenSpec Change
   `deliver-the-redrawn-picture`). `content/source-manifest.json` names commit
   `0e8b96e3…` instead of `019e53b92b…`; the nine documents the films explain are byte-identical
@@ -289,7 +314,8 @@ All notable changes to the DDWG introduction films and their build are recorded 
 - ETHOS governance, with its portable proof projected into GitHub Actions.
 - The MIT License for the code and CC BY 4.0 for the films' content, with the third-party notices and the narrator's provenance in `NOTICE`.
 
-[Unreleased]: https://github.com/HengYangDS/data-department-work-guidelines-film/compare/v2.1.0...HEAD
+[Unreleased]: https://github.com/HengYangDS/data-department-work-guidelines-film/compare/v2.2.0...HEAD
+[2.2.0]: https://github.com/HengYangDS/data-department-work-guidelines-film/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/HengYangDS/data-department-work-guidelines-film/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/HengYangDS/data-department-work-guidelines-film/compare/v1.3.1...v2.0.0
 [1.3.1]: https://github.com/HengYangDS/data-department-work-guidelines-film/releases/tag/v1.3.1
