@@ -99,7 +99,12 @@ layout; adopting another engine release; the ETHOS pin; the narration text, cast
    makes the hold an explicit quantity and the editions may also lengthen
    `voice_performance.designed_pauses.chapter` (about 2.5 s; the films are 1743.0 s and 1642.0 s
    against the 1800 s cap, so both fit). The pin stays at 0.53.0 until filmkit names the version
-   and the declaration values.
+   and the declaration values. filmkit's Change `hold-the-chapter-card-readable` (commit 80d11b91)
+   adds a film declaration `[picture] chapter_hold` (seconds, default 1.0, range 0.2–5), starts
+   the first shot 0.1 s after the card begins to leave, and asks `filmkit check` to refuse a
+   film whose designed chapter pause is shorter than `chapter_hold + 1.35 s`; the release is
+   expected to be 0.56.0. Both scripts' `voice_performance.designed_pauses.chapter` must then be
+   at least 2.35 s (zh 2.0 now, limit 4.5; en 1.8 now, limit 9.0).
 
 ## Risks / Trade-offs
 
