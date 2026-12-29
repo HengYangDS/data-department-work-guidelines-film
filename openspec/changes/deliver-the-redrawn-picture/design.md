@@ -121,7 +121,16 @@ layout; adopting another engine release; the ETHOS pin; the narration text, cast
    `01798540800589603000`, `01798542735254897000`), geometry-check with no finding, and
    `filmkit verify` (17,868 hashed, 0 refusals). Review round 2 then qualified both editions: zh
    96.0 and en 98.0, every dimension at 96 or more, each of 信, 达 and 雅 passing, and no material
-   or minor finding.
+   or minor finding. The full proof's `native-static` gate then reported three `no-unused-vars`
+   left by the words migration; commit `c38a2d2` removed them (the unused `L` import in scene 07,
+   the unused `grid` helper in scene 09, `LIST_PITCH` in scene 13) with no drawn mark changed.
+   The rebuild after that fix (tickets `01798550437173685000`, `01798552956245888000`,
+   `01798555021541063000`) produced films byte-identical to the round-2 media, so `filmkit
+review record` re-recorded round 2 against the rebuilt stages and the current composition
+   (zh 96.0, en 98.0) and `filmkit verify` and `verify --release` accept it. The release record
+   had held no picture floor since 2.0.0; commit `19254df` restored the 45.0 dB floor for each of
+   the eight films that the v1.0.0 calibration set and README states, and `filmkit verify
+--release` passed with 17,868 hashed and 0 refusals.
 
 ## Risks / Trade-offs
 

@@ -61,7 +61,12 @@
       (`e31c172`); both scripts' designed chapter pause 2.4 s and `[picture] chapter_hold` 1.0 s;
       zh scene 07's pair cut on its own word (`61c701f`); the release line's name kept in the seat
       check's reach (`13ad16e`); light chain fresh, check-picture both editions pass, geometry-check
-      0 findings, cards measured at full opacity for 1.03–1.10 s on the new trace.)
+      0 findings, cards measured at full opacity for 1.03–1.10 s on the new trace.) (2026-12-29
+      after the dead-code fix `c38a2d2`: check-picture and render-picture ticket
+      `01798550437173685000`; render-picture-uncaptioned ticket `01798552956245888000`;
+      qualify-renderer, package-film and scan-film ticket `01798555021541063000`; validate-picture,
+      validate-picture-uncaptioned and compare-pictures ran light and passed; `filmkit verify`
+      pass, 17,868 hashed, 0 refusals; `filmkit plan` reports no node not fresh.)
 
 ## 2. Review
 
@@ -72,7 +77,10 @@
       for each of round 1's 46 findings; two Opus 5.6 reviewers judged the round-2 media
       independently; zh scored 96.0 and en 98.0, every dimension at 96 or more, all of 信, 达, 雅
       passing, no material or minor finding (14 zh and 10 en notes); `filmkit review record`
-      qualified on the dry run and the record, exit 0.)
+      qualified on the dry run and the record, exit 0. After the dead-code fix `c38a2d2` the
+      rebuilt films were byte-identical to the round-2 media; `filmkit review record` was run
+      again on the round-2 directory and binds the rebuilt stages and composition `22dcb588…`
+      with the same scores, zh 96.0 and en 98.0.)
 
 ## 3. Delivery and release record
 
@@ -90,7 +98,10 @@
       pass, 25 members, all match, the replaced folder kept under
       `build/artifacts/delivery/predecessors/`; release ok, version 2.2.0 replacing 2.1.0,
       `content/release.json` written from the delivered build; `shasum -a 256 -c SHA256SUMS`
-      reads OK on every staged asset.)
+      reads OK on every staged asset.) (2026-12-29 after the dead-code fix `c38a2d2`: `filmkit deliver` ok, 25
+      members all match; `filmkit release --replace` restaged 21 assets and restored the 45.0 dB
+      floor of each film, `shasum -a 256 -c SHA256SUMS` OK; `filmkit verify --release` pass,
+      17,868 hashed, 0 refusals.)
 
 ## Workflow follow-up
 
