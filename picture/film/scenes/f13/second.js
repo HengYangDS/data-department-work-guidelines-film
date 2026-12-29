@@ -396,7 +396,6 @@ export function secondShots(s, t, edge) {
   // lists arrive on a pace and all stand to the segment's end.
   {
     const LIST_X = [636, 816, 996, 1176, 1356],
-      LIST_PITCH = 355,
       ROWS = [6, 6, 5, 5, 7],
       y0 = 480,
       LISTS = L(

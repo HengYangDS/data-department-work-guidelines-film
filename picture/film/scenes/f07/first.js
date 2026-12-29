@@ -10,7 +10,7 @@ import {
 import { nameText } from "../../naming/names.js";
 import { NOTE } from "filmkit/naming/names.js";
 import { P } from "../../palette.js";
-import { en, L, word, wordLines } from "../../wording.js";
+import { en, word, wordLines } from "../../wording.js";
 import { at, partTimes } from "../../timing/anchors.js";
 import { ramp } from "filmkit/timing/easing.js";
 import { shot } from "../../timing/shots.js";

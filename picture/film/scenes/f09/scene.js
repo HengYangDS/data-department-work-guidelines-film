@@ -34,20 +34,6 @@ const ats = (s, names) => names.map((v) => at(s, v));
 const widest = (v, size = LABEL) =>
   Math.max(...[v].flat().map((x) => measure(x, size)));
 
-/* S1: the four groups of questions, two by two between rails; the items are shown two or three at a time. */
-function grid(t, g) {
-  rails(240, 1680, 340, 790, g);
-  stroke(
-    () => {
-      ctx.moveTo(960, 340);
-      ctx.lineTo(960, 790);
-      ctx.moveTo(240, 574);
-      ctx.lineTo(1680, 574);
-    },
-    { color: P.line, width: WEIGHT, alpha: g },
-  );
-}
-
 /* S3: the case's decision and its deadline. */
 const CARD_X = L(585, 553),
   DECISION = { x: L(1185, 1273), y: 397, w: L(400, 640) },
