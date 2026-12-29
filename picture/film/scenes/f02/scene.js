@@ -412,7 +412,7 @@ scenes["02"] = function (s, t) {
       question = at(s, "question");
     let g = shot(t, edge(8), W[0]);
     if (g > 0) {
-      nameText(L("使用指南", "The guidelines are used"), 960, 690, {
+      nameText(L("使用指南", "Use the guidelines"), 960, 690, {
         alpha: g * arrive(t, at(s, "use")),
       });
       const text = L("手头的工作问题", "The work question at hand"),

@@ -158,6 +158,12 @@
     },
     "17": {
       "groups": {
+        "3": {
+          "seed": 91803,
+          "text_sha256": "d98b6ab16a0317e5815f42abe0dd996fdf9942d34cf5eda73d62abd127f76fa0",
+          "spoken_sha256": "d98b6ab16a0317e5815f42abe0dd996fdf9942d34cf5eda73d62abd127f76fa0",
+          "tempo": 0.92
+        },
         "4": {
           "seed": 91803,
           "text_sha256": "099efe098934d82579cc9e03fb0d54def6153bcb846aa75dc673c3a75eac2275",
@@ -168,17 +174,6 @@
           "seed": 107641,
           "text_sha256": "abb04ecd1a9a0ea6bf021a00b8d271f901eaf5b89d72215dd7ef10baf3cfe4aa",
           "spoken_sha256": "abb04ecd1a9a0ea6bf021a00b8d271f901eaf5b89d72215dd7ef10baf3cfe4aa"
-        },
-        "7": {
-          "seed": 107641,
-          "text_sha256": "f936ea52e9ca31ea1c1e851b8cb3f92a9f485067fbee40c8621cd3474cca8886",
-          "spoken_sha256": "f936ea52e9ca31ea1c1e851b8cb3f92a9f485067fbee40c8621cd3474cca8886"
-        },
-        "3": {
-          "seed": 91803,
-          "text_sha256": "d98b6ab16a0317e5815f42abe0dd996fdf9942d34cf5eda73d62abd127f76fa0",
-          "spoken_sha256": "d98b6ab16a0317e5815f42abe0dd996fdf9942d34cf5eda73d62abd127f76fa0",
-          "tempo": 0.92
         }
       }
     },

@@ -78,6 +78,21 @@ layout; adopting another engine release; the ETHOS pin; the narration text, cast
    dimming the others; a list longer than a frame's names hold is cut at a thought boundary into
    stages that each leave whole; each list's names declare `set`, so filmkit's list gate measures
    them. No script, voice, mark or name changes.
+9. **Round 1's two remaining blockers: the en wording of 02.9.1 and 17.7.1, and the chapter-card hold
+   (owner approved 2026-12-29, "1").** Round 1 qualified neither edition: en failed 雅 with two minor
+   wording findings (EN-03: "are used from" is not a collocation; EN-04: the gapped "should be") and
+   zh scored 达 92 from M01, chapter cards standing at full contrast only 0.33–0.37 s on eight of ten
+   chapter starts. (a) `content/en/film-script.json` is edited through `filmkit edit`: sentence 02.9.1
+   becomes "Use the guidelines, starting from the work question at hand; open the topic the next
+   decision needs first." with the anchors `use`, `question`, `next-page` restated and the caption
+   lines re-broken, and 17.7.1 becomes "…the recommendation should be stated; and…" with the anchor
+   `should` restated. The concept words stay. Scene 02's en name reads "Use the guidelines", matching
+   the spoken words. The en edition is re-narrated; the zh script and voice are unchanged. (b) The
+   chapter-card timing is hard-coded in the filmkit library and the film declares no knob for it, so
+   the fix is an engine release from the filmkit session that holds each card across the chapter
+   boundary pause at full opacity for at least 1.0 s and lets the first shot arrive as the card
+   leaves; the pin here moves to that release and both editions rebuild. Review round 2 judges both
+   editions against the rebuilt media.
 
 ## Risks / Trade-offs
 
