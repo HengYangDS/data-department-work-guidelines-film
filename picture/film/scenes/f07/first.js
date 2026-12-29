@@ -233,7 +233,7 @@ export function firstShots(s, t, edge) {
       });
     }
   } else {
-    const mid5 = L(353.55, 336.3);
+    const mid5 = atItem[2];
     const items = highItems;
     for (const [k, [from, to]] of [
       [0, [atItem[0], mid5]],
