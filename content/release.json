@@ -3,9 +3,14 @@
   "editions": {
     "zh": {
       "soundtrack_sha256": "692e764a254c263a8acd4fa52d9d9685566db30d512add3b4c3d3dd4c1d59f07",
-      "stage_sha256": "e88ab7bb4f31ef9eafe55ac42705e92ea8d0c51ebb80e1806b28a55676039491",
-      "uncaptioned_stage_sha256": "072a3ac19b7158d53410f89e6f4129f2ccae81647330cedb097da5e92771f614",
-      "picture_floor_db": {},
+      "stage_sha256": "482b7fe3d9e051387480c08d55a6b373f029310b59f10b2f4b32ea36cfc40567",
+      "uncaptioned_stage_sha256": "47261bded922c75221d391f213782c857070773fedb28527ce194b41eafefae9",
+      "picture_floor_db": {
+        "ddwg-zh-uhd.mp4": 45.0,
+        "ddwg-zh-1080p-captioned.mp4": 45.0,
+        "ddwg-zh-uhd-uncaptioned.mp4": 45.0,
+        "ddwg-zh-1080p-uncaptioned.mp4": 45.0
+      },
       "ffmpeg": {
         "ddwg-zh-uhd.mp4": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
         "ddwg-zh-1080p-captioned.mp4": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
@@ -19,9 +24,14 @@
     },
     "en": {
       "soundtrack_sha256": "7238d81b3df93de54a692ce2ae58137b5b69046c3105a12a651332381f716885",
-      "stage_sha256": "83aeea06fef41f58f0955ccfc94add77703751d7d805b96f93416534b4b96008",
-      "uncaptioned_stage_sha256": "d6e022e076a6451e9e248c18e558f0581136e70174c1505e6ac7ed958cb8d58c",
-      "picture_floor_db": {},
+      "stage_sha256": "034f9ed1d86fb1b6510873596c7fd6d89a28cc0e4c88234a16e888443a6f7dd9",
+      "uncaptioned_stage_sha256": "b65df32285c2a7dd08fe5b73c6ac0de41d69c5d15e13f2963ed08a15bc8f35e5",
+      "picture_floor_db": {
+        "ddwg-en-uhd.mp4": 45.0,
+        "ddwg-en-1080p-captioned.mp4": 45.0,
+        "ddwg-en-uhd-uncaptioned.mp4": 45.0,
+        "ddwg-en-1080p-uncaptioned.mp4": 45.0
+      },
       "ffmpeg": {
         "ddwg-en-uhd.mp4": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
         "ddwg-en-1080p-captioned.mp4": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
@@ -87,12 +97,12 @@
     "picture/film/scenes/f04/scene.js": "26ecb2671248935d877e976b1e48550dbe9bb2cd86632cc83a040fa163e4f9dc",
     "picture/film/scenes/f05/scene.js": "efd9ff3dc02333e37d9852f36d7bbb6f4d304f43db96419e85be9f2787544cbb",
     "picture/film/scenes/f06/scene.js": "9adb631ad8ac307aed9eced02ce85f910f7baf8aa987a69659ff873fadf8b069",
-    "picture/film/scenes/f07/first.js": "c976be1b6082d1f4d35188fe4a354da9d267152a1a6cd85f869ff8d0746cfe94",
+    "picture/film/scenes/f07/first.js": "9ecf1f01c492a70cc31b3e8efec35d8c2de3035a5cd9f2469b41342bc598eb8c",
     "picture/film/scenes/f07/parts.js": "fe90d1d6039e146569e65b6bd6af7f9c33269a3a90b5e264d9db42a87cc56fea",
     "picture/film/scenes/f07/scene.js": "9c6a874045555bce252c7b3f900d5066ef969211e365e1af4a48e709ebbffa28",
     "picture/film/scenes/f07/second.js": "5db49ddf2666c54c7095210c14e35e09179be65a30074d1e4f33a4a2bad27fb3",
     "picture/film/scenes/f08/scene.js": "05228f317cc86d24fa157df44ca838d1a5981e4afdcf551a038e55b1791b037e",
-    "picture/film/scenes/f09/scene.js": "f059554a051695bfadf232abf838bb1acfe4339b77453f3c2db45733dfc1792c",
+    "picture/film/scenes/f09/scene.js": "379fbfe70ea6596df57fd23f55aa304d4c051773b792b8da25e31bf6b7e0a83a",
     "picture/film/scenes/f10/first.js": "b5f4dfc83187199362870654bfbf783fd8c253671582a87e53a4ce9bc43eeb4f",
     "picture/film/scenes/f10/parts.js": "730f4b8d31d9a4a8fc9dbe5397d9c36ceecaa237f56d49622863c295877c4ba1",
     "picture/film/scenes/f10/scene.js": "585bb50e164044b681fe89551d4e3527b08553fd7f1b30fe916186675c526689",
@@ -108,7 +118,7 @@
     "picture/film/scenes/f13/first.js": "ca1d39c709339cafb97119104b643b878d50bba50579de9101676e18fd83cf78",
     "picture/film/scenes/f13/parts.js": "dc683f005102a3dd3827901f90044393bb70188e6cb744a56ed6cf22928cc004",
     "picture/film/scenes/f13/scene.js": "580bf8ea5c5afc8b1fb9284f90c0952cfd582e3767160d16a43cca91eb45f91e",
-    "picture/film/scenes/f13/second.js": "c35ceae2be4bd8a1ab93f3e892c6956b15b8f3231a5dc6fa270413d58cfb3e56",
+    "picture/film/scenes/f13/second.js": "111afb1fc046eb2dbd6c524775193348aa607bfb3a6d12ce2540e7e3bdcb1bf4",
     "picture/film/scenes/f14/first.js": "8146de31247a5ca229208a2eda7059b64cbe7b024531651512e64ece17c4fa3b",
     "picture/film/scenes/f14/parts.js": "412ea3c65a5380645ca30f02643fdba0eb4b1152a758b0d490f7f2ffc42d8aae",
     "picture/film/scenes/f14/scene.js": "7b0d6e0f1ca32ebf8b3afda95a1bcb4b3599acc036b9f448dbb871f5b3886df5",
@@ -236,7 +246,7 @@
     {
       "name": "ddwg-zh-production-review.json",
       "bytes": 28776,
-      "sha256": "a70fd9a9bc37376daf3017ba861601b5d41695a795c6952a2b56c171e4635598"
+      "sha256": "e3df89df4c8b5ba333897af5e9999d7e5b6246dd0baf62e1eb0491d8ca423326"
     },
     {
       "name": "ddwg-zh-production-review.md",
@@ -286,7 +296,7 @@
     {
       "name": "ddwg-en-production-review.json",
       "bytes": 22884,
-      "sha256": "25c479ffb77141cb2218e69cb07a0959639e798887d34c8c5b3a90e0de9e31f9"
+      "sha256": "c8b6d298565f2df3445a43884a0c1c0a6ab89aef0b8fe7321e61fda654102891"
     },
     {
       "name": "ddwg-en-production-review.md",
@@ -296,7 +306,7 @@
     {
       "name": "SHA256SUMS",
       "bytes": 1772,
-      "sha256": "79fac64856594e2d8e6a1a1e01cc6c5bb71c03dabb9001e48fd17286ee86eeb0"
+      "sha256": "a690c16b640f117754980bab29d1d18ee9c8624e8a04559c6ac604f5c72955a9"
     }
   ]
 }
