@@ -58,7 +58,7 @@ export function secondShots(s, t, edge) {
         releaseLine(lead);
         if (has("proceeds")) {
           releaseMark(lead);
-          nameText(word("scenes.f17.second.04"), PAGE_X, 438, { alpha: lead });
+          nameText(word("scenes.f17.second.04"), L(PAGE_X + 160, PAGE_X + 230), 515, { alpha: lead });
         }
         if (has("hindsight")) {
           const h = g * arrive(t, hindsight);
