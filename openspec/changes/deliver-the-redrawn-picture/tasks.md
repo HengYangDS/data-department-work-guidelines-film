@@ -76,19 +76,26 @@
 
 ## 3. Delivery and release record
 
-- [ ] 3.1 `VERSION` holds 2.2.0; `CHANGELOG.md` carries the redraw entry under `[Unreleased]`
+- [x] 3.1 `VERSION` holds 2.2.0; `CHANGELOG.md` carries the redraw entry under `[Unreleased]`
       with the review figures as fields, and `filmkit release` fills its dated heading above an
       empty `[Unreleased]` heading; `README.md` names `v2.2.0` as the current edition and quotes
-      the recorded review scores; the Markdown check passes.
-- [ ] 3.2 `filmkit deliver` fills `~/Movies/ddwg-introduction-film` and reads every file back;
+      the recorded review scores; the Markdown check passes. (2026-12-29: release wrote
+      `## [2.2.0] - 2026-12-29` with 96.0, 98.0, lowest dimension 96, 14 Chinese and 10 English
+      notes, `[Unreleased]` empty; README names `v2.2.0` as the current edition and quotes 96.0
+      and 98.0; `npm run format:markdown:check` passed.)
+- [x] 3.2 `filmkit deliver` fills `~/Movies/ddwg-introduction-film` and reads every file back;
       `filmkit release` writes `content/release.json` and stages the assets under
       `build/artifacts/release/`. Done when both end 0, the staged assets' `SHA256SUMS` reads back,
-      and `content/release.json` lists the current picture sources.
+      and `content/release.json` lists the current picture sources. (2026-12-29: deliver ok,
+      pass, 25 members, all match, the replaced folder kept under
+      `build/artifacts/delivery/predecessors/`; release ok, version 2.2.0 replacing 2.1.0,
+      `content/release.json` written from the delivered build; `shasum -a 256 -c SHA256SUMS`
+      reads OK on every staged asset.)
 
-## 4. Proof and release
+## Workflow follow-up
 
-- [ ] 4.1 `mise run check` and a full proof pass at the archived head (host ticket); their records
-      stay under `build/evidence/deliver-the-redrawn-picture/`.
-- [ ] 4.2 Land and close out this Change; `ethos land --release` cuts the signed tag `v2.2.0`;
-      `ethos publish` sends `dev`, `main` and the tag to GitHub; `filmkit publish v2.2.0` creates
-      the release page and its assets; done when each is read back and the hosted runs pass.
+- Run `mise run check` and a full proof under host tickets at the archived head; done when both
+  end 0 and their records stay under `build/evidence/deliver-the-redrawn-picture/`.
+- Land and close out this Change; `ethos land --release` cuts the signed tag `v2.2.0`;
+  `ethos publish` sends `dev`, `main` and the tag to GitHub; `filmkit publish v2.2.0` creates
+  the release page and its assets; done when each is read back and the hosted runs pass.
