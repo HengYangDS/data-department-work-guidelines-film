@@ -46,8 +46,12 @@
       geometry-check 0 findings; render-picture ticket 35654, render-picture-uncaptioned 76338,
       qualify-renderer 72798, package-film 7286, scan-film 58412 all exit 0; verify pass 17,718
       hashed; plan all fresh. Round 1 en: the same repair on the en paths of 16 more sentence
-      lists, commit `ebb6281`, check-picture ticket 27062 exit 0, both list gates empty; the heavy
-      stages await the rebuild.)
+      lists, commit `ebb6281`, check-picture ticket 27062 exit 0, both list gates empty. Round 1
+      recast (design Decision 9): en sentences 02.9.1 and 17.7.1 edited through `filmkit edit`
+      (commit `c6c4c6c`), scene 02's en name "Use the guidelines", re-narrated on ticket 19096,
+      cast in `4eeef85`, `VERSION` 2.2.0 in `f879418`; check-picture ticket 91641 exit 0, zh 52291
+      and en 49261 frames pass; the heavy stages and the chapter-card hold await the filmkit
+      release.)
 
 ## 2. Review
 
