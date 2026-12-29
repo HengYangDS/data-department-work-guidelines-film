@@ -92,7 +92,14 @@ layout; adopting another engine release; the ETHOS pin; the narration text, cast
    the fix is an engine release from the filmkit session that holds each card across the chapter
    boundary pause at full opacity for at least 1.0 s and lets the first shot arrive as the card
    leaves; the pin here moves to that release and both editions rebuild. Review round 2 judges both
-   editions against the rebuilt media.
+   editions against the rebuilt media. filmkit replied on 2026-12-29 that it keeps one release line
+   from dev/main (no 0.53 patch line), so the fix lands in the next 0.55.x release (0.55.2 expected)
+   with 0.55.0's picture breaking change adopted in the same move; a full 1.0 s hold cannot come
+   from tuning constants alone inside the 2.005 s (zh) and 1.8 s (en) chapter pauses, so the engine
+   makes the hold an explicit quantity and the editions may also lengthen
+   `voice_performance.designed_pauses.chapter` (about 2.5 s; the films are 1743.0 s and 1642.0 s
+   against the 1800 s cap, so both fit). The pin stays at 0.53.0 until filmkit names the version
+   and the declaration values.
 
 ## Risks / Trade-offs
 
