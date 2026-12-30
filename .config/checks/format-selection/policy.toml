@@ -159,6 +159,7 @@ paths = [
   "picture/film/timing/pace.js",
   "picture/film/timing/pauses.js",
   "picture/film/timing/shots.js",
+  "picture/film/wording.js",
   "picture/index.html",
 ]
 format_owner = "immutable-carrier"
