@@ -4,6 +4,11 @@ All notable changes to the DDWG introduction films and their build are recorded 
 
 ## [Unreleased]
 
+### Changed
+
+- Lock ETHOS `0.3.0-beta.4` instead of `0.3.0-beta.3` and rebind the hook runtime to it. No
+  specification requirement changes (`skip_specs`).
+
 ## [2.2.0] - 2026-12-29
 
 ### Changed
